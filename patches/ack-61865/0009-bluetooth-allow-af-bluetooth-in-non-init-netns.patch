@@ -1,0 +1,20 @@
+Subject: [PATCH] Bluetooth: allow AF_BLUETOOTH sockets from non-init netns
+
+When Android runs in an isolated network namespace (unshare(CLONE_NEWNET))
+to protect USB NCM/NBD root transport, bt_sock_create() rejects AF_BLUETOOTH
+with -EAFNOSUPPORT because it checks net != &init_net. Since HCI devices
+(hci_dev_list) are global, allow bt_sock_create() across network namespaces
+so Android Bluetooth HAL (btlinux / HCI_CHANNEL_USER) can bind hci0 directly.
+
+--- a/net/bluetooth/af_bluetooth.c
++++ b/net/bluetooth/af_bluetooth.c
+@@ -118,9 +118,6 @@ static int bt_sock_create(struct net *net, struct socket *sock, int proto,
+ {
+ 	int err;
+ 
+-	if (net != &init_net)
+-		return -EAFNOSUPPORT;
+-
+ 	if (proto < 0 || proto >= BT_MAX_PROTO)
+ 		return -EINVAL;
+ 

@@ -1,0 +1,22 @@
+Host time: 2026-12-07 12:55:50 +0800
+Device: device-01, TB371FC, A slot, same running ACK 6.18.65; workspace base eee074b.
+Preconditions: unlocked, display on, fingerprint scheduler idle, installed HAL/CA and client hashes match.
+One standard HIDL enumeration, same HAL thread for the stages shown. Postfill indicates a code location after response processing, not an inspection of response contents.
+before:
+"count":1
+HAL deaths since last reboot: 0
+Current operation: null
+enumerate_status=0
+ca_enter operation=1015
+ca_transport rc=0
+ca_postfill
+ca_status rc=0
+hal_status rc=0
+hal_count count=0
+hal_process=unchanged
+after:
+"count":1
+HAL deaths since last reboot: 0
+Current operation: null
+wrap=0 offset=0
+probes=removed

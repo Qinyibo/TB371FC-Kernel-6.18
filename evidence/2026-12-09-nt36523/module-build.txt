@@ -1,0 +1,23 @@
+2026-12-09 Asia/Shanghai
+Status: BUILD_ONLY.
+ACK c22205f6c5bc5c483d45ffd8d39340a505976a2a, Android Clang r596125.
+The patch applies to touch/0001 with git apply --check --whitespace=error.
+The candidate was built from the current cloud NT36523 driver snapshot in an
+isolated external module directory, with ARCH=arm64 LLVM=1 LLVM_IAS=1 W=1.
+Original snapshot SHA-256:
+nt36xxx.c b557d65ffb2ff59191f02964c5d48dd128d8e3697de7dac8f1d21e9e51147d1e
+nt36xxx.h 994c916c6494f31ef9d02afef74496b9a415725cd89c02740558a514c62bb247
+nt36xxx_fw_update.c 4296eac207fcf143473542f0092eff24e0be3cea5200f37f37a9b9672b843f15
+Configuration: evidence/2026-12-07-goodix/kernel-15.config
+Config SHA-256: 1fa269625aa626657f40572a24f8c120993609a615e3f5859ba939b7d06506ae
+Module.symvers SHA-256: 05d7eb82cfe87ce10e9733cfbb333921ed638471dba151414703b2bd78a06222
+CC, MODPOST and final module link succeeded. W=1 reported two unchanged
+unused variables, pen_battery and name.
+nt36523_ts.ko SHA-256: 4e67fdd231b735940856b4a9bf504182639223c3b9ed3baa6fdb9dd5c52e6725
+vermagic: 6.18.65-tb371fc-android16-firststage+ SMP preempt mod_unload modversions aarch64
+Valid lengths produce the same SPI bytes. Before this patch the transmit buffer
+was cleared and then overwritten for all payload bytes. The read dummy byte
+still gets cleared. A read can carry 1..2047 bytes before the dummy byte, and
+a write can carry 1..64513 bytes including its command byte.
+The cloud source stack has not been matched to the active boot module.
+Candidate firmware transfers, touch and pen have not been tested on the device.

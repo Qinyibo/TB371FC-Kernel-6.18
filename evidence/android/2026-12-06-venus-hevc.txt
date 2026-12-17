@@ -1,0 +1,16 @@
+2026-12-06 CST | TB371FC device-01
+boot_a SHA-256 ccd60bcbd68749da59552f2a776b2c93dc6d1cdee76599cfbd2088e967147483
+AOSP hardware/interfaces 0e2b43377d19eeaa4b9dd5d3eb0f51de4f9d2e02
+media/res/bbb_hevc_176x144_176kbps_60fps.hevc
+sample SHA-256 964f0b68d910d0de78b426d531bfd8830cf3a71db67e9c0dd15ad4dd0efcc443
+FFmpeg 7.1.3 static build, HEVC demuxer/parser and hevc_v4l2m2m decoder enabled.
+timeout 25 ./ffmpeg-hevc -hide_banner -nostdin -c:v hevc_v4l2m2m -i bbb_hevc_176x144_176kbps_60fps.hevc -an -f null -
+
+249:        167          0          0          0          0          0          0          0    GICv3 206 Level     venus
+[hevc_v4l2m2m] Using device /dev/video0
+[hevc_v4l2m2m] driver 'qcom-venus' on card 'Qualcomm Venus video decoder' in mplane mode
+[hevc_v4l2m2m] requesting formats: output=HEVC/none capture=NV12/nv12
+Stream #0:0 -> #0:0 (hevc (hevc_v4l2m2m) -> wrapped_avframe (native))
+frame=   60 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.01 bitrate=N/A speed=0.434x
+249:        382          0          0          0          0          0          0          0    GICv3 206 Level     venus
+FFmpeg exit code: 0

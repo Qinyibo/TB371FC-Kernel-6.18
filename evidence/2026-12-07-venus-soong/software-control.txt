@@ -1,0 +1,10 @@
+video/avc c2.android.avc.decoder hardware=false software=true
+video/avc OMX.google.h264.decoder hardware=false software=true
+Creating c2.android.avc.decoder resolution=1920x1080
+Output format {crop-right=1919, max-height=1080, sar-width=1, color-format=2130708361, mime=video/raw, color-standard=1, color-transfer=3, sar-height=1, crop-bottom=1079, max-width=1920, crop-left=0, width=1920, color-range=2, crop-top=0, rotation-degrees=0, height=1080}
+PASS component=c2.android.avc.decoder decoded_frames=240 eos=true
+video/hevc c2.android.hevc.decoder hardware=false software=true
+video/hevc OMX.google.hevc.decoder hardware=false software=true
+Creating c2.android.hevc.decoder resolution=3840x2160
+Output format {crop-right=3839, max-height=2160, sar-width=1, color-format=2130708361, mime=video/raw, color-standard=6, color-transfer=3, sar-height=1, crop-bottom=2159, max-width=3840, crop-left=0, width=3840, color-range=2, crop-top=0, rotation-degrees=0, height=2160}
+4K HEVC software-control result: probe hit its 60 s deadline after 152 output frames and 155/240 input packets; EOS was not yet submitted. No Venus service was used. The prior MP4-based probe stopped with NuMediaExtractor reporting "track 0 failed to start" after the media.extractor process crashed, so the final probe accepts host-demuxed elementary streams.

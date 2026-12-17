@@ -1,0 +1,38 @@
+From: Codex <<EMAIL>.github.com>
+Subject: [PATCH] media: trace Venus DMA-BUF IOMMU translation state
+
+Record the DMA mask, bus limit, attached device, IOMMU domain, and software
+translation for a mapped Venus DMA-BUF. This distinguishes a missing mapping
+from a hardware context-bank mismatch.
+
+--- a/drivers/media/common/videobuf2/videobuf2-dma-contig.c
++++ b/drivers/media/common/videobuf2/videobuf2-dma-contig.c
+@@ -13,3 +13,4 @@
+ #include <linux/dma-buf.h>
+ #include <linux/fs.h>
++#include <linux/iommu.h>
+ #include <linux/module.h>
+@@ -692,5 +693,8 @@ static int vb2_dc_map_dmabuf(void *mem_priv)
+ static int vb2_dc_map_dmabuf(void *mem_priv)
+ {
+ 	struct vb2_dc_buf *buf = mem_priv;
+ 	struct sg_table *sgt;
++	struct iommu_domain *domain;
++	phys_addr_t phys = 0;
++	dma_addr_t dma_mask = 0;
+ 	unsigned long contig_size;
+@@ -725,5 +729,14 @@ static int vb2_dc_map_dmabuf(void *mem_priv)
+ 	buf->dma_addr = sg_dma_address(sgt->sgl);
+ 	buf->dma_sgt = sgt;
+ 	buf->vaddr = NULL;
++	if (buf->dev->dma_mask)
++		dma_mask = *buf->dev->dma_mask;
++	domain = iommu_get_domain_for_dev(buf->dev);
++	if (domain)
++		phys = iommu_iova_to_phys(domain, buf->dma_addr);
++	dev_info(buf->dev,
++		 "VB2_DMA domain dev=%s mask=%pad bus_limit=%#llx domain=%p iova_phys=%pa\n",
++		 dev_name(buf->db_attach->dev), &dma_mask,
++		 (unsigned long long)buf->dev->bus_dma_limit, domain, &phys);
+ 	dev_info(buf->dev,
+ 		 "VB2_DMA map q=%u idx=%u inode=%llu iova=%pad contiguous=%lu required=%lu nents=%u dir=%d\n",

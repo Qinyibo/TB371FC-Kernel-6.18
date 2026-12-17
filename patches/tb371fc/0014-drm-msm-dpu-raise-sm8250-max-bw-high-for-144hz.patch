@@ -1,0 +1,31 @@
+From: TB371FC Porting Collab <<EMAIL>>
+Date: Sun, 6 Dec 2026 20:32:00 +0800
+Subject: [PATCH] drm/msm/dpu: raise sm8250 max_bw_high to 24 GB/s for 144Hz composition
+
+At 2944x1840@144Hz on Lenovo TB371FC (SM8250), multi-layer Android
+SurfaceFlinger composition (e.g. snackbar/dialog animations over active
+apps) calculates ~16,686,121 kB/s, slightly exceeding the default
+16,600,000 kB/s ceiling in sm8250_perf_data and causing
+dpu_core_perf_crtc_check() to fail with -E2BIG (-7) and freeze frames.
+
+Raise max_bw_high to 24,000,000 kB/s (still well within SM8250 LPDDR5
+bandwidth) so 144Hz multi-layer UI transitions never drop frames.
+---
+ drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_0_sm8250.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_0_sm8250.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_0_sm8250.h
+index 000000000000..111111111111 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_0_sm8250.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_0_sm8250.h
+@@ -325,7 +325,7 @@ static const struct dpu_sspp_cfg sm8250_sspp[] = {
+ 
+ static const struct dpu_perf_cfg sm8250_perf_data = {
+ 	.max_bw_low = 13700000,
+-	.max_bw_high = 16600000,
++	.max_bw_high = 24000000,
+ 	.min_core_ib = 4800000,
+ 	.min_llcc_ib = 0,
+ 	.min_dram_ib = 800000,
+-- 
+2.43.0

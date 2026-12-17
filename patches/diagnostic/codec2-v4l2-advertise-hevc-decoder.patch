@@ -1,0 +1,10 @@
+diff --git a/components/V4L2ComponentStore.cpp b/components/V4L2ComponentStore.cpp
+--- a/components/V4L2ComponentStore.cpp
++++ b/components/V4L2ComponentStore.cpp
+@@ -105,5 +105,6 @@ std::vector<std::shared_ptr<const C2Component::Traits>> V4L2ComponentStore::listCo
+     std::vector<std::shared_ptr<const C2Component::Traits>> ret;
+     ret.push_back(GetTraits(V4L2ComponentName::kH264Encoder));
+     ret.push_back(GetTraits(V4L2ComponentName::kH264Decoder));
++    ret.push_back(GetTraits(V4L2ComponentName::kHEVCDecoder));
+     return ret;
+ }

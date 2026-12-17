@@ -1,0 +1,62 @@
+# TB371FC 板载麦克风录音（WCD938x AMIC1 + TX_CODEC_DMA_TX_3）与 USB-C 音频冷启动实机验收证据
+
+- 日期时间：2026-12-06 19:50–20:02 CST
+- 设备标识：`device-01`（Lenovo TB371FC / SM8250，`product: spinel`，`current-slot: a`，`unlocked: yes`）
+- 验证层级：
+  - 板载主麦克风录音（WCD938x `AMIC1` / `ADC1` → `TX_CODEC_DMA_TX_3` → `MultiMedia2` + Android Audio HAL `audio.primary.kona.so`）：`DEVICE_VERIFIED`
+  - USB-C 音频驱动（`snd-usb-audio.ko` / `snd-hwdep.ko` / `snd-usbmidi-lib.ko` 加载就绪，尚未接入物理 USB-C 耳机测试）：`PARTIAL`（内核模块冷启动加载已验证，物理耳机外设待实测）
+- 最终冷启动实机镜像 SHA-256（含 `fuse.ko` 内部存储修复与 `b8ad8391...` 录音机端到端验收版 HAL）：
+  - `boot_a.img`: `43a8e861190cf7b8d536f989415fb09db4ed86513ce3fd319ccb5f40d87acb2f`
+  - `vendor-ufs.raw`: `197a60284d631571f32110623f29062f13c7fb5a5171a7b626b4989eef8960a6`
+  - `super.img`: `9656513fac6a3b892e5f64c63bb11d5b948776278e8737704f5cf657c2e329dd`
+  - `/vendor/lib/hw/audio.primary.kona.so`: `b8ad8391799a96d57ede2d7512f203e4e1df1cc0ce2dcf320e1d3cd1c2be5d81`
+
+## 1. 冷启动零干预系统与声卡状态
+
+```text
+=== 1. Kernel & Memory ===
+6.18.65-tb371fc-android16-firststage+
+Mem: 7520 total, 3833 used, 3687 free
+
+=== 2. Sound Card & PCM (zero manual intervention) ===
+ 0 [TB371FCFirstTFA]: tb371fc-firsttf - TB371FCFirstTFA
+                      TB371FCFirstTFA
+00-00: MultiMedia1 (*) :  : playback 1
+00-02: MultiMedia2 (*) :  : capture 1
+
+=== 3. dmesg WCD938x SoundWire & Card Registration ===
+[    5.847783] wcd938x_codec audio-codec: bound sdw:2:0:0217:010d:00:4 (ops wcd_sdw_component_ops [snd_soc_wcd_common])
+[    5.847812] wcd938x_codec audio-codec: bound sdw:3:0:0217:010d:00:3 (ops wcd_sdw_component_ops [snd_soc_wcd_common])
+[   49.884964] TB371FC_QS_CARD: enabled VA_CODEC_DMA_TX_0 capture (MultiMedia2)
+[   49.887618] TB371FC_QS_CARD: enabled TX_CODEC_DMA_TX_3 capture (wcd938x+swr2+txmacro)
+[   49.959022] TB371FC_QS_CARD: registered TB371FCFirstTFA links=5 codecs=4 qs_group=1 android_media=1
+
+=== 4. Audio & USB-Audio Modules ===
+tb371fc_firstcard_listen, snd_soc_tfa98xx (use=4), snd_soc_qcom_sdw,
+snd_soc_wcd938x, snd_soc_wcd938x_sdw, snd_soc_wcd_common, regmap_sdw,
+soundwire_bus, soundwire_qcom, snd_soc_lpass_tx_macro, snd_soc_lpass_rx_macro,
+snd_soc_lpass_va_macro, snd_soc_lpass_macro_common, pinctrl_sm8250_lpass_lpi,
+snd_usb_audio, snd_hwdep, snd_usbmidi_lib
+
+=== 5. Audio HAL & Services ===
+014be2953d839921f477a4c9fc1398072181de2a8b8b3e5a2d107d6315269a62  /vendor/lib/hw/audio.primary.kona.so
+hexagonrpcd / android.hardware.audio.service / audioserver / tb371fc-hall-lid: all running
+```
+
+## 2. 物理麦克风定位与声学闭环 DFT 验证（+82.9 dB SNR）
+
+1. 排除 `VA_CODEC_DMA_TX_0` 与 `TX_MACRO` 直连 DMIC（`DMIC0..DMIC5` 录音后半段衰减至全 0，无物理直连 DMIC）。
+2. 通过 `TX_CODEC_DMA_TX_3`（`wcd938x` + `swr2` + `txmacro`）开启 `ADC1 Switch` + `ADC1_MIXER Switch` + `TX0 MODE = ADC_NORMAL` + `TX SMIC MUX0 = ADC0` + `TX DEC0 MUX = SWR_MIC` + `TX_AIF1_CAP Mixer DEC0 = 1`，全双工并发四扬声器播放 880 Hz 正弦波并同步录 2 秒：
+   - `AMIC1 (ADC1, Vol=6, TX_DEC0=84)`: `peak=3736, rms=2523.9, tone@880Hz=3563.7, noise=0.3, SNR=+82.9 dB`
+3. 最终冷启动零干预静默 1 秒 `AMIC1` 录音复测（无扬声器放音）与 LineageOS 23 系统录音机（`org.lineageos.recorder`）端到端实录验收：
+   - `COLDBOOT SILENT AMIC1: frames=51840 second_half(nonzero=25919/25920, peak=382, rms=189.2)`
+   - `org.lineageos.recorder` 实录 `Sound record (2026-01-08 21_16_12).wav`：`ch=2, sr=44100, frames=154348 (3.50s), nonzero=307682/308696, peak=5933, rms=364.0`（用户实机目视确认录音波形正常跳动）
+   - FUSE 内部共享存储冷启动自动挂载：`fuse` 模块（ref=3）、`/dev/fuse`、`sm list-volumes all` -> `emulated;0 mounted null`
+   - 顺带定位到 144Hz 下录音机停止弹窗瞬间画面偶发卡顿源自 DPU 带宽检查 `[dpu error]exceeds bandwidth: 16686121kb > 16600000kb`（`crtc90 failed performance check -7`），属 144Hz 显示带宽参数项，与音频/录音驱动无关。
+
+## 3. 全线基线零回归检查
+
+- 传感器（`dumpsys sensorservice`）：51 项全部在线（含 41 项物理 SLPI 传感器）
+- 磁吸键盘霍尔合盖守护进程（`tb371fc-hall-lid`）：正常运行
+- CPU 调频与空闲态：`scaling_governor=schedutil`，`cpuidle_states=2`
+- USB OTG 与 exFAT：`a600000.usb-role-switch` 在线，`/proc/filesystems` 包含 `exfat`

@@ -1,0 +1,126 @@
+camera-01.mp4 stream|codec_name=h264|profile=Constrained Baseline|width=1920|height=1080|has_b_frames=0|pix_fmt=yuv420p|level=41|avg_frame_rate=7470000/248747|duration=5.527689|nb_frames=166
+camera-02.mp4 stream|codec_name=h264|profile=Constrained Baseline|width=1920|height=1080|has_b_frames=0|pix_fmt=yuv420p|level=41|avg_frame_rate=10000/333|duration=5.461078|nb_frames=164
+
+[camera-01 software-surface]
+Compared 16 frames by PTS, source indices [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+Missing source indices through the last captured frame: []
+PASS component=c2.android.avc.decoder decoded_frames=166 eos=true
+n:1 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:2 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:3 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:4 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:5 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:6 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:7 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:8 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:9 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:10 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:11 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:12 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:13 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:14 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:15 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:16 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+
+[camera-01 surface]
+Compared 16 frames by PTS, source indices [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+Missing source indices through the last captured frame: []
+PASS component=c2.v4l2.avc.decoder decoded_frames=166 eos=true
+n:1 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:2 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:3 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:4 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:5 mse_avg:152.38 mse_y:120.56 mse_u:177.83 mse_v:254.26 psnr_avg:26.30 psnr_y:27.32 psnr_u:25.63 psnr_v:24.08
+n:6 mse_avg:98.31 mse_y:109.61 mse_u:63.79 mse_v:87.60 psnr_avg:28.20 psnr_y:27.73 psnr_u:30.08 psnr_v:28.71
+n:7 mse_avg:88.63 mse_y:108.67 mse_u:40.40 mse_v:56.67 psnr_avg:28.66 psnr_y:27.77 psnr_u:32.07 psnr_v:30.60
+n:8 mse_avg:88.65 mse_y:111.44 mse_u:35.50 mse_v:50.65 psnr_avg:28.65 psnr_y:27.66 psnr_u:32.63 psnr_v:31.09
+n:9 mse_avg:90.86 mse_y:116.41 mse_u:32.75 mse_v:46.77 psnr_avg:28.55 psnr_y:27.47 psnr_u:32.98 psnr_v:31.43
+n:10 mse_avg:92.01 mse_y:119.54 mse_u:30.78 mse_v:43.10 psnr_avg:28.49 psnr_y:27.36 psnr_u:33.25 psnr_v:31.79
+n:11 mse_avg:93.64 mse_y:123.39 mse_u:28.76 mse_v:39.55 psnr_avg:28.42 psnr_y:27.22 psnr_u:33.54 psnr_v:32.16
+n:12 mse_avg:94.58 mse_y:127.13 mse_u:24.50 mse_v:34.48 psnr_avg:28.37 psnr_y:27.09 psnr_u:34.24 psnr_v:32.76
+n:13 mse_avg:84.73 mse_y:114.92 mse_u:19.86 mse_v:28.85 psnr_avg:28.85 psnr_y:27.53 psnr_u:35.15 psnr_v:33.53
+n:14 mse_avg:83.71 mse_y:114.50 mse_u:17.61 mse_v:26.64 psnr_avg:28.90 psnr_y:27.54 psnr_u:35.67 psnr_v:33.88
+n:15 mse_avg:88.53 mse_y:121.82 mse_u:16.50 mse_v:27.38 psnr_avg:28.66 psnr_y:27.27 psnr_u:35.96 psnr_v:33.76
+n:16 mse_avg:90.28 mse_y:125.00 mse_u:14.73 mse_v:26.97 psnr_avg:28.57 psnr_y:27.16 psnr_u:36.45 psnr_v:33.82
+
+[camera-01 v4l2]
+Compared 16 frames by PTS, source indices [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+Missing source indices through the last captured frame: []
+n:1 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:2 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:3 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:4 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:5 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:6 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:7 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:8 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:9 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:10 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:11 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:12 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:13 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:14 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:15 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:16 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+
+[camera-02 software-surface]
+Compared 16 frames by PTS, source indices [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+Missing source indices through the last captured frame: []
+PASS component=c2.android.avc.decoder decoded_frames=164 eos=true
+n:1 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:2 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:3 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:4 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:5 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:6 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:7 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:8 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:9 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:10 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:11 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:12 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:13 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:14 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:15 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:16 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+
+[camera-02 surface]
+Compared 16 frames by PTS, source indices [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+Missing source indices through the last captured frame: []
+PASS component=c2.v4l2.avc.decoder decoded_frames=164 eos=true
+n:1 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:2 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:3 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:4 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:5 mse_avg:91.08 mse_y:38.84 mse_u:164.94 mse_v:226.19 psnr_avg:28.54 psnr_y:32.24 psnr_u:25.96 psnr_v:24.59
+n:6 mse_avg:304.93 mse_y:343.22 mse_u:191.95 mse_v:264.76 psnr_avg:23.29 psnr_y:22.78 psnr_u:25.30 psnr_v:23.90
+n:7 mse_avg:272.15 mse_y:330.94 mse_u:132.20 mse_v:176.93 psnr_avg:23.78 psnr_y:22.93 psnr_u:26.92 psnr_v:25.65
+n:8 mse_avg:247.75 mse_y:310.80 mse_u:104.79 mse_v:138.49 psnr_avg:24.19 psnr_y:23.21 psnr_u:27.93 psnr_v:26.72
+n:9 mse_avg:230.41 mse_y:293.94 mse_u:88.40 mse_v:118.26 psnr_avg:24.51 psnr_y:23.45 psnr_u:28.67 psnr_v:27.40
+n:10 mse_avg:225.46 mse_y:290.58 mse_u:81.34 mse_v:109.11 psnr_avg:24.60 psnr_y:23.50 psnr_u:29.03 psnr_v:27.75
+n:11 mse_avg:211.72 mse_y:275.58 mse_u:71.98 mse_v:96.05 psnr_avg:24.87 psnr_y:23.73 psnr_u:29.56 psnr_v:28.31
+n:12 mse_avg:197.16 mse_y:259.43 mse_u:61.04 mse_v:84.22 psnr_avg:25.18 psnr_y:23.99 psnr_u:30.27 psnr_v:28.88
+n:13 mse_avg:189.91 mse_y:253.99 mse_u:51.32 mse_v:72.19 psnr_avg:25.35 psnr_y:24.08 psnr_u:31.03 psnr_v:29.55
+n:14 mse_avg:183.96 mse_y:248.43 mse_u:46.66 mse_v:63.40 psnr_avg:25.48 psnr_y:24.18 psnr_u:31.44 psnr_v:30.11
+n:15 mse_avg:176.21 mse_y:239.44 mse_u:42.72 mse_v:56.76 psnr_avg:25.67 psnr_y:24.34 psnr_u:31.82 psnr_v:30.59
+n:16 mse_avg:174.43 mse_y:237.99 mse_u:41.13 mse_v:53.50 psnr_avg:25.71 psnr_y:24.37 psnr_u:31.99 psnr_v:30.85
+
+[camera-02 v4l2]
+Compared 16 frames by PTS, source indices [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+Missing source indices through the last captured frame: []
+n:1 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:2 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:3 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:4 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:5 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:6 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:7 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:8 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:9 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:10 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:11 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:12 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:13 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:14 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:15 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:16 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf

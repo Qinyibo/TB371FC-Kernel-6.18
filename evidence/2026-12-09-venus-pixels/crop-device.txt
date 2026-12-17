@@ -1,0 +1,17 @@
+venus-dec crop candidate e8fee619b2f321e44a41f135b0bc375775c1301087fe3bd6bf9d2ea847850b92
+venus-core validated imports 141
+venus-dec validated imports 126
+videobuf2-dma-contig validated imports 44
+All retained module consumers of new media exports match
+Output format {crop-right=1919, sar-width=1, color-format=2130708361, mime=video/raw, color-standard=1, color-transfer=3, sar-height=1, crop-bottom=1079, crop-left=0, width=1920, color-range=2, crop-top=0, rotation-degrees=0, height=1080}
+PLANE 0 crop=Rect(0, 0 - 1920, 1080) rowStride=1920 pixelStride=1 remaining=2088960
+PLANE 1 crop=Rect(0, 0 - 1920, 1080) rowStride=1920 pixelStride=2 remaining=1044479
+PLANE 2 crop=Rect(0, 0 - 1920, 1080) rowStride=1920 pixelStride=2 remaining=1044479
+PASS component=c2.v4l2.avc.decoder decoded_frames=36 eos=true
+Output format {crop-right=3839, sar-width=1, color-format=2130708361, mime=video/raw, color-standard=6, color-transfer=3, sar-height=1, crop-bottom=2159, crop-left=0, width=3840, color-range=2, crop-top=0, rotation-degrees=0, height=2160}
+PLANE 0 crop=Rect(0, 0 - 3840, 2160) rowStride=3840 pixelStride=1 remaining=8355840
+PLANE 1 crop=Rect(0, 0 - 3840, 2160) rowStride=3840 pixelStride=2 remaining=4177919
+PLANE 2 crop=Rect(0, 0 - 3840, 2160) rowStride=3840 pixelStride=2 remaining=4177919
+PASS component=c2.v4l2.avc.decoder decoded_frames=36 eos=true
+1
+venus_dec 36864 0 -

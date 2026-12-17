@@ -1,0 +1,73 @@
+2026-12-09 Asia/Shanghai, TB371FC device-01
+Source: ACK c22205f6c5bc5c483d45ffd8d39340a505976a2a.
+Stack: display/0005, 0007, 0008; peripherals/0005, ack-61865/0016, peripherals/0006.
+Clang r596125, external arm64 module Kbuild with LLVM=1 LLVM_IAS=1 W=1.
+Config SHA-256 1fa269625aa626657f40572a24f8c120993609a615e3f5859ba939b7d06506ae
+Module.symvers SHA-256 05d7eb82cfe87ce10e9733cfbb333921ed638471dba151414703b2bd78a06222
+Compared to the modules extracted from the active boot image, vermagic matched and
+all 21 KTZ8866 and 39 PS5169 import names and CRCs matched.
+Existing boot_a SHA-256 9f2bb0a85477be1ff90a890af91b7de49f77fdaf90d002b42e140c87eb890579.
+Recovery image: artifacts/2026-12-09/venus-runtime-0019/session-close-boot/boot_a-session-close.img
+Candidate boot_a SHA-256 aa48965eecdaee0f3ed90a47a28d312a6eb44c162479fad421809d3b9cf305ca.
+KTZ8866 SHA-256 d7964c5c837086e6ca714ceb6c6c62571fdb2e3e00026f49579e8bfb61a72905.
+PS5169 SHA-256 bf68ff66619feb814a7b6daa59530c65b07bca20e322166d2dd722187ef0f799.
+Existing replace-newc-ramdisk-files.py and mkbootimg v2 replaced the two modules.
+Unpacked kernel and DTB matched. Compared 203 CPIO entries by path, metadata and
+payload hash. Only two module payloads changed. The reverse replacement matched
+all entries and payloads. Raw archive comparison differed in encoding/padding.
+Only boot_a was written. Readback of the image-length prefix matched SHA-256.
+Android returned via wired ADB, slot _a, sys.boot_completed=1.
+uname -r: 6.18.65-tb371fc-android16-firststage+
+Both candidate modules loaded. PS5169 reported revision 0x000a.
+bootctl successful query still returned 0 with exit 70, as before flashing.
+KTZ8866 DEVICE_VERIFIED for 0/64/255 sysfs inputs and I2C trace on both chips.
+Temporarily set bl_power=0 for tracing and restored prior brightness and power.
+Repeated effective brightness used zero writes. Changes used three writes per
+chip. The test does not measure end-to-end speed or physical luminance.
+PS5169 PARTIAL: boot, probe and wired ADB verified. Connector flip, DP and
+injected I2C fault recovery are pending. Backlight fault recovery is pending.
+product: spinel
+Finished. Total time: 0.002s
+current-slot: a
+Finished. Total time: 0.002s
+unlocked: yes
+Finished. Total time: 0.001s
+slot-retry-count:a: 5
+Finished. Total time: 0.002s
+Fetching super (offset=0, size=100000)             FAILED (fetch:super:0x00000000:0x00100000 request failed: remote: 'unknown command')
+Failed to fetch first 1048576 bytes of super partition
+Sending 'boot_a' (77616 KB)                        OKAY [  0.189s]
+Writing 'boot_a'                                   OKAY [  0.179s]
+Finished. Total time: 0.423s
+Rebooting                                          OKAY [  0.000s]
+Finished. Total time: 0.000s
+brightness=64 actual=64 writes=6
+              sh    [007] .....   152.245996: i2c_write: i2c-5 #0 a=011 f=0000 l=2 [04-02]
+              sh    [006] .....   152.247109: i2c_write: i2c-5 #0 a=011 f=0000 l=2 [05-40]
+              sh    [000] .....   152.247729: i2c_write: i2c-5 #0 a=011 f=0000 l=2 [08-4f]
+              sh    [000] .....   152.248088: i2c_write: i2c-11 #0 a=011 f=0000 l=2 [04-02]
+              sh    [000] .....   152.248632: i2c_write: i2c-11 #0 a=011 f=0000 l=2 [05-40]
+              sh    [000] .....   152.248995: i2c_write: i2c-11 #0 a=011 f=0000 l=2 [08-4f]
+brightness=64 actual=64 writes=0
+brightness=255 actual=255 writes=6
+              sh    [001] .....   152.425862: i2c_write: i2c-5 #0 a=011 f=0000 l=2 [04-07]
+              sh    [001] .....   152.426269: i2c_write: i2c-5 #0 a=011 f=0000 l=2 [05-ff]
+              sh    [001] .....   152.426645: i2c_write: i2c-5 #0 a=011 f=0000 l=2 [08-4f]
+              sh    [001] .....   152.427021: i2c_write: i2c-11 #0 a=011 f=0000 l=2 [04-07]
+              sh    [001] .....   152.427407: i2c_write: i2c-11 #0 a=011 f=0000 l=2 [05-ff]
+              sh    [001] .....   152.427783: i2c_write: i2c-11 #0 a=011 f=0000 l=2 [08-4f]
+brightness=0 actual=0 writes=6
+              sh    [000] .....   152.533722: i2c_write: i2c-5 #0 a=011 f=0000 l=2 [04-00]
+              sh    [000] .....   152.534114: i2c_write: i2c-5 #0 a=011 f=0000 l=2 [05-00]
+              sh    [000] .....   152.534486: i2c_write: i2c-5 #0 a=011 f=0000 l=2 [08-00]
+              sh    [000] .....   152.534858: i2c_write: i2c-11 #0 a=011 f=0000 l=2 [04-00]
+              sh    [000] .....   152.535239: i2c_write: i2c-11 #0 a=011 f=0000 l=2 [05-00]
+              sh    [000] .....   152.535612: i2c_write: i2c-11 #0 a=011 f=0000 l=2 [08-00]
+brightness=0 actual=0 writes=0
+brightness=64 actual=64 writes=6
+              sh    [000] .....   152.729588: i2c_write: i2c-5 #0 a=011 f=0000 l=2 [04-02]
+              sh    [000] .....   152.730113: i2c_write: i2c-5 #0 a=011 f=0000 l=2 [05-40]
+              sh    [000] .....   152.730625: i2c_write: i2c-5 #0 a=011 f=0000 l=2 [08-4f]
+              sh    [000] .....   152.731136: i2c_write: i2c-11 #0 a=011 f=0000 l=2 [04-02]
+              sh    [000] .....   152.731656: i2c_write: i2c-11 #0 a=011 f=0000 l=2 [05-40]
+              sh    [000] .....   152.732167: i2c_write: i2c-11 #0 a=011 f=0000 l=2 [08-4f]

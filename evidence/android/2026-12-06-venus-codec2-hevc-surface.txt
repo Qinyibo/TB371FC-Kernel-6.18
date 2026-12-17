@@ -1,0 +1,37 @@
+2026-12-06 12:31 CST | TB371FC device-01 | Android 16 | ACK 6.18.65
+Boot image SHA-256: ccd60bcbd68749da59552f2a776b2c93dc6d1cdee76599cfbd2088e967147483
+Kernel: Linux localhost 6.18.65-tb371fc-android16-firststage+ #9 SMP PREEMPT Sat Dec 5 21:59:45 CST 2026 aarch64
+HEVC sample SHA-256: 964f0b68d910d0de78b426d531bfd8830cf3a71db67e9c0dd15ad4dd0efcc443
+Probe JAR SHA-256: d9a34da50bf87179d232894bf113860509653beab555f61af786c31c86479a49
+Temporary HEVC component library SHA-256: e3990f31f922d41f56644c892198ce066868931cdc69a6b2ab592e93accd8c82
+Source commit: cb938d390d8faba4ef3f55acc59d6d5b25079990
+
+Using a temporary AIDL Codec2 service, transaction 7 returned both
+c2.v4l2.hevc.decoder and c2.v4l2.avc.decoder. With
+media.c2.hal.selection=aidl and debug.stagefright.ccodec=4, restarting the
+Android media service made MediaCodecList report the HEVC component as
+hardware=true, software=false. The test also used temporary VINTF and
+media_codecs_c2.xml bind mounts. No partition was written.
+
+Surface output with inline CSD:
+CLASSPATH=/data/local/tmp/venus-hevc-probe.jar timeout 25 app_process / VenusMediaCodecProbe c2.v4l2.hevc.decoder /data/local/tmp --inline-csd --surface --hevc
+
+The decoder configured successfully and reported video/raw at 176x144.
+EOS arrived after 59 counted output frames. The probe exited 1 because it
+requires 60 frames. Venus IRQ increased from 1029 to 1223. The probe releases
+Surface buffers with render=false, so this does not verify visible playback.
+
+ByteBuffer output with inline CSD timed out after 23 output frames and 30 of
+61 input rows. Venus IRQ increased from 1223 to 1316.
+
+Surface output with separately submitted CSD timed out before output, after
+4 of 61 input rows. Venus IRQ increased from 1316 to 1325.
+
+After the runs, the temporary Codec2 service and bind mounts were removed,
+media.c2.hal.selection was cleared, debug.stagefright.ccodec was restored to
+1, and init.svc.media returned to running. The post-test dmesg query returned
+no lines matching Venus, underrun, timeout, or DPU. USB ADB remained online.
+
+Status: PARTIAL. The Android HEVC hardware component is discoverable and the
+Surface path reaches EOS, but a complete 60-frame result and visible playback
+remain unverified. No unrelated hardware was retested in this round.

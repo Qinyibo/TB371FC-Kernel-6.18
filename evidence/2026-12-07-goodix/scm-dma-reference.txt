@@ -1,0 +1,22 @@
+2026-12-07 CST; read-only live TB371FC metadata. No live PTE inspection.
+kernel=6.18.65-tb371fc-android16-firststage+
+scm_iommu_group=not_visible
+compatible=qcom,scm-sm8250 qcom,scm 
+dt_coherency_marker=none
+nonempty_dma_ranges_in_physical_tree=no
+CONFIG_QCOM_TZMEM_MODE_SHMBRIDGE=y
+CONFIG_ARCH_HAS_DMA_PREP_COHERENT=y
+CONFIG_DMA_DIRECT_REMAP=y
+ARCH_DMA_DEFAULT_COHERENT=no_entry_in_running_config
+
+Source comparison:
+- Legacy SM8250 QSEECom explicitly manages cache state on its own allocation paths; this is an adjacent board reference, not the stock TB371FC binary source.
+- Linux 6.18 qcom_tzmem uses dma_alloc_coherent. On the non-coherent ARM64 DMA path, pgprot_dmacoherent and pgprot_writecombine select the same Normal-NC memory type. The checked platform DT/config provides no default or explicit DMA-coherency opt-in. The observed metadata therefore supports, rather than contradicts, the port's expected CPU mapping type. Actual TrustZone-side behavior was not measured.
+- Linux DMA code warns against applying streaming sync to memory allocated with the coherent DMA API. Do not transplant the old cache operations or blindly add dma_sync_*.
+- The retained C17 archive did not expose a separately packaged modem image; no complete signed Goodix firmware-set A/B comparison was made.
+
+References:
+https://github.com/LineageOS/android_kernel_xiaomi_sm8250/blob/f3d39dae3253e7f8bb623eb83a146088f3174148/drivers/misc/qseecom.c
+https://github.com/torvalds/linux/blob/v6.18/drivers/firmware/qcom/qcom_tzmem.c
+https://github.com/torvalds/linux/blob/v6.18/arch/arm64/include/asm/pgtable.h
+https://github.com/torvalds/linux/blob/v6.18/kernel/dma/mapping.c

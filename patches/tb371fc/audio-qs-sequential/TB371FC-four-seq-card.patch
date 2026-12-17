@@ -1,0 +1,65 @@
+--- a/tb371fc_firstcard_listen.c
++++ b/tb371fc_firstcard_listen.c
+@@ -14,20 +14,21 @@
+ #define APR_PATH "/soc@0/remoteproc@17300000/glink-edge/apr"
+ #define AMP_PATH "/soc@0/geniqup@8c0000/i2c@884000/"
+ static const char * const amp_node_names[] = {
+- AMP_PATH "tfa98xx@34",
++ AMP_PATH "tfa98xx@34", AMP_PATH "tfa98xx@35",
++ AMP_PATH "tfa98xx@36", AMP_PATH "tfa98xx@37",
+ };
+-static const char * const disabled_amp_names[] = {
+- AMP_PATH "tfa98xx@35", AMP_PATH "tfa98xx@36", AMP_PATH "tfa98xx@37",
+-};
+-static struct device_node *amp_node[ARRAY_SIZE(amp_node_names)];
+-static struct snd_soc_dai_link_component amp[ARRAY_SIZE(amp_node_names)];
++static unsigned int audition_addr = 0x34;
++module_param(audition_addr, uint, 0400);
++MODULE_PARM_DESC(audition_addr, "Select exactly one QS codec for this supervised playback");
++static struct device_node *amp_node[1];
++static struct snd_soc_dai_link_component amp[1];
+ static struct platform_device *pdev;
+ static struct device_node *asm_node, *afe_node, *adm_node;
+ static struct snd_soc_dai_link_component fe_cpu, fe_platform, be_cpu, be_platform;
+ 
+ static bool permit_test_pcm;
+ module_param(permit_test_pcm, bool, 0400);
+-MODULE_PARM_DESC(permit_test_pcm, "Permit a foreground supervised 0x34-only test PCM");
++MODULE_PARM_DESC(permit_test_pcm, "Permit a foreground supervised one-codec test PCM");
+ static const unsigned int tb_slot_offsets[] = {0, 4, 8, 12};
+ 
+ static int tb_fe_startup(struct snd_pcm_substream *s)
+@@ -142,14 +143,10 @@
+      !of_machine_is_compatible("lenovo,spinel"))
+   return -ENODEV;
+ 
+- for (i = 0; i < ARRAY_SIZE(disabled_amp_names); i++) {
+-  struct device_node *node = of_find_node_by_path(disabled_amp_names[i]);
+-  bool disabled = node && !of_device_is_available(node);
+-
+-  of_node_put(node);
+-  if (!disabled)
+-   return -EPERM;
+- }
++ if (audition_addr < 0x34 || audition_addr > 0x37)
++  return -EINVAL;
++ if (ARRAY_SIZE(amp) != 1)
++  return -EINVAL;
+ 
+  asm_node = of_find_node_by_path(APR_PATH "/service@7/dais");
+  afe_node = of_find_node_by_path(APR_PATH "/service@4/dais");
+@@ -163,7 +160,7 @@
+  if (ret)
+   goto fail;
+  for (i = 0; i < ARRAY_SIZE(amp_node); i++) {
+-  amp_node[i] = of_find_node_by_path(amp_node_names[i]);
++  amp_node[i] = of_find_node_by_path(amp_node_names[audition_addr - 0x34]);
+   if (!amp_node[i] || !of_device_is_available(amp_node[i]) ||
+       !of_device_is_compatible(amp_node[i], "nxp,tfa9894")) {
+    ret = -ENODEV;
+@@ -202,4 +199,4 @@
+ module_init(tb371fc_live_card_init);
+ module_exit(tb371fc_live_card_exit);
+ MODULE_LICENSE("GPL");
+-MODULE_DESCRIPTION("TB371FC native 0x34-only ASoC preflight, playback unconditionally blocked");
++MODULE_DESCRIPTION("TB371FC native one-codec ASoC preflight, playback unconditionally blocked");

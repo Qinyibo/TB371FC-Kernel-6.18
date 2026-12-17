@@ -1,0 +1,26 @@
+2026-12-07 CST. Offline code review of installed vendor libgf_hal.so.
+SHA-256 28f75af7a91ee8031cb1166a17b0529ffb521bf68c6351bc17a5c25a7ad2a5d8.
+The final path in gf_hal_common_enroll_success calls gf_hal_save and checks its
+return value before sending the normal terminal enrollment callback; nonzero
+takes the error callback path. gf_hal_save propagates the lower-layer status.
+This only establishes the HAL's success criteria; neither a successful callback
+nor changed file lengths confirms a readable persistent template.
+
+The Milan active-group handler delegates to gf_hal_common_set_active_group.
+For the initialized normal path, that function dispatches a lower-layer
+set-active-group request; it does not simply return OK for an unchanged group.
+That request is not itself a proof that the trusted component reopens the
+persistent template file. See live-enumeration.txt for the previous watcher.
+
+Current retained logcat, aggregate only, scoped to the Goodix HAL process:
+hal_log_lines=346
+save_marked_lines=0
+save_error_lines=0
+enrollment_progress_lines=0
+final_progress_marked_lines=0
+set_active_group_lines=0
+set_active_group_operation_lines=0
+No saved/failed marker and no enrollment-progress lines in the retained window:
+this is missing evidence, not a successful save check. Historical archive
+rpmb-reenrollment.txt shows enrollment progress, changed template file lengths
+and failed matching, but no isolated save return code.

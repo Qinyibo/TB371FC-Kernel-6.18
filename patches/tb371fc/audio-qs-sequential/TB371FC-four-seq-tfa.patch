@@ -1,0 +1,131 @@
+--- a/tfa98xx.c
++++ b/tfa98xx.c
+@@ -76,6 +76,16 @@
+ module_param(tb371fc_probe_only, bool, 0400);
+ MODULE_PARM_DESC(tb371fc_probe_only, "On TB371FC restrict an enumeration probe to 0x34 and disable DSP/output");
+ 
++/* One physical device per module load, never benchmark all at once. */
++static uint audition_addr = 0x34;
++module_param(audition_addr, uint, 0400);
++MODULE_PARM_DESC(audition_addr, "TB371FC timed diagnostics: select one factory QS amp (0x34 through 0x37)");
++static bool tb371fc_selected(unsigned int address)
++{
++ return audition_addr >= 0x34 && audition_addr <= 0x37 &&
++        address == audition_addr;
++}
++
+ static bool tb371fc_audio_board(void)
+ {
+ 	return of_machine_is_compatible("lenovo,tb371fc") ||
+@@ -140,12 +150,18 @@
+ 	if (tb371fc_audio_board()) {
+ 		if (tb371fc_output_locked() || !READ_ONCE(tfa98xx->pstream))
+ 			return Tfa98xx_Error_Not_Supported;
+-		/* Never start an automatic/rewrite calibration in this test. */
+-		if (tfa_dev_mtp_get(tfa98xx->tfa, TFA_MTP_OTC) != 1 ||
+-		    tfa_dev_mtp_get(tfa98xx->tfa, TFA_MTP_EX) != 1 ||
+-		    tfa_dev_mtp_get(tfa98xx->tfa, TFA_MTP_RE25) <= 0) {
+-			dev_err(tfa98xx->dev, "TB371FC: audition refused; no confirmed factory calibration\n");
+-			return Tfa98xx_Error_Not_Supported;
++		/* Match the known-good check after BE startup; never write MTP. */
++		{
++			int otc = tfa_dev_mtp_get(tfa98xx->tfa, TFA_MTP_OTC);
++			int ex = tfa_dev_mtp_get(tfa98xx->tfa, TFA_MTP_EX);
++			int re25 = tfa_dev_mtp_get(tfa98xx->tfa, TFA_MTP_RE25);
++			if (otc != 1 || ex != 1 || re25 <= 0) {
++				dev_err(tfa98xx->dev, "TB371FC_SEQ: factory calibration refused (otc=%d ex=%d re25=%d)\n",
++					otc, ex, re25);
++				return Tfa98xx_Error_Not_Supported;
++			}
++			dev_info(tfa98xx->dev, "TB371FC_SEQ: CALIBRATION_OK otc=%d ex=%d re25=%d\n",
++				otc, ex, re25);
+ 		}
+ 	}
+ 
+@@ -166,7 +182,7 @@
+ 			vstep, delta_time);
+ 	}
+ 
+-	if ((err == tfa_error_ok) && (tfa98xx->set_mtp_cal)) {
++	if (!tb371fc_audio_board() && (err == tfa_error_ok) && (tfa98xx->set_mtp_cal)) {
+ 		enum tfa_error err_cal;
+ 		err_cal = tfa98xx_write_re25(tfa98xx->tfa, tfa98xx->cal_data);
+ 		if (err_cal != tfa_error_ok) {
+@@ -1308,7 +1324,17 @@
+ 	}
+ 
+ 	if (tb371fc_audio_board()) {
+-		dev_info(tfa98xx->dev, "TB371FC: QS valid; await supervised PCM before DSP start\n");
++		static const int qs_idx[] = {0, 3, 2, 1};
++
++		if (!tb371fc_selected(tfa98xx->i2c->addr) ||
++		    tfa98xx->tfa->dev_idx != qs_idx[tfa98xx->i2c->addr - 0x34]) {
++			tfa98xx->dsp_fw_state = TFA98XX_DSP_FW_FAIL;
++			dev_err(tfa98xx->dev, "TB371FC_SEQ: QS index mismatch idx=%d\n",
++				tfa98xx->tfa->dev_idx);
++			return;
++		}
++		dev_info(tfa98xx->dev, "TB371FC_SEQ: QS_INDEX_OK idx=%d\n",
++			 tfa98xx->tfa->dev_idx);
+ 		return;
+ 	}
+ 
+@@ -1352,7 +1378,7 @@
+ 	 * initial FS root cannot see that overlay. Do not generalize this
+ 	 * exception to active playback, other chips, or arbitrary paths.
+ 	 */
+-	if (tb371fc_audio_board() && tfa98xx->i2c->addr == 0x34 &&
++	if (tb371fc_audio_board() && tb371fc_selected(tfa98xx->i2c->addr) &&
+ 	    !strcmp(fw_name, "tfa98xx_QS.cnt")) {
+ 		bytes = kernel_read_file_from_path(TB371FC_QS_PATH, 0, &data,
+ 						  TB371FC_QS_SIZE, NULL,
+@@ -1504,8 +1530,18 @@
+ 				mutex_lock(&tfa98xx->dsp_lock);
+ 				ret = tfa_dev_set_state(tfa98xx->tfa,
+ 							  TFA_STATE_UNMUTE, 0);
+-				if (tb371fc_audio_board())
++				if (tb371fc_audio_board()) {
++					unsigned int st = 0, slot = 0;
++					int r1, r2;
++
++					r1 = regmap_read(tfa98xx->regmap, 0x10, &st);
++					r2 = regmap_read(tfa98xx->regmap, 0x23, &slot);
+ 					dev_info(tfa98xx->dev, "TB371FC_TRACE: UNMUTE returned %d\n", ret);
++					dev_info(tfa98xx->dev, "TB371FC_SEQ: clock read=%d raw=0x%04x clks=%u plls=%u noclk=%u amps=%u slot-read=%d sink=%u/%u\n",
++						 r1, st, (st >> 6) & 1, (st >> 1) & 1,
++						 (st >> 8) & 1, (st >> 12) & 1,
++						 r2, slot & 15, (slot >> 4) & 15);
++				}
+ 
+ 				/*
+ 				 * start monitor thread to check IC status bit
+@@ -1718,7 +1754,7 @@
+ 		int i, n = tfa_cnt_get_dev_nprof(tfa98xx->tfa);
+ 
+ 		if (tb371fc_output_locked() ||
+-		    tfa98xx->i2c->addr != 0x34 ||
++		    !tb371fc_selected(tfa98xx->i2c->addr) ||
+ 		    substream->stream != SNDRV_PCM_STREAM_PLAYBACK ||
+ 		    tfa98xx->dsp_fw_state != TFA98XX_DSP_FW_OK || rate != 48000 ||
+ 		    params_channels(params) != 4 ||
+@@ -2032,9 +2068,9 @@
+ 				     "explicit TB371FC speaker calibration required\n");
+ 
+ 	if (tb371fc_audio_board() &&
+-	    (i2c->addr != 0x34 || strcmp(fw_name, "tfa98xx_QS.cnt")))
++	    (!tb371fc_selected(i2c->addr) || strcmp(fw_name, "tfa98xx_QS.cnt")))
+ 		return dev_err_probe(&i2c->dev, -EPERM,
+-				     "TB371FC enumeration is limited to confirmed QS at 0x34\n");
++				     "TB371FC enumeration is limited to one explicitly selected QS amp\n");
+ 
+ 	pr_info("addr=0x%x\n", i2c->addr);
+ 
+@@ -2098,6 +2134,8 @@
+ 			ret);
+ 		return -EIO;
+ 	}
++	if (tb371fc_audio_board() && reg != 0x1a94)
++		return dev_err_probe(&i2c->dev, -ENODEV, "TB371FC: unexpected QS amp revision 0x%04x\n", reg);
+ 	switch (reg & 0xff) {
+ 	case 0x72: /* tfa9872 */
+ 		pr_info("TFA9872 detected\n");

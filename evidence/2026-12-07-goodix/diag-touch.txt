@@ -1,0 +1,18 @@
+wrap=0 offset=0
+4711
+01-08 21:23:58.858  4711  5476 I [GF_HAL][gf_hal_milan]: [irq_pre_process] irq_type=[GF_IRQ_FINGER_DOWN_MASK], irq_type=0x0002
+01-08 21:23:58.977  4711  5476 I [GF_HAL][gf_hal_milan]: [irq_pre_process] irq_type=[GF_IRQ_FINGER_UP_MASK], irq_type=0x0004
+01-08 21:23:59.719  4711  5476 I [GF_HAL][gf_hal_milan]: [irq_pre_process] irq_type=[GF_IRQ_FINGER_DOWN_MASK], irq_type=0x0002
+01-08 21:23:59.798  4711  5476 I [GF_HAL][gf_hal_milan]: [irq_image_enroll_or_authenticate] match fail and retry, fake_error_code=2000000.
+01-08 21:23:59.874  4711  5476 I [GF_HAL][gf_hal_common]: [gf_hal_common_authenticate_not_match]     image_quality=26
+01-08 21:23:59.874  4711  5476 I [GF_HAL][gf_hal_common]: [gf_hal_common_authenticate_not_match]        valid_area=38
+01-08 21:23:59.874  4711  5476 I [GF_HAL][gf_hal_common]: [gf_hal_common_authenticate_not_match]       match_score=0
+01-08 21:23:59.874  4711  5476 I [GF_HAL][gf_hal_common]: [gf_hal_common_authenticate_not_match] authenticate_time=0ms
+01-08 21:24:00.681  4711  5476 I [GF_HAL][gf_hal_milan]: [irq_pre_process] irq_type=[GF_IRQ_FINGER_UP_MASK], irq_type=0x0004
+01-08 21:24:11.175  4711  5476 I [GF_HAL][gf_hal_milan]: [irq_pre_process] irq_type=[GF_IRQ_FINGER_DOWN_MASK], irq_type=0x0002
+01-08 21:24:11.256  4711  5476 I [GF_HAL][gf_hal_milan]: [irq_image_enroll_or_authenticate] match fail and retry, fake_error_code=2000000.
+01-08 21:24:11.328  4711  5476 I [GF_HAL][gf_hal_common]: [gf_hal_common_authenticate_not_match]     image_quality=76
+01-08 21:24:11.328  4711  5476 I [GF_HAL][gf_hal_common]: [gf_hal_common_authenticate_not_match]        valid_area=44
+01-08 21:24:11.328  4711  5476 I [GF_HAL][gf_hal_common]: [gf_hal_common_authenticate_not_match]       match_score=0
+01-08 21:24:11.328  4711  5476 I [GF_HAL][gf_hal_common]: [gf_hal_common_authenticate_not_match] authenticate_time=0ms
+01-08 21:24:11.362  4711  5476 I [GF_HAL][gf_hal_milan]: [irq_pre_process] irq_type=[GF_IRQ_FINGER_UP_MASK], irq_type=0x0004

@@ -1,0 +1,31 @@
+/dts-v1/;
+/plugin/;
+/ {
+ fragment@0 {
+  target-path = "/soc@0/rsc@18200000";
+  __overlay__ {
+   regulators-tb371fc-focus {
+    compatible = "qcom,pm8150l-rpmh-regulators";
+    qcom,pmic-id = "c";
+    vdd-l7-l11-supply = <0xe1>;
+    af: ldo7 {
+     regulator-name = "tb371fc_rear_vaf";
+     regulator-min-microvolt = <2800000>;
+     regulator-max-microvolt = <2800000>;
+    };
+   };
+  };
+ };
+ fragment@1 {
+  target-path = "/soc@0/cci@ac4f000/i2c-bus@0";
+  __overlay__ {
+   #address-cells = <1>;
+   #size-cells = <0>;
+   focus@c {
+    compatible = "lenovo,tb371fc-gt9772";
+    reg = <0x0c>;
+    vaf-supply = <&af>;
+   };
+  };
+ };
+};

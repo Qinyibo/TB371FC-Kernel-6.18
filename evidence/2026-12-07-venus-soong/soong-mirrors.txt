@@ -1,0 +1,60 @@
+TB371FC device-01, 2026-12-07 CST
+Android 16 r1 public mirror sync.
+
+AOSP: https://mirrors.tuna.tsinghua.edu.cn/git/AOSP
+
+LineageOS: https://mirrors.tuna.tsinghua.edu.cn/git/lineageOS
+d50bb21e8b53058bf7594ff39ba0dde728af64c0 prebuilts/module_sdk/Bluetooth
+cbca8fcfc643ceca690a69c8a245db47dc21c940 prebuilts/module_sdk/Connectivity
+5c92123af5646d469fc53ef61994f5bca0306f66 prebuilts/bazel/linux-x86_64
+d4137c75efd41aea793e2516fdbe671224ee10be prebuilts/module_sdk/StatsD
+686b428d8a630aecfd8328389cd8e6ef304e6f72 external/rust/cxx
+63efc7830e71ccc328546118ba67e33a2efa3151 external/libgav1
+c83a76b084498d55f252f48b2e3786804cdf24b7 external/libhevc
+a97c2a1f0a796dc32bed80d3353c69c5fc07c750 external/libmpeg2
+c991cad10330f37e93d82926bd6dae7f4f6647f6 external/rust/android-crates-io
+82092580f1dafe88defd88f873016b585bbd9e52 external/libavc
+0dd66fcbc6f7456fd43d6bef4d2f670dfdc7b6d7 external/sonivox
+e9a0cce0c55a34b43677560a98c30a2e341606b1 external/vulkan-validation-layers
+68f58239bba93c71a39e4cd872bcbf5f69d971ec external/google-benchmark
+3b727b1baa7172cbfc22e9f52371a301b9cac79c external/gemmlowp
+b02be12795f49019bc2312316e6bffece143ed21 external/tensorflow
+15bdc8bcfba097ad88c1e4a4afd0d6260c1abc15 external/eigen
+ffcb4a4ab90fb400b12b0339de14031e19e4ad98 external/unicode
+84ba0eaa8ebac38238f5d85e2eb9450e0a6bccc0 external/one-true-awk
+808ecd09666ffe0ff5800f02af693abce56eb395 system/tools/mkbootimg
+3584420250d8375c82809f0c20782844bedd3629 system/timezone
+55338a3505719ca0fc5e417f6205c4e0c86be694 test/vts
+9705f94b4d727578335a79e957bf839f273664b6 test/vts-testcase/hal
+a4305fb793e7a96b3e1baf248b9717f68eedd238 external/swiftshader
+9b7eccf2d3a4fa7ea1fec0fbdad592de208213e0 prebuilts/jdk/jdk21
+7437caa3f7f28245d27ec5f4315e87ed076ce068 tools/tradefederation/core
+FAILED prebuilts/rust: Git clone stopped after the transfer stalled.
+d3cf8ecdfe20325e5d0815c9ef527b332b041d61 cts
+4b8e3002bddbe11bab4e240cfa13efe66a50d8d5 system/netd
+91956771bf12555254ec992483eaacda1a71d0ae external/zstd
+7c98f6d2a9b7da85671eb8fad3b0704c8d44a832 system/update_engine
+5cbee1431fcd7e0b0174e0bea22a11145f1cf592 system/vold
+4c18a9680d52c2cd5e35cfef2f548635a445fafe external/skia
+
+Compiler and SDK evidence:
+2d4dcbff7cb42f360f368bacf51cfe711fd1cb0f prebuilts/clang/host/linux-x86
+e3c9e749e38800e5efc6f727809a9b3e2b41713f20e18904ff2e500688064e4e  staging/prebuilts.clang.host.linux-x86-a16.tar.gz
+Android (13290119, +pgo, +bolt, +lto, +mlgo, based on r547379) clang version 20.0.0 (https://android.googlesource.com/toolchain/llvm-project b718bcaf8c198c82f3021447d943401e3ab5bd54)
+javac 21.0.4
+SDK commit 3b7daadc4e54d51439e5ae9b4dbd96cda8b6104e
+2870c282772ac87528297b500fee26e0f311b70ea2f5a459eadcdde199426522  staging/prebuilts.sdk-a16.tar.gz
+d26562d0a3213285901ca701ef1b63267305d720 external/okhttp
+cbda77c3f688c9fc8db93279e436f286da736de5d82bd9b76669ce0cf8cdc7c8  staging/external.okhttp-a16.tar.gz
+949378cfe7e820de084cbb8b78b04bf3e7c8db90 external/apache-harmony
+2e91c94fd5ab258230cb32d5805cdf2e7fca96deca3a9af9341328cbcc93f8a6  staging/external.apache-harmony-a16.tar.gz
+
+The full SDK diagnostic advanced through ART and stopped in unrelated Microdroid AVB build actions:
+internal error: panic in GenerateBuildActions for module "microdroid_gki-android15-6.6_kernel_signed_supports_uefi_boot" variant "android_arm64_armv8-a"
+internal error: panic in GenerateBuildActions for module "microdroid_gki-android15-6.6_kernel_signed" variant "android_arm64_armv8-a"
+Scope for the next diagnostic: PRODUCT_SOURCE_ROOT_DIRS += -packages/modules/Virtualization/. The target remains com.android.hardware.media.c2.v4l2.
+23:21 CST: the scoped diagnostic passed the Microdroid blocker and reported:
+error: cts/tests/tests/soundtrigger/Android.bp:20:1: module "CtsSoundTriggerInstrumentation" variant "android_common": cannot build with Error Prone, missing external/error_prone?
+23:23 CST: external/error_prone installed from the GitHub mirror at the Android 16 r1 tag.
+5008ab89c781fb395041c57a4c7f9e3740317190 external/error_prone
+edcf737c7517498a5137d7c645b6f746aba2589ace6ea6335b52f62ef76b618c  staging/external.error_prone-a16.tar.gz

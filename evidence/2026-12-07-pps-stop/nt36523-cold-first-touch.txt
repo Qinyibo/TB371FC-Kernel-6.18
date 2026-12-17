@@ -1,0 +1,25 @@
+2026-12-07 17:28–17:30 CST, device-01, candidate super e7477909c0ff
+Host observed a new boot ID after shutdown and power-on; owner booted unplugged and reattached the data cable during the Lenovo logo.
+Owner confirmed the first physical contact on the initial Android lock screen registered and PIN entry completed. No PIN, touch coordinates, or raw gesture trace retained in Git.
+
+First host sample:
+23.01 151.01
+227:       2405          0          0          0          0          0          0          0  msmgpio  68 Edge      NVT-ts-spi
+
+/dev/input/event3
+
+During direct live check at uptime 62.16 s:
+boot_completed=1; GPIO68/NVT-ts-spi IRQ 5421; mWakefulness=Awake; mLastWakeTime=0; mLastSleepTime=0. Input capture showed BTN_TOUCH transitions and SYN_REPORT.
+
+Final filtered snapshot:
+97.07 647.49
+1
+227:       5421          0          0          0          0          0          0          0  msmgpio  68 Edge      NVT-ts-spi
+  mWakefulness=Awake
+  mLastWakeTime=0 (97101 ms ago)
+  mLastSleepTime=0 (97101 ms ago)
+[    3.159992] [NVT-ts-spi] nvt_panel_resume_work 1872: panel_enabled: initializing/reloading touch firmware
+[    3.432359] [NVT-ts-spi] nvt_panel_resume_work 1894: panel_enabled: touch ready fw_ver=0x1A pid=0x6068 abs=18400x29440
+[   21.037648] [NVT-ts-spi] nvt_panel_disabling 1908: panel_disabling: suspending touch before display disable
+[   21.669383] [NVT-ts-spi] nvt_panel_resume_work 1872: panel_enabled: initializing/reloading touch firmware
+[   21.944283] [NVT-ts-spi] nvt_panel_resume_work 1894: panel_enabled: touch ready fw_ver=0x1A pid=0x6068 abs=18400x29440

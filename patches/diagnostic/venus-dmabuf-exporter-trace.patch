@@ -1,0 +1,17 @@
+From: Codex <<EMAIL>.github.com>
+Subject: [PATCH] media: report Venus DMA-BUF exporter
+
+Record the exporter name and DMA mapping attributes for Venus buffer imports.
+
+--- a/drivers/media/common/videobuf2/videobuf2-dma-contig.c
++++ b/drivers/media/common/videobuf2/videobuf2-dma-contig.c
+@@ -737,5 +737,8 @@ static int vb2_dc_map_dmabuf(void *mem_priv)
+ 	dev_info(buf->dev,
+ 		 "VB2_DMA domain dev=%s mask=%pad bus_limit=%#llx domain=%p iova_phys=%pa\n",
+ 		 dev_name(buf->db_attach->dev), &dma_mask,
+ 		 (unsigned long long)buf->dev->bus_dma_limit, domain, &phys);
++	dev_info(buf->dev, "VB2_DMA exporter=%s map_attrs=%#lx\n",
++		 buf->db_attach->dmabuf->exp_name,
++		 buf->db_attach->dma_map_attrs);
+ 	dev_info(buf->dev,
+ 		 "VB2_DMA map q=%u idx=%u inode=%llu iova=%pad contiguous=%lu required=%lu nents=%u dir=%d\n",

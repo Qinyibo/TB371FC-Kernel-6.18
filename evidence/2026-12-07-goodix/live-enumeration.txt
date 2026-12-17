@@ -1,0 +1,37 @@
+Current operation: null
+HAL_PID_BEFORE=1406
+enumerate_status=0
+HAL_PID_AFTER=1406
+ fingerprint@2.1-1406    [001] DBZff   273.377560: rc:  rc=0
+ fingerprint@2.1-1406    [001] DBZff   273.377578: count:  count=0
+wrap=0 offset=0
+"count":1
+HAL deaths since last reboot: 0
+Current operation: null
+Current operation: null
+set_active_group_status=0
+enumerate_status=0
+file_events:
+ fingerprint@2.1-1406    [001] DBZff   273.377560: rc:  rc=0
+ fingerprint@2.1-1406    [001] DBZff   273.377578: count:  count=0
+ fingerprint@2.1-1406    [006] DBZff   335.548098: group_rc:  rc=0
+ fingerprint@2.1-1406    [006] DBZff   337.588755: rc:  rc=0
+ fingerprint@2.1-1406    [006] DBZff   337.588766: count:  count=0
+wrap=0 offset=0
+"count":1
+HAL deaths since last reboot: 0
+Current operation: null
+HAL_PID_AFTER=1406
+01-08 21:00:59.518  4348  4348 I TB371FP_DIAG: reload_begin
+01-08 21:00:59.675  1406  1406 V FingerprintHal: fingerprint_set_active_group
+01-08 21:00:59.675  1406  1406 I [GF_HAL][gf_hal]: [gf_hal_set_active_group] group_id=0
+01-08 21:00:59.875  1406  1406 D [gf_ca_entry]: [gf_ca_invoke_command] gx_ta_send_modified_cmd_req success
+01-08 21:01:01.916  1406  1406 D [gf_ca_entry]: [gf_ca_invoke_command] gx_ta_send_modified_cmd_req success
+01-08 21:01:03.759  4373  4373 I TB371FP_DIAG: reload_end
+OPEN_CLOSE_CONTROL
+r	/data/vendor_de/0/fpdata/finger_0_0.so
+0	/data/vendor_de/0/fpdata/finger_0_0.so
+r	/data/vendor_de/0/fpdata/finger_0_0_bak.so
+0	/data/vendor_de/0/fpdata/finger_0_0_bak.so
+/data/vendor_de/0/fpdata/finger_0_0.so 111348 bytes
+/data/vendor_de/0/fpdata/finger_0_0_bak.so 111348 bytes

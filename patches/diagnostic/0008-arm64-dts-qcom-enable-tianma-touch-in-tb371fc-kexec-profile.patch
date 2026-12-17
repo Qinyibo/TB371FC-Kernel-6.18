@@ -1,0 +1,14 @@
+Subject: [PATCH] arm64: dts: qcom: enable the OEM Tianma touch profile
+
+diff --git a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-kexec-source.dts b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-kexec-source.dts
+--- a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-kexec-source.dts
++++ b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-kexec-source.dts
+@@ -24,3 +24,8 @@
+ #include "sm8250-lenovo-tb371fc-native-display.dtsi"
++#include "sm8250-lenovo-tb371fc-touch.dtsi"
++
++&touchscreen {
++	firmware-name = "novatek_ts_tm_fw_6.bin";
++};
+
+ &dispcc {

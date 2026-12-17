@@ -1,0 +1,114 @@
+1b5ce456b7bf8b2e780acebd7a76eb4cd1b9d3163224ccbf0a12f0638d985bdc  /apex/com.android.hardware.media.c2.v4l2/lib64/libv4l2_codec2_components.so
+PASS component=c2.v4l2.avc.decoder decoded_frames=166 eos=true
+PASS component=c2.v4l2.avc.decoder decoded_frames=164 eos=true
+PASS component=c2.v4l2.hevc.decoder decoded_frames=240 eos=true
+cc24b1ddddf02ce989b14f6925a2c5f8a1c3b66fcda35cf662c2a3dd818b90c9  /apex/com.android.hardware.media.c2.v4l2/lib64/libv4l2_codec2_components.so
+Service android.hardware.media.c2.IComponentStore/v4l2: found
+
+[camera-01]
+Compared 16 frames by PTS, source indices [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+Missing source indices through the last captured frame: []
+n:1 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:2 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:3 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:4 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:5 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:6 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:7 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:8 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:9 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:10 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:11 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:12 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:13 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:14 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:15 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:16 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:1 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:2 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:3 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:4 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:5 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:6 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:7 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:8 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:9 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:10 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:11 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:12 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:13 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:14 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:15 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:16 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+
+[camera-02]
+Compared 16 frames by PTS, source indices [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+Missing source indices through the last captured frame: []
+n:1 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:2 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:3 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:4 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:5 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:6 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:7 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:8 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:9 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:10 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:11 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:12 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:13 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:14 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:15 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:16 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:1 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:2 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:3 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:4 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:5 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:6 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:7 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:8 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:9 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:10 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:11 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:12 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:13 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:14 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:15 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:16 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+
+[hevc-2160p]
+Compared 16 frames by PTS, source indices [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+Missing source indices through the last captured frame: []
+n:1 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:2 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:3 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:4 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:5 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:6 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:7 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:8 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:9 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:10 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:11 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:12 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:13 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:14 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:15 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:16 mse_avg:0.00 mse_y:0.00 mse_u:0.00 mse_v:0.00 psnr_avg:inf psnr_y:inf psnr_u:inf psnr_v:inf
+n:1 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:2 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:3 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:4 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:5 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:6 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:7 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:8 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:9 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:10 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:11 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:12 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:13 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:14 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:15 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)
+n:16 Y:1.000000 U:1.000000 V:1.000000 All:1.000000 (inf)

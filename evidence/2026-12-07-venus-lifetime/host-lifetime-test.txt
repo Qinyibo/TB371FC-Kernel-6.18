@@ -1,0 +1,6 @@
+PASS flush returns references after both STREAMOFFs
+PASS failed OUTPUT STREAMOFF still stops CAPTURE and closes before notifying
+PASS failed CAPTURE STREAMOFF closes before signaling one error
+PASS failed STREAMON reports error without restarting polling
+PASS polling stop failure does not skip either queue
+PASS component stop releases decoder before reporting abandoned work

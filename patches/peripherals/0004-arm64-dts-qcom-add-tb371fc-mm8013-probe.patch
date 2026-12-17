@@ -1,0 +1,37 @@
+Subject: [PATCH] arm64: dts: qcom: add TB371FC fuel gauge probe variant
+
+Use the I2C3/0x55 MM8013 wiring from the same-model d157b927
+device tree. Keep the charger and USB Type-C policy out of this profile.
+
+diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
+--- a/arch/arm64/boot/dts/qcom/Makefile
++++ b/arch/arm64/boot/dts/qcom/Makefile
+@@ -287,6 +287,7 @@
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-lenovo-tb371fc-usb2-display-tianma-pcie.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-lenovo-tb371fc-usb2-keyboard.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-lenovo-tb371fc-usb2-sdcc2.dtb
++dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-lenovo-tb371fc-usb2-fuel-gauge.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-lenovo-tb371fc-usb2-display-tianma-pcie-bt.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-lenovo-tb371fc-usb2-display-tianma-touch.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-lenovo-tb371fc-usb2-display-boe.dtb
+diff --git a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-usb2-fuel-gauge.dts b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-usb2-fuel-gauge.dts
+new file mode 100644
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-usb2-fuel-gauge.dts
+@@ -0,0 +1,16 @@
++// SPDX-License-Identifier: BSD-3-Clause
++#include "sm8250-lenovo-tb371fc-usb2.dts"
++
++&gpi_dma0 {
++	status = "okay";
++};
++
++&i2c3 {
++	clock-frequency = <400000>;
++	status = "okay";
++
++	fuel-gauge@55 {
++		compatible = "mitsumi,mm8013";
++		reg = <0x55>;
++	};
++};

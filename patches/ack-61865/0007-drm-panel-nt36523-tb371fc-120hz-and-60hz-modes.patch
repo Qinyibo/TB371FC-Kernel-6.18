@@ -1,0 +1,41 @@
+Subject: [PATCH] drm/panel: novatek-nt36523: restore TB371FC stock 120Hz (VFP=26/VBP=182) and 60Hz VFP modes
+
+Stock TB371FC Tianma NT36532 DTBO (timing@0, 120Hz) and panel on-command
+register 0x3B (03 b8 1a 0a 0a 00 -> VBP+VSYNC=0xb8=184, VFP=0x1a=26) require:
+  vdisplay = 1840, vfp = 26, vsync_len = 2, vbp = 182
+  -> vsync_start = 1866, vsync_end = 1868, vtotal = 2050
+
+The earlier 120Hz timing had vsync_start=1916 / vsync_end=1918 (VBP=132,
+50 lines short of DDIC's 0x3B setting), causing display corruption at 120Hz
+while the test-123 60Hz mode (3916/3918/4100, VBP=182) remained clean.
+
+Fix mode[0] to exact stock 120Hz (1866/1868/2050) and keep stock 60Hz VFP
+(3916/3918/4100) as mode[1].
+
+--- a/drivers/gpu/drm/panel/panel-novatek-nt36523.c
++++ b/drivers/gpu/drm/panel/panel-novatek-nt36523.c
+@@ -1174,10 +1174,23 @@
+ 	.has_dcs_backlight = true,
+ };
+ 
+-/* Each DSI host drives half the width of the 120 Hz stock mode. */
++/* Each DSI host drives half the width of the 120 Hz / 60 Hz stock VFP modes. */
+ static const struct drm_display_mode tb371fc_modes[] = {
+ 	{
+ 		.clock = 858540,
++		.hdisplay = 2944,
++		.hsync_start = 3346,
++		.hsync_end = 3370,
++		.htotal = 3490,
++		.vdisplay = 1840,
++		.vsync_start = 1866,
++		.vsync_end = 1868,
++		.vtotal = 2050,
++		.width_mm = 274,
++		.height_mm = 171,
++	},
++	{
++		.clock = 858540,
+ 		.hdisplay = 2944,
+ 		.hsync_start = 3346,
+ 		.hsync_end = 3370,

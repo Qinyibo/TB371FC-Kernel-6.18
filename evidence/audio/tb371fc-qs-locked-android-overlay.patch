@@ -1,0 +1,106 @@
+--- a/sound/soc/codecs/tfa98xx-downstream/tfa98xx.c
++++ b/sound/soc/codecs/tfa98xx-downstream/tfa98xx.c
+@@ -23,6 +23,8 @@
+ #include <linux/delay.h>
+ #include <linux/device.h>
+ #include <linux/firmware.h>
++#include <linux/kernel_read_file.h>
++#include <linux/vmalloc.h>
+ #include "config.h"
+ #include "tfa98xx.h"
+ #include "tfa.h"
+@@ -1192,36 +1194,34 @@
+ }
+ 
+ /* Firmware management */
+-static void tfa98xx_container_loaded(const struct firmware *cont, void *context)
++static void tfa98xx_container_load_bytes(const u8 *data, size_t size,
++					 struct tfa98xx *tfa98xx)
+ {
+ 	TfaContainer_t *container;
+-	struct tfa98xx *tfa98xx = context;
+ 	enum tfa_error tfa_err;
+ 	int container_size;
+ 	int ret;
+ 
+ 	tfa98xx->dsp_fw_state = TFA98XX_DSP_FW_FAIL;
+ 
+-	if (!cont) {
++	if (!data) {
+ 		pr_err("Failed to read %s\n", fw_name);
+ 		return;
+ 	}
+ 
+-	/* pr_debug("loaded %s - size: %zu\n", fw_name, cont->size); */
++	/* pr_debug("loaded %s - size: %zu\n", fw_name, size); */
+ 
+ 	mutex_lock(&tfa98xx_mutex);
+ 	if (tfa98xx_container == NULL) {
+-		container = kzalloc(cont->size, GFP_KERNEL);
++		container = kzalloc(size, GFP_KERNEL);
+ 		if (container == NULL) {
+ 			mutex_unlock(&tfa98xx_mutex);
+-			release_firmware(cont);
+ 			pr_err("Error allocating memory\n");
+ 			return;
+ 		}
+ 
+-		container_size = cont->size;
+-		memcpy(container, cont->data, container_size);
+-		release_firmware(cont);
++		container_size = size;
++		memcpy(container, data, container_size);
+ 
+ 		/* pr_debug("%.2s%.2s\n", container->version, container->subversion); */
+ 		/* pr_debug("%.8s\n", container->customer); */
+@@ -1243,7 +1243,6 @@
+ 	} else {
+ 		/* pr_debug("container file already loaded...\n"); */
+ 		container = tfa98xx_container;
+-		release_firmware(cont);
+ 	}
+ 	mutex_unlock(&tfa98xx_mutex);
+ 
+@@ -1309,8 +1308,42 @@
+ 	tfa98xx_interrupt_enable(tfa98xx, true);
+ }
+ 
++static void tfa98xx_container_loaded(const struct firmware *fw, void *ctx)
++{
++	tfa98xx_container_load_bytes(fw ? fw->data : NULL,
++				     fw ? fw->size : 0, ctx);
++	release_firmware(fw);
++}
++
++#define TB371FC_QS_PATH "/vendor/firmware/tfa98xx_QS.cnt"
++#define TB371FC_QS_SIZE 26245
++
+ static int tfa98xx_load_container(struct tfa98xx *tfa98xx)
+ {
++	void *data = NULL;
++	ssize_t bytes;
++
++	/*
++	 * This one-device, locked diagnostic is attached synchronously from
++	 * Android after /vendor is mounted; the normal firmware worker's
++	 * initial FS root cannot see that overlay. Do not generalize this
++	 * exception to active playback, other chips, or arbitrary paths.
++	 */
++	if (tb371fc_output_locked() && tfa98xx->i2c->addr == 0x34 &&
++	    !strcmp(fw_name, "tfa98xx_QS.cnt")) {
++		bytes = kernel_read_file_from_path(TB371FC_QS_PATH, 0, &data,
++						  TB371FC_QS_SIZE, NULL,
++						  READING_FIRMWARE);
++		if (bytes != TB371FC_QS_SIZE) {
++			vfree(data);
++			return dev_err_probe(tfa98xx->dev, bytes < 0 ? bytes : -EBADMSG,
++					     "TB371FC: verified QS path read returned %zd\n", bytes);
++		}
++		tfa98xx_container_load_bytes(data, bytes, tfa98xx);
++		vfree(data);
++		return tfa98xx->dsp_fw_state == TFA98XX_DSP_FW_OK ? 0 : -EBADMSG;
++	}
++
+ 	tfa98xx->dsp_fw_state = TFA98XX_DSP_FW_PENDING;
+ 
+ 	return request_firmware_nowait(THIS_MODULE, FW_ACTION_HOTPLUG, fw_name,

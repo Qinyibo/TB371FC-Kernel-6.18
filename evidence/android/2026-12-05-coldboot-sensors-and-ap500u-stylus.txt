@@ -1,0 +1,54 @@
+# Device: device01 (Lenovo TB371FC / SM8250, slot A, unlocked: yes)
+# Date: 2026-12-05 19:29-19:39 CST (UTC+8)
+# Kernel: 6.18.65-tb371fc-android16-firststage+ #7 SMP PREEMPT Sat Dec  5 11:07:46 CST 2026 aarch64
+# boot_a.img SHA-256: 1ea7cb1d826e61d2edf95f919e4c4f7cf80d747352183f8186d18564a8954d55 (61,919,232 B)
+# vendor-ufs.raw SHA-256: 66685e0c9ecf09ad72dc59b821451d47bae14fe825b36d7b0470aed6a5b03165 (502,407,168 B)
+
+=== COLD-BOOT PERSIST + DAEMONS + REMOTEPROCS (ZERO MANUAL COMMANDS) ===
+/dev/block/sda2 on /mnt/vendor/persist type ext4 (rw,seclabel,nosuid,nodev,noatime)
+hexagonrpcd -f /dev/fastrpc-sdsp -d sdsp -s -R /vendor/etc/hexagonrpcd-root (running)
+pd-mapper (running)
+remoteproc0: name=slpi state=running
+remoteproc1: name=adsp state=running
+
+=== COLD-BOOT ADSP APRBUS (ZERO MANUAL COMMANDS) ===
+aprsvc:service:4:3 -> qcom-q6core
+aprsvc:service:4:4 -> qcom-q6afe
+aprsvc:service:4:7 -> qcom-q6asm
+aprsvc:service:4:8 -> qcom-q6adm
+
+=== COLD-BOOT HARDWARE SENSOR READINGS (ZERO MANUAL COMMANDS) ===
+accel: 6.08, 1.42, 8.06       (m/s^2, tablet propped on magnetic keyboard stand)
+gyro:  0.12, -0.00, 0.13      (rad/s)
+als:   20.24, 6634.26, 0.98, 1.01, 0.90, 0.98  (lux / CCT)
+
+=== COLD-BOOT AP500U ACTIVE STYLUS (NVTCapacitivePen) ===
+[    3.019757] [NVT-ts-spi] nvt_parse_dt 721: novatek,pen-support=1
+[    3.019766] [NVT-ts-spi] nvt_parse_dt 729: novatek,stylus-resol-double=1
+[    3.039689] input: NVTCapacitivePen as /devices/virtual/input/input4
+[    3.291545] [NVT-ts-spi] disable_pen_input_device 1276: pen charge state is DISABLE, ENABLE pen input device
+
+=== GETEVENT -lp /dev/input/event4 (NVTCapacitivePen) ===
+add device 1: /dev/input/event4
+  name:     "NVTCapacitivePen"
+  events:
+    KEY (0001): BTN_DIGI  BTN_TOUCH  BTN_STYLUS  BTN_STYLUS2
+    ABS (0003): ABS_X        : min 0, max 18400, resolution 124
+                ABS_Y        : min 0, max 29440, resolution 124
+                ABS_PRESSURE : min 0, max 4095
+                ABS_DISTANCE : min 0, max 1
+                ABS_TILT_X   : min -60, max 60
+                ABS_TILT_Y   : min -60, max 60
+  input props:
+    INPUT_PROP_DIRECT
+
+=== ANDROID INPUTREADER (dumpsys input) ===
+1: NVTCapacitivePen
+  Classes: KEYBOARD | TOUCH
+  Path: /dev/input/event4
+  Enabled: true
+  Location: input/pen
+Device 7: NVTCapacitivePen (EventHub Devices: [ 1 ])
+5: hid-over-i2c 17EF:6175 Touchpad (Enabled: true)
+6: hid-over-i2c 17EF:6175 Keyboard (Enabled: true)
+8: hid-over-i2c 17EF:6175 Consumer Control (Enabled: true)

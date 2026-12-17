@@ -1,0 +1,65 @@
+/dts-v1/;
+/plugin/;
+/ {
+ fragment@0 {
+  target-path = "/soc@0/rsc@18200000";
+  __overlay__ {
+   regulators-tb371fc-front {
+    compatible = "qcom,pm8150l-rpmh-regulators";
+    qcom,pmic-id = "c";
+    vdd-l2-l3-supply = <0xe0>;
+    vdd-l4-l5-l6-supply = <0xe1>;
+    dv: ldo2 {
+     regulator-name = "tb371fc_front_dig";
+     regulator-min-microvolt = <1104000>;
+     regulator-max-microvolt = <1104000>;
+    };
+    av: ldo4 {
+     regulator-name = "tb371fc_front_ana";
+     regulator-min-microvolt = <2800000>;
+     regulator-max-microvolt = <2800000>;
+    };
+   };
+  };
+ };
+ fragment@1 {
+  target-path = "/soc@0/pinctrl@f100000";
+  __overlay__ {
+   fp: tb371fc-front-id-state {
+    reset-pins {
+     pins = "gpio92";
+     function = "gpio";
+     drive-strength = <2>;
+     bias-pull-down;
+    };
+    mclk-pins {
+     pins = "gpio95";
+     function = "cam_mclk";
+     drive-strength = <16>;
+     bias-disable;
+    };
+   };
+  };
+ };
+ fragment@2 {
+  target-path = "/soc@0/cci@ac50000/i2c-bus@0";
+  __overlay__ {
+   #address-cells = <1>;
+   #size-cells = <0>;
+   camera@20 {
+    compatible = "lenovo,tb371fc-hi1339-id";
+    reg = <0x20>;
+    lenovo,id-only;
+    clocks = <0xc0 0x4b>;
+    assigned-clocks = <0xc0 0x4b>;
+    assigned-clock-rates = <24000000>;
+    reset-gpios = <0x4a 92 1>;
+    pinctrl-names = "default";
+    pinctrl-0 = <&fp>;
+    vddio-supply = <0x117>;
+    vdda-supply = <&av>;
+    vddd-supply = <&dv>;
+   };
+  };
+ };
+};

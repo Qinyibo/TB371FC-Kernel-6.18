@@ -1,0 +1,77 @@
+diff --git a/sound/soc/qcom/qdsp6/q6afe.h b/sound/soc/qcom/qdsp6/q6afe.h
+--- a/sound/soc/qcom/qdsp6/q6afe.h
++++ b/sound/soc/qcom/qdsp6/q6afe.h
+@@ -258,6 +258,8 @@
+ 			  struct q6afe_slim_cfg *cfg);
+ int q6afe_i2s_port_prepare(struct q6afe_port *port, struct q6afe_i2s_cfg *cfg);
+ void q6afe_tdm_port_prepare(struct q6afe_port *port, struct q6afe_tdm_cfg *cfg);
++void q6afe_tdm_port_prepare_ctrl(struct q6afe_port *port, struct q6afe_tdm_cfg *cfg,
++				  u16 data_out, u16 invert_sync, u16 data_delay);
+ void q6afe_cdc_dma_port_prepare(struct q6afe_port *port,
+ 				struct q6afe_cdc_dma_cfg *cfg);
+ 
+diff --git a/sound/soc/qcom/qdsp6/q6afe.c b/sound/soc/qcom/qdsp6/q6afe.c
+--- a/sound/soc/qcom/qdsp6/q6afe.c
++++ b/sound/soc/qcom/qdsp6/q6afe.c
+@@ -1357,8 +1357,8 @@
+  * @cfg: TDM configuration for the afe port
+  *
+  */
+-void q6afe_tdm_port_prepare(struct q6afe_port *port,
+-			     struct q6afe_tdm_cfg *cfg)
++void q6afe_tdm_port_prepare_ctrl(struct q6afe_port *port, struct q6afe_tdm_cfg *cfg,
++				  u16 data_out, u16 invert_sync, u16 data_delay)
+ {
+ 	union afe_port_config *pcfg = &port->port_cfg;
+ 
+@@ -1370,7 +1370,9 @@
+ 	pcfg->tdm_cfg.sync_mode = cfg->sync_mode;
+ 	pcfg->tdm_cfg.sync_src = cfg->sync_src;
+ 	pcfg->tdm_cfg.nslots_per_frame = cfg->nslots_per_frame;
+-
++	pcfg->tdm_cfg.ctrl_data_out_enable = data_out;
++	pcfg->tdm_cfg.ctrl_invert_sync_pulse = invert_sync;
++	pcfg->tdm_cfg.ctrl_sync_data_delay = data_delay;
+ 	pcfg->tdm_cfg.slot_width = cfg->slot_width;
+ 	pcfg->tdm_cfg.slot_mask = cfg->slot_mask;
+ 	port->scfg = kzalloc(sizeof(*port->scfg), GFP_KERNEL);
+@@ -1383,6 +1385,12 @@
+ 	port->scfg->data_align_type = cfg->data_align_type;
+ 	memcpy(port->scfg->ch_mapping, cfg->ch_mapping,
+ 			sizeof(u16) * AFE_PORT_MAX_AUDIO_CHAN_CNT);
++}
++EXPORT_SYMBOL_GPL(q6afe_tdm_port_prepare_ctrl);
++
++void q6afe_tdm_port_prepare(struct q6afe_port *port, struct q6afe_tdm_cfg *cfg)
++{
++	q6afe_tdm_port_prepare_ctrl(port, cfg, 0, 0, 0);
+ }
+ EXPORT_SYMBOL_GPL(q6afe_tdm_port_prepare);
+ 
+diff --git a/sound/soc/qcom/qdsp6/q6afe-dai.c b/sound/soc/qcom/qdsp6/q6afe-dai.c
+--- a/sound/soc/qcom/qdsp6/q6afe-dai.c
++++ b/sound/soc/qcom/qdsp6/q6afe-dai.c
+@@ -419,10 +419,19 @@
+ 			return rc;
+ 		}
+ 		break;
+-	case PRIMARY_TDM_RX_0 ... QUINARY_TDM_TX_7:
+-		q6afe_tdm_port_prepare(dai_data->port[dai->id],
+-					&dai_data->port_config[dai->id].tdm);
+-		break;
++	case PRIMARY_TDM_RX_0 ... QUINARY_TDM_TX_7: {
++		const struct q6afe_dai_priv_data *priv = &dai_data->priv[dai->id];
++
++		if (priv->data_out_enable > U16_MAX || priv->invert_sync > U16_MAX ||
++		    priv->data_delay > U16_MAX)
++			return -EINVAL;
++
++		q6afe_tdm_port_prepare_ctrl(dai_data->port[dai->id],
++					   &dai_data->port_config[dai->id].tdm,
++					   priv->data_out_enable, priv->invert_sync,
++					   priv->data_delay);
++		break;
++	}
+ 	case WSA_CODEC_DMA_RX_0 ... RX_CODEC_DMA_RX_7:
+ 		q6afe_cdc_dma_port_prepare(dai_data->port[dai->id],
+ 					   &dai_data->port_config[dai->id].dma_cfg);

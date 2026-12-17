@@ -1,0 +1,59 @@
+2026-12-07 CST; live TB371FC Goodix TA firmware files, read-only.
+These are executable firmware-file hashes recorded on the device, not fingerprints or credentials.
+slot=_a
+firmware_source=active_slot_modem
+firmware_mount=read_only
+firmware_filesystem=vfat
+firmware_directory=/vendor/firmware_mnt/image
+goodixfp.mdt 7464 ca643ae67a4ef486ef2d7138a8cc27a7d63621c5d6b646b252ef53aaa39162b6
+goodixfp.b00 512 af48f6fdb056261d0b888e9540a91c177d50dae1c42ee0751deb7492da752961
+goodixfp.b01 6952 27c5d7523446605d9a1318879de05194aee9eaee59246d84ef2fcbb1049e5927
+goodixfp.b02 4372072 355418eedc2b28769f469cdc45720e085da5ca3512147c1ed425d7247db67c7a
+goodixfp.b03 190 0398b1ac190360db2bc54f1d969a6f462a03f7fb3f35d6d576ce8e60588c7f06
+goodixfp.b04 3114068 e921274f0ba87b3668e9aa5b71c7778ae9aa4942ac84d9ed2055bfb99350ff00
+goodixfp.b05 1240 8aed79d5c12c4172b500ba27564821ed3c9799589926c4a2e5d090f9e01a9c97
+goodixfp.b06 336 7d854251ed52687057edf8719168b82a56f8c9174969a8e5a3358423113bc8f4
+goodixfp.b07 152432 5c64865f977fb130ae7f474aacd6c83df88beabf6443a16931145ae7ab427c9f
+files_found=9 path=/vendor/firmware_mnt/image
+files_found=0 path=/vendor/firmware
+files_found=0 path=/odm/firmware
+
+Structural comparison against the mounted MDT header; this checks file lengths, not signatures:
+elf_class=64
+program_header_count=8
+goodixfp.b00 header_declared=512 mounted=512 relation=same
+goodixfp.b01 header_declared=6952 mounted=6952 relation=same
+goodixfp.b02 header_declared=4372072 mounted=4372072 relation=same
+goodixfp.b03 header_declared=190 mounted=190 relation=same
+goodixfp.b04 header_declared=3114068 mounted=3114068 relation=same
+goodixfp.b05 header_declared=1240 mounted=1240 relation=same
+goodixfp.b06 header_declared=336 mounted=336 relation=same
+goodixfp.b07 header_declared=152432 mounted=152432 relation=same
+segments_not_in_header=0
+segment_size_disagreements=0
+
+Embedded program digest cross-check (read into memory only):
+combined_mdt_equals_b00_plus_b01=true
+b00 sha384_in_b01_count=1
+b02 sha384_in_b01_count=1
+b03 sha384_in_b01_count=1
+b04 sha384_in_b01_count=1
+b05 sha384_in_b01_count=1
+b06 sha384_in_b01_count=1
+b07 sha384_in_b01_count=1
+digest_entries_in_segment_order=true
+program_segments_with_embedded_sha384=7
+
+The complete header equals the header segment plus the metadata segment.
+All seven independently hashable files match their embedded SHA-384 digest
+entries in order. The metadata segment contains those entries and is not
+compared against itself. This establishes internal byte consistency, not
+signature-chain verification against a trusted root or stock archive identity.
+
+Known same-label mirror candidate (third-party mirror, not an OEM checksum):
+https://mirrors.lolinet.com/firmware/lenowow/2023/Xiaoxin_Pad_Pro_12.7_2023/TB371FC/
+The range-read archive index identifies ZUI 16.0.474 and lists NON-HLOS.bin
+(87142400 bytes). A capped range extraction produced that length but the
+archiver returned a decompression error, so the extracted bytes were not
+accepted as an independently verified reference. A retry was stopped after
+the transfer stalled. No full archive was downloaded, no firmware installed.

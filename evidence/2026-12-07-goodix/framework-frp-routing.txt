@@ -1,0 +1,40 @@
+2026-12-07 CST, device-01, USB ADB read-only, workspace HEAD eee074b
+Snapshot of paths, metadata, and aggregate service log counts. No partition content read.
+framework_frp_property=/dev/block/bootdevice/by-name/frp
+framework_frp_resolved=/dev/block/loop48
+/dev/block/bootdevice/by-name/frp -> /dev/block/loop48
+  mode=660 owner=1000:1000
+/dev/block/by-name/frp -> /dev/block/sda5
+  mode=600 owner=0:0
+/dev/block/platform/soc@0/1d84000.ufshc/by-name/frp -> /dev/block/sda5
+  mode=600 owner=0:0
+qseecomd_process=present
+fingerprint_queue=busy
+persistdata_service=published
+qsee_reg_log_events=10
+qsee_unique_listener_ids=10
+qsee_send_fail_log_events=0
+shared_hmac_success_log_events=1
+
+Repeat using collect-boot-baseline.sh plus firmware provenance:
+hardware=tb371fc
+slot=_a
+kernel=6.18.65-tb371fc-android16-firststage+
+selinux=Permissive
+boot_completed=1
+qsee_listeners=true
+gatekeeper=running
+fingerprint_hal=running
+bootdevice_link=/dev/block/tb371fc-ufshc
+framework_frp_property=/dev/block/bootdevice/by-name/frp
+framework_frp=/dev/block/loop48
+active_frp=/dev/block/loop48
+direct_ufs_frp=/dev/block/sda5
+active_ssd=/dev/block/sda1
+direct_ufs_ssd=/dev/block/sda1
+framework_enrolled_first_entry=1
+hal_deaths=0
+fingerprint_queue=busy
+28f75af7a91ee8031cb1166a17b0529ffb521bf68c6351bc17a5c25a7ad2a5d8  /vendor/lib64/libgf_hal.so
+355418eedc2b28769f469cdc45720e085da5ca3512147c1ed425d7247db67c7a  /vendor/firmware_mnt/image/goodixfp.b02
+firmware_mount=ro

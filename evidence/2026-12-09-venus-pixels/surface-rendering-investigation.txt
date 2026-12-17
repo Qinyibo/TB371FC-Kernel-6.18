@@ -1,0 +1,29 @@
+TB371FC Surface rendering investigation
+Date: 2026-12-09 Beijing time
+Device: TB371FC device-01, Android 16, ACK 6.18.65 #15, slot A
+Runtime Codec2 component SHA-256 during diagnostic: 79f44307ba1293a3027c9005f4e2b0ddae275bd28117f7e205a221e80851257e
+Persistent vendor Codec2 component SHA-256 after cleanup: 1b5ce456b7bf8b2e780acebd7a76eb4cd1b9d3163224ccbf0a12f0638d985bdc
+
+## Source file verification
+
+The original source MP4 files were decoded on the Mac with FFmpeg software decoding. Each source SHA-256 matches the corresponding device copy. Every decoded frame was compared with its original 36-frame reference sequence repeated eight times. This excludes a source-image corruption in the two MP4s.
+
+## Surface capture experiment
+
+Built a temporary Codec2 component from the persisted compressed-input synchronization source. At CAPTURE DQBUF, before delivering a VideoFrame to the client, the diagnostic mapped the actual gralloc DMA-BUF and hashed every visible Y, U, and V pixel. It also recorded V4L2 format dimensions, stride, allocation size, gralloc strides, offsets, plane sizes, fourcc and modifier. The library was bind-mounted only for the diagnostic session. The original vendor library was restored in a shell trap after VLC stopped.
+
+For 1080p AVC in VLC, 214 output callbacks were read and every frame hash matched the reference frame selected by its bitstream timestamp. For 1080p HEVC, 225 output callbacks were read and every hash matched the timestamp-selected reference. For the unmodified 1080p AVC control clip, 216 callbacks were read and 215 matched its full-file software-decoded reference. The unmatched control hash was tag 228, beyond its 240-frame reference duration at that run's offset. These diagnostic playbacks fell behind real time because reading and hashing every full-resolution frame adds substantial overhead. Their callback counts are not normal-playback drop measurements.
+
+The affected AVC and HEVC screenshots still showed horizontal corruption after playback had progressed beyond the 3-second screenshot point. The unmodified AVC control screenshot remained clear. The normal-rate earlier VLC screenshots in retest-vlc also reproduce the two affected clips. This shows that pixel corruption occurs after the decoded bytes observed at CAPTURE DQBUF, in the graphics import/composition/display path used by the SurfaceView. It does not yet distinguish CrOS gralloc metadata import, Mesa/Freedreno sampling, fence/cache handoff, or scanout.
+
+The affected streams reported V4L2 CAPTURE NV12 1920x1088, pitch 1920, allocation size 3133440. Gralloc metadata reported two pixel planes, strides 1920/1920, Y offset 0, UV offset 2088960, plane sizes 2088960/1056768, DRM fourcc NV12 and linear modifier 0. The exported pixel buffer was 3145728 bytes. The same V4L2/gralloc geometry was logged for the control stream. VLC reported BT.709 dataspace for AVC and HEVC.
+
+Disabling HWC overlays did not remove the visible corruption in the earlier A/B. The captured SurfaceFlinger composition for both modes used CLIENT composition for VLC's SurfaceView, so this A/B did not isolate the YUV graphics import from client composition.
+
+## Cleanup
+
+The temporary diagnostic library was removed from the APEX bind mount. /apex/com.android.hardware.media.c2.v4l2/lib64/libv4l2_codec2_components.so again hashes to the persisted library hash above. vendor.tb371fc_c2_v4l2 is running. No partition was flashed. No Git commands were run.
+
+## Remaining work
+
+Capture and compare EGL sampling of the actual decoded native buffer against the DMA-BUF CPU hash, including the exact gralloc plane handles and import metadata. Then make a single-variable graphics-path change and verify the affected VLC and Gallery screenshots at normal playback speed. Quantify dropped frames separately during normal playback and seeking. Keep the overall playback/rendering result PARTIAL until that A/B passes.

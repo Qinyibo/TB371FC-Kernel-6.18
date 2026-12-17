@@ -1,0 +1,62 @@
+2026-12-07 CST; TB371FC, offline vendor reference versus running device-01.
+Reference: retained vendor_a.img from the local C17 project baseline; this image
+self-identifies as a Lenovo TB371FC PRC ZUI 16.0.474 vendor image. SHA-256
+60e4060dac130e5d956fb22c5c88e0a47cbbfaa7fc4b67ef40fee1b6bbf4e56f
+matches its project manifest. This is not a successful stock-runtime capture.
+Read only these program hashes and init definitions. No firmware uploaded.
+==== vendor baseline ====
+ro.vendor.build.version.incremental=TB371FC_CN_OPEN_USER_Q00028.1_U_ZUI_16.0.474_ST_241129
+ro.vendor.build.fingerprint=Lenovo/TB371FC_PRC/TB371FC:14/UKQ1.231222.001/ZUI_16.0.474_241129_PRC:user/release-keys
+==== stock-vendor init entries ====
+
+etc/init/android.hardware.biometrics.fingerprint@2.1-service.rc
+service vendor.fps_hal /vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-service
+    # "class hal" causes a race condition on some devices due to files created
+    # in /data. As a workaround, postpone startup until later in boot once
+    # /data is mounted.
+    class late_start
+    user system
+    group system input uhid
+    #writepid /dev/cpuset/system-background/tasks
+
+etc/init/qseecomd.rc
+# Copyright (c) 2019 Qualcomm Technologies, Inc.
+# All Rights Reserved.
+# Confidential and Proprietary - Qualcomm Technologies, Inc.
+
+on init
+    wait /dev/qseecom
+    start vendor.qseecomd
+
+service vendor.qseecomd /vendor/bin/qseecomd
+    class core
+    user root
+    group root
+==== program SHA-256 comparison ====
+lib64/libgf_hal.so same stock=28f75af7a91ee8031cb1166a17b0529ffb521bf68c6351bc17a5c25a7ad2a5d8 live=28f75af7a91ee8031cb1166a17b0529ffb521bf68c6351bc17a5c25a7ad2a5d8
+lib64/libgf_ca.so same stock=8bfe6cc8c714d6ae01dc7a8340ba8366c23840a95b106814442af1e8f94c0461 live=8bfe6cc8c714d6ae01dc7a8340ba8366c23840a95b106814442af1e8f94c0461
+lib64/libgoodixhwfingerprint.so same stock=9f0d632107014879946e2e55df3a16cf58eefdff1c80247debba16efd394b386 live=9f0d632107014879946e2e55df3a16cf58eefdff1c80247debba16efd394b386
+lib64/libQSEEComAPI.so same stock=9eb8f64786212d93fb213732f5309e7190605e4858b357270a1c06aa3a7b0a6f live=9eb8f64786212d93fb213732f5309e7190605e4858b357270a1c06aa3a7b0a6f
+lib64/librpmb.so same stock=55067bc7775b61d2b7a36e7149d19563b0904e51b867933bc78f42daf87ea5ea live=55067bc7775b61d2b7a36e7149d19563b0904e51b867933bc78f42daf87ea5ea
+bin/qseecomd same stock=4d00ea20d90e5d499b2eb0508a99ac8287e0baeb981bdc668cbb003655e195c1 live=4d00ea20d90e5d499b2eb0508a99ac8287e0baeb981bdc668cbb003655e195c1
+bin/hw/android.hardware.biometrics.fingerprint@2.1-service same stock=dde1dab5bc1d4197b7d37309d220bcbfecf3d075961cab6a127fdbbff3bcec5c live=dde1dab5bc1d4197b7d37309d220bcbfecf3d075961cab6a127fdbbff3bcec5c
+==== current qseecomd launch scope ====
+init_stock_service_state=
+init_port_service_state=
+parent_is_init=yes
+qsee_uid_present=1000:1000
+qsee_gid_present=1000:1000
+supplementary_group_count=14
+effective_caps_nonzero=yes
+
+Static qseecomd review: the identical daemon contains the startup calls
+setgid(1000), setuid(1000), then capability setup. Runtime UID/GID of 1000 on the
+port is consistent with privilege dropping; stock runtime effective groups and
+capabilities were not measured. The credential check is not a reason to elevate
+permissions or switch the daemon to permanent root.
+Stock ZUI ueventd declares /dev/qseecom 0660 system:drmrpc; the live node was
+0660 1000:1026. Live image lacks /vendor/etc/init/qseecomd.rc and defines the
+port's post-fs-data early and boot_completed fallback services instead. The
+vendor fingerprint service still declares system/input/uhid and late_start but
+is explicitly disabled until the port starts it. Exact stock and port cold-boot
+event ordering was not recorded here.

@@ -1,0 +1,87 @@
+TB371FC / device-01 / A slot / Beijing date 2026-12-08
+Android log timestamps use the tablet clock and show January 8.
+IOVA fault before DMA-heap override
+[  384.895272] qcom-venus aa00000.video-codec: VB2_DMA exporter=tb371fc_qseecom_compat map_attrs=0x0
+[  384.895440] qcom-venus aa00000.video-codec: VENUS_DMA submit q=10 idx=0 kind=1 iova=0x00000000fe800000 alloc=1048576 filled=28 offset=0
+[  384.895576] arm-smmu 15000000.iommu: Unhandled context fault: fsr=0x402, iova=0xfe800000, fsynr=0x770002, cbfrsynra=0x2100, cb=8
+
+First boot on the candidate: AVC with separate SPS/PPS and independent HEVC run
+Default decoder for video/avc: c2.v4l2.avc.decoder
+java.lang.IllegalStateException: Unexpected EOS, frames=59
+Default decoder for video/hevc: c2.v4l2.hevc.decoder
+PASS component=c2.v4l2.hevc.decoder decoded_frames=300 eos=true
+
+AVC with SPS/PPS and first access unit combined
+Default decoder for video/avc: c2.v4l2.avc.decoder
+PASS component=c2.v4l2.avc.decoder decoded_frames=60 eos=true
+
+Intermittent stream start failure during warm testing
+Default decoder for video/avc: c2.v4l2.avc.decoder
+android.media.MediaCodec$CodecException:
+	at android.media.MediaCodec.native_start(Native Method)
+
+AVC -> HEVC -> AVC, default decoder and Venus interrupts
+281:       2360          0          0          0          0          0          0          0    GICv3 206 Level     venus
+Default decoder for video/avc: c2.v4l2.avc.decoder
+PASS component=c2.v4l2.avc.decoder decoded_frames=60 eos=true
+281:       2473          0          0          0          0          0          0          0    GICv3 206 Level     venus
+Default decoder for video/hevc: c2.v4l2.hevc.decoder
+PASS component=c2.v4l2.hevc.decoder decoded_frames=300 eos=true
+281:       3360          0          0          0          0          0          0          0    GICv3 206 Level     venus
+Default decoder for video/avc: c2.v4l2.avc.decoder
+PASS component=c2.v4l2.avc.decoder decoded_frames=60 eos=true
+281:       3476          0          0          0          0          0          0          0    GICv3 206 Level     venus
+
+Bootloader checks and same-slot recovery
+product: spinel
+current-slot: a
+unlocked: yes
+slot-retry-count:a: 0
+Setting current slot to 'a'                        OKAY [  0.017s]
+slot-retry-count:a: 7
+Rebooting                                          OKAY [  0.000s]
+
+Post-reboot verification
+slot=_a dma_heap=1 service=running boot_complete=1
+Service android.hardware.media.c2.IComponentStore/v4l2: found
+bootctl slot-successful: 0
+5290a0550075d820437b08b15c64de9bb822d461e512de96814c0beae7508f1f  /dev/block/mapper/vendor_a
+f37263963360851401b6f46f80bea9965aefc034175834c949206dc56f3ecb9d  /dev/block/mapper/system_a
+a6608c69be746796b409a916253f4fee085d5b7bd0d9984253ed67db6baa0ae1  /dev/block/by-name/boot_a
+280:        568          0          0          0          0          0          0          0    GICv3 206 Level     venus
+Default decoder for video/avc: c2.v4l2.avc.decoder
+video/avc c2.v4l2.avc.decoder hardware=true software=false
+video/avc c2.android.avc.decoder hardware=false software=true
+video/avc OMX.google.h264.decoder hardware=false software=true
+Creating c2.v4l2.avc.decoder resolution=176x144
+Output format {crop-right=175, sar-width=1, color-format=2130708361, mime=video/raw, color-standard=4, color-transfer=3, sar-height=1, crop-bottom=159, crop-left=0, width=176, color-range=2, crop-top=0, rotation-degrees=0, height=144}
+PASS component=c2.v4l2.avc.decoder decoded_frames=60 eos=true
+280:        684          0          0          0          0          0          0          0    GICv3 206 Level     venus
+Default decoder for video/hevc: c2.v4l2.hevc.decoder
+video/hevc c2.v4l2.hevc.decoder hardware=true software=false
+video/hevc c2.android.hevc.decoder hardware=false software=true
+video/hevc OMX.google.hevc.decoder hardware=false software=true
+Creating c2.v4l2.hevc.decoder resolution=640x360
+Output format {crop-right=639, sar-width=1, color-format=2130708361, mime=video/raw, color-standard=4, color-transfer=3, sar-height=1, crop-bottom=383, crop-left=0, width=640, color-range=2, crop-top=0, rotation-degrees=0, height=360}
+PASS component=c2.v4l2.hevc.decoder decoded_frames=300 eos=true
+280:       1563          0          0          0          0          0          0          0    GICv3 206 Level     venus
+No Venus/SMMU access fault reported
+
+HD and 4K Surface decode without display presentation
+1080p AVC: PASS component=c2.v4l2.avc.decoder decoded_frames=240 eos=true
+Venus IRQ 1563 -> 1948
+4K HEVC sample SHA-256 2fca1cabba3c6be3a44af502050e0ad87a159363187071cd3521c069d8143467
+Initial 4K run: Decode timed out, frames=2, inputRows=8/240, inputEos=false
+ioctl trace: PASS component=c2.v4l2.hevc.decoder decoded_frames=240 eos=true
+VIDIOC_G_CTRL V4L2_CID_MIN_BUFFERS_FOR_CAPTURE value=18
+VIDIOC_REQBUFS VIDEO_CAPTURE_MPLANE count=25 => 25
+Successfully traced CAPTURE slot indices 0 through 10 on this run
+Three consecutive 4K runs without strace:
+Decode timed out, frames=175, inputRows=181/240, inputEos=false
+PASS component=c2.v4l2.hevc.decoder decoded_frames=240 eos=true
+Unexpected EOS, frames=239
+Last run: There are remaining works except EOS work. abandon them.
+Last run: bitstreamId(117) => Work index=117, timestamp=4000000
+Successful traced run: CAPTURE DQBUF index=1, timestamp={tv_sec=117, tv_usec=0}
+Additional run with a temporary ftrace instance: Decode timed out, frames=115, inputRows=121/240, inputEos=false
+The ftrace instance recorded zero events, so this run did not locate the missing completion.

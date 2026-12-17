@@ -1,0 +1,30 @@
+
+running
+running
+--------- beginning of main
+02-10 02:13:35.378  1323  1323 E rpmb_ufs: Found an applicable RPMB lun and its index is 1
+02-10 02:13:35.378  1323  1323 I rpmb_ufs: RPMB Mult (512-byte sector) = 32768, Rel_sec_cnt = 64
+02-10 02:13:35.378  1323  1323 E rpmb    : RPMB init wakelock failed. result: -1, errno: 2
+ fingerprint@2.1-1406    [007] DBZff    23.489874: group_rc:  rc=0
+ fingerprint@2.1-1406    [007] DBZff    23.500038: enum_rc:  rc=0
+ fingerprint@2.1-1406    [007] DBZff    23.500043: enum_count:  count=0
+ fingerprint@2.1-1406    [007] DBZff    23.508058: enum_rc:  rc=0
+ fingerprint@2.1-1406    [007] DBZff    23.508062: enum_count:  count=0
+wrap=0 offset=0
+[V] will control stream=3 (STREAM_MUSIC)
+[V] will set volume to index=0
+[V] Connecting to AudioService
+[V] will control stream=1 (STREAM_SYSTEM)
+[V] will set volume to index=0
+[V] Connecting to AudioService
+1
+deviceLocked=1, isActiveUnlockRunning=0, strongAuthRequired=0x1
+01-08 20:55:55.216  2307  2307 E rpmb_ufs: Found an applicable RPMB lun and its index is 1
+01-08 20:55:59.119  1111  1833 I LockSettingsService: Verifying lockscreen credential for user 0
+01-08 20:55:59.985  1111  1111 D Biometrics/InternalCleanupClient: onEnumerated, remaining: 0
+-rw------- 1 system system 95754 2026-01-08 21:00 /data/vendor_de/0/fpdata/finger_0_0.so
+-rw------- 1 system system 95754 2026-01-08 21:00 /data/vendor_de/0/fpdata/finger_0_0_bak.so
+01-08 20:55:59.193  1111  1833 I LockSettingsService: Successfully verified lockscreen credential for user 0
+01-08 20:55:59.198  1111  1833 I LockSettingsService: Unlocked CE storage for secured user 0
+01-08 20:56:29.574  1111  1959 I LockSettingsService: Successfully verified lockscreen credential for user 0
+deviceLocked=0, isActiveUnlockRunning=0, strongAuthRequired=0x0

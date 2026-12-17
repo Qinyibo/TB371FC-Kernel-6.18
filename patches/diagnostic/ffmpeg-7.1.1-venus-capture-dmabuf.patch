@@ -1,0 +1,209 @@
+diff --git a/libavcodec/v4l2_buffers.c b/libavcodec/v4l2_buffers.c
+index 23474ee..356edd3 100644
+--- a/libavcodec/v4l2_buffers.c
++++ b/libavcodec/v4l2_buffers.c
+@@ -21,6 +21,12 @@
+  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
+  */
+
++#define _GNU_SOURCE
++#include <fcntl.h>
++#include <linux/dma-buf.h>
++#include <linux/dma-heap.h>
++#include <unistd.h>
++
+ #include <linux/videodev2.h>
+ #include <sys/ioctl.h>
+ #include <sys/mman.h>
+@@ -490,12 +496,46 @@ int ff_v4l2_buffer_avpkt_to_buf(const AVPacket *pkt, V4L2Buffer *out)
+     return 0;
+ }
+
++static int venus_test_capture_alloc(V4L2Buffer *avbuf)
++{
++    const struct v4l2_pix_format_mplane *fmt = &avbuf->context->format.fmt.pix_mp;
++    struct dma_heap_allocation_data req = {
++        .len = fmt->plane_fmt[0].sizeimage,
++        .fd_flags = O_RDWR | O_CLOEXEC,
++    };
++    int heap, ret;
++
++    if (fmt->pixelformat != V4L2_PIX_FMT_NV12 || fmt->num_planes != 1 || !req.len)
++        return AVERROR(EINVAL);
++    heap = open("/dev/dma_heap/system", O_RDONLY | O_CLOEXEC);
++    if (heap < 0)
++        return AVERROR(errno);
++    ret = ioctl(heap, DMA_HEAP_IOCTL_ALLOC, &req);
++    ret = ret < 0 ? AVERROR(errno) : 0;
++    close(heap);
++    if (ret < 0)
++        return ret;
++
++    avbuf->capture_dma_fd = req.fd;
++    avbuf->num_planes = 1;
++    avbuf->buf.length = 1;
++    avbuf->planes[0].length = req.len;
++    avbuf->plane_info[0].length = req.len;
++    avbuf->plane_info[0].bytesperline = fmt->plane_fmt[0].bytesperline;
++    avbuf->plane_info[0].mm_addr = mmap(NULL, req.len, PROT_READ, MAP_SHARED, req.fd, 0);
++    if (avbuf->plane_info[0].mm_addr == MAP_FAILED) {
++        avbuf->plane_info[0].mm_addr = NULL;
++        return AVERROR(errno);
++    }
++    return ff_v4l2_buffer_enqueue(avbuf);
++}
++
+ int ff_v4l2_buffer_initialize(V4L2Buffer* avbuf, int index)
+ {
+     V4L2Context *ctx = avbuf->context;
+     int ret, i;
+
+-    avbuf->buf.memory = V4L2_MEMORY_MMAP;
++    avbuf->buf.memory = ctx->memory;
+     avbuf->buf.type = ctx->type;
+     avbuf->buf.index = index;
+
+@@ -504,6 +544,9 @@ int ff_v4l2_buffer_initialize(V4L2Buffer* avbuf, int index)
+         avbuf->buf.m.planes = avbuf->planes;
+     }
+
++    if (ctx->memory == V4L2_MEMORY_DMABUF)
++        return venus_test_capture_alloc(avbuf);
++
+     ret = ioctl(buf_to_m2mctx(avbuf)->fd, VIDIOC_QUERYBUF, &avbuf->buf);
+     if (ret < 0)
+         return AVERROR(errno);
+@@ -561,6 +604,19 @@ int ff_v4l2_buffer_enqueue(V4L2Buffer* avbuf)
+ {
+     int ret;
+
++    if (avbuf->buf.memory == V4L2_MEMORY_DMABUF) {
++        if (avbuf->capture_cpu_access) {
++            struct dma_buf_sync sync = { .flags = DMA_BUF_SYNC_END | DMA_BUF_SYNC_READ };
++            if (ioctl(avbuf->capture_dma_fd, DMA_BUF_IOCTL_SYNC, &sync) < 0)
++                return AVERROR(errno);
++            avbuf->capture_cpu_access = 0;
++        }
++        avbuf->planes[0].m.fd = avbuf->capture_dma_fd;
++        avbuf->planes[0].length = avbuf->plane_info[0].length;
++        avbuf->planes[0].bytesused = 0;
++        avbuf->planes[0].data_offset = 0;
++    }
++
+     avbuf->buf.flags = avbuf->flags;
+
+     ret = ioctl(buf_to_m2mctx(avbuf)->fd, VIDIOC_QBUF, &avbuf->buf);
+diff --git a/libavcodec/v4l2_buffers.h b/libavcodec/v4l2_buffers.h
+index e35b161..6afb8cc 100644
+--- a/libavcodec/v4l2_buffers.h
++++ b/libavcodec/v4l2_buffers.h
+@@ -58,6 +58,8 @@ typedef struct V4L2Buffer {
+     } plane_info[VIDEO_MAX_PLANES];
+
+     int num_planes;
++    int capture_dma_fd;
++    int capture_cpu_access;
+
+     /* the v4l2_buffer buf.m.planes pointer uses the planes[] mem */
+     struct v4l2_buffer buf;
+diff --git a/libavcodec/v4l2_context.c b/libavcodec/v4l2_context.c
+index be1df37..3420c93 100644
+--- a/libavcodec/v4l2_context.c
++++ b/libavcodec/v4l2_context.c
+@@ -21,6 +21,9 @@
+  * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
+  */
+
++#include <linux/dma-buf.h>
++#include <stdlib.h>
++
+ #include <linux/videodev2.h>
+ #include <sys/ioctl.h>
+ #include <sys/mman.h>
+@@ -377,7 +380,7 @@ start:
+
+ dequeue:
+         memset(&buf, 0, sizeof(buf));
+-        buf.memory = V4L2_MEMORY_MMAP;
++        buf.memory = ctx->memory;
+         buf.type = ctx->type;
+         if (V4L2_TYPE_IS_MULTIPLANAR(ctx->type)) {
+             memset(planes, 0, sizeof(planes));
+@@ -444,7 +447,7 @@ static V4L2Buffer* v4l2_getfree_v4l2buf(V4L2Context *ctx)
+ static int v4l2_release_buffers(V4L2Context* ctx)
+ {
+     struct v4l2_requestbuffers req = {
+-        .memory = V4L2_MEMORY_MMAP,
++        .memory = ctx->memory,
+         .type = ctx->type,
+         .count = 0, /* 0 -> unmaps buffers from the driver */
+     };
+@@ -453,6 +456,9 @@ static int v4l2_release_buffers(V4L2Context* ctx)
+     for (i = 0; i < ctx->num_buffers; i++) {
+         V4L2Buffer *buffer = &ctx->buffers[i];
+
++        if (ctx->memory == V4L2_MEMORY_DMABUF && buffer->capture_dma_fd > 0)
++            close(buffer->capture_dma_fd);
++
+         for (j = 0; j < buffer->num_planes; j++) {
+             struct V4L2Plane_info *p = &buffer->plane_info[j];
+             if (p->mm_addr && p->length)
+@@ -641,6 +647,13 @@ int ff_v4l2_context_dequeue_frame(V4L2Context* ctx, AVFrame* frame, int timeout)
+         return AVERROR(EAGAIN);
+     }
+
++    if (ctx->memory == V4L2_MEMORY_DMABUF) {
++        struct dma_buf_sync sync = { .flags = DMA_BUF_SYNC_START | DMA_BUF_SYNC_READ };
++        if (ioctl(avbuf->capture_dma_fd, DMA_BUF_IOCTL_SYNC, &sync) < 0)
++            return AVERROR(errno);
++        avbuf->capture_cpu_access = 1;
++    }
++
+     return ff_v4l2_buffer_buf_to_avframe(frame, avbuf);
+ }
+
+@@ -693,7 +706,17 @@ int ff_v4l2_context_get_format(V4L2Context* ctx, int probe)
+
+ int ff_v4l2_context_set_format(V4L2Context* ctx)
+ {
+-    return ioctl(ctx_to_m2mctx(ctx)->fd, VIDIOC_S_FMT, &ctx->format);
++    if (!ctx->initial_fmt_set && V4L2_TYPE_IS_MULTIPLANAR(ctx->type) &&
++        getenv("VENUS_INITIAL_ZERO")) {
++        ctx->format.fmt.pix_mp.width = 0;
++        ctx->format.fmt.pix_mp.height = 0;
++    }
++    ctx->initial_fmt_set = 1;
++    int ret = ioctl(ctx_to_m2mctx(ctx)->fd, VIDIOC_S_FMT, &ctx->format);
++    if (!ret)
++        av_log(logger(ctx), AV_LOG_INFO, "%s S_FMT: %ux%u\n", ctx->name,
++               v4l2_get_width(&ctx->format), v4l2_get_height(&ctx->format));
++    return ret;
+ }
+
+ void ff_v4l2_context_release(V4L2Context* ctx)
+@@ -727,7 +750,11 @@ int ff_v4l2_context_init(V4L2Context* ctx)
+
+     memset(&req, 0, sizeof(req));
+     req.count = ctx->num_buffers;
+-    req.memory = V4L2_MEMORY_MMAP;
++    ctx->memory = ctx->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE &&
++                  getenv("VENUS_CAPTURE_DMA") ? V4L2_MEMORY_DMABUF : V4L2_MEMORY_MMAP;
++    req.memory = ctx->memory;
++    av_log(logger(ctx), AV_LOG_INFO, "%s using V4L2 memory type %d\n",
++           ctx->name, ctx->memory);
+     req.type = ctx->type;
+     ret = ioctl(s->fd, VIDIOC_REQBUFS, &req);
+     if (ret < 0) {
+diff --git a/libavcodec/v4l2_context.h b/libavcodec/v4l2_context.h
+index 6f7460c..9fd00e3 100644
+--- a/libavcodec/v4l2_context.h
++++ b/libavcodec/v4l2_context.h
+@@ -46,6 +46,8 @@ typedef struct V4L2Context {
+      * Readonly after init.
+      */
+     enum v4l2_buf_type type;
++    enum v4l2_memory memory;
++    int initial_fmt_set;
+
+     /**
+      * AVPixelFormat corresponding to this buffer context.

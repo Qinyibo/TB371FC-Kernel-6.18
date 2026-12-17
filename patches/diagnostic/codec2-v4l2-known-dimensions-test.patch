@@ -1,0 +1,121 @@
+diff --git a/components/V4L2DecodeComponent.cpp b/components/V4L2DecodeComponent.cpp
+index d54836e..c16ecd7 100644
+--- a/components/V4L2DecodeComponent.cpp
++++ b/components/V4L2DecodeComponent.cpp
+@@ -231,7 +231,8 @@ void V4L2DecodeComponent::startTask(c2_status_t* status, ::base::WaitableEvent*
+
+     // ::base::Unretained(this) is safe here because |mDecoder| is always destroyed before
+     // |mDecoderThread| is stopped, so |*this| is always valid during |mDecoder|'s lifetime.
+-    mDecoder = V4L2Decoder::Create(*codec, inputBufferSize, minNumOutputBuffers,
++    mDecoder = V4L2Decoder::Create(*codec, mIntfImpl->getPictureSize(), inputBufferSize,
++                                   minNumOutputBuffers,
+                                    ::base::BindRepeating(&V4L2DecodeComponent::getVideoFramePool,
+                                                          ::base::Unretained(this)),
+                                    ::base::BindRepeating(&V4L2DecodeComponent::onOutputFrameReady,
+diff --git a/components/V4L2Decoder.cpp b/components/V4L2Decoder.cpp
+index 0f0d51c..9ef9da5 100644
+--- a/components/V4L2Decoder.cpp
++++ b/components/V4L2Decoder.cpp
+@@ -53,13 +53,14 @@ uint32_t VideoCodecToV4L2PixFmt(VideoCodec codec) {
+
+ // static
+ std::unique_ptr<VideoDecoder> V4L2Decoder::Create(
+-        const VideoCodec& codec, const size_t inputBufferSize, const size_t minNumOutputBuffers,
++        const VideoCodec& codec, const ui::Size& pictureSize,
++        const size_t inputBufferSize, const size_t minNumOutputBuffers,
+         GetPoolCB getPoolCb, OutputCB outputCb, ErrorCB errorCb,
+         scoped_refptr<::base::SequencedTaskRunner> taskRunner) {
+     std::unique_ptr<V4L2Decoder> decoder =
+             ::base::WrapUnique<V4L2Decoder>(new V4L2Decoder(taskRunner));
+-    if (!decoder->start(codec, inputBufferSize, minNumOutputBuffers, std::move(getPoolCb),
+-                        std::move(outputCb), std::move(errorCb))) {
++    if (!decoder->start(codec, pictureSize, inputBufferSize, minNumOutputBuffers,
++                        std::move(getPoolCb), std::move(outputCb), std::move(errorCb))) {
+         return nullptr;
+     }
+     return decoder;
+@@ -111,8 +112,8 @@ bool V4L2Decoder::stopQueues() {
+     return true;
+ }
+
+-bool V4L2Decoder::start(const VideoCodec& codec, const size_t inputBufferSize,
+-                        const size_t minNumOutputBuffers, GetPoolCB getPoolCb, OutputCB outputCb,
++bool V4L2Decoder::start(const VideoCodec& codec, const ui::Size& pictureSize,
++                        const size_t inputBufferSize, const size_t minNumOutputBuffers, GetPoolCB getPoolCb, OutputCB outputCb,
+                         ErrorCB errorCb) {
+     ALOGV("%s(codec=%s, inputBufferSize=%zu, minNumOutputBuffers=%zu)", __func__,
+           VideoCodecToString(codec), inputBufferSize, minNumOutputBuffers);
+@@ -165,7 +166,7 @@ bool V4L2Decoder::start(const VideoCodec& codec, const size_t inputBufferSize,
+         ALOGE("Failed to create V4L2 queue.");
+         return false;
+     }
+-    if (!setupInputFormat(inputPixelFormat, inputBufferSize)) {
++    if (!setupInputFormat(inputPixelFormat, pictureSize, inputBufferSize)) {
+         ALOGE("Failed to setup input format.");
+         return false;
+     }
+@@ -180,7 +181,8 @@ bool V4L2Decoder::start(const VideoCodec& codec, const size_t inputBufferSize,
+     return true;
+ }
+
+-bool V4L2Decoder::setupInputFormat(const uint32_t inputPixelFormat, const size_t inputBufferSize) {
++bool V4L2Decoder::setupInputFormat(const uint32_t inputPixelFormat, const ui::Size& pictureSize,
++                                    const size_t inputBufferSize) {
+     ALOGV("%s(inputPixelFormat=%u, inputBufferSize=%zu)", __func__, inputPixelFormat,
+           inputBufferSize);
+     ALOG_ASSERT(mTaskRunner->RunsTasksInCurrentSequence());
+@@ -193,9 +195,10 @@ bool V4L2Decoder::setupInputFormat(const uint32_t inputPixelFormat, const size_t
+         return false;
+     }
+
+-    // The coded size is unknown until the decoder parses the source.
+-    // V4L2 expects zero dimensions here, not ui::Size's signed sentinel.
+-    auto format = mInputQueue->setFormat(inputPixelFormat, ui::Size(0, 0), inputBufferSize, 0);
++    // Give Venus the configured picture size for its initial firmware session.
++    // Use the source change event for the actual coded size and visible crop.
++    auto format = mInputQueue->setFormat(inputPixelFormat, pictureSize, inputBufferSize, 0);
++    ALOGI("Configured input picture %dx%d", pictureSize.width, pictureSize.height);
+     if (!format) {
+         ALOGE("Failed to call IOCTL to set input format.");
+         return false;
+diff --git a/components/include/v4l2_codec2/components/V4L2DecodeInterface.h b/components/include/v4l2_codec2/components/V4L2DecodeInterface.h
+index f2ab898..aa50b5d 100644
+--- a/components/include/v4l2_codec2/components/V4L2DecodeInterface.h
++++ b/components/include/v4l2_codec2/components/V4L2DecodeInterface.h
+@@ -31,6 +31,7 @@ public:
+     static uint32_t getOutputDelay(VideoCodec codec);
+
+     size_t getInputBufferSize() const;
++    ui::Size getPictureSize() const { return ui::Size(mSize->width, mSize->height); }
+     c2_status_t queryColorAspects(
+             std::shared_ptr<C2StreamColorAspectsInfo::output>* targetColorAspects);
+
+diff --git a/components/include/v4l2_codec2/components/V4L2Decoder.h b/components/include/v4l2_codec2/components/V4L2Decoder.h
+index e7b1e22..f5ae55d 100644
+--- a/components/include/v4l2_codec2/components/V4L2Decoder.h
++++ b/components/include/v4l2_codec2/components/V4L2Decoder.h
+@@ -26,7 +26,8 @@ namespace android {
+ class V4L2Decoder : public VideoDecoder {
+ public:
+     static std::unique_ptr<VideoDecoder> Create(
+-            const VideoCodec& codec, const size_t inputBufferSize, const size_t minNumOutputBuffers,
++            const VideoCodec& codec, const ui::Size& pictureSize,
++            const size_t inputBufferSize, const size_t minNumOutputBuffers,
+             GetPoolCB getPoolCB, OutputCB outputCb, ErrorCB errorCb,
+             scoped_refptr<::base::SequencedTaskRunner> taskRunner);
+     ~V4L2Decoder() override;
+@@ -55,10 +56,11 @@ private:
+     };
+
+     V4L2Decoder(scoped_refptr<::base::SequencedTaskRunner> taskRunner);
+-    bool start(const VideoCodec& codec, const size_t inputBufferSize,
+-               const size_t minNumOutputBuffers, GetPoolCB getPoolCb, OutputCB outputCb,
++    bool start(const VideoCodec& codec, const ui::Size& pictureSize,
++               const size_t inputBufferSize, const size_t minNumOutputBuffers, GetPoolCB getPoolCb, OutputCB outputCb,
+                ErrorCB errorCb);
+-    bool setupInputFormat(const uint32_t inputPixelFormat, const size_t inputBufferSize);
++    bool setupInputFormat(const uint32_t inputPixelFormat, const ui::Size& pictureSize,
++                          const size_t inputBufferSize);
+     void pumpDecodeRequest();
+
+     void serviceDeviceTask(bool event);

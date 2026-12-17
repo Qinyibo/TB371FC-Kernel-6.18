@@ -1,0 +1,24 @@
+TB371FC device-01, 2026-12-08 CST
+
+Read-only fastboot state after the Venus Codec2 IOVA-fault run:
+  product: spinel
+  current-slot: a
+  unlocked: yes
+  slot-unbootable:a: yes
+  slot-retry-count:a: 0
+  slot-unbootable:b: no
+  recovery_a partition size: 0x6400000
+
+Recovery access attempt:
+  fastboot reboot recovery: Rebooting into recovery OKAY
+  After 12 seconds: still enumerated in fastboot, no ADB device.
+
+Earlier boot attempts:
+  fastboot reboot: Rebooting OKAY, device remained in fastboot.
+  fastboot continue: FAILED (remote: 'Failed to load image from partition: Load Error').
+
+No partition was written or erased. recovery_a was not accessed or modified.
+The bootloader accepted the recovery reboot request but the device did not
+reach recovery. This observation does not establish whether the recovery image
+failed validation, the boot request was ignored, or another bootloader condition
+prevented the transition.

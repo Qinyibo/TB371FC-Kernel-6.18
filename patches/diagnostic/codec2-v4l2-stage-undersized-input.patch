@@ -1,0 +1,98 @@
+diff --git a/components/V4L2Decoder.cpp b/components/V4L2Decoder.cpp
+index 0f0d51c..a1fe301 100644
+--- a/components/V4L2Decoder.cpp
++++ b/components/V4L2Decoder.cpp
+@@ -8,6 +8,9 @@
+ #include <v4l2_codec2/components/V4L2Decoder.h>
+
+ #include <stdint.h>
++#include <string.h>
++
++#include <C2PlatformSupport.h>
+
+ #include <algorithm>
+ #include <errno.h>
+@@ -36,6 +39,33 @@ constexpr std::initializer_list<uint32_t> kSupportedOutputFourccs = {
+         Fourcc::NV12, Fourcc::NV21, Fourcc::NM12, Fourcc::NM21,
+ };
+
++// V4L2 DMABUF import requires a backing allocation at least as large as
++// the plane, even when the access unit itself (for example SPS) is tiny.
++std::unique_ptr<ConstBitstreamBuffer> stageInput(const ConstBitstreamBuffer& input,
++                                                size_t planeSize) {
++    std::shared_ptr<C2BlockPool> pool;
++    if (GetCodec2BlockPool(C2BlockPool::BASIC_LINEAR, nullptr, &pool) != C2_OK) {
++        return nullptr;
++    }
++    std::shared_ptr<C2LinearBlock> block;
++    if (pool->fetchLinearBlock(planeSize,
++                              C2MemoryUsage(C2MemoryUsage::CPU_READ | C2MemoryUsage::CPU_WRITE),
++                              &block) != C2_OK) {
++        return nullptr;
++    }
++    {
++        C2ReadView src = input.dmabuf.map().get();
++        C2WriteView dst = block->map().get();
++        if (src.error() != C2_OK || dst.error() != C2_OK ||
++            src.capacity() < input.size || dst.capacity() < input.size) {
++            return nullptr;
++        }
++        memcpy(dst.data(), src.data(), input.size);
++    }
++    return std::make_unique<ConstBitstreamBuffer>(
++            input.id, block->share(0, input.size, C2Fence()), 0, input.size);
++}
++
+ uint32_t VideoCodecToV4L2PixFmt(VideoCodec codec) {
+     switch (codec) {
+     case VideoCodec::H264:
+@@ -322,25 +352,32 @@ void V4L2Decoder::pumpDecodeRequest() {
+             return;
+         }
+
+-        ALOGV("Set bytes_used=%zu, offset=%zu", request.buffer->offset + request.buffer->size,
+-              request.buffer->offset);
+-        inputBuffer->setPlaneDataOffset(0, request.buffer->offset);
+-        inputBuffer->setPlaneBytesUsed(0, request.buffer->offset + request.buffer->size);
+-        std::vector<int> fds;
+-        const int dmabufFd = request.buffer->dmabuf.handle()->data[0];
++        int dmabufFd = request.buffer->dmabuf.handle()->data[0];
+         struct stat dmabufStat = {};
+-        if (fstat(dmabufFd, &dmabufStat) == 0) {
+-            ALOGI("Input QBUF: bitstream=%d slot=%zu fd=%d inode=%llu size=%lld "
+-                  "plane=%zu bytesused=%zu offset=%zu",
+-                  bitstreamId, inputBuffer->bufferId(), dmabufFd,
+-                  static_cast<unsigned long long>(dmabufStat.st_ino),
+-                  static_cast<long long>(dmabufStat.st_size), planeSize,
+-                  request.buffer->offset + request.buffer->size, request.buffer->offset);
+-        } else {
+-            ALOGE("Input QBUF: fstat failed bitstream=%d slot=%zu fd=%d errno=%d",
+-                  bitstreamId, inputBuffer->bufferId(), dmabufFd, errno);
++        if (fstat(dmabufFd, &dmabufStat) == 0 && dmabufStat.st_size > 0 &&
++            static_cast<uint64_t>(dmabufStat.st_size) < planeSize) {
++            const size_t backingSize = dmabufStat.st_size;
++            if (request.buffer->offset > backingSize ||
++                request.buffer->size > backingSize - request.buffer->offset) {
++                ALOGE("Input range exceeds DMA-BUF size (%zu)", backingSize);
++                onError();
++                return;
++            }
++            auto staged = stageInput(*request.buffer, planeSize);
++            if (!staged) {
++                ALOGE("Failed to stage input into a %zu-byte V4L2 plane", planeSize);
++                onError();
++                return;
++            }
++            ALOGV("Staged input %d (%zu bytes) in a %zu-byte V4L2 plane",
++                  bitstreamId, request.buffer->size, planeSize);
++            request.buffer = std::move(staged);
++            dmabufFd = request.buffer->dmabuf.handle()->data[0];
+         }
+-        fds.push_back(dmabufFd);
++
++        inputBuffer->setPlaneDataOffset(0, request.buffer->offset);
++        inputBuffer->setPlaneBytesUsed(0, request.buffer->offset + request.buffer->size);
++        const std::vector<int> fds{dmabufFd};
+         if (!std::move(*inputBuffer).queueDMABuf(fds)) {
+             ALOGE("%s(): Failed to QBUF to input queue, bitstreamId=%d", __func__, bitstreamId);
+             onError();

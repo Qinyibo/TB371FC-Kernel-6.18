@@ -1,0 +1,155 @@
+--- a/tfa98xx.c
++++ b/tfa98xx.c
+@@ -76,14 +76,19 @@
+ module_param(tb371fc_probe_only, bool, 0400);
+ MODULE_PARM_DESC(tb371fc_probe_only, "On TB371FC restrict an enumeration probe to 0x34 and disable DSP/output");
+ 
+-/* One physical device per module load, never benchmark all at once. */
++/* This prototype is closed by default, including in four-codec mode. */
++static bool qs_group;
++module_param(qs_group, bool, 0400);
++MODULE_PARM_DESC(qs_group, "TB371FC supervised four-QS group");
++static DEFINE_MUTEX(qs_boot_lock);
++static bool qs_group_unmuted; /* under tfa98xx_mutex */
+ static uint audition_addr = 0x34;
+ module_param(audition_addr, uint, 0400);
+ MODULE_PARM_DESC(audition_addr, "TB371FC timed diagnostics: select one factory QS amp (0x34 through 0x37)");
+ static bool tb371fc_selected(unsigned int address)
+ {
+  return audition_addr >= 0x34 && audition_addr <= 0x37 &&
+-        address == audition_addr;
++        (qs_group || address == audition_addr);
+ }
+ 
+ static bool tb371fc_audio_board(void)
+@@ -1438,6 +1443,71 @@
+ 	queue_delayed_work(tfa98xx->tfa98xx_wq, &tfa98xx->monitor_work, 5 * HZ);
+ }
+ 
++/*
++ * Do not count worker completions: a stop or a retry can invalidate them.
++ * Inspect all four current devices and their factory playback transport.
++ */
++static void tb371fc_qs_group_unmute(void)
++{
++	struct tfa98xx *dev;
++	unsigned int map = 0, seen = 0, reg20, reg23, reg24, status;
++	const unsigned int feedback_slot[] = { 0, 3, 2, 1 };
++	const unsigned int sink_pair[] = { 0x10, 0x32, 0x32, 0x10 };
++	int idx, ret;
++
++	mutex_lock(&tfa98xx_mutex);
++	if (qs_group_unmuted || tfa98xx_device_count != 4)
++		goto out;
++
++	list_for_each_entry(dev, &tfa98xx_device_list, list) {
++		idx = dev->i2c->addr - 0x34;
++		if (idx < 0 || idx >= ARRAY_SIZE(feedback_slot) ||
++		    seen & BIT(idx) || !READ_ONCE(dev->pstream) ||
++		    READ_ONCE(dev->dsp_init) != TFA98XX_DSP_INIT_DONE ||
++		    READ_ONCE(dev->dsp_fw_state) != TFA98XX_DSP_FW_OK)
++			goto out;
++		seen |= BIT(idx);
++		mutex_lock(&dev->dsp_lock);
++		ret = regmap_read(dev->regmap, 0x20, &reg20);
++		if (!ret)
++			ret = regmap_read(dev->regmap, 0x23, &reg23);
++		if (!ret)
++			ret = regmap_read(dev->regmap, 0x24, &reg24);
++		if (!ret)
++			ret = regmap_read(dev->regmap, 0x10, &status);
++		mutex_unlock(&dev->dsp_lock);
++		if (ret || (reg20 & 0x7f) != 0x47 ||
++		    (reg23 & 0xff) != sink_pair[idx] ||
++		    (reg24 >> 12) != feedback_slot[idx] ||
++		    (status & 0x142) != 0x42) {
++			dev_err(dev->dev, "TB371FC_GROUP: transport refused rc=%d\n", ret);
++			goto out;
++		}
++		map |= BIT(reg24 >> 12);
++	}
++	if (map != 0xf || seen != 0xf)
++		goto out;
++	list_for_each_entry(dev, &tfa98xx_device_list, list) {
++		mutex_lock(&dev->dsp_lock);
++		ret = tfa_dev_set_state(dev->tfa, TFA_STATE_UNMUTE, 0);
++		mutex_unlock(&dev->dsp_lock);
++		dev_info(dev->dev, "TB371FC_GROUP: UNMUTE rc=%d\n", ret);
++		if (ret)
++			goto failed;
++	}
++	qs_group_unmuted = true;
++	pr_info("TB371FC_GROUP: all four unmuted\n");
++	goto out;
++failed:
++	list_for_each_entry(dev, &tfa98xx_device_list, list) {
++		mutex_lock(&dev->dsp_lock);
++		tfa_dev_set_state(dev->tfa, TFA_STATE_MUTE, 0);
++		mutex_unlock(&dev->dsp_lock);
++	}
++out:
++	mutex_unlock(&tfa98xx_mutex);
++}
++
+ static void tfa98xx_dsp_init(struct tfa98xx *tfa98xx)
+ {
+ 	int ret;
+@@ -1465,8 +1535,12 @@
+ 
+ 	if (tfa98xx->init_count < TF98XX_MAX_DSP_START_TRY_COUNT) {
+ 		/* directly try to start DSP */
++		if (qs_group)
++			mutex_lock(&qs_boot_lock);
+ 		ret = tfa98xx_tfa_start(tfa98xx, tfa98xx->profile,
+ 					tfa98xx->vstep);
++		if (qs_group)
++			mutex_unlock(&qs_boot_lock);
+ 		if (ret == Tfa98xx_Error_Not_Supported) {
+ 			tfa98xx->dsp_fw_state = TFA98XX_DSP_FW_FAIL;
+ 			dev_err(&tfa98xx->i2c->dev, "Failed starting device\n");
+@@ -1511,6 +1585,11 @@
+ 	}
+ 	mutex_unlock(&tfa98xx->dsp_lock);
+ 
++	if (sync && qs_group && tb371fc_audio_board()) {
++		tb371fc_qs_group_unmute();
++		return;
++	}
++
+ 	if (sync) {
+ 		/* check if all devices have started */
+ 		bool do_sync;
+@@ -1811,8 +1890,13 @@
+ 		/* stop DSP only when both playback and capture streams
+ 		 * are deactivated
+ 		 */
+-		if (stream == SNDRV_PCM_STREAM_PLAYBACK)
+-			tfa98xx->pstream = 0;
++		if (stream == SNDRV_PCM_STREAM_PLAYBACK) {
++			mutex_lock(&tfa98xx_mutex);
++			WRITE_ONCE(tfa98xx->pstream, 0);
++			if (qs_group)
++				qs_group_unmuted = false;
++			mutex_unlock(&tfa98xx_mutex);
++		}
+ 		else
+ 			tfa98xx->cstream = 0;
+ 		if (tfa98xx->pstream != 0 || tfa98xx->cstream != 0)
+@@ -1839,7 +1923,7 @@
+ 			cancel_delayed_work_sync(&tfa98xx->nmodeupdate_work);
+ 	} else {
+ 		if (stream == SNDRV_PCM_STREAM_PLAYBACK)
+-			tfa98xx->pstream = 1;
++			WRITE_ONCE(tfa98xx->pstream, 1);
+ 		else
+ 			tfa98xx->cstream = 1;
+ 
+@@ -2070,7 +2154,7 @@
+ 	if (tb371fc_audio_board() &&
+ 	    (!tb371fc_selected(i2c->addr) || strcmp(fw_name, "tfa98xx_QS.cnt")))
+ 		return dev_err_probe(&i2c->dev, -EPERM,
+-				     "TB371FC enumeration is limited to one explicitly selected QS amp\n");
++				     "TB371FC requires a selected QS amp and the factory container\n");
+ 
+ 	pr_info("addr=0x%x\n", i2c->addr);
+ 

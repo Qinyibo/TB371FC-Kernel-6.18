@@ -1,0 +1,20 @@
+2026-12-06 CST | TB371FC device-01 | ACK 6.18.65
+boot_a SHA-256 ccd60bcbd68749da59552f2a776b2c93dc6d1cdee76599cfbd2088e967147483
+Temporary Codec2 library SHA-256 34d1c00a5f5d3724a96fb002e25be35676ee8f6c0b3f6d32b746b2c31d291c6b
+Probe JAR SHA-256 82664a7f2cb49705bd4d658e415905ad344e775544e45c896eccf77e815be951
+AVC fixture SHA-256 347ea6729811284e4768e9c8a5677be4f5b21f6b39b110430ecffa4ce94d9ece
+
+CLASSPATH=/data/local/tmp/venus-surface-probe.jar timeout 20 app_process / VenusMediaCodecProbe c2.v4l2.avc.decoder /data/local/tmp --inline-csd --surface
+
+Service android.hardware.media.c2.IComponentStore/v4l2: found
+Venus IRQ before: 892
+AVC c2.v4l2.avc.decoder hardware=true software=false
+Creating c2.v4l2.avc.decoder
+Output format: video/raw, width=176, height=144, color-format=2130708361
+PASS component=c2.v4l2.avc.decoder decoded_frames=60 eos=true
+Venus IRQ after: 1014
+
+Scope: temporary userspace service, Surface configured, releaseOutputBuffer
+with render=false. No visible playback or pixel validation in this run.
+Temporary service absent after cleanup. init.svc.media=running.
+No partition writes.

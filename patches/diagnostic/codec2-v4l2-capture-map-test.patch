@@ -1,0 +1,37 @@
+diff --git a/components/V4L2Decoder.cpp b/components/V4L2Decoder.cpp
+index 0f0d51c..653edb4 100644
+--- a/components/V4L2Decoder.cpp
++++ b/components/V4L2Decoder.cpp
+@@ -475,6 +475,32 @@ void V4L2Decoder::serviceDeviceTask(bool event) {
+             ALOGV("Send output frame(bitstreamId=%d) to client", bitstreamId);
+             frame->setBitstreamId(bitstreamId);
+             frame->setVisibleRect(mVisibleRect);
++            if (bitstreamId >= 0 && bitstreamId < 16) {
++                C2GraphicView view = frame->getGraphicBlock().map().get();
++                const C2PlanarLayout& layout = view.layout();
++                if (view.error() == C2_OK && layout.type == C2PlanarLayout::TYPE_YUV &&
++                    layout.numPlanes == 3 && mVisibleRect.width() >= 1920 &&
++                    mVisibleRect.height() >= 1024) {
++                    uint32_t fnv = 2166136261U;
++                    for (int plane = 0; plane < 3; ++plane) {
++                        const auto& p = layout.planes[plane];
++                        const int w = plane == 0 ? 1920 : 960;
++                        const int h = plane == 0 ? 1024 : 512;
++                        for (int y = 0; y < h; y += 4) {
++                            for (int x = 0; x < w; x += 4) {
++                                fnv = (fnv ^ view.data()[plane][y * p.rowInc + x * p.colInc])
++                                      * 16777619U;
++                            }
++                        }
++                    }
++                    ALOGI("Venus Capture: tag=%d slot=%zu fnv=%08x ystride=%d uvstride=%d",
++                          bitstreamId, bufferId, fnv, layout.planes[0].rowInc,
++                          layout.planes[1].rowInc);
++                } else {
++                    ALOGI("Venus Capture: map failed tag=%d code=%d planes=%u type=%u",
++                          bitstreamId, view.error(), layout.numPlanes, layout.type);
++                }
++            }
+             mOutputCb.Run(std::move(frame));
+         } else {
+             // Workaround(b/168750131): If the buffer is not enqueued before the next drain is done,

@@ -1,0 +1,62 @@
+01-08 20:56:37.060  1406  1413 I [GF_HAL][gf_hal_common]: [gf_hal_common_enroll_success]           overlay=0
+01-08 20:56:37.625  1406  1413 I [GF_HAL][gf_hal_common]: [gf_hal_common_enroll_success]           overlay=0
+01-08 20:56:38.536  1406  1413 I [GF_HAL][gf_hal_common]: [gf_hal_common_enroll_success]           overlay=0
+01-08 20:56:39.187  1406  1413 I [GF_HAL][gf_hal_common]: [gf_hal_common_enroll_success]           overlay=0
+01-08 20:56:40.994  1406  1413 I [GF_HAL][gf_hal_common]: [gf_hal_common_enroll_success]           overlay=0
+01-08 20:56:41.481  1406  1413 I [GF_HAL][gf_hal_common]: [gf_hal_common_enroll_success]           overlay=0
+01-08 20:56:41.905  1406  1413 I [GF_HAL][gf_hal_common]: [gf_hal_common_enroll_success]           overlay=0
+01-08 20:56:42.731  1406  1413 I [GF_HAL][gf_hal_common]: [gf_hal_common_enroll_success]           overlay=0
+01-08 20:56:43.054  1406  1413 I [GF_HAL][gf_hal_common]: [gf_hal_common_enroll_success]           overlay=0
+01-08 20:56:43.382  1406  1413 I [GF_HAL][gf_hal_common]: [irq_image_enroll_or_authenticate]           overlay=0
+01-08 20:56:44.211  1406  1413 I [GF_HAL][gf_hal_common]: [gf_hal_common_enroll_success]           overlay=0
+01-08 20:56:44.543  1406  1413 I [GF_HAL][gf_hal_common]: [gf_hal_common_enroll_success]           overlay=0
+01-08 20:56:44.795  1406  1413 I [GF_HAL][gf_hal_common]: [gf_hal_common_enroll_success]           overlay=0
+01-08 20:56:45.018  1406  1413 I [GF_HAL][gf_hal_common]: [irq_image_enroll_or_authenticate]           overlay=95
+01-08 20:56:45.218  1406  1413 I [GF_HAL][gf_hal_common]: [gf_hal_common_enroll_success]           overlay=0
+01-08 20:56:45.465  1406  1413 I [GF_HAL][gf_hal_common]: [gf_hal_common_enroll_success]           overlay=70
+01-08 20:56:45.720  1406  1413 I [GF_HAL][gf_hal_common]: [gf_hal_common_enroll_success]           overlay=0
+01-08 20:56:45.903  1406  1413 I [GF_HAL][gf_hal_common]: [gf_hal_common_enroll_success]           overlay=0
+01-08 20:56:46.100  1406  1413 I [GF_HAL][gf_hal_common]: [irq_image_enroll_or_authenticate]           overlay=0
+01-08 20:56:46.319  1406  1413 I [GF_HAL][gf_hal_common]: [gf_hal_common_enroll_success]           overlay=64
+01-08 20:56:46.666  1406  1413 I [GF_HAL][gf_hal_common]: [gf_hal_common_enroll_success]           overlay=0
+01-08 20:56:46.898  1406  1413 I [GF_HAL][gf_hal_common]: [gf_hal_common_enroll_success]           overlay=0
+01-08 20:56:47.298  1406  1413 I [GF_HAL][gf_hal_common]: [gf_hal_common_enroll_success]           overlay=0
+01-08 20:56:47.499  1406  1413 I [GF_HAL][gf_hal_common]: [gf_hal_common_enroll_success]           overlay=0
+01-08 20:56:47.586  1406  1406 I [GF_HAL][gf_hal]: [gf_hal_set_active_group] group_id=0
+/data/vendor_de/0/fpdata/finger_0_0.so 111348
+/data/vendor_de/0/fpdata/finger_0_0_bak.so 111348
+deviceLocked=0, isActiveUnlockRunning=0, strongAuthRequired=0x0
+01-08 20:57:24.132  1406  1413 I [GF_HAL][gf_hal_common]: [gf_hal_common_authenticate_not_match] authenticate_time=0ms
+01-08 20:57:24.311  1406  1413 I [GF_HAL][gf_hal_milan]: [irq_image_enroll_or_authenticate] match fail and retry, fake_error_code=2002000.
+01-08 20:57:24.406  1406  1413 E [GF_HAL][gf_hal_milan]: [hal_milan_invoke_command] err=GF_ERROR_NOT_MATCH, errno=1006. reset g_hal_over_current_count to 0!
+01-08 20:57:24.406  1406  1413 E [GF_HAL][gf_hal_milan]: [hal_milan_invoke_command] exit. err=GF_ERROR_NOT_MATCH, errno=1006
+01-08 20:57:24.406  1406  1413 I [GF_HAL][gf_hal_common]: [gf_hal_common_authenticate_not_match]     image_quality=13
+01-08 20:57:24.406  1406  1413 I [GF_HAL][gf_hal_common]: [gf_hal_common_authenticate_not_match]        valid_area=100
+01-08 20:57:24.406  1406  1413 I [GF_HAL][gf_hal_common]: [gf_hal_common_authenticate_not_match]     key_point_num=114
+01-08 20:57:24.406  1406  1413 I [GF_HAL][gf_hal_common]: [gf_hal_common_authenticate_not_match]       match_score=0
+01-08 20:57:24.406  1406  1413 I [GF_HAL][gf_hal_common]: [gf_hal_common_authenticate_not_match] authenticate_time=0ms
+01-08 20:57:24.547  1406  1413 I [GF_HAL][gf_hal_milan]: [irq_image_enroll_or_authenticate] match fail and retry, fake_error_code=2002000.
+01-08 20:57:24.619  1406  1413 E [GF_HAL][gf_hal_milan]: [hal_milan_invoke_command] err=GF_ERROR_NOT_MATCH, errno=1006. reset g_hal_over_current_count to 0!
+01-08 20:57:24.619  1406  1413 E [GF_HAL][gf_hal_milan]: [hal_milan_invoke_command] exit. err=GF_ERROR_NOT_MATCH, errno=1006
+01-08 20:57:24.619  1406  1413 I [GF_HAL][gf_hal_common]: [gf_hal_common_authenticate_not_match]     image_quality=0
+01-08 20:57:24.619  1406  1413 I [GF_HAL][gf_hal_common]: [gf_hal_common_authenticate_not_match]        valid_area=0
+01-08 20:57:24.619  1406  1413 I [GF_HAL][gf_hal_common]: [gf_hal_common_authenticate_not_match]     key_point_num=0
+01-08 20:57:24.619  1406  1413 I [GF_HAL][gf_hal_common]: [gf_hal_common_authenticate_not_match]       match_score=0
+01-08 20:57:24.619  1406  1413 I [GF_HAL][gf_hal_common]: [gf_hal_common_authenticate_not_match] authenticate_time=0ms
+01-08 20:57:25.216  1406  1413 I [GF_HAL][gf_hal_milan]: [irq_image_enroll_or_authenticate] match fail and retry, fake_error_code=2002000.
+01-08 20:57:25.291  1406  1413 E [GF_HAL][gf_hal_milan]: [hal_milan_invoke_command] err=GF_ERROR_NOT_MATCH, errno=1006. reset g_hal_over_current_count to 0!
+01-08 20:57:25.291  1406  1413 E [GF_HAL][gf_hal_milan]: [hal_milan_invoke_command] exit. err=GF_ERROR_NOT_MATCH, errno=1006
+01-08 20:57:25.291  1406  1413 I [GF_HAL][gf_hal_common]: [gf_hal_common_authenticate_not_match]     image_quality=45
+01-08 20:57:25.291  1406  1413 I [GF_HAL][gf_hal_common]: [gf_hal_common_authenticate_not_match]        valid_area=100
+01-08 20:57:25.291  1406  1413 I [GF_HAL][gf_hal_common]: [gf_hal_common_authenticate_not_match]     key_point_num=119
+01-08 20:57:25.291  1406  1413 I [GF_HAL][gf_hal_common]: [gf_hal_common_authenticate_not_match]       match_score=0
+01-08 20:57:25.291  1406  1413 I [GF_HAL][gf_hal_common]: [gf_hal_common_authenticate_not_match] authenticate_time=0ms
+wrap=0 offset=0
+ fingerprint@2.1-1406    [007] DBZff    23.489874: group_rc:  rc=0
+ fingerprint@2.1-1406    [007] DBZff    23.500038: enum_rc:  rc=0
+ fingerprint@2.1-1406    [007] DBZff    23.500043: enum_count:  count=0
+ fingerprint@2.1-1406    [007] DBZff    23.508058: enum_rc:  rc=0
+ fingerprint@2.1-1406    [007] DBZff    23.508062: enum_count:  count=0
+ fingerprint@2.1-1406    [007] DBZff    83.446088: group_rc:  rc=0
+"count":1
+HAL deaths since last reboot: 0

@@ -1,0 +1,74 @@
+TB371FC device-01, 2026-12-08 CST
+
+Purpose: identify the first Codec2 input DMA-BUF associated with the Venus
+IOVA fault. No partition was written. The test used a temporary bind-mounted
+Codec2 APEX and was cleaned up by the device runner.
+
+Device state before the corrected small-sample run:
+  product: spinel / TB371FC
+  slot: a
+  kernel: 6.18.65-tb371fc-android16-firststage+ #15
+  boot ID: 494022dc-e809-4528-9970-7768fb53f553
+  V4L2 Codec2 service: absent before test
+
+Candidate attribution:
+  Codec2 source commit: eb594b7f46997c7d5f3fe8bf36011b507b0746dc
+  V4L2Decoder.cpp SHA-256: d59685d9500ebac6b28e085dd642558dbac05e950020974393fd2915e6564a2b
+  Signed APEX SHA-256: 587f6f1a10e4878a0d580af28772c73ff906c5fcf19f13d935aeacd6f8e1f21c
+  libv4l2_codec2_components.so SHA-256:
+    cc24b1ddddf02ce989b14f6925a2c5f8a1c3b66fcda35cf662c2a3dd818b90c9
+  Input fixture: bbb_avc_176x144_300kbps_60fps.h264
+
+Attempt 1 used an incorrectly edited runner and actually configured 1920x1080.
+The test stopped after the failure. It recorded input fd 11, inode 716,
+DMA-BUF size 1048576, plane length 1048576, bytesused 28, data_offset 0.
+OUTPUT_MPLANE DQBUF returned EIO. Venus/SMMU faulted at IOVA 0xfe800000,
+SID 0x2100, context bank 8. No frame or EOS was produced. The tablet rebooted
+and returned to Android without a partition write.
+
+Attempt 2 used the corrected runner at 176x144, 60 frames. Device boot ID
+before test: 494022dc-e809-4528-9970-7768fb53f553. The first queued input had
+fd 11, inode 231, DMA-BUF size 1048576, plane length 1048576, bytesused 28,
+and data_offset 0. After the failure, the device rebooted with boot ID
+ead98575-4c89-4ee7-939e-e0b2b41ce372. For this fixture, the first 28-byte
+packet is an Annex-B H.264 NAL type 7 SPS. OUTPUT_MPLANE DQBUF again
+returned EIO, followed by the same IOVA 0xfe800000, SID 0x2100, context bank 8 fault. No decoded frame or EOS
+was produced. ADB disconnected during the fault, then returned after the
+system rebooted. No partition was written.
+
+Relevant raw lines from the host-captured device runner:
+  Creating c2.v4l2.avc.decoder resolution=176x144
+  Input QBUF: bitstream=0 slot=0 fd=11 inode=231 size=1048576 plane=1048576 bytesused=28 offset=0
+  (OUTPUT_MPLANE)VIDIOC_DQBUF failed: errno=5, queued=1, planes=1
+  Unhandled context fault: fsr=0x402, iova=0xfe800000, SID=0x2100, cb=8
+  VCODEC access fault, ERRLOG2=0xfe800000
+
+Attempt 3 merged the first two codec-config NALs and the first video access
+unit into a single 4818-byte first packet. Device boot ID before test:
+ead98575-4c89-4ee7-939e-e0b2b41ce372. It still failed on the first
+OUTPUT_MPLANE DQBUF with EIO and the same IOVA 0xfe800000, SID 0x2100,
+context bank 8 fault. Venus reported isr_status=0x20. No frame or EOS was
+produced. The tablet rebooted to Android with boot ID
+dcca2704-dba1-4fa7-8a71-fd7356a8328a. No partition was written.
+
+Relevant raw lines from the host-captured merged-access-unit run:
+  Creating c2.v4l2.avc.decoder resolution=176x144
+  Input QBUF: bitstream=0 slot=0 fd=11 inode=234 size=1048576 plane=1048576 bytesused=4818 offset=0
+  (OUTPUT_MPLANE)VIDIOC_DQBUF failed: errno=5, queued=1, planes=1
+  Unhandled context fault: fsr=0x402, iova=0xfe800000, SID=0x2100, cb=8
+  VCODEC access fault, isr_status=0x20, ERRLOG2=0xfe800000
+
+Final observed device state:
+  ADB online, sys.boot_completed=1, slot=_a
+  kernel: 6.18.65-tb371fc-android16-firststage+ #15
+  boot ID: dcca2704-dba1-4fa7-8a71-fd7356a8328a
+  V4L2 Codec2 service: absent after runner cleanup
+
+The first input buffer identity is now known. A test that combines SPS, PPS,
+and a video access unit in the same first QBUF fails at the same IOVA. This
+shows that separately queued codec-config buffers alone do not explain the
+fault. The evidence does not identify whether 0xfe800000 belongs to the input
+mapping, the capture queue, or another Venus firmware buffer. Next debugging
+needs to correlate input and capture DMA-BUF mappings before another decode
+attempt. The display was awakened after reboot and an ADB screenshot showed
+the normal Android lock screen. No garbling appeared in that screenshot.

@@ -1,0 +1,84 @@
+TB371FC device-01, 2026-12-08 CST
+Test environment: Android 16 QPR0 GSI, SDK 36, BP2A.250805.005,
+lineage_arm64_bvN4, A slot. Device serial is intentionally omitted.
+
+Candidate attribution:
+  Worktree commit: 3e12f78 (collab/ack618-usb-bugfix)
+  Codec2 source commit: eb594b7f46997c7d5f3fe8bf36011b507b0746dc
+  Patched V4L2Decoder.cpp SHA-256:
+    6b3aff24f3c2a95d32a2147c404d7f1655bff5ad230bae4a3ac3b59e21bb8de6
+  Candidate APEX SHA-256:
+    3a37baeaa65f751f96d40a055d6284cc8ce3a1723ffefb73d8b09c76fca767b0
+  Service binary SHA-256:
+    a07bfc77d9759d537f25bdc36adeb159b4de3beabce9d930bbb2a88ffded1f9a
+  libv4l2_codec2_components.so SHA-256:
+    bab42e38420f9a9959d37ee3a1ff2dc9ed2370a3976a247b72680e526955404a
+  Device runner SHA-256:
+    cad6ed8189634b6b055cfc0437ceec82349b75e78d40264b301074b7baa508fe
+  AVC input SHA-256:
+    526d16c8116efb68481afa4f3723827bea4cca3fe59d2cadce32b4685b830ab9
+  HEVC input SHA-256:
+    2fca1cabba3c6be3a44af502050e0ad87a159363187071cd3521c069d8143467
+
+The staged candidate was mounted temporarily at the V4L2 APEX path. A temporary
+VINTF manifest entry and the existing test media codec XML exposed
+c2.v4l2.avc.decoder and c2.v4l2.hevc.decoder to MediaCodec. The media service
+was restarted for component enumeration. The test wrote no partitions.
+
+AVC + HEVC run, command:
+  cd /data/local/tmp/tb371fc-venus-source-dec08
+  ./run-venus-apex-device.sh both
+
+  Device boot ID before run: 6d548e05-0805-40c1-b85b-54b5cad45094
+  Initial Venus IRQ count: 3
+  MediaCodec selected c2.v4l2.avc.decoder as hardware=true.
+  First OUTPUT_MPLANE DQBUF failed with errno=5 (EIO), queued=1, planes=1.
+  No output frame or EOS was reported.
+  Venus IRQ count increased to 8.
+  SMMU reported context-bank 8, SID 0x2100, IOVA 0xfe800000.
+  Venus reported an invalid session and failed HFI recovery.
+  The subsequent HEVC attempt could not open a decoder device after the AVC
+  fault, so this run does not establish an independent HEVC result.
+
+Relevant log excerpt:
+  V4L2Device: (OUTPUT_MPLANE)VIDIOC_DQBUF failed: errno=5, queued=1, planes=1
+  V4L2Decoder: Failed to dequeue buffer from input queue.
+  arm-smmu 15000000.iommu: Unhandled context fault: fsr=0x402,
+    iova=0xfe800000, fsynr=0x770002, cbfrsynra=0x2100, cb=8
+  qcom-venus: no valid instance(pkt session_id:ff, pkt:21001)
+  qcom-venus: System error has occurred, recovery failed to init HFI
+
+The device restarted. On the next boot the V4L2 service was absent and
+media.player was available. The temporary service and bind mounts were gone.
+The next boot ID was 99306a11-399c-4dff-a05b-af86ff0a469c and Venus IRQ count
+was 4.
+
+Independent HEVC run:
+  sh ./run-venus-apex-device.sh hevc
+
+  MediaCodec selected c2.v4l2.hevc.decoder as hardware=true at 3840x2160.
+  First OUTPUT_MPLANE DQBUF failed with errno=5 (EIO), queued=1, planes=1.
+  No output frame or EOS was reported. Venus IRQ count increased from 4 to 9.
+  Venus emitted VCODEC access fault at IOVA 0xfe800000. SMMU reported the same
+  IOVA, SID, and context bank as the AVC run.
+  Device left ADB and was enumerated in bootloader mode.
+
+Fastboot readback after the HEVC failure:
+  product: spinel
+  current-slot: a
+  unlocked: yes
+  fastboot reboot: Rebooting OKAY
+
+At last observation the device remained enumerated by fastboot and had not
+returned to ADB. Recovery partition was not accessed or modified. No partition
+was written during these runs.
+
+Result: PARTIAL / BLOCKED. The patched Codec2 APEX builds, registers, advertises
+both codecs, and MediaCodec selects them as hardware decoders. Both independent
+codec starts fail before producing a frame and trigger the same IOVA fault.
+The first DQBUF errno is captured. The exact backing DMA-BUF, IOVA mapping, and
+kernel/firmware ownership sequence remain uncorrelated.
+
+Evidence sources are the host-captured device runner outputs:
+  /tmp/venus-apex-device-run-20261208.log
+  /tmp/venus-apex-hevc-only-20261208.log

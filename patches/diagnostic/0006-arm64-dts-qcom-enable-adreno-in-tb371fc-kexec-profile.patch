@@ -1,0 +1,27 @@
+Subject: [PATCH] arm64: dts: qcom: enable Adreno in the TB371FC kexec profile
+
+Use the previously audited GPU and GMU description and the board's R5
+ZAP firmware with the full-memory Tianma profile.
+
+diff --git a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-kexec-source.dts b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-kexec-source.dts
+--- a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-kexec-source.dts
++++ b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-kexec-source.dts
+@@ -36,6 +36,18 @@
+ 	compatible = "lenovo,tb371fc-tianma-nt36532", "novatek,nt36523";
+ };
+ 
+ &{/chosen/framebuffer@9c000000} {
+ 	status = "disabled";
+ };
++
++&gmu {
++	status = "okay";
++};
++
++&gpu {
++	status = "okay";
++
++	zap-shader {
++		firmware-name = "qcom/sm8250/lenovo/tb371fc/a650_zap.mdt";
++	};
++};

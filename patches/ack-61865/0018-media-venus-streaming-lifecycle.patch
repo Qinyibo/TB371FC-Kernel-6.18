@@ -1,0 +1,190 @@
+Subject: [PATCH] media: venus: keep power through decoder start and track aborts
+
+Keep the runtime PM reference through the OUTPUT STREAMON HFI calls.
+Autosuspending is a separate operation from returning the HFI result.
+
+Retain earlier teardown errors instead of replacing them at each step.
+Do not abort a session after a completed END; after a confirmed ABORT,
+return the session to the uninitialized state so a later init can run.
+
+Log the HFI command and status at the point where a failed completion
+becomes EIO. Successful commands keep the existing logging behavior.
+
+Apply after 0012 and 0017 on kernel/common c22205f6c5bc5c483d45ffd8d39340a505976a2a.
+diff --git a/drivers/media/platform/qcom/venus/hfi.c b/drivers/media/platform/qcom/venus/hfi.c
+index 675e6fd..668738e 100644
+--- a/drivers/media/platform/qcom/venus/hfi.c
++++ b/drivers/media/platform/qcom/venus/hfi.c
+@@ -138,7 +138,7 @@ int hfi_core_trigger_ssr(struct venus_core *core, u32 type)
+ 	return core->ops->core_trigger_ssr(core, type);
+ }
+ 
+-static int wait_session_msg(struct venus_inst *inst)
++static int wait_session_msg(struct venus_inst *inst, const char *command)
+ {
+ 	int ret;
+ 
+@@ -146,8 +146,11 @@ static int wait_session_msg(struct venus_inst *inst)
+ 	if (!ret)
+ 		return -ETIMEDOUT;
+ 
+-	if (inst->error != HFI_ERR_NONE)
++	if (inst->error != HFI_ERR_NONE) {
++		dev_err_ratelimited(inst->core->dev, "%s: HFI error %#x (state %d)\n",
++				    command, inst->error, inst->state);
+ 		return -EIO;
++	}
+ 
+ 	return 0;
+ }
+@@ -216,7 +219,7 @@ int hfi_session_init(struct venus_inst *inst, u32 pixfmt)
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = wait_session_msg(inst);
++	ret = wait_session_msg(inst, __func__);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -258,7 +261,7 @@ int hfi_session_deinit(struct venus_inst *inst)
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = wait_session_msg(inst);
++	ret = wait_session_msg(inst, __func__);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -286,7 +289,7 @@ int hfi_session_start(struct venus_inst *inst)
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = wait_session_msg(inst);
++	ret = wait_session_msg(inst, __func__);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -313,7 +316,7 @@ int hfi_session_stop(struct venus_inst *inst)
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = wait_session_msg(inst);
++	ret = wait_session_msg(inst, __func__);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -351,10 +354,11 @@ int hfi_session_abort(struct venus_inst *inst)
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = wait_session_msg(inst);
++	ret = wait_session_msg(inst, __func__);
+ 	if (ret)
+ 		return ret;
+ 
++	inst->state = INST_UNINIT;
+ 	return 0;
+ }
+ EXPORT_SYMBOL_GPL(hfi_session_abort);
+@@ -376,7 +380,7 @@ int hfi_session_load_res(struct venus_inst *inst)
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = wait_session_msg(inst);
++	ret = wait_session_msg(inst, __func__);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -402,7 +406,7 @@ int hfi_session_unload_res(struct venus_inst *inst)
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = wait_session_msg(inst);
++	ret = wait_session_msg(inst, __func__);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -427,7 +431,7 @@ int hfi_session_flush(struct venus_inst *inst, u32 type, bool block)
+ 		return ret;
+ 
+ 	if (block) {
+-		ret = wait_session_msg(inst);
++		ret = wait_session_msg(inst, __func__);
+ 		if (ret)
+ 			return ret;
+ 	}
+@@ -464,7 +468,7 @@ int hfi_session_unset_buffers(struct venus_inst *inst,
+ 	if (!bd->response_required)
+ 		return 0;
+ 
+-	ret = wait_session_msg(inst);
++	ret = wait_session_msg(inst, __func__);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -489,7 +493,7 @@ int hfi_session_get_property(struct venus_inst *inst, u32 ptype,
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = wait_session_msg(inst);
++	ret = wait_session_msg(inst, __func__);
+ 	if (ret)
+ 		return ret;
+ 
+diff --git a/drivers/media/platform/qcom/venus/vdec.c b/drivers/media/platform/qcom/venus/vdec.c
+index 0fe2566..fd71ff2 100644
+--- a/drivers/media/platform/qcom/venus/vdec.c
++++ b/drivers/media/platform/qcom/venus/vdec.c
+@@ -1201,11 +1201,9 @@ static int vdec_start_streaming(struct vb2_queue *q, unsigned int count)
+ 		if (ret)
+ 			goto put_power;
+ 
+-		ret = vdec_pm_put(inst, true);
+-		if (ret)
+-			goto error;
+-
+ 		ret = vdec_start_output(inst);
++		/* Keep the decoder powered until HFI has finished starting. */
++		vdec_pm_put(inst, true);
+ 	}
+ 
+ 	if (ret)
+@@ -1332,7 +1330,8 @@ unlock:
+ static void vdec_session_release(struct venus_inst *inst)
+ {
+ 	struct venus_core *core = inst->core;
+-	int ret, abort = 0;
++	bool abort = false;
++	int ret;
+ 
+ 	vdec_pm_get(inst);
+ 
+@@ -1340,20 +1339,21 @@ static void vdec_session_release(struct venus_inst *inst)
+ 	inst->codec_state = VENUS_DEC_STATE_DEINIT;
+ 
+ 	ret = hfi_session_stop(inst);
+-	abort = (ret && ret != -EINVAL) ? 1 : 0;
++	abort |= ret && ret != -EINVAL;
+ 	ret = hfi_session_unload_res(inst);
+-	abort = (ret && ret != -EINVAL) ? 1 : 0;
++	abort |= ret && ret != -EINVAL;
+ 	ret = venus_helper_unregister_bufs(inst);
+-	abort = (ret && ret != -EINVAL) ? 1 : 0;
++	abort |= ret && ret != -EINVAL;
+ 	ret = venus_helper_intbufs_free(inst);
+-	abort = (ret && ret != -EINVAL) ? 1 : 0;
++	abort |= ret && ret != -EINVAL;
+ 	ret = hfi_session_deinit(inst);
+-	abort = (ret && ret != -EINVAL) ? 1 : 0;
++	abort |= ret && ret != -EINVAL;
+ 
+ 	if (inst->session_error || test_bit(0, &core->sys_error))
+-		abort = 1;
++		abort = true;
+ 
+-	if (abort)
++	/* A completed session end already makes abort unnecessary. */
++	if (abort && inst->state != INST_UNINIT)
+ 		hfi_session_abort(inst);
+ 
+ 	venus_helper_free_dpb_bufs(inst);

@@ -1,0 +1,18 @@
+2026-12-06 CST | TB371FC device-01
+boot_a SHA-256 ccd60bcbd68749da59552f2a776b2c93dc6d1cdee76599cfbd2088e967147483
+Reference APEX SHA-256 b401a3699e33d60ac51e96c9963a8118ccfce712f6a49b00172af25cb714a624
+
+Temporary vendor VINTF declaration, existing APEX info contents with updated mtime:
+Service android.hardware.media.c2.IComponentStore/v4l2: found
+
+Second run with c2.v4l2.avc.decoder added to a temporary vendor codec XML:
+Service android.hardware.media.c2.IComponentStore/v4l2: found
+Venus IRQ before: 384
+AVC c2.android.avc.decoder hardware=false software=true
+AVC OMX.google.h264.decoder hardware=false software=true
+AVC c2.qti.avc.decoder hardware=true software=false
+java.lang.IllegalStateException: AVC component absent: c2.v4l2.avc.decoder
+Venus IRQ after: 384
+
+After cleanup: Service android.hardware.media.c2.IComponentStore/v4l2: not found
+No test bind mounts remained. sys.boot_completed=1. No partition writes.

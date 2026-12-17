@@ -1,0 +1,133 @@
+Subject: [PATCH] Input: nt36523: resume the panel follower outside the DRM commit
+
+The tablet's second firmware transfer can finish while the controller
+stays in INIT and never reaches the ReK state. Queue resume work when
+the panel is enabled so the first display commit can finish. Cancel
+pending work before disabling the panel or removing the driver.
+
+diff --git a/drivers/input/touchscreen/nt36523/nt36xxx.c b/drivers/input/touchscreen/nt36523/nt36xxx.c
+--- a/drivers/input/touchscreen/nt36523/nt36xxx.c
++++ b/drivers/input/touchscreen/nt36523/nt36xxx.c
+@@ -44,12 +44,13 @@
+ 
+ static int32_t nvt_ts_suspend(struct device *dev);
+ static int32_t nvt_ts_resume(struct device *dev);
+-static int nvt_panel_prepared(struct drm_panel_follower *follower);
+-static int nvt_panel_unpreparing(struct drm_panel_follower *follower);
++static int nvt_panel_enabled(struct drm_panel_follower *follower);
++static int nvt_panel_disabling(struct drm_panel_follower *follower);
++static void nvt_panel_resume_work(struct work_struct *work);
+ 
+ static const struct drm_panel_follower_funcs nvt_panel_follower_funcs = {
+-	.panel_prepared = nvt_panel_prepared,
+-	.panel_unpreparing = nvt_panel_unpreparing,
++	.panel_enabled = nvt_panel_enabled,
++	.panel_disabling = nvt_panel_disabling,
+ };
+ 
+ uint32_t ENG_RST_ADDR  = 0x7FFF80;
+@@ -1565,6 +1566,7 @@
+ 	if (is_follower) {
+ 		bTouchIsAwake = 0;
+ 		mutex_unlock(&nvt_device_lock);
++		INIT_WORK(&ts->panel_resume_work, nvt_panel_resume_work);
+ 		ts->panel_follower.funcs = &nvt_panel_follower_funcs;
+ 		ret = drm_panel_add_follower(&client->dev, &ts->panel_follower);
+ 		if (ret) {
+@@ -1644,6 +1646,7 @@
+ {
+ 	if (ts && ts->panel_follower_registered) {
+ 		drm_panel_remove_follower(&ts->panel_follower);
++		cancel_work_sync(&ts->panel_resume_work);
+ 		ts->panel_follower_registered = false;
+ 	}
+ 	mutex_lock(&nvt_device_lock);
+@@ -1666,6 +1669,8 @@
+ 
+ static void nvt_ts_shutdown(struct spi_device *client)
+ {
++	if (ts->panel_follower_registered)
++		cancel_work_sync(&ts->panel_resume_work);
+ 	nvt_irq_enable(false);
+ }
+ 
+@@ -1828,12 +1833,12 @@
+ 	return 0;
+ }
+ 
+-static int nvt_panel_prepared(struct drm_panel_follower *follower)
+-{
+-	struct nvt_ts_data *data = container_of(follower, struct nvt_ts_data, panel_follower);
++static void nvt_panel_resume_work(struct work_struct *work)
++{
++	struct nvt_ts_data *data = container_of(work, struct nvt_ts_data, panel_resume_work);
+ 	int ret;
+ 
+-	NVT_LOG("panel_prepared: initializing/reloading touch firmware after display prepare\n");
++	NVT_LOG("panel_enabled: initializing/reloading touch firmware\n");
+ 	if (!data->mmap) {
+ 		mutex_lock(&data->lock);
+ 		nvt_eng_reset();
+@@ -1850,25 +1855,34 @@
+ 		}
+ 		mutex_unlock(&data->lock);
+ 		if (ret) {
+-			NVT_ERR("panel_prepared: chip trim check failed (%d)\n", ret);
+-			return ret;
++			NVT_ERR("panel_enabled: chip trim check failed (%d)\n", ret);
++			return;
+ 		}
+ 	}
+ 	bTouchIsAwake = 0;
+ 	ret = nvt_ts_resume(&data->client->dev);
+ 	if (ret)
+-		NVT_ERR("panel_prepared: nvt_ts_resume failed (%d)\n", ret);
++		NVT_ERR("panel_enabled: nvt_ts_resume failed (%d)\n", ret);
+ 	else
+-		NVT_LOG("panel_prepared: touch ready fw_ver=0x%02X pid=0x%04X abs=%ux%u\n",
++		NVT_LOG("panel_enabled: touch ready fw_ver=0x%02X pid=0x%04X abs=%ux%u\n",
+ 			data->fw_ver, data->nvt_pid, data->abs_x_max, data->abs_y_max);
+-	return ret;
+-}
+-
+-static int nvt_panel_unpreparing(struct drm_panel_follower *follower)
++}
++
++static int nvt_panel_enabled(struct drm_panel_follower *follower)
+ {
+ 	struct nvt_ts_data *data = container_of(follower, struct nvt_ts_data, panel_follower);
+ 
+-	NVT_LOG("panel_unpreparing: suspending touch before display unprepare\n");
++	/* ReK can depend on panel scanout. Let the DRM commit proceed. */
++	queue_work(system_freezable_wq, &data->panel_resume_work);
++	return 0;
++}
++
++static int nvt_panel_disabling(struct drm_panel_follower *follower)
++{
++	struct nvt_ts_data *data = container_of(follower, struct nvt_ts_data, panel_follower);
++
++	cancel_work_sync(&data->panel_resume_work);
++	NVT_LOG("panel_disabling: suspending touch before display disable\n");
+ 	return nvt_ts_suspend(&data->client->dev);
+ }
+ 
+diff --git a/drivers/input/touchscreen/nt36523/nt36xxx.h b/drivers/input/touchscreen/nt36523/nt36xxx.h
+--- a/drivers/input/touchscreen/nt36523/nt36xxx.h
++++ b/drivers/input/touchscreen/nt36523/nt36xxx.h
+@@ -25,6 +25,7 @@
+ #include <linux/of.h>
+ #include <linux/spi/spi.h>
+ #include <linux/uaccess.h>
++#include <linux/workqueue.h>
+ #include <drm/drm_panel.h>
+ 
+ #include "nt36xxx_mem_map.h"
+@@ -176,6 +177,7 @@
+ 	struct pinctrl_state *pinctrl_state_active;
+ 	struct pinctrl_state *pinctrl_state_suspend;
+ 	struct drm_panel_follower panel_follower;
++	struct work_struct panel_resume_work;
+ 	bool panel_follower_registered;
+ };
+ 

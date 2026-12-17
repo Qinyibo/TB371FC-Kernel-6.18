@@ -1,0 +1,51 @@
+Subject: [PATCH] spmi: pmic-arb: quiesce inherited kexec IRQs before installing chained handler
+
+When Stage-2 boots via kexec from the stock Stage-1 kernel on TB371FC,
+multiple PMIC APIDs belonging to APPS EE remain enabled in PIC_ACC_ENABLE
+with pending level interrupts from Stage-1 drivers (such as PM8150B charger
+and Type-C). Without quiescing those APIDs before registering
+pmic_arb_chained_irq(), restoring mainline IRQ_TYPE_LEVEL_HIGH on
+spmi@c440000 causes an unacked interrupt storm; conversely, forcing
+IRQ_TYPE_EDGE_RISING wedges all pmic_arb child IRQs (pwrkey, resin,
+pm8150_gpios Volume Up, RTC alarm) at 0 interrupts.
+
+At spmi_pmic_arb_bus_init() time, bus->min_apid / bus->max_apid are still
+at their opposite sentinel bounds (updated lazily during IRQ translation),
+so iterate over 0 .. bus->last_apid (< pmic_arb->max_periphs) and mask +
+clear every APPS-owned APID before irq_set_chained_handler_and_data().
+Subsequent Stage-2 drivers re-enable only their own APIDs via
+qpnpint_irq_unmask().
+
+diff --git a/drivers/spmi/spmi-pmic-arb.c b/drivers/spmi/spmi-pmic-arb.c
+index a2fac1e9e..f280226ba 100644
+--- a/drivers/spmi/spmi-pmic-arb.c
++++ b/drivers/spmi/spmi-pmic-arb.c
+@@ -1743,6 +1743,28 @@ static int spmi_pmic_arb_bus_init(struct platform_device *pdev,
+ 		return -ENOMEM;
+ 	}
+ 
++	/*
++	 * Quiesce any PMIC interrupts left enabled by a prior boot stage
++	 * (e.g. kexec handoff) so IRQ_TYPE_LEVEL_HIGH can be used safely
++	 * without storms from unclaimed peripherals. Note that min_apid and
++	 * max_apid are inverted sentinels until child IRQs are mapped, so
++	 * scan 0 .. bus->last_apid.
++	 */
++	{
++		int i, quiesced = 0;
++
++		for (i = 0; i <= bus->last_apid && i < pmic_arb->max_periphs; i++) {
++			if (bus->apid_data[i].irq_ee != pmic_arb->ee)
++				continue;
++			writel_relaxed(0, pmic_arb->ver_ops->acc_enable(bus, i));
++			writel_relaxed(0xff, pmic_arb->ver_ops->irq_clear(bus, i));
++			quiesced++;
++		}
++		mb();
++		dev_info(dev, "quiesced %d inherited SPMI APIDs (last_apid=%u)\n",
++			 quiesced, bus->last_apid);
++	}
++
+ 	irq_set_chained_handler_and_data(bus->irq,
+ 					 pmic_arb_chained_irq, bus);
+ 

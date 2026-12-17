@@ -1,0 +1,41 @@
+TB371FC device-01, 2026-12-07 CST
+Product: lineage_arm64_bvN4-bp2a-userdebug
+On-device build timestamp: 1767945347 (2026-01-09 07:55:47 UTC).
+
+Verified GitHub archives and release patches:
+10b97bde4aa4b5c31edd668781eb16a4dc160b4f  frameworks/base
+07a40db039a6a16fbae703a49839fae4cfc4ed10078997a1035fd1e1d3decacc  staging/frameworks-base-10b97bde4aa4b5c31edd668781eb16a4dc160b4f.tar.gz
+PINNED frameworks/native c1d6b6451cae5a00a798f60d5f3a2e63080bb73b
+PINNED system/sepolicy 07792ae5ed7be06fca33cd194db5351b93c29e7a
+8de4a5b021ea75543d141c41e72ce4b83fe3b23cff7210daefcfada369e63550  staging/frameworks_native-c1d6b6451cae5a00a798f60d5f3a2e63080bb73b.tar.gz
+58f7cacfb22d0a6bfdf45de6ee93eb841eb7f529c55ca68a894538727e71dabd  staging/system_sepolicy-07792ae5ed7be06fca33cd194db5351b93c29e7a.tar.gz
+bb82ac96527d8cad9ee3330debbfab5c52d3652018593c9d86d009c6b09d9861  staging/kernel-configs-ad42d941608c5a793150ca6241b18f5aa12497c1.tar.gz
+5d8841d7c3e3eb63de7e42c0ddeec49b1aa1e7c9 external/llvm
+906720e8e8bd964bfcec19f60db79ef294ca0a95f32a425534c77d3dff2e91f5  staging/external.llvm-a16.tar.gz
+f82ca22dbac1cdc77ddcb9753db4900047f5d08b system/tools/xsdc
+963b0187b9a3596bdfbc155b7debfaa0c966a2f377ae2daf75cb0a29eae5999c  staging/system.tools.xsdc-a16.tar.gz
+7ceb03c2fb9a027987b23137596fddf980916847 test/app_compat/csuite
+5f88cc379f9152c5ccf5ab57151a8c3a91c3922d487278efa48ca864463f7e1c  staging/test.app_compat.csuite-a16.tar.gz
+785c9224e3c2b82e685346fc7b02d9809d21cda8 hardware/google/interfaces
+49845bf595093be9039739c0adacee7d2af025d40e42b29a0bf140cc87b4ff04  staging/hardware.google.interfaces-a16.tar.gz
+f3d42be8ff32eb4ff00873bf2762d13c013d314a system/hardware/interfaces
+a62a3304996ee768fbb3fba1d6f20f87b39623ee227612eb06d2e54be8ec1709  staging/system.hardware.interfaces-a16.tar.gz
+Patch groups: TrebleDroid frameworks/native, system/sepolicy, frameworks/base and VNDK 29; personal frameworks/base.
+Patched V4L2Decoder.cpp unchanged from the earlier checkpoint:
+6b3aff24f3c2a95d32a2147c404d7f1655bff5ad230bae4a3ac3b59e21bb8de6  matched/external/v4l2_codec2/components/V4L2Decoder.cpp
+
+First strict dependency graph error after bootstrapping:
+error: build/bazel/examples/android_test_helper_app/Android.bp:19:1: "CtsEmptyTestAppExample" depends on undefined module "cts_defaults".
+
+Separate diagnostic with ALLOW_MISSING_DEPENDENCIES=true:
+error: external/icu/android_icu4j/Android.bp:196:1: module "i18n.module.public.api" variant "android_common": i18n.module.public.api is missing tracking files for previously released library versions.
+ICU subset from prebuilts/sdk 3b7daadc4e54d51439e5ae9b4dbd96cda8b6104e used temporarily in the diagnostic source graph.
+d802177e249b3f97128699222e65c35e57ba7540 36/module-lib/api/runtime-i18n-removed.txt
+d802177e249b3f97128699222e65c35e57ba7540 36/module-lib/api/runtime-i18n.txt
+1da85f65b2555b765ed405c6d42a9d6cbb4c24bd 36/public/api/runtime-i18n-removed.txt
+b555925cbd4ad1935fbde288929eb41dabb475db 36/public/api/runtime-i18n.txt
+d802177e249b3f97128699222e65c35e57ba7540 36/system/api/runtime-i18n-removed.txt
+d802177e249b3f97128699222e65c35e57ba7540 36/system/api/runtime-i18n.txt
+c38e1233441f6f5cf2378ecf44887dd626613158 Android.bp
+Diagnostic output: out/venus-diagnostic. Full SDK and Clang download processes continued independently.
+error: libcore/JavaLibrary.bp:1150:1: module "art.module.public.api" variant "android_common": art.module.public.api is missing tracking files for previously released library versions.

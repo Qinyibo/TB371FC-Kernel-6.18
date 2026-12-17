@@ -1,0 +1,23 @@
+HAL_BEFORE_START=unset
+[   45.374645] goodix_diag: encrypted log query availability rc=0 value=0
+[   45.375282] goodix_diag: diag=9.1 register rc=0 result=0
+wrap=0 offset=0
+45.46 292.44
+/dev/goodix_fp
+/dev/sg0
+[  131.931815] tb_qseecom: registered listener_id=0x2000 via cmd=6(RW) sb_pa=<hex> sb_len=25600
+[  131.933306] tb_qseecom: registered listener_id=0x3000 via cmd=6(RW) sb_pa=<hex> sb_len=20480
+[  131.946316] tb_qseecom: registered listener_id=0x4000 via cmd=6(RW) sb_pa=<hex> sb_len=4264
+[  131.949630] tb_qseecom: registered listener_id=0xb via cmd=6(RW) sb_pa=<hex> sb_len=20480
+[  131.951073] tb_qseecom: registered listener_id=0xa via cmd=6(RW) sb_pa=<hex> sb_len=20480
+[  131.954368] tb_qseecom: registered listener_id=0x7000 via cmd=6(RW) sb_pa=<hex> sb_len=516096
+[  131.956385] tb_qseecom: registered listener_id=0x9000 via cmd=6(RW) sb_pa=<hex> sb_len=500
+[  131.957054] tb_qseecom: registered listener_id=0xb000 via cmd=6(RW) sb_pa=<hex> sb_len=1024
+[  131.958648] tb_qseecom: registered listener_id=0x1100 via cmd=6(RW) sb_pa=<hex> sb_len=20480
+[  131.961916] tb_qseecom: registered listener_id=0xc000 via cmd=6(RW) sb_pa=<hex> sb_len=25600
+get_hmac_sharing_parameters rc=0
+compute_shared_hmac rc=0 check_len=32
+HAL_BEFORE_EXPLICIT_START=
+wrap=0 offset=0
+HAL_START_REQUESTED
+133.92 854.23

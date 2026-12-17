@@ -1,0 +1,99 @@
+# TB371FC ACK 6.18.65 Venus AVC/HEVC 持久化硬解冷启动实机验收证据（脱敏）
+
+- 验证状态：DEVICE_VERIFIED
+- 测试时间：2026-12-06 14:20–14:27 CST
+- 设备标识：device-01（Lenovo TB371FC / SM8250, product: spinel, current-slot: a, unlocked: yes）
+- 基线分支：collab/ack618-usb-bugfix
+- 内核版本：Linux localhost 6.18.65-tb371fc-android16-firststage+ #9 SMP PREEMPT Sat Dec  5 21:59:45 CST 2026 aarch64
+- 刷写镜像与哈希（仅刷写已授权分区 boot_a 与 super，未触碰 recovery_a，dtbo_a 哈希未变）：
+  - boot_a.img SHA-256: 4fa2be67aee8757331a0a5e8b308c86b09798f6e512e0b3a90de1ccb7a5ea9a9
+  - dtbo_a.img SHA-256: 45fc5e3255adb44d9c3979bb6af9b87508da1508a9230585c38c976be45274c8
+  - vendor-ufs.raw SHA-256: 2cfc40d9cccf38165ccc95743063d320bbd33d4c6a7506a08b67a797d930897a
+  - super.img SHA-256: defc973f6384e7d912f58734a08c40dbf597e371b81d7062254c183fab08c8a5
+  - libv4l2_codec2_components.so (fix4) SHA-256: 7f22aa3d6df3eb8ed0c2f621b6ead39ca6830fa8ecb54ccc011036bd28634375
+  - libv4l2_codec2_common.so (hevc) SHA-256: e3990f31f922d41f56644c892198ce066868931cdc69a6b2ab592e93accd8c82
+
+## 1. 冷启动免手动状态（uptime 0 min，未执行任何手动 mount / setprop / 启停服务）
+
+$ uname -a; uptime
+Linux localhost 6.18.65-tb371fc-android16-firststage+ #9 SMP PREEMPT Sat Dec  5 21:59:45 CST 2026 aarch64 Toybox
+ 20:56:12 up 0 min,  0 users,  load average: 1.33, 0.32, 0.11
+
+$ ls -la /dev/video0 /data/misc/tb371fc-c2-v4l2-service
+-rwxr-xr-x 1 root   root     51936 1970-02-09 04:00 /data/misc/tb371fc-c2-v4l2-service
+crw-rw-rw- 1 system camera 81,   0 1970-02-09 04:00 /dev/video0
+
+$ mount | grep c2.v4l2
+/dev/block/dm-1 on /apex/com.android.hardware.media.c2.v4l2 type erofs (ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround)
+
+$ echo hal=$(getprop media.c2.hal.selection) ccodec=$(getprop debug.stagefright.ccodec) svc=$(getprop init.svc.vendor.tb371fc_c2_v4l2)
+hal=aidl ccodec=4 svc=running
+
+$ ps -ef | grep tb371fc-c2-v4l2-service | grep -v grep
+root           663     1 0 20:55:37 ?     00:00:00 tb371fc-c2-v4l2-service
+
+$ service check android.hardware.media.c2.IComponentStore/v4l2
+Service android.hardware.media.c2.IComponentStore/v4l2: found
+
+$ dumpsys media.player | grep -iE 'c2\.v4l2|c2\.qti'
+  Decoder "c2.v4l2.avc.decoder" supports
+    hal name: "c2.v4l2.avc.decoder"
+  Decoder "c2.v4l2.hevc.decoder" supports
+    hal name: "c2.v4l2.hevc.decoder"
+
+## 2. 冷启动四连测（AVC/HEVC × Surface/ByteBuffer，分离 CSD）+ Inline CSD
+
+$ grep -i venus /proc/interrupts (BEFORE)
+249:          4          0          0          0          0          0          0          0    GICv3 206 Level     venus
+
+=== 1. AVC SEPARATE CSD + Surface (render=true) ===
+Output format {crop-right=175, sar-width=1, color-format=2130708361, mime=video/raw, color-standard=4, color-transfer=3, sar-height=1, crop-bottom=159, crop-left=0, width=176, color-range=2, crop-top=0, rotation-degrees=0, height=144}
+EOS rawOutputs=61 countedFrames=60 inputRows=62/62
+
+=== 2. AVC SEPARATE CSD + ByteBuffer ===
+Output format {crop-right=175, sar-width=1, color-format=19, slice-height=160, image-data=java.nio.HeapByteBuffer[pos=0 lim=104 cap=104], mime=video/raw, stride=176, color-standard=0, color-transfer=0, sar-height=1, crop-bottom=159, crop-left=0, width=176, color-range=2, crop-top=0, rotation-degrees=0, height=160}
+EOS rawOutputs=61 countedFrames=60 inputRows=62/62
+
+=== 3. HEVC SEPARATE CSD + Surface (render=true) ===
+Output format {crop-right=175, sar-width=1, color-format=2130708361, mime=video/raw, color-standard=4, color-transfer=3, sar-height=1, crop-bottom=159, crop-left=0, width=176, color-range=2, crop-top=0, rotation-degrees=0, height=144}
+EOS rawOutputs=61 countedFrames=60 inputRows=61/61
+
+=== 4. HEVC SEPARATE CSD + ByteBuffer ===
+Output format {crop-right=175, sar-width=1, color-format=19, slice-height=160, image-data=java.nio.HeapByteBuffer[pos=0 lim=104 cap=104], mime=video/raw, stride=176, color-standard=0, color-transfer=0, sar-height=1, crop-bottom=159, crop-left=0, width=176, color-range=2, crop-top=0, rotation-degrees=0, height=160}
+EOS rawOutputs=61 countedFrames=60 inputRows=61/61
+
+=== 5. AVC INLINE CSD + Surface (render=true) ===
+EOS rawOutputs=61 countedFrames=60 inputRows=62/62
+
+=== 6. HEVC INLINE CSD + Surface (render=true) ===
+EOS rawOutputs=61 countedFrames=60 inputRows=61/61
+
+$ grep -i venus /proc/interrupts (AFTER 4-RUN)
+249:        634          0          0          0          0          0          0          0    GICv3 206 Level     venus
+
+$ dmesg | grep -iE 'venus.*error|1004|underrun|timeout'
+(no output)
+
+## 3. 默认自动选型 MediaCodec.createDecoderByType() 与解码像素图像核验
+
+=== AUTO-SELECT AVC + FRAME EXPORT ===
+AUTO_SELECTED_CODEC=c2.v4l2.avc.decoder mime=video/avc
+SAVED_FRAME frame=30 size=176x160 path=/data/local/tmp/avc_frame30.png
+RESULT mime=video/avc outEos=true outFrames=59 saved=true
+
+=== AUTO-SELECT HEVC + FRAME EXPORT ===
+AUTO_SELECTED_CODEC=c2.v4l2.hevc.decoder mime=video/hevc
+SAVED_FRAME frame=30 size=176x160 path=/data/local/tmp/hevc_frame30.png
+RESULT mime=video/hevc outEos=true outFrames=59 saved=true
+
+$ grep -i venus /proc/interrupts (AFTER AUTO-SELECT FRAME EXPORT)
+249:       1269          0          0          0          0          0          0          0    GICv3 206 Level     venus
+
+画面目视核验：avc_frame30.png 与 hevc_frame30.png 均清晰呈现 Big Buck Bunny 第 30 帧画面，色彩准确无花屏（底部 16px 为 176x160 对齐高度相对 176x144 可见裁剪区未裁剪 padding）。
+
+## 4. 基线无回归检查
+
+- 显示刷新率：mode 2, renderFrameRate 144.00002, peak-refresh-rate: 144.00 Hz, supportedRefreshRates [120.00001, 144.00002, 60.0]
+- 协处理器：remoteproc0 (slpi)=running, remoteproc1 (adsp)=running
+- 输入设备：NVTCapacitivePen、NVTCapacitiveTouchScreen、hid-over-i2c 17EF:6175 Keyboard/Touchpad/Consumer Control、pm8941_pwrkey/resin、gpio-keys 均在线
+- 网络与 USB：wlan0 UP 就绪，有线 USB ADB 稳定在线

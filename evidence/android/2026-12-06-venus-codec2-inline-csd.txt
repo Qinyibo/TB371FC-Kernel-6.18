@@ -1,0 +1,70 @@
+2026-12-06 11:41 CST | TB371FC device-01 | ACK 6.18.65
+boot_a SHA-256 ccd60bcbd68749da59552f2a776b2c93dc6d1cdee76599cfbd2088e967147483
+Temporary Codec2 library SHA-256 36d9ae537740eed7cc4ee464ab531ac51b5749edecf76dafe05dc3ef912885c0
+Probe JAR SHA-256 035923875744d35e406bcc28cf3d87456e936000ee071c7a1032d9456e6d268f
+Probe built with javac --release 11, Android 36 API and d8 --min-api 36.
+
+CLASSPATH=/data/local/tmp/venus-inline-probe.jar timeout 20 app_process / VenusMediaCodecProbe c2.v4l2.avc.decoder /data/local/tmp --inline-csd
+
+Both runs: explicit hardware component created; pending dequeue input buffer
+request cancelled; CCodec reported component died; probe exit 1.
+Venus IRQ before/after: 482/499 and 499/515.
+
+Traced run, selected ioctls from /dev/video0:
+VIDIOC_DQEVENT = 0
+VIDIOC_G_FMT CAPTURE_MPLANE = 0, NV12 176x160, stride=256, sizeimage=61440
+VIDIOC_S_FMT CAPTURE_MPLANE = 0, NV12 176x160
+VIDIOC_REQBUFS CAPTURE_MPLANE DMABUF = 0, count=25
+VIDIOC_STREAMON CAPTURE_MPLANE entered.
+Another thread issued DRM_IOCTL_VERSION on /dev/dri/renderD128 successfully
+and continued binder transactions, then received SIGSEGV (SEGV_MAPERR, NULL).
+During subsequent crash handling it received SIGSYS for setsockopt.
+No success frame count or EOS. No stack locating the first fault.
+Temporary mounts removed and init.svc.media=running. No partition writes.
+
+LLDB follow-up on the same temporary library and inline CSD probe:
+Thread VideoFramePoolF stopped at the first SIGSEGV, SEGV_MAPERR, address 0.
+x0=0 at ldr x8, [x0]. The PC was in libv4l2_codec2_components.so.
+The executable mapping starts at ELF virtual address 0x1c000.
+The fault is at mapping offset 0x2cd04, ELF address 0x48d04.
+Symbol: VideoFramePool::getBufferIdFromGraphicBlock + 0xd4.
+  48cfc: bl _C2BlockFactory::GetGraphicBlockPoolData
+  48d00: ldr x0, [sp, #32]
+  48d04: ldr x8, [x0]
+The library's GRALLOC/SECURE_LINEAR branch dereferences the returned
+block metadata before checking its type. The metadata pointer was null.
+This run did not establish which allocator ID selected that branch.
+Venus IRQ before/after: 567/584. No decoded frames or EOS.
+
+Temporary GRALLOC buffer-ID experiment:
+Starting from the 0x0 coded-size candidate, change ELF file offset
+0x48ca4 from 0x54000260 to 0x54ffff00. This redirects only allocator
+ID 0x11 to the existing first-plane DMA-BUF ID path at 0x48c84.
+Candidate SHA-256 34d1c00a5f5d3724a96fb002e25be35676ee8f6c0b3f6d32b746b2c31d291c6b
+Explicit c2.v4l2.avc.decoder, same inline CSD probe and boot image.
+MediaCodec reported video/raw, width=176, height=160, stride=176.
+Decode timed out, frames=22. No EOS. Probe exit 1.
+Venus IRQ before/after: 584/645.
+No GRALLOC source integration built. Temporary service stopped after
+checking its executable path. No partition writes.
+
+CAPTURE recycling follow-up, same candidate and probe:
+VENUS IRQ before/after: 645/706. MediaCodec timed out at 22 frames.
+Successful /dev/video0 ioctls, joining unfinished and resumed lines:
+  OUTPUT QBUF=29 (4 distinct indices), DQBUF=25 (4 distinct indices)
+  CAPTURE QBUF=25 (25 distinct indices), DQBUF=22 (22 distinct indices)
+No CAPTURE index was queued twice and no VIDIOC_DECODER_CMD was issued.
+The stream stalls before submitting all input and before drain.
+This trace does not identify whether the block pool failed to return reusable
+blocks or VideoFramePool rejected new IDs.
+A repeat without strace also timed out at 22 frames (IRQ 706/767).
+
+Output-pool identity follow-up, same candidate and inline CSD probe:
+strace -f -v -tt -yy -e trace=fstat on the temporary service.
+Filtered successful fstat calls on /dmabuf: of size 73728 bytes:
+  855 calls, 855 distinct st_ino values.
+  Last 100 calls: 100 distinct values, zero overlap with the first 25.
+The existing getDmabufId helper uses st_ino. Allocations and ID lookups
+continued after CAPTURE stopped recycling. The observed allocations did
+not supply a reusable historical ID. No partition writes.
+MediaCodec timed out at 23 frames, no EOS. Venus IRQ 829/892.

@@ -1,0 +1,28 @@
+2026-12-06 CST | TB371FC device-01 | slot a
+product: spinel
+current-slot: a
+unlocked: yes
+Linux localhost 6.18.65-tb371fc-android16-firststage+ #9 SMP PREEMPT Sat Dec 5 21:59:45 CST 2026 aarch64 Toybox
+sys.boot_completed=1
+boot_a SHA-256 ccd60bcbd68749da59552f2a776b2c93dc6d1cdee76599cfbd2088e967147483
+
+First candidate (Venus only):
+[    3.589992] qcom-venus aa00000.video-codec: probe with driver qcom-venus failed with error -2
+
+Second candidate (Venus and VideoCC):
+[    0.213411] platform aa00000.video-codec: Adding to iommu group 10
+[    3.495584] qcom-venus aa00000.video-codec: non legacy binding
+/sys/class/video4linux/video0/name: qcom-venus-decoder
+/sys/class/video4linux/video0/device: /sys/devices/platform/soc@0/aa00000.video-codec
+249:          4          0          0          0          0          0          0          0    GICv3 206 Level     venus
+[h264_v4l2m2m] Using device /dev/video0
+[h264_v4l2m2m] driver 'qcom-venus' on card 'Qualcomm Venus video decoder' in mplane mode
+[h264_v4l2m2m] requesting formats: output=H264/none capture=NV12/nv12
+Stream #0:0 -> #0:0 (h264 (h264_v4l2m2m) -> wrapped_avframe (native))
+frame=   60 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.01 bitrate=N/A speed=0.409x
+249:        165          0          0          0          0          0          0          0    GICv3 206 Level     venus
+FFmpeg exit code: 0
+
+lshal hardware default entry: DM,FC Y android.hardware.media.c2@1.0::IComponentStore/default N/A N/A
+lshal native registrations: IComponentStore/software (1.0, 1.1 and 1.2)
+dumpsys display: modeId 2, renderFrameRate 144.00002, supportedRefreshRates [120.00001, 144.00002, 60.0]

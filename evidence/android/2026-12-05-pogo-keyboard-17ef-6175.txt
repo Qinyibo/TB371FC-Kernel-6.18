@@ -1,0 +1,55 @@
+# Device: device01 (Lenovo TB371FC / SM8250, slot A, unlocked: yes)
+# Date: 2026-12-05 19:18-19:19 CST (UTC+8)
+# Kernel: 6.18.65-tb371fc-android16-firststage+ #7 SMP PREEMPT Sat Dec  5 11:07:46 CST 2026 aarch64
+# boot_a.img SHA-256: c0663f0e39403fd1afe02bb362d2e000a2927fbe45011709cbdd09a110fb625f (61,919,232 B)
+
+=== PM8150L ALWAYS-ON REGULATORS (FIXED) ===
+vreg_l1c:  state=enabled uV=1800000
+vreg_l8c:  state=enabled uV=1800000
+vreg_l10c: state=enabled uV=3000000
+
+=== I2C-13 & HID DEVICE ENUMERATION ===
+/sys/bus/i2c/devices/13-0060/driver -> bus/i2c/drivers/i2c_hid_of
+/sys/bus/hid/devices/0018:17EF:6175.0001 -> .../a94000.i2c/i2c-13/13-0060/0018:17EF:6175.0001
+
+=== DMESG KERNEL LOG ===
+[    3.079886] i2c_hid_of 13-0060: supply vdd not found, using dummy regulator
+[    3.079987] i2c_hid_of 13-0060: supply vddl not found, using dummy regulator
+[    3.456238] input: hid-over-i2c 17EF:6175 Touchpad as /devices/platform/soc@0/ac0000.geniqup/a94000.i2c/i2c-13/13-0060/0018:17EF:6175.0001/input/input4
+[    3.456467] input: hid-over-i2c 17EF:6175 Keyboard as /devices/platform/soc@0/ac0000.geniqup/a94000.i2c/i2c-13/13-0060/0018:17EF:6175.0001/input/input5
+[    3.456866] input: hid-over-i2c 17EF:6175 Consumer Control as /devices/platform/soc@0/ac0000.geniqup/a94000.i2c/i2c-13/13-0060/0018:17EF:6175.0001/input/input6
+[    3.456957] hid-multitouch 0018:17EF:6175.0001: input: I2C HID v1.00 Keyboard [hid-over-i2c 17EF:6175] on 13-0060
+
+=== /proc/bus/input/devices ===
+I: Bus=0018 Vendor=17ef Product=6175 Version=0100
+N: Name="hid-over-i2c 17EF:6175 Touchpad"
+P: Phys=13-0060
+H: Handlers=event4
+I: Bus=0018 Vendor=17ef Product=6175 Version=0100
+N: Name="hid-over-i2c 17EF:6175 Keyboard"
+P: Phys=13-0060
+H: Handlers=kbd leds event5
+I: Bus=0018 Vendor=17ef Product=6175 Version=0100
+N: Name="hid-over-i2c 17EF:6175 Consumer Control"
+P: Phys=13-0060
+H: Handlers=kbd event6
+
+=== ANDROID INPUTREADER (dumpsys input) ===
+3: hid-over-i2c 17EF:6175 Keyboard
+  Classes: KEYBOARD | ALPHAKEY
+  Path: /dev/input/event5
+  Enabled: true
+  KeyLayoutFile: /system/usr/keylayout/Generic.kl
+  KeyCharacterMapFile: /system/usr/keychars/Generic.kcm
+4: hid-over-i2c 17EF:6175 Touchpad
+  Classes: TOUCH | TOUCH_MT | TOUCHPAD
+  Path: /dev/input/event4
+  Enabled: true
+7: hid-over-i2c 17EF:6175 Consumer Control
+  Classes: KEYBOARD
+  Path: /dev/input/event6
+  Enabled: true
+Combined Device 2: Sources: KEYBOARD | MOUSE | TOUCHPAD, KeyboardType: 2
+
+=== INTERRUPTS ===
+169: 31 ... GICv3 390 Level a94000.i2c

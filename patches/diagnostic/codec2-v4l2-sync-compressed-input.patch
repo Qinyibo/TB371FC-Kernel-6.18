@@ -1,0 +1,44 @@
+Subject: [PATCH] codec2: synchronize CPU-written Venus input before QBUF
+
+The active DMA-BUF heap producer uses mmap/munmap without the write
+CPU-access transition. Issue a paired DMA_BUF_IOCTL_SYNC WRITE
+transition before queueing compressed input to V4L2.
+
+Temporary TB371FC validation covered both camera clips and a 4K HEVC
+fixture. Apply to the recorded Codec2 runtime source snapshot.
+
+diff --git a/components/V4L2Decoder.cpp b/components/V4L2Decoder.cpp
+index 0f0d51c..afa857c 100644
+--- a/components/V4L2Decoder.cpp
++++ b/components/V4L2Decoder.cpp
+@@ -11,7 +11,10 @@
+
+ #include <algorithm>
+ #include <errno.h>
++#include <linux/dma-buf.h>
++#include <sys/ioctl.h>
+ #include <sys/stat.h>
++#include <unistd.h>
+ #include <vector>
+
+ #include <base/bind.h>
+@@ -340,6 +343,19 @@ void V4L2Decoder::pumpDecodeRequest() {
+             ALOGE("Input QBUF: fstat failed bitstream=%d slot=%zu fd=%d errno=%d",
+                   bitstreamId, inputBuffer->bufferId(), dmabufFd, errno);
+         }
++        // Transfer CPU-written compressed input to the non-coherent decoder.
++        struct dma_buf_sync sync = { .flags = DMA_BUF_SYNC_START | DMA_BUF_SYNC_WRITE };
++        if (TEMP_FAILURE_RETRY(::ioctl(dmabufFd, DMA_BUF_IOCTL_SYNC, &sync)) < 0) {
++            ALOGE("Failed to begin compressed-input DMA-BUF sync: %d", errno);
++            onError();
++            return;
++        }
++        sync.flags = DMA_BUF_SYNC_END | DMA_BUF_SYNC_WRITE;
++        if (TEMP_FAILURE_RETRY(::ioctl(dmabufFd, DMA_BUF_IOCTL_SYNC, &sync)) < 0) {
++            ALOGE("Failed to finish compressed-input DMA-BUF sync: %d", errno);
++            onError();
++            return;
++        }
+         fds.push_back(dmabufFd);
+         if (!std::move(*inputBuffer).queueDMABuf(fds)) {
+             ALOGE("%s(): Failed to QBUF to input queue, bitstreamId=%d", __func__, bitstreamId);

@@ -1,0 +1,151 @@
+[0018 baseline]
+1 PASS DMABUF input slots=16
+2 PASS DMABUF input slots=16
+3 PASS DMABUF input slots=16
+4 PASS DMABUF input slots=16
+5 PASS DMABUF input slots=16
+6 PASS DMABUF input slots=16
+7 PASS DMABUF input slots=16
+8 PASS DMABUF input slots=16
+9 PASS DMABUF input slots=16
+10 PASS DMABUF input slots=16
+11 PASS DMABUF input slots=16
+12 PASS DMABUF input slots=16
+13 PASS DMABUF input slots=16
+14 PASS DMABUF input slots=16
+15 PASS DMABUF input slots=16
+16 PASS DMABUF input slots=16
+17 PASS DMABUF input slots=16
+18 PASS DMABUF input slots=16
+19 PASS DMABUF input slots=16
+20 PASS DMABUF input slots=16
+21 PASS DMABUF input slots=16
+22 PASS DMABUF input slots=16
+23 PASS DMABUF input slots=16
+24 PASS DMABUF input slots=16
+25 FAIL
+VIDIOC_REQBUFS(OUTPUT_MPLANE, DMABUF): Input/output error
+device=/dev/video14 driver=qcom-venus card=Qualcomm Venus video decoder
+TRY_DECODER_CMD(STOP)=ok
+SOURCE_CHANGE subscription=ok
+S_FMT request=1920x1080
+S_FMT negotiated=1920x1080 sizeimage=1568768
+[37314.065827] qcom-venus aa00000.video-codec: hfi_session_init: HFI error 0x5 (state 2)
+[37314.066264] qcom-venus aa00000.video-codec: hfi_session_init: HFI error 0x5 (state 2)
+[37314.066620] qcom-venus aa00000.video-codec: hfi_session_init: HFI error 0x5 (state 2)
+[37434.228631] qcom-venus aa00000.video-codec: hfi_session_init: HFI error 0x5 (state 2)
+
+[ABI]
+venus-core validated imports 141
+venus-dec validated imports 127
+videobuf2-dma-contig validated imports 44
+All retained module consumers of new media exports match
+
+[Temporary module]
+1 PASS DMABUF input slots=16
+2 PASS DMABUF input slots=16
+3 PASS DMABUF input slots=16
+4 PASS DMABUF input slots=16
+5 PASS DMABUF input slots=16
+6 PASS DMABUF input slots=16
+7 PASS DMABUF input slots=16
+8 PASS DMABUF input slots=16
+9 PASS DMABUF input slots=16
+10 PASS DMABUF input slots=16
+11 PASS DMABUF input slots=16
+12 PASS DMABUF input slots=16
+13 PASS DMABUF input slots=16
+14 PASS DMABUF input slots=16
+15 PASS DMABUF input slots=16
+16 PASS DMABUF input slots=16
+17 PASS DMABUF input slots=16
+18 PASS DMABUF input slots=16
+19 PASS DMABUF input slots=16
+20 PASS DMABUF input slots=16
+21 PASS DMABUF input slots=16
+22 PASS DMABUF input slots=16
+23 PASS DMABUF input slots=16
+24 PASS DMABUF input slots=16
+25 PASS DMABUF input slots=16
+26 PASS DMABUF input slots=16
+27 PASS DMABUF input slots=16
+28 PASS DMABUF input slots=16
+29 PASS DMABUF input slots=16
+30 PASS DMABUF input slots=16
+31 PASS DMABUF input slots=16
+32 PASS DMABUF input slots=16
+33 PASS DMABUF input slots=16
+34 PASS DMABUF input slots=16
+35 PASS DMABUF input slots=16
+36 PASS DMABUF input slots=16
+37 PASS DMABUF input slots=16
+38 PASS DMABUF input slots=16
+39 PASS DMABUF input slots=16
+40 PASS DMABUF input slots=16
+41 PASS DMABUF input slots=16
+42 PASS DMABUF input slots=16
+43 PASS DMABUF input slots=16
+44 PASS DMABUF input slots=16
+45 PASS DMABUF input slots=16
+46 PASS DMABUF input slots=16
+47 PASS DMABUF input slots=16
+48 PASS DMABUF input slots=16
+venus_dec 36864 0 -
+
+[Fastboot preflight and write]
+product: spinel
+Finished. Total time: 0.003s
+current-slot: a
+Finished. Total time: 0.002s
+unlocked: yes
+Finished. Total time: 0.002s
+slot-retry-count:a: 5
+Finished. Total time: 0.002s
+Fetching super (offset=0, size=100000)             FAILED (fetch:super:0x00000000:0x00100000 request failed: remote: 'unknown command')
+Failed to fetch first 1048576 bytes of super partition
+Sending 'boot_a' (77616 KB)                        OKAY [  0.184s]
+Writing 'boot_a'                                   OKAY [  0.247s]
+Finished. Total time: 0.485s
+
+[Android boot and partition readback]
+hardware=tb371fc
+slot=_a
+boot_completed=1
+uptime=36.72 227.83
+venus_dec 36864 0 -
+9f2bb0a85477be1ff90a890af91b7de49f77fdaf90d002b42e140c87eb890579  -
+
+[Persistent stress]
+1 PASS DMABUF input slots=16
+2 PASS DMABUF input slots=16
+3 PASS DMABUF input slots=16
+4 PASS DMABUF input slots=16
+5 PASS DMABUF input slots=16
+6 PASS DMABUF input slots=16
+7 PASS DMABUF input slots=16
+8 PASS DMABUF input slots=16
+9 PASS DMABUF input slots=16
+10 PASS DMABUF input slots=16
+11 PASS DMABUF input slots=16
+12 PASS DMABUF input slots=16
+13 PASS DMABUF input slots=16
+14 PASS DMABUF input slots=16
+15 PASS DMABUF input slots=16
+16 PASS DMABUF input slots=16
+17 PASS DMABUF input slots=16
+18 PASS DMABUF input slots=16
+19 PASS DMABUF input slots=16
+20 PASS DMABUF input slots=16
+21 PASS DMABUF input slots=16
+22 PASS DMABUF input slots=16
+23 PASS DMABUF input slots=16
+24 PASS DMABUF input slots=16
+25 PASS DMABUF input slots=16
+26 PASS DMABUF input slots=16
+27 PASS DMABUF input slots=16
+28 PASS DMABUF input slots=16
+29 PASS DMABUF input slots=16
+30 PASS DMABUF input slots=16
+31 PASS DMABUF input slots=16
+32 PASS DMABUF input slots=16
+Service android.hardware.media.c2.IComponentStore/v4l2: found

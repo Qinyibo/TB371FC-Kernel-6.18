@@ -1,0 +1,52 @@
+TB371FC device-01, 2026-12-07 CST
+Build root: /hy-tmp/tb371fc-soong-23.0/matched
+Existing GSI: 23.0-20260109-VANILLA-EXT4-GSI; build ID BP2A.250805.005; vendor VNDK 30.
+
+Post-reconnect Go bootstrap:
+Failed to find deps of android/soong/cmd/soong_ui: Error parsing directory "/hy-tmp/tb371fc-soong-23.0/matched/external/golang-protobuf/proto": open /hy-tmp/tb371fc-soong-23.0/matched/external/golang-protobuf/proto: no such file or directory
+exit status 1
+
+Source checkouts (HEAD, before uncommitted publisher patches):
+prebuilts/go/linux-x86       f88af64a3b03b7ea14489d60349913a48a584ea3
+prebuilts/build-tools        8c01d80d728e5bf542e7d754064994d3f1107a7d
+prebuilts/bazel/common       e24e8ba7c6deed0e2e9c36ad6f255437acd98e0d
+external/golang-protobuf     6eeb1ac698bf7ebfb1cede2bcf953be393ee0908
+external/starlark-go         4947cdc739c985f6d86941e22894f5cefe7c9e9a
+toolchain/pgo-profiles       17fc8d37e16aaf065334058cc02a82f0df195340
+device/phh/treble            39ba82ef89ff5bf6b22ca8f147dbf317bffa20ed
+vendor/hardware_overlay      a53a5bc2cfef1e0d906d6f845f34d74cf2977f14
+vendor/lineage               ca60a89015cd910dd0d1dd77888e40a738ffc414
+prebuilts/vndk/v28           507526a5b27a170aea338ff747c7d6ecc9bb91bb
+prebuilts/vndk/v29           bef5d37dda9360940964f097d612c8032e140961
+prebuilts/vndk/v30           5f9884aa352825291757dfd6694b874ad8c1805e
+prebuilts/vndk/v31           1a059a5a203352d3e0c2fd3ccff5719cc37fc340
+prebuilts/vndk/v32           e1ba8043f8368220b412c18ee8392850ab009aae
+prebuilts/vndk/v33           d79ad875113d34c9665a65b8a33dcf7a4fb7dcf1
+prebuilts/vndk/v34           c8a125b446f5bb1e6a1ef0816f429f95508d74db
+go version go1.23.4 linux/amd64
+javac 21.0.13.1
+
+Product configuration and Blueprint (22:28–22:29 CST):
+PLATFORM_VERSION=16
+LINEAGE_VERSION=23.0-20261207-VANILLA-EXT4-GSI
+TARGET_PRODUCT=lineage_arm64_bvN4
+TARGET_BUILD_VARIANT=userdebug
+TARGET_ARCH=arm64
+TARGET_ARCH_VARIANT=armv8-a
+BUILD_ID=BP2A.250805.005
+[100% 1/1] bootstrap blueprint
+FAILED: bootstrap blueprint
+error: external/golang-protobuf/Android.gen.bp:559:1: "golang-protobuf-internal-order" depends on undefined module "go-cmp". Did you mean ["go2bp"]?
+
+Build command: source build/envsetup.sh; lunch lineage_arm64_bvN4-bp2a-userdebug; m -j8 com.android.hardware.media.c2.v4l2.
+OVERRIDE_ANDROID_JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64. nsjail is unavailable in this cloud container.
+
+22:31 CST: external/go-cmp installed from GitHub's Android 16 r1 tag archive.
+  archive commit 4a13125a7861afd001fdfd015473d302e3b56253
+  archive SHA-256 596e6b4530a73cc7a24523745e3d280ae7f1bf7c62adec92d0729d05d40a5a38
+Retried with fresh OUT_DIR=out/venus-exact using the Android Go checkout.
+  [100% 1/1] bootstrap blueprint
+  FAILED: bootstrap blueprint
+  error: hardware/interfaces/compatibility_matrices/build/Android.bp:24:1: "vintf-compatibility-matrix-soong-rules" depends on undefined module "kernel-config-soong-rules".
+
+No patched service ELF/APEX produced or loaded at this checkpoint. ADB readback: A slot, only IComponentStore/software.

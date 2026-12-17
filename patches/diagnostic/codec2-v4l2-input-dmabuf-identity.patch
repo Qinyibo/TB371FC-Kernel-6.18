@@ -1,0 +1,34 @@
+diff --git a/components/V4L2Decoder.cpp b/components/V4L2Decoder.cpp
+--- a/components/V4L2Decoder.cpp
++++ b/components/V4L2Decoder.cpp
+@@ -9,6 +9,8 @@
+ #include <stdint.h>
+
+ #include <algorithm>
++#include <errno.h>
++#include <sys/stat.h>
+ #include <vector>
+
+ #include <base/bind.h>
+@@ -325,7 +326,20 @@ void V4L2Decoder::pumpDecodeRequest() {
+         inputBuffer->setPlaneDataOffset(0, request.buffer->offset);
+         inputBuffer->setPlaneBytesUsed(0, request.buffer->offset + request.buffer->size);
+         std::vector<int> fds;
+-        fds.push_back(std::move(request.buffer->dmabuf.handle()->data[0]));
++        const int dmabufFd = request.buffer->dmabuf.handle()->data[0];
++        struct stat dmabufStat = {};
++        if (fstat(dmabufFd, &dmabufStat) == 0) {
++            ALOGI("Input QBUF: bitstream=%d slot=%zu fd=%d inode=%llu size=%lld "
++                  "plane=%zu bytesused=%zu offset=%zu",
++                  bitstreamId, inputBuffer->bufferId(), dmabufFd,
++                  static_cast<unsigned long long>(dmabufStat.st_ino),
++                  static_cast<long long>(dmabufStat.st_size), planeSize,
++                  request.buffer->offset + request.buffer->size, request.buffer->offset);
++        } else {
++            ALOGE("Input QBUF: fstat failed bitstream=%d slot=%zu fd=%d errno=%d",
++                  bitstreamId, inputBuffer->bufferId(), dmabufFd, errno);
++        }
++        fds.push_back(dmabufFd);
+         if (!std::move(*inputBuffer).queueDMABuf(fds)) {
+             ALOGE("%s(): Failed to QBUF to input queue, bitstreamId=%d", __func__, bitstreamId);
+             onError();

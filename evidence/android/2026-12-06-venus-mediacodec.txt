@@ -1,0 +1,18 @@
+2026-12-06 CST | TB371FC device-01 | SDK 36
+boot_a SHA-256 ccd60bcbd68749da59552f2a776b2c93dc6d1cdee76599cfbd2088e967147483
+Probe jar SHA-256 1f4a2d5c6e078c0a3ee0bbe997b68955f8277b4308dcc45221329e9fa1dc0c4c
+Sample info SHA-256 058b4ccdd3322b982b0e3abe5a8689771e072dd5e8fd82d4df937d8b35a4b0cc
+Build: JDK 21, Android Build Tools 36 d8, compile-only android-all 16-robolectric-13921718.
+
+Venus IRQ before probes: 382
+AVC c2.android.avc.decoder hardware=false software=true
+AVC OMX.google.h264.decoder hardware=false software=true
+AVC c2.qti.avc.decoder hardware=true software=false
+java.lang.IllegalStateException: AVC component absent: c2.v4l2.avc.decoder
+v4l2_rc=1
+Creating c2.qti.avc.decoder
+android.media.MediaCodec$CodecException:
+    at android.media.MediaCodec.native_configure(Native Method)
+    at VenusMediaCodecProbe.decode(VenusMediaCodecProbe.java:54)
+qti_rc=1
+Venus IRQ after probes: 382

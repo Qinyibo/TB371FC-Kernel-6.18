@@ -1,0 +1,14 @@
+Host time: 2026-12-07 13:03:55 +0800
+Device: device-01 TB371FC; workspace base eee074b.
+User chose to append one fingerprint using Android Settings. Existing fingerprint retained. The 120-second observation window was passive; no HAL requests or template inspection were initiated.
+Captured stages, in order:
+enroll_save rc=0
+group_begin
+probes=removed
+
+Separate framework snapshot after user completed enrollment:
+"count":2
+HAL deaths since last reboot: 0
+Current operation: null
+
+One save returned success and a group-selection entry followed. Neither direct nor callback enumeration was observed in the registered process threads in this window, so no count for the new enrollment before or after group change was obtained. The framework count is not the HAL count.

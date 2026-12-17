@@ -1,0 +1,31 @@
+TB371FC, 2026-12-07 CST, device-01
+Build root: /hy-tmp/tb371fc-soong-23.0/matched
+LineageOS manifest commit selected at or before the running GSI build timestamp:
+  ce1eaae520dadac5f7e53c6b64cc8bc71846fd0f
+Repo launcher implementation: v2.74.1 / 83eb32ef8758d5f89bdc7237b7513e40cadd1409
+GSI release and local manifest:
+  MisterZtr/LineageOS_gsi a27d4ee6c2b6c5051f27608e498b484563e2b328
+  MisterZtr/treble_manifest 07d2623a8596b3eb8f3fa8f61a43ef40bb6087b1
+Core source checked out:
+  build/make         083aa4a4442dae34a6922395a8191cdcaedb5775
+  build/soong        4464cf4858b2f3d274cb31e6b3640ee91f110a51
+  build/blueprint    dcb14f2e146f40cf1f212efb220e9aa1f3cfc280 (Android 16 r1, transferred from local Git checkout)
+  build/release      fa3e8d4a3868fd2dc17c89a8845480c8cd5ce643
+  frameworks/av      f13e44db891bf5caf478062365372a8fbc23e45f
+  frameworks/native  2856362fe39c39ccb836f307ead0f2b056960e40
+  bionic             5e704b240138776d1b6a54892d3619424ff4016a
+  system/core        89c2f26434ac95d49893b1604492525c23ccc5e4
+  device/phh/treble  ad694645eb591f00b3acced10b546397812435ec
+Patched external/v4l2_codec2/V4L2Decoder.cpp SHA-256:
+  6b3aff24f3c2a95d32a2147c404d7f1655bff5ad230bae4a3ac3b59e21bb8de6
+Soong target attempted: com.android.hardware.media.c2.v4l2
+Go: 1.23.4 linux/amd64; upstream tar SHA-256:
+  6924efde5de86fe277676e929dc9917d466efa02fb934197bc2eba35d5680971
+Last target attempt: Blueprint microfactory failed to find Go standard package
+archives (could not import bytes, crypto/sha1, flag, fmt, etc.). No Codec2
+compile or output. The AOSP prebuilts sync was incomplete. Direct cloud Git
+fetch of Blueprint timed out after 131149 ms; local Git successfully obtained
+the exact tag. At the last reachable checkpoint, 23 projects were checked out
+and a 75-project scoped sync was running. 110 GiB remained on /hy-tmp.
+22:13 CST: reconnect attempts closed during SSH before authentication. The
+status of the previously running sync and of the retained remote tree is unknown.

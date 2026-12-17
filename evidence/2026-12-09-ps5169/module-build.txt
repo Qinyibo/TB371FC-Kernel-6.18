@@ -1,0 +1,19 @@
+2026-12-09 (Asia/Shanghai)
+Status: BUILD_ONLY. Existing device-01 reports ACK 6.18.65 and boot_completed=1
+with the previous PS5169 module loaded. The candidate was not loaded on device.
+
+ACK baseline: c22205f6c5bc5c483d45ffd8d39340a505976a2a
+Stack: peripherals/0005, ack-61865/0016, peripherals/0006
+Application: both follow-up patches applied with --fuzz=0.
+Toolchain: Android Clang r596125 (22.0.2).
+Kbuild: make -C "$kernel_src" O="$kernel_out" M="$candidate" ARCH=arm64 LLVM=1 LLVM_IAS=1 W=1 modules
+Successful output: CC [M] ps5169.o, MODPOST Module.symvers, LD [M] ps5169.ko
+Kernel configuration SHA-256: 1fa269625aa626657f40572a24f8c120993609a615e3f5859ba939b7d06506ae
+Module.symvers SHA-256: 05d7eb82cfe87ce10e9733cfbb333921ed638471dba151414703b2bd78a06222
+ps5169.ko SHA-256: bf68ff66619feb814a7b6daa59530c65b07bca20e322166d2dd722187ef0f799
+vermagic: 6.18.65-tb371fc-android16-firststage+ SMP preempt mod_unload modversions aarch64
+
+The initial out-abi directory failed MODPOST with an invalid symbol dump.
+The successful external module build used the existing complete out directory.
+Gain setup now issues one masked register update, down from three.
+USB orientation, data, and DisplayPort still need candidate hardware validation.

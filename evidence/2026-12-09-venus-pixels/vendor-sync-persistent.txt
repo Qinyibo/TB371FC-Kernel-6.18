@@ -1,0 +1,82 @@
+TB371FC device-01 | 2026-12-09 Asia/Shanghai | ACK 6.18.65 #15 | LineageOS 23 | handoff requested at 49f17ef
+Vendor EROFS inventory: 2943 paths, only libv4l2_codec2_components.so content changed. Mode, uid, gid, rdev and xattrs matched.
+product: spinel
+Finished. Total time: 0.002s
+current-slot: a
+Finished. Total time: 0.002s
+unlocked: yes
+Finished. Total time: 0.001s
+slot-retry-count:a: 6
+Finished. Total time: 0.002s
+Fetching super (offset=0, size=100000)             FAILED (fetch:super:0x00000000:0x00100000 request failed: remote: 'unknown command')
+Failed to fetch first 1048576 bytes of super partition
+Warning: skip copying super image avb footer due to sparse image.
+Sending sparse 'super' 1/5 (721920 KB)             OKAY [  1.715s]
+Writing 'super'                                    OKAY [  0.000s]
+Sending sparse 'super' 2/5 (720896 KB)             OKAY [ 10.821s]
+Writing 'super'                                    OKAY [  0.000s]
+Sending sparse 'super' 3/5 (720896 KB)             OKAY [  9.951s]
+Writing 'super'                                    OKAY [  0.000s]
+Sending sparse 'super' 4/5 (721668 KB)             OKAY [ 10.181s]
+Writing 'super'                                    OKAY [  0.000s]
+Sending sparse 'super' 5/5 (238372 KB)             OKAY [ 10.361s]
+Writing 'super'                                    OKAY [  0.000s]
+Finished. Total time: 43.050s
+Rebooting                                          OKAY [  3.740s]
+Finished. Total time: 3.740s
+Sparse super SHA-256 2b3f80a3a7c5394e429ffbd160fadfd228b3bc4779e34efbd489630bda1a0e39
+1
+_a
+bb88079fefb7575150fe697101e5f58b4223688966ff79b17fa04a199bd4e923  /dev/block/mapper/vendor_a
+f37263963360851401b6f46f80bea9965aefc034175834c949206dc56f3ecb9d  /dev/block/mapper/system_a
+1b5ce456b7bf8b2e780acebd7a76eb4cd1b9d3163224ccbf0a12f0638d985bdc  /apex/com.android.hardware.media.c2.v4l2/lib64/libv4l2_codec2_components.so
+Service android.hardware.media.c2.IComponentStore/v4l2: found
+
+Persistent hardware Surface output versus FFmpeg, full frames compared by PTS
+h264-1080p-intra PASS component=c2.v4l2.avc.decoder decoded_frames=36 eos=true
+  Exact I420 frames 36/36
+Missing source indices through the last captured frame: []
+h264-1080p-refs PASS component=c2.v4l2.avc.decoder decoded_frames=36 eos=true
+  Exact I420 frames 36/36
+Missing source indices through the last captured frame: []
+h264-2160p-intra PASS component=c2.v4l2.avc.decoder decoded_frames=36 eos=true
+  Exact I420 frames 36/36
+Missing source indices through the last captured frame: []
+h264-2160p-refs PASS component=c2.v4l2.avc.decoder decoded_frames=36 eos=true
+  Exact I420 frames 36/36
+Missing source indices through the last captured frame: []
+hevc-1080p-intra PASS component=c2.v4l2.hevc.decoder decoded_frames=36 eos=true
+  Exact I420 frames 36/36
+Missing source indices through the last captured frame: []
+hevc-1080p-refs PASS component=c2.v4l2.hevc.decoder decoded_frames=36 eos=true
+  Exact I420 frames 36/36
+Missing source indices through the last captured frame: []
+hevc-2160p-intra PASS component=c2.v4l2.hevc.decoder decoded_frames=36 eos=true
+  Exact I420 frames 36/36
+Missing source indices through the last captured frame: []
+hevc-2160p-refs PASS component=c2.v4l2.hevc.decoder decoded_frames=36 eos=true
+  Exact I420 frames 36/36
+Missing source indices through the last captured frame: []
+camera-01 PASS component=c2.v4l2.avc.decoder decoded_frames=166 eos=true
+  Exact I420 frames 166/166
+Missing source indices through the last captured frame: []
+camera-02 PASS component=c2.v4l2.avc.decoder decoded_frames=164 eos=true
+  Exact I420 frames 164/164
+Missing source indices through the last captured frame: []
+
+Long 4K HEVC (240 expected)
+java.lang.IllegalStateException: Pending dequeue input buffer request cancelled
+java.lang.IllegalStateException: Decode timed out, frames=196, inputRows=201/240, inputEos=false
+  Exact I420 frames 196/196 in timed-out run
+PASS component=c2.v4l2.hevc.decoder decoded_frames=240 eos=true
+
+4K HEVC Gallery (Glimpse): screenshot 00:01 before seek, screenshot 00:05 after drag to 5 s; paused at target.
+4K HEVC VLC 3.7.2: video rendered after seek with time 00:06/00:08 and playback active.
+01-08 21:26:03.232  5600  5640 D VLC     : [b400fd51fae44180/1608] libvlc demux: seeking with 1689ms preroll (use input-fast-seek to avoid)
+01-08 21:26:05.691   731  5651 W V4L2DecodeComponent: There are remaining works except EOS work. abandon them.
+
+VLC/Glimpse retest on the same vendor (2026-12-09 Beijing time)
+VLC 3.7.2 selected c2.v4l2 hardware for all four samples. 4K AVC and 4K HEVC had visually intact screenshots after progress bar drag and resumed playback. VLC logged one late picture for 4K HEVC during startup.
+1080p AVC and HEVC I/P samples loop-remuxed eight times with FFmpeg stream copy showed colored horizontal lines in VLC both before and after drag. Glimpse showed the same artifacts on both MP4s with c2.v4l2. FFmpeg software decoding of the first 36 frames matched the corresponding pre-remux originals by raw YUV SHA-256.
+The unmodified 8 s 1080p AVC comparison sample displayed properly at the captured points in both apps and used c2.v4l2.avc.decoder in VLC. The original 36 Annex B frames from each of the two synthetic clips, configured with the corresponding loop-remuxed MP4's CSD, matched FFmpeg 36/36 through the ImageReader Surface and reached EOS. The two probes did not exercise player MP4 packet delivery or its display Surface.
+VLC reported one late picture for the 1080p HEVC sample in the recorded window. Aggregate playback frame loss was not established. App screenshots and source logs retained locally under artifacts/2026-12-09/venus-vendor-sync/retest-vlc/.

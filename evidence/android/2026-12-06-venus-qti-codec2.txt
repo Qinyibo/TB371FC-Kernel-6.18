@@ -1,0 +1,20 @@
+2026-12-06 CST | TB371FC device-01 | slot a
+boot_a SHA-256 ccd60bcbd68749da59552f2a776b2c93dc6d1cdee76599cfbd2088e967147483
+
+Manual QTI service startup under strace, with the init-managed instance stopped.
+Before alias:
+openat(AT_FDCWD, "/dev/video32", O_RDWR|O_LARGEFILE) = -1 ENOENT
+openat(AT_FDCWD, "/dev/video33", O_RDWR|O_LARGEFILE) = -1 ENOENT
+
+With /dev/video32 temporarily linked to /dev/video0:
+openat(AT_FDCWD, "/dev/video32", O_RDWR|O_LARGEFILE) = 6</dev/video0>
+VIDIOC_SUBSCRIBE_EVENT = -1 EINVAL
+VIDIOC_QUERYCAP = 0: qcom-venus, Qualcomm Venus video decoder, VIDEO_M2M_MPLANE
+VIDIOC_ENUM_FMT = 0: NV12 (capture), H264 and HEVC (output)
+VIDIOC_ENUM_FRAMESIZES for H264 = 0
+VIDIOC_S_CTRL id=0x992027 value=4 = -1 EINVAL
+VIDIOC_S_FMT = 0
+VIDIOC_G_CTRL id=V4L2_CID_MIN_BUFFERS_FOR_OUTPUT = -1 EINVAL
+lshal: DM,FC Y android.hardware.media.c2@1.0::IComponentStore/default N/A N/A
+
+Post-test: aliases removed, init-managed QTI service running, sys.boot_completed=1.

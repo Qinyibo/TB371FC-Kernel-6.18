@@ -1,0 +1,17 @@
+Host time: 2026-12-07 12:51:02 +0800
+Device: device-01; TB371FC, A slot; same unflashed test environment; workspace HEAD eee074b.
+Preconditions: current user unlocked, display on, fingerprint queue idle. Existing Goodix HAL and diagnostic client SHA-256 matched the recorded versions. Standard enumerate only; no group switch or credential/template reads. Dynamic instrumentation recorded only return status and result count.
+before:
+"count":1
+HAL deaths since last reboot: 0
+Current operation: null
+enumerate_status=0
+rc=0
+count=0
+hal_process=unchanged
+after:
+"count":1
+HAL deaths since last reboot: 0
+Current operation: null
+wrap=0 offset=0
+probes=removed

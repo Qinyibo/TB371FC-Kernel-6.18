@@ -1,0 +1,12 @@
+/dts-v1/;
+/plugin/;
+/ {
+ fragment@0 {
+  target-path = "/soc@0/cci@ac50000/i2c-bus@1";
+  __overlay__ { status = "disabled"; };
+ };
+ fragment@1 {
+  target-path = "/soc@0/cci@ac50000";
+  __overlay__ { status = "okay"; };
+ };
+};

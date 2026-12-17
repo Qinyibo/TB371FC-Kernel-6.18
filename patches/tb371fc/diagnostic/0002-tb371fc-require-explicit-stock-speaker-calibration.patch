@@ -1,0 +1,45 @@
+TB371FC: require explicit cold-boot speaker calibration on the physical codec path
+
+The initial downstream codec port uses a generic firmware filename and
+permits runtime overrides. Keep the default for unrelated boards but
+refuse TB371FC/spinel probe before requesting/resetting any GPIO unless
+the boot or module configuration specifies one of its two stock
+containers. Make the module parameter read-only after initialization.
+This guard does not infer QS/YC: only the same-unit stock selection
+can authorize picking a file, and only verified Lenovo blobs should
+be packaged.
+
+Compiled offline with matching Clang r596125 (22.0.2). Object SHA-256
+9bb74121ea62873a12e6c8cf286092970aae6a7ae220e0d528b5fc6b3fc97e7a.
+Not booted or loaded. All four physical codec nodes remain disabled
+in the running diagnostic build.
+
+--- a/sound/soc/codecs/tfa98xx-downstream/tfa98xx.c
++++ b/sound/soc/codecs/tfa98xx-downstream/tfa98xx.c
+@@ -67,7 +67,7 @@
+ 
+ 
+ static char *fw_name = "tfa98xx.cnt";
+-module_param(fw_name, charp, S_IRUGO | S_IWUSR);
++module_param(fw_name, charp, 0444);
+ MODULE_PARM_DESC(fw_name, "TFA98xx DSP firmware (container file) name.");
+ 
+ static int tfa98xx_get_fssel(unsigned int rate);
+@@ -1897,6 +1897,18 @@
+ 	int irq_flags;
+ 	unsigned int reg;
+ 	int ret;
++
++	/*
++	 * These two original containers are not interchangeable. Refuse
++	 * probe before touching any reset GPIO if this board has not been
++	 * provisioned with the container selected from its stock evidence.
++	 */
++	if ((of_machine_is_compatible("lenovo,tb371fc") ||
++	     of_machine_is_compatible("lenovo,spinel")) &&
++	    (!fw_name || (strcmp(fw_name, "tfa98xx_QS.cnt") &&
++			  strcmp(fw_name, "tfa98xx_YC.cnt"))))
++		return dev_err_probe(&i2c->dev, -EINVAL,
++				     "explicit TB371FC speaker calibration required\n");
+ 
+ 	pr_info("addr=0x%x\n", i2c->addr);
