@@ -1,0 +1,44 @@
+schema_version: 1
+project: TB371FC-AOSP17-QPR2
+branch: collab/aosp17-qpr2-offline-prep
+base_bringup_branch: collab/tb371fc-bringup-20261207
+base_bringup_commit: e9d7367bc6f42be748ecf51f733b5c0912720b07
+
+# Ownership token: deepseek | gemini | human
+owner: deepseek
+phase: phase-1-preflight
+current_step: step-1-preflight-audit
+retry_count: 0
+max_local_retries: 2
+max_cross_ai_rounds: 3
+
+guardrails:
+  reuse_kernel_version: "6.18.65"
+  keep_oot_modules: true
+  keep_vendor_api_level: true
+  enable_memfd_class_in_phase1: false
+  modify_fstab_wrappedkey: false
+  initial_selinux_mode: permissive
+  max_report_lines: 200
+
+steps:
+  - id: step-1-preflight-audit
+    status: pending
+    summary: "Run tools/aosp17-qpr2/preflight_audit.sh against device tree & 6.18.65 .config"
+  - id: step-2-tree-and-overlay-prep
+    status: pending
+    summary: "Fix ueventd.rc path, remove deprecated props, integrate AOSP 17 tablet RRO overlays"
+  - id: step-3-build-aosp17-qpr2
+    status: pending
+    summary: "Build AOSP 17 QPR2 image (verify camera-af-torch.qcom.so and Mesa 25.2.8 Turnip linkage)"
+  - id: step-4-first-boot-permissive
+    status: pending
+    summary: "Flash inactive slot in permissive mode and run collect_boot_report.sh"
+  - id: step-5-hw-regression-and-enforcing
+    status: pending
+    summary: "Verify peripherals, fix camera predictive-back/HWC/VRR conflicts, close SELinux enforcing"
+
+last_updated_utc: "2026-12-08T04:32:00Z"
+last_actor: gemini
+last_report: ""
+blocking_issue: ""

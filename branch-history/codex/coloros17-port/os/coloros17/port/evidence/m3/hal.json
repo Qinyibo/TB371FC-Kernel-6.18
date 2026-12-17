@@ -1,0 +1,694 @@
+{
+  "bin/hw/android.hardware.audio.service": {
+    "abi": "lib",
+    "sha256": "54959448a1fb708574a037024a981bee739c60c202a3fc0d3309dd59e2f2879b",
+    "needed": {
+      "libcutils.so": [
+        "vndk30",
+        "system"
+      ],
+      "libbinder.so": [
+        "vndk30",
+        "system"
+      ],
+      "libhwbinder.so": [
+        "vendor"
+      ],
+      "libhidlbase.so": [
+        "vndk30",
+        "system"
+      ],
+      "liblog.so": [
+        "system"
+      ],
+      "libutils.so": [
+        "vndk30",
+        "system"
+      ],
+      "libhardware.so": [
+        "vndk30",
+        "system"
+      ],
+      "libc++.so": [
+        "vndk30",
+        "system"
+      ],
+      "libc.so": [
+        "system"
+      ],
+      "libm.so": [
+        "system"
+      ],
+      "libdl.so": [
+        "system"
+      ]
+    },
+    "absent": []
+  },
+  "bin/hw/android.hardware.bluetooth-service.btlinux": {
+    "abi": "lib64",
+    "sha256": "fde53ab70c7f4de7576305dd9dadf9b5d4e8b0cc4b6bc2cee6eaf548519ccaf6",
+    "needed": {
+      "liblog.so": [
+        "system"
+      ],
+      "libbinder_ndk.so": [
+        "system"
+      ],
+      "libc.so": [
+        "system"
+      ]
+    },
+    "absent": []
+  },
+  "bin/hw/android.hardware.bluetooth@1.0-service-qti": {
+    "abi": "lib64",
+    "sha256": "ea4f3cd5755bcbcde298a842aaed870afe9e1248db4df77cc7266aa06af3392a",
+    "needed": {
+      "liblog.so": [
+        "system"
+      ],
+      "libcutils.so": [
+        "vndk30",
+        "system"
+      ],
+      "libutils.so": [
+        "vndk30",
+        "system"
+      ],
+      "libhidlbase.so": [
+        "vndk30",
+        "system"
+      ],
+      "android.hardware.bluetooth@1.0.so": [
+        "vndk30",
+        "system"
+      ],
+      "vendor.qti.hardware.fm@1.0.so": [
+        "vendor",
+        "system_ext"
+      ],
+      "com.dsi.ant@1.0.so": [
+        "vendor"
+      ],
+      "vendor.qti.hardware.bluetooth_sar@1.0.so": [
+        "vendor"
+      ],
+      "vendor.qti.hardware.bluetooth_sar@1.1.so": [
+        "vendor"
+      ],
+      "vendor.qti.hardware.btconfigstore@1.0.so": [
+        "vendor",
+        "system_ext"
+      ],
+      "vendor.qti.hardware.btconfigstore@2.0.so": [
+        "vendor",
+        "system_ext"
+      ],
+      "libqti_vndfwk_detect.so": [
+        "vendor",
+        "system_ext"
+      ],
+      "libc++.so": [
+        "vndk30",
+        "system"
+      ],
+      "libc.so": [
+        "system"
+      ],
+      "libm.so": [
+        "system"
+      ],
+      "libdl.so": [
+        "system"
+      ]
+    },
+    "absent": []
+  },
+  "bin/hw/android.hardware.camera.provider@2.4-service_64": {
+    "abi": "lib64",
+    "sha256": "79e94b93f33a16eacd32146e6b4abd06480edd9837a2fde915e68bd17be017f5",
+    "needed": {
+      "android.hardware.camera.common@1.0.so": [
+        "vndk30",
+        "system"
+      ],
+      "android.hardware.camera.device@1.0.so": [
+        "vndk30",
+        "system"
+      ],
+      "vendor.qti.hardware.camera.device@1.0.so": [
+        "vendor"
+      ],
+      "android.hardware.camera.device@3.2.so": [
+        "vndk30",
+        "system"
+      ],
+      "android.hardware.camera.device@3.3.so": [
+        "vndk30",
+        "system"
+      ],
+      "android.hardware.camera.device@3.4.so": [
+        "vndk30",
+        "system"
+      ],
+      "android.hardware.camera.device@3.5.so": [
+        "vndk30",
+        "system"
+      ],
+      "android.hardware.camera.provider@2.4.so": [
+        "vndk30",
+        "system"
+      ],
+      "android.hardware.graphics.mapper@2.0.so": [
+        "vndk30",
+        "system"
+      ],
+      "android.hardware.graphics.mapper@3.0.so": [
+        "vndk30",
+        "system"
+      ],
+      "android.hardware.graphics.mapper@4.0.so": [
+        "vndk30",
+        "system"
+      ],
+      "android.hidl.allocator@1.0.so": [
+        "vndk30",
+        "system"
+      ],
+      "android.hidl.memory@1.0.so": [
+        "vndk30",
+        "system"
+      ],
+      "libbinder.so": [
+        "vndk30",
+        "system"
+      ],
+      "libcamera_metadata.so": [
+        "vndk30",
+        "system"
+      ],
+      "libhardware.so": [
+        "vndk30",
+        "system"
+      ],
+      "libhidlbase.so": [
+        "vndk30",
+        "system"
+      ],
+      "liblog.so": [
+        "system"
+      ],
+      "libutils.so": [
+        "vndk30",
+        "system"
+      ],
+      "libc++.so": [
+        "vndk30",
+        "system"
+      ],
+      "libc.so": [
+        "system"
+      ],
+      "libm.so": [
+        "system"
+      ],
+      "libdl.so": [
+        "system"
+      ]
+    },
+    "absent": []
+  },
+  "bin/hw/android.hardware.composer.hwc3-service.drm": {
+    "abi": "lib64",
+    "sha256": "604517317d20b557daea90036dbdcc9dae367637e99f50f8958884acd9099bd5",
+    "needed": {
+      "libbase.so": [
+        "vndk30",
+        "system",
+        "lib64/tb371fc-graphics"
+      ],
+      "libcutils.so": [
+        "vndk30",
+        "system",
+        "lib64/tb371fc-graphics"
+      ],
+      "libdrm.so": [
+        "vendor",
+        "system",
+        "lib64/tb371fc-graphics"
+      ],
+      "libhardware.so": [
+        "vndk30",
+        "system",
+        "lib64/tb371fc-graphics"
+      ],
+      "liblog.so": [
+        "system"
+      ],
+      "libsync.so": [
+        "system"
+      ],
+      "libui.so": [
+        "vndk30",
+        "system",
+        "lib64/tb371fc-graphics"
+      ],
+      "libbinder_ndk.so": [
+        "system"
+      ],
+      "android.hardware.graphics.composer3-V4-ndk.so": [
+        "lib64/tb371fc-graphics"
+      ],
+      "libc++.so": [
+        "vndk30",
+        "system",
+        "lib64/tb371fc-graphics"
+      ],
+      "libc.so": [
+        "system"
+      ],
+      "libm.so": [
+        "system"
+      ]
+    },
+    "absent": []
+  },
+  "bin/hw/android.hardware.gatekeeper@1.0-service-qti": {
+    "abi": "lib64",
+    "sha256": "2f819a9dfeb42dde1e4dfabfbed149c9e4372490c038491fc4487f993d8d8f3f",
+    "needed": {
+      "android.hardware.gatekeeper@1.0.so": [
+        "vndk30",
+        "system"
+      ],
+      "libhardware.so": [
+        "vndk30",
+        "system"
+      ],
+      "libhidlbase.so": [
+        "vndk30",
+        "system"
+      ],
+      "libutils.so": [
+        "vndk30",
+        "system"
+      ],
+      "liblog.so": [
+        "system"
+      ],
+      "libc++.so": [
+        "vndk30",
+        "system"
+      ],
+      "libc.so": [
+        "system"
+      ],
+      "libm.so": [
+        "system"
+      ],
+      "libdl.so": [
+        "system"
+      ]
+    },
+    "absent": []
+  },
+  "bin/hw/android.hardware.graphics.allocator-service.minigbm": {
+    "abi": "lib64",
+    "sha256": "b8c53b5fe5583facb16881cfba1e4eae43829f65c425b86184b837c1ea8d258a",
+    "needed": {
+      "android.hardware.graphics.allocator-V2-ndk.so": [
+        "system",
+        "lib64/tb371fc-graphics"
+      ],
+      "libgralloctypes.so": [
+        "vndk30",
+        "system",
+        "lib64/tb371fc-graphics"
+      ],
+      "libui.so": [
+        "vndk30",
+        "system",
+        "lib64/tb371fc-graphics"
+      ],
+      "libdrm.so": [
+        "vendor",
+        "system",
+        "lib64/tb371fc-graphics"
+      ],
+      "libdmabufheap.so": [
+        "vendor",
+        "system",
+        "lib64/tb371fc-graphics"
+      ],
+      "libhidlbase.so": [
+        "vndk30",
+        "system",
+        "lib64/tb371fc-graphics"
+      ],
+      "libcutils.so": [
+        "vndk30",
+        "system",
+        "lib64/tb371fc-graphics"
+      ],
+      "liblog.so": [
+        "system"
+      ],
+      "libsync.so": [
+        "system"
+      ],
+      "libbinder_ndk.so": [
+        "system"
+      ],
+      "libc++.so": [
+        "vndk30",
+        "system",
+        "lib64/tb371fc-graphics"
+      ],
+      "libc.so": [
+        "system"
+      ]
+    },
+    "absent": []
+  },
+  "bin/hw/android.hardware.security.keymint-service": {
+    "abi": "lib64",
+    "sha256": "2417d1c7b147c4dd086e5d9a53110470ec48ef96d64f5c2cc2f1ba8757fbdd46",
+    "needed": {
+      "android.hardware.security.keymint-V4-ndk.so": [
+        "lib64/tb371fc-soft-security"
+      ],
+      "android.hardware.security.rkp-V3-ndk.so": [
+        "system",
+        "lib64/tb371fc-soft-security"
+      ],
+      "android.hardware.security.sharedsecret-V1-ndk.so": [
+        "system",
+        "lib64/tb371fc-soft-security"
+      ],
+      "android.hardware.security.secureclock-V1-ndk.so": [
+        "system",
+        "lib64/tb371fc-soft-security"
+      ],
+      "libbase.so": [
+        "vndk30",
+        "system"
+      ],
+      "libbinder_ndk.so": [
+        "system"
+      ],
+      "libcppbor.so": [
+        "system",
+        "lib64/tb371fc-soft-security"
+      ],
+      "libcrypto.so": [
+        "vndk30",
+        "system",
+        "lib64/tb371fc-soft-security"
+      ],
+      "libkeymaster_portable.so": [
+        "system",
+        "lib64/tb371fc-soft-security"
+      ],
+      "libkeymint.so": [
+        "lib64/tb371fc-soft-security"
+      ],
+      "liblog.so": [
+        "system"
+      ],
+      "libpuresoftkeymasterdevice.so": [
+        "system",
+        "lib64/tb371fc-soft-security"
+      ],
+      "libutils.so": [
+        "vndk30",
+        "system"
+      ],
+      "libc++.so": [
+        "vndk30",
+        "system",
+        "lib64/tb371fc-soft-security"
+      ],
+      "libc.so": [
+        "system"
+      ],
+      "libm.so": [
+        "system"
+      ],
+      "libdl.so": [
+        "system"
+      ]
+    },
+    "absent": []
+  },
+  "bin/hw/android.hardware.sensors@2.0-service.multihal": {
+    "abi": "lib64",
+    "sha256": "554712372ebbb7242df984d88f9453b4841f79641733e057130f465abe158e22",
+    "needed": {
+      "android.hardware.sensors@2.0.so": [
+        "vndk30",
+        "system"
+      ],
+      "android.hardware.sensors@2.0-ScopedWakelock.so": [
+        "vendor",
+        "system"
+      ],
+      "android.hardware.sensors@2.1.so": [
+        "vndk30",
+        "system"
+      ],
+      "libbase.so": [
+        "vndk30",
+        "system"
+      ],
+      "libcutils.so": [
+        "vndk30",
+        "system"
+      ],
+      "libfmq.so": [
+        "vndk30",
+        "system"
+      ],
+      "libhidlbase.so": [
+        "vndk30",
+        "system"
+      ],
+      "liblog.so": [
+        "system"
+      ],
+      "libpower.so": [
+        "vndk30",
+        "system"
+      ],
+      "libutils.so": [
+        "vndk30",
+        "system"
+      ],
+      "libc++.so": [
+        "vndk30",
+        "system"
+      ],
+      "libc.so": [
+        "system"
+      ],
+      "libm.so": [
+        "system"
+      ],
+      "libdl.so": [
+        "system"
+      ]
+    },
+    "absent": []
+  },
+  "tb371fc-c2-v4l2/bin/hw/android.hardware.media.c2-service-v4l2": {
+    "abi": "lib64",
+    "sha256": "a07bfc77d9759d537f25bdc36adeb159b4de3beabce9d930bbb2a88ffded1f9a",
+    "needed": {
+      "server_configurable_flags.so": [
+        "system",
+        "c2-private"
+      ],
+      "libaconfig_storage_read_api_cc.so": [
+        "system",
+        "c2-private"
+      ],
+      "libbase.so": [
+        "vndk30",
+        "system",
+        "c2-private"
+      ],
+      "libcodec2.so": [
+        "vndk30",
+        "system",
+        "c2-private"
+      ],
+      "libcodec2_hal_common.so": [
+        "system",
+        "c2-private"
+      ],
+      "libcodec2_vndk.so": [
+        "vendor",
+        "system",
+        "c2-private"
+      ],
+      "android.hardware.media.c2-V1-ndk.so": [
+        "c2-private"
+      ],
+      "libbinder_ndk.so": [
+        "system"
+      ],
+      "libcodec2_aidl.so": [
+        "c2-private"
+      ],
+      "libavservices_minijail.so": [
+        "vendor",
+        "system",
+        "c2-private"
+      ],
+      "libchrome.so": [
+        "system",
+        "c2-private"
+      ],
+      "libcutils.so": [
+        "vndk30",
+        "system",
+        "c2-private"
+      ],
+      "liblog.so": [
+        "system"
+      ],
+      "libutils.so": [
+        "vndk30",
+        "system",
+        "c2-private"
+      ],
+      "libv4l2_codec2_components.so": [
+        "c2-private"
+      ],
+      "libc++.so": [
+        "vndk30",
+        "system",
+        "c2-private"
+      ],
+      "libc.so": [
+        "system"
+      ],
+      "libm.so": [
+        "system"
+      ],
+      "libdl.so": [
+        "system"
+      ]
+    },
+    "absent": []
+  },
+  "tb371fc-c2-v4l2/lib64/libv4l2_codec2_components.so": {
+    "abi": "lib64",
+    "sha256": "1b5ce456b7bf8b2e780acebd7a76eb4cd1b9d3163224ccbf0a12f0638d985bdc",
+    "needed": {
+      "server_configurable_flags.so": [
+        "system",
+        "c2-private"
+      ],
+      "libaconfig_storage_read_api_cc.so": [
+        "system",
+        "c2-private"
+      ],
+      "libbase.so": [
+        "vndk30",
+        "system",
+        "c2-private"
+      ],
+      "libcodec2.so": [
+        "vndk30",
+        "system",
+        "c2-private"
+      ],
+      "libcodec2_hal_common.so": [
+        "system",
+        "c2-private"
+      ],
+      "libcodec2_vndk.so": [
+        "vendor",
+        "system",
+        "c2-private"
+      ],
+      "libutils.so": [
+        "vndk30",
+        "system",
+        "c2-private"
+      ],
+      "android.hardware.media.c2-V1-ndk.so": [
+        "c2-private"
+      ],
+      "libbinder_ndk.so": [
+        "system"
+      ],
+      "libcodec2_aidl.so": [
+        "c2-private"
+      ],
+      "android.hardware.graphics.common@1.0.so": [
+        "vndk30",
+        "system",
+        "c2-private"
+      ],
+      "libc2plugin_store.so": [
+        "c2-private"
+      ],
+      "libchrome.so": [
+        "system",
+        "c2-private"
+      ],
+      "libcodec2_soft_common.so": [
+        "c2-private"
+      ],
+      "libcutils.so": [
+        "vndk30",
+        "system",
+        "c2-private"
+      ],
+      "liblog.so": [
+        "system"
+      ],
+      "libnativewindow.so": [
+        "system"
+      ],
+      "libsfplugin_ccodec_utils.so": [
+        "system",
+        "c2-private"
+      ],
+      "libstagefright_bufferqueue_helper.so": [
+        "vndk30",
+        "system",
+        "c2-private"
+      ],
+      "libstagefright_foundation.so": [
+        "vndk30",
+        "system"
+      ],
+      "libui.so": [
+        "vndk30",
+        "system",
+        "c2-private"
+      ],
+      "libv4l2_codec2_common.so": [
+        "c2-private"
+      ],
+      "libc++.so": [
+        "vndk30",
+        "system",
+        "c2-private"
+      ],
+      "libc.so": [
+        "system"
+      ],
+      "libm.so": [
+        "system"
+      ],
+      "libdl.so": [
+        "system"
+      ]
+    },
+    "absent": []
+  }
+}

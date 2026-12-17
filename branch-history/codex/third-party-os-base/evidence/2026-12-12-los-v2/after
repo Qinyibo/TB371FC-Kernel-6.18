@@ -1,0 +1,30 @@
+uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:su:s0
+
+_a
+TB371FC
+23.0-20260109-VANILLA-EXT4-GSI
+Linux localhost 6.18.65-tb371fc-android16-firststage+ #1 SMP PREEMPT Sat Dec 12 12:46:52 CST 2026 aarch64 Toybox
+35.32 224.83
+--- no soundcards ---
+running
+running
+ctn730-stylus-wlc
+mm8013
+pm8150b-usb
+smb1396-cp
+tcpm-source-psy-c440000.spmi:pmic@2:typec@1500
+phy0
+running
+running
+running
+1b5ce456b7bf8b2e780acebd7a76eb4cd1b9d3163224ccbf0a12f0638d985bdc  /apex/com.android.hardware.media.c2.v4l2/lib64/libv4l2_codec2_components.so
+GLES: freedreno, FD650, OpenGL ES 3.2 Mesa 25.2.8
+Number of camera devices: 2
+input6::capslock
+input6::mute
+input6::numlock
+input6::scrolllock
+white:flash
+MemTotal:        7701464 kB
+MemFree:         4058872 kB
+MemAvailable:    5101328 kB

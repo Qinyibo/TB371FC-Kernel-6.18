@@ -1,0 +1,6 @@
+--- a/drivers/media/i2c/Makefile
++++ b/drivers/media/i2c/Makefile
+@@ -169 +169,2 @@
+-obj-$(CONFIG_VIDEO_TB371FC_HI1339) += hi1339-raw.o
++obj-$(CONFIG_VIDEO_TB371FC_HI1339) += hi1339_raw.o
++hi1339_raw-y := hi1339-raw.o

@@ -1,0 +1,70 @@
+{
+  "device": "TB371FC",
+  "slot": "a",
+  "status": "BUILD_ONLY",
+  "flashable": false,
+  "boot_test": "UNKNOWN",
+  "parent": "evidence/m3/BUILD.json",
+  "inputs": {
+    "system.img": "0600ac52296d602f54f6ee9bb068a27d1e0bd196af663bc1f882c3f35860133d",
+    "vendor.img": "dc86b56f4cc7a11475552e94746b322066869aa7df90cff113c7ada6a82cffb1",
+    "system_ext.img": "55b0b1259991d99186fa616af2c1b9d1963bf4cfaea24812eb72295b43161419",
+    "product.img": "4597cad6d5b869e2ace1f88ffa48ca48237694520ec244e237d3f0dba595a3f1",
+    "boot_a.img": "afe7fb4c97182e870608505c50de4f235a921d1889ce349b3508594d12ae4f92",
+    "board-ufs.dtb": "ab23ab953cf3f717f6e16945d8794cc381b33d2e4b60c34bd01a33188a4cc575",
+    "fstab.tb371fc": "e73ede5c0863a94c84042725ae9ac5fd5b73b8cf8c4359067216cad3f6a0c1fd",
+    "my_product.img": "356659e4eb5901fc10a9a8c656d597bf553fc37390850b1807eb3a47db7614a0",
+    "v3-super-first-1048616": "c3cc6948756c5a73a8ad219b1bb91a9615fa381f8f87006f787347990fc4208f"
+  },
+  "outputs": {
+    "boot_a.img": "3c47d48e2be508371f6de386755bc715e65551772a71bbc4d15efa86c73773ed",
+    "super.img": "26dabddf7273957731dd66e4ec11b1df91b6656ddb2c7686dc4809244c3048da",
+    "vendor.img": "a263896474aab1c707e5e42779a0399a3daa6f510ea0a7a8469c30e80748951d",
+    "system.img": "b6874674399c2cce19d4475ae77f8fc619f400704a870334bc29b15656bf1133",
+    "apex.json": "6f29734b52a4d55b2375429594fb2e881cb603d5c770693ae3d52837aad84de1",
+    "features.json": "c5e1d10a578685405d0f9d76a0a9527065171abd7aaa7da66dcc173e97739a61",
+    "board.dtb": "602c3896c1e3b3afd8bcd713c47f493392e5303a259a24b14f47976d7762a109",
+    "fstab.tb371fc": "18c35b257992942d4077f5455634260d8ceb30c405d20af05cb9157a11a2702d"
+  },
+  "partitions": {
+    "system_a": {
+      "offset": 1048576,
+      "size": 1087168512,
+      "sha256": "b6874674399c2cce19d4475ae77f8fc619f400704a870334bc29b15656bf1133"
+    },
+    "vendor_a": {
+      "offset": 1088421888,
+      "size": 500785152,
+      "sha256": "a263896474aab1c707e5e42779a0399a3daa6f510ea0a7a8469c30e80748951d"
+    },
+    "system_ext_a": {
+      "offset": 1589641216,
+      "size": 927768576,
+      "sha256": "55b0b1259991d99186fa616af2c1b9d1963bf4cfaea24812eb72295b43161419"
+    },
+    "product_a": {
+      "offset": 2517630976,
+      "size": 160088064,
+      "sha256": "4597cad6d5b869e2ace1f88ffa48ca48237694520ec244e237d3f0dba595a3f1"
+    }
+  },
+  "kernel_sha256": "4e6d10efda71076eaaf6f64d11842e349bf9ce5032bc64bd4b3dab4d7aafffa8",
+  "device_fcm": 5,
+  "kernel_fcm": 202604,
+  "scripts": {
+    "m4.py": "606ff00d15c3081b0a72740aa1f2c844f0c0f458f3ac867d539c9aee09e08dc6",
+    "audit_apex.py": "dd799081dd00f1a609037fc1e3c735ff63f019fc988acf3d11fdc686fb13a397",
+    "vintf.py": "2feb5dd093a8078d67b35b71aee8b209a8cd5acf15e9fea197408fa173773bae",
+    "build.py": "903b2993e7e7b84c8c6c5b0117833e1280fe9ee47296723e6271ffa0821dbd0e"
+  },
+  "strict_policy_unchanged": "ccb0950a92e7dabb5037f640fa9e711150dafbaea4959028615295cfc19b2611",
+  "factory_apex": 39,
+  "classpath_jars": 22,
+  "formattable_removed": [
+    "DT metadata",
+    "ramdisk metadata",
+    "fstab0",
+    "etc/fstab.qcom",
+    "etc/fstab.tb371fc"
+  ]
+}

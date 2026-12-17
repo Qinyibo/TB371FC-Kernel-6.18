@@ -1,0 +1,31 @@
+02-15 08:05:54.563     0     0 W         : debugfs_create_str() does not support writable files
+02-15 08:05:54.563     0     0 W         : WARNING: CPU: 7 PID: 1 at fs/debugfs/file.c:1078 debugfs_create_str+0x58/0x60
+02-15 08:05:54.563     0     0 W         : icc_debugfs_client_init+0xa4/0x1b8
+02-15 08:05:54.563     0     0 W         : debugfs_create_str() does not support writable files
+02-15 08:05:54.563     0     0 W         : WARNING: CPU: 7 PID: 1 at fs/debugfs/file.c:1078 debugfs_create_str+0x58/0x60
+02-15 08:05:54.563     0     0 W         : icc_debugfs_client_init+0xc0/0x1b8
+01-08 20:55:54.815     0     0 I tfa98xx 15-0034: TB371FC_SEQ: QS_INDEX_OK idx=0
+01-08 20:55:54.816     0     0 I tfa98xx 15-0035: TB371FC_SEQ: QS_INDEX_OK idx=3
+01-08 20:55:54.818     0     0 I tfa98xx 15-0036: TB371FC_SEQ: QS_INDEX_OK idx=2
+01-08 20:55:54.818     0     0 I tfa98xx 15-0037: TB371FC_SEQ: QS_INDEX_OK idx=1
+01-08 20:56:18.186     0     0 I tfa98xx 15-0034: TB371FC_SEQ: CALIBRATION_OK otc=1 ex=1 re25=REDACTED
+01-08 20:56:18.303     0     0 I tfa98xx 15-0035: TB371FC_SEQ: CALIBRATION_OK otc=1 ex=1 re25=REDACTED
+01-08 20:56:18.416     0     0 I tfa98xx 15-0036: TB371FC_SEQ: CALIBRATION_OK otc=1 ex=1 re25=REDACTED
+01-08 20:56:18.538     0     0 I tfa98xx 15-0037: TB371FC_SEQ: CALIBRATION_OK otc=1 ex=1 re25=REDACTED
+01-08 20:56:18.664     0     0 I tfa98xx 15-0034: TB371FC_GROUP: UNMUTE rc=0
+01-08 20:56:18.664     0     0 I tfa98xx 15-0035: TB371FC_GROUP: UNMUTE rc=0
+01-08 20:56:18.665     0     0 I tfa98xx 15-0036: TB371FC_GROUP: UNMUTE rc=0
+01-08 20:56:18.666     0     0 I tfa98xx 15-0037: TB371FC_GROUP: UNMUTE rc=0
+01-08 20:56:18.666     0     0 I TB371FC_GROUP: all four unmuted
+01-08 20:56:26.895     0     0 I tfa98xx 15-0034: TB371FC_SEQ: CALIBRATION_OK otc=1 ex=1 re25=REDACTED
+01-08 20:56:26.903     0     0 I tfa98xx 15-0035: TB371FC_SEQ: CALIBRATION_OK otc=1 ex=1 re25=REDACTED
+01-08 20:56:26.910     0     0 I tfa98xx 15-0036: TB371FC_SEQ: CALIBRATION_OK otc=1 ex=1 re25=REDACTED
+01-08 20:56:26.918     0     0 I tfa98xx 15-0037: TB371FC_SEQ: CALIBRATION_OK otc=1 ex=1 re25=REDACTED
+01-08 20:56:26.929     0     0 I tfa98xx 15-0034: TB371FC_GROUP: UNMUTE rc=0
+01-08 20:56:26.930     0     0 I tfa98xx 15-0035: TB371FC_GROUP: UNMUTE rc=0
+01-08 20:56:26.931     0     0 I tfa98xx 15-0036: TB371FC_GROUP: UNMUTE rc=0
+01-08 20:56:26.931     0     0 I tfa98xx 15-0037: TB371FC_GROUP: UNMUTE rc=0
+01-08 20:56:26.931     0     0 I TB371FC_GROUP: all four unmuted
+running
+stopped
+88.65 605.92

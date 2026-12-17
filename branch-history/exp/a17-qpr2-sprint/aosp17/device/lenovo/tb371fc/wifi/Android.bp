@@ -1,0 +1,22 @@
+// Share the open-source Goldfish nl80211 implementation with the Wi-Fi HAL.
+cc_library_shared {
+    name: "libwifi-hal-mainline",
+    stem: "libwifi-hal-emu",
+    vendor: true,
+    compile_multilib: "64",
+    relative_install_path: "a17-hals",
+    whole_static_libs: ["libwifi-hal-emu"],
+    shared_libs: [
+        "libcutils",
+        "liblog",
+        "libnl",
+    ],
+}
+
+prebuilt_etc {
+    name: "tb371fc_wifi_emu_config",
+    src: "emu.xml",
+    filename_from_src: true,
+    vendor: true,
+    sub_dir: "wifi/vendor_hals",
+}

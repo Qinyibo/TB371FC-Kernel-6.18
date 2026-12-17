@@ -1,0 +1,12 @@
+diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -44,7 +44,8 @@
+         <activity
+             android:name=".CameraActivity"
+             android:clearTaskOnLaunch="true"
+             android:configChanges="orientation|screenLayout|screenSize|smallestScreenSize|keyboardHidden"
++            android:enableOnBackInvokedCallback="false"
+             android:exported="true"
+             android:launchMode="singleTask"
+             android:screenOrientation="nosensor"

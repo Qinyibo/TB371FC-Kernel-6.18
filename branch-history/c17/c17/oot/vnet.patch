@@ -1,0 +1,99 @@
+--- a/oplus_vnet.c
++++ b/oplus_vnet.c
+@@ -30,7 +30,9 @@
+ #include <net/neighbour.h>
+ #include <net/ipv6.h>
+ 
+-#if (LINUX_VERSION_CODE < KERNEL_VERSION(6, 1, 0))
++#if LINUX_VERSION_CODE < KERNEL_VERSION(6,18,0)
++#error Requires Linux 6.18
++#endif
+ static int s_debug = 0;
+ static int s_enable = 1;
+ 
+@@ -578,9 +580,10 @@
+ 	return available ? 0 : -ENOSPC;
+ }
+ 
+-static int ovnet_newlink(struct net *src_net, struct net_device *dev,
+-	struct nlattr *tb[], struct nlattr *data[], struct netlink_ext_ack *extack)
++static int ovnet_newlink(struct net_device *dev, struct rtnl_newlink_params *params,
++                         struct netlink_ext_ack *extack)
+ {
++	struct nlattr **data = params->data;
+ 	struct ovnet_dev_private *private = netdev_priv(dev);
+ 	int ret;
+ 	ret = ovnet_validate_peer_attrs(data);
+@@ -739,7 +742,6 @@
+ 		.mode = 0644,
+ 		.proc_handler = proc_dointvec,
+ 	},
+-	{}
+ };
+ 
+ static struct ctl_table_header * s_ovnet_table_header = NULL;
+@@ -790,37 +792,36 @@
+ {
+ 	int ret = 0;
+ 
+-	logk("ovnet_dev_init...");
++	if (numvnets < 0 || numvnets > VIRTUAL_NET_MAX)
++		return -EINVAL;
+ 	spin_lock_init(&s_if_lock);
+ 	memset((char *)s_if_map, 0, sizeof(s_if_map));
+ 	ret = register_netdevice_notifier(&ovnet_netdev_notifier);
+ 	if (ret)
+ 		return ret;
+ 
++	ret = rtnl_link_register(&ovnet_link_ops);
++	if (ret)
++		goto notifier_out;
++
+ 	rtnl_lock();
+-	ret = __rtnl_link_register(&ovnet_link_ops);
+-	if (ret) {
+-		rtnl_unlock();
+-		unregister_netdevice_notifier(&ovnet_netdev_notifier);
+-		logk("rtnl_link_register failed! %d", ret);
+-		return -1;
+-	}
+ 	ret = init_ovnet_dev_all();
+-	if (ret) {
+-		__rtnl_link_unregister(&ovnet_link_ops);
+-		rtnl_unlock();
+-		unregister_netdevice_notifier(&ovnet_netdev_notifier);
+-		logk("init default ovnet device failed! %d", ret);
+-		return -1;
+-	}
+ 	rtnl_unlock();
++	if (ret)
++		goto link_out;
+ 
+-	s_ovnet_table_header = register_net_sysctl(&init_net, "net/ovnet_dev", s_ovnet_dev_sysctl_table);
+-
+-	return 0;
++	s_ovnet_table_header = register_net_sysctl(&init_net, "net/ovnet_dev",
++						  s_ovnet_dev_sysctl_table);
++	if (s_ovnet_table_header)
++		return 0;
++	ret = -ENOMEM;
++link_out:
++	rtnl_link_unregister(&ovnet_link_ops);
++notifier_out:
++	unregister_netdevice_notifier(&ovnet_netdev_notifier);
++	return ret;
+ }
+ 
+-
+ static void __exit ovnet_dev_fini(void)
+ {
+ 	/* TODO: del all devices */
+@@ -837,7 +838,7 @@
+ 
+ module_init(ovnet_dev_init);
+ module_exit(ovnet_dev_fini);
+-#endif
++MODULE_DESCRIPTION("TB371FC virtual networking for communication sharing");
+ MODULE_LICENSE("GPL");
+ MODULE_ALIAS_RTNL_LINK("ovnet");
+ 

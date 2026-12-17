@@ -1,0 +1,11 @@
+# TB371FC: A17 native AIDL Wi-Fi HAL (replaces A16 HIDL wifi@1.0 service).
+# Installed under the @1.0-service path only because A16 vendor file_contexts
+# only labels that name (hal_wifi_default_exec); the binary itself is AIDL.
+service vendor.wifi_hal_legacy /vendor/bin/hw/android.hardware.wifi@1.0-service
+    interface aidl android.hardware.wifi.IWifi/default
+    class hal
+    capabilities NET_ADMIN NET_RAW SYS_MODULE
+    user wifi
+    group wifi gps
+    setenv LD_LIBRARY_PATH /vendor/lib64/a17-hals
+    seclabel u:r:hal_wifi_default:s0

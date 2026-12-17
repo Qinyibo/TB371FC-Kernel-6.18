@@ -1,0 +1,63 @@
+{
+  "rc_count": 281,
+  "mounts": [
+    [
+      "/system/etc/init/cppreopts.rc:27",
+      "mount_all /system/etc/fstab.postinstall"
+    ],
+    [
+      "/system/etc/init/cppreopts.rc:35",
+      "mount_all /product/etc/fstab.postinstall"
+    ],
+    [
+      "/system/etc/init/init.tb371fc-ufs.rc:3",
+      "mount_all /vendor/fstab0 --late"
+    ],
+    [
+      "/vendor/etc/init/vendor.qti.hardware.charger_monitor@1.0-service.rc:31",
+      "mount_all /vendor/etc/charger_fstab.qti --early"
+    ],
+    [
+      "/vendor/etc/init/hw/init.target.rc:59",
+      "mount_all /vendor/etc/fstab.qcom --early"
+    ],
+    [
+      "/vendor/etc/init/hw/init.target.rc:78",
+      "mount_all /vendor/etc/fstab.qcom --late"
+    ]
+  ],
+  "hardware_imports": [
+    [
+      "/system/etc/init/hw/init.rc:9",
+      "import /init.${ro.hardware}.rc"
+    ],
+    [
+      "/system/etc/init/hw/init.rc:10",
+      "import /vendor/etc/init/hw/init.${ro.hardware}.rc"
+    ]
+  ],
+  "unresolved_imports": [
+    "/init.environ.rc",
+    "/init.tb371fc.rc",
+    "/mnt/vendor/my_bigball/etc/init/hw/init.oem.carrier.rc",
+    "/my_bigball/etc/init/hw/init.oem.carrier.rc",
+    "/odm/etc/init/hw/init.explorer.rc",
+    "/odm/etc/init/hw/init.oplus.video.rc",
+    "/odm/etc/init/occe_create.rc",
+    "/odm/init.oplus.face.rc",
+    "/odm/init.oplus.seccommon.rc",
+    "/system/etc/init/hw/init.${ro.zygote}.rc",
+    "/system/etc/init/hw/init.boringssl.${ro.zygote}.rc",
+    "/system/etc/init/hw/mediaserver.${ro.zygote}.rc",
+    "/system/etc/init/hw/mediaserver_mtk.rc",
+    "/system/etc/init/hw/mediaserverwrapper_unisoc.rc",
+    "/system_ext/etc/qspa/qspa_${ro.boot.vendor.qspa:-default}.rc",
+    "/vendor/etc/init/hw/init.tb371fc.rc"
+  ],
+  "active_late": [
+    [
+      "/system/etc/init/init.tb371fc-ufs.rc:3",
+      "mount_all /vendor/fstab0 --late"
+    ]
+  ]
+}

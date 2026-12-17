@@ -1,0 +1,77 @@
+{
+  "device": "TB371FC",
+  "slot": "a",
+  "status": "BUILD_ONLY",
+  "flashable": false,
+  "boot_test": "UNKNOWN",
+  "parent": "evidence/m4/BUILD.json",
+  "parent_sha256": "3c90da809b3fd8e2a11498a9705e9b965074b0b8f15b066bdda29bb9507da479",
+  "inputs": {
+    "system.img": "b6874674399c2cce19d4475ae77f8fc619f400704a870334bc29b15656bf1133",
+    "vendor.img": "a263896474aab1c707e5e42779a0399a3daa6f510ea0a7a8469c30e80748951d",
+    "system_ext.img": "55b0b1259991d99186fa616af2c1b9d1963bf4cfaea24812eb72295b43161419",
+    "product.img": "4597cad6d5b869e2ace1f88ffa48ca48237694520ec244e237d3f0dba595a3f1",
+    "boot_a.img": "3c47d48e2be508371f6de386755bc715e65551772a71bbc4d15efa86c73773ed",
+    "v3-super-first-1048616": "c3cc6948756c5a73a8ad219b1bb91a9615fa381f8f87006f787347990fc4208f"
+  },
+  "outputs": {
+    "boot_a.img": "3c47d48e2be508371f6de386755bc715e65551772a71bbc4d15efa86c73773ed",
+    "super.img": "ab1bb65dea5da7ddc7419a9d002e1eeccdb0d37a11df50ca354cd47f5c465602",
+    "product.img": "9e6f5a5a7fbdf358c2c136c50635aefdf76436de83f34b12ad0a873f6139e216",
+    "system_ext.img": "6b49ed90b368210fb4206b794eb2d843cafdf040e972e68ad75c8022b38d6324"
+  },
+  "partitions": {
+    "system_a": {
+      "offset": 1048576,
+      "size": 1087168512,
+      "sha256": "b6874674399c2cce19d4475ae77f8fc619f400704a870334bc29b15656bf1133"
+    },
+    "vendor_a": {
+      "offset": 1088421888,
+      "size": 500785152,
+      "sha256": "a263896474aab1c707e5e42779a0399a3daa6f510ea0a7a8469c30e80748951d"
+    },
+    "system_ext_a": {
+      "offset": 1589641216,
+      "size": 927780864,
+      "sha256": "6b49ed90b368210fb4206b794eb2d843cafdf040e972e68ad75c8022b38d6324"
+    },
+    "product_a": {
+      "offset": 2517630976,
+      "size": 158281728,
+      "sha256": "9e6f5a5a7fbdf358c2c136c50635aefdf76436de83f34b12ad0a873f6139e216"
+    }
+  },
+  "kernel_sha256": "4e6d10efda71076eaaf6f64d11842e349bf9ce5032bc64bd4b3dab4d7aafffa8",
+  "scripts": {
+    "build.py": "ab0365c417886bff1c257373af81e4c0ea91fb56d8a6465d543cdec439e35c29",
+    "m41.py": "7df05eaa693750710ee0f21d97353f220fddc592f1023d098c6f6b37473b9b22"
+  },
+  "disabled_defaults": [
+    "persist.sys.oplus.nandswap.condition",
+    "persist.sys.oplus.nandswap",
+    "persist.sys.oplus.hybridswap_app_memcg"
+  ],
+  "xml_matches_m4": 58,
+  "m4_runtime": [
+    [
+      "manifest_status",
+      "0"
+    ],
+    [
+      "runtime_status",
+      "0"
+    ],
+    [
+      "all_flags_status",
+      "1"
+    ]
+  ],
+  "m4_jni": [
+    [
+      "jni_status",
+      "0"
+    ]
+  ],
+  "limitation": "AVB 0.0 vs 1.0 on current LOS host. No C17 boot, decryption or APEX activation test."
+}

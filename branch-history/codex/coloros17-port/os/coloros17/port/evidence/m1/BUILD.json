@@ -1,0 +1,66 @@
+{
+  "device": "TB371FC",
+  "slot": "a",
+  "base": "tb371fc-ack61865-base-v1.0.0",
+  "reference": "88c37b4c38a26d72a3d82f892ede8ac2bb30ba98",
+  "donor": "OPD2413_17.0.0.103(CN01)",
+  "status": "BUILD_ONLY",
+  "flashable": false,
+  "hardware_test": "UNKNOWN",
+  "kernel_sha256": "4e6d10efda71076eaaf6f64d11842e349bf9ce5032bc64bd4b3dab4d7aafffa8",
+  "packer": "1b43e58a25e0c52f91da103b97f8dfc252af1409367612195936ae1ed43c6715",
+  "inputs": {
+    "boot_a.img": "afe7fb4c97182e870608505c50de4f235a921d1889ce349b3508594d12ae4f92",
+    "board-ufs.dtb": "ab23ab953cf3f717f6e16945d8794cc381b33d2e4b60c34bd01a33188a4cc575",
+    "fstab.tb371fc": "e73ede5c0863a94c84042725ae9ac5fd5b73b8cf8c4359067216cad3f6a0c1fd",
+    "system.img": "7828a806bfafb7f58240f465603f2c6d95a82e13123832a6bf8cb26d73b85e69",
+    "system_ext.img": "6dac68c867c9b0edafa009de30f99eca8184b648bf09238c1fd90ff4a900dca5",
+    "vendor-ufs.raw": "86c55471485775d8957a97780a1cc33ea883ab39cb21928e80771133a468222c",
+    "product.img": "4597cad6d5b869e2ace1f88ffa48ca48237694520ec244e237d3f0dba595a3f1",
+    "com.android.vndk.v30.apex": "f3c03c5cdfb8a1c1d92768dfc87d3526fa229fc4904a984da79ead97b3b7f6bd",
+    "init.tb371fc-ufs.rc": "6d274858318dca8935f1bd4bc8f94c25d35a631d6cbd01355d72e3d4ea30d602",
+    "system/etc/vintf/compatibility_matrix.5.xml": "95305c867741ffaac656d5f08ff7f66633cc94c67ee84aac274b22957931ac8f",
+    "los-30.0.cil": "cce8ac9873128c2138b38772e0ea5ce097f98d7e1efba3ecc5a6c1b52288aa74",
+    "los-30.0.compat.cil": "2b40198379e1bb65ca2af156b25562381273144d94c5ae223b5ed9905d7437cc",
+    "v3-super-first-1048616": "c3cc6948756c5a73a8ad219b1bb91a9615fa381f8f87006f787347990fc4208f"
+  },
+  "outputs": {
+    "boot_a.img": "b50cf6ca19718c15984c1c338c67c801b35ae4ad7a8716ecd3f1f83c2507612e",
+    "super.img": "417c7cc01513d5f297e2d2417b7d58fd6d3cf1dd661d2c89574355ccabcbf92d",
+    "system.img": "08df30e41d675db2b09d9e75c3ed97dbdd280f0ba4494f153fa237d944185dca",
+    "system_ext.img": "89ee7b062d1608c063a99b7394e812a5649be355e012e82898fc75115e24c915",
+    "policy/strict.log": "728ca5870584225e676ba1887a26938647fc6ae7fdda3d1112f4959042d73133"
+  },
+  "partitions": {
+    "system_a": {
+      "offset": 1048576,
+      "size": 1086574592,
+      "sha256": "08df30e41d675db2b09d9e75c3ed97dbdd280f0ba4494f153fa237d944185dca"
+    },
+    "vendor_a": {
+      "offset": 1088421888,
+      "size": 500502528,
+      "sha256": "86c55471485775d8957a97780a1cc33ea883ab39cb21928e80771133a468222c"
+    },
+    "system_ext_a": {
+      "offset": 1589641216,
+      "size": 927465472,
+      "sha256": "89ee7b062d1608c063a99b7394e812a5649be355e012e82898fc75115e24c915"
+    },
+    "product_a": {
+      "offset": 2517630976,
+      "size": 160088064,
+      "sha256": "4597cad6d5b869e2ace1f88ffa48ca48237694520ec244e237d3f0dba595a3f1"
+    }
+  },
+  "strict_policy": {
+    "exit": 255,
+    "neverallow": {
+      "vendor_sepolicy.cil": 1,
+      "plat_pub_versioned.cil": 92,
+      "product_sepolicy.cil": 1,
+      "system_ext_sepolicy.cil": 4,
+      "plat_sepolicy.cil": 217
+    }
+  }
+}

@@ -1,0 +1,424 @@
+diff --git a/drivers/hid/i2c-hid/i2c-hid-core.c b/drivers/hid/i2c-hid/i2c-hid-core.c
+index 4f0b4615669583932bfea3c8ff7b72fe7efeb57f..ea00be5cea7163f7c3e990948c5985b0b36724ce 100644
+--- a/drivers/hid/i2c-hid/i2c-hid-core.c
++++ b/drivers/hid/i2c-hid/i2c-hid-core.c
+@@ -36,6 +36,7 @@
+ #include <linux/kernel.h>
+ #include <linux/hid.h>
+ #include <linux/mutex.h>
++#include <linux/of.h>
+ #include <linux/unaligned.h>
+ 
+ #include <drm/drm_panel.h>
+@@ -89,6 +90,12 @@ struct i2c_hid_desc {
+ 	__le32 reserved;
+ } __packed;
+ 
++enum pogo_state {
++	POGO_UNKNOWN,
++	POGO_OFFLINE,
++	POGO_ONLINE,
++};
++
+ /* The main device structure */
+ struct i2c_hid {
+ 	struct i2c_client	*client;	/* i2c client */
+@@ -110,6 +117,14 @@ struct i2c_hid {
+ 	struct mutex		cmd_lock;	/* protects cmdbuf and rawbuf */
+ 	struct mutex		reset_lock;
+ 
++	/* Only the detachable TB371FC bridge outlives its HID child. */
++	bool			pogo;
++	bool			pogo_active;
++	enum pogo_state		pogo_state;
++	struct mutex		pogo_lock;
++	struct work_struct	pogo_work;
++	u32			initial_quirks;
++
+ 	struct i2chid_ops	*ops;
+ 	struct drm_panel_follower panel_follower;
+ 	struct work_struct	panel_follower_work;
+@@ -302,6 +317,10 @@ static int i2c_hid_get_report(struct i2c_hid *ihid,
+ 	/* The buffer is sufficiently aligned */
+ 	ret_count = le16_to_cpup((__le16 *)ihid->rawbuf);
+ 
++	if (ihid->pogo && report_id == 0x06 && report_type == 0x03 &&
++	    ret_count > recv_len + sizeof(__le16))
++		return -EPROTO;
++
+ 	/* Check for empty report response */
+ 	if (ret_count <= sizeof(__le16))
+ 		return 0;
+@@ -527,6 +546,7 @@ static int i2c_hid_finish_hwreset(struct i2c_hid *ihid)
+ 
+ static void i2c_hid_get_input(struct i2c_hid *ihid)
+ {
++	struct hid_device *hid;
+ 	u16 size = le16_to_cpu(ihid->hdesc.wMaxInputLength);
+ 	u16 ret_size;
+ 	int ret;
+@@ -574,11 +594,34 @@ static void i2c_hid_get_input(struct i2c_hid *ihid)
+ 
+ 	i2c_hid_dbg(ihid, "input: %*ph\n", ret_size, ihid->inbuf);
+ 
+-	if (test_bit(I2C_HID_STARTED, &ihid->flags)) {
+-		if (ihid->hid->group != HID_GROUP_RMI)
++	if (ihid->pogo) {
++		guard(mutex)(&ihid->pogo_lock);
++
++		/* The bridge sends FEATURE 06 as an unsolicited IRQ. */
++		if (ret_size >= 4 && ihid->inbuf[2] == 0x06) {
++			bool online = !!(ihid->inbuf[3] & BIT(0));
++			enum pogo_state state = online ? POGO_ONLINE : POGO_OFFLINE;
++
++			if (ihid->pogo_state == state)
++				return;
++			ihid->pogo_state = state;
++			if (ihid->pogo_active && online != !!ihid->hid)
++				queue_work(system_freezable_wq, &ihid->pogo_work);
++			return;
++		}
++
++		if (!ihid->pogo_active || ihid->pogo_state != POGO_ONLINE)
++			return;
++		hid = ihid->hid;
++	} else {
++		hid = ihid->hid;
++	}
++
++	if (hid && test_bit(I2C_HID_STARTED, &ihid->flags)) {
++		if (hid->group != HID_GROUP_RMI)
+ 			pm_wakeup_event(&ihid->client->dev, 0);
+ 
+-		hid_safe_input_report(ihid->hid, HID_INPUT_REPORT,
++		hid_safe_input_report(hid, HID_INPUT_REPORT,
+ 				      ihid->inbuf + sizeof(__le16),
+ 				      ihid->bufsize - sizeof(__le16),
+ 				      ret_size - sizeof(__le16), 1);
+@@ -824,14 +867,19 @@ static int i2c_hid_start(struct hid_device *hid)
+ 	i2c_hid_find_max_report(hid, HID_FEATURE_REPORT, &bufsize);
+ 
+ 	if (bufsize > ihid->bufsize) {
+-		disable_irq(client->irq);
+-		i2c_hid_free_buffers(ihid);
+-
+-		ret = i2c_hid_alloc_buffers(ihid, bufsize);
+-		enable_irq(client->irq);
++		struct i2c_hid buffers = {};
+ 
++		ret = i2c_hid_alloc_buffers(&buffers, bufsize);
+ 		if (ret)
+ 			return ret;
++
++		disable_irq(client->irq);
++		i2c_hid_free_buffers(ihid);
++		ihid->inbuf = buffers.inbuf;
++		ihid->rawbuf = buffers.rawbuf;
++		ihid->cmdbuf = buffers.cmdbuf;
++		ihid->bufsize = buffers.bufsize;
++		enable_irq(client->irq);
+ 	}
+ 
+ 	return 0;
+@@ -975,15 +1023,131 @@ static void i2c_hid_core_restore_sequence(struct i2c_hid *ihid)
+ 	ihid->ops->restore_sequence(ihid->ops);
+ }
+ 
++static struct hid_device *i2c_hid_new_device(struct i2c_hid *ihid)
++{
++	struct i2c_client *client = ihid->client;
++	struct hid_device *hid;
++
++	hid = hid_allocate_device();
++	if (IS_ERR(hid))
++		return hid;
++
++	hid->driver_data = client;
++	hid->ll_driver = &i2c_hid_ll_driver;
++	hid->dev.parent = &client->dev;
++	hid->bus = BUS_I2C;
++	hid->initial_quirks = ihid->initial_quirks;
++
++	return hid;
++}
++
++static void i2c_hid_set_identity(struct i2c_hid *ihid, struct hid_device *hid)
++{
++	struct i2c_client *client = ihid->client;
++
++	hid->version = le16_to_cpu(ihid->hdesc.bcdVersion);
++	hid->vendor = le16_to_cpu(ihid->hdesc.wVendorID);
++	hid->product = le16_to_cpu(ihid->hdesc.wProductID);
++
++	hid->initial_quirks |= i2c_hid_get_dmi_quirks(hid->vendor,
++						      hid->product);
++
++	snprintf(hid->name, sizeof(hid->name), "%s %04X:%04X",
++		 client->name, (u16)hid->vendor, (u16)hid->product);
++	strscpy(hid->phys, dev_name(&client->dev), sizeof(hid->phys));
++}
++
++static void i2c_hid_pogo_work(struct work_struct *work)
++{
++	struct i2c_hid *ihid = container_of(work, struct i2c_hid, pogo_work);
++	struct hid_device *hid;
++	int ret;
++
++	scoped_guard(mutex, &ihid->pogo_lock) {
++		hid = ihid->hid;
++		if (!ihid->pogo_active ||
++		    (ihid->pogo_state == POGO_ONLINE) == !!hid)
++			return;
++		ihid->hid = NULL;
++	}
++
++	if (hid) {
++		/* Drain any IRQ that took a snapshot before unpublication. */
++		synchronize_irq(ihid->client->irq);
++		goto destroy;
++	}
++
++	/* hid_add_device() parses via RESET. Its completion needs the IRQ. */
++	hid = i2c_hid_new_device(ihid);
++	if (IS_ERR(hid)) {
++		dev_err(&ihid->client->dev, "pogo allocation: %ld\n", PTR_ERR(hid));
++		return;
++	}
++	i2c_hid_set_identity(ihid, hid);
++	ret = hid_add_device(hid);
++	if (ret) {
++		dev_err(&ihid->client->dev, "pogo registration: %d\n", ret);
++		goto destroy;
++	}
++
++	scoped_guard(mutex, &ihid->pogo_lock) {
++		/* An OFFLINE IRQ may have arrived during registration. */
++		if (ihid->pogo_active && ihid->pogo_state == POGO_ONLINE) {
++			ihid->hid = hid;
++			return;
++		}
++	}
++destroy:
++	hid_destroy_device(hid);
++	clear_bit(I2C_HID_STARTED, &ihid->flags);
++}
++
++static void i2c_hid_pogo_pause(struct i2c_hid *ihid)
++{
++	scoped_guard(mutex, &ihid->pogo_lock)
++		ihid->pogo_active = false;
++	cancel_work_sync(&ihid->pogo_work);
++}
++
++static void i2c_hid_pogo_run(struct i2c_hid *ihid)
++{
++	guard(mutex)(&ihid->pogo_lock);
++
++	ihid->pogo_active = true;
++	queue_work(system_freezable_wq, &ihid->pogo_work);
++}
++
++static void i2c_hid_pogo_sample(struct i2c_hid *ihid)
++{
++	u8 report[5] = {}; /* ID + four FEATURE bytes, length prefix removed */
++	int len;
++
++	len = i2c_hid_get_report(ihid, 0x03, 0x06, report, sizeof(report));
++	dev_info(&ihid->client->dev, "pogo FEATURE 06 len=%d data=%*ph\n",
++		 len, (int)sizeof(report), report);
++
++	guard(mutex)(&ihid->pogo_lock);
++	/* A presence IRQ since enable_irq() takes precedence. */
++	if (ihid->pogo_state == POGO_UNKNOWN)
++		ihid->pogo_state = len == sizeof(report) && report[0] == 0x06 &&
++				   (report[1] & BIT(0)) ? POGO_ONLINE : POGO_OFFLINE;
++}
++
+ static int i2c_hid_core_suspend(struct i2c_hid *ihid, bool force_poweroff)
+ {
+ 	struct i2c_client *client = ihid->client;
+-	struct hid_device *hid = ihid->hid;
+ 	int ret;
+ 
+-	ret = hid_driver_suspend(hid, PMSG_SUSPEND);
+-	if (ret < 0)
+-		return ret;
++	if (ihid->pogo)
++		i2c_hid_pogo_pause(ihid);
++	if (ihid->hid) {
++		ret = hid_driver_suspend(ihid->hid, PMSG_SUSPEND);
++		if (ret < 0 && !(ihid->pogo && force_poweroff)) {
++			if (ihid->pogo)
++				i2c_hid_pogo_run(ihid);
++			return ret;
++		}
++	}
+ 
+ 	/* Save some power */
+ 	if (!(ihid->quirks & I2C_HID_QUIRK_NO_SLEEP_ON_SUSPEND))
+@@ -1006,6 +1170,8 @@ static int i2c_hid_core_resume(struct i2c_hid *ihid)
+ 	if (!device_may_wakeup(&client->dev))
+ 		i2c_hid_core_power_up(ihid);
+ 
++	if (ihid->pogo)
++		ihid->pogo_state = POGO_UNKNOWN;
+ 	enable_irq(client->irq);
+ 
+ 	/* On Goodix 27c6:0d42 wait extra time before device wakeup.
+@@ -1033,10 +1199,23 @@ static int i2c_hid_core_resume(struct i2c_hid *ihid)
+ 		ret = i2c_hid_set_power(ihid, I2C_HID_PWR_ON);
+ 	}
+ 
+-	if (ret)
++	if (ihid->pogo) {
++		bool online;
++
++		if (!ret)
++			i2c_hid_pogo_sample(ihid);
++		scoped_guard(mutex, &ihid->pogo_lock) {
++			if (ihid->pogo_state == POGO_UNKNOWN)
++				ihid->pogo_state = POGO_OFFLINE;
++			online = ihid->pogo_state == POGO_ONLINE;
++		}
++		if (!ret && hid && online)
++			ret = hid_driver_reset_resume(hid);
++		i2c_hid_pogo_run(ihid);
+ 		return ret;
++	}
+ 
+-	return hid_driver_reset_resume(hid);
++	return ret ? ret : hid_driver_reset_resume(hid);
+ }
+ 
+ /*
+@@ -1046,6 +1225,7 @@ static int __i2c_hid_core_probe(struct i2c_hid *ihid)
+ {
+ 	struct i2c_client *client = ihid->client;
+ 	struct hid_device *hid = ihid->hid;
++	u16 vid, pid;
+ 	int ret;
+ 
+ 	ret = i2c_hid_probe_address(ihid);
+@@ -1061,18 +1241,25 @@ static int __i2c_hid_core_probe(struct i2c_hid *ihid)
+ 		return ret;
+ 	}
+ 
+-	hid->version = le16_to_cpu(ihid->hdesc.bcdVersion);
+-	hid->vendor = le16_to_cpu(ihid->hdesc.wVendorID);
+-	hid->product = le16_to_cpu(ihid->hdesc.wProductID);
+-
+-	hid->initial_quirks |= i2c_hid_get_dmi_quirks(hid->vendor,
+-						      hid->product);
++	vid = le16_to_cpu(ihid->hdesc.wVendorID);
++	pid = le16_to_cpu(ihid->hdesc.wProductID);
++	ihid->quirks = i2c_hid_lookup_quirk(vid, pid);
++	if (!ihid->is_panel_follower) {
++		if (vid == 0x17ef && pid == 0x6175 &&
++		    of_machine_is_compatible("lenovo,tb371fc")) {
++			ihid->pogo = true;
++			mutex_init(&ihid->pogo_lock);
++			INIT_WORK(&ihid->pogo_work, i2c_hid_pogo_work);
++			return 0;
++		}
+ 
+-	snprintf(hid->name, sizeof(hid->name), "%s %04X:%04X",
+-		 client->name, (u16)hid->vendor, (u16)hid->product);
+-	strscpy(hid->phys, dev_name(&client->dev), sizeof(hid->phys));
++		hid = i2c_hid_new_device(ihid);
++		if (IS_ERR(hid))
++			return PTR_ERR(hid);
++		ihid->hid = hid;
++	}
+ 
+-	ihid->quirks = i2c_hid_lookup_quirk(hid->vendor, hid->product);
++	i2c_hid_set_identity(ihid, hid);
+ 
+ 	return 0;
+ }
+@@ -1230,7 +1417,6 @@ int i2c_hid_core_probe(struct i2c_client *client, struct i2chid_ops *ops,
+ {
+ 	int ret;
+ 	struct i2c_hid *ihid;
+-	struct hid_device *hid;
+ 
+ 	dbg_hid("HID probe called for i2c 0x%02x\n", client->addr);
+ 
+@@ -1271,25 +1457,20 @@ int i2c_hid_core_probe(struct i2c_client *client, struct i2chid_ops *ops,
+ 		return ret;
+ 	device_enable_async_suspend(&client->dev);
+ 
+-	hid = hid_allocate_device();
+-	if (IS_ERR(hid)) {
+-		ret = PTR_ERR(hid);
+-		goto err_free_buffers;
++	ihid->initial_quirks = quirks;
++	if (ihid->is_panel_follower) {
++		ihid->hid = i2c_hid_new_device(ihid);
++		if (IS_ERR(ihid->hid)) {
++			ret = PTR_ERR(ihid->hid);
++			goto err_free_buffers;
++		}
+ 	}
+ 
+-	ihid->hid = hid;
+-
+-	hid->driver_data = client;
+-	hid->ll_driver = &i2c_hid_ll_driver;
+-	hid->dev.parent = &client->dev;
+-	hid->bus = BUS_I2C;
+-	hid->initial_quirks = quirks;
+-
+ 	/* Power on and probe unless device is a panel follower. */
+ 	if (!ihid->is_panel_follower) {
+ 		ret = i2c_hid_core_power_up(ihid);
+ 		if (ret < 0)
+-			goto err_destroy_device;
++			goto err_free_buffers;
+ 
+ 		ret = __i2c_hid_core_probe(ihid);
+ 		if (ret < 0)
+@@ -1300,6 +1481,13 @@ int i2c_hid_core_probe(struct i2c_client *client, struct i2chid_ops *ops,
+ 	if (ret < 0)
+ 		goto err_power_down;
+ 
++	if (ihid->pogo) {
++		enable_irq(client->irq);
++		i2c_hid_pogo_sample(ihid);
++		i2c_hid_pogo_run(ihid);
++		return 0;
++	}
++
+ 	/*
+ 	 * If we're a panel follower, we'll register when the panel turns on;
+ 	 * otherwise we do it right away.
+@@ -1318,8 +1506,8 @@ int i2c_hid_core_probe(struct i2c_client *client, struct i2chid_ops *ops,
+ err_power_down:
+ 	if (!ihid->is_panel_follower)
+ 		i2c_hid_core_power_down(ihid);
+-err_destroy_device:
+-	hid_destroy_device(hid);
++	if (ihid->hid)
++		hid_destroy_device(ihid->hid);
+ err_free_buffers:
+ 	i2c_hid_free_buffers(ihid);
+ 
+@@ -1342,7 +1530,8 @@ void i2c_hid_core_remove(struct i2c_client *client)
+ 		i2c_hid_core_suspend(ihid, true);
+ 
+ 	hid = ihid->hid;
+-	hid_destroy_device(hid);
++	if (hid)
++		hid_destroy_device(hid);
+ 
+ 	free_irq(client->irq, ihid);
+ 
+@@ -1355,6 +1544,9 @@ void i2c_hid_core_shutdown(struct i2c_client *client)
+ {
+ 	struct i2c_hid *ihid = i2c_get_clientdata(client);
+ 
++	if (ihid->pogo)
++		i2c_hid_pogo_pause(ihid);
++
+ 	/*
+ 	 * Like in i2c_hid_core_remove(): if we're a follower, the act of
+ 	 * unfollowing will cause us to be powered down. Otherwise we need to

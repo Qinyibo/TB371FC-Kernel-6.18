@@ -1,0 +1,6 @@
+/dev/block/by-name/misc /misc emmc defaults defaults
+/dev/block/by-name/metadata /metadata ext4 noatime,nosuid,nodev wait,first_stage_mount
+system /system erofs ro wait,slotselect,logical,first_stage_mount
+vendor /vendor erofs ro wait,slotselect,logical,first_stage_mount
+system_ext /system_ext erofs ro wait,slotselect,logical,first_stage_mount
+product /product erofs ro wait,slotselect,logical,first_stage_mount

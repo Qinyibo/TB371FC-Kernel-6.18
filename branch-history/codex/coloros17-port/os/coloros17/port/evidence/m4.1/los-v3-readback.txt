@@ -1,0 +1,17 @@
+2026-12-12  device-01  TB371FC  slot _a  LOS  6.18.65-tb371fc-android16-firststage+
+Read-only preboot inventory. Source log: out/preboot/rollback.log (local, ignored).
+No C17 boot or partition writes. Hashes are SHA-256.
+
+Live device                                    Bytes       Digest
+boot_a (image-length prefix)                   38035456    afe7fb4c97182e870608505c50de4f235a921d1889ce349b3508594d12ae4f92
+dtbo_a (image-length prefix)                   4299963     45fc5e3255adb44d9c3979bb6af9b87508da1508a9230585c38c976be45274c8
+recovery_a (whole partition, reference only)   104857600   2fb51812b4625573a6ee654b093731a56720fde5a68fa9552acda6a8bd464fd7
+vendor_a (whole mapper, v3 layout size)        500502528   86c55471485775d8957a97780a1cc33ea883ab39cb21928e80771133a468222c
+system_a (whole mapper, v3 layout size)        2685145088  f37263963360851401b6f46f80bea9965aefc034175834c949206dc56f3ecb9d
+
+Local LOS v3 rollback files                    Bytes       Digest
+boot_a.img                                     38035456    afe7fb4c97182e870608505c50de4f235a921d1889ce349b3508594d12ae4f92
+super.img (Android sparse)                     3186696844  633bfa1fb83fcdd0fe2ebacc6ce3d5db65f659dc22d3e353212729ed56b62468
+
+Reference in adjacent kernel repository: evidence/2026-12-12-los-v3/{SHA256SUMS,super-layout.txt}.
+No hash of the physical 12884901888-byte super partition was taken.

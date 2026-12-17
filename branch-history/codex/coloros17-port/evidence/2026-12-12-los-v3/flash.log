@@ -1,0 +1,16 @@
+Fetching super (offset=0, size=100000)             FAILED (fetch:super:0x00000000:0x00100000 request failed: remote: 'unknown command')
+Failed to fetch first 1048576 bytes of super partition
+Warning: skip copying super image avb footer due to sparse image.
+Sending sparse 'super' 1/5 (721920 KB)             OKAY [  1.704s]
+Writing 'super'                                    OKAY [  0.000s]
+Sending sparse 'super' 2/5 (720896 KB)             OKAY [ 10.975s]
+Writing 'super'                                    OKAY [  0.000s]
+Sending sparse 'super' 3/5 (720896 KB)             OKAY [  9.823s]
+Writing 'super'                                    OKAY [  0.000s]
+Sending sparse 'super' 4/5 (721668 KB)             OKAY [ 10.892s]
+Writing 'super'                                    OKAY [  0.000s]
+Sending sparse 'super' 5/5 (226628 KB)             OKAY [ 10.761s]
+Writing 'super'                                    OKAY [  0.000s]
+Finished. Total time: 44.178s
+Rebooting                                          OKAY [  2.922s]
+Finished. Total time: 2.922s

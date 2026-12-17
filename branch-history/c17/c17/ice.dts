@@ -1,0 +1,19 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Offline experiment only. No changes to the fscrypt policy or UFS OPP array.
+/include/ "rc3.dts"
+
+&{/soc@0} {
+	ufs_ice: crypto@1d90000 {
+		compatible = "qcom,sm8250-inline-crypto-engine",
+			     "qcom,inline-crypto-engine";
+		reg = <0 0x01d90000 0 0x8000>;
+		// rc3.dts phandle 0x30 = gcc-sm8250. IDs from qcom,gcc-sm8250.h.
+		clocks = <0x30 164>, <0x30 161>;
+		clock-names = "core", "iface";
+		power-domains = <0x30 4>;
+	};
+};
+
+&{/soc@0/ufshc@1d84000} {
+	qcom,ice = <&ufs_ice>;
+};

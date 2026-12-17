@@ -1,0 +1,3 @@
+# Mount encrypted userdata with the TB371FC vendor's checked storage policy.
+on late-fs
+    mount_all /vendor/fstab0 --late

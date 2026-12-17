@@ -1,0 +1,65 @@
+--- a/sound/soc/codecs/tfa98xx-downstream/tfa_dsp.c
++++ b/sound/soc/codecs/tfa98xx-downstream/tfa_dsp.c
+@@ -766,6 +766,9 @@
+  */
+ void tfa98xx_key2(struct tfa_device *tfa, int lock)
+ {
++	if (!lock)
++		return; /* TB371FC probe-only: never unlock amplifier MTP */
++
+ 	/* unhide lock registers */
+ 	tfa_reg_write(tfa, 0x0F, 0x5A6B);
+ 	/* lock/unlock key2 MTPK */
+@@ -814,6 +817,8 @@
+ enum Tfa98xx_Error tfa98xx_set_mtp(struct tfa_device *tfa, uint16_t value,
+ 				   uint16_t mask)
+ {
++	return Tfa98xx_Error_Bad_Parameter; /* TB371FC: nonvolatile write blocked */
++
+ 	unsigned short mtp_old, mtp_new;
+ 	int loop, status;
+ 	enum Tfa98xx_Error error;
+@@ -3872,6 +3877,8 @@
+ enum tfa_error tfa_dev_mtp_set(struct tfa_device *tfa, enum tfa_mtp item,
+ 			       int value)
+ {
++	return tfa_error_bad_param; /* TB371FC: nonvolatile write blocked */
++
+ 	enum tfa_error err = tfa_error_ok;
+ 
+ 	switch (item) {
+--- a/sound/soc/codecs/tfa98xx-downstream/config.h
++++ b/sound/soc/codecs/tfa98xx-downstream/config.h
+@@ -32,3 +32,4 @@
+ #endif
+ 
+ #endif /* __CONFIG_LINUX_KERNEL_INC__ */
++
+--- a/sound/soc/codecs/tfa98xx-downstream/tfa9887_tfafieldnames.h
++++ b/sound/soc/codecs/tfa98xx-downstream/tfa9887_tfafieldnames.h
+@@ -69,3 +69,4 @@
+ 	{ 0x48e1, "ctrl_cs_ttrack[1:0]"},	/* sample & hold track time:				           , */\
+ 	{ 0xffff, "Unknown bitfield enum" }	/* not found */\
+ };
++
+--- a/sound/soc/codecs/tfa98xx-downstream/tfa9890_tfafieldnames.h
++++ b/sound/soc/codecs/tfa98xx-downstream/tfa9890_tfafieldnames.h
+@@ -84,3 +84,4 @@
+ 	{ 0x8f0f, "production_data6"},	/* (key1 protected)				                    , */\
+ 	{ 0xffff, "Unknown bitfield enum" }	/* not found */\
+ };
++
+--- a/sound/soc/codecs/tfa98xx-downstream/tfa98xx.h
++++ b/sound/soc/codecs/tfa98xx-downstream/tfa98xx.h
+@@ -128,3 +128,4 @@
+ 
+ 
+ #endif /* __TFA98XX_INC__ */
++
+--- a/sound/soc/codecs/tfa98xx-downstream/tfa_internal.h
++++ b/sound/soc/codecs/tfa98xx-downstream/tfa_internal.h
+@@ -30,3 +30,4 @@
+ TFA_INTERNAL enum Tfa98xx_Error tfa98xx_wait_result(struct tfa_device *tfa, int waitRetryCount);
+ 
+ #endif /* __TFA_INTERNAL_H__ */
++

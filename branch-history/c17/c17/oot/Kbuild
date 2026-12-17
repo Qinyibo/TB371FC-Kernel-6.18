@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: GPL-2.0-only
+obj-m := af_key.o xt_policy.o xt_u32.o sg.o led-class-flash.o leds-qcom-flash.o
+obj-m += ps5169.o tb371fc_firstcard_listen.o oplus_vnet.o
+ccflags-y += -I$(srctree)/drivers/scsi -I$(srctree)/sound/soc/qcom -I$(srctree)/sound/soc/qcom/qdsp6
+CFLAGS_oplus_vnet.o += -march=armv8.2-a+lse

@@ -1,0 +1,92 @@
+Subject: [EXPERIMENT] ufs: qcom: promote sustained load across two low-OPP polls on TB371FC
+
+--- a/drivers/ufs/host/ufs-qcom.h
++++ b/drivers/ufs/host/ufs-qcom.h
+@@ -350,6 +350,11 @@
+ 	bool esi_enabled;
+ 
+ 	u32 saved_tx_eq_g1_setting;
++
++	/* Private devfreq profile and poll history for TB371FC. */
++	struct ufs_hba_variant_params tb_params;
++	int (*tb_read_status)(struct device *, struct devfreq_dev_status *);
++	u64 tb_window_end_us;
+ };
+ 
+ struct ufs_qcom_drvdata {
+--- a/drivers/ufs/host/ufs-qcom.c
++++ b/drivers/ufs/host/ufs-qcom.c
+@@ -1517,6 +1517,15 @@
+ 	host->hba = hba;
+ 	ufshcd_set_variant(hba, host);
+ 
++	/* The core default profile is shared. Never install a per-host
++	 * callback or update a threshold in that template.
++	 */
++	if (of_machine_is_compatible("lenovo,tb371fc") &&
++	    of_device_is_compatible(dev->of_node, "qcom,sm8250-ufshc")) {
++		host->tb_params = *hba->vps;
++		hba->vps = &host->tb_params;
++	}
++
+ 	/* Setup the optional reset control of HCI */
+ 	host->core_reset = devm_reset_control_get_optional(hba->dev, "rst");
+ 	if (IS_ERR(host->core_reset)) {
+@@ -2139,6 +2148,42 @@
+ 	return 0;
+ }
+ 
++/*
++ * simple_ondemand reads its per-device thresholds immediately after
++ * get_dev_status(), under the devfreq lock. Keep the measured utilization
++ * intact. Only promote a second consecutive, loaded low-OPP window.
++ */
++static int ufs_qcom_tb371fc_status(struct device *dev,
++				    struct devfreq_dev_status *stat)
++{
++	struct ufs_hba *hba = dev_get_drvdata(dev);
++	struct ufs_qcom_host *host = ufshcd_get_variant(hba);
++	struct devfreq_simple_ondemand_data *data = &host->tb_params.ondemand_data;
++	u64 last = host->tb_window_end_us;
++	u64 now, start;
++	int ret;
++
++	data->upthreshold = 55;
++	host->tb_window_end_us = 0;
++	ret = host->tb_read_status(dev, stat);
++	if (ret)
++		return ret;
++
++	/* Exclude partial polls, long pauses and isolated small bursts. */
++	if (stat->current_frequency != 37500000 ||
++	    stat->total_time < 50000 || stat->total_time > 90000 ||
++	    stat->busy_time > stat->total_time ||
++	    stat->busy_time * 100 <= stat->total_time * 35)
++		return 0;
++
++	now = ktime_get_boottime_ns() / NSEC_PER_USEC;
++	start = now - stat->total_time;
++	if (last && start + 2000 >= last && start <= last + 8000)
++		data->upthreshold = 35;
++	host->tb_window_end_us = now;
++	return 0;
++}
++
+ static void ufs_qcom_config_scaling_param(struct ufs_hba *hba,
+ 					struct devfreq_dev_profile *p,
+ 					struct devfreq_simple_ondemand_data *d)
+@@ -2150,7 +2195,14 @@
+ 
+ 	if (of_machine_is_compatible("lenovo,tb371fc") &&
+ 	    of_device_is_compatible(hba->dev->of_node, "qcom,sm8250-ufshc")) {
++		struct ufs_qcom_host *host = ufshcd_get_variant(hba);
++
+ 		d->upthreshold = 55;
++		if (p == &host->tb_params.devfreq_profile && p->get_dev_status &&
++		    p->get_dev_status != ufs_qcom_tb371fc_status) {
++			host->tb_read_status = p->get_dev_status;
++			p->get_dev_status = ufs_qcom_tb371fc_status;
++		}
+ 	}
+ 
+ 	hba->clk_scaling.suspend_on_no_request = true;

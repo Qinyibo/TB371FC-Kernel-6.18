@@ -1,0 +1,65 @@
+{
+  "device": "TB371FC",
+  "slot": "a",
+  "status": "BUILD_ONLY",
+  "flashable": false,
+  "hardware_test": "UNKNOWN",
+  "parent": "evidence/m2/BUILD.json",
+  "parent_sha256": "ce100dfc299f8c5380f230abae191e7d0fe80e63dc3bc5fa35f6521875af6153",
+  "scripts": {
+    "build.py": "a96939b1d300e52f31e4cec79ac8d8ce21bf1eeb9360000eae611d1542c7fbba",
+    "vintf.py": "2feb5dd093a8078d67b35b71aee8b209a8cd5acf15e9fea197408fa173773bae",
+    "m3.py": "d92e67a2b2a28ff6a578d9c92621c98e9c684be33d47979203a6889d19c28606"
+  },
+  "inputs": {
+    "product.img": "4597cad6d5b869e2ace1f88ffa48ca48237694520ec244e237d3f0dba595a3f1",
+    "system.img": "5891bf95537faa6d9c07e8d5d13efa25088ed762db9161121eeb069bf3408bed",
+    "vendor.img": "a17c865ed10e3bdba70d776de1816d4368164ba0eba2fd9dd48067719826572b",
+    "system_ext.img": "55b0b1259991d99186fa616af2c1b9d1963bf4cfaea24812eb72295b43161419",
+    "boot_a.img": "b50cf6ca19718c15984c1c338c67c801b35ae4ad7a8716ecd3f1f83c2507612e",
+    "trial.bin": "ccb0950a92e7dabb5037f640fa9e711150dafbaea4959028615295cfc19b2611",
+    "v3-super-first-1048616": "c3cc6948756c5a73a8ad219b1bb91a9615fa381f8f87006f787347990fc4208f"
+  },
+  "outputs": {
+    "boot_a.img": "b50cf6ca19718c15984c1c338c67c801b35ae4ad7a8716ecd3f1f83c2507612e",
+    "super.img": "4ad32ae3bcb5b3a4b586899d5b608e7c08d5945ae72471046532cbf431e58773",
+    "vendor.img": "dc86b56f4cc7a11475552e94746b322066869aa7df90cff113c7ada6a82cffb1",
+    "system.img": "0600ac52296d602f54f6ee9bb068a27d1e0bd196af663bc1f882c3f35860133d",
+    "vintf.json": "594d9205661e6edc977f5f00c5364ca901aec9a8df7121ffdc2948a69fa6786a"
+  },
+  "partitions": {
+    "system_a": {
+      "offset": 1048576,
+      "size": 1087160320,
+      "sha256": "0600ac52296d602f54f6ee9bb068a27d1e0bd196af663bc1f882c3f35860133d"
+    },
+    "vendor_a": {
+      "offset": 1088421888,
+      "size": 500768768,
+      "sha256": "dc86b56f4cc7a11475552e94746b322066869aa7df90cff113c7ada6a82cffb1"
+    },
+    "system_ext_a": {
+      "offset": 1589641216,
+      "size": 927768576,
+      "sha256": "55b0b1259991d99186fa616af2c1b9d1963bf4cfaea24812eb72295b43161419"
+    },
+    "product_a": {
+      "offset": 2517630976,
+      "size": 160088064,
+      "sha256": "4597cad6d5b869e2ace1f88ffa48ca48237694520ec244e237d3f0dba595a3f1"
+    }
+  },
+  "identical_m2_policy_inputs": {
+    "system/etc/selinux/plat_sepolicy.cil": "629e3b75ddcd8113e8a87a4c782b450c6f0d997e94f4e0080cc0b493d6fa1f35",
+    "system/etc/selinux/mapping/30.0.cil": "201473855de6d669c49e46cff1e4cd9cb250b4c8dae99b838dbed114f019d915",
+    "system/etc/selinux/mapping/30.0.compat.cil": "cf318712bf1ae27ef4c0153bbded6b5c9c6cccf6e257f384690cac3ffa0f44ed",
+    "etc/selinux/system_ext_sepolicy.cil": "8e0f4550f8a98db604673a8e5681148cc8cac4883aada00de5b78b0d585fee9b",
+    "etc/selinux/product_sepolicy.cil": "e1f4c32e1809a60e6a2bf2eb9c1af2c83efd3be45fda87e740f46df817e9d916",
+    "etc/selinux/plat_pub_versioned.cil": "1d5e8d6260bfd7189782f3c21c9bd19c68f73b6720b4de7d9e139bd28e27c155",
+    "etc/selinux/vendor_sepolicy.cil": "258d4208587d291ffc7a254c5b8fffeaecfc1691489521c5e23fc9b953750021"
+  },
+  "m2_policy_sha256": "ccb0950a92e7dabb5037f640fa9e711150dafbaea4959028615295cfc19b2611",
+  "kernel_sha256": "4e6d10efda71076eaaf6f64d11842e349bf9ce5032bc64bd4b3dab4d7aafffa8",
+  "checkvintf": "NOT_RUN",
+  "scheduler": "optional, no HIDL provider"
+}

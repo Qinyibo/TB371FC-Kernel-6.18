@@ -1,0 +1,8 @@
+old_branch,family_branch,original_commit,date,migrated_files,migrated_bytes,subject
+c17,android-17,74cdc79b416bdb3ebc75e7cd278e306454292796,2026-12-17,226,4312885,c17: promote sustained low-OPP UFS load on TB371FC after two polls
+codex/coloros17-port,android-17,8e4a83326be300f21b17b8f54500dfe8a1be516e,2026-12-12,263,3890102,os: integrate TB371FC ColorOS 17 M1 through M4.1 port and handoff
+codex/third-party-os-base,android-17,4019707736ea0c38e976afc4776bd7fda6ca2275,2026-12-12,186,3577119,docs: fill in the tested LOS packer commit reference
+collab/aosp17-qpr2-offline-prep,android-17,c084dc7f08fa15b59575f53240d1290b5b84e401,2026-12-08,13,221978,tb371fc: add Linux 6.18.65 + AOSP 17 QPR2 8GB memory tuning guide and audit script
+exp/a17-qpr2-batch3,android-17,06eacc849679670a321371ac776ec5579a7845ea,2026-12-16,0,0,a17: enable native 64-bit mediaserver for TB371FC
+exp/a17-qpr2-sprint,android-17,b34227b76fd02b392afe96f16655188e9052197b,2026-12-11,10,118189,tb371fc: verify guarded QSEECOM module loads from boot ramdisk
+local/tb371fc-sync-20261207-candidate,android-17,8ed2dc77e918b01598526e889deeb11e46c3fc60,2026-12-07,12,153915,Fix Qualcomm PD hard-reset signaling and stage V7 charging recovery

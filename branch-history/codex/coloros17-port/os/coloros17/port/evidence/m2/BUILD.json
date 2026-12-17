@@ -1,0 +1,64 @@
+{
+  "device": "TB371FC",
+  "slot": "a",
+  "base": "tb371fc-ack61865-base-v1.0.0",
+  "reference": "88c37b4c38a26d72a3d82f892ede8ac2bb30ba98",
+  "donor": "OPD2413_17.0.0.103(CN01)",
+  "status": "BUILD_ONLY",
+  "flashable": false,
+  "hardware_test": "UNKNOWN",
+  "kernel_sha256": "4e6d10efda71076eaaf6f64d11842e349bf9ce5032bc64bd4b3dab4d7aafffa8",
+  "packer": "a1ef5e260a91d812bff30f7725761ba37daf48d96b8baf12daeb637f983c2a66",
+  "bridge": "9bfddff3bb31060d80867a8dd1156acd36d5748d8d15fc7dd36bcb161a46abdb",
+  "inputs": {
+    "boot_a.img": "afe7fb4c97182e870608505c50de4f235a921d1889ce349b3508594d12ae4f92",
+    "board-ufs.dtb": "ab23ab953cf3f717f6e16945d8794cc381b33d2e4b60c34bd01a33188a4cc575",
+    "fstab.tb371fc": "e73ede5c0863a94c84042725ae9ac5fd5b73b8cf8c4359067216cad3f6a0c1fd",
+    "system.img": "7828a806bfafb7f58240f465603f2c6d95a82e13123832a6bf8cb26d73b85e69",
+    "system_ext.img": "6dac68c867c9b0edafa009de30f99eca8184b648bf09238c1fd90ff4a900dca5",
+    "vendor-ufs.raw": "86c55471485775d8957a97780a1cc33ea883ab39cb21928e80771133a468222c",
+    "product.img": "4597cad6d5b869e2ace1f88ffa48ca48237694520ec244e237d3f0dba595a3f1",
+    "com.android.vndk.v30.apex": "f3c03c5cdfb8a1c1d92768dfc87d3526fa229fc4904a984da79ead97b3b7f6bd",
+    "init.tb371fc-ufs.rc": "6d274858318dca8935f1bd4bc8f94c25d35a631d6cbd01355d72e3d4ea30d602",
+    "system/etc/vintf/compatibility_matrix.5.xml": "95305c867741ffaac656d5f08ff7f66633cc94c67ee84aac274b22957931ac8f",
+    "los-30.0.cil": "cce8ac9873128c2138b38772e0ea5ce097f98d7e1efba3ecc5a6c1b52288aa74",
+    "los-30.0.compat.cil": "2b40198379e1bb65ca2af156b25562381273144d94c5ae223b5ed9905d7437cc",
+    "v3-super-first-1048616": "c3cc6948756c5a73a8ad219b1bb91a9615fa381f8f87006f787347990fc4208f"
+  },
+  "outputs": {
+    "boot_a.img": "b50cf6ca19718c15984c1c338c67c801b35ae4ad7a8716ecd3f1f83c2507612e",
+    "super.img": "8b988c90a96895348563a6e5c0147fc0df483a1b324e4a1880d87d31aae3962e",
+    "system.img": "5891bf95537faa6d9c07e8d5d13efa25088ed762db9161121eeb069bf3408bed",
+    "system_ext.img": "55b0b1259991d99186fa616af2c1b9d1963bf4cfaea24812eb72295b43161419",
+    "vendor.img": "a17c865ed10e3bdba70d776de1816d4368164ba0eba2fd9dd48067719826572b",
+    "edits.json": "d60dc2fe4db621433f2db98330b361df1611e7aa47b2b113270d0f0b42259e44",
+    "policy/trial.bin": "ccb0950a92e7dabb5037f640fa9e711150dafbaea4959028615295cfc19b2611",
+    "policy/strict.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "partitions": {
+    "system_a": {
+      "offset": 1048576,
+      "size": 1087135744,
+      "sha256": "5891bf95537faa6d9c07e8d5d13efa25088ed762db9161121eeb069bf3408bed"
+    },
+    "vendor_a": {
+      "offset": 1088421888,
+      "size": 500752384,
+      "sha256": "a17c865ed10e3bdba70d776de1816d4368164ba0eba2fd9dd48067719826572b"
+    },
+    "system_ext_a": {
+      "offset": 1589641216,
+      "size": 927768576,
+      "sha256": "55b0b1259991d99186fa616af2c1b9d1963bf4cfaea24812eb72295b43161419"
+    },
+    "product_a": {
+      "offset": 2517630976,
+      "size": 160088064,
+      "sha256": "4597cad6d5b869e2ace1f88ffa48ca48237694520ec244e237d3f0dba595a3f1"
+    }
+  },
+  "strict_policy": {
+    "exit": 0,
+    "neverallow": {}
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "etc/permissions/oplus.feature.android.xml": [
+    "oplus.hardware.type.tablet",
+    "oplus.software.windowmode.compact",
+    "oplus.software.display.google_extension_embedding",
+    "oplus.software.display.google_extension_layout",
+    "oplus.software.display.oplus_activity_embedding"
+  ],
+  "etc/extension/com.oplus.app-features.xml": [
+    "com.android.launcher.TASKBAR_ENABLE",
+    "com.android.systemui.qs_deform_enable"
+  ],
+  "etc/extension/com.oplus.oplus-feature.xml": [
+    "oplus.software.view.autolayout",
+    "oplus.software.view.spring_over_scroller",
+    "oplus.software.screenshot.touch_stylus_module"
+  ]
+}

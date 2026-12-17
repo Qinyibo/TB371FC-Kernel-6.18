@@ -1,0 +1,91 @@
+=== startup and services ===
+sys.boot_completed=1
+init.svc.vendor.bluetooth-btlinux=running
+init.svc.vendor.sensors-hal-2-0-multihal=running
+init.svc.vendor.fps_hal=running
+init.svc.vendor.gatekeeper-1-0=running
+init.svc.vendor.tb371fc_hall_lid=running
+init.svc.vendor.tb371fc_c2_v4l2=running
+Service android.hardware.media.c2.IComponentStore/v4l2: found
+slpi=running
+adsp=running
+=== display input and memory ===
+GLES: freedreno, FD650, OpenGL ES 3.2 Mesa 25.2.8
+    mActiveModeId=1
+      DisplayModeRecord{mMode={id=1, width=1840, height=2944, fps=120.00001, vsync=120.00001, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}}
+      DisplayModeRecord{mMode={id=2, width=1840, height=2944, fps=144.00002, vsync=144.00002, synthetic=false, alternativeRefreshRates=[], supportedHdrTypes=[]}}
+MemTotal:        7701464 kB
+N: Name="pm8941_pwrkey"
+N: Name="pm8941_resin"
+N: Name="gpio-keys"
+N: Name="NVTCapacitiveTouchScreen"
+N: Name="NVTCapacitivePen"
+N: Name="hid-over-i2c 17EF:6175 Touchpad"
+N: Name="hid-over-i2c 17EF:6175 Keyboard"
+N: Name="hid-over-i2c 17EF:6175 Consumer Control"
+N: Name="uinput_nav"
+N: Name="TB371FC Hall Lid Switch"
+panel0-backlight
+=== power storage and connectivity ===
+ctn730-stylus-wlc
+mm8013
+pm8150b-usb
+smb1396-cp
+tcpm-source-psy-c440000.spmi:pmic@2:typec@1500
+Unknown [SDP] DCP CDP C PD PD_PPS
+1
+100
+phy0
+Wifi is enabled
+  state: ON
+Bluetooth crashed 0 times
+simple_ondemand
+37500000
+simple_ondemand
+305000000
+1804800
+2419200
+2841600
+none [mq-deadline] kyber bfq
+1024
+=== camera sensors and audio ===
+input6::capslock
+input6::mute
+input6::numlock
+input6::scrolllock
+white:flash
+Number of camera devices: 2
+0x0000000b) bmi3x0 Accelerometer Non-wakeup | BOSCH           | ver: 65536 | type: android.sensor.accelerometer(1) | perm: n/a | flags: 0x00000980
+0x0000000c) bmi3x0 Accelerometer Wakeup | BOSCH           | ver: 65536 | type: android.sensor.accelerometer(1) | perm: n/a | flags: 0x00000981
+0x00000029) bmi3x0 Gyroscope Non-wakeup | BOSCH           | ver: 65536 | type: android.sensor.gyroscope(4) | perm: n/a | flags: 0x000009c0
+0x0000002a) bmi3x0 Gyroscope Wakeup   | BOSCH           | ver: 65536 | type: android.sensor.gyroscope(4) | perm: n/a | flags: 0x000009c1
+ 0 [TB371FCFirstTFA]: tb371fc-firsttf - TB371FCFirstTFA
+                      TB371FCFirstTFA
+00-00: MultiMedia1 (*) :  : playback 1
+00-02: MultiMedia2 (*) :  : capture 1
+/sys/module/snd_soc_tfa98xx/parameters/fw_name=tfa98xx_QS.cnt
+/sys/module/snd_soc_tfa98xx/parameters/qs_group=Y
+/sys/module/snd_soc_tfa98xx/parameters/tb371fc_probe_only=N
+/sys/module/tb371fc_firstcard_listen/parameters/qs_group=Y
+=== actual payloads ===
+35d27942324d2db3c54e67872beaf88c2420165baa68c8ae2129a457926048a8  /vendor/lib/modules/snd-soc-tfa98xx.ko
+286ddb0b3b7c960e5bfd8677f41140b7032f97d7334a2ec863e88b05309721b7  /vendor/lib/hw/audio.primary.kona.so
+1b5ce456b7bf8b2e780acebd7a76eb4cd1b9d3163224ccbf0a12f0638d985bdc  /apex/com.android.hardware.media.c2.v4l2/lib64/libv4l2_codec2_components.so
+=== kernel and crash scan ===
+[    0.634991] WARNING: CPU: 7 PID: 1 at fs/debugfs/file.c:1078 debugfs_create_str+0x58/0x60
+[    0.635173] WARNING: CPU: 7 PID: 1 at fs/debugfs/file.c:1078 debugfs_create_str+0x58/0x60
+[   38.016956] TFA9894 detected
+[   38.019440] TFA9894 detected
+[   38.022503] TFA9894 detected
+[   38.025783] TFA9894 detected
+[   38.029342] TB371FC_QS_CARD: enabled VA_CODEC_DMA_TX_0 capture (MultiMedia2)
+[   38.029368] TB371FC_QS_CARD: enabled TX_CODEC_DMA_TX_3 capture (wcd938x+swr2+txmacro)
+[   38.032013] tfa98xx 15-0034: TB371FC_SEQ: QS_INDEX_OK idx=0
+[   38.032759] tfa98xx 15-0035: TB371FC_SEQ: QS_INDEX_OK idx=3
+[   38.034658] tfa98xx 15-0036: TB371FC_SEQ: QS_INDEX_OK idx=2
+[   38.035299] tfa98xx 15-0037: TB371FC_SEQ: QS_INDEX_OK idx=1
+[   38.090996] TB371FC_QS_CARD: registered TB371FCFirstTFA links=5 codecs=4 qs_group=1 android_media=1
+02-15 08:06:16.888  1465  1465 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1465 (wfdvndservice), pid 1465 (wfdvndservice)
+01-08 20:55:48.888  1230  1230 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1230 (nvram_cc), pid 1230 (nvram_cc)
+01-08 20:55:48.946  2028  2028 F DEBUG   : Abort message: 'FORTIFY: fclose: null FILE*'
+01-08 20:55:48.946  2028  2028 F DEBUG   :       #03 pc 0000000000002644  /vendor/bin/nvram_cc (readbtaddress()+140) (BuildId: a7e0d6f4a4c35a9d3f68a94fb9f08a2c)

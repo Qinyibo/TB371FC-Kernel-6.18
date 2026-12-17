@@ -1,0 +1,7 @@
+Default decoder for video/hevc: c2.v4l2.hevc.decoder
+video/hevc c2.v4l2.hevc.decoder hardware=true software=false
+video/hevc c2.android.hevc.decoder hardware=false software=true
+video/hevc OMX.google.hevc.decoder hardware=false software=true
+Creating c2.v4l2.hevc.decoder resolution=3840x2160
+Output format {crop-right=3839, sar-width=1, color-format=2130708361, mime=video/raw, color-standard=6, color-transfer=3, sar-height=1, crop-bottom=2159, crop-left=0, width=3840, color-range=2, crop-top=0, rotation-degrees=0, height=2160}
+PASS component=c2.v4l2.hevc.decoder decoded_frames=240 eos=true

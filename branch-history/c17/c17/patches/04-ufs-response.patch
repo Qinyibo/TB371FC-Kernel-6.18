@@ -1,0 +1,20 @@
+Subject: [EXPERIMENT] ufs: qcom: test earlier scale-up for sustained TB371FC I/O
+
+Keep the existing delayed monitor, OPPs, idle suspension and ICC votes.
+A 55% sample threshold is an experiment, not a measured optimum.
+Limit the change to this board and controller.
+
+--- a/drivers/ufs/host/ufs-qcom.c
++++ b/drivers/ufs/host/ufs-qcom.c
+@@ -2148,6 +2148,11 @@
+ 	d->upthreshold = 70;
+ 	d->downdifferential = 5;
+ 
++	if (of_machine_is_compatible("lenovo,tb371fc") &&
++	    of_device_is_compatible(hba->dev->of_node, "qcom,sm8250-ufshc")) {
++		d->upthreshold = 55;
++	}
++
+ 	hba->clk_scaling.suspend_on_no_request = true;
+ }
+ 

@@ -1,0 +1,1019 @@
+diff --git a/Documentation/devicetree/bindings/display/msm/dsi-phy-7nm.yaml b/Documentation/devicetree/bindings/display/msm/dsi-phy-7nm.yaml
+index 1ca820a500b725233e161f53cbbbd59406326876..90e108778d59b80d550650d94bdf88068b778eaf 100644
+--- a/Documentation/devicetree/bindings/display/msm/dsi-phy-7nm.yaml
++++ b/Documentation/devicetree/bindings/display/msm/dsi-phy-7nm.yaml
+@@ -15,6 +15,7 @@ allOf:
+ properties:
+   compatible:
+     enum:
++      - lenovo,tb371fc-dsi-phy-7nm
+       - qcom,dsi-phy-7nm
+       - qcom,dsi-phy-7nm-8150
+       - qcom,sa8775p-dsi-phy-5nm
+diff --git a/Documentation/devicetree/bindings/display/panel/novatek,nt36523.yaml b/Documentation/devicetree/bindings/display/panel/novatek,nt36523.yaml
+index c4bae4f77085bf1e7ed8bfcd090b99e7a7fd9214..89881f0fbacdaf90b8491a4a1aa621768f44cb98 100644
+--- a/Documentation/devicetree/bindings/display/panel/novatek,nt36523.yaml
++++ b/Documentation/devicetree/bindings/display/panel/novatek,nt36523.yaml
+@@ -19,6 +19,8 @@ properties:
+     oneOf:
+       - items:
+           - enum:
++              - lenovo,tb371fc-boe-nt36532
++              - lenovo,tb371fc-tianma-nt36532
+               - xiaomi,elish-boe-nt36523
+               - xiaomi,elish-csot-nt36523
+           - const: novatek,nt36523
+diff --git a/Documentation/devicetree/bindings/leds/backlight/lenovo,tb371fc-ktz8866.yaml b/Documentation/devicetree/bindings/leds/backlight/lenovo,tb371fc-ktz8866.yaml
+new file mode 100644
+index 0000000000000000000000000000000000000000..9eef9f5bdf67c61fda19ebd30b60f188aa9055c2
+--- /dev/null
++++ b/Documentation/devicetree/bindings/leds/backlight/lenovo,tb371fc-ktz8866.yaml
+@@ -0,0 +1,47 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/leds/backlight/lenovo,tb371fc-ktz8866.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Lenovo TB371FC paired KTZ8866 backlight
++
++maintainers:
++  - TB371FC Kernel Evolution <54056901+Qinyibo@users.noreply.github.com>
++
++description: |
++  Two KTZ8866 parts at the same address on separate I2C buses drive one
++  backlight. The part on the secondary bus also supplies LCD bias.
++
++properties:
++  compatible:
++    const: lenovo,tb371fc-ktz8866
++
++  reg:
++    maxItems: 1
++    description: Address 0x11, shared by both chips on their respective buses.
++
++  lenovo,secondary-bus:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description: I2C controller for the second KTZ8866 at the same address.
++
++  enable-gpios:
++    items:
++      - description: Board display enable GPIO
++      - description: Hardware enable GPIO
++      - description: Positive bias enable GPIO
++      - description: Negative bias enable GPIO
++
++  lenovo,backlight-config:
++    $ref: /schemas/types.yaml#/definitions/uint32
++    enum: [0xda, 0xdb]
++    description: Stock backlight configuration byte for the BOE or Tianma panel.
++
++required:
++  - compatible
++  - reg
++  - lenovo,secondary-bus
++  - enable-gpios
++  - lenovo,backlight-config
++
++additionalProperties: false
+diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
+index 5b5f95a45bf0b85ab442ae0b7d5d607543a31939..91b51090a774ee084eaecc756bd7a07fbfab3ca2 100644
+--- a/drivers/clk/clk.c
++++ b/drivers/clk/clk.c
+@@ -1445,6 +1445,16 @@ static void clk_core_disable_unprepare(struct clk_core *core)
+ 	clk_core_unprepare_lock(core);
+ }
+ 
++static bool clk_dev_has_clk_sync_state(struct device *dev)
++{
++	struct device_driver *drv;
++
++	if (!dev)
++		return false;
++	drv = READ_ONCE(dev->driver);
++	return drv && drv->sync_state == clk_sync_state;
++}
++
+ static void __init clk_unprepare_unused_subtree(struct clk_core *core)
+ {
+ 	struct clk_core *child;
+@@ -1454,7 +1464,7 @@ static void __init clk_unprepare_unused_subtree(struct clk_core *core)
+ 	hlist_for_each_entry(child, &core->children, child_node)
+ 		clk_unprepare_unused_subtree(child);
+ 
+-	if (dev_has_sync_state(core->dev) &&
++	if (clk_dev_has_clk_sync_state(core->dev) &&
+ 	    !(core->flags & CLK_DONT_HOLD_STATE))
+ 		return;
+ 
+@@ -1484,7 +1494,7 @@ static void __init clk_disable_unused_subtree(struct clk_core *core)
+ 	hlist_for_each_entry(child, &core->children, child_node)
+ 		clk_disable_unused_subtree(child);
+ 
+-	if (dev_has_sync_state(core->dev) &&
++	if (clk_dev_has_clk_sync_state(core->dev) &&
+ 	    !(core->flags & CLK_DONT_HOLD_STATE))
+ 		return;
+ 
+@@ -2110,7 +2120,7 @@ static void clk_core_hold_state(struct clk_core *core)
+ 	if (core->need_sync || !core->boot_enabled)
+ 		return;
+ 
+-	if (core->orphan || !dev_has_sync_state(core->dev))
++	if (core->orphan || !clk_dev_has_clk_sync_state(core->dev))
+ 		return;
+ 
+ 	if (core->flags & CLK_DONT_HOLD_STATE)
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_0_sm8250.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_0_sm8250.h
+index 7b8b7a1c2d767eafca7e7440098bb28e2e108902..d6272a8016af00e543bd50f41fa257f33a237900 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_0_sm8250.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_0_sm8250.h
+@@ -325,7 +325,7 @@ static const struct dpu_wb_cfg sm8250_wb[] = {
+ 
+ static const struct dpu_perf_cfg sm8250_perf_data = {
+ 	.max_bw_low = 13700000,
+-	.max_bw_high = 16600000,
++	.max_bw_high = 24000000,
+ 	.min_core_ib = 4800000,
+ 	.min_llcc_ib = 0,
+ 	.min_dram_ib = 800000,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
+index 6f5d90b7ba7d47b943f0d758e60156b0862f1420..e6ac4b9ef9190aff6136a099122c534e52875d9a 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
+@@ -11,6 +11,7 @@
+ #include <linux/debugfs.h>
+ #include <linux/ktime.h>
+ #include <linux/bits.h>
++#include <linux/of.h>
+ 
+ #include <drm/drm_atomic.h>
+ #include <drm/drm_blend.h>
+@@ -1535,6 +1536,7 @@ static enum drm_mode_status dpu_crtc_mode_valid(struct drm_crtc *crtc,
+ {
+ 	struct dpu_kms *dpu_kms = _dpu_crtc_get_kms(crtc);
+ 	u64 adjusted_mode_clk;
++	u64 mode_clk = (u64)mode->clock * 1000;
+ 
+ 	/* if there is no 3d_mux block we cannot merge LMs so we cannot
+ 	 * split the large layer into 2 LMs, filter out such modes
+@@ -1543,7 +1545,14 @@ static enum drm_mode_status dpu_crtc_mode_valid(struct drm_crtc *crtc,
+ 	    mode->hdisplay > dpu_kms->catalog->caps->max_mixer_width)
+ 		return MODE_BAD_HVALUE;
+ 
+-	adjusted_mode_clk = dpu_core_perf_adjusted_mode_clk(mode->clock,
++	/* The bonded Tianma path splits the active pixels across two mixers. */
++	if (dpu_kms->catalog->caps->has_3d_merge &&
++	    mode->hdisplay == 2944 && mode->vdisplay == 1840 &&
++	    mode->clock == 1030248 && drm_mode_vrefresh(mode) == 144 &&
++	    of_machine_is_compatible("lenovo,tb371fc"))
++		mode_clk = (u64)mode->vtotal * mode->hdisplay * drm_mode_vrefresh(mode);
++
++	adjusted_mode_clk = dpu_core_perf_adjusted_mode_clk(mode_clk,
+ 							    dpu_kms->perf.perf_cfg);
+ 
+ 	if (dpu_kms->catalog->caps->has_3d_merge)
+@@ -1553,7 +1562,7 @@ static enum drm_mode_status dpu_crtc_mode_valid(struct drm_crtc *crtc,
+ 	 * The given mode, adjusted for the perf clock factor, should not exceed
+ 	 * the max core clock rate
+ 	 */
+-	if (dpu_kms->perf.max_core_clk_rate < adjusted_mode_clk * 1000)
++	if (dpu_kms->perf.max_core_clk_rate < adjusted_mode_clk)
+ 		return MODE_CLOCK_HIGH;
+ 
+ 	/*
+diff --git a/drivers/gpu/drm/msm/dsi/dsi_manager.c b/drivers/gpu/drm/msm/dsi/dsi_manager.c
+index ca400924d4eea89732905997d087e442ba9f336e..985ed701e2d1d4115fafbe02f7ebdcded1485802 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi_manager.c
++++ b/drivers/gpu/drm/msm/dsi/dsi_manager.c
+@@ -8,6 +8,8 @@
+ #include "msm_kms.h"
+ #include "dsi.h"
+ 
++#include <video/mipi_display.h>
++
+ #define DSI_CLOCK_MASTER	DSI_0
+ #define DSI_CLOCK_SLAVE		DSI_1
+ 
+@@ -198,6 +200,7 @@ static void dsi_mgr_phy_disable(int id)
+ struct dsi_bridge {
+ 	struct drm_bridge base;
+ 	int id;
++	int refresh_rate;
+ };
+ 
+ #define to_dsi_bridge(x) container_of(x, struct dsi_bridge, base)
+@@ -393,6 +396,7 @@ static void dsi_mgr_bridge_mode_set(struct drm_bridge *bridge,
+ 	bool is_bonded_dsi = IS_BONDED_DSI();
+ 
+ 	DBG("set mode: " DRM_MODE_FMT, DRM_MODE_ARG(mode));
++	to_dsi_bridge(bridge)->refresh_rate = drm_mode_vrefresh(adjusted_mode);
+ 
+ 	if (is_bonded_dsi && !IS_MASTER_DSI_LINK(id))
+ 		return;
+@@ -402,6 +406,71 @@ static void dsi_mgr_bridge_mode_set(struct drm_bridge *bridge,
+ 		msm_dsi_host_set_display_mode(other_dsi->host, adjusted_mode);
+ }
+ 
++static int dsi_mgr_panel_set_refresh_rate(struct drm_bridge *bridge)
++{
++	static const u8 page[] = { 0xff, 0x10 };
++	static const u8 unlock[] = { 0xfb, 0x01 };
++	static const u8 refresh_120[] = { 0xb3, 0x40 };
++	static const u8 refresh_144[] = { 0xb3, 0x00 };
++	struct dsi_bridge *dsi_bridge = to_dsi_bridge(bridge);
++	struct msm_dsi *msm_dsi = dsi_mgr_get_dsi(dsi_bridge->id);
++	struct mipi_dsi_host *host;
++	struct mipi_dsi_msg msg = {
++		.channel = 0,
++		.type = MIPI_DSI_DCS_LONG_WRITE,
++		.flags = MIPI_DSI_MSG_USE_LPM,
++	};
++	struct device_node *panel_node;
++	int transfer_id, ret;
++	const u8 *refresh;
++
++	panel_node = msm_dsi->next_bridge ? msm_dsi->next_bridge->of_node : NULL;
++	if (!panel_node ||
++	    !of_device_is_compatible(panel_node, "lenovo,tb371fc-tianma-nt36532") ||
++	    (IS_BONDED_DSI() && !IS_MASTER_DSI_LINK(dsi_bridge->id)))
++		return 0;
++
++	if (dsi_bridge->refresh_rate != 60 && dsi_bridge->refresh_rate != 120 &&
++	    dsi_bridge->refresh_rate != 144)
++		return -EINVAL;
++
++	refresh = dsi_bridge->refresh_rate == 144 ? refresh_144 : refresh_120;
++	transfer_id = IS_SYNC_NEEDED() ? DSI_1 : dsi_bridge->id;
++	msm_dsi = dsi_mgr_get_dsi(transfer_id);
++	if (!msm_dsi)
++		return -ENODEV;
++	host = msm_dsi->host;
++
++	msg.tx_buf = page;
++	msg.tx_len = sizeof(page);
++	ret = host->ops->transfer(host, &msg);
++	if (ret < 0)
++		return ret;
++
++	msg.tx_buf = unlock;
++	ret = host->ops->transfer(host, &msg);
++	if (ret < 0)
++		return ret;
++
++	msg.tx_buf = refresh;
++	ret = host->ops->transfer(host, &msg);
++	if (ret < 0)
++		return ret;
++
++	dev_info(&msm_dsi->pdev->dev, "TB371FC Tianma %d Hz: DCS B3=%#04x\n",
++		 dsi_bridge->refresh_rate, refresh[1]);
++	return 0;
++}
++
++static void dsi_mgr_bridge_enable(struct drm_bridge *bridge)
++{
++	int ret;
++
++	ret = dsi_mgr_panel_set_refresh_rate(bridge);
++	if (ret)
++		DRM_ERROR("failed to set TB371FC panel refresh rate: %d\n", ret);
++}
++
+ static enum drm_mode_status dsi_mgr_bridge_mode_valid(struct drm_bridge *bridge,
+ 						      const struct drm_display_info *info,
+ 						      const struct drm_display_mode *mode)
+@@ -447,6 +516,7 @@ static int dsi_mgr_bridge_attach(struct drm_bridge *bridge,
+ static const struct drm_bridge_funcs dsi_mgr_bridge_funcs = {
+ 	.attach = dsi_mgr_bridge_attach,
+ 	.pre_enable = dsi_mgr_bridge_pre_enable,
++	.enable = dsi_mgr_bridge_enable,
+ 	.post_disable = dsi_mgr_bridge_post_disable,
+ 	.mode_set = dsi_mgr_bridge_mode_set,
+ 	.mode_valid = dsi_mgr_bridge_mode_valid,
+diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
+index 5d627df68770096572b96dab229570f17d069c23..c14af4f61529d081f335b98d4d886e9b08ac7d48 100644
+--- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
++++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
+@@ -555,6 +555,8 @@ static const struct of_device_id dsi_phy_dt_match[] = {
+ 	  .data = &dsi_phy_10nm_8998_cfgs },
+ #endif
+ #ifdef CONFIG_DRM_MSM_DSI_7NM_PHY
++	{ .compatible = "lenovo,tb371fc-dsi-phy-7nm",
++	  .data = &dsi_phy_7nm_tb371fc_cfgs },
+ 	{ .compatible = "qcom,dsi-phy-7nm",
+ 	  .data = &dsi_phy_7nm_cfgs },
+ 	{ .compatible = "qcom,dsi-phy-7nm-8150",
+diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h
+index e391505fdaf040ee9cd98a66755a85f56c83c83f..2fb43f23c640572ffec76dfc1904bfe5eb9c8a3c 100644
+--- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h
++++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h
+@@ -54,6 +54,7 @@ extern const struct msm_dsi_phy_cfg dsi_phy_14nm_8953_cfgs;
+ extern const struct msm_dsi_phy_cfg dsi_phy_10nm_cfgs;
+ extern const struct msm_dsi_phy_cfg dsi_phy_10nm_8998_cfgs;
+ extern const struct msm_dsi_phy_cfg dsi_phy_7nm_cfgs;
++extern const struct msm_dsi_phy_cfg dsi_phy_7nm_tb371fc_cfgs;
+ extern const struct msm_dsi_phy_cfg dsi_phy_7nm_6375_cfgs;
+ extern const struct msm_dsi_phy_cfg dsi_phy_7nm_8150_cfgs;
+ extern const struct msm_dsi_phy_cfg dsi_phy_7nm_7280_cfgs;
+diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
+index 32f06edd21a9f11904b2d5ea8663a17551c6d9c5..89542c90e4300d765237f967c38806a286a523a5 100644
+--- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
++++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
+@@ -53,6 +53,8 @@
+ #define DSI_PHY_7NM_QUIRK_V5_2		BIT(4)
+ /* Hardware is V7.0 */
+ #define DSI_PHY_7NM_QUIRK_V7_0		BIT(5)
++/* Use the Lenovo TB371FC clock-lane CFG0 value. */
++#define DSI_PHY_7NM_QUIRK_TB371FC_CLK_CFG0	BIT(6)
+ 
+ struct dsi_pll_config {
+ 	bool enable_ssc;
+@@ -950,7 +952,13 @@ static void dsi_phy_hw_v4_0_lane_settings(struct msm_dsi_phy *phy)
+ 
+ 	/* other settings */
+ 	for (i = 0; i < 5; i++) {
+-		writel(0x0, lane_base + REG_DSI_7nm_PHY_LN_CFG0(i));
++		u32 cfg0 = 0;
++
++		if (i == 4 &&
++		    (phy->cfg->quirks & DSI_PHY_7NM_QUIRK_TB371FC_CLK_CFG0))
++			cfg0 = 0x20;
++
++		writel(cfg0, lane_base + REG_DSI_7nm_PHY_LN_CFG0(i));
+ 		writel(0x0, lane_base + REG_DSI_7nm_PHY_LN_CFG1(i));
+ 		writel(i == 4 ? 0x8a : 0xa, lane_base + REG_DSI_7nm_PHY_LN_CFG2(i));
+ 		writel(tx_dctrl[i], lane_base + REG_DSI_7nm_PHY_LN_TX_DCTRL(i));
+@@ -1336,6 +1344,26 @@ const struct msm_dsi_phy_cfg dsi_phy_7nm_8150_cfgs = {
+ 	.quirks = DSI_PHY_7NM_QUIRK_PRE_V4_1,
+ };
+ 
++const struct msm_dsi_phy_cfg dsi_phy_7nm_tb371fc_cfgs = {
++	.has_phy_lane = true,
++	.regulator_data = dsi_phy_7nm_36mA_regulators,
++	.num_regulators = ARRAY_SIZE(dsi_phy_7nm_36mA_regulators),
++	.ops = {
++		.enable = dsi_7nm_phy_enable,
++		.disable = dsi_7nm_phy_disable,
++		.pll_init = dsi_pll_7nm_init,
++		.save_pll_state = dsi_7nm_pll_save_state,
++		.restore_pll_state = dsi_7nm_pll_restore_state,
++		.set_continuous_clock = dsi_7nm_set_continuous_clock,
++	},
++	.min_pll_rate = 1000000000UL,
++	.max_pll_rate = 3500000000UL,
++	.io_start = { 0xae94400, 0xae96400 },
++	.num_dsi_phy = 2,
++	.quirks = DSI_PHY_7NM_QUIRK_PRE_V4_1 |
++		  DSI_PHY_7NM_QUIRK_TB371FC_CLK_CFG0,
++};
++
+ const struct msm_dsi_phy_cfg dsi_phy_7nm_7280_cfgs = {
+ 	.has_phy_lane = true,
+ 	.regulator_data = dsi_phy_7nm_37750uA_regulators,
+diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36523.c b/drivers/gpu/drm/panel/panel-novatek-nt36523.c
+index 226d91daf8c792eee972f2b5c49c2ccf4aaf809d..0b0413834e9039b593e37d525f7d3885ea1ed6e9 100644
+--- a/drivers/gpu/drm/panel/panel-novatek-nt36523.c
++++ b/drivers/gpu/drm/panel/panel-novatek-nt36523.c
+@@ -15,6 +15,8 @@
+ 
+ #include <video/mipi_display.h>
+ 
++#include <drm/display/drm_dsc.h>
++#include <drm/display/drm_dsc_helper.h>
+ #include <drm/drm_connector.h>
+ #include <drm/drm_crtc.h>
+ #include <drm/drm_mipi_dsi.h>
+@@ -28,6 +30,7 @@ struct panel_info {
+ 	struct mipi_dsi_device *dsi[2];
+ 	const struct panel_desc *desc;
+ 	enum drm_panel_orientation orientation;
++	struct drm_dsc_config dsc;
+ 
+ 	struct gpio_desc *reset_gpio;
+ 	struct backlight_device *backlight;
+@@ -48,6 +51,7 @@ struct panel_desc {
+ 	const struct mipi_dsi_device_info dsi_info;
+ 	int (*init_sequence)(struct panel_info *pinfo);
+ 
++	const struct drm_dsc_config *dsc;
+ 	bool is_dual_dsi;
+ 	bool has_dcs_backlight;
+ };
+@@ -477,6 +481,195 @@ static int elish_csot_init_sequence(struct panel_info *pinfo)
+ 	return dsi_ctx.accum_err;
+ }
+ 
++static void tb371fc_dsi_long_write(struct mipi_dsi_multi_context *ctx,
++				   const void *data, size_t len)
++{
++	struct mipi_dsi_device *dsi = ctx->dsi;
++	const struct mipi_dsi_host_ops *ops = dsi->host->ops;
++	struct mipi_dsi_msg msg = {
++		.channel = dsi->channel,
++		.type = MIPI_DSI_DCS_LONG_WRITE,
++		.tx_buf = data,
++		.tx_len = len,
++	};
++	ssize_t ret;
++
++	if (ctx->accum_err)
++		return;
++
++	if (!ops || !ops->transfer) {
++		ctx->accum_err = -EOPNOTSUPP;
++		return;
++	}
++
++	if (dsi->mode_flags & MIPI_DSI_MODE_LPM)
++		msg.flags |= MIPI_DSI_MSG_USE_LPM;
++
++	ret = ops->transfer(dsi->host, &msg);
++	if (ret < 0) {
++		ctx->accum_err = ret;
++		dev_err(&dsi->dev, "failed to send panel command %#x: %zd\n",
++			*(const u8 *)data, ret);
++	}
++}
++
++#define tb371fc_dsi_dual_long_write_seq(ctx, dsi0, dsi1, ...) \
++	do { \
++		static const u8 data[] = { __VA_ARGS__ }; \
++		mipi_dsi_dual(tb371fc_dsi_long_write, ctx, dsi0, dsi1, \
++			      data, ARRAY_SIZE(data)); \
++	} while (0)
++
++static int tb371fc_nt36532_init_sequence(struct panel_info *pinfo, bool boe)
++{
++	struct mipi_dsi_device *dsi0 = pinfo->dsi[0];
++	struct mipi_dsi_device *dsi1 = pinfo->dsi[1];
++	struct mipi_dsi_multi_context dsi_ctx = { .dsi = NULL };
++	struct drm_dsc_picture_parameter_set pps;
++
++	if (!pinfo->dsc.slice_chunk_size || !pinfo->dsc.initial_dec_delay ||
++	    !pinfo->dsc.scale_increment_interval ||
++	    !pinfo->dsc.nfl_bpg_offset || !pinfo->dsc.slice_bpg_offset ||
++	    !pinfo->dsc.final_offset) {
++		dev_err(pinfo->panel.dev,
++			"TB371FC DSC parameters were not populated before prepare\n");
++		return -EINVAL;
++	}
++
++	/* Even two-byte vendor commands use a long DCS packet. */
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xff, 0x20);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xfb, 0x01);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x32, 0x72);
++
++	if (boe) {
++		tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xff, 0x23);
++		tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xfb, 0x01);
++		tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x75, 0x03);
++		tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x76, 0x07);
++		tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x7a, 0xcd);
++		tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xbc, 0x04);
++		tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xff, 0x26);
++		tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xfb, 0x01);
++		tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x19, 0x1c, 0x1d, 0x16);
++		tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x1a, 0xdb, 0xb1, 0xa4);
++		tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x2a, 0x1c, 0x1d, 0x16);
++		tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x2b, 0xd3, 0xa9, 0x9c);
++		tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x99, 0x15, 0x1e, 0x04);
++		tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x9a, 0x30, 0x94, 0x3b);
++		tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x9d, 0x15, 0x1e, 0x04);
++		tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x9e, 0x2a, 0x8c, 0x00);
++	}
++
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xff, 0x10);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xfb, 0x01);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x3b,
++				       0x03, 0xb8, 0x1a, 0x0a, 0x0a, 0x00);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xff, 0x27);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xfb, 0x01);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x13, 0x06);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xd0, 0x31);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xd1, 0x84);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xd2, 0x38);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xff, 0x25);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xfb, 0x01);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x0f, 0x20);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xff, 0x23);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xfb, 0x01);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xbc, 0x04, 0x00, 0x3c);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xff, 0x10);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xfb, 0x01);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xff, 0x23);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xfb, 0x01);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x00, 0x60);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x07, 0x20);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x08, 0x01);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x09, 0xc2);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x10, 0x00);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x11, 0x03);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x12, 0x41);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x15, 0x64);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x16, 0x15);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x30, 0xff);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x31, 0xff);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x32, 0xff);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x33, 0xfc);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x34, 0xf9);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x35, 0xf5);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x36, 0xf2);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x37, 0xf0);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x38, 0xed);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x39, 0xeb);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x3a, 0xe8);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x3b, 0xe5);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x3d, 0xe3);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x3f, 0xe0);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x40, 0xde);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x41, 0xdb);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x58, 0xff);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x59, 0xff);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x5a, 0xfa);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x5b, 0xf7);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x5c, 0xf2);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x5d, 0xeb);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x5e, 0xe3);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x5f, 0xd9);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x60, 0xd1);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x61, 0xcc);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x62, 0xc7);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x63, 0xbf);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x64, 0xba);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x65, 0xb5);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x66, 0xb0);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x67, 0xab);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x19, 0x00);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x1a, 0x02);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x1b, 0x04);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x1c, 0x08);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x1d, 0x0e);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x1e, 0x14);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x1f, 0x18);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x20, 0x1e);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x21, 0x22);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x22, 0x26);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x23, 0x2a);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x24, 0x30);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x25, 0x34);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x26, 0x38);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x27, 0x3c);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x28, 0x3f);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x29, 0x10);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x2b, 0x28);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xff, 0x10);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xfb, 0x01);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x51, 0x07, 0xff);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x53, 0x2c);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x55, 0x01);
++
++	drm_dsc_pps_payload_pack(&pps, &pinfo->dsc);
++
++	mipi_dsi_dual(mipi_dsi_picture_parameter_set_multi, &dsi_ctx,
++		      dsi0, dsi1, &pps);
++
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1,
++					  MIPI_DCS_EXIT_SLEEP_MODE);
++	mipi_dsi_msleep(&dsi_ctx, 120);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1,
++					  MIPI_DCS_SET_DISPLAY_ON);
++	mipi_dsi_msleep(&dsi_ctx, 100);
++
++	return dsi_ctx.accum_err;
++}
++
++static int tb371fc_boe_init_sequence(struct panel_info *pinfo)
++{
++	return tb371fc_nt36532_init_sequence(pinfo, true);
++}
++
++static int tb371fc_tianma_init_sequence(struct panel_info *pinfo)
++{
++	return tb371fc_nt36532_init_sequence(pinfo, false);
++}
++
+ static int j606f_boe_init_sequence(struct panel_info *pinfo)
+ {
+ 	struct mipi_dsi_device *dsi = pinfo->dsi[0];
+@@ -980,8 +1173,101 @@ static const struct panel_desc j606f_boe_desc = {
+ 	.has_dcs_backlight = true,
+ };
+ 
+-static void nt36523_reset(struct panel_info *pinfo)
++/* Each DSI host drives half the width of the 120 Hz / 60 Hz stock VFP modes. */
++static const struct drm_display_mode tb371fc_modes[] = {
++	{
++		.clock = 858540,
++		.hdisplay = 2944,
++		.hsync_start = 3346,
++		.hsync_end = 3370,
++		.htotal = 3490,
++		.vdisplay = 1840,
++		.vsync_start = 1866,
++		.vsync_end = 1868,
++		.vtotal = 2050,
++		.width_mm = 274,
++		.height_mm = 171,
++	},
++	{
++		.clock = 858540,
++		.hdisplay = 2944,
++		.hsync_start = 3346,
++		.hsync_end = 3370,
++		.htotal = 3490,
++		.vdisplay = 1840,
++		.vsync_start = 1866,
++		.vsync_end = 1868,
++		.vtotal = 2050,
++		.width_mm = 274,
++		.height_mm = 171,
++	},
++	{
++		.clock = 1030248,
++		.hdisplay = 2944,
++		.hsync_start = 3346,
++		.hsync_end = 3370,
++		.htotal = 3490,
++		.vdisplay = 1840,
++		.vsync_start = 1866,
++		.vsync_end = 1868,
++		.vtotal = 2050,
++		.width_mm = 274,
++		.height_mm = 171,
++	},
++};
++
++static const struct drm_dsc_config tb371fc_dsc = {
++	.dsc_version_major = 1,
++	.dsc_version_minor = 1,
++	.pic_width = 2944,
++	.pic_height = 1840,
++	.slice_height = 20,
++	.slice_width = 736,
++	.slice_count = 2,
++	.bits_per_component = 8,
++	.bits_per_pixel = 8 << 4,
++	.block_pred_enable = true,
++};
++
++#define TB371FC_DESC(_init, _num_modes) { \
++	.modes = tb371fc_modes, \
++	.num_modes = (_num_modes), \
++	.dsi_info = { .type = "TB371FC-NT36532", .channel = 0, .node = NULL }, \
++	.width_mm = 274, .height_mm = 171, .bpc = 8, .lanes = 4, \
++	.format = MIPI_DSI_FMT_RGB888, \
++	.mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_BURST | MIPI_DSI_MODE_LPM, \
++	.init_sequence = (_init), .dsc = &tb371fc_dsc, .is_dual_dsi = true, \
++}
++
++static const struct panel_desc tb371fc_boe_desc =
++	TB371FC_DESC(tb371fc_boe_init_sequence, 2);
++static const struct panel_desc tb371fc_tianma_desc =
++	TB371FC_DESC(tb371fc_tianma_init_sequence, ARRAY_SIZE(tb371fc_modes));
++
++static int tb371fc_reset(struct panel_info *pinfo)
+ {
++	/* Active-low GPIO levels corresponding to stock raw HIGH, LOW, HIGH, LOW, HIGH. */
++	static const u8 reset_levels[] = { 0, 1, 0, 1, 0 };
++	int ret;
++	int i;
++
++	for (i = 0; i < ARRAY_SIZE(reset_levels); i++) {
++		ret = gpiod_set_value_cansleep(pinfo->reset_gpio, reset_levels[i]);
++		if (ret)
++			return ret;
++
++		usleep_range(10000, 11000);
++	}
++
++	return 0;
++}
++
++static int nt36523_reset(struct panel_info *pinfo)
++{
++	if (pinfo->desc == &tb371fc_boe_desc ||
++	    pinfo->desc == &tb371fc_tianma_desc)
++		return tb371fc_reset(pinfo);
++
+ 	gpiod_set_value_cansleep(pinfo->reset_gpio, 1);
+ 	usleep_range(12000, 13000);
+ 	gpiod_set_value_cansleep(pinfo->reset_gpio, 0);
+@@ -990,6 +1276,8 @@ static void nt36523_reset(struct panel_info *pinfo)
+ 	usleep_range(12000, 13000);
+ 	gpiod_set_value_cansleep(pinfo->reset_gpio, 0);
+ 	usleep_range(12000, 13000);
++
++	return 0;
+ }
+ 
+ static int nt36523_prepare(struct drm_panel *panel)
+@@ -1003,7 +1291,12 @@ static int nt36523_prepare(struct drm_panel *panel)
+ 		return ret;
+ 	}
+ 
+-	nt36523_reset(pinfo);
++	ret = nt36523_reset(pinfo);
++	if (ret) {
++		dev_err(panel->dev, "failed to reset panel: %d\n", ret);
++		regulator_disable(pinfo->vddio);
++		return ret;
++	}
+ 
+ 	ret = pinfo->desc->init_sequence(pinfo);
+ 	if (ret < 0) {
+@@ -1181,6 +1474,9 @@ static int nt36523_probe(struct mipi_dsi_device *dsi)
+ 	if (!pinfo->desc)
+ 		return -ENODEV;
+ 
++	if (pinfo->desc->dsc)
++		pinfo->dsc = *pinfo->desc->dsc;
++
+ 	/* If the panel is dual dsi, register DSI1 */
+ 	if (pinfo->desc->is_dual_dsi) {
+ 		info = &pinfo->desc->dsi_info;
+@@ -1231,6 +1527,8 @@ static int nt36523_probe(struct mipi_dsi_device *dsi)
+ 		pinfo->dsi[i]->lanes = pinfo->desc->lanes;
+ 		pinfo->dsi[i]->format = pinfo->desc->format;
+ 		pinfo->dsi[i]->mode_flags = pinfo->desc->mode_flags;
++		/* Bonded links share this instance's DSC configuration. */
++		pinfo->dsi[i]->dsc = pinfo->desc->dsc ? &pinfo->dsc : NULL;
+ 
+ 		ret = devm_mipi_dsi_attach(dev, pinfo->dsi[i]);
+ 		if (ret < 0)
+@@ -1241,6 +1539,14 @@ static int nt36523_probe(struct mipi_dsi_device *dsi)
+ }
+ 
+ static const struct of_device_id nt36523_of_match[] = {
++	{
++		.compatible = "lenovo,tb371fc-boe-nt36532",
++		.data = &tb371fc_boe_desc,
++	},
++	{
++		.compatible = "lenovo,tb371fc-tianma-nt36532",
++		.data = &tb371fc_tianma_desc,
++	},
+ 	{
+ 		.compatible = "lenovo,j606f-boe-nt36523w",
+ 		.data = &j606f_boe_desc,
+diff --git a/drivers/video/backlight/Kconfig b/drivers/video/backlight/Kconfig
+index d9374d208ceebbf8b3c27976e9cb4d725939b942..3ac17f9c8793b335d4dac11529fa9733739f4228 100644
+--- a/drivers/video/backlight/Kconfig
++++ b/drivers/video/backlight/Kconfig
+@@ -494,6 +494,16 @@ config BACKLIGHT_LED
+ 	  If you have a LCD backlight adjustable by LED class driver, say Y
+ 	  to enable this driver.
+ 
++config BACKLIGHT_TB371FC_KTZ8866
++	tristate "Lenovo TB371FC paired KTZ8866 backlight"
++	depends on BACKLIGHT_CLASS_DEVICE && I2C && OF && GPIOLIB
++	select REGMAP_I2C
++	help
++	  Support the paired KTZ8866 chips on the Lenovo TB371FC tablet.
++	  The chips sit on different I2C buses and mirror brightness.
++	  The second chip also provides LCD bias. The driver registers one
++	  backlight for the complete panel.
++
+ endif # BACKLIGHT_CLASS_DEVICE
+ 
+ endmenu
+diff --git a/drivers/video/backlight/Makefile b/drivers/video/backlight/Makefile
+index dfbb169bf6ea215704859f633b6c4a887f4ebacd..b83e333faec6e55abfc40ce3f18fac7eb65576c3 100644
+--- a/drivers/video/backlight/Makefile
++++ b/drivers/video/backlight/Makefile
+@@ -60,3 +60,4 @@ obj-$(CONFIG_BACKLIGHT_WM831X)		+= wm831x_bl.o
+ obj-$(CONFIG_BACKLIGHT_ARCXCNN) 	+= arcxcnn_bl.o
+ obj-$(CONFIG_BACKLIGHT_RAVE_SP)		+= rave-sp-backlight.o
+ obj-$(CONFIG_BACKLIGHT_LED)		+= led_bl.o
++obj-$(CONFIG_BACKLIGHT_TB371FC_KTZ8866) += tb371fc-ktz8866.o
+diff --git a/drivers/video/backlight/tb371fc-ktz8866.c b/drivers/video/backlight/tb371fc-ktz8866.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..4bb1d0d8066aa908a480d4b03d53e227c792d15e
+--- /dev/null
++++ b/drivers/video/backlight/tb371fc-ktz8866.c
+@@ -0,0 +1,225 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/* Paired Lenovo TB371FC KTZ8866 backlight and LCD bias. */
++
++#include <linux/backlight.h>
++#include <linux/delay.h>
++#include <linux/gpio/consumer.h>
++#include <linux/i2c.h>
++#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/regmap.h>
++
++#define KTZ_BRT_LSB		0x04
++#define KTZ_BRT_MSB		0x05
++#define KTZ_BL_ENABLE		0x08
++#define KTZ_BIAS_CONTROL	0x09
++#define KTZ_MAX_REGISTER	0x15
++#define TB371FC_BL_ENABLE	0x4f
++#define KTZ_BRT_MAX		2047
++#define TB371FC_BL_MAX		255
++
++struct tb371fc_backlight {
++	struct regmap *primary;
++	struct regmap *secondary;
++	struct gpio_descs *enable;
++	bool powered;
++	bool brightness_valid;
++	unsigned int brightness;
++};
++
++static const struct regmap_config tb371fc_regmap = {
++	.reg_bits = 8,
++	.val_bits = 8,
++	.max_register = KTZ_MAX_REGISTER,
++};
++
++static void tb371fc_blank(struct tb371fc_backlight *bl)
++{
++	regmap_write(bl->primary, KTZ_BL_ENABLE, 0);
++	regmap_write(bl->secondary, KTZ_BL_ENABLE, 0);
++}
++
++static int tb371fc_update_status(struct backlight_device *backlight)
++{
++	struct tb371fc_backlight *bl = bl_get_data(backlight);
++	unsigned int level = DIV_ROUND_CLOSEST(backlight_get_brightness(backlight) *
++					       KTZ_BRT_MAX, TB371FC_BL_MAX);
++	const struct reg_sequence brightness[] = {
++		{ KTZ_BRT_LSB, level & 7 },
++		{ KTZ_BRT_MSB, level >> 3 },
++		{ KTZ_BL_ENABLE, level ? TB371FC_BL_ENABLE : 0 },
++	};
++	int ret;
++
++	if (bl->brightness_valid && bl->brightness == level)
++		return 0;
++
++	ret = regmap_multi_reg_write(bl->primary, brightness, ARRAY_SIZE(brightness));
++	if (!ret)
++		ret = regmap_multi_reg_write(bl->secondary, brightness,
++					     ARRAY_SIZE(brightness));
++	if (ret) {
++		bl->brightness_valid = false;
++		tb371fc_blank(bl);
++		return ret;
++	}
++
++	bl->brightness = level;
++	bl->brightness_valid = true;
++	return 0;
++}
++
++static const struct backlight_ops tb371fc_backlight_ops = {
++	.options = BL_CORE_SUSPENDRESUME,
++	.update_status = tb371fc_update_status,
++};
++
++static void tb371fc_power_off(void *data)
++{
++	struct tb371fc_backlight *bl = data;
++	unsigned int remaining = bl->enable->ndescs;
++
++	if (bl->powered) {
++		tb371fc_blank(bl);
++		regmap_write(bl->secondary, KTZ_BIAS_CONTROL, 0x9c);
++		usleep_range(5000, 6000);
++		regmap_write(bl->secondary, KTZ_BIAS_CONTROL, 0x98);
++	}
++
++	while (remaining)
++		gpiod_set_value_cansleep(bl->enable->desc[--remaining], 0);
++}
++
++static int tb371fc_power_on(struct tb371fc_backlight *bl, unsigned int cfg)
++{
++	const struct reg_sequence init[] = {
++		{ KTZ_BL_ENABLE, 0 }, { 0x02, cfg }, { 0x03, 0xed },
++		{ 0x14, 0xaa }, { 0x11, 0x37 }, { 0x15, 0xa5 },
++	};
++	const struct reg_sequence bias[] = {
++		{ 0x0c, 0x2e }, { 0x0d, 0x24 }, { 0x0e, 0x24 },
++		{ KTZ_BIAS_CONTROL, 0x9c, 5000 }, { KTZ_BIAS_CONTROL, 0x9e },
++	};
++	unsigned int index;
++	int ret;
++
++	for (index = 0; index < bl->enable->ndescs; index++) {
++		ret = gpiod_set_value_cansleep(bl->enable->desc[index], 1);
++		if (ret)
++			return ret;
++	}
++	bl->powered = true;
++	usleep_range(1000, 2000);
++
++	ret = regmap_multi_reg_write(bl->primary, init, ARRAY_SIZE(init));
++	if (ret)
++		return ret;
++
++	ret = regmap_multi_reg_write(bl->secondary, init, ARRAY_SIZE(init));
++	if (ret)
++		return ret;
++
++	return regmap_multi_reg_write(bl->secondary, bias, ARRAY_SIZE(bias));
++}
++
++static struct i2c_client *tb371fc_get_secondary(struct i2c_client *primary)
++{
++	struct device *dev = &primary->dev;
++	struct device_node *node;
++	struct i2c_adapter *adapter;
++	struct i2c_client *secondary;
++
++	node = of_parse_phandle(dev->of_node, "lenovo,secondary-bus", 0);
++	if (!node)
++		return ERR_PTR(-EINVAL);
++	adapter = of_get_i2c_adapter_by_node(node);
++	of_node_put(node);
++	if (!adapter)
++		return ERR_PTR(-EPROBE_DEFER);
++
++	if (adapter == primary->adapter || !adapter->dev.parent)
++		secondary = ERR_PTR(-EINVAL);
++	else if (!device_link_add(dev, adapter->dev.parent, DL_FLAG_AUTOREMOVE_CONSUMER))
++		secondary = ERR_PTR(-ENOMEM);
++	else
++		secondary = devm_i2c_new_dummy_device(dev, adapter, primary->addr);
++
++	i2c_put_adapter(adapter);
++	return secondary;
++}
++
++static int tb371fc_backlight_probe(struct i2c_client *client)
++{
++	struct device *dev = &client->dev;
++	const struct backlight_properties props = {
++		.type = BACKLIGHT_RAW,
++		.scale = BACKLIGHT_SCALE_LINEAR,
++		.max_brightness = TB371FC_BL_MAX,
++		.brightness = 102,
++		.power = BACKLIGHT_POWER_OFF,
++	};
++	struct tb371fc_backlight *bl;
++	struct i2c_client *secondary;
++	struct backlight_device *backlight;
++	u32 cfg;
++	int ret;
++
++	if (client->addr != 0x11)
++		return -EINVAL;
++
++	ret = of_property_read_u32(dev->of_node, "lenovo,backlight-config", &cfg);
++	if (ret || (cfg != 0xda && cfg != 0xdb))
++		return dev_err_probe(dev, -EINVAL, "missing supported panel backlight config\n");
++
++	bl = devm_kzalloc(dev, sizeof(*bl), GFP_KERNEL);
++	if (!bl)
++		return -ENOMEM;
++
++	secondary = tb371fc_get_secondary(client);
++	if (IS_ERR(secondary))
++		return dev_err_probe(dev, PTR_ERR(secondary),
++				     "failed to get secondary backlight\n");
++
++	bl->primary = devm_regmap_init_i2c(client, &tb371fc_regmap);
++	if (IS_ERR(bl->primary))
++		return PTR_ERR(bl->primary);
++	bl->secondary = devm_regmap_init_i2c(secondary, &tb371fc_regmap);
++	if (IS_ERR(bl->secondary))
++		return PTR_ERR(bl->secondary);
++
++	bl->enable = devm_gpiod_get_array(dev, "enable", GPIOD_OUT_LOW);
++	if (IS_ERR(bl->enable))
++		return dev_err_probe(dev, PTR_ERR(bl->enable), "failed to get enables\n");
++	if (bl->enable->ndescs != 4)
++		return -EINVAL;
++
++	ret = devm_add_action_or_reset(dev, tb371fc_power_off, bl);
++	if (ret)
++		return ret;
++
++	ret = tb371fc_power_on(bl, cfg);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to initialize backlight and bias\n");
++
++	backlight = devm_backlight_device_register(dev, "panel0-backlight", dev, bl,
++						   &tb371fc_backlight_ops, &props);
++	return PTR_ERR_OR_ZERO(backlight);
++}
++
++static const struct of_device_id tb371fc_backlight_match[] = {
++	{ .compatible = "lenovo,tb371fc-ktz8866" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, tb371fc_backlight_match);
++
++static struct i2c_driver tb371fc_backlight_driver = {
++	.driver = {
++		.name = "tb371fc-ktz8866",
++		.of_match_table = tb371fc_backlight_match,
++	},
++	.probe = tb371fc_backlight_probe,
++};
++module_i2c_driver(tb371fc_backlight_driver);
++
++MODULE_DESCRIPTION("Lenovo TB371FC paired KTZ8866 backlight");
++MODULE_LICENSE("GPL");

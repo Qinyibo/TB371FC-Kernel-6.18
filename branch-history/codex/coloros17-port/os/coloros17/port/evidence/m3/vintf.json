@@ -1,0 +1,192 @@
+{
+  "before": {
+    "level": 5,
+    "policy": "30.0",
+    "policy_supported": false,
+    "vendor_ndk": [
+      "30",
+      "31",
+      "32",
+      "33",
+      "34"
+    ],
+    "system_sdk": [
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "37"
+    ],
+    "interfaces": [
+      {
+        "name": "android.frameworks.schedulerservice",
+        "version": "1.0",
+        "interface": "ISchedulingPolicyService",
+        "instance": "default",
+        "optional": false,
+        "providers": []
+      },
+      {
+        "name": "android.frameworks.sensorservice",
+        "version": "1.0",
+        "interface": "ISensorManager",
+        "instance": "default",
+        "optional": false,
+        "providers": [
+          "system/etc/vintf/manifest.xml"
+        ]
+      },
+      {
+        "name": "android.hidl.allocator",
+        "version": "1.0",
+        "interface": "IAllocator",
+        "instance": "ashmem",
+        "optional": false,
+        "providers": [
+          "etc/vintf/manifest/android.hidl.allocator@1.0-service.xml"
+        ]
+      },
+      {
+        "name": "android.hidl.manager",
+        "version": "1.0",
+        "interface": "IServiceManager",
+        "instance": "default",
+        "optional": false,
+        "providers": [
+          "etc/vintf/manifest.xml"
+        ]
+      },
+      {
+        "name": "android.hidl.memory",
+        "version": "1.0",
+        "interface": "IMapper",
+        "instance": "ashmem",
+        "optional": false,
+        "providers": [
+          "system/etc/vintf/manifest.xml"
+        ]
+      },
+      {
+        "name": "android.hidl.token",
+        "version": "1.0",
+        "interface": "ITokenManager",
+        "instance": "default",
+        "optional": false,
+        "providers": [
+          "etc/vintf/manifest.xml"
+        ]
+      },
+      {
+        "name": "android.system.wifi.keystore",
+        "version": "1.0",
+        "interface": "IKeystore",
+        "instance": "default",
+        "optional": false,
+        "providers": [
+          "system/etc/vintf/manifest.xml"
+        ]
+      }
+    ],
+    "missing_required": [
+      "android.frameworks.schedulerservice"
+    ]
+  },
+  "after": {
+    "level": 5,
+    "policy": "30.0",
+    "policy_supported": true,
+    "vendor_ndk": [
+      "30",
+      "31",
+      "32",
+      "33",
+      "34"
+    ],
+    "system_sdk": [
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "37"
+    ],
+    "interfaces": [
+      {
+        "name": "android.frameworks.schedulerservice",
+        "version": "1.0",
+        "interface": "ISchedulingPolicyService",
+        "instance": "default",
+        "optional": true,
+        "providers": []
+      },
+      {
+        "name": "android.frameworks.sensorservice",
+        "version": "1.0",
+        "interface": "ISensorManager",
+        "instance": "default",
+        "optional": false,
+        "providers": [
+          "system/etc/vintf/manifest.xml"
+        ]
+      },
+      {
+        "name": "android.hidl.allocator",
+        "version": "1.0",
+        "interface": "IAllocator",
+        "instance": "ashmem",
+        "optional": false,
+        "providers": [
+          "etc/vintf/manifest/android.hidl.allocator@1.0-service.xml"
+        ]
+      },
+      {
+        "name": "android.hidl.manager",
+        "version": "1.0",
+        "interface": "IServiceManager",
+        "instance": "default",
+        "optional": false,
+        "providers": [
+          "etc/vintf/manifest.xml"
+        ]
+      },
+      {
+        "name": "android.hidl.memory",
+        "version": "1.0",
+        "interface": "IMapper",
+        "instance": "ashmem",
+        "optional": false,
+        "providers": [
+          "system/etc/vintf/manifest.xml"
+        ]
+      },
+      {
+        "name": "android.hidl.token",
+        "version": "1.0",
+        "interface": "ITokenManager",
+        "instance": "default",
+        "optional": false,
+        "providers": [
+          "etc/vintf/manifest.xml"
+        ]
+      },
+      {
+        "name": "android.system.wifi.keystore",
+        "version": "1.0",
+        "interface": "IKeystore",
+        "instance": "default",
+        "optional": false,
+        "providers": [
+          "system/etc/vintf/manifest.xml"
+        ]
+      }
+    ],
+    "missing_required": []
+  }
+}

@@ -1,0 +1,1436 @@
+diff --git a/drivers/power/supply/Kconfig b/drivers/power/supply/Kconfig
+index dca4be23ee709581ff8ef68addd8ca2513f7ac93..32549a776b917b052f0f811cb853d189fa944bb7 100644
+--- a/drivers/power/supply/Kconfig
++++ b/drivers/power/supply/Kconfig
+@@ -1097,4 +1097,14 @@ config FUEL_GAUGE_MM8013
+ 	  the state of charge, temperature, cycle count, actual and design
+ 	  capacity, etc.
+ 
++
++config CHARGER_TB371FC_SMB1396
++	tristate "TB371FC SMB1396 PPS charge pump"
++	depends on I2C
++
++
++config CHARGER_TB371FC_PM8150B
++	tristate "TB371FC PM8150B charger"
++	depends on OF && REGMAP && IIO
++
+ endif # POWER_SUPPLY
+diff --git a/drivers/power/supply/Makefile b/drivers/power/supply/Makefile
+index 99a820d38197cd00d40ab8a87dfd4f9c0d3f9e7b..58358ebc845f9ffb3cfbb607feefc161f9ccd8aa 100644
+--- a/drivers/power/supply/Makefile
++++ b/drivers/power/supply/Makefile
+@@ -125,3 +125,7 @@ obj-$(CONFIG_CHARGER_SURFACE)	+= surface_charger.o
+ obj-$(CONFIG_BATTERY_UG3105)	+= ug3105_battery.o
+ obj-$(CONFIG_CHARGER_QCOM_SMB2)	+= qcom_smbx.o
+ obj-$(CONFIG_FUEL_GAUGE_MM8013)	+= mm8013.o
++
++obj-$(CONFIG_CHARGER_TB371FC_SMB1396) += tb371fc_smb1396_pps.o
++
++obj-$(CONFIG_CHARGER_TB371FC_PM8150B) += qcom_pm8150b_charger.o
+diff --git a/drivers/power/supply/mm8013.c b/drivers/power/supply/mm8013.c
+index 6e6ea1d3137321e4398a098c72f162ca564db889..ce8c3fa2cba6a705ce5e2183fae6801ce85affa0 100644
+--- a/drivers/power/supply/mm8013.c
++++ b/drivers/power/supply/mm8013.c
+@@ -5,12 +5,14 @@
+  */
+ #include <linux/delay.h>
+ #include <linux/i2c.h>
++#include <linux/of.h>
+ #include <linux/power_supply.h>
+ #include <linux/regmap.h>
+ 
+ #define REG_BATID			0x00 /* This one is very unclear */
+  #define BATID_101			0x0101 /* 107kOhm */
+  #define BATID_102			0x0102 /* 10kOhm */
++ #define BATID_103			0x0103 /* TB371FC Linde pack */
+ #define REG_TEMPERATURE			0x06
+ #define REG_VOLTAGE			0x08
+ #define REG_FLAGS			0x0a
+@@ -61,6 +63,8 @@ static int mm8013_checkdevice(struct mm8013_chip *chip)
+ 		battery_id = 2;
+ 	else if (val == BATID_101)
+ 		battery_id = 1;
++	else if (val == BATID_103 && of_machine_is_compatible("lenovo,tb371fc"))
++		battery_id = 3;
+ 	else
+ 		return -EINVAL;
+ 
+diff --git a/drivers/power/supply/qcom_pm8150b_charger.c b/drivers/power/supply/qcom_pm8150b_charger.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..b83b6ed96d64e0b73e551e21538dc61ba537fd00
+--- /dev/null
++++ b/drivers/power/supply/qcom_pm8150b_charger.c
+@@ -0,0 +1,435 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Qualcomm PM8150B (SMB5) Switch-Mode Battery Charger driver
++ *
++ * Register layout verified against stock TB371FC PM8150B regmap readback:
++ *   0x1006 CHGR_BATTERY_CHARGER_STATUS_1  (bits 2:0 charger FSM state)
++ *   0x1042 CHGR_CHARGING_ENABLE_CMD       (bit 0 enable)
++ *   0x1061 CHGR_FAST_CHARGE_CURRENT_CFG   (50 mA / LSB)
++ *   0x1070 CHGR_FLOAT_VOLTAGE_CFG         (3600 mV + 10 mV / LSB)
++ *   0x1307 USBIN_APSD_STATUS              (bit 4 enum done)
++ *   0x1308 USBIN_APSD_RESULT_STATUS       (bits 6:0 source type)
++ *   0x1310 USBIN_INT_RT_STS               (bit 4 USBIN_PLUGIN_RT_STS)
++ *   0x1370 USBIN_CURRENT_LIMIT_CFG        (50 mA / LSB)
++ *   0x1506 TYPEC_SNK_STATUS               (Rp current level)
++ */
++
++#include <linux/bits.h>
++#include <linux/iio/consumer.h>
++#include <linux/interrupt.h>
++#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/platform_device.h>
++#include <linux/power_supply.h>
++#include <linux/regmap.h>
++#include <linux/string.h>
++#include <linux/workqueue.h>
++
++#define SMB5_CHGR_STATUS_1		0x006
++#define SMB5_CHG_STATUS_MASK		GENMASK(2, 0)
++#define SMB5_CHG_TRICKLE		0
++#define SMB5_CHG_PRE			1
++#define SMB5_CHG_FAST			2
++#define SMB5_CHG_FULLON			3
++#define SMB5_CHG_TAPER			4
++#define SMB5_CHG_TERMINATE		5
++#define SMB5_CHG_INHIBIT		6
++#define SMB5_CHG_DISABLE		7
++
++#define SMB5_CHGR_FCC_CFG		0x061
++#define SMB5_CHGR_FV_CFG		0x070
++#define SMB5_FV_BASE_UV			3600000
++#define SMB5_FV_STEP_UV			10000
++#define SMB5_CURR_STEP_UA		50000
++
++#define SMB5_USBIN_APSD_RESULT		0x308
++#define SMB5_APSD_SDP_BIT		BIT(0)
++#define SMB5_APSD_OCP_BIT		BIT(1)
++#define SMB5_APSD_FLOAT_BIT		BIT(2)
++#define SMB5_APSD_CDP_BIT		BIT(3)
++#define SMB5_APSD_DCP_BIT		BIT(4)
++
++#define SMB5_USBIN_INT_RT_STS		0x310
++#define SMB5_USBIN_PLUGIN_BIT		BIT(4)
++
++#define SMB5_USBIN_ICL_CFG		0x370
++#define SMB5_ICL_MIN_UA			500000
++#define SMB5_ICL_MAX_UA			3000000
++
++#define SMB5_TYPEC_SNK_STATUS		0x506
++#define SMB5_SNK_RP_STD_BIT		BIT(1)
++#define SMB5_SNK_RP_MED_BIT		BIT(2)
++#define SMB5_SNK_RP_HIGH_BIT		BIT(3)
++
++struct pm8150b_chg {
++	struct device *dev;
++	struct regmap *regmap;
++	struct power_supply *psy;
++	struct iio_channel *usbin_v;
++	struct iio_channel *usbin_i;
++	u32 base;
++	struct notifier_block psy_nb;
++	struct delayed_work pd_work;
++	char tcpm_name[64];
++	int pd_online;
++	int pd_usb_type;
++	int pd_volt_max_uv;
++	int pd_curr_max_ua;
++};
++
++static int pm8150b_read_reg(struct pm8150b_chg *chg, u32 offset, unsigned int *val)
++{
++	return regmap_read(chg->regmap, chg->base + offset, val);
++}
++
++static int pm8150b_get_online(struct pm8150b_chg *chg, int *online)
++{
++	unsigned int val;
++	int ret = pm8150b_read_reg(chg, SMB5_USBIN_INT_RT_STS, &val);
++
++	if (ret)
++		return ret;
++	*online = !!(val & SMB5_USBIN_PLUGIN_BIT);
++	return 0;
++}
++
++static int pm8150b_get_status(struct pm8150b_chg *chg, int *status)
++{
++	unsigned int val;
++	int online = 0, ret;
++
++	ret = pm8150b_get_online(chg, &online);
++	if (ret)
++		return ret;
++	if (!online) {
++		*status = POWER_SUPPLY_STATUS_DISCHARGING;
++		return 0;
++	}
++
++	ret = pm8150b_read_reg(chg, SMB5_CHGR_STATUS_1, &val);
++	if (ret)
++		return ret;
++
++	switch (val & SMB5_CHG_STATUS_MASK) {
++	case SMB5_CHG_TRICKLE:
++	case SMB5_CHG_PRE:
++	case SMB5_CHG_FAST:
++	case SMB5_CHG_FULLON:
++	case SMB5_CHG_TAPER:
++		*status = POWER_SUPPLY_STATUS_CHARGING;
++		break;
++	case SMB5_CHG_TERMINATE:
++	case SMB5_CHG_INHIBIT:
++		*status = POWER_SUPPLY_STATUS_FULL;
++		break;
++	case SMB5_CHG_DISABLE:
++	default:
++		*status = POWER_SUPPLY_STATUS_NOT_CHARGING;
++		break;
++	}
++	return 0;
++}
++
++
++static void pm8150b_pd_work(struct work_struct *work)
++{
++	struct pm8150b_chg *chg = container_of(to_delayed_work(work),
++					       struct pm8150b_chg, pd_work);
++	struct power_supply *tcpm_psy;
++	union power_supply_propval val = {};
++	int online = 0, usb_type = POWER_SUPPLY_USB_TYPE_UNKNOWN;
++	int vmax = 5000000, cmax = 0;
++
++	tcpm_psy = power_supply_get_by_name(chg->tcpm_name[0] ?
++			chg->tcpm_name : "tcpm-source-psy-c440000.spmi:pmic@2:typec@1500");
++	if (!tcpm_psy)
++		return;
++
++	if (!power_supply_get_property(tcpm_psy, POWER_SUPPLY_PROP_ONLINE, &val))
++		online = val.intval;
++	if (!power_supply_get_property(tcpm_psy, POWER_SUPPLY_PROP_USB_TYPE, &val))
++		usb_type = val.intval;
++	if (!power_supply_get_property(tcpm_psy, POWER_SUPPLY_PROP_VOLTAGE_MAX, &val) && val.intval > 0)
++		vmax = val.intval;
++	if (!power_supply_get_property(tcpm_psy, POWER_SUPPLY_PROP_CURRENT_MAX, &val) && val.intval > 0)
++		cmax = val.intval;
++	power_supply_put(tcpm_psy);
++
++	chg->pd_online = online && (usb_type == POWER_SUPPLY_USB_TYPE_PD ||
++				    usb_type == POWER_SUPPLY_USB_TYPE_PD_PPS);
++	chg->pd_usb_type = chg->pd_online ? usb_type : POWER_SUPPLY_USB_TYPE_UNKNOWN;
++	chg->pd_volt_max_uv = chg->pd_online ? vmax : 5000000;
++	chg->pd_curr_max_ua = cmax;
++
++	if (online && cmax >= SMB5_ICL_MIN_UA) {
++		u32 ua = clamp_t(int, cmax, SMB5_ICL_MIN_UA, SMB5_ICL_MAX_UA);
++		u32 reg = ua / SMB5_CURR_STEP_UA;
++		regmap_write(chg->regmap, chg->base + SMB5_USBIN_ICL_CFG, reg);
++		dev_info(chg->dev, "PD/Type-C sync: online=%d type=%d vmax=%duV cmax=%duA -> ICL=%duA\n",
++			 online, usb_type, vmax, cmax, ua);
++	}
++	if (chg->psy)
++		power_supply_changed(chg->psy);
++}
++
++static int pm8150b_psy_notifier(struct notifier_block *nb, unsigned long event, void *data)
++{
++	struct pm8150b_chg *chg = container_of(nb, struct pm8150b_chg, psy_nb);
++	struct power_supply *psy = data;
++
++	if (event == PSY_EVENT_PROP_CHANGED && psy && psy->desc && psy->desc->name &&
++	    !strncmp(psy->desc->name, "tcpm-source-psy-", 16)) {
++		strscpy(chg->tcpm_name, psy->desc->name, sizeof(chg->tcpm_name));
++		schedule_delayed_work(&chg->pd_work, msecs_to_jiffies(100));
++	}
++	return NOTIFY_OK;
++}
++
++static int pm8150b_get_usb_type(struct pm8150b_chg *chg, int *usb_type)
++{
++	unsigned int val;
++	int online = 0, ret;
++
++	ret = pm8150b_get_online(chg, &online);
++	if (ret)
++		return ret;
++	if (!online) {
++		*usb_type = POWER_SUPPLY_USB_TYPE_UNKNOWN;
++		return 0;
++	}
++	if (chg->pd_online && chg->pd_usb_type != POWER_SUPPLY_USB_TYPE_UNKNOWN) {
++		*usb_type = chg->pd_usb_type;
++		return 0;
++	}
++
++	ret = pm8150b_read_reg(chg, SMB5_USBIN_APSD_RESULT, &val);
++	if (!ret) {
++		if (val & SMB5_APSD_DCP_BIT) {
++			*usb_type = POWER_SUPPLY_USB_TYPE_DCP;
++			return 0;
++		}
++		if (val & SMB5_APSD_CDP_BIT) {
++			*usb_type = POWER_SUPPLY_USB_TYPE_CDP;
++			return 0;
++		}
++		if (val & SMB5_APSD_SDP_BIT) {
++			*usb_type = POWER_SUPPLY_USB_TYPE_SDP;
++			return 0;
++		}
++	}
++
++	ret = pm8150b_read_reg(chg, SMB5_TYPEC_SNK_STATUS, &val);
++	if (!ret && (val & (SMB5_SNK_RP_STD_BIT | SMB5_SNK_RP_MED_BIT | SMB5_SNK_RP_HIGH_BIT))) {
++		*usb_type = POWER_SUPPLY_USB_TYPE_C;
++		return 0;
++	}
++
++	*usb_type = POWER_SUPPLY_USB_TYPE_SDP;
++	return 0;
++}
++
++static int pm8150b_chg_get_prop(struct power_supply *psy,
++				enum power_supply_property psp,
++				union power_supply_propval *val)
++{
++	struct pm8150b_chg *chg = power_supply_get_drvdata(psy);
++	unsigned int reg;
++	int ret, v;
++
++	switch (psp) {
++	case POWER_SUPPLY_PROP_ONLINE:
++		return pm8150b_get_online(chg, &val->intval);
++	case POWER_SUPPLY_PROP_STATUS:
++		return pm8150b_get_status(chg, &val->intval);
++	case POWER_SUPPLY_PROP_USB_TYPE:
++		return pm8150b_get_usb_type(chg, &val->intval);
++	case POWER_SUPPLY_PROP_VOLTAGE_NOW:
++		if (IS_ERR_OR_NULL(chg->usbin_v))
++			return -ENODATA;
++		ret = iio_read_channel_processed(chg->usbin_v, &v);
++		if (ret < 0)
++			return ret;
++		val->intval = v;
++		return 0;
++	case POWER_SUPPLY_PROP_CURRENT_NOW:
++		if (IS_ERR_OR_NULL(chg->usbin_i))
++			return -ENODATA;
++		ret = iio_read_channel_processed(chg->usbin_i, &v);
++		if (ret < 0)
++			return ret;
++		val->intval = v;
++		return 0;
++	case POWER_SUPPLY_PROP_INPUT_CURRENT_LIMIT:
++	case POWER_SUPPLY_PROP_CURRENT_MAX:
++		ret = pm8150b_read_reg(chg, SMB5_USBIN_ICL_CFG, &reg);
++		if (ret)
++			return ret;
++		val->intval = reg * SMB5_CURR_STEP_UA;
++		return 0;
++	case POWER_SUPPLY_PROP_VOLTAGE_MAX:
++		val->intval = chg->pd_online ? chg->pd_volt_max_uv : 5000000;
++		return 0;
++	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT_MAX:
++		ret = pm8150b_read_reg(chg, SMB5_CHGR_FCC_CFG, &reg);
++		if (ret)
++			return ret;
++		val->intval = reg * SMB5_CURR_STEP_UA;
++		return 0;
++	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE_MAX:
++		ret = pm8150b_read_reg(chg, SMB5_CHGR_FV_CFG, &reg);
++		if (ret)
++			return ret;
++		val->intval = SMB5_FV_BASE_UV + reg * SMB5_FV_STEP_UV;
++		return 0;
++	default:
++		return -EINVAL;
++	}
++}
++
++static int pm8150b_chg_set_prop(struct power_supply *psy,
++				enum power_supply_property psp,
++				const union power_supply_propval *val)
++{
++	struct pm8150b_chg *chg = power_supply_get_drvdata(psy);
++	u32 ua, reg;
++
++	if (psp != POWER_SUPPLY_PROP_INPUT_CURRENT_LIMIT)
++		return -EINVAL;
++
++	ua = clamp_t(int, val->intval, SMB5_ICL_MIN_UA, SMB5_ICL_MAX_UA);
++	reg = ua / SMB5_CURR_STEP_UA;
++	return regmap_write(chg->regmap, chg->base + SMB5_USBIN_ICL_CFG, reg);
++}
++
++static int pm8150b_chg_is_writeable(struct power_supply *psy,
++				    enum power_supply_property psp)
++{
++	return psp == POWER_SUPPLY_PROP_INPUT_CURRENT_LIMIT;
++}
++
++static irqreturn_t pm8150b_chg_irq(int irq, void *data)
++{
++	struct pm8150b_chg *chg = data;
++
++	power_supply_changed(chg->psy);
++	return IRQ_HANDLED;
++}
++
++static const enum power_supply_property pm8150b_chg_props[] = {
++	POWER_SUPPLY_PROP_ONLINE,
++	POWER_SUPPLY_PROP_STATUS,
++	POWER_SUPPLY_PROP_USB_TYPE,
++	POWER_SUPPLY_PROP_VOLTAGE_NOW,
++	POWER_SUPPLY_PROP_CURRENT_NOW,
++	POWER_SUPPLY_PROP_VOLTAGE_MAX,
++	POWER_SUPPLY_PROP_CURRENT_MAX,
++	POWER_SUPPLY_PROP_INPUT_CURRENT_LIMIT,
++	POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT_MAX,
++	POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE_MAX,
++};
++
++static const struct power_supply_desc pm8150b_chg_desc = {
++	.name = "pm8150b-usb",
++	.type = POWER_SUPPLY_TYPE_USB,
++	.usb_types = BIT(POWER_SUPPLY_USB_TYPE_UNKNOWN) |
++		     BIT(POWER_SUPPLY_USB_TYPE_SDP) |
++		     BIT(POWER_SUPPLY_USB_TYPE_CDP) |
++		     BIT(POWER_SUPPLY_USB_TYPE_DCP) |
++		     BIT(POWER_SUPPLY_USB_TYPE_C) |
++		     BIT(POWER_SUPPLY_USB_TYPE_PD) |
++		     BIT(POWER_SUPPLY_USB_TYPE_PD_PPS),
++	.properties = pm8150b_chg_props,
++	.num_properties = ARRAY_SIZE(pm8150b_chg_props),
++	.get_property = pm8150b_chg_get_prop,
++	.set_property = pm8150b_chg_set_prop,
++	.property_is_writeable = pm8150b_chg_is_writeable,
++};
++
++static int pm8150b_chg_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct power_supply_config psy_cfg = {};
++	struct pm8150b_chg *chg;
++	static const char *const irq_names[] = {
++		"usbin-plugin", "chg-state-change", "usbin-icl-change",
++	};
++	int i, irq, ret;
++
++	chg = devm_kzalloc(dev, sizeof(*chg), GFP_KERNEL);
++	if (!chg)
++		return -ENOMEM;
++
++	chg->dev = dev;
++	platform_set_drvdata(pdev, chg);
++	chg->regmap = dev_get_regmap(dev->parent, NULL);
++	if (!chg->regmap)
++		return dev_err_probe(dev, -ENODEV, "Failed to get parent regmap\n");
++
++	ret = of_property_read_u32(dev->of_node, "reg", &chg->base);
++	if (ret)
++		return ret;
++
++	chg->usbin_v = devm_iio_channel_get(dev, "usbin_v");
++	if (IS_ERR(chg->usbin_v)) {
++		if (PTR_ERR(chg->usbin_v) == -EPROBE_DEFER)
++			return -EPROBE_DEFER;
++		chg->usbin_v = NULL;
++	}
++
++	chg->usbin_i = devm_iio_channel_get(dev, "usbin_i");
++	if (IS_ERR(chg->usbin_i)) {
++		if (PTR_ERR(chg->usbin_i) == -EPROBE_DEFER)
++			return -EPROBE_DEFER;
++		chg->usbin_i = NULL;
++	}
++
++	psy_cfg.drv_data = chg;
++	psy_cfg.fwnode = dev_fwnode(dev);
++	chg->psy = devm_power_supply_register(dev, &pm8150b_chg_desc, &psy_cfg);
++	if (IS_ERR(chg->psy))
++		return dev_err_probe(dev, PTR_ERR(chg->psy), "Failed to register power_supply\n");
++
++	for (i = 0; i < ARRAY_SIZE(irq_names); i++) {
++		irq = platform_get_irq_byname_optional(pdev, irq_names[i]);
++		if (irq < 0)
++			continue;
++		ret = devm_request_threaded_irq(dev, irq, NULL, pm8150b_chg_irq,
++						IRQF_ONESHOT, irq_names[i], chg);
++		if (ret)
++			dev_warn(dev, "Failed to request IRQ %s: %d\n", irq_names[i], ret);
++	}
++
++	dev_info(dev, "PM8150B SMB5 charger registered at base 0x%x\n", chg->base);
++	chg->pd_volt_max_uv = 5000000;
++	INIT_DELAYED_WORK(&chg->pd_work, pm8150b_pd_work);
++	chg->psy_nb.notifier_call = pm8150b_psy_notifier;
++	power_supply_reg_notifier(&chg->psy_nb);
++	schedule_delayed_work(&chg->pd_work, msecs_to_jiffies(1500));
++	return 0;
++}
++
++static void pm8150b_chg_remove(struct platform_device *pdev)
++{
++	struct pm8150b_chg *chg = platform_get_drvdata(pdev);
++	power_supply_unreg_notifier(&chg->psy_nb);
++	cancel_delayed_work_sync(&chg->pd_work);
++}
++
++static const struct of_device_id pm8150b_chg_match[] = {
++	{ .compatible = "qcom,pm8150b-charger" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, pm8150b_chg_match);
++
++static struct platform_driver pm8150b_chg_driver = {
++	.probe = pm8150b_chg_probe,
++	.remove = pm8150b_chg_remove,
++	.driver = {
++		.name = "qcom-pm8150b-charger",
++		.of_match_table = pm8150b_chg_match,
++	},
++};
++module_platform_driver(pm8150b_chg_driver);
++
++MODULE_DESCRIPTION("Qualcomm PM8150B SMB5 Charger Driver");
++MODULE_LICENSE("GPL");
+diff --git a/drivers/power/supply/tb371fc_smb1396_pps.c b/drivers/power/supply/tb371fc_smb1396_pps.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..eaa5110d45b0d92fc6248e3e69a21f9329936bd0
+--- /dev/null
++++ b/drivers/power/supply/tb371fc_smb1396_pps.c
+@@ -0,0 +1,897 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Lenovo TB371FC (SM8250) SMB1396 2:1 Charge Pump + USB PD PPS 35W Fast Charger
++ *
++ * Hardware verified on TB371FC:
++ *   - SMB1396 on i2c-16 (888000.i2c) @ 0x34, REVID 0x51/0x35, DIV2_CP subtype 0x79
++ *   - PM8150B Type-C / PD 3.0 PPS via tcpm-source-psy-c440000.spmi:pmic@2:typec@1500
++ *   - Mitsumi MM8013 fuel gauge via power_supply "mm8013"
++ *   - Stock safety envelope: FV_MAX = 4.49V, FCC_MAX = 6.0A, ~35W PPS
++ */
++
++#include <linux/delay.h>
++#include <linux/i2c.h>
++#include <linux/kernel.h>
++#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/of.h>
++#include <linux/pm_wakeup.h>
++#include <linux/power_supply.h>
++#include <linux/regmap.h>
++#include <linux/workqueue.h>
++
++#define DRV_NAME "tb371fc_smb1396_pps"
++
++/* SMB1396 I2C-PMIC registers (16-bit big-endian address, 8-bit value) */
++#define SMB1396_REVID_TYPE_REG		0x0104
++#define SMB1396_REVID_SUBTYPE_REG	0x0105
++#define SMB1396_PERPH0_TYPE_REG		0x2604
++#define SMB1396_PERPH0_SUBTYPE_REG	0x2605
++#define SMB1396_INPUT_STATUS_REG	0x2609
++#define SMB1396_PERPH0_INT_RT_STS	0x2610
++
++#define SMB1396_MISC_SUSPEND_REG	0x2630
++#define SMB1396_MISC_SL_SWITCH_EN_REG	0x2631
++#define   EN_SLAVE			BIT(1)
++#define   EN_SWITCHER			BIT(0)
++
++#define SMB1396_MISC_DIV2_3LVL_CTRL_REG	0x2632
++#define   EN_DIV2_CP			BIT(2)
++
++#define SMB1396_MISC_CFG0_REG		0x2634
++#define   SW_EN_SWITCHER_BIT		BIT(3)
++#define   CFG_DIS_FPF_IREV_BIT		BIT(1)
++
++#define SMB1396_MISC_CFG1_REG		0x2635
++#define   OP_MODE_COMBO			0x02
++
++#define SMB1396_PERPH0_MISC_CFG2_REG	0x2636
++#define   CFG_TEMP_PIN_ITEMP		BIT(1)
++
++#define SMB1396_NOLOCK_SPARE_REG	0x2637
++#define   DIV2_WIN_UV_SEL_BIT		BIT(4)
++
++#define SMB1396_MODE_STATUS_REG		0x2641
++#define   PRE_EN_DCDC			BIT(6)
++#define   MODE_DIV2_EN			BIT(3)
++#define   MODE_DCDC_EN			BIT(0)
++
++#define SMB1396_WIN_STATUS_REG		0x2642
++#define   DIV2_WIN_OV			BIT(1)
++#define   DIV2_WIN_UV			BIT(0)
++
++#define SMB1396_VIN_STATUS_REG		0x2643
++#define   USB_IN_OVLO			BIT(3)
++#define   USB_IN_UVLO			BIT(1)
++
++#define SMB1396_FAULT_STATUS_REG	0x2644
++#define   FAULT_VOUT_UV_LATCH		BIT(4)
++#define   FAULT_DIV2_IREV_LATCH		BIT(2)
++#define   FAULT_TEMP_SHDWN		BIT(1)
++#define   FAULT_CFLY_HARD_LATCH		BIT(0)
++
++#define SMB1396_ILIM_STATUS_REG		0x2646
++#define   DIV2_IN_ILIM			BIT(0)
++
++#define SMB1396_DIV2_PROTECTION_REG	0x2656
++#define   DIV2_WIN_OV_SEL_MASK		GENMASK(1, 0)
++#define   WIN_OV_500_MV			0x03
++
++#define SMB1396_IIN_SS_DAC_TARGET_REG	0x2669
++#define   IIN_SS_DAC_VALUE_MASK		GENMASK(6, 0)
++#define   IIN_STEP_MA			50
++
++#define SMB1396_PERPH0_DIV2_REF_CFG	0x2671
++#define   CFG_IREV_REF_BIT		BIT(2)
++
++#define SMB1396_SSUPLY_TEMP_CTRL_REG	0x2683
++#define   SEL_OUT_TEMP_MAX_MASK		GENMASK(7, 5)
++#define   SEL_OUT_VTEMP			(1 << 5)
++
++/* TCPM power_supply online state enum values (from drivers/usb/typec/tcpm/tcpm.c) */
++#define TCPM_PSY_OFFLINE		0
++#define TCPM_PSY_FIXED_ONLINE		1
++#define TCPM_PSY_PPS_ONLINE		2
++
++/* Safety bounds matching TB371FC stock DTBO (FV_MAX=4.49V, FCC_MAX=6.0A) */
++#define SAFE_VBAT_MIN_MV		3400
++#define SAFE_VBAT_ENTER_MAX_MV		4360
++#define SAFE_VBAT_TAPER_MV		4420
++#define SAFE_VBAT_CUTOFF_MV		4470
++#define SAFE_TEMP_MIN_DECI_C		120	/* 12.0 C */
++#define SAFE_TEMP_MAX_DECI_C		435	/* 43.5 C */
++#define SAFE_TEMP_CUTOFF_DECI_C		450	/* 45.0 C */
++#define SAFE_VBUS_MIN_MV		7000
++#define SAFE_VBUS_MAX_MV		10800
++#define PPS_STEP_MV			20
++#define VBUS_SETTLE_TICKS		6
++
++static bool enable = true;
++module_param(enable, bool, 0644);
++MODULE_PARM_DESC(enable, "Enable SMB1396 2:1 PPS 35W fast charging");
++
++static int target_ibat_ma = 5800;
++module_param(target_ibat_ma, int, 0644);
++MODULE_PARM_DESC(target_ibat_ma, "Target battery charge current in mA (max 6000)");
++
++static int max_iin_ma = 3600;
++module_param(max_iin_ma, int, 0644);
++MODULE_PARM_DESC(max_iin_ma, "Max SMB1396 input current limit in mA (max 4000)");
++
++static int i2c_bus = 16;
++module_param(i2c_bus, int, 0444);
++MODULE_PARM_DESC(i2c_bus, "I2C bus number for SMB1396 when auto-attaching (default 16)");
++
++enum cp_state {
++	CP_IDLE = 0,
++	CP_STARTING,
++	CP_ACTIVE,
++	CP_STOPPING,
++	CP_COOLDOWN,
++};
++
++struct tb371fc_smb1396 {
++	struct i2c_client *client;
++	struct regmap *regmap;
++	struct mutex lock;
++	struct delayed_work poll_work;
++	struct power_supply *cp_psy;
++	struct wakeup_source *ws;
++	bool ws_held;
++
++	enum cp_state state;
++	bool switcher_en;
++	bool pps_unsupported;
++	const char *stop_reason;
++	int req_vbus_mv;
++	int req_ibus_ma;
++	int cooldown_ticks;
++	int log_ticks;
++	int vbus_low_ticks;
++	int tx_fail_ticks;
++
++	u8 last_mode_sts;
++	u8 last_win_sts;
++	u8 last_vin_sts;
++	u8 last_fault_sts;
++	u8 last_ilim_sts;
++};
++
++static struct i2c_client *g_auto_client;
++
++static const struct regmap_config smb1396_regmap_cfg = {
++	.reg_bits = 16,
++	.val_bits = 8,
++	.reg_format_endian = REGMAP_ENDIAN_BIG,
++	.max_register = 0x27ff,
++};
++
++static int smb_read(struct tb371fc_smb1396 *chip, u16 reg, u8 *val)
++{
++	unsigned int v = 0;
++	int rc = regmap_read(chip->regmap, reg, &v);
++
++	if (!rc)
++		*val = (u8)v;
++	return rc;
++}
++
++static int smb_update(struct tb371fc_smb1396 *chip, u16 reg, u8 mask, u8 val)
++{
++	return regmap_update_bits(chip->regmap, reg, mask, val);
++}
++
++static int smb_set_iin_ma(struct tb371fc_smb1396 *chip, int iin_ma)
++{
++	u8 val;
++
++	iin_ma = clamp(iin_ma, 500, 4000);
++	val = iin_ma / IIN_STEP_MA;
++	return smb_update(chip, SMB1396_IIN_SS_DAC_TARGET_REG,
++			  IIN_SS_DAC_VALUE_MASK, val);
++}
++
++static int smb_set_switcher(struct tb371fc_smb1396 *chip, bool en)
++{
++	int rc = smb_update(chip, SMB1396_MISC_SL_SWITCH_EN_REG,
++			    EN_SWITCHER, en ? EN_SWITCHER : 0);
++	if (!rc)
++		chip->switcher_en = en;
++	return rc;
++}
++
++static int smb_hw_init(struct tb371fc_smb1396 *chip)
++{
++	u8 rev_type = 0, rev_sub = 0, p0_sub = 0;
++	int rc;
++
++	rc = smb_read(chip, SMB1396_REVID_TYPE_REG, &rev_type);
++	if (rc)
++		return rc;
++	rc = smb_read(chip, SMB1396_REVID_SUBTYPE_REG, &rev_sub);
++	if (rc)
++		return rc;
++	rc = smb_read(chip, SMB1396_PERPH0_SUBTYPE_REG, &p0_sub);
++	if (rc)
++		return rc;
++
++	dev_info(&chip->client->dev,
++		 "Detected SMB1396: revid=0x%02x/0x%02x perph0_sub=0x%02x\n",
++		 rev_type, rev_sub, p0_sub);
++
++	if (rev_type != 0x51 || p0_sub != 0x79) {
++		dev_err(&chip->client->dev, "Unexpected chip ID, aborting\n");
++		return -ENODEV;
++	}
++
++	/* Ensure switcher is OFF before configuration */
++	rc = smb_set_switcher(chip, false);
++	if (rc)
++		return rc;
++
++	/* Window (Vin/2 - Vout) OV = 500mV, UV = 10mV */
++	rc = smb_update(chip, SMB1396_DIV2_PROTECTION_REG,
++			DIV2_WIN_OV_SEL_MASK, WIN_OV_500_MV);
++	if (rc)
++		return rc;
++	rc = smb_update(chip, SMB1396_NOLOCK_SPARE_REG,
++			DIV2_WIN_UV_SEL_BIT, 0);
++	if (rc)
++		return rc;
++
++	/* VTEMP output and 200mA IREV protection */
++	rc = smb_update(chip, SMB1396_SSUPLY_TEMP_CTRL_REG,
++			SEL_OUT_TEMP_MAX_MASK, SEL_OUT_VTEMP);
++	if (rc)
++		return rc;
++	rc = smb_update(chip, SMB1396_PERPH0_MISC_CFG2_REG,
++			CFG_TEMP_PIN_ITEMP, 0);
++	if (rc)
++		return rc;
++	rc = smb_update(chip, SMB1396_PERPH0_DIV2_REF_CFG,
++			CFG_IREV_REF_BIT, 0);
++	if (rc)
++		return rc;
++
++	/* DIV2 charge pump mode + register-controlled switcher */
++	rc = smb_update(chip, SMB1396_MISC_DIV2_3LVL_CTRL_REG, 0xff, EN_DIV2_CP);
++	if (rc)
++		return rc;
++	rc = smb_update(chip, SMB1396_MISC_CFG1_REG, 0xff, OP_MODE_COMBO);
++	if (rc)
++		return rc;
++	rc = smb_update(chip, SMB1396_MISC_CFG0_REG,
++			CFG_DIS_FPF_IREV_BIT | SW_EN_SWITCHER_BIT,
++			SW_EN_SWITCHER_BIT);
++	if (rc)
++		return rc;
++
++	/* Clear USB suspend if set */
++	rc = smb_update(chip, SMB1396_MISC_SUSPEND_REG, 0x03, 0x00);
++	if (rc)
++		return rc;
++
++	rc = smb_set_iin_ma(chip, clamp(max_iin_ma, 1000, 4000));
++	return rc;
++}
++
++static struct power_supply *find_tcpm_psy(void)
++{
++	return power_supply_get_by_name(
++		"tcpm-source-psy-c440000.spmi:pmic@2:typec@1500");
++}
++
++static int psy_get_int(struct power_supply *psy,
++		       enum power_supply_property prop, int *out)
++{
++	union power_supply_propval val = {};
++	int rc;
++
++	if (!psy)
++		return -ENODEV;
++	rc = power_supply_get_property(psy, prop, &val);
++	if (!rc)
++		*out = val.intval;
++	return rc;
++}
++
++static int psy_set_int(struct power_supply *psy,
++		       enum power_supply_property prop, int v)
++{
++	union power_supply_propval val = { .intval = v };
++
++	if (!psy)
++		return -ENODEV;
++	return power_supply_set_property(psy, prop, &val);
++}
++
++static int smb_confirm_switcher_off(struct tb371fc_smb1396 *chip, u8 *mode)
++{
++	u8 control;
++	int rc;
++
++	/* Keep the last known state until the hardware confirms shutdown. */
++	rc = smb_update(chip, SMB1396_MISC_SL_SWITCH_EN_REG, EN_SWITCHER, 0);
++	if (rc)
++		return rc;
++	rc = smb_read(chip, SMB1396_MISC_SL_SWITCH_EN_REG, &control);
++	if (rc)
++		return rc;
++	rc = smb_read(chip, SMB1396_MODE_STATUS_REG, mode);
++	if (rc)
++		return rc;
++	if ((control & EN_SWITCHER) || (*mode & PRE_EN_DCDC))
++		return -EAGAIN;
++
++	chip->switcher_en = false;
++	return 0;
++}
++
++static int smb_confirm_fixed_pd(struct power_supply *tcpm_psy, int *online)
++{
++	int rc;
++
++	rc = psy_get_int(tcpm_psy, POWER_SUPPLY_PROP_ONLINE, online);
++	if (rc)
++		return rc;
++	if (*online == TCPM_PSY_PPS_ONLINE) {
++		rc = psy_set_int(tcpm_psy, POWER_SUPPLY_PROP_ONLINE,
++				 TCPM_PSY_FIXED_ONLINE);
++		if (rc)
++			return rc;
++		rc = psy_get_int(tcpm_psy, POWER_SUPPLY_PROP_ONLINE, online);
++		if (rc)
++			return rc;
++	}
++	if (*online == TCPM_PSY_FIXED_ONLINE || *online == TCPM_PSY_OFFLINE)
++		return 0;
++	return -EAGAIN;
++}
++
++static int smb_finish_stop(struct tb371fc_smb1396 *chip,
++			   struct power_supply *tcpm_psy)
++{
++	int online = -1;
++	u8 mode = 0;
++	int rc;
++
++	rc = smb_confirm_switcher_off(chip, &mode);
++	if (rc) {
++		dev_err_ratelimited(&chip->client->dev,
++				    "PPS stop (%s): switcher off unconfirmed, mode=0x%02x rc=%d\n",
++				    chip->stop_reason, mode, rc);
++		return rc;
++	}
++
++	rc = smb_confirm_fixed_pd(tcpm_psy, &online);
++	if (rc) {
++		dev_warn_ratelimited(&chip->client->dev,
++				     "PPS stop (%s): fixed PD unconfirmed, TCPM online=%d rc=%d\n",
++				     chip->stop_reason, online, rc);
++		return rc;
++	}
++
++	dev_info(&chip->client->dev,
++		 "PPS stop confirmed (%s): switcher off, mode=0x%02x, TCPM online=%d\n",
++		 chip->stop_reason, mode, online);
++	if (online == TCPM_PSY_OFFLINE)
++		chip->pps_unsupported = false;
++	chip->req_vbus_mv = 0;
++	chip->req_ibus_ma = 0;
++	chip->vbus_low_ticks = 0;
++	chip->tx_fail_ticks = 0;
++
++	if (chip->ws && chip->ws_held) {
++		__pm_relax(chip->ws);
++		chip->ws_held = false;
++	}
++
++	chip->state = chip->cooldown_ticks > 0 ? CP_COOLDOWN : CP_IDLE;
++	if (chip->cp_psy)
++		power_supply_changed(chip->cp_psy);
++	return 0;
++}
++
++static int smb_stop_cp(struct tb371fc_smb1396 *chip,
++		       struct power_supply *tcpm_psy,
++		       const char *reason, int cooldown_ticks)
++{
++	if (chip->state != CP_STOPPING) {
++		chip->state = CP_STOPPING;
++		chip->stop_reason = reason;
++		chip->cooldown_ticks = cooldown_ticks;
++		if (chip->ws && !chip->ws_held) {
++			__pm_stay_awake(chip->ws);
++			chip->ws_held = true;
++		}
++	}
++
++	return smb_finish_stop(chip, tcpm_psy);
++}
++
++static int smb_read_status(struct tb371fc_smb1396 *chip)
++{
++	int rc;
++
++	rc = smb_read(chip, SMB1396_VIN_STATUS_REG, &chip->last_vin_sts);
++	if (rc)
++		return rc;
++	rc = smb_read(chip, SMB1396_FAULT_STATUS_REG, &chip->last_fault_sts);
++	if (rc)
++		return rc;
++
++	smb_read(chip, SMB1396_MODE_STATUS_REG, &chip->last_mode_sts);
++	smb_read(chip, SMB1396_WIN_STATUS_REG, &chip->last_win_sts);
++	smb_read(chip, SMB1396_ILIM_STATUS_REG, &chip->last_ilim_sts);
++	return 0;
++}
++
++static void smb_poll_work(struct work_struct *work)
++{
++	struct tb371fc_smb1396 *chip =
++		container_of(work, struct tb371fc_smb1396, poll_work.work);
++	struct power_supply *tcpm_psy = NULL;
++	struct power_supply *bat_psy = NULL;
++	struct power_supply *usb_psy = NULL;
++	int tcpm_online = 0, usb_type = 0;
++	int vbat_uv = 0, ibat_ua = 0, temp_dc = 250, vbus_uv = 0;
++	int src_vmax_uv = 0, src_imax_ua = 0;
++	int vbat_mv, ibat_ma, vbus_mv;
++	int tgt_ibat, tgt_iin, vmax_mv, new_vbus;
++	int rc;
++
++	mutex_lock(&chip->lock);
++
++	tcpm_psy = find_tcpm_psy();
++	if (chip->state == CP_STOPPING) {
++		smb_finish_stop(chip, tcpm_psy);
++		goto out_resched;
++	}
++
++	rc = psy_get_int(tcpm_psy, POWER_SUPPLY_PROP_ONLINE, &tcpm_online);
++	if (rc) {
++		if (chip->state == CP_STARTING || chip->state == CP_ACTIVE)
++			smb_stop_cp(chip, tcpm_psy, "tcpm_read_err", 10);
++		goto out_resched;
++	}
++
++	/* Unplugged: reset pps_unsupported flag for next charger */
++	if (tcpm_online == TCPM_PSY_OFFLINE) {
++		chip->pps_unsupported = false;
++		if (chip->state != CP_IDLE)
++			smb_stop_cp(chip, tcpm_psy, "unplugged", 0);
++		goto out_resched;
++	}
++
++	if (!enable) {
++		if (chip->state != CP_IDLE)
++			smb_stop_cp(chip, tcpm_psy, "disabled_by_param", 0);
++		goto out_resched;
++	}
++
++	if ((chip->state == CP_STARTING || chip->state == CP_ACTIVE) &&
++	    tcpm_online != TCPM_PSY_PPS_ONLINE) {
++		smb_stop_cp(chip, tcpm_psy, "pps_contract_lost", 10);
++		goto out_resched;
++	}
++
++	/*
++	 * An idle pump cannot start on a non-PD source. Avoid periodic I2C
++	 * telemetry on a USB data cable or an unsupported power supply.
++	 */
++	if (chip->state == CP_IDLE) {
++		if (chip->pps_unsupported)
++			goto out_resched;
++		rc = psy_get_int(tcpm_psy, POWER_SUPPLY_PROP_USB_TYPE, &usb_type);
++		if (rc || (usb_type != POWER_SUPPLY_USB_TYPE_PD &&
++			   usb_type != POWER_SUPPLY_USB_TYPE_PD_PPS))
++			goto out_resched;
++	}
++
++	bat_psy = power_supply_get_by_name("mm8013");
++	usb_psy = power_supply_get_by_name("pm8150b-usb");
++	if (psy_get_int(bat_psy, POWER_SUPPLY_PROP_VOLTAGE_NOW, &vbat_uv) < 0 ||
++	    psy_get_int(bat_psy, POWER_SUPPLY_PROP_CURRENT_NOW, &ibat_ua) < 0 ||
++	    psy_get_int(bat_psy, POWER_SUPPLY_PROP_TEMP, &temp_dc) < 0) {
++		if (chip->state != CP_IDLE)
++			smb_stop_cp(chip, tcpm_psy, "fg_read_err", 10);
++		goto out_resched;
++	}
++	if (usb_psy)
++		psy_get_int(usb_psy, POWER_SUPPLY_PROP_VOLTAGE_NOW, &vbus_uv);
++
++	vbat_mv = vbat_uv / 1000;
++	ibat_ma = ibat_ua / 1000;
++	vbus_mv = vbus_uv / 1000;
++
++	if (chip->state == CP_COOLDOWN) {
++		if (--chip->cooldown_ticks <= 0)
++			chip->state = CP_IDLE;
++		goto out_resched;
++	}
++
++	rc = smb_read_status(chip);
++	if (rc) {
++		if (chip->state != CP_IDLE)
++			smb_stop_cp(chip, tcpm_psy, "smb1396_status_read_err", 10);
++		goto out_resched;
++	}
++
++	if (chip->state == CP_IDLE) {
++		if (vbat_mv < SAFE_VBAT_MIN_MV || vbat_mv > SAFE_VBAT_ENTER_MAX_MV)
++			goto out_resched;
++		if (temp_dc < SAFE_TEMP_MIN_DECI_C || temp_dc > SAFE_TEMP_MAX_DECI_C)
++			goto out_resched;
++
++		/* Try activating PPS on TCPM */
++		rc = psy_set_int(tcpm_psy, POWER_SUPPLY_PROP_ONLINE,
++				 TCPM_PSY_PPS_ONLINE);
++		if (rc == -EAGAIN || rc == -EBUSY) {
++			/* TCPM still completing initial PD negotiation; retry next tick */
++			goto out_resched;
++		}
++		if (rc < 0) {
++			dev_info(&chip->client->dev,
++				 "Source does not support PPS (rc=%d), staying on Fixed PD\n",
++				 rc);
++			chip->pps_unsupported = true;
++			goto out_resched;
++		}
++		psy_get_int(tcpm_psy, POWER_SUPPLY_PROP_VOLTAGE_MAX, &src_vmax_uv);
++		psy_get_int(tcpm_psy, POWER_SUPPLY_PROP_CURRENT_MAX, &src_imax_ua);
++
++		vmax_mv = src_vmax_uv > 0 ? min(src_vmax_uv / 1000, SAFE_VBUS_MAX_MV)
++					  : SAFE_VBUS_MAX_MV;
++		tgt_iin = clamp(max_iin_ma, 1000, 4000);
++		if (src_imax_ua > 0)
++			tgt_iin = min(tgt_iin, src_imax_ua / 1000);
++
++		/* Initial safe PPS voltage: 2 * VBAT + 400mV */
++		new_vbus = clamp(2 * vbat_mv + 400, SAFE_VBUS_MIN_MV, vmax_mv);
++		new_vbus = (new_vbus / PPS_STEP_MV) * PPS_STEP_MV;
++
++		rc = psy_set_int(tcpm_psy, POWER_SUPPLY_PROP_CURRENT_NOW,
++				 tgt_iin * 1000);
++		if (rc < 0)
++			dev_warn(&chip->client->dev,
++				 "PPS set current %dmA failed rc=%d\n", tgt_iin, rc);
++
++		rc = psy_set_int(tcpm_psy, POWER_SUPPLY_PROP_VOLTAGE_NOW,
++				 new_vbus * 1000);
++		if (rc < 0) {
++			smb_stop_cp(chip, tcpm_psy, "pps_init_volt_failed", 20);
++			goto out_resched;
++		}
++
++		smb_set_iin_ma(chip, tgt_iin);
++		chip->req_vbus_mv = new_vbus;
++		chip->req_ibus_ma = tgt_iin;
++		chip->state = CP_STARTING;
++		chip->log_ticks = 0;
++		chip->vbus_low_ticks = 0;
++		chip->tx_fail_ticks = 0;
++		if (chip->ws && !chip->ws_held) {
++			__pm_stay_awake(chip->ws);
++			chip->ws_held = true;
++		}
++
++		dev_info(&chip->client->dev,
++			 "PPS activated: src_max=%dmV/%dmA req=%dmV/%dmA vbat=%dmV temp=%d.%dC\n",
++			 src_vmax_uv / 1000, src_imax_ua / 1000,
++			 new_vbus, tgt_iin, vbat_mv,
++			 temp_dc / 10, abs(temp_dc % 10));
++		goto out_resched;
++	}
++
++	/* Safety checks for CP_STARTING / CP_ACTIVE */
++	if (vbat_mv >= SAFE_VBAT_CUTOFF_MV) {
++		smb_stop_cp(chip, tcpm_psy, "vbat_cutoff", 60);
++		goto out_resched;
++	}
++	if (temp_dc >= SAFE_TEMP_CUTOFF_DECI_C || temp_dc < SAFE_TEMP_MIN_DECI_C) {
++		smb_stop_cp(chip, tcpm_psy, "temp_out_of_range", 40);
++		goto out_resched;
++	}
++	if (chip->last_fault_sts & (FAULT_TEMP_SHDWN | FAULT_CFLY_HARD_LATCH |
++				    FAULT_DIV2_IREV_LATCH)) {
++		smb_stop_cp(chip, tcpm_psy, "smb1396_hw_fault", 40);
++		goto out_resched;
++	}
++	if (chip->last_vin_sts & USB_IN_OVLO) {
++		smb_stop_cp(chip, tcpm_psy, "smb1396_vin_ovlo", 20);
++		goto out_resched;
++	}
++
++	if (chip->state == CP_STARTING) {
++		/* Verify VBUS settled in 2*VBAT window before enabling switcher */
++		if (vbus_mv <= 0 || vbus_mv < 2 * vbat_mv - 100) {
++			if (++chip->vbus_low_ticks >= VBUS_SETTLE_TICKS) {
++				smb_stop_cp(chip, tcpm_psy, "vbus_not_settled", 10);
++				goto out_resched;
++			}
++			if (vbus_mv <= 0)
++				goto out_resched;
++
++			if (psy_get_int(tcpm_psy, POWER_SUPPLY_PROP_VOLTAGE_MAX,
++					&src_vmax_uv) || src_vmax_uv <= 0)
++				goto out_resched;
++			vmax_mv = min(src_vmax_uv / 1000, SAFE_VBUS_MAX_MV);
++			new_vbus = min(chip->req_vbus_mv + 200, vmax_mv);
++			new_vbus = (new_vbus / PPS_STEP_MV) * PPS_STEP_MV;
++			if (new_vbus > chip->req_vbus_mv) {
++				rc = psy_set_int(tcpm_psy, POWER_SUPPLY_PROP_VOLTAGE_NOW,
++						 new_vbus * 1000);
++				if (!rc)
++					chip->req_vbus_mv = new_vbus;
++			}
++			goto out_resched;
++		}
++		rc = smb_set_switcher(chip, true);
++		if (rc < 0) {
++			smb_stop_cp(chip, tcpm_psy, "switcher_en_failed", 20);
++			goto out_resched;
++		}
++		chip->vbus_low_ticks = 0;
++		chip->state = CP_ACTIVE;
++		dev_info(&chip->client->dev,
++			 "SMB1396 2:1 switcher ENABLED: vbus=%dmV req=%dmV vbat=%dmV\n",
++			 vbus_mv, chip->req_vbus_mv, vbat_mv);
++		if (chip->cp_psy)
++			power_supply_changed(chip->cp_psy);
++		goto out_resched;
++	}
++
++	/* CP_ACTIVE closed-loop CC/CV regulation */
++	if (vbus_mv < 6000) {
++		if (++chip->vbus_low_ticks >= 2)
++			smb_stop_cp(chip, tcpm_psy, "vbus_unavailable_or_below_6v", 4);
++		goto out_resched;
++	}
++	chip->vbus_low_ticks = 0;
++
++	psy_get_int(tcpm_psy, POWER_SUPPLY_PROP_VOLTAGE_MAX, &src_vmax_uv);
++	vmax_mv = src_vmax_uv > 0 ? min(src_vmax_uv / 1000, SAFE_VBUS_MAX_MV)
++				  : SAFE_VBUS_MAX_MV;
++	tgt_ibat = clamp(target_ibat_ma, 1500, 6000);
++
++	/* CV taper near full battery */
++	if (vbat_mv >= SAFE_VBAT_TAPER_MV) {
++		if (ibat_ma < 1200) {
++			smb_stop_cp(chip, tcpm_psy, "cv_taper_complete", 120);
++			goto out_resched;
++		}
++		new_vbus = max(chip->req_vbus_mv - PPS_STEP_MV, SAFE_VBUS_MIN_MV);
++	} else {
++		new_vbus = chip->req_vbus_mv;
++		if ((chip->last_win_sts & DIV2_WIN_OV) || ibat_ma > tgt_ibat + 150) {
++			new_vbus -= PPS_STEP_MV * 2;
++		} else if (chip->last_win_sts & DIV2_WIN_UV) {
++			new_vbus += PPS_STEP_MV * 2;
++		} else if (!(chip->last_ilim_sts & DIV2_IN_ILIM) &&
++			   ibat_ma < tgt_ibat - 200) {
++			int step = (tgt_ibat - ibat_ma > 1000) ?
++				   (PPS_STEP_MV * 4) : PPS_STEP_MV;
++			new_vbus += step;
++		}
++		new_vbus = clamp(new_vbus, SAFE_VBUS_MIN_MV, vmax_mv);
++		new_vbus = (new_vbus / PPS_STEP_MV) * PPS_STEP_MV;
++	}
++
++	if (new_vbus != chip->req_vbus_mv) {
++		rc = psy_set_int(tcpm_psy, POWER_SUPPLY_PROP_VOLTAGE_NOW,
++				 new_vbus * 1000);
++		if (!rc) {
++			chip->req_vbus_mv = new_vbus;
++			chip->tx_fail_ticks = 0;
++		} else if (++chip->tx_fail_ticks >= 3) {
++			smb_stop_cp(chip, tcpm_psy, "pps_tx_failed", 6);
++			goto out_resched;
++		}
++	}
++
++	if (++chip->log_ticks >= 4) {
++		int pwr_mw = (vbat_mv * max(ibat_ma, 0)) / 1000;
++
++		chip->log_ticks = 0;
++		dev_info(&chip->client->dev,
++			 "PPS active: req=%dmV vbus=%dmV vbat=%dmV ibat=%dmA (~%d.%dW) temp=%d.%dC sts=m:%02x/w:%02x/v:%02x/f:%02x/i:%02x\n",
++			 chip->req_vbus_mv, vbus_mv, vbat_mv, ibat_ma,
++			 pwr_mw / 1000, (pwr_mw % 1000) / 100,
++			 temp_dc / 10, abs(temp_dc % 10),
++			 chip->last_mode_sts, chip->last_win_sts,
++			 chip->last_vin_sts, chip->last_fault_sts,
++			 chip->last_ilim_sts);
++	}
++
++out_resched:
++	if (usb_psy)
++		power_supply_put(usb_psy);
++	if (bat_psy)
++		power_supply_put(bat_psy);
++	if (tcpm_psy)
++		power_supply_put(tcpm_psy);
++	mutex_unlock(&chip->lock);
++
++	schedule_delayed_work(&chip->poll_work,
++			      msecs_to_jiffies(chip->state == CP_ACTIVE ? 500 : 1000));
++}
++
++static enum power_supply_property smb1396_psy_props[] = {
++	POWER_SUPPLY_PROP_ONLINE,
++	POWER_SUPPLY_PROP_VOLTAGE_NOW,
++	POWER_SUPPLY_PROP_CURRENT_MAX,
++	POWER_SUPPLY_PROP_STATUS,
++};
++
++static int smb1396_psy_get_prop(struct power_supply *psy,
++				enum power_supply_property psp,
++				union power_supply_propval *val)
++{
++	struct tb371fc_smb1396 *chip = power_supply_get_drvdata(psy);
++
++	switch (psp) {
++	case POWER_SUPPLY_PROP_ONLINE:
++		val->intval = chip->switcher_en ? 1 : 0;
++		return 0;
++	case POWER_SUPPLY_PROP_VOLTAGE_NOW:
++		val->intval = chip->req_vbus_mv * 1000;
++		return 0;
++	case POWER_SUPPLY_PROP_CURRENT_MAX:
++		val->intval = chip->req_ibus_ma * 1000;
++		return 0;
++	case POWER_SUPPLY_PROP_STATUS:
++		val->intval = chip->switcher_en ?
++			POWER_SUPPLY_STATUS_CHARGING :
++			POWER_SUPPLY_STATUS_NOT_CHARGING;
++		return 0;
++	default:
++		return -EINVAL;
++	}
++}
++
++static const struct power_supply_desc smb1396_psy_desc = {
++	.name = "smb1396-cp",
++	.type = POWER_SUPPLY_TYPE_USB,
++	.properties = smb1396_psy_props,
++	.num_properties = ARRAY_SIZE(smb1396_psy_props),
++	.get_property = smb1396_psy_get_prop,
++};
++
++static int tb371fc_smb1396_probe(struct i2c_client *client)
++{
++	struct tb371fc_smb1396 *chip;
++	struct power_supply_config psy_cfg = {};
++	int rc;
++
++	chip = devm_kzalloc(&client->dev, sizeof(*chip), GFP_KERNEL);
++	if (!chip)
++		return -ENOMEM;
++
++	chip->client = client;
++	mutex_init(&chip->lock);
++	i2c_set_clientdata(client, chip);
++
++	chip->regmap = devm_regmap_init_i2c(client, &smb1396_regmap_cfg);
++	if (IS_ERR(chip->regmap))
++		return PTR_ERR(chip->regmap);
++
++	rc = smb_hw_init(chip);
++	if (rc)
++		return rc;
++
++	psy_cfg.drv_data = chip;
++	chip->cp_psy = devm_power_supply_register(&client->dev,
++						  &smb1396_psy_desc, &psy_cfg);
++	if (IS_ERR(chip->cp_psy)) {
++		dev_warn(&client->dev, "power_supply register failed: %ld\n",
++			 PTR_ERR(chip->cp_psy));
++		chip->cp_psy = NULL;
++	}
++
++	chip->ws = wakeup_source_register(&client->dev, DRV_NAME);
++
++	INIT_DELAYED_WORK(&chip->poll_work, smb_poll_work);
++	schedule_delayed_work(&chip->poll_work, msecs_to_jiffies(1000));
++
++	dev_info(&client->dev,
++		 "SMB1396 35W PPS charge-pump driver ready (target_ibat=%dmA max_iin=%dmA)\n",
++		 target_ibat_ma, max_iin_ma);
++	return 0;
++}
++
++static void tb371fc_smb1396_remove(struct i2c_client *client)
++{
++	struct tb371fc_smb1396 *chip = i2c_get_clientdata(client);
++	struct power_supply *tcpm_psy = find_tcpm_psy();
++	int attempt, rc;
++
++	cancel_delayed_work_sync(&chip->poll_work);
++	mutex_lock(&chip->lock);
++	for (attempt = 0; attempt < 3; attempt++) {
++		rc = smb_stop_cp(chip, tcpm_psy, "driver_teardown", 0);
++		if (!rc)
++			break;
++		if (attempt < 2)
++			msleep(20);
++	}
++	if (rc)
++		dev_err(&client->dev, "PPS stop unconfirmed during teardown: %d\n", rc);
++	mutex_unlock(&chip->lock);
++	if (tcpm_psy)
++		power_supply_put(tcpm_psy);
++	if (chip->ws) {
++		wakeup_source_unregister(chip->ws);
++		chip->ws = NULL;
++	}
++}
++
++static void tb371fc_smb1396_shutdown(struct i2c_client *client)
++{
++	tb371fc_smb1396_remove(client);
++}
++
++static const struct of_device_id tb371fc_smb1396_of_match[] = {
++	{ .compatible = "lenovo,tb371fc-smb1396-pps" },
++	{ .compatible = "qcom,smb1396-div2-cp-master" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, tb371fc_smb1396_of_match);
++
++static const struct i2c_device_id tb371fc_smb1396_id[] = {
++	{ "tb371fc-smb1396-pps", 0 },
++	{ }
++};
++MODULE_DEVICE_TABLE(i2c, tb371fc_smb1396_id);
++
++static struct i2c_driver tb371fc_smb1396_driver = {
++	.driver = {
++		.name = DRV_NAME,
++		.of_match_table = tb371fc_smb1396_of_match,
++	},
++	.probe = tb371fc_smb1396_probe,
++	.remove = tb371fc_smb1396_remove,
++	.shutdown = tb371fc_smb1396_shutdown,
++	.id_table = tb371fc_smb1396_id,
++};
++
++static int __init tb371fc_smb1396_init(void)
++{
++	struct i2c_adapter *adap;
++	struct i2c_board_info info = {};
++	int rc;
++
++	rc = i2c_add_driver(&tb371fc_smb1396_driver);
++	if (rc)
++		return rc;
++
++	/* Auto-attach on i2c-16 @ 0x34 if not instantiated via DT */
++	adap = i2c_get_adapter(i2c_bus);
++	if (adap) {
++		strscpy(info.type, "tb371fc-smb1396-pps", sizeof(info.type));
++		info.addr = 0x34;
++		g_auto_client = i2c_new_client_device(adap, &info);
++		if (IS_ERR(g_auto_client)) {
++			pr_info(DRV_NAME ": auto-attach skipped (%ld)\n",
++				PTR_ERR(g_auto_client));
++			g_auto_client = NULL;
++		}
++		i2c_put_adapter(adap);
++	}
++	return 0;
++}
++
++static void __exit tb371fc_smb1396_exit(void)
++{
++	if (g_auto_client) {
++		i2c_unregister_device(g_auto_client);
++		g_auto_client = NULL;
++	}
++	i2c_del_driver(&tb371fc_smb1396_driver);
++}
++
++module_init(tb371fc_smb1396_init);
++module_exit(tb371fc_smb1396_exit);
++
++MODULE_AUTHOR("TB371FC ACK 6.18 Porting");
++MODULE_DESCRIPTION("SMB1396 2:1 Charge Pump + USB PD PPS 35W Fast Charger for TB371FC");
++MODULE_LICENSE("GPL");
+diff --git a/drivers/spmi/spmi-pmic-arb.c b/drivers/spmi/spmi-pmic-arb.c
+index a2fac1e9e5307dd7b7e9bc7d782692ed59d12cdd..f280226ba369dc110ddf9de07f3e7fac3cc238a6 100644
+--- a/drivers/spmi/spmi-pmic-arb.c
++++ b/drivers/spmi/spmi-pmic-arb.c
+@@ -1743,6 +1743,28 @@ static int spmi_pmic_arb_bus_init(struct platform_device *pdev,
+ 		return -ENOMEM;
+ 	}
+ 
++	/*
++	 * Quiesce any PMIC interrupts left enabled by a prior boot stage
++	 * (e.g. kexec handoff) so IRQ_TYPE_LEVEL_HIGH can be used safely
++	 * without storms from unclaimed peripherals. Note that min_apid and
++	 * max_apid are inverted sentinels until child IRQs are mapped, so
++	 * scan 0 .. bus->last_apid.
++	 */
++	{
++		int i, quiesced = 0;
++
++		for (i = 0; i <= bus->last_apid && i < pmic_arb->max_periphs; i++) {
++			if (bus->apid_data[i].irq_ee != pmic_arb->ee)
++				continue;
++			writel_relaxed(0, pmic_arb->ver_ops->acc_enable(bus, i));
++			writel_relaxed(0xff, pmic_arb->ver_ops->irq_clear(bus, i));
++			quiesced++;
++		}
++		mb();
++		dev_info(dev, "quiesced %d inherited SPMI APIDs (last_apid=%u)\n",
++			 quiesced, bus->last_apid);
++	}
++
+ 	irq_set_chained_handler_and_data(bus->irq,
+ 					 pmic_arb_chained_irq, bus);
+ 

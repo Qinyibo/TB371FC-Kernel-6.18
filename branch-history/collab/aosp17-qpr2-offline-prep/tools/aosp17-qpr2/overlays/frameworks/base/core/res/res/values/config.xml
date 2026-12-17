@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  TB371FC Android 17 QPR2 Native Tablet RRO Template
+  Copy to: device/<oem>/tb371fc/overlay/frameworks/base/core/res/res/values/config.xml
+  Purpose: Replace ad-hoc LOS/script hacks with native AOSP 17 large-screen & memory configs.
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Android 17 large-screen camera compatibility overlays (reduces orientation/back-animation fighting) -->
+    <bool name="config_isCameraCompatSimulateRequestedOrientationTreatmentEnabled">true</bool>
+    <bool name="config_isCameraCompatSimReqOrientationLandscapeTreatmentEnabled">true</bool>
+
+    <!--
+      Optional (Phase 3): Android 17 QPR2 per-process ZRAM writeback for UFS devices.
+      ONLY enable after:
+        1) Kernel 6.18.65 has CONFIG_CACHED_APPS_FREEZER=y and CONFIG_ZRAM_ANDROID_IOCTL=y
+        2) A dedicated dm-default-key backing partition is configured via mmd.zram.writeback.partition_name
+           (Do NOT use loopback file on /data in production)
+    -->
+    <!--
+    <bool name="config_zramWritebackPerProcessForceEnabled">true</bool>
+    <integer name="config_zramWritebackWaitSeconds">600</integer>
+    <integer name="config_zramWritebackOomAdj">249</integer>
+    <integer name="config_zramWritebackThresholdKb">307200</integer>
+    <integer name="config_zramWritebackGpuMemThresholdKb">60</integer>
+    <integer name="config_zramWritebackDmabufMemThresholdKb">0</integer>
+    -->
+</resources>

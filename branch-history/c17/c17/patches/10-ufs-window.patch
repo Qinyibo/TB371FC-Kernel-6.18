@@ -1,0 +1,48 @@
+Subject: [DIAGNOSTIC] ufs: report bounded TB371FC devfreq samples after unlock
+
+--- a/drivers/ufs/core/ufshcd.c
++++ b/drivers/ufs/core/ufshcd.c
+@@ -1663,7 +1663,7 @@
+ 	return ret;
+ }
+ 
+-static int ufshcd_devfreq_get_dev_status(struct device *dev,
++static int ufshcd_read_dev_status(struct device *dev,
+ 		struct devfreq_dev_status *stat)
+ {
+ 	struct ufs_hba *hba = dev_get_drvdata(dev);
+@@ -1713,6 +1713,34 @@
+ 		scaling->is_busy_started = false;
+ 	}
+ 
++	return 0;
++}
++
++/*
++ * Temporary, read-only TB371FC diagnostic. Record aggregate windows after
++ * releasing clk_scaling.lock. Never log LBAs, request contents or tasks.
++ * Stop after 512 samples or 10 minutes, whichever comes first.
++ */
++static int ufshcd_devfreq_get_dev_status(struct device *dev,
++					struct devfreq_dev_status *stat)
++{
++	static atomic_t samples = ATOMIC_INIT(0);
++	int err = ufshcd_read_dev_status(dev, stat);
++	u64 stamp;
++	int id;
++
++	if (err || !of_device_is_compatible(dev->of_node, "qcom,sm8250-ufshc"))
++		return err;
++	stamp = ktime_get_boottime_ns() / NSEC_PER_USEC;
++	if (stamp < 145000000 || stamp >= 600000000 ||
++	    atomic_read(&samples) >= 512 ||
++	    !of_machine_is_compatible("lenovo,tb371fc"))
++		return 0;
++
++	id = atomic_inc_return(&samples);
++	if (id <= 512)
++		dev_info(dev, "SlateWin %d %llu %lu %lu %lu\n", id, stamp,
++			 stat->current_frequency, stat->busy_time, stat->total_time);
+ 	return 0;
+ }
+ 
