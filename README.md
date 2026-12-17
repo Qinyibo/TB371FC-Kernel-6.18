@@ -24,7 +24,7 @@ Lenovo TB371FC（小新 Pad Pro 12.7 / Qualcomm SM8250 / spinel）的 Linux 6.18
 
 完整列表见 [`KNOWN-ISSUES.md`](KNOWN-ISSUES.md)。目前仍处于开发阶段，**不适合作为日常主力机系统**。
 
-- 历史 49 分支族谱与说明见 [BRANCHES.md](BRANCHES.md)。
+- 历史 49 分支族谱与说明见 [BRANCHES.md](BRANCHES.md)；旧分支独有内容已按族谱整理到各主线分支的 ranch-history/ 目录（ndroid-17 / ndroid-16 / linux-6.18 各有 ranch-history/README.md 与 FILES.csv 索引）。
 
 ## 相关仓库
 

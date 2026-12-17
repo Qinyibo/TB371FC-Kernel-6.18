@@ -1,5 +1,8 @@
 # TB371FC-Kernel-Evolution 分支族谱与完整清单（2026-12-17 盘点）
 
+> 迁移说明：旧分支的独有内容已整理到各主线分支的 ranch-history/ 目录（索引：各分支 ranch-history/README.md、INDEX.csv、FILES.csv）；与公开分支/归档相同的内容不重复搬运。
+
+
 - 仓库：`Qinyibo/TB371FC-Kernel-Evolution`（私有）；共 **49** 个分支。
 - 结论：没有独立“6.18+Android16”仓库；**6.18 硬件线、6.18+Android16、6.18+Android17 都在同一个 `TB371FC-Kernel-Evolution` 仓库的不同分支族里**。
 - 本文只做阅读盘点，不删除、不改写任何分支；所有 49 个分支顶端哈希/日期/作者/提交说明均保留在末尾全表。
