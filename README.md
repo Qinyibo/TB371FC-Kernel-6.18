@@ -1,6 +1,6 @@
-# TB371FC ACK 6.18.65 原生 UFS Android 16 移植工作区
+# TB371FC ACK 6.18.65 原生 UFS Android 17 移植工作区
 
-本项目目标是在 **Lenovo TB371FC（小新 Pad Pro 12.7 / SM8250）** 上基于 **ACK 6.18.65 + 普通 `boot_a` + `dtbo_a` + 机内物理 UFS `super`（LineageOS 23 / Android 16）** 打通全硬件功能。
+本项目目标是在 **Lenovo TB371FC（小新 Pad Pro 12.7 / SM8250）** 上基于 **ACK 6.18.65 + 普通 `boot_a` + `dtbo_a` + 机内物理 UFS `super`（Android 17）** 打通全硬件功能。
 
 > **新会话快速接手**：请先阅读根目录交接文档 [HANDOFF-2026-12-05-ACK618-UFS.md](HANDOFF-2026-12-05-ACK618-UFS.md) 与协作约束 [AGENTS.md](AGENTS.md)。
 
