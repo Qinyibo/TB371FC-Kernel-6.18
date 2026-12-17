@@ -24,15 +24,6 @@ Lenovo TB371FC（小新 Pad Pro 12.7 / Qualcomm SM8250 / spinel）的 Linux 6.18
 
 完整列表见 [`KNOWN-ISSUES.md`](KNOWN-ISSUES.md)。目前仍处于开发阶段，**不适合作为日常主力机系统**。
 
-## 不包含/已剥离内容
-
-为遵守第三方权利人许可与隐私保护，本公开仓**不包含**：
-- 原厂闭源固件（`private-blobs/firmware` 等）、设备分区镜像与签名镜像
-- 系统和厂商二进制（`.img/.raw/.ko/.so/.apk` 等预编译产物、设备截图/录像）
-- 私有测试记录中的真实设备序列号、个人路径、局域网地址等（文本中已脱敏为占位符）
-
-每个分支根目录的 `EXCLUDED-BINARY-ASSETS.csv` 记录了被排除二进制的路径、字节数和 SHA256；原厂固件请从你合法持有的设备/官方渠道获取。
-
 ## 相关仓库
 
 - Android 17 归档文档与证据：[TB371FC-A17-ACK-Archive](https://github.com/Qinyibo/TB371FC-A17-ACK-Archive)
