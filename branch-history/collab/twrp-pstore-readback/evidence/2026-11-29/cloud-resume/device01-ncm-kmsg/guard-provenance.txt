@@ -1,0 +1,7 @@
+2c680c1b2cd5df2524727d62b4ca079b3220d0db5dc24506250d51cb8fbc4b39  device01-ipi/guard
+9d13df562fe0641f56ac117e31c8c76389ecabac9fa341367459e38db41723e1  device01-ncm-kmsg-r2/guard
+--- ncm-detach/init
++++ ncm-kmsg/init
+@@ -172 +172 @@
+-/bin/tb371fc-android-guard relay &
++/bin/tb371fc-android-guard relay-kmsg &

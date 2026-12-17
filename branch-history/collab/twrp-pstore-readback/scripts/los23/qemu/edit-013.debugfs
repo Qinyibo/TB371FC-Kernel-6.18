@@ -1,0 +1,58 @@
+write sdk36-reference/composer-files/android.hardware.graphics.composer3-service.ranchu /system/etc/tb371fc-qemu/android.hardware.graphics.composer3-service.ranchu
+set_inode_field /system/etc/tb371fc-qemu/android.hardware.graphics.composer3-service.ranchu mode 0100755
+ea_set /system/etc/tb371fc-qemu/android.hardware.graphics.composer3-service.ranchu security.selinux -f sdk36-reference/composer-files/hal_graphics_composer_default_exec.label
+write sdk36-reference/composer-files/android.hardware.graphics.allocator-service.ranchu /system/etc/tb371fc-qemu/android.hardware.graphics.allocator-service.ranchu
+set_inode_field /system/etc/tb371fc-qemu/android.hardware.graphics.allocator-service.ranchu mode 0100755
+ea_set /system/etc/tb371fc-qemu/android.hardware.graphics.allocator-service.ranchu security.selinux -f sdk36-reference/composer-files/hal_graphics_allocator_default_exec.label
+write sdk36-reference/composer-files/libqemupipe.ranchu.so /system/etc/tb371fc-qemu/lib64/libqemupipe.ranchu.so
+ea_set /system/etc/tb371fc-qemu/lib64/libqemupipe.ranchu.so security.selinux -f sdk36-reference/composer-files/system_file.label
+write sdk36-reference/composer-files/libOpenglSystemCommon.so /system/etc/tb371fc-qemu/lib64/libOpenglSystemCommon.so
+ea_set /system/etc/tb371fc-qemu/lib64/libOpenglSystemCommon.so security.selinux -f sdk36-reference/composer-files/system_file.label
+write sdk36-reference/composer-files/libOpenglCodecCommon.so /system/etc/tb371fc-qemu/lib64/libOpenglCodecCommon.so
+ea_set /system/etc/tb371fc-qemu/lib64/libOpenglCodecCommon.so security.selinux -f sdk36-reference/composer-files/system_file.label
+write sdk36-reference/composer-files/libGLESv2_enc.so /system/etc/tb371fc-qemu/lib64/libGLESv2_enc.so
+ea_set /system/etc/tb371fc-qemu/lib64/libGLESv2_enc.so security.selinux -f sdk36-reference/composer-files/system_file.label
+write sdk36-reference/composer-files/libGLESv1_enc.so /system/etc/tb371fc-qemu/lib64/libGLESv1_enc.so
+ea_set /system/etc/tb371fc-qemu/lib64/libGLESv1_enc.so security.selinux -f sdk36-reference/composer-files/system_file.label
+write sdk36-reference/composer-files/libdrm.so /system/etc/tb371fc-qemu/lib64/libdrm.so
+ea_set /system/etc/tb371fc-qemu/lib64/libdrm.so security.selinux -f sdk36-reference/composer-files/system_file.label
+write sdk36-reference/composer-files/lib_renderControl_enc.so /system/etc/tb371fc-qemu/lib64/lib_renderControl_enc.so
+ea_set /system/etc/tb371fc-qemu/lib64/lib_renderControl_enc.so security.selinux -f sdk36-reference/composer-files/system_file.label
+write sdk36-reference/composer-files/android.hardware.graphics.allocator-V2-ndk.so /system/etc/tb371fc-qemu/lib64/android.hardware.graphics.allocator-V2-ndk.so
+ea_set /system/etc/tb371fc-qemu/lib64/android.hardware.graphics.allocator-V2-ndk.so security.selinux -f sdk36-reference/composer-files/system_file.label
+write sdk36-reference/composer-files/android.hardware.graphics.common-V6-ndk.so /system/etc/tb371fc-qemu/lib64/android.hardware.graphics.common-V6-ndk.so
+ea_set /system/etc/tb371fc-qemu/lib64/android.hardware.graphics.common-V6-ndk.so security.selinux -f sdk36-reference/composer-files/system_file.label
+write sdk36-reference/composer-files/android.hardware.common-V2-ndk.so /system/etc/tb371fc-qemu/lib64/android.hardware.common-V2-ndk.so
+ea_set /system/etc/tb371fc-qemu/lib64/android.hardware.common-V2-ndk.so security.selinux -f sdk36-reference/composer-files/system_file.label
+write sdk36-reference/composer-files/android.hardware.graphics.composer3-V4-ndk.so /system/etc/tb371fc-qemu/lib64/android.hardware.graphics.composer3-V4-ndk.so
+ea_set /system/etc/tb371fc-qemu/lib64/android.hardware.graphics.composer3-V4-ndk.so security.selinux -f sdk36-reference/composer-files/system_file.label
+write sdk36-reference/composer-files/android.hardware.drm.common-V1-ndk.so /system/etc/tb371fc-qemu/lib64/android.hardware.drm.common-V1-ndk.so
+ea_set /system/etc/tb371fc-qemu/lib64/android.hardware.drm.common-V1-ndk.so security.selinux -f sdk36-reference/composer-files/system_file.label
+write sdk36-reference/composer-files/libjsoncpp.so /system/etc/tb371fc-qemu/lib64/libjsoncpp.so
+ea_set /system/etc/tb371fc-qemu/lib64/libjsoncpp.so security.selinux -f sdk36-reference/composer-files/system_file.label
+write sdk36-reference/composer-files/libgralloctypes.so /system/etc/tb371fc-qemu/lib64/libgralloctypes.so
+ea_set /system/etc/tb371fc-qemu/lib64/libgralloctypes.so security.selinux -f sdk36-reference/composer-files/system_file.label
+write sdk36-reference/composer-files/android.hardware.graphics.mapper@4.0.so /system/etc/tb371fc-qemu/lib64/android.hardware.graphics.mapper@4.0.so
+ea_set /system/etc/tb371fc-qemu/lib64/android.hardware.graphics.mapper@4.0.so security.selinux -f sdk36-reference/composer-files/system_file.label
+write sdk36-reference/composer-files/android.hardware.graphics.common@1.2.so /system/etc/tb371fc-qemu/lib64/android.hardware.graphics.common@1.2.so
+ea_set /system/etc/tb371fc-qemu/lib64/android.hardware.graphics.common@1.2.so security.selinux -f sdk36-reference/composer-files/system_file.label
+write sdk36-reference/composer-files/android.hardware.graphics.common@1.1.so /system/etc/tb371fc-qemu/lib64/android.hardware.graphics.common@1.1.so
+ea_set /system/etc/tb371fc-qemu/lib64/android.hardware.graphics.common@1.1.so security.selinux -f sdk36-reference/composer-files/system_file.label
+write sdk36-reference/composer-files/android.hardware.graphics.common@1.0.so /system/etc/tb371fc-qemu/lib64/android.hardware.graphics.common@1.0.so
+ea_set /system/etc/tb371fc-qemu/lib64/android.hardware.graphics.common@1.0.so security.selinux -f sdk36-reference/composer-files/system_file.label
+write sdk36-reference/composer-files/android.hardware.graphics.composer@2.2-resources.so /system/etc/tb371fc-qemu/lib64/android.hardware.graphics.composer@2.2-resources.so
+ea_set /system/etc/tb371fc-qemu/lib64/android.hardware.graphics.composer@2.2-resources.so security.selinux -f sdk36-reference/composer-files/system_file.label
+write sdk36-reference/composer-files/android.hardware.graphics.composer@2.2.so /system/etc/tb371fc-qemu/lib64/android.hardware.graphics.composer@2.2.so
+ea_set /system/etc/tb371fc-qemu/lib64/android.hardware.graphics.composer@2.2.so security.selinux -f sdk36-reference/composer-files/system_file.label
+write sdk36-reference/composer-files/android.hardware.graphics.composer@2.1.so /system/etc/tb371fc-qemu/lib64/android.hardware.graphics.composer@2.1.so
+ea_set /system/etc/tb371fc-qemu/lib64/android.hardware.graphics.composer@2.1.so security.selinux -f sdk36-reference/composer-files/system_file.label
+write sdk36-reference/composer-files/android.hardware.graphics.composer@2.1-resources.so /system/etc/tb371fc-qemu/lib64/android.hardware.graphics.composer@2.1-resources.so
+ea_set /system/etc/tb371fc-qemu/lib64/android.hardware.graphics.composer@2.1-resources.so security.selinux -f sdk36-reference/composer-files/system_file.label
+write sdk36-reference/composer-files/libhardware.so /system/etc/tb371fc-qemu/lib64/libhardware.so
+ea_set /system/etc/tb371fc-qemu/lib64/libhardware.so security.selinux -f sdk36-reference/composer-files/system_file.label
+rm /system/etc/tb371fc-qemu/manifest.xml
+write manifest-013.xml /system/etc/tb371fc-qemu/manifest.xml
+ea_set /system/etc/tb371fc-qemu/manifest.xml security.selinux -f sdk36-reference/composer-files/vendor_configs_file.label
+rm /system/etc/init/init.tb371fc-qemu.rc
+write init.013.rc /system/etc/init/init.tb371fc-qemu.rc
+ea_set /system/etc/init/init.tb371fc-qemu.rc security.selinux -f system-label

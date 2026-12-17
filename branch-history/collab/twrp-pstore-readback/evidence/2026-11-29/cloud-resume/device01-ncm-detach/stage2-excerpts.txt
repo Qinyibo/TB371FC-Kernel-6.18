@@ -1,0 +1,30 @@
+6.18 stage2-cdc.log line numbers and excerpts.
+81: [    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=8, Nodes=1
+91: [    2.687151] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+95: [    2.740272] TB371FC_ANDROID_IMAGE_ACCEPT system 1330784400
+109: [  224.625570] TB371FC_ANDROID_IMAGE_OK system
+113: [  224.705373] TB371FC_ANDROID_IMAGE_ACCEPT vendor 388288279
+118: [  280.889522] TB371FC_ANDROID_IMAGE_OK vendor
+122: [  280.989041] TB371FC_ANDROID_IMAGE_ACCEPT data 9375959
+127: [  342.131761] TB371FC_ANDROID_IMAGE_OK data
+129: [  342.133215] TB371FC-LINUX618-DIAG: finished NCM transfer, switching to CDC ACM
+130: [  344.258069] TB371FC_NATIVE_NCM_OFF CDC ACM re-enumerated
+135: [  344.262352] TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=1
+136: [  344.262461] TB371FC_NATIVE_WATCHDOG_KERNEL
+167: [  344.343967] init: Compiling SELinux policy
+223: [  346.473601] init: init second stage started!
+1373: [  352.834140] init: starting service 'vendor.boot-hal-1-1'...
+1423: [  352.877451] init: Service 'vendor.boot-hal-1-1' (pid 388) exited with status 1
+1498: [  353.000632] init: Service 'exec 8 (/system/bin/vdc keymaster earlyBootEnded)' (pid 409) exited with status 0 waiting took 0.073000 seconds
+1613: [  353.077969] apexd: Decompressing/system/apex/com.android.wifi.capex to /data/apex/decompressed/com.android.wifi@360499999.decompressed.apex
+1642: [  353.125117] init: Service 'exec 10 (/system/bin/chattr +F /data/media)' (pid 419) exited with status 1 waiting took 0.031000 seconds
+
+End of CDC capture:
+1639: [  353.112577] init: SVC_EXEC service 'exec 10 (/system/bin/chattr +F /data/media)' pid 419 (uid 1023 gid 1023+0 context default) started; waiting...
+1640: init: ... started service 'exec 10 (/system/bin/chattr +F /data/media)' has pid 419
+1641: init: SVC_EXEC service 'exec 10 (/system/bin/chattr +F /data/media)' pid 419 (uid 1023 gid 1023+0 context default) started; waiting...
+1642: [  353.125117] init: Service 'exec 10 (/system/bin/chattr +F /data/media)' (pid 419) exited with status 1 waiting took 0.031000 seconds
+1643: [  353.125142] init: Sending signal 9 to service 'exec 10 (/system/bin/chattr +F /data/media)' (pid 419) process group...
+1644: [  353.125424] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1023/pid_419
+1645: init: Service 'exec 10 (/system/bin/chattr +F /data/media)' (pid 419) exited with status 1 waiting took 0.031000 seconds
+1646: init: Sending signal 9 to service 'exec 10 (/system/bin/chattr +F /data/media)' (pid 419) process group...

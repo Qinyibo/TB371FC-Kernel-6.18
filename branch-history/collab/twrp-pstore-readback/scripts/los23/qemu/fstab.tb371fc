@@ -1,0 +1,2 @@
+/dev/block/sda /system ext4 ro,noload wait,first_stage_mount
+/dev/block/sdb /vendor erofs ro wait,first_stage_mount

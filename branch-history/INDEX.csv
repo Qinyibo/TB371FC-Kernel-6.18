@@ -1,0 +1,14 @@
+old_branch,family_branch,original_commit,date,migrated_files,migrated_bytes,subject
+collab/ack618-usb-bugfix,android-16,979d8de22826dbc33b22b85828ae4cda54898ce5,2026-12-12,0,0,docs: record final acceptance recovery evidence
+collab/camera-native,android-16,7061bc2cc9c3903eae8f426d7cb43cd9bb57f0f6,2026-12-06,2,112875,Report TB371FC hardware USB power and live battery transitions
+collab/camera-reproduction-20261206,android-16,ef97d2f898da37fc929112fbd1b9ff8d49c0cedf,2026-12-06,1,111259,camera: publish reproducible TB371FC dual camera bring-up and tuning
+collab/integrate-618-batch1,android-16,c489a69b56d274b3c482ad4e2f425899d017b449,2026-12-08,7,266296,pack: drop duplicated SMB1396/PS5169/CTN730 I2C enable block
+collab/integrate-618-batch2,android-16,bff9ec2d6ae1bec2df63774ec3f2e5eee6bb452c,2026-12-08,7,278498,"batch2: integrate four-QS TFA9894 speakers, WCD938x AMIC1, snd-usb-audio and fuse.ko into pack-ack618-ufs-cloud.sh"
+collab/integrate-618-batch3,android-16,b8ad652cc34fa69c8871e4264a6b0cfdd0085760,2026-12-08,1,9083,batch3: rebuild tb371fc_qseecom_compat.ko with the /dev/ion heap 27/19 guard
+collab/integrated-qs,android-16,46845ab511487f725d2a8be821d2245372f2d4aa,2026-12-06,2,33013,audio(tb371fc): wire a guarded QS TDM pinmux diagnostic into UFS packaging
+collab/qs-standalone,android-16,a470c4e733838a8b3cf5b8f2bbf56b6fbf1bbc71,2026-12-06,0,0,evidence(audio): record accepted ten-second solo music on each QS amplifier
+collab/sync-audit-20261208,android-16,b6b2262ecc9ab7ac54d12aa45da7d3136c753d85,2026-12-08,8,216009,docs: add batch 3 read-only dry run for Gemini review
+collab/tb371fc-bringup-20261207,android-16,e9d7367bc6f42be748ecf51f733b5c0912720b07,2026-12-07,5,191285,bringup-20261207: remove legacy zz_tb371fc_unavailable_front.xml so apps see camera.front
+collab/tb371fc-sync-20261206,android-16,7bc67bc3c759267b128ff98e2920bbb0b7474808,2026-12-06,3,122272,tb371fc: add zero-network offline fast-coldboot fixer script for collaborators
+collab/twrp-pstore-readback,android-16,b4129da45f2fc9847d1bc615eceafb38746630bb,2026-12-04,536,3966917,Record TB371FC cloud pseudo-NMI build handoff
+collab/ufs-native-281,android-16,c6b4d86c89fda4d81d2d1d294c65951499b69c72,2026-12-05,0,0,evidence(audio): verify four QS speakers audibly in sequential test

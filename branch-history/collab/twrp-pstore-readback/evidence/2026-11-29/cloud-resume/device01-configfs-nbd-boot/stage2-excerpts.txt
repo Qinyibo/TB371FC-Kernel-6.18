@@ -1,0 +1,39 @@
+[    2.699831] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+[   78.449983] TB371FC_ANDROID_IMAGE_OK data
+TB371FC_ANDROID_IMAGE_OK data
+[   79.456961] TB371FC-LINUX618-DIAG: NBD read-only sample OK nbd0 bytes=2685145088
+TB371FC-LINUX618-DIAG: NBD read-only sample OK nbd0 bytes=2685145088
+[   80.463050] TB371FC-LINUX618-DIAG: NBD read-only sample OK nbd1 bytes=522719232
+TB371FC-LINUX618-DIAG: NBD read-only sample OK nbd1 bytes=522719232
+[   80.470375] TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=1
+TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=1
+[   83.557818] init: init second stage started!
+init: init second stage started!
+[   84.408631] init: Service 'apexd-bootstrap' (pid 305) exited with status 0 waiting took 0.650000 seconds
+init: Service 'apexd-bootstrap' (pid 305) exited with status 0 waiting took 0.650000 seconds
+[   91.722998] init: Wait for property 'apexd.status=activated' took 147ms
+init: Wait for property 'apexd.status=activated' took 147ms
+init: ... started service 'zygote' has pid 678
+[   94.261549] init: ... started service 'zygote' has pid 678
+[   94.266095] init: ... started service 'zygote_secondary' has pid 679
+init: ... started service 'zygote_secondary' has pid 679
+[   94.768858] init: ... started service 'surfaceflinger' has pid 754
+init: ... started service 'surfaceflinger' has pid 754
+TB371FC_ANDROID_BOOT_STATUS complete= zygote=running surfaceflinger=running bootanim= adbd=
+[  112.760517] init: Service 'zygote_secondary' (pid 679) exited with status 1
+init: Service 'zygote_secondary' (pid 679) exited with status 1
+[  112.779806] init: Service 'surfaceflinger' (pid 754) exited with status 127
+init: Service 'surfaceflinger' (pid 754) exited with status 127
+[  112.786947] init: ... started service 'zygote_secondary' has pid 810
+init: ... started service 'zygote_secondary' has pid 810
+[  112.790382] init: ... started service 'zygote' has pid 811
+init: ... started service 'zygote' has pid 811
+init: ... started service 'surfaceflinger' has pid 819
+[  112.815957] init: ... started service 'surfaceflinger' has pid 819
+init: Service 'zygote_secondary' (pid 810) exited with status 1
+[  112.983872] init: Service 'zygote_secondary' (pid 810) exited with status 1
+[  113.004914] init: Service 'surfaceflinger' (pid 819) exited with status 127
+init: Service 'surfaceflinger' (pid 819) exited with status 127
+[  113.092108] init: processing action (apexd.status=ready && ro.product.cpu.abilist32=*) from (/system/etc/init/hw/init.boringssl.zygote64_32.rc:5)
+init: processing action (apexd.status=ready && ro.product.cpu.abilist32=*) from (/system/etc/init/hw/init.boringssl.zygote64_32.rc:5)

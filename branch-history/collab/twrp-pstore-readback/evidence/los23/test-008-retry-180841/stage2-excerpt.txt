@@ -1,0 +1,54 @@
+[    1.636699] TB371FC-LINUX618-DIAG: hardware watchdog armed
+[    2.645205] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+[    2.646720] TB371FC_ANDROID_IMAGE_READY system 1334270741
+TB371FC_ANDROID_IMAGE_READY system 1334270741
+[    2.667601] TB371FC_ANDROID_IMAGE_ACCEPT system 1330782948
+TB371FC_ANDROID_IMAGE_ACCEPT system 1330782948
+[  155.746231] /tb371fc-images/system.raw: OK
+[  155.746830] TB371FC_ANDROID_IMAGE_OK system
+[  155.747008] TB371FC_ANDROID_IMAGE_READY vendor 377399475
+TB371FC_ANDROID_IMAGE_OK system
+TB371FC_ANDROID_IMAGE_READY vendor 377399475
+[  155.758403] TB371FC_ANDROID_IMAGE_ACCEPT vendor 376813776
+TB371FC_ANDROID_IMAGE_ACCEPT vendor 376813776
+[  189.194546] /tb371fc-images/vendor.raw: OK
+[  189.195161] TB371FC_ANDROID_IMAGE_OK vendor
+[  189.195331] TB371FC_ANDROID_IMAGE_READY data 9375959
+TB371FC_ANDROID_IMAGE_OK vendor
+TB371FC_ANDROID_IMAGE_READY data 9375959
+[  189.224678] TB371FC_ANDROID_IMAGE_ACCEPT data 9375959
+TB371FC_ANDROID_IMAGE_ACCEPT data 9375959
+[  246.836782] /tb371fc-images/data.raw: OK
+[  246.837291] TB371FC_ANDROID_IMAGE_OK data
+TB371FC_ANDROID_IMAGE_OK data
+[  246.842569] TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=1
+[  246.844589] init: init first stage started!
+TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=1
+init: init first stage started!
+[  246.891386] erofs (device loop1): mounted with root inode @ nid 52.
+[  246.920800] init: Opening SELinux policy
+[  246.921148] init: Compiling SELinux policy
+init: Opening SELinux policy
+init: Compiling SELinux policy
+[  249.222812] init: Loading SELinux policy
+init: Loading SELinux policy
+[  249.246066] audit: type=1400 audit(249.239:2): avc:  denied  { read } for  pid=164 comm="tb371fc-android" path=2F6465762F6B6D7367202864656C6574656429 dev="rootfs" ino=15 scontext=u:r:kernel:s0 tcontext=u:object_r:rootfs:s0 tclass=chr_file permissive=1
+[  249.354299] audit: type=1400 audit(249.347:5): avc:  denied  { read } for  pid=164 comm="tb371fc-android" path=2F6465762F6B6D7367202864656C6574656429 dev="rootfs" ino=15 scontext=u:r:kernel:s0 tcontext=u:object_r:rootfs:s0 tclass=chr_file permissive=0
+[  249.387798] selinux: SELinux: Loaded file context from:
+[  249.401641] init: init second stage started!
+[  249.423878] selinux: SELinux: Loaded file context from:
+[  249.592912] selinux: SELinux: Loaded file context from:
+[  255.182338] init: wait for '/dev/qseecom' timed out and took 5005ms
+[  255.275940] vold: Failed to LOOP_GET_STATUS64 /dev/block/loop2: Permission denied
+[  255.276241] vold: Failed to LOOP_GET_STATUS64 /dev/block/loop0: Permission denied
+[  255.276359] vold: Failed to LOOP_GET_STATUS64 /dev/block/loop1: Permission denied
+[  255.627884] watchdogd: Failed to open /dev/watchdog: Device or resource busy
+[  260.659136] init: Service 'watchdogd-gsi' (pid 375) exited with status 1 oneshot service took 5.066000 seconds in background
+[  260.727363] EXT4-fs (loop2): mounted filesystem [filesystem UUID redacted] r/w with ordered data mode. Quota mode: none.
+[  261.798543] ServiceManagerCppClient: Waited one second for android.security.maintenance (is service started? Number of threads started in the threadpool: 17. Are binder threads started and available?)
+[  262.656663] watchdog0: pretimeout event
+[  265.740219] init: Control message: Could not find 'android.hardware.keymaster@4.0::IKeymasterDevice/default' for ctl.interface_start from pid: 321 (/system/system_ext/bin/hwservicemanager)
+[  265.742018] init: Service 'vendor.boot-hal-1-1' (pid 415) exited with status 1
+[  265.907439] init: Service 'vendor.qseecomd' (pid 414) exited with status 255
+[  278.811190] ServiceManagerCppClient: Waited one second for android.security.maintenance (is service started? Number of threads started in the threadpool: 17. Are binder threads started and available?)

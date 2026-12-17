@@ -1,0 +1,28 @@
+[    0.000000] Kernel command line: console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=10 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=480 androidboot.selinux=permissive androidboot.tb371fc_usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 nohz=off csdlock_debug=1 trace_event=ipi:ipi_raise,ipi:ipi_entry,csd:csd_queue_cpu,csd:csd_function_entry,csd:csd_function_exit trace_buf_size=32K ftrace_dump_on_oops sysctl.kernel.panic_on_rcu_stall=1 irqchip.gicv3_pseudo_nmi=1 maxcpus=1
+[    3.359710] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+[  220.243157] TB371FC_ANDROID_IMAGE_OK system
+TB371FC_ANDROID_IMAGE_OK system
+[  278.036903] TB371FC_ANDROID_IMAGE_OK vendor
+TB371FC_ANDROID_IMAGE_OK vendor
+[  334.791745] TB371FC_ANDROID_IMAGE_OK data
+TB371FC_SYSRQ_W_SCHEDULED delays=10,20,30
+[  336.889986] TB371FC_NATIVE_NCM_OFF CDC ACM re-enumerated
+TB371FC_KMSG 14,597,336889986,-;TB371FC_NATIVE_NCM_OFF CDC ACM re-enumerated
+[  336.895035] TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=1
+TB371FC_KMSG 14,601,336895035,-;TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=1
+[  340.162848] init: init second stage started!
+TB371FC_KMSG 14,667,340162848,-;init: init second stage started!
+[  344.069268] watchdogd: watchdogd started (interval 10, margin 20)!
+TB371FC_KMSG 14,1320,344069268,-;watchdogd: watchdogd started (interval 10, margin 20)!
+TB371FC_SYSRQ_W_REQUEST sequence=1
+TB371FC_SYSRQ_W_WRITE_COMPLETE sequence=1
+[  349.700309] init: Service 'exec 8 (/system/bin/vdc keymaster earlyBootEnded)' (pid 340) exited with status 0 waiting took 0.064000 seconds
+TB371FC_KMSG 14,1428,349700309,-;init: Service 'exec 8 (/system/bin/vdc keymaster earlyBootEnded)' (pid 340) exited with status 0 waiting took 0.064000 seconds
+[  349.895280] apexd: Decompressing/system/apex/com.android.wifi.capex to /data/apex/decompressed/com.android.wifi@360499999.decompressed.apex
+TB371FC_KMSG 14,1519,349895280,-;apexd: Decompressing/system/apex/com.android.wifi.capex to /data/apex/decompressed/com.android.wifi@360499999.decompressed.apex
+[  350.307799] apexd: Decompressing/system/apex/com.android.adservices.capex to /data/apex/decompressed/com.android.adservices@360499999.decompressed.apex
+TB371FC_KMSG 14,1547,350307799,-;apexd: Decompressing/system/apex/com.android.adservices.capex to /data/apex/decompressed/com.android.adservices@360499999.decompressed.apex
+[  350.901297] apexd: Decompressing/system/apex/com.android.permission.capex to /data/apex/decompressed/com.android.permission@360499999.decompressed.apex
+TB371FC_KMSG 14,1549,350901297,-;apexd: Decompressing/system/apex/com.android.permission.capex to /data/apex/decompressed/com.android.permission@360499999.decompressed.apex
+TB371FC_KMSG_HEARTBEAT uptime=351 ring_overruns=0 incomplete_writes=0

@@ -1,0 +1,48 @@
+/hy-tmp/tb371fc-migration/tool-cache/noble-arm64-r108/sysroot/usr/lib/aarch64-linux-gnu/libz.so.1: OK
+/hy-tmp/tb371fc-migration/tool-cache/noble-arm64-r108/sysroot/usr/lib/aarch64-linux-gnu/libgcc_s.so.1: OK
+boot magic: ANDROID!
+kernel_size: 37445648
+kernel load address: 0x00008000
+ramdisk size: 28987228
+ramdisk load address: 0x01000000
+second bootloader size: 0
+second bootloader load address: 0x00000000
+kernel tags load address: 0x00000100
+page size: 4096
+os version: 99.87.36
+os patch level: 2099-12
+boot image header version: 2
+product name:
+command line args: console=ttyMSM0,115200n8 earlycon=msm_geni_serial,0xa90000 androidboot.hardware=qcom androidboot.console=ttyMSM0 androidboot.memcg=1 lpm_levels.sleep_disabled=1 video=vfb:640x400,bpp=32,memsize=3072000 msm_rtb.filter=0x237 service_locator.enable=1 androidboot.usbcontroller=a600000.dwc3 swiotlb=2048 loop.max_part=7 cgroup.memory=nokmem,nosocket reboot=panic_warm buildvariant=user
+additional command line args:
+recovery dtbo size: 4299963
+recovery dtbo offset: 0x0000000003f5d000
+boot header size: 1660
+dtb size: 1609107
+dtb address: 0x0000000001f00000
+stock/dtb: OK
+stock/recovery_dtbo: OK
+Verified ARM64 Image, RAM, TLMM, SPMI, UFS and USB2. Display: tianma. Adreno: False. WLAN: False.
+Image: OK
+board.dtb: OK
+initramfs.cpio.gz: OK
+cmdline: OK
+[
+  {
+    "file": "recovery.img",
+    "file_size": 80109568,
+    "header_version": 2,
+    "page_size": 4096,
+    "os_version": "99.87.36",
+    "sha256": "16776b5cf0f51757b0aa87efa2cc3472426b1bb3d798dd0e2f8846a26741e8e0",
+    "kernel_size": 50894864,
+    "kernel_sha256": "fc5f3832cf4e0f6aa421c3503e036fa7a00be0b05fa0a850a7b977bf66c30569",
+    "ramdisk_size": 23297113,
+    "ramdisk_sha256": "56808b41f4a1b88dd00a881a9fedffba5e445ceec84efa0160c86da25463779a",
+    "dtb_size": 1609179,
+    "dtb_sha256": "a2d8321e85e46cea0feb5007bf780ad00253eb168e07a7325e09c44c12dfdd5f",
+    "recovery_dtbo_size": 4299963,
+    "recovery_dtbo_sha256": "fddb6b6a128341c83679e5154520c0ba73cfd3728399acb8c92108c6d211bdf6"
+  }
+]
+16776b5cf0f51757b0aa87efa2cc3472426b1bb3d798dd0e2f8846a26741e8e0  /hy-tmp/tb371fc-migration/runs/resume-20261129.CJPjIV/device01-ncm-kmsg-w/transfer/tb371fc-android16-firststage.img

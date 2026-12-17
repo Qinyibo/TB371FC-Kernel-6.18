@@ -1,0 +1,22 @@
+date=2026-11-29 Asia/Shanghai
+project_commit=0d4ee1644c88a358a2145eb7a025097c2b113be4
+cloud_workflow=scripts/los23/native/build-test-011.sh --retain-watchdog
+cloud_run=/hy-tmp/tb371fc-migration/runs/resume-20261129.CJPjIV/repack/native-test-012
+verification=cloud recovery and payload manifests match archived test-012; local recovery and extracted payload match
+
+247e7908816b29398fc98b2522a7c935895119d70621e5142e53ee382d86fd34  tb371fc-android16-firststage.img
+df530528180de15f0d5894cb6bfa57cd30ac581830292951c4bcce9cc4505e87  Image
+b4cb3c11f78b6c18068ef756ea8c33571ef7499f161258cd75b9ad69dc6802d1  board.dtb
+575cb6bd9591a214272b029283d68c669f5b774a71aae115c446f469a2d430c8  initramfs.cpio.gz
+c78cbc9e6d0a524cd71c85a780d28d31d40955de2892cdf1fdf1ac8f70b2896d  cmdline
+
+Local extracted payload
+Image: OK
+board.dtb: OK
+initramfs.cpio.gz: OK
+cmdline: OK
+
+Local ADB recovery_a readback
+device01 OPD2413_15.0.1.801(CN01) _a
+104857600
+2fb51812b4625573a6ee654b093731a56720fde5a68fa9552acda6a8bd464fd7  /dev/block/by-name/recovery_a

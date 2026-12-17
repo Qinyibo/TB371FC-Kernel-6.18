@@ -1,0 +1,12 @@
+2026-11-29 Asia/Shanghai
+EROFS 1.8.10 full rebuild with --sdk36-runtime
+Rebuilt file contents, metadata and xattrs verified against staged inputs
+Original vendor_sepolicy.cil verified unchanged
+
+2417d1c7b147c4dd086e5d9a53110470ec48ef96d64f5c2cc2f1ba8757fbdd46  android.hardware.security.keymint-service
+1a1ebb19a27b10738b776bd6a8b785b8cb07db4f3d5021556a8a8cf34ab01809  com.android.hardware.gatekeeper.nonsecure.apex
+4517b06fcf8d9a6523d6b4b2f85a7f6925c35877ef33eb8db3aabd816133491d  vendor.raw
+2267f93b8b3c9d1967f1833d5f71c7312213c43bb291250cf772800763037fb9  readback/lib64/tb371fc-soft-security/libc++.so
+d275b1c9fa2481318f934b4ba7f97dc2db012ea9a20189663e50a77b1fb85448  readback/lib64/tb371fc-soft-security/libcrypto.so
+00000000000a06ec W _ZNSt3__122__libcpp_verbose_abortEPKcz
+000000000010b5d8 T ASN1_TIME_set_posix

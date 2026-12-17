@@ -1,0 +1,103 @@
+[    2.583099] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+[    2.584564] TB371FC_ANDROID_IMAGE_READY system 1334270741
+TB371FC_ANDROID_IMAGE_READY system 1334270741
+[    2.651447] TB371FC_ANDROID_IMAGE_ACCEPT system 1330782948
+TB371FC_ANDROID_IMAGE_ACCEPT system 1330782948
+TB371FC_ANDROID_IMAGE_OK system
+[  149.164582] TB371FC_ANDROID_IMAGE_OK system
+[  149.164788] TB371FC_ANDROID_IMAGE_READY vendor 379963150
+TB371FC_ANDROID_IMAGE_READY vendor 379963150
+[  149.236061] TB371FC_ANDROID_IMAGE_ACCEPT vendor 379367301
+TB371FC_ANDROID_IMAGE_ACCEPT vendor 379367301
+[  181.931760] TB371FC_ANDROID_IMAGE_OK vendor
+[  181.931968] TB371FC_ANDROID_IMAGE_READY data 9375959
+TB371FC_ANDROID_IMAGE_OK vendor
+TB371FC_ANDROID_IMAGE_READY data 9375959
+[  181.946130] TB371FC_ANDROID_IMAGE_ACCEPT data 9375959
+TB371FC_ANDROID_IMAGE_ACCEPT data 9375959
+[  243.117383] TB371FC_ANDROID_IMAGE_OK data
+TB371FC_ANDROID_IMAGE_OK data
+[  243.122630] TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=1
+TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=1
+[  243.123927] watchdog: watchdog0: watchdog did not stop!
+[  243.124092] TB371FC_NATIVE_WATCHDOG_RELEASED
+TB371FC_NATIVE_WATCHDOG_RELEASED
+[  245.555787] audit: type=1400 audit(245.547:2): avc:  denied  { read } for  pid=145 comm="tb371fc-android" path=2F6465762F6B6D7367202864656C6574656429 dev="rootfs" ino=15 scontext=u:r:kernel:s0 tcontext=u:object_r:rootfs:s0 tclass=chr_file permissive=1
+[  245.651853] audit: type=1400 audit(245.643:5): avc:  denied  { read } for  pid=145 comm="tb371fc-android" path=2F6465762F6B6D7367202864656C6574656429 dev="rootfs" ino=15 scontext=u:r:kernel:s0 tcontext=u:object_r:rootfs:s0 tclass=chr_file permissive=0
+[  245.680457] audit: type=1400 audit(245.671:6): avc:  denied  { write } for  pid=1 comm="init" path=2F6465762F747479475330202864656C6574656429 dev="rootfs" ino=40 scontext=u:r:init:s0 tcontext=u:object_r:rootfs:s0 tclass=chr_file permissive=0
+[  245.693293] init: init second stage started!
+[  245.761588] audit: type=1107 audit(245.751:7): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=u:r:init:s0 msg='avc:  denied  { set } for property=ro.adb.secure pid=1 uid=0 gid=0 scontext=u:r:vendor_init:s0 tcontext=u:object_r:build_prop:s0 tclass=property_service permissive=0'
+[  245.762077] audit: type=1107 audit(245.751:8): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=u:r:init:s0 msg='avc:  denied  { set } for property=ro.secure pid=1 uid=0 gid=0 scontext=u:r:vendor_init:s0 tcontext=u:object_r:userdebug_or_eng_prop:s0 tclass=property_service permissive=0'
+[  245.762092] audit: type=1107 audit(245.751:9): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=u:r:init:s0 msg='avc:  denied  { set } for property=ro.debuggable pid=1 uid=0 gid=0 scontext=u:r:vendor_init:s0 tcontext=u:object_r:userdebug_or_eng_prop:s0 tclass=property_service permissive=0'
+[  245.762100] audit: type=1107 audit(245.751:10): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=u:r:init:s0 msg='avc:  denied  { set } for property=service.adb.root pid=1 uid=0 gid=0 scontext=u:r:vendor_init:s0 tcontext=u:object_r:shell_prop:s0 tclass=property_service permissive=0'
+[  245.763563] audit: type=1107 audit(245.751:11): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=u:r:init:s0 msg='avc:  denied  { set } for property=persist.backup.ntpServer pid=1 uid=0 gid=0 scontext=u:r:vendor_init:s0 tcontext=u:object_r:default_prop:s0 tclass=property_service permissive=0'
+[  245.802989] init: Parsing file /system/etc/init/gatekeeperd.rc...
+[  245.823243] init: Parsing file /vendor/etc/init/android.hardware.security.keymint-service.rc...
+[  245.882481] init: starting service 'apexd-bootstrap'...
+[  245.885619] init: ... started service 'apexd-bootstrap' has pid 182
+[  245.885678] init: SVC_EXEC service 'apexd-bootstrap' pid 182 (uid 0 gid 1000+0 context default) started; waiting...
+[  245.923316] apexd: Started. subcommand = --bootstrap
+[  245.924006] apexd-bootstrap: Scanning /odm/apex for pre-installed ApexFiles
+[  245.924077] apexd-bootstrap: /odm/apex does not exist. Skipping
+[  245.924112] apexd-bootstrap: Scanning /vendor/apex for pre-installed ApexFiles
+[  245.924294] apexd-bootstrap: Found pre-installed APEX /vendor/apex/com.android.hardware.gatekeeper.nonsecure.apex
+[  245.924333] apexd-bootstrap: Scanning /product/apex for pre-installed ApexFiles
+[  245.924396] apexd-bootstrap: /product/apex does not exist. Skipping
+[  245.924432] apexd-bootstrap: Scanning /system_ext/apex for pre-installed ApexFiles
+[  245.924841] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.vndk.v33.apex
+[  245.924879] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.compos.apex
+[  245.924896] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.vndk.v34.apex
+[  245.924911] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.vndk.v28.apex
+[  245.924924] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.vndk.v30.apex
+[  245.924937] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.vndk.v32.apex
+[  245.924949] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.vndk.v29.apex
+[  245.924962] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.vndk.v31.apex
+[  245.925009] apexd-bootstrap: Scanning /system/apex for pre-installed ApexFiles
+[  245.925551] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.runtime.apex
+[  245.925574] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.virt.apex
+[  245.925589] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.apex.cts.shim.apex
+[  245.925602] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.adbd.capex
+[  245.925614] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.mediaprovider.capex
+[  245.925627] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.adservices.capex
+[  245.925640] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.media.swcodec.capex
+[  245.925652] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.media.capex
+[  245.925666] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.os.statsd.apex
+[  245.925679] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.wifi.capex
+[  245.925692] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.bt.apex
+[  245.925704] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.scheduling.capex
+[  245.925716] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.tethering.capex
+[  245.925729] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.appsearch.capex
+[  245.925741] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.extservices.capex
+[  245.925753] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.uwb.capex
+[  245.925765] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.i18n.apex
+[  245.925777] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.conscrypt.capex
+[  245.925790] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.crashrecovery.capex
+[  245.925802] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.ondevicepersonalization.capex
+[  245.925815] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.resolv.capex
+[  245.925827] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.permission.capex
+[  245.925840] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.healthfitness.apex
+[  245.925852] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.nfcservices.capex
+[  245.925903] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.neuralnetworks.capex
+[  245.925918] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.uprobestats.capex
+[  245.925931] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.profiling.capex
+[  245.925944] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.sdkext.apex
+[  245.925956] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.rkpd.apex
+[  245.925968] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.ipsec.capex
+[  245.925980] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.art.capex
+[  245.925993] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.devicelock.apex
+[  245.926005] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.cellbroadcast.capex
+[  245.926018] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.configinfrastructure.capex
+[  245.926031] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.tzdata.apex
+[  245.939421] apexd-bootstrap: Found bootstrap APEX /system/apex/com.android.tzdata.apex
+[  245.939500] apexd-bootstrap: Found bootstrap APEX /system/apex/com.android.i18n.apex
+[  245.939519] apexd-bootstrap: Found bootstrap APEX /system/apex/com.android.runtime.apex
+[  245.939533] apexd-bootstrap: Found bootstrap APEX /system/system_ext/apex/com.android.vndk.v30.apex
+[  245.939546] apexd-bootstrap: Found bootstrap APEX /system/apex/com.android.virt.apex
+[  245.939560] apexd-bootstrap: Found bootstrap APEX /vendor/apex/com.android.hardware.gatekeeper.nonsecure.apex
+[  245.939582] apexd-bootstrap: Need to pre-allocate 50 loop devices
+[  246.019480] apexd-bootstrap: wait for '/dev/loop-control' took 79ms
+[  246.019582] apexd-bootstrap: Loop device 0 already in use
+[  246.019609] apexd-bootstrap: Loop device 1 already in use
+[  246.019632] apexd-bootstrap: Loop device 2 already in use
+[  246.059142] apexd-bootstrap: Found 5 idle loopback devices that were pre-allocated by kernel. Allocated 45 more.

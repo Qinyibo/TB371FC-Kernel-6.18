@@ -1,0 +1,66 @@
+[    2.683179] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+[    2.708374] TB371FC_NATIVE_WATCHDOG_TRACE path=/sys/kernel/tracing/instances/tb371fc-ncm
+[   50.508819] TB371FC_NATIVE_CHUNK_READY vendor 00045 8388608 1 2c70163c59bf6b04bbaf3f18438812ea52f9211bbe35617b432140e3f73d5446
+[   51.479905] TB371FC_NATIVE_CHUNK_COMMITTED vendor 00045 bytes=385875968
+[   51.481010] TB371FC_NATIVE_CHUNK_READY vendor 00046 2412311 1 e16f02b739baf669014990dc693ddd8f87c1b56ec7a847c96b6a9f83e92d597b
+[   51.855298] TB371FC_NATIVE_CHUNK_COMMITTED vendor 00046 bytes=388288279
+[   61.168648] TB371FC_ANDROID_IMAGE_OK vendor
+[   79.156132] TB371FC_NATIVE_CHUNK_READY data 00017 8388608 1 9db4048ccf78c707cd228b6508d538d0b342f56ceba615cf679ce1d95de507ab
+[   81.614572] TB371FC_NATIVE_CHUNK_COMMITTED data 00017 bytes=150994944
+[   81.615452] TB371FC_NATIVE_CHUNK_READY data 00018 7016878 1 d7b00def42343fb729be65a46b3f1f32117362748f8165919c94316f7b9d0fd3
+[   96.619911] TB371FC_NATIVE_CHUNK_COMMITTED data 00018 bytes=158011822
+[  134.553873] TB371FC_ANDROID_IMAGE_OK data
+[  134.554076] TB371FC-LINUX618-DIAG: refreshing USB NCM before the last image
+[  138.647594] TB371FC_NATIVE_NCM_REBOUND
+[  138.650943] TB371FC_NATIVE_NCM_OBSERVE image=system rx=565979965 errors=0 dropped=0 MemAvailable:5713852kB Dirty:0kB Shmem:845312kB watchdog=inactive timeout=30
+[  138.652449] TB371FC_NATIVE_WATCHDOG_PING        watchdogd-76      [005] .....   135.223684: watchdog_ping: watchdog0 err=0
+[  143.657123] TB371FC_NATIVE_NCM_OBSERVE image=system rx=609443227 errors=0 dropped=0 MemAvailable:5616900kB Dirty:0kB Shmem:898808kB watchdog=inactive timeout=30
+[  148.662544] TB371FC_NATIVE_NCM_OBSERVE image=system rx=661594197 errors=0 dropped=0 MemAvailable:5513112kB Dirty:0kB Shmem:968244kB watchdog=inactive timeout=30
+[  153.668288] TB371FC_NATIVE_NCM_OBSERVE image=system rx=713736827 errors=0 dropped=0 MemAvailable:5422196kB Dirty:0kB Shmem:1035252kB watchdog=inactive timeout=30
+[  153.669809] TB371FC_NATIVE_WATCHDOG_PING        watchdogd-76      [005] .....   150.223705: watchdog_ping: watchdog0 err=0
+[  158.673805] TB371FC_NATIVE_NCM_OBSERVE image=system rx=765880211 errors=0 dropped=0 MemAvailable:5319028kB Dirty:0kB Shmem:1103724kB watchdog=inactive timeout=30
+[  163.679256] TB371FC_NATIVE_NCM_OBSERVE image=system rx=809333531 errors=0 dropped=0 MemAvailable:5271100kB Dirty:0kB Shmem:1184924kB watchdog=inactive timeout=30
+[  168.685336] TB371FC_NATIVE_NCM_OBSERVE image=system rx=852783851 errors=0 dropped=0 MemAvailable:5197684kB Dirty:0kB Shmem:1270380kB watchdog=inactive timeout=30
+[  168.686822] TB371FC_NATIVE_WATCHDOG_PING        watchdogd-76      [005] .....   165.223724: watchdog_ping: watchdog0 err=0
+[  173.691151] TB371FC_NATIVE_NCM_OBSERVE image=system rx=888750223 errors=0 dropped=0 tcp_state=01 tcp_queue=00000000:00000000 MemAvailable:5135764kB Dirty:0kB Shmem:1334584kB watchdog=inactive timeout=30
+[  178.697104] TB371FC_NATIVE_NCM_OBSERVE image=system rx=930997427 errors=0 dropped=0 MemAvailable:5028340kB Dirty:0kB Shmem:1403592kB watchdog=inactive timeout=30
+[  183.703080] TB371FC_NATIVE_NCM_OBSERVE image=system rx=974451493 errors=0 dropped=0 MemAvailable:4976104kB Dirty:0kB Shmem:1478688kB watchdog=inactive timeout=30
+[  183.704614] TB371FC_NATIVE_WATCHDOG_PING        watchdogd-76      [005] .....   180.223745: watchdog_ping: watchdog0 err=0
+[  188.708497] TB371FC_NATIVE_NCM_OBSERVE image=system rx=1017903365 errors=0 dropped=0 MemAvailable:4899644kB Dirty:0kB Shmem:1558948kB watchdog=inactive timeout=30
+[  193.714135] TB371FC_NATIVE_NCM_OBSERVE image=system rx=1052668121 errors=0 dropped=0 MemAvailable:4850740kB Dirty:0kB Shmem:1638596kB watchdog=inactive timeout=30
+[  198.719396] TB371FC_NATIVE_NCM_OBSERVE image=system rx=1087431084 errors=0 dropped=0 MemAvailable:4770624kB Dirty:0kB Shmem:1724360kB watchdog=inactive timeout=30
+[  198.721078] TB371FC_NATIVE_WATCHDOG_PING        watchdogd-76      [005] .....   195.223761: watchdog_ping: watchdog0 err=0
+[  203.725127] TB371FC_NATIVE_NCM_OBSERVE image=system rx=1130881404 errors=0 dropped=0 MemAvailable:4662048kB Dirty:0kB Shmem:1814960kB watchdog=inactive timeout=30
+[  208.730431] TB371FC_NATIVE_NCM_OBSERVE image=system rx=1174331724 errors=0 dropped=0 MemAvailable:4530892kB Dirty:0kB Shmem:1907560kB watchdog=inactive timeout=30
+[  213.736070] TB371FC_NATIVE_NCM_OBSERVE image=system rx=1209094635 errors=0 dropped=0 MemAvailable:4435424kB Dirty:0kB Shmem:1997384kB watchdog=inactive timeout=30
+[  213.737647] TB371FC_NATIVE_WATCHDOG_PING        watchdogd-76      [005] .....   210.223782: watchdog_ping: watchdog0 err=0
+[  218.743779] TB371FC_NATIVE_NCM_OBSERVE image=system rx=1254697571 errors=0 dropped=0 tcp_state=01 tcp_queue=00000000:00000000 MemAvailable:4385476kB Dirty:0kB Shmem:2067004kB watchdog=inactive timeout=30
+[  223.749627] TB371FC_NATIVE_NCM_OBSERVE image=system rx=1295999430 errors=0 dropped=0 MemAvailable:4298080kB Dirty:0kB Shmem:2153592kB watchdog=inactive timeout=30
+[  228.755146] TB371FC_NATIVE_NCM_OBSERVE image=system rx=1339449750 errors=0 dropped=0 MemAvailable:4221756kB Dirty:0kB Shmem:2235484kB watchdog=inactive timeout=30
+[  228.756736] TB371FC_NATIVE_WATCHDOG_PING        watchdogd-76      [005] .....   225.223805: watchdog_ping: watchdog0 err=0
+[  233.760755] TB371FC_NATIVE_NCM_OBSERVE image=system rx=1382900070 errors=0 dropped=0 MemAvailable:4128832kB Dirty:0kB Shmem:2311784kB watchdog=inactive timeout=30
+[  238.766296] TB371FC_NATIVE_NCM_OBSERVE image=system rx=1426352054 errors=0 dropped=0 MemAvailable:4033912kB Dirty:0kB Shmem:2383580kB watchdog=inactive timeout=30
+[  243.772067] TB371FC_NATIVE_NCM_OBSERVE image=system rx=1484408554 errors=0 dropped=0 tcp_state=01 tcp_queue=00000000:00000000 MemAvailable:3988220kB Dirty:0kB Shmem:2445348kB watchdog=inactive timeout=30
+[  243.773591] TB371FC_NATIVE_WATCHDOG_PING        watchdogd-76      [005] .....   240.223829: watchdog_ping: watchdog0 err=0
+[  248.777705] TB371FC_NATIVE_NCM_OBSERVE image=system rx=1527629374 errors=0 dropped=0 tcp_state=01 tcp_queue=00000000:00000000 MemAvailable:3884756kB Dirty:0kB Shmem:2538800kB watchdog=inactive timeout=30
+[  253.783215] TB371FC_NATIVE_NCM_OBSERVE image=system rx=1565406233 errors=0 dropped=0 MemAvailable:3753976kB Dirty:0kB Shmem:2650252kB watchdog=inactive timeout=30
+[  258.788866] TB371FC_NATIVE_NCM_OBSERVE image=system rx=1608858053 errors=0 dropped=0 MemAvailable:3640804kB Dirty:0kB Shmem:2748720kB watchdog=inactive timeout=30
+[  258.790471] TB371FC_NATIVE_WATCHDOG_PING        watchdogd-76      [005] .....   255.223848: watchdog_ping: watchdog0 err=0
+[  263.794516] TB371FC_NATIVE_NCM_OBSERVE image=system rx=1649146671 errors=0 dropped=0 tcp_state=01 tcp_queue=00000000:00000000 MemAvailable:3539568kB Dirty:0kB Shmem:2846040kB watchdog=inactive timeout=30
+[  268.800344] TB371FC_NATIVE_NCM_OBSERVE image=system rx=1687072375 errors=0 dropped=0 MemAvailable:3464696kB Dirty:0kB Shmem:2934912kB watchdog=inactive timeout=30
+[  273.806000] TB371FC_NATIVE_NCM_OBSERVE image=system rx=1730525714 errors=0 dropped=0 MemAvailable:3422344kB Dirty:0kB Shmem:3034200kB watchdog=inactive timeout=30
+[  273.807758] TB371FC_NATIVE_WATCHDOG_PING        watchdogd-76      [005] .....   270.223865: watchdog_ping: watchdog0 err=0
+[  278.811434] TB371FC_NATIVE_NCM_OBSERVE image=system rx=1782672098 errors=0 dropped=0 MemAvailable:3348432kB Dirty:0kB Shmem:3108224kB watchdog=inactive timeout=30
+[  283.278660] TB371FC_NATIVE_CHUNK_COMMITTED system 00142 bytes=1199570944
+[  283.279663] TB371FC_NATIVE_CHUNK_READY system 00143 8388608 1 3f9910e45a86589055dc160552204fd26c06654e45222c8df94ebbb29a057d6a
+[  283.816618] TB371FC_NATIVE_NCM_OBSERVE image=system rx=1817435321 errors=0 dropped=0 MemAvailable:3255332kB Dirty:0kB Shmem:3191292kB watchdog=inactive timeout=30
+[  284.592187] TB371FC_NATIVE_CHUNK_COMMITTED system 00143 bytes=1207959552
+[  284.593149] TB371FC_NATIVE_CHUNK_READY system 00144 8388608 1 016d25f7a14d12c01710a581fd00df6930dd7546e207fb06173a86c976a7fbde
+[  288.822251] TB371FC_NATIVE_NCM_OBSERVE image=system rx=1826125385 errors=0 dropped=0 MemAvailable:3243696kB Dirty:0kB Shmem:3213856kB watchdog=inactive timeout=30
+[  288.823604] TB371FC_NATIVE_WATCHDOG_PING        watchdogd-76      [005] .....   285.223886: watchdog_ping: watchdog0 err=0
+[  293.827318] TB371FC_NATIVE_NCM_OBSERVE image=system rx=1826125385 errors=0 dropped=0 MemAvailable:3258784kB Dirty:0kB Shmem:3213856kB watchdog=inactive timeout=30
+[  293.828595] TB371FC_NATIVE_NCM_STALL image=system rx=1826125385
+[  293.828657] sysrq: Show Blocked State
+[  298.832294] TB371FC_NATIVE_NCM_OBSERVE image=system rx=1826125385 errors=0 dropped=0 MemAvailable:3274360kB Dirty:0kB Shmem:3213856kB watchdog=inactive timeout=30
+[  303.837055] TB371FC_NATIVE_NCM_OBSERVE image=system rx=1826125385 errors=0 dropped=0 MemAvailable:3276748kB Dirty:0kB Shmem:3213856kB watchdog=inactive timeout=30
+[  303.838307] TB371FC_NATIVE_WATCHDOG_PING        watchdogd-76      [005] .....   300.223902: watchdog_ping: watchdog0 err=0

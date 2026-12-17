@@ -1,0 +1,5 @@
+rm /system/etc/selinux/plat_service_contexts
+write plat-service-018 /system/etc/selinux/plat_service_contexts
+ea_set /system/etc/selinux/plat_service_contexts security.selinux -f system-label
+write mapper.ranchu.so /system/lib64/hw/mapper.ranchu.so
+ea_set /system/lib64/hw/mapper.ranchu.so security.selinux -f mapper-label

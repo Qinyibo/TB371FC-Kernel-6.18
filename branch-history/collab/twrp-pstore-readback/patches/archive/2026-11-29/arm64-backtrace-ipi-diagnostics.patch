@@ -1,0 +1,25 @@
+diff --git a/arch/arm64/kernel/smp.c b/arch/arm64/kernel/smp.c
+--- a/arch/arm64/kernel/smp.c
++++ b/arch/arm64/kernel/smp.c
+@@ -993,12 +993,19 @@ static void do_handle_IPI(int ipinr)
+ 		break;
+ #endif
+ 
+-	case IPI_CPU_BACKTRACE:
++	case IPI_CPU_BACKTRACE: {
++		struct pt_regs *regs = get_irq_regs();
++		bool handled;
++
+ 		/*
+ 		 * NOTE: in some cases this _won't_ be NMI context. See the
+ 		 * comment in arch_trigger_cpumask_backtrace().
+ 		 */
+-		nmi_cpu_backtrace(get_irq_regs());
++		pr_info("TB371FC_BACKTRACE_IPI enter cpu=%u nmi=%d pc=%pS\n",
++			cpu, !!in_nmi(), regs ? (void *)instruction_pointer(regs) : NULL);
++		handled = nmi_cpu_backtrace(regs);
++		pr_info("TB371FC_BACKTRACE_IPI exit cpu=%u handled=%d\n", cpu, handled);
+ 		break;
++	}
+ 
+ 	case IPI_KGDB_ROUNDUP:

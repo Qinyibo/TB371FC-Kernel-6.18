@@ -1,0 +1,54 @@
+[Initial packaging]
+sha256sum: android-image.sha256: No such file or directory
+[CSD Image]
+  AS      .tmp_vmlinux1.kallsyms.o
+  LD      .tmp_vmlinux2
+  NM      .tmp_vmlinux2.syms
+  KSYMS   .tmp_vmlinux2.kallsyms.S
+  AS      .tmp_vmlinux2.kallsyms.o
+  LD      vmlinux.unstripped
+  NM      System.map
+  SORTTAB vmlinux.unstripped
+  OBJCOPY vmlinux
+  GEN     modules.builtin.modinfo
+  GEN     modules.builtin
+  OBJCOPY arch/arm64/boot/Image
+make[1]: Leaving directory '/hy-tmp/tb371fc-migration/runs/resume-20261129.CJPjIV/csd/out'
+make: Leaving directory '/hy-tmp/tb371fc-migration/runs/resume-20261129.CJPjIV/csd/source'
+ffff80008244be88 r __param_arm_at_probe
+ffff800082477c14 t csdlock_debug
+8e3ebb72afa2144ea42f6db18ef5cdbd562c7e01cc4de533fb4811a38ed37dae  .config
+20311fd3521ed39e4eaf3a505801590a9fcafc9b76726c47722f05b7efc3e2ab  arch/arm64/boot/Image
+[Recovery packaging and independent unpack]
+additional command line args:
+recovery dtbo size: 4299963
+recovery dtbo offset: 0x0000000003f5d000
+boot header size: 1660
+dtb size: 1609107
+dtb address: 0x0000000001f00000
+stock/dtb: OK
+stock/recovery_dtbo: OK
+Verified ARM64 Image, RAM, TLMM, SPMI, UFS and USB2. Display: tianma. Adreno: False. WLAN: False.
+Image: OK
+board.dtb: OK
+initramfs.cpio.gz: OK
+cmdline: OK
+[
+  {
+    "file": "recovery.img",
+    "file_size": 80105472,
+    "header_version": 2,
+    "page_size": 4096,
+    "os_version": "99.87.36",
+    "sha256": "a94f7780ae2e2a4a6f9fdeb27f6d000126590aa99fd8762bcaf3d36540b7e06a",
+    "kernel_size": 50894864,
+    "kernel_sha256": "fc5f3832cf4e0f6aa421c3503e036fa7a00be0b05fa0a850a7b977bf66c30569",
+    "ramdisk_size": 23293949,
+    "ramdisk_sha256": "12af9c1e53bbac58ac527eb264077c5e2c5b56ac507ac7a59be40ce69378fa42",
+    "dtb_size": 1609179,
+    "dtb_sha256": "a2d8321e85e46cea0feb5007bf780ad00253eb168e07a7325e09c44c12dfdd5f",
+    "recovery_dtbo_size": 4299963,
+    "recovery_dtbo_sha256": "fddb6b6a128341c83679e5154520c0ba73cfd3728399acb8c92108c6d211bdf6"
+  }
+]
+a94f7780ae2e2a4a6f9fdeb27f6d000126590aa99fd8762bcaf3d36540b7e06a  /hy-tmp/tb371fc-migration/runs/resume-20261129.CJPjIV/device01-ipi/transfer/tb371fc-android16-firststage.img

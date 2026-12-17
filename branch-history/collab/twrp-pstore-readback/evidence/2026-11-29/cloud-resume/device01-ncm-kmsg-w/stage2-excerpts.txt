@@ -1,0 +1,24 @@
+Linux 6.18 stage2-cdc.log line numbers from device01-ncm-kmsg-w-133541.
+The full kmsg relay continues with zero ring overruns and incomplete writes.
+124: [  345.369653] TB371FC_ANDROID_IMAGE_OK data
+125: TB371FC_ANDROID_IMAGE_OK data
+131: [  347.477918] TB371FC_NATIVE_NCM_OFF CDC ACM re-enumerated
+132: TB371FC_KMSG 14,621,347477918,-;TB371FC_NATIVE_NCM_OFF CDC ACM re-enumerated
+138: [  347.482284] TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=1
+141: TB371FC_KMSG 14,625,347482284,-;TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=1
+940: [  350.166386] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.wifi.capex
+992: TB371FC_KMSG 14,1037,350166386,-;apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.wifi.capex
+2031: TB371FC_KMSG_HEARTBEAT uptime=377 ring_overruns=0 incomplete_writes=0
+2032: TB371FC_KMSG 3,1556,377404068,-;rcu: INFO: rcu_preempt detected stalls on CPUs/tasks:
+2033: TB371FC_KMSG 3,1557,377404084,-;rcu: \x093-...0: (0 ticks this GP) idle=eab4/1/0x4000000000000000 softirq=1537/1546 fqs=2073
+2034: TB371FC_KMSG 3,1558,377404096,-;rcu: \x09(detected by 0, t=5252 jiffies, g=1345, q=13593 ncpus=8)
+2035: TB371FC_KMSG 6,1559,377404105,-;Sending NMI from CPU 0 to CPUs 3:
+2036: TB371FC_KMSG_HEARTBEAT uptime=378 ring_overruns=0 incomplete_writes=0
+2037: TB371FC_KMSG_HEARTBEAT uptime=379 ring_overruns=0 incomplete_writes=0
+2038: TB371FC_KMSG_HEARTBEAT uptime=380 ring_overruns=0 incomplete_writes=0
+2039: TB371FC_KMSG_HEARTBEAT uptime=381 ring_overruns=0 incomplete_writes=0
+2040: TB371FC_KMSG 14,1560,381372290,-;init: starting service 'vendor.boot-hal-1-1'...
+2042: TB371FC_KMSG 14,1562,381396951,-;init: Service 'vendor.boot-hal-1-1' (pid 424) exited with status 1
+2045: TB371FC_KMSG_HEARTBEAT uptime=382 ring_overruns=0 incomplete_writes=0
+2046: TB371FC_KMSG_HEARTBEAT uptime=383 ring_overruns=0 incomplete_writes=0
+2047: TB371FC_KMSG_HEARTBEAT uptime=384 ring_overruns=0 incomplete_writes=0

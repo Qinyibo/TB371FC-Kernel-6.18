@@ -1,0 +1,7 @@
+(type tb371fc_graphics_lib)
+(typeattributeset file_type (tb371fc_graphics_lib))
+(typeattributeset system_file_type (tb371fc_graphics_lib))
+(allow hal_graphics_composer_default tb371fc_graphics_lib (file (getattr open read map execute)))
+(allow hal_graphics_allocator_default tb371fc_graphics_lib (file (getattr open read map execute)))
+(typeattributeset hal_graphics_composer_server (hal_graphics_composer_default))
+(typeattributeset hal_graphics_allocator_server (hal_graphics_allocator_default))

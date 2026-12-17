@@ -1,0 +1,86 @@
+{
+  "dtb_sha256": "4377a92d28e41f6cafb649041c4150089899282d7264cd3356444a3e470a6fd9",
+  "ranges_end_exclusive": [
+    [
+      "0x80600000",
+      "0x80700000"
+    ],
+    [
+      "0x80894000",
+      "0x80900000"
+    ],
+    [
+      "0x85e00000",
+      "0x86200000"
+    ],
+    [
+      "0x8681c000",
+      "0x86900000"
+    ],
+    [
+      "0x90500000",
+      "0x9c000000"
+    ],
+    [
+      "0x9e400000",
+      "0xa2800000"
+    ],
+    [
+      "0xa2e00000",
+      "0xae258000"
+    ],
+    [
+      "0xae346000",
+      "0xae459000"
+    ],
+    [
+      "0xaffff000",
+      "0xb0000000"
+    ],
+    [
+      "0xb0080000",
+      "0xbbaff000"
+    ],
+    [
+      "0xc0000000",
+      "0xea000000"
+    ],
+    [
+      "0xffc20000",
+      "0x1f8c00000"
+    ],
+    [
+      "0x1f9a00000",
+      "0x1f9bf0000"
+    ],
+    [
+      "0x1ffa00000",
+      "0x1ffa26000"
+    ],
+    [
+      "0x1ffbef000",
+      "0x1ffbf1000"
+    ],
+    [
+      "0x200000000",
+      "0x220000000"
+    ],
+    [
+      "0x220000000",
+      "0x240000000"
+    ],
+    [
+      "0x240000000",
+      "0x260000000"
+    ]
+  ],
+  "usable_bytes": 7154642944,
+  "tlmm_profile": "narrow",
+  "unattended": true,
+  "pon_bootloader": true,
+  "memory_source": "runtime_fdt_and_iomem",
+  "runtime_dtb_sha256": "c181c68f016ddf0d584b9833d0ef0a3eca301a1b08d67eab742bf39b9aec80f8",
+  "iomem_sha256": "d168024081bfdcd4d2cb73f46600d7ea9de6db977237d2d949dd5a71cad7e0eb",
+  "kexec_mem_min": "0xa4000000",
+  "kexec_mem_max_inclusive": "0xae1fffff"
+}

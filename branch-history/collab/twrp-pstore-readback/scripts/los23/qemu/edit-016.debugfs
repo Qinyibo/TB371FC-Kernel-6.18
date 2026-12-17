@@ -1,0 +1,16 @@
+write sdk36-reference/composer-files/android.hardware.graphics.composer@2.1-resources.so /system/lib64/android.hardware.graphics.composer@2.1-resources.so
+ea_set /system/lib64/android.hardware.graphics.composer@2.1-resources.so security.selinux -f system-label
+write sdk36-reference/composer-files/android.hardware.graphics.composer@2.2-resources.so /system/lib64/android.hardware.graphics.composer@2.2-resources.so
+ea_set /system/lib64/android.hardware.graphics.composer@2.2-resources.so security.selinux -f system-label
+write sdk36-reference/composer-files/libGLESv1_enc.so /system/lib64/libGLESv1_enc.so
+ea_set /system/lib64/libGLESv1_enc.so security.selinux -f system-label
+write sdk36-reference/composer-files/libGLESv2_enc.so /system/lib64/libGLESv2_enc.so
+ea_set /system/lib64/libGLESv2_enc.so security.selinux -f system-label
+write sdk36-reference/composer-files/libOpenglCodecCommon.so /system/lib64/libOpenglCodecCommon.so
+ea_set /system/lib64/libOpenglCodecCommon.so security.selinux -f system-label
+write sdk36-reference/composer-files/libOpenglSystemCommon.so /system/lib64/libOpenglSystemCommon.so
+ea_set /system/lib64/libOpenglSystemCommon.so security.selinux -f system-label
+write sdk36-reference/composer-files/lib_renderControl_enc.so /system/lib64/lib_renderControl_enc.so
+ea_set /system/lib64/lib_renderControl_enc.so security.selinux -f system-label
+write sdk36-reference/composer-files/libqemupipe.ranchu.so /system/lib64/libqemupipe.ranchu.so
+ea_set /system/lib64/libqemupipe.ranchu.so security.selinux -f system-label

@@ -1,0 +1,5 @@
+--- ncm-detach/init
++++ ncm-kmsg/init
+@@ -172 +172 @@
+-/bin/tb371fc-android-guard relay &
++/bin/tb371fc-android-guard relay-kmsg &

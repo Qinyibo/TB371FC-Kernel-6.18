@@ -1,0 +1,3 @@
+rm /system/etc/init/init.tb371fc-qemu.rc
+write init.015.rc /system/etc/init/init.tb371fc-qemu.rc
+ea_set /system/etc/init/init.tb371fc-qemu.rc security.selinux -f system-label

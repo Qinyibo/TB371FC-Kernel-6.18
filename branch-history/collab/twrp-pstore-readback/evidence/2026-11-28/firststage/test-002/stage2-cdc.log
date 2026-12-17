@@ -1,0 +1,14 @@
+TB371FC_ANDROID_NATIVE_BOOT 6.18.64-tb371fc-android16-firststage+
+TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97\x0aTB371FC_ANDROID_LOOP_RO device=loop0
+TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=1
+init: init first stage started!
+init: Unable to open /lib/modules, skipping module loading.
+init: [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+init: [libfstab] ReadFstabFromDt(): failed to read fstab from dt
+init: Failed to read vbmeta partitions.
+init: DSU not detected, proceeding with normal boot
+init: [libfs_mgr] superblock s_max_mnt_count:65535,/dev/block/loop0
+EXT4-fs (loop0): mounted filesystem fc371fc0-0016-4000-8000-000000000001 ro without journal. Quota mode: none.
+init: [libfs_mgr] __mount(source=/dev/block/loop0,target=/system,type=ext4)=0: Success
+init: Switching root to '/system'
+init: Unable to move mount at '/tb371fc-mounts/proc' to '/system/tb371fc-mounts/proc': No such file or directory

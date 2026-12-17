@@ -1,0 +1,68 @@
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=512 to nr_cpu_ids=8.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    2.709270] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+[  219.970753] TB371FC_ANDROID_IMAGE_OK system
+TB371FC_ANDROID_IMAGE_OK system
+[  278.437212] TB371FC_ANDROID_IMAGE_OK vendor
+TB371FC_ANDROID_IMAGE_OK vendor
+[  339.820732] TB371FC_ANDROID_IMAGE_OK data
+TB371FC_ANDROID_IMAGE_OK data
+TB371FC_SYSRQ_W_SCHEDULED delays=10,20,30
+[  341.936054] TB371FC_NATIVE_NCM_OFF CDC ACM re-enumerated
+TB371FC_KMSG 14,623,341936054,-;TB371FC_NATIVE_NCM_OFF CDC ACM re-enumerated
+[  341.941050] TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=1
+TB371FC_KMSG 14,627,341941050,-;TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=1
+[  344.531148] init: init second stage started!
+TB371FC_KMSG 14,693,344531148,-;init: init second stage started!
+TB371FC_SYSRQ_W_REQUEST sequence=1
+TB371FC_SYSRQ_W_WRITE_COMPLETE sequence=1
+[  350.014341] sysrq: Show Blocked State
+TB371FC_KMSG 6,1360,350014341,-;sysrq: Show Blocked State
+TB371FC_SYSRQ_W_REQUEST sequence=2
+TB371FC_SYSRQ_W_WRITE_COMPLETE sequence=2
+[  360.199600] sysrq: Show Blocked State
+[  360.199619] task:init            state:D stack:0     pid:1     tgid:1     ppid:0      task_flags:0x400100 flags:0x04000000
+[  360.199733]  synchronize_rcu_normal+0xe0/0x204
+[  360.199747]  synchronize_rcu+0x50/0x1dc
+[  360.199757]  rcu_sync_enter+0xc8/0x190
+[  360.199768]  percpu_down_write+0x28/0x1f0
+[  360.199778]  cgroup_procs_write_start+0x170/0x258
+[  360.199794]  __cgroup_procs_write+0x64/0x168
+[  360.199808]  cgroup_procs_write+0x1c/0x34
+TB371FC_KMSG 6,1441,360199600,-;sysrq: Show Blocked State
+TB371FC_KMSG 6,1442,360199619,-;task:init            state:D stack:0     pid:1     tgid:1     ppid:0      task_flags:0x400100 flags:0x04000000
+TB371FC_KMSG 6,1450,360199733,-; synchronize_rcu_normal+0xe0/0x204
+TB371FC_KMSG 6,1451,360199747,-; synchronize_rcu+0x50/0x1dc
+TB371FC_KMSG 6,1452,360199757,-; rcu_sync_enter+0xc8/0x190
+TB371FC_KMSG 6,1453,360199768,-; percpu_down_write+0x28/0x1f0
+TB371FC_KMSG 6,1454,360199778,-; cgroup_procs_write_start+0x170/0x258
+TB371FC_KMSG 6,1455,360199794,-; __cgroup_procs_write+0x64/0x168
+TB371FC_KMSG 6,1456,360199808,-; cgroup_procs_write+0x1c/0x34
+TB371FC_SYSRQ_W_REQUEST sequence=3
+TB371FC_SYSRQ_W_WRITE_COMPLETE sequence=3
+[  370.012774] sysrq: Show Blocked State
+[  370.012791] task:init            state:D stack:0     pid:1     tgid:1     ppid:0      task_flags:0x400100 flags:0x04000000
+[  370.012881]  synchronize_rcu_normal+0xe0/0x204
+[  370.012892]  synchronize_rcu+0x50/0x1dc
+[  370.012901]  rcu_sync_enter+0xc8/0x190
+[  370.012910]  percpu_down_write+0x28/0x1f0
+[  370.012919]  cgroup_procs_write_start+0x170/0x258
+[  370.012931]  __cgroup_procs_write+0x64/0x168
+[  370.012941]  cgroup_procs_write+0x1c/0x34
+TB371FC_KMSG 6,1468,370012774,-;sysrq: Show Blocked State
+TB371FC_KMSG 6,1469,370012791,-;task:init            state:D stack:0     pid:1     tgid:1     ppid:0      task_flags:0x400100 flags:0x04000000
+TB371FC_KMSG 6,1477,370012881,-; synchronize_rcu_normal+0xe0/0x204
+TB371FC_KMSG 6,1478,370012892,-; synchronize_rcu+0x50/0x1dc
+TB371FC_KMSG 6,1479,370012901,-; rcu_sync_enter+0xc8/0x190
+TB371FC_KMSG 6,1480,370012910,-; percpu_down_write+0x28/0x1f0
+TB371FC_KMSG 6,1481,370012919,-; cgroup_procs_write_start+0x170/0x258
+TB371FC_KMSG 6,1482,370012931,-; __cgroup_procs_write+0x64/0x168
+TB371FC_KMSG 6,1483,370012941,-; cgroup_procs_write+0x1c/0x34
+TB371FC_KMSG 3,1495,372089794,-;rcu: INFO: rcu_preempt detected stalls on CPUs/tasks:
+TB371FC_KMSG 3,1496,372089813,-;rcu: \x096-...0: (1 GPs behind) idle=c68c/1/0x4000000000000000 softirq=1896/1902 fqs=2227
+TB371FC_KMSG 3,1497,372089828,-;rcu: \x09(detected by 3, t=5252 jiffies, g=2061, q=2432 ncpus=8)
+TB371FC_KMSG 6,1498,372089841,-;Sending NMI from CPU 3 to CPUs 6:
+TB371FC_KMSG_HEARTBEAT uptime=382 ring_overruns=0 incomplete_writes=0

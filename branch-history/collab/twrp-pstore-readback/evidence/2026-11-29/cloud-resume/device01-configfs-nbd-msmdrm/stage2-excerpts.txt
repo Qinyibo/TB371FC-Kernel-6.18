@@ -1,0 +1,123 @@
+[    2.675145] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+[   83.576515] TB371FC_ANDROID_IMAGE_OK data
+TB371FC_ANDROID_IMAGE_OK data
+[   84.583833] TB371FC-LINUX618-DIAG: NBD read-only sample OK nbd0 bytes=2685145088
+TB371FC-LINUX618-DIAG: NBD read-only sample OK nbd0 bytes=2685145088
+[   85.593328] TB371FC-LINUX618-DIAG: NBD read-only sample OK nbd1 bytes=522719232
+TB371FC-LINUX618-DIAG: NBD read-only sample OK nbd1 bytes=522719232
+[   85.601373] TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=1
+TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=1
+[   88.613999] init: init second stage started!
+init: init second stage started!
+init: Service 'apexd-bootstrap' (pid 312) exited with status 0 waiting took 0.616000 seconds
+[   89.448230] init: Service 'apexd-bootstrap' (pid 312) exited with status 0 waiting took 0.616000 seconds
+[   96.825110] init: Wait for property 'apexd.status=activated' took 187ms
+init: Wait for property 'apexd.status=activated' took 187ms
+[   99.257992] init: ... started service 'zygote' has pid 683
+init: ... started service 'zygote' has pid 683
+init: ... started service 'zygote_secondary' has pid 684
+[   99.262265] init: ... started service 'zygote_secondary' has pid 684
+[   99.723992] init: ... started service 'surfaceflinger' has pid 758
+init: ... started service 'surfaceflinger' has pid 758
+[  100.397459] init: processing action (apexd.status=ready && ro.product.cpu.abilist32=*) from (/system/etc/init/hw/init.boringssl.zygote64_32.rc:5)
+init: processing action (apexd.status=ready && ro.product.cpu.abilist32=*) from (/system/etc/init/hw/init.boringssl.zygote64_32.rc:5)
+[  100.614480] init: processing action (apexd.status=ready && ro.product.cpu.abilist64=*) from (/system/etc/init/hw/init.boringssl.zygote64_32.rc:7)
+init: processing action (apexd.status=ready && ro.product.cpu.abilist64=*) from (/system/etc/init/hw/init.boringssl.zygote64_32.rc:7)
+[  108.453428] init: ... started service 'zygote_secondary' has pid 1092
+[  108.460772] init: ... started service 'zygote' has pid 1093
+[  108.480005] init: ... started service 'surfaceflinger' has pid 1097
+TB371FC_ANDROID_BOOT_STATUS complete= zygote=restarting surfaceflinger=restarting bootanim= adbd=running
+[  113.469110] init: ... started service 'zygote_secondary' has pid 1237
+[  113.475805] init: ... started service 'zygote' has pid 1238
+[  113.495827] init: ... started service 'surfaceflinger' has pid 1242
+[  118.493050] init: ... started service 'zygote_secondary' has pid 1354
+[  118.499603] init: ... started service 'zygote' has pid 1355
+[  118.519160] init: ... started service 'surfaceflinger' has pid 1359
+[  123.493090] init: ... started service 'zygote_secondary' has pid 1481
+[  123.502844] init: ... started service 'zygote' has pid 1483
+[  123.525886] init: ... started service 'surfaceflinger' has pid 1487
+TB371FC_ANDROID_BOOT_STATUS complete= zygote=restarting surfaceflinger=restarting bootanim= adbd=running
+[  128.489212] init: ... started service 'zygote_secondary' has pid 1616
+[  128.508525] init: ... started service 'zygote' has pid 1618
+[  128.531957] init: ... started service 'surfaceflinger' has pid 1622
+[  133.507607] init: ... started service 'zygote_secondary' has pid 1749
+[  133.513583] init: ... started service 'zygote' has pid 1750
+[  133.540809] init: ... started service 'surfaceflinger' has pid 1754
+[  138.509633] init: ... started service 'zygote_secondary' has pid 1875
+[  138.515888] init: ... started service 'zygote' has pid 1876
+[  138.540277] init: ... started service 'surfaceflinger' has pid 1880
+TB371FC_ANDROID_BOOT_STATUS complete= zygote=restarting surfaceflinger=restarting bootanim= adbd=running
+[  143.512484] init: ... started service 'zygote_secondary' has pid 2010
+[  143.519188] init: ... started service 'zygote' has pid 2011
+[  143.544657] init: ... started service 'surfaceflinger' has pid 2015
+[  148.527428] init: ... started service 'zygote_secondary' has pid 2142
+[  148.533529] init: ... started service 'zygote' has pid 2143
+[  148.557466] init: ... started service 'surfaceflinger' has pid 2147
+[  153.532514] init: ... started service 'zygote_secondary' has pid 2271
+[  153.538837] init: ... started service 'zygote' has pid 2272
+[  153.562203] init: ... started service 'surfaceflinger' has pid 2276
+TB371FC_ANDROID_BOOT_STATUS complete= zygote=restarting surfaceflinger=restarting bootanim= adbd=running
+[  158.539358] init: ... started service 'zygote_secondary' has pid 2411
+[  158.545655] init: ... started service 'zygote' has pid 2412
+[  158.563924] init: ... started service 'surfaceflinger' has pid 2416
+[  163.541353] init: ... started service 'zygote_secondary' has pid 2542
+[  163.547129] init: ... started service 'zygote' has pid 2543
+[  163.571120] init: ... started service 'surfaceflinger' has pid 2547
+[  168.547246] init: ... started service 'zygote_secondary' has pid 2672
+[  168.553516] init: ... started service 'zygote' has pid 2673
+[  168.577810] init: ... started service 'surfaceflinger' has pid 2677
+TB371FC_ANDROID_BOOT_STATUS complete= zygote=restarting surfaceflinger=restarting bootanim= adbd=running
+[  173.551832] init: ... started service 'zygote_secondary' has pid 2811
+[  173.582231] init: ... started service 'surfaceflinger' has pid 2816
+[  178.561511] init: ... started service 'zygote_secondary' has pid 2943
+[  178.567995] init: ... started service 'zygote' has pid 2944
+[  178.588238] init: ... started service 'surfaceflinger' has pid 2948
+[  183.561064] init: ... started service 'zygote_secondary' has pid 3077
+[  183.569895] init: ... started service 'zygote' has pid 3078
+[  183.596932] init: ... started service 'surfaceflinger' has pid 3082
+TB371FC_ANDROID_BOOT_STATUS complete= zygote=restarting surfaceflinger=restarting bootanim= adbd=running
+[  188.564958] init: ... started service 'zygote_secondary' has pid 3215
+[  188.572163] init: ... started service 'zygote' has pid 3216
+[  188.598723] init: ... started service 'surfaceflinger' has pid 3220
+[  193.571781] init: ... started service 'zygote_secondary' has pid 3347
+[  193.578132] init: ... started service 'zygote' has pid 3348
+[  193.605015] init: ... started service 'surfaceflinger' has pid 3352
+[  198.575547] init: ... started service 'zygote_secondary' has pid 3480
+[  198.580146] init: ... started service 'zygote' has pid 3481
+[  198.612818] init: ... started service 'surfaceflinger' has pid 3485
+TB371FC_ANDROID_BOOT_STATUS complete= zygote=restarting surfaceflinger=restarting bootanim= adbd=running
+[  203.580478] init: ... started service 'zygote_secondary' has pid 3619
+[  203.586683] init: ... started service 'zygote' has pid 3620
+[  203.612049] init: ... started service 'surfaceflinger' has pid 3624
+[  208.582491] init: ... started service 'zygote_secondary' has pid 3745
+[  208.591147] init: ... started service 'zygote' has pid 3746
+[  208.616392] init: ... started service 'surfaceflinger' has pid 3750
+[  213.585798] init: ... started service 'zygote_secondary' has pid 3868
+[  213.593547] init: ... started service 'zygote' has pid 3869
+[  213.619602] init: ... started service 'surfaceflinger' has pid 3873
+TB371FC_ANDROID_BOOT_STATUS complete= zygote=restarting surfaceflinger=restarting bootanim= adbd=running
+[  218.587752] init: ... started service 'zygote_secondary' has pid 3998
+[  218.596097] init: ... started service 'zygote' has pid 3999
+[  218.625388] init: ... started service 'surfaceflinger' has pid 4003
+[  223.595357] init: ... started service 'zygote_secondary' has pid 4122
+[  223.600115] init: ... started service 'zygote' has pid 4123
+[  223.628115] init: ... started service 'surfaceflinger' has pid 4127
+[  228.598292] init: ... started service 'zygote_secondary' has pid 4247
+[  228.602908] init: ... started service 'zygote' has pid 4248
+[  228.636276] init: ... started service 'surfaceflinger' has pid 4252
+[  233.605538] init: ... started service 'zygote' has pid 4376
+[  233.642059] init: ... started service 'surfaceflinger' has pid 4380
+F/libc    ( 4100): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 4100 (sxrservice), pid 4100 (sxrservice)
+F/libc    ( 4109): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 4109 (qvrservice), pid 4109 (qvrservice)
+I/init    (    0): ... started service 'surfaceflinger' has pid 4127
+F/libc    ( 4130): Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0 in tid 4130 (vendor.qti.hard), pid 4130 (vendor.qti.hard)
+F/libc    ( 4174): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 4174 (dspservice), pid 4174 (dspservice)
+F/libc    ( 4184): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 4184 (vendor.qti.qspm), pid 4184 (vendor.qti.qspm)
+F/libc    ( 4209): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 4209 (ims_rtp_daemon), pid 4209 (ims_rtp_daemon)
+F/libc    ( 4225): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 4225 (sxrservice), pid 4225 (sxrservice)
+F/libc    ( 4234): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 4234 (qvrservice), pid 4234 (qvrservice)
+I/init    (    0): ... started service 'surfaceflinger' has pid 4252
+F/libc    ( 4255): Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0 in tid 4255 (vendor.qti.hard), pid 4255 (vendor.qti.hard)
+F/libc    ( 4297): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 4297 (dspservice), pid 4297 (dspservice)
+F/libc    ( 4307): Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 4307 (vendor.qti.qspm), pid 4307 (vendor.qti.qspm)

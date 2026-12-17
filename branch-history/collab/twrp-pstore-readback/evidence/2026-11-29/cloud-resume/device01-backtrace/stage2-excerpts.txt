@@ -1,0 +1,73 @@
+[    2.756899] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+[  227.118129] TB371FC_ANDROID_IMAGE_OK system
+TB371FC_ANDROID_IMAGE_OK system
+[  287.359382] TB371FC_ANDROID_IMAGE_OK vendor
+TB371FC_ANDROID_IMAGE_OK vendor
+[  348.718740] TB371FC_ANDROID_IMAGE_OK data
+TB371FC_SYSRQ_W_SCHEDULED delays=10,20,30
+TB371FC_SYSRQ_L_REQUEST sequence=0
+TB371FC_SYSRQ_L_WRITE_COMPLETE sequence=0
+[  349.848050] sysrq: Show backtrace of all active CPUs
+[  349.848271] Sending NMI from CPU 0 to CPUs 1-7:
+[  349.848344] TB371FC_BACKTRACE_IPI enter cpu=1 nmi=1 pc=cpu_do_idle+0x64/0x68
+[  349.848345] TB371FC_BACKTRACE_IPI enter cpu=3 nmi=1 pc=cpu_do_idle+0x64/0x68
+[  349.848344] TB371FC_BACKTRACE_IPI enter cpu=2 nmi=1 pc=cpu_do_idle+0x64/0x68
+[  349.848346] TB371FC_BACKTRACE_IPI enter cpu=4 nmi=1 pc=cpu_do_idle+0x64/0x68
+[  349.848347] TB371FC_BACKTRACE_IPI enter cpu=6 nmi=1 pc=cpu_do_idle+0x64/0x68
+[  349.848347] TB371FC_BACKTRACE_IPI enter cpu=7 nmi=1 pc=cpu_do_idle+0x64/0x68
+[  349.848347] TB371FC_BACKTRACE_IPI enter cpu=5 nmi=1 pc=cpu_do_idle+0x64/0x68
+[  349.848358] NMI backtrace for cpu 2 skipped: idling at cpu_do_idle+0x64/0x68
+[  349.848366] TB371FC_BACKTRACE_IPI exit cpu=2 handled=1
+[  349.848366] NMI backtrace for cpu 7 skipped: idling at cpu_do_idle+0x64/0x68
+[  349.848375] TB371FC_BACKTRACE_IPI exit TB371FC_KMSG 6,623,349848050,-;sysrq: Show backtrace of all active CPUs
+[  349.848375] NMI backtrace for cpu 6 skipped: idling at cpu_do_idle+0x64/0x68
+[  349.848385] TB371FC_BACKTRACE_IPI exit cpu=6 handled=1
+[  349.848385] NMI backtrace for cpu 1 skipped: idling at cpu_do_idle+0x64/0x68
+[  349.848392] TB371FC_BACKTRACE_IPI exit cpu=1 handled=1
+[  349.848392] NMI backtrace for cpu 3 skipped: idling at cpu_do_idle+0x64/0x68
+[  349.848400] TB371FC_BACKTRACE_IPI exit cpu=3 handled=1
+[  349.848400] NMI backtrace for cpu 5 skipped: idling at cpu_do_idle+0x64/0x68
+ 349.848410] TB371FC_BACKTRACE_IPI exit cpu=5 handled=1
+[  349.848410] NMI backtrace for cpu 4 skipped: idling at cpu_do_idle+0x64/0x68
+[  349.848421] TB371FC_BACKTRACE_IPI exit cpu=4 handled=1
+TB371FC_KMSG 6,648,349848271,-;Sending NMI from CPU 0 to CPUs 1-7:
+TB371FC_KMSG 6,649,349848344,-;TB371FC_BACKTRACE_IPI enter cpu=1 nmi=1 pc=cpu_do_idle+0x64/0x68
+TB371FC_KMSG 6,650,349848345,-;TB371FC_BACKTRACE_IPI enter cpu=3 nmi=1 pc=cpu_do_idle+0x64/0x68
+TB371FC_KMSG 6,651,349848344,-;TB371FC_BACKTRACE_IPI enter cpu=2 nmi=1 pc=cpu_do_idle+0x64/0x68
+TB371FC_KMSG 6,652,349848346,-;TB371FC_BACKTRACE_IPI enter cpu=4 nmi=1 pc=cpu_do_idle+0x64/0x68
+TB371FC_KMSG 6,653,349848347,-;TB371FC_BACKTRACE_IPI enter cpu=6 nmi=1 pc=cpu_do_idle+0x64/0x68
+TB371FC_KMSG 6,654,349848347,-;TB371FC_BACKTRACE_IPI enter cpu=7 nmi=1 pc=cpu_do_idle+0x64/0x68
+TB371FC_KMSG 6,655,349848347,-;TB371FC_BACKTRACE_IPI enter cpu=5 nmi=1 pc=cpu_do_idle+0x64/0x68
+TB371FC_KMSG 4,656,349848358,-;NMI backtrace for cpu 2 skipped: idling at cpu_do_idle+0x64/0x68
+TB371FC_KMSG 6,657,349848366,-;TB371FC_BACKTRACE_IPI exit cpu=2 handled=1
+TB371FC_KMSG 4,658,349848366,-;NMI backtrace for cpu 7 skipped: idling at cpu_do_idle+0x64/0x68
+TB371FC_KMSG 6,659,349848375,-;TB371FC_BACKTRACE_IPI exit cpu=7 handled=1
+TB371FC_KMSG 4,660,349848375,-;NMI backtrace for cpu 6 skipped: idling at cpu_do_idle+0x64/0x68
+TB371FC_KMSG 6,661,349848385,-;TB371FC_BACKTRACE_IPI exit cpu=6 handled=1
+TB371FC_KMSG 4,662,349848385,-;NMI backtrace for cpu 1 skipped: idling at cpu_do_idle+0x64/0x68
+TB371FC_KMSG 6,663,349848392,-;TB371FC_BACKTRACE_IPI exit cpu=1 handled=1
+TB371FC_KMSG 4,664,349848392,-;NMI backtrace for cpu 3 skipped: idling at cpu_do_idle+0x64/0x68
+TB371FC_KMSG 6,665,349848400,-;TB371FC_BACKTRACE_IPI exit cpu=3 handled=1
+TB371FC_KMSG 4,666,349848400,-;NMI backtrace for cpu 5 skipped: idling at cpu_do_idle+0x64/0x68
+TB371FC_KMSG 6,667,349848410,-;TB371FC_BACKTRACE_IPI exit cpu=5 handled=1
+TB371FC_KMSG 4,668,349848410,-;NMI backtrace for cpu 4 skipped: idling at cpu_do_idle+0x64/0x68
+TB371FC_KMSG 6,669,349848421,-;TB371FC_BACKTRACE_IPI exit cpu=4 handled=1
+[  350.848145] TB371FC_NATIVE_NCM_OFF CDC ACM re-enumerated
+TB371FC_KMSG 14,670,350848145,-;TB371FC_NATIVE_NCM_OFF CDC ACM re-enumerated
+[  350.853257] TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=1
+TB371FC_KMSG 14,674,350853257,-;TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=1
+[  353.158359] init: init second stage started!
+TB371FC_KMSG 14,740,353158359,-;init: init second stage started!
+TB371FC_SYSRQ_W_REQUEST sequence=1
+TB371FC_SYSRQ_W_WRITE_COMPLETE sequence=1
+[  359.018589] sysrq: Show Blocked State
+TB371FC_KMSG 6,1407,359018589,-;sysrq: Show Blocked State
+[  359.813784] init: Service 'exec 8 (/system/bin/vdc keymaster earlyBootEnded)' (pid 401) exited with status 0 waiting took 0.042000 seconds
+TB371FC_KMSG 14,1516,359813784,-;init: Service 'exec 8 (/system/bin/vdc keymaster earlyBootEnded)' (pid 401) exited with status 0 waiting took 0.042000 seconds
+TB371FC_SYSRQ_W_REQUEST sequence=2
+TB371FC_SYSRQ_W_WRITE_COMPLETE sequence=2
+[  369.156245] sysrq: Show Blocked State
+[  369.156453] task:jbd2/loop2-8    state:D stack:0     pid:393   tgid:393   ppid:2      task_flags:0x240040 flags:0x00000010
+[  369.156577]  __wait_on_buffer+TB371FC_KMSG 6,1629,369156245,-;sysrq: Show Blocked State
+TB371FC_KMSG 6,1630,369156453,-;task:jbd2/loop2-8    state:D stack:0     pid:393   tgid:393   ppid:2      task_flags:0x240040 flags:0x00000010

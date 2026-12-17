@@ -1,0 +1,13 @@
+[  112.672509] block nbd1: Receive control failed (result -104)
+[  112.672547] block nbd0: Receive control failed (result -104)
+[  112.672733] I/O error, dev nbd0, sector 3885840 op 0x0:(READ) flags 0x80700 phys_seg 2 prio class 2
+[  112.672749] I/O error, dev nbd1, sector 921192 op 0x0:(READ) flags 0x80700 phys_seg 7 prio class 2
+[  112.672799] I/O error, dev nbd1, sector 921192 op 0x0:(READ) flags 0x0 phys_seg 1 prio class 2
+[  112.672844] I/O error, dev nbd0, sector 3885840 op 0x0:(READ) flags 0x0 phys_seg 1 prio class 2
+[  112.672880] I/O error, dev nbd1, sector 934752 op 0x0:(READ) flags 0x80700 phys_seg 2 prio class 2
+[  112.672893] I/O error, dev nbd1, sector 934752 op 0x0:(READ) flags 0x0 phys_seg 1 prio class 2
+[  112.672901] I/O error, dev nbd0, sector 2037472 op 0x0:(READ) flags 0x80700 phys_seg 7 prio class 2
+[  112.672917] I/O error, dev nbd1, sector 885960 op 0x0:(READ) flags 0x80700 phys_seg 2 prio class 2
+[  113.112817] init: Service 'boringssl_self_test_apex32' (pid 929) received signal 7 waiting took 0.018000 seconds
+[  113.113141] init: Service boringssl_self_test_apex32 has 'reboot_on_failure' option and failed, shutting down system.
+[  113.113876] init: Reboot start, reason: reboot,boringssl-self-check-failed, reboot_target: boringssl-self-check-failed

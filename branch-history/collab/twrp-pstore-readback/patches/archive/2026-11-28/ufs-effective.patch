@@ -1,0 +1,505 @@
+diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentation/devicetree/bindings/arm/qcom.yaml
+index 18b5ed044f9fcc4d12f4e3baa001099b6e154af7..750bc80855da8467f528f8710cead8ba6ffd2787 100644
+--- a/Documentation/devicetree/bindings/arm/qcom.yaml
++++ b/Documentation/devicetree/bindings/arm/qcom.yaml
+@@ -987,6 +987,7 @@ properties:
+ 
+       - items:
+           - enum:
++              - lenovo,tb371fc
+               - qcom,qrb5165-rb5
+               - qcom,sm8250-hdk
+               - qcom,sm8250-mtp
+diff --git a/Documentation/devicetree/bindings/mmc/sdhci-msm.yaml b/Documentation/devicetree/bindings/mmc/sdhci-msm.yaml
+index 594bd174ff211e1bb262ad8d8c7fe1c77f1e7170..5fa0d125b6625f041ab8b9ccabff94c94ed80b32 100644
+--- a/Documentation/devicetree/bindings/mmc/sdhci-msm.yaml
++++ b/Documentation/devicetree/bindings/mmc/sdhci-msm.yaml
+@@ -138,6 +138,12 @@ properties:
+     $ref: /schemas/types.yaml#/definitions/uint32
+     description: platform specific settings for DLL_CONFIG reg.
+ 
++  redriver-power-gpios:
++    maxItems: 1
++    description:
++      Enable GPIO for an external SD signal redriver. Assert it before card
++      power-on and deassert it before card power-off.
++
+   iommus:
+     minItems: 1
+     maxItems: 8
+diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
+index dffdb219f33dcd921abf8cbfdeb9d4456d7cb8d1..c8328df5e246ded19ea3276a5a128b558c15969d 100644
+--- a/arch/arm64/boot/dts/qcom/Makefile
++++ b/arch/arm64/boot/dts/qcom/Makefile
+@@ -280,6 +280,12 @@ dtb-$(CONFIG_ARCH_QCOM)	+= sm8150-mtp.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8150-sony-xperia-kumano-bahamut.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8150-sony-xperia-kumano-griffin.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-hdk.dtb
++dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-lenovo-tb371fc.dtb
++dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-lenovo-tb371fc-usb2.dtb
++dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-lenovo-tb371fc-usb2-ufs.dtb
++ifneq ($(wildcard $(src)/sm8250-lenovo-tb371fc-kexec-memory.dtsi),)
++dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-lenovo-tb371fc-kexec-source.dtb
++endif
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-mtp.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-samsung-r8q.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-samsung-x1q.dtb
+diff --git a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-kexec-source.dts b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-kexec-source.dts
+new file mode 100644
+index 0000000000000000000000000000000000000000..a365f70caf8f155a066d409e552bd976c9b4c985
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-kexec-source.dts
+@@ -0,0 +1,23 @@
++// SPDX-License-Identifier: BSD-3-Clause
++#include "sm8250-lenovo-tb371fc-usb2-ufs.dts"
++
++&videocc {
++	status = "disabled";
++};
++
++&camcc {
++	status = "disabled";
++};
++
++&dispcc {
++	status = "disabled";
++};
++
++&spmi_bus {
++	interrupts-extended = <&pdc 1 IRQ_TYPE_EDGE_RISING>;
++};
++
++&tlmm {
++	gpio-reserved-ranges = <28 4>;
++};
++#include "sm8250-lenovo-tb371fc-kexec-memory.dtsi"
+diff --git a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-usb2-ufs.dts b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-usb2-ufs.dts
+new file mode 100644
+index 0000000000000000000000000000000000000000..1729c82b537dcd7d07d7270df5f0f59debb5a71d
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-usb2-ufs.dts
+@@ -0,0 +1,10 @@
++// SPDX-License-Identifier: BSD-3-Clause
++#include "sm8250-lenovo-tb371fc-usb2.dts"
++
++&ufs_mem_hc {
++	status = "okay";
++};
++
++&ufs_mem_phy {
++	status = "okay";
++};
+diff --git a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-usb2.dts b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-usb2.dts
+new file mode 100644
+index 0000000000000000000000000000000000000000..bf4be22d5bbbefa12d2b2fe2bfe5ec621701113b
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-usb2.dts
+@@ -0,0 +1,58 @@
++// SPDX-License-Identifier: BSD-3-Clause
++#include "sm8250-lenovo-tb371fc.dts"
++
++&apps_rsc {
++	regulators-0 {
++		vdd-l2-l10-supply = <&vreg_bob>;
++		vdd-l7-l12-l14-l15-supply = <&vreg_s5a>;
++		vdd-s5-supply = <&vph_pwr>;
++
++		vreg_s5a: smps5 {
++			regulator-name = "vreg_s5a";
++			regulator-min-microvolt = <1824000>;
++			regulator-max-microvolt = <2040000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l2a: ldo2 {
++			regulator-name = "vreg_l2a";
++			regulator-min-microvolt = <3072000>;
++			regulator-max-microvolt = <3072000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l12a: ldo12 {
++			regulator-name = "vreg_l12a";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++	};
++};
++
++&usb_1 {
++	qcom,select-utmi-as-pipe-clk;
++	status = "okay";
++};
++
++&usb_1_dwc3 {
++	dr_mode = "peripheral";
++	maximum-speed = "high-speed";
++	phys = <&usb_1_hsphy>;
++	phy-names = "usb2-phy";
++};
++
++&usb_1_dwc3_ss_out {
++	/delete-property/ remote-endpoint;
++};
++
++&usb_1_hsphy {
++	vdda-pll-supply = <&vreg_l5a>;
++	vdda18-supply = <&vreg_l12a>;
++	vdda33-supply = <&vreg_l2a>;
++	status = "okay";
++};
++
++&usb_1_qmpphy_usb_ss_in {
++	/delete-property/ remote-endpoint;
++};
+diff --git a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc.dts b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc.dts
+new file mode 100644
+index 0000000000000000000000000000000000000000..6888cb61aa175dcd3c832ac4ae6d86538b809b28
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc.dts
+@@ -0,0 +1,194 @@
++// SPDX-License-Identifier: BSD-3-Clause
++/dts-v1/;
++
++#include <dt-bindings/gpio/gpio.h>
++#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
++#include "sm8250.dtsi"
++
++/ {
++	model = "Lenovo Xiaoxin Pad Pro 12.7 (TB371FC)";
++	compatible = "lenovo,tb371fc", "qcom,sm8250";
++
++	/* Match the reference Kona v2.1 boot DTB selection tuple. */
++	qcom,msm-id = <0x164 0x20001>;
++	qcom,board-id = <0 0>;
++
++	aliases {
++		serial0 = &uart2;
++	};
++
++	chosen {
++		stdout-path = "serial0:115200n8";
++	};
++
++	vph_pwr: vph-pwr-regulator {
++		compatible = "regulator-fixed";
++		regulator-name = "vph_pwr";
++		regulator-min-microvolt = <3700000>;
++		regulator-max-microvolt = <3700000>;
++	};
++};
++
++&apps_rsc {
++	regulators-0 {
++		compatible = "qcom,pm8150-rpmh-regulators";
++		qcom,pmic-id = "a";
++
++		vdd-s4-supply = <&vph_pwr>;
++		vdd-s6-supply = <&vph_pwr>;
++		vdd-l3-l4-l5-l18-supply = <&vreg_s6a>;
++		vdd-l6-l9-supply = <&vreg_s8c>;
++		vdd-l13-l16-l17-supply = <&vreg_bob>;
++
++		vreg_s4a: smps4 {
++			regulator-name = "vreg_s4a";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1920000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_s6a: smps6 {
++			regulator-name = "vreg_s6a";
++			regulator-min-microvolt = <950000>;
++			regulator-max-microvolt = <1128000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l5a: ldo5 {
++			regulator-name = "vreg_l5a";
++			regulator-min-microvolt = <880000>;
++			regulator-max-microvolt = <880000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l6a: ldo6 {
++			regulator-name = "vreg_l6a";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1200000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l9a: ldo9 {
++			regulator-name = "vreg_l9a";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1200000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l17a: ldo17 {
++			regulator-name = "vreg_l17a";
++			regulator-min-microvolt = <2496000>;
++			regulator-max-microvolt = <3008000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++	};
++
++	regulators-1 {
++		compatible = "qcom,pm8150l-rpmh-regulators";
++		qcom,pmic-id = "c";
++
++		vdd-s8-supply = <&vph_pwr>;
++		vdd-bob-supply = <&vph_pwr>;
++		vdd-l4-l5-l6-supply = <&vreg_bob>;
++		vdd-l9-l10-supply = <&vreg_bob>;
++
++		vreg_s8c: smps8 {
++			regulator-name = "vreg_s8c";
++			regulator-min-microvolt = <1350000>;
++			regulator-max-microvolt = <1400000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l6c: ldo6 {
++			regulator-name = "vreg_l6c";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <2960000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l9c: ldo9 {
++			regulator-name = "vreg_l9c";
++			regulator-min-microvolt = <2704000>;
++			regulator-max-microvolt = <2960000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_bob: bob {
++			regulator-name = "vreg_bob";
++			regulator-min-microvolt = <3008000>;
++			regulator-max-microvolt = <3960000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_AUTO>;
++		};
++	};
++};
++
++&qupv3_id_0 {
++	status = "okay";
++};
++
++&sdhc_2 {
++	bus-width = <4>;
++	cd-gpios = <&tlmm 14 GPIO_ACTIVE_HIGH>;
++	redriver-power-gpios = <&tlmm 75 GPIO_ACTIVE_HIGH>;
++	vmmc-supply = <&vreg_l9c>;
++	vqmmc-supply = <&vreg_l6c>;
++	pinctrl-names = "default", "sleep";
++	pinctrl-0 = <&sdcc2_active &sdcc2_cd>;
++	pinctrl-1 = <&sdcc2_sleep &sdcc2_cd>;
++};
++
++&tlmm {
++	sdcc2_active: sdcc2-active-state {
++		clk-pins {
++			pins = "sdc2_clk";
++			bias-disable;
++			drive-strength = <16>;
++		};
++
++		cmd-data-pins {
++			pins = "sdc2_cmd", "sdc2_data";
++			bias-pull-up;
++			drive-strength = <16>;
++		};
++	};
++
++	sdcc2_cd: sdcc2-cd-state {
++		pins = "gpio14";
++		function = "gpio";
++		bias-pull-up;
++		drive-strength = <2>;
++	};
++
++	sdcc2_sleep: sdcc2-sleep-state {
++		clk-pins {
++			pins = "sdc2_clk";
++			bias-disable;
++			drive-strength = <2>;
++		};
++
++		cmd-data-pins {
++			pins = "sdc2_cmd", "sdc2_data";
++			bias-pull-up;
++			drive-strength = <2>;
++		};
++	};
++};
++
++&uart2 {
++	status = "okay";
++};
++
++&ufs_mem_hc {
++	vcc-supply = <&vreg_l17a>;
++	vcc-max-microamp = <800000>;
++	vccq-supply = <&vreg_l6a>;
++	vccq-max-microamp = <800000>;
++	vccq2-supply = <&vreg_s4a>;
++	vccq2-max-microamp = <800000>;
++	reset-gpios = <&tlmm 180 GPIO_ACTIVE_LOW>;
++};
++
++&ufs_mem_phy {
++	vdda-phy-supply = <&vreg_l5a>;
++	vdda-pll-supply = <&vreg_l9a>;
++};
+diff --git a/drivers/mmc/host/sdhci-msm.c b/drivers/mmc/host/sdhci-msm.c
+index 3b85233131b3861bb77acabda5958d387686b3c8..05ed7085d9436daa8aee0af913e69a3c2b7cdc7d 100644
+--- a/drivers/mmc/host/sdhci-msm.c
++++ b/drivers/mmc/host/sdhci-msm.c
+@@ -7,6 +7,7 @@
+ 
+ #include <linux/module.h>
+ #include <linux/delay.h>
++#include <linux/gpio/consumer.h>
+ #include <linux/mmc/mmc.h>
+ #include <linux/pm_runtime.h>
+ #include <linux/pm_opp.h>
+@@ -270,6 +271,7 @@ struct sdhci_msm_host {
+ 	struct platform_device *pdev;
+ 	void __iomem *core_mem;	/* MSM SDCC mapped address */
+ 	int pwr_irq;		/* power irq */
++	struct gpio_desc *redriver_power_gpio;
+ 	struct clk *bus_clk;	/* SDHC bus voter clock */
+ 	struct clk *xo_clk;	/* TCXO clk needed for FLL feature of cm_dll*/
+ 	/* core, iface, cal and sleep clocks */
+@@ -1721,18 +1723,22 @@ static void sdhci_msm_handle_pwr_irq(struct sdhci_host *host, int irq)
+ 	}
+ 
+ 	if (pwr_state) {
+-		ret = sdhci_msm_set_vmmc(msm_host, mmc,
+-					 pwr_state & REQ_BUS_ON);
++		bool bus_on = pwr_state & REQ_BUS_ON;
++
++		ret = gpiod_set_value_cansleep(msm_host->redriver_power_gpio, bus_on);
+ 		if (!ret)
+-			ret = sdhci_msm_set_vqmmc(msm_host, mmc,
+-					pwr_state & REQ_BUS_ON);
++			ret = sdhci_msm_set_vmmc(msm_host, mmc, bus_on);
+ 		if (!ret)
+-			ret = sdhci_msm_set_pincfg(msm_host,
+-					pwr_state & REQ_BUS_ON);
++			ret = sdhci_msm_set_vqmmc(msm_host, mmc, bus_on);
+ 		if (!ret)
++			ret = sdhci_msm_set_pincfg(msm_host, bus_on);
++		if (!ret) {
+ 			irq_ack |= CORE_PWRCTL_BUS_SUCCESS;
+-		else
++		} else {
+ 			irq_ack |= CORE_PWRCTL_BUS_FAIL;
++			if (bus_on)
++				gpiod_set_value_cansleep(msm_host->redriver_power_gpio, 0);
++		}
+ 	}
+ 
+ 	/* Handle IO LOW/HIGH */
+@@ -2532,6 +2538,11 @@ static int sdhci_msm_gcc_reset(struct device *dev, struct sdhci_host *host)
+ 	return ret;
+ }
+ 
++static void sdhci_msm_redriver_power_off(void *data)
++{
++	gpiod_set_value_cansleep(data, 0);
++}
++
+ static int sdhci_msm_probe(struct platform_device *pdev)
+ {
+ 	struct sdhci_host *host;
+@@ -2556,6 +2567,19 @@ static int sdhci_msm_probe(struct platform_device *pdev)
+ 	msm_host->mmc = host->mmc;
+ 	msm_host->pdev = pdev;
+ 
++	msm_host->redriver_power_gpio = devm_gpiod_get_optional(&pdev->dev,
++							     "redriver-power",
++							     GPIOD_OUT_LOW);
++	if (IS_ERR(msm_host->redriver_power_gpio))
++		return dev_err_probe(&pdev->dev, PTR_ERR(msm_host->redriver_power_gpio),
++				     "failed to get redriver power GPIO\n");
++	if (msm_host->redriver_power_gpio) {
++		ret = devm_add_action_or_reset(&pdev->dev, sdhci_msm_redriver_power_off,
++					       msm_host->redriver_power_gpio);
++		if (ret)
++			return ret;
++	}
++
+ 	ret = mmc_of_parse(host->mmc);
+ 	if (ret)
+ 		return ret;
+diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
+index eba0e66174834dc50561773258ae237c82208869..e2ff9eb7136fa4e7616fb713e8c23af2a0d8aef5 100644
+--- a/drivers/ufs/host/ufs-qcom.c
++++ b/drivers/ufs/host/ufs-qcom.c
+@@ -1319,6 +1319,7 @@ static int ufs_qcom_icc_init(struct ufs_qcom_host *host)
+  */
+ static int ufs_qcom_init(struct ufs_hba *hba)
+ {
++	enum gpiod_flags reset_flags = GPIOD_OUT_HIGH;
+ 	int err;
+ 	struct device *dev = hba->dev;
+ 	struct ufs_qcom_host *host;
+@@ -1362,8 +1363,11 @@ static int ufs_qcom_init(struct ufs_hba *hba)
+ 	if (err)
+ 		goto out_variant_clear;
+ 
+-	host->device_reset = devm_gpiod_get_optional(dev, "reset",
+-						     GPIOD_OUT_HIGH);
++	/* Leave the device out of reset until the normal reset sequence. */
++	if (of_machine_is_compatible("lenovo,tb371fc"))
++		reset_flags = GPIOD_OUT_LOW;
++
++	host->device_reset = devm_gpiod_get_optional(dev, "reset", reset_flags);
+ 	if (IS_ERR(host->device_reset)) {
+ 		err = dev_err_probe(dev, PTR_ERR(host->device_reset),
+ 				    "Failed to acquire device reset gpio\n");
+diff --git a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-kexec-memory.dtsi b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-kexec-memory.dtsi
+new file mode 100644
+index 0000000000000000000000000000000000000000..1ccabff290b2aefda5e366f817fd70d5f80a090c
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-kexec-memory.dtsi
+@@ -0,0 +1,36 @@
++// Generated from the pinned v37 archive.
++/ {
++	reserved-memory {
++		#address-cells = <2>;
++		#size-cells = <2>;
++		ranges;
++		tb371fc-splash@9c000000 {
++			reg = <0 0x9c000000 0 0x800000>;
++			no-map;
++		};
++	};
++};
++&{/memory@80000000} {
++	reg = <0x0 0xa4000000 0x0 0xa200000>;
++};
++
++&tlmm {
++	gpio-reserved-ranges = <0 180>;
++	/delete-property/ wakeup-parent;
++};
++
++/ {
++	chosen {
++		#address-cells = <2>;
++		#size-cells = <2>;
++		ranges;
++		framebuffer@9c000000 {
++			compatible = "simple-framebuffer";
++			reg = <0 0x9c000000 0 0x78c000>;
++			width = <2944>;
++			height = <672>;
++			stride = <11776>;
++			format = "a8r8g8b8";
++		};
++	};
++};

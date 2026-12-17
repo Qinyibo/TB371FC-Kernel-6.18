@@ -1,0 +1,26 @@
+[    2.667838] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+[   79.410440] TB371FC_ANDROID_IMAGE_OK data
+TB371FC_ANDROID_IMAGE_OK data
+[   80.418373] TB371FC-LINUX618-DIAG: NBD read-only sample OK nbd0 bytes=2685145088
+TB371FC-LINUX618-DIAG: NBD read-only sample OK nbd0 bytes=2685145088
+[   81.424818] TB371FC-LINUX618-DIAG: NBD read-only sample OK nbd1 bytes=522719232
+TB371FC-LINUX618-DIAG: NBD read-only sample OK nbd1 bytes=522719232
+[   81.432006] TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=1
+TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=1
+[   84.701929] init: init second stage started!
+init: init second stage started!
+[   85.496336] init: Service 'apexd-bootstrap' (pid 314) exited with status 0 waiting took 0.609000 seconds
+init: Service 'apexd-bootstrap' (pid 314) exited with status 0 waiting took 0.609000 seconds
+[   92.817064] init: Wait for property 'apexd.status=activated' took 159ms
+init: Wait for property 'apexd.status=activated' took 159ms
+init: ... started service 'zygote' has pid 687
+[   95.257858] init: ... started service 'zygote' has pid 687
+init: ... started service 'zygote_secondary' has pid 688
+[   95.262474] init: ... started service 'zygote_secondary' has pid 688
+[   95.757134] init: ... started service 'surfaceflinger' has pid 762
+init: ... started service 'surfaceflinger' has pid 762
+sys.boot_completed=
+init.svc.adbd=
+init.svc.zygote=running
+apexd.status=ready

@@ -1,0 +1,30 @@
+[    2.683737] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+[    2.716228] TB371FC_NATIVE_WATCHDOG_TRACE path=/sys/kernel/tracing/instances/tb371fc-ncm
+[   96.794050] TB371FC_ANDROID_IMAGE_OK data
+[  438.093294] TB371FC_ANDROID_IMAGE_OK system
+[  438.097712] TB371FC_NATIVE_NCM_OBSERVE image=vendor rx=1543202306 errors=0 dropped=0 MemAvailable:3628792kB Dirty:0kB Shmem:2923540kB watchdog=inactive timeout=30
+[  438.099312] TB371FC_NATIVE_WATCHDOG_PING        watchdogd-76      [006] .....   435.233180: watchdog_ping: watchdog0 err=0
+[  443.104364] TB371FC_NATIVE_NCM_OBSERVE image=vendor rx=1569287346 errors=0 dropped=0 MemAvailable:3559316kB Dirty:0kB Shmem:2956164kB watchdog=inactive timeout=30
+[  448.109826] TB371FC_NATIVE_NCM_OBSERVE image=vendor rx=1594285406 errors=0 dropped=0 tcp_state=01 tcp_queue=00000000:00000000 MemAvailable:3525540kB Dirty:0kB Shmem:2987124kB watchdog=inactive timeout=30
+[  453.115648] TB371FC_NATIVE_NCM_OBSERVE image=vendor rx=1618332578 errors=0 dropped=0 tcp_state=01 tcp_queue=00000000:00000000 MemAvailable:3489192kB Dirty:0kB Shmem:3020468kB watchdog=inactive timeout=30
+[  453.117407] TB371FC_NATIVE_WATCHDOG_PING        watchdogd-76      [006] .....   450.233204: watchdog_ping: watchdog0 err=0
+[  458.121256] TB371FC_NATIVE_NCM_OBSERVE image=vendor rx=1642176294 errors=0 dropped=0 tcp_state=01 tcp_queue=00000000:00000000 MemAvailable:3445392kB Dirty:0kB Shmem:3050544kB watchdog=inactive timeout=30
+[  463.127951] TB371FC_NATIVE_NCM_OBSERVE image=vendor rx=1666155538 errors=0 dropped=0 tcp_state=01 tcp_queue=00000000:00000000 MemAvailable:3416380kB Dirty:0kB Shmem:3080340kB watchdog=inactive timeout=30
+[  468.134364] TB371FC_NATIVE_NCM_OBSERVE image=vendor rx=1691017730 errors=0 dropped=0 MemAvailable:3376412kB Dirty:0kB Shmem:3119208kB watchdog=inactive timeout=30
+[  468.136020] TB371FC_NATIVE_WATCHDOG_PING        watchdogd-76      [006] .....   465.233221: watchdog_ping: watchdog0 err=0
+[  473.140871] TB371FC_NATIVE_NCM_OBSERVE image=vendor rx=1717102742 errors=0 dropped=0 MemAvailable:3359404kB Dirty:0kB Shmem:3146952kB watchdog=inactive timeout=30
+[  478.146386] TB371FC_NATIVE_NCM_OBSERVE image=vendor rx=1740923098 errors=0 dropped=0 tcp_state=01 tcp_queue=00000000:00000000 MemAvailable:3321232kB Dirty:0kB Shmem:3176564kB watchdog=inactive timeout=30
+[  483.152820] TB371FC_NATIVE_NCM_OBSERVE image=vendor rx=1762344006 errors=0 dropped=0 tcp_state=01 tcp_queue=00000000:00000000 MemAvailable:3274616kB Dirty:0kB Shmem:3207840kB watchdog=inactive timeout=30
+[  483.154440] TB371FC_NATIVE_WATCHDOG_PING        watchdogd-76      [006] .....   480.233237: watchdog_ping: watchdog0 err=0
+[  486.118055] TB371FC_NATIVE_CHUNK_READY vendor 00027 8388608 1 8a70663048cff3850af6dec9f187f27fd0a05076e34e67b1b98eec259b1cbf55
+[  487.717637] TB371FC_NATIVE_CHUNK_COMMITTED vendor 00027 bytes=234881024
+[  487.718685] TB371FC_NATIVE_CHUNK_READY vendor 00028 8388608 1 a9f3dfb5d579975763c2366220e4511ce37322059815be8abaa55465abb191dd
+[  488.158326] TB371FC_NATIVE_NCM_OBSERVE image=vendor rx=1789492938 errors=0 dropped=0 tcp_state=01 tcp_queue=00000000:00000000 MemAvailable:3252828kB Dirty:0kB Shmem:3235160kB watchdog=inactive timeout=30
+[  489.558893] TB371FC_NATIVE_CHUNK_COMMITTED vendor 00028 bytes=243269632
+[  489.559878] TB371FC_NATIVE_CHUNK_READY vendor 00029 8388608 1 f08759f769c3e68684c674bc0030166cc9e29e84068949ce14aa4f6e5c0c2817
+[  489.665198] TB371FC_ANDROID_TRANSFER_FIRST bytes=1448
+[  493.164060] TB371FC_NATIVE_NCM_OBSERVE image=vendor rx=1804052909 errors=0 dropped=0 MemAvailable:3234240kB Dirty:0kB Shmem:3257352kB watchdog=inactive timeout=30
+[  498.169566] TB371FC_NATIVE_NCM_OBSERVE image=vendor rx=1804052909 errors=0 dropped=0 MemAvailable:3244160kB Dirty:0kB Shmem:3257352kB watchdog=inactive timeout=30
+[  498.171107] TB371FC_NATIVE_WATCHDOG_PING        watchdogd-76      [006] .....   495.233252: watchdog_ping: watchdog0 err=0
+[  498.171170] TB371FC_NATIVE_NCM_STALL image=vendor rx=1804052909
+[  498.171221] sysrq: Show Blocked State

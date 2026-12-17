@@ -1,0 +1,35 @@
+[    3.080249] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+[   84.224249] TB371FC_ANDROID_IMAGE_OK data
+[   85.231583] TB371FC-LINUX618-DIAG: NBD read-only sample OK nbd0 bytes=2685145088
+[   86.237731] TB371FC-LINUX618-DIAG: NBD read-only sample OK nbd1 bytes=527474688
+[   86.245274] TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=1
+[  100.997752] init: starting service 'vendor.hwcomposer-3'...
+[  101.001937] init: ... started service 'vendor.hwcomposer-3' has pid 725
+[  102.152817] init: Service 'boringssl_self_test_apex32' (pid 835) exited with status 0 waiting took 0.138000 seconds
+[  102.201601] init: Service 'boringssl_self_test_apex64' (pid 856) exited with status 0 waiting took 0.045000 seconds
+[  102.362227] servicemanager: Caller(pid=725,uid=1000,sid=u:r:hal_graphics_composer_default:s0) Found android.hardware.graphics.composer3.IComposer/default in device VINTF manifest.
+[  111.694214] servicemanager: Caller(pid=771,uid=1000,sid=u:r:surfaceflinger:s0) Found android.hardware.graphics.composer3.IComposer/default in device VINTF manifest.
+[  111.736296] servicemanager: Caller(pid=725,uid=1000,sid=u:r:hal_graphics_composer_default:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  113.121417] servicemanager: Caller(pid=771,uid=1000,sid=u:r:surfaceflinger:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  113.124357] servicemanager: Caller(pid=771,uid=1000,sid=u:r:surfaceflinger:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  113.819909] servicemanager: Caller(pid=1210,uid=1000,sid=u:r:surfaceflinger:s0) Found android.hardware.graphics.composer3.IComposer/default in device VINTF manifest.
+[  114.461492] servicemanager: Caller(pid=1210,uid=1000,sid=u:r:surfaceflinger:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  114.463928] servicemanager: Caller(pid=1210,uid=1000,sid=u:r:surfaceflinger:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  118.862775] servicemanager: Caller(pid=1359,uid=1000,sid=u:r:surfaceflinger:s0) Found android.hardware.graphics.composer3.IComposer/default in device VINTF manifest.
+[  119.144407] servicemanager: Caller(pid=1359,uid=1000,sid=u:r:surfaceflinger:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  119.146601] servicemanager: Caller(pid=1359,uid=1000,sid=u:r:surfaceflinger:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  123.833263] servicemanager: Caller(pid=1527,uid=1000,sid=u:r:surfaceflinger:s0) Found android.hardware.graphics.composer3.IComposer/default in device VINTF manifest.
+[  124.112652] servicemanager: Caller(pid=1527,uid=1000,sid=u:r:surfaceflinger:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  124.116185] servicemanager: Caller(pid=1527,uid=1000,sid=u:r:surfaceflinger:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  128.880347] servicemanager: Caller(pid=1684,uid=1000,sid=u:r:surfaceflinger:s0) Found android.hardware.graphics.composer3.IComposer/default in device VINTF manifest.
+[  129.181885] servicemanager: Caller(pid=1684,uid=1000,sid=u:r:surfaceflinger:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  129.184068] servicemanager: Caller(pid=1684,uid=1000,sid=u:r:surfaceflinger:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  133.887321] servicemanager: Caller(pid=1851,uid=1000,sid=u:r:surfaceflinger:s0) Found android.hardware.graphics.composer3.IComposer/default in device VINTF manifest.
+[  134.188033] servicemanager: Caller(pid=1851,uid=1000,sid=u:r:surfaceflinger:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  134.191032] servicemanager: Caller(pid=1851,uid=1000,sid=u:r:surfaceflinger:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  138.877395] servicemanager: Caller(pid=2013,uid=1000,sid=u:r:surfaceflinger:s0) Found android.hardware.graphics.composer3.IComposer/default in device VINTF manifest.
+[  139.177090] servicemanager: Caller(pid=2013,uid=1000,sid=u:r:surfaceflinger:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  139.179911] servicemanager: Caller(pid=2013,uid=1000,sid=u:r:surfaceflinger:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  143.906414] servicemanager: Caller(pid=2186,uid=1000,sid=u:r:surfaceflinger:s0) Found android.hardware.graphics.composer3.IComposer/default in device VINTF manifest.
+[  144.219430] servicemanager: Caller(pid=2186,uid=1000,sid=u:r:surfaceflinger:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  144.221953] servicemanager: Caller(pid=2186,uid=1000,sid=u:r:surfaceflinger:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.

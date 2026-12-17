@@ -1,0 +1,12 @@
+/firmware/android/fstab/system dev /dev/block/loop0
+/firmware/android/fstab/system type ext4
+/firmware/android/fstab/system mnt_flags ro,noload
+/firmware/android/fstab/system fsmgr_flags wait,first_stage_mount
+/firmware/android/fstab/vendor dev /dev/block/loop1
+/firmware/android/fstab/vendor type erofs
+/firmware/android/fstab/vendor mnt_flags ro
+/firmware/android/fstab/vendor fsmgr_flags wait,first_stage_mount
+/firmware/android/fstab/misc dev /dev/block/loop3
+/firmware/android/fstab/misc type emmc
+/firmware/android/fstab/misc mnt_flags defaults
+/firmware/android/fstab/misc fsmgr_flags defaults

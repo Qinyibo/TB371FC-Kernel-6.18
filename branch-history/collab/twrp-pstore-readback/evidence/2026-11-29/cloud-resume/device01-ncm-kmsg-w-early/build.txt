@@ -1,0 +1,16 @@
+Guard source commit 03dcfd571b7f8464c9fc4fa83132e7522e1c2203
+Guard source Git blob 874c304a79f1d6d53983ed3645bc21b60818b9c2
+Linux source baseline fd7cfd39c88596fec816639ad83cbf3e9d316372
+Linux release 6.18.64-tb371fc-android16-firststage
+Effective config ../csd-kernel.config
+Arm64 compiler GCC 12.3.0
+Guard flags -static -s -O2 -Wall -Wextra -Werror
+Pinned NCM fragment e58fc26d6f4ed0f1859b55bddd3b8f0d077f3da9 host-work/session-helpers/2026-11-28-codex/los23-local/los23-ncm-detach.sh
+Pinned NCM fragment SHA-256 b62a51b7e44eb2656da3eb7be4fd19a0a9e761514f4be8170a55b9ae648560cc
+Private cloud run /hy-tmp/tb371fc-migration/runs/resume-20261129.CJPjIV
+Repack invocation scripts/los23/native/repack-ipi-cloud.sh device01-ipi <prior Tianma run> device01-ncm-kmsg-w-early ncm-kmsg-w los23-ncm-detach.sh
+Boot v2 image size 80109568 bytes
+Recovered Image, DTB, initramfs and command line byte-identical to build inputs
+Compared with device01-ncm-kmsg-w-procfd, initramfs member /bin/tb371fc-android-guard alone differs
+Previous guard SHA-256 97acf0d17096c2177128b5523351e42b0acab0806c695cdf1b744393dcce7382
+Timed guard SHA-256 92f1208f4ad980b654a527403595b2efdae5211e89950006b3c11bea76abae7f

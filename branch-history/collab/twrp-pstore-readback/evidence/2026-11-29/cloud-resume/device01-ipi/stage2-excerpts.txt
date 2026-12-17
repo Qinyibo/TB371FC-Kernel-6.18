@@ -1,0 +1,43 @@
+6.18 stage2-cdc.log line numbers. Timed lines selected, followed by the final lines of the capture.
+81: [    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=8, Nodes=1
+91: [    2.675120] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+93: [    2.676538] TB371FC_ANDROID_IMAGE_READY system 1334272035
+95: [    2.733004] TB371FC_ANDROID_IMAGE_ACCEPT system 1330784400
+108: [  219.835976] /tb371fc-images/system.raw: OK
+109: [  219.836463] TB371FC_ANDROID_IMAGE_OK system
+110: [  219.836686] TB371FC_ANDROID_IMAGE_READY vendor 388288279
+113: [  219.920414] TB371FC_ANDROID_IMAGE_ACCEPT vendor 388288279
+117: [  276.108599] /tb371fc-images/vendor.raw: OK
+118: [  276.109108] TB371FC_ANDROID_IMAGE_OK vendor
+119: [  276.109313] TB371FC_ANDROID_IMAGE_READY data 9375959
+122: [  276.176219] TB371FC_ANDROID_IMAGE_ACCEPT data 9375959
+126: [  337.337055] /tb371fc-images/data.raw: OK
+127: [  337.337356] TB371FC_ANDROID_IMAGE_OK data
+132: [  337.341874] TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=1
+133: [  337.343412] TB371FC_NATIVE_WATCHDOG_KERNEL
+166: [  337.444090] init: Compiling SELinux policy
+220: [  339.865566] init: init second stage started!
+1371: [  346.258549] init: starting service 'vendor.boot-hal-1-1'...
+1421: [  346.297752] init: Service 'vendor.boot-hal-1-1' (pid 372) exited with status 1
+1445: [  346.318787] servicemanager: Caller(pid=377,uid=1000,sid=u:r:hal_gatekeeper_default:s0) Found android.hardware.security.sharedsecret.ISharedSecret/gatekeeper in device VINTF manifest.
+1449: [  346.319444] servicemanager: Caller(pid=377,uid=1000,sid=u:r:hal_gatekeeper_default:s0) Found android.hardware.gatekeeper.IGatekeeper/default in device VINTF manifest.
+1458: [  346.320914] servicemanager: Caller(pid=373,uid=9999,sid=u:r:hal_keymaster_default:s0) Found android.hardware.security.keymint.IKeyMintDevice/default in device VINTF manifest.
+1460: [  346.321462] servicemanager: Caller(pid=373,uid=9999,sid=u:r:hal_keymaster_default:s0) Found android.hardware.security.secureclock.ISecureClock/default in device VINTF manifest.
+1464: [  346.321997] servicemanager: Caller(pid=373,uid=9999,sid=u:r:hal_keymaster_default:s0) Found android.hardware.security.sharedsecret.ISharedSecret/default in device VINTF manifest.
+1467: [  346.322480] servicemanager: Caller(pid=373,uid=9999,sid=u:r:hal_keymaster_default:s0) Found android.hardware.security.keymint.IRemotelyProvisionedComponent/default in device VINTF manifest.
+1488: [  346.344949] init: Control message: Could not find 'aidl/android.security.maintenance' for ctl.interface_start from pid: 316 (/system/bin/servicemanager)
+1494: [  346.413656] servicemanager: Caller(pid=370,uid=1017,sid=u:r:keystore:s0) Found android.system.keystore2.IKeystoreService/default in framework VINTF manifest.
+1496: [  346.433316] init: Service 'exec 8 (/system/bin/vdc keymaster earlyBootEnded)' (pid 393) exited with status 0 waiting took 0.102000 seconds
+1598: [  346.509375] apexd: Decompressing/system/apex/com.android.wifi.capex to /data/apex/decompressed/com.android.wifi@360499999.decompressed.apex
+1642: [  346.554690] init: Service 'exec 10 (/system/bin/chattr +F /data/media)' (pid 402) exited with status 1 waiting took 0.014000 seconds
+1645: [  351.264154] init: starting service 'vendor.boot-hal-1-1'...
+
+End of CDC capture:
+1639: init: SVC_EXEC service 'exec 10 (/system/bin/chattr +F /data/media)' pid 402 (uid 1023 gid 1023+0 context default) started; waiting...
+1640: init: Service 'exec 10 (/system/bin/chattr +F /data/media)' (pid 402) exited with status 1 waiting took 0.014000 seconds
+1641: init: Sending signal 9 to service 'exec 10 (/system/bin/chattr +F /data/media)' (pid 402) process group...
+1642: [  346.554690] init: Service 'exec 10 (/system/bin/chattr +F /data/media)' (pid 402) exited with status 1 waiting took 0.014000 seconds
+1643: [  346.554720] init: Sending signal 9 to service 'exec 10 (/system/bin/chattr +F /data/media)' (pid 402) process group...
+1644: [  346.554991] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1023/pid_402
+1645: [  351.264154] init: starting service 'vendor.boot-hal-1-1'...
+1646: init: starting service 'vendor.boot-hal-1-1'...

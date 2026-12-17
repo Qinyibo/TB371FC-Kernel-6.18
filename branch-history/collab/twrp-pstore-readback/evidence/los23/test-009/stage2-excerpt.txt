@@ -1,0 +1,27 @@
+[    1.636484] TB371FC-LINUX618-DIAG: hardware watchdog armed
+[    2.650372] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+[  154.026395] TB371FC_ANDROID_IMAGE_OK system
+[  185.835291] TB371FC_ANDROID_IMAGE_OK vendor
+[  247.001566] TB371FC_ANDROID_IMAGE_OK data
+[  247.007785] watchdog: watchdog0: watchdog did not stop!
+[  247.007895] TB371FC_NATIVE_WATCHDOG_RELEASED
+[  249.576873] init: init second stage started!
+[  255.764384] watchdogd: watchdogd started (interval 10, margin 20)!
+uid=2000(shell) gid=2000(shell) groups=2000(shell),1007(log),3009(readproc) context=u:r:shell:s0
+SERVICE watchdogd-gsi running
+SERVICE vendor.keymaster-4-1
+SERVICE vendor.keymasterd
+SERVICE keystore2 running
+SERVICE zygote
+BOOT_DONE
+ls: /dev/qseecom: No such file or directory
+system         339     1   10800828   6932 0                   0 S android.hardware.keymaster@4.1-service-qti
+root           380     1   10775140   3592 0                   0 S watchdogd
+keystore       384     1   11204520  13492 0                   0 S keystore2
+system         396     1   10833640   6780 0                   0 S keymasterd
+END_PROBE
+343.62 2338.36
+running
+[  343.722909] watchdog: watchdog0: watchdog did not stop!
+01-01 00:05:16.897   384   384 W HidlServiceManagement: Waited one second for android.hardware.keymaster@4.0::IKeymasterDevice/default
+[  261.896235] ServiceManagerCppClient: Waited one second for android.security.maintenance (is service started? Number of threads started in the threadpool: 17. Are binder threads started and available?)

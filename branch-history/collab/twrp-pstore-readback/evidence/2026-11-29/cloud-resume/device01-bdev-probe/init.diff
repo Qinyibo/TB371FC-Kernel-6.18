@@ -1,0 +1,52 @@
+--- baseline/init
++++ experiment/init
+@@ -67,9 +66,0 @@
+-ncm=$gadget/functions/ncm.usb0
+-"$bb" mkdir "$ncm" || abort_transfer 'could not create USB NCM'
+-write_attribute "$gadget/bDeviceClass" 0xef
+-write_attribute "$gadget/bDeviceSubClass" 0x02
+-write_attribute "$gadget/bDeviceProtocol" 0x01
+-write_attribute "$gadget/idProduct" 0x0105
+-write_attribute "$ncm/dev_addr" 02:37:1f:c0:00:02
+-write_attribute "$ncm/host_addr" 02:37:1f:c0:00:01
+-"$bb" ln -s "$ncm" "$config/ncm.usb0" || abort_transfer 'could not link USB NCM'
+@@ -77,6 +67,0 @@
+-read -r ncm_iface < "$ncm/ifname" || abort_transfer 'missing USB NCM interface'
+-"$bb" ip addr add 192.168.237.2/30 dev "$ncm_iface" || abort_transfer 'USB NCM address failed'
+-"$bb" ip link set "$ncm_iface" up || abort_transfer 'USB NCM link failed'
+-"$bb" sed "s/^interface .*/interface $ncm_iface/" /tb371fc-udhcpd.conf > /dev/tb371fc-udhcpd.conf
+-"$bb" udhcpd -f -S /dev/tb371fc-udhcpd.conf &
+-dhcp_pid=$!
+@@ -128,26 +113,6 @@
+-"$bb" mount -t tmpfs -o size=4600m,mode=0700 tmpfs /tb371fc-images || stop 'RAM image mount failed'
+-while read -r name cloud_size digest; do
+-    printf '<6>TB371FC_ANDROID_IMAGE_READY %s %s\n' "$name" "$cloud_size" > /dev/kmsg
+-    IFS= read -r size < /dev/ttyGS0 || stop "no size for $name"
+-    case "$size" in ''|*[!0-9]*) stop "invalid size for $name" ;; esac
+-    [ "${#size}" -le 10 ] && [ "$size" -gt 0 ] && [ "$size" -le 3000000000 ] ||
+-        stop "size out of range for $name"
+-    printf '<6>TB371FC_ANDROID_IMAGE_ACCEPT %s %s\n' "$name" "$size" > /dev/kmsg
+-    if ! (set -o pipefail; /bin/tb371fc-ncm-receive "$size" ncm 2>/dev/kmsg |
+-        "$bb" gunzip -c | /bin/tb371fc-sparse "/tb371fc-images/$name.raw"); then
+-        abort_transfer "receive failed for $name"
+-    fi
+-    printf '%s  %s\n' "$digest" "/tb371fc-images/$name.raw" | "$bb" sha256sum -c - > /dev/kmsg 2>&1 ||
+-        abort_transfer "hash mismatch for $name"
+-    printf '<6>TB371FC_ANDROID_IMAGE_OK %s\n' "$name" > /dev/kmsg
+-done < /tb371fc-image-list
+-"$bb" losetup -r /dev/loop0 /tb371fc-images/system.raw || stop 'system loop setup failed'
+-"$bb" losetup -r /dev/loop1 /tb371fc-images/vendor.raw || stop 'vendor loop setup failed'
+-"$bb" losetup /dev/loop2 /tb371fc-images/data.raw || stop 'data loop setup failed'
+-"$bb" umount -l /tb371fc-images || stop 'RAM image mount detach failed'
+-printf '<6>TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=%s\n' "$$" > /dev/kmsg
+-write_attribute "$acm_function/console" 1
+-"$bb" kill "$dhcp_pid" 2>/dev/null || :
+-wait "$dhcp_pid" 2>/dev/null || :
+-printf '<6>TB371FC_NATIVE_WATCHDOG_KERNEL\n' > /dev/kmsg
+-exec /bin/tb371fc-android-guard handoff 2>/dev/kmsg
++log 'CDC-only probe, no runtime image transfer'
++if /bin/tb371fc-bdev-probe 2>/dev/kmsg; then
++    abort_transfer 'RAM block probe complete'
++else
++    abort_transfer 'RAM block probe failed'
++fi

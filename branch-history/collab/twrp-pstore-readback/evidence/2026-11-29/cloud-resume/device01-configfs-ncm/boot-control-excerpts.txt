@@ -1,0 +1,6 @@
+[  334.682303] loop3: detected capacity change from 0 to 128
+[  343.502225] init: starting service 'vendor.boot-hal-1-1'...
+[  343.538081] type=1400 audit(343.531:177): avc:  denied  { getattr } for  comm="android.hardwar" path="/dev/block/loop3" dev="tmpfs" ino=15 scontext=u:r:hal_bootctl_default:s0 tcontext=u:object_r:loop_device:s0 tclass=blk_file permissive=1
+[  343.538151] type=1400 audit(343.531:178): avc:  denied  { read } for  comm="android.hardwar" name="loop3" dev="tmpfs" ino=15 scontext=u:r:hal_bootctl_default:s0 tcontext=u:object_r:loop_device:s0 tclass=blk_file permissive=1
+[  343.538218] type=1400 audit(343.531:179): avc:  denied  { open } for  comm="android.hardwar" path="/dev/block/loop3" dev="tmpfs" ino=15 scontext=u:r:hal_bootctl_default:s0 tcontext=u:object_r:loop_device:s0 tclass=blk_file permissive=1
+[  343.539181] type=1400 audit(343.531:180): avc:  denied  { write } for  comm="android.hardwar" name="loop3" dev="tmpfs" ino=15 scontext=u:r:hal_bootctl_default:s0 tcontext=u:object_r:loop_device:s0 tclass=blk_file permissive=1

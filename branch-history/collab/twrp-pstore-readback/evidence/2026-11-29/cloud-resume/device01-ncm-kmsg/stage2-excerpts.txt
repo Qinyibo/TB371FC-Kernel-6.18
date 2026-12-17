@@ -1,0 +1,52 @@
+Linux 6.18 stage2-cdc.log line numbers. Kernel console lines and sequenced relay records may overlap.
+91: [    2.691410] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+92: TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+109: [  230.879142] TB371FC_ANDROID_IMAGE_OK system
+111: TB371FC_ANDROID_IMAGE_OK system
+118: [  291.951839] TB371FC_ANDROID_IMAGE_OK vendor
+120: TB371FC_ANDROID_IMAGE_OK vendor
+127: [  347.205245] TB371FC_ANDROID_IMAGE_OK data
+129: TB371FC_KMSG_HEARTBEAT uptime=348 ring_overruns=0 incomplete_writes=0
+130: TB371FC_KMSG_HEARTBEAT uptime=349 ring_overruns=0 incomplete_writes=0
+131: [  349.313945] TB371FC_NATIVE_NCM_OFF CDC ACM re-enumerated
+132: TB371FC_KMSG 14,621,349313945,-;TB371FC_NATIVE_NCM_OFF CDC ACM re-enumerated
+138: [  349.318106] TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=1
+141: TB371FC_KMSG 14,625,349318106,-;TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=1
+179: TB371FC_KMSG_HEARTBEAT uptime=350 ring_overruns=0 incomplete_writes=0
+180: TB371FC_KMSG_HEARTBEAT uptime=351 ring_overruns=0 incomplete_writes=0
+273: [  351.533473] init: init second stage started!
+274: TB371FC_KMSG 14,691,351533473,-;init: init second stage started!
+1079: TB371FC_KMSG_HEARTBEAT uptime=352 ring_overruns=0 incomplete_writes=0
+1611: [  352.801686] watchdogd: watchdogd started (interval 10, margin 20)!
+1612: TB371FC_KMSG 14,1359,352801686,-;watchdogd: watchdogd started (interval 10, margin 20)!
+1613: TB371FC_KMSG_HEARTBEAT uptime=353 ring_overruns=0 incomplete_writes=0
+1614: TB371FC_KMSG_HEARTBEAT uptime=354 ring_overruns=0 incomplete_writes=0
+1615: TB371FC_KMSG_HEARTBEAT uptime=355 ring_overruns=0 incomplete_writes=0
+1616: TB371FC_KMSG_HEARTBEAT uptime=356 ring_overruns=0 incomplete_writes=0
+1617: TB371FC_KMSG_HEARTBEAT uptime=357 ring_overruns=0 incomplete_writes=0
+1649: [  357.834130] init: starting service 'vendor.boot-hal-1-1'...
+1653: TB371FC_KMSG 14,1377,357834130,-;init: starting service 'vendor.boot-hal-1-1'...
+1720: [  357.875252] init: Service 'vendor.boot-hal-1-1' (pid 384) exited with status 1
+1725: TB371FC_KMSG 14,1412,357875252,-;init: Service 'vendor.boot-hal-1-1' (pid 384) exited with status 1
+1834: [  358.004562] init: Service 'exec 8 (/system/bin/vdc keymaster earlyBootEnded)' (pid 404) exited with status 0 waiting took 0.093000 seconds
+1841: TB371FC_KMSG 14,1468,358004562,-;init: Service 'exec 8 (/system/bin/vdc keymaster earlyBootEnded)' (pid 404) exited with status 0 waiting took 0.093000 seconds
+1842: TB371FC_KMSG_HEARTBEAT uptime=358 ring_overruns=0 incomplete_writes=0
+2017: [  358.089857] apexd: Decompressing/system/apex/com.android.wifi.capex to /data/apex/decompressed/com.android.wifi@360499999.decompressed.apex
+2028: TB371FC_KMSG 14,1564,358089857,-;apexd: Decompressing/system/apex/com.android.wifi.capex to /data/apex/decompressed/com.android.wifi@360499999.decompressed.apex
+2061: TB371FC_KMSG_HEARTBEAT uptime=359 ring_overruns=0 incomplete_writes=0
+2062: TB371FC_KMSG_HEARTBEAT uptime=360 ring_overruns=0 incomplete_writes=0
+2063: TB371FC_KMSG_HEARTBEAT uptime=361 ring_overruns=0 incomplete_writes=0
+2064: TB371FC_KMSG_HEARTBEAT uptime=362 ring_overruns=0 incomplete_writes=0
+2065: [  362.840380] init: starting service 'vendor.boot-hal-1-1'...
+2066: TB371FC_KMSG 14,1581,362840380,-;init: starting service 'vendor.boot-hal-1-1'...
+2067: TB371FC_KMSG_HEARTBEAT uptime=363 ring_overruns=0 incomplete_writes=0
+2068: TB371FC_KMSG_HEARTBEAT uptime=364 ring_overruns=0 incomplete_writes=0
+2069: TB371FC_KMSG_HEARTBEAT uptime=365 ring_overruns=0 incomplete_writes=0
+2070: TB371FC_KMSG_HEARTBEAT uptime=366 ring_overruns=0 incomplete_writes=0
+2071: TB371FC_KMSG_HEARTBEAT uptime=367 ring_overruns=0 incomplete_writes=0
+2072: TB371FC_KMSG_HEARTBEAT uptime=368 ring_overruns=0 incomplete_writes=0
+2073: TB371FC_KMSG_HEARTBEAT uptime=369 ring_overruns=0 incomplete_writes=0
+2074: TB371FC_KMSG_HEARTBEAT uptime=370 ring_overruns=0 incomplete_writes=0
+2075: TB371FC_KMSG_HEARTBEAT uptime=371 ring_overruns=0 incomplete_writes=0
+2076: TB371FC_KMSG_HEARTBEAT uptime=372 ring_overruns=0 incomplete_writes=0
+2077: TB371FC_KMSG_HEARTBEAT uptime=373 ring_overruns=0 incomplete_writes=0

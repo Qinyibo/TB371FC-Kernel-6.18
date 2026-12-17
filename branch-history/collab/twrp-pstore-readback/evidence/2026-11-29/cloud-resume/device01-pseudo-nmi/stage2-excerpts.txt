@@ -1,0 +1,28 @@
+[    2.728323] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+TB371FC_ANDROID_IMAGE_OK system
+[  214.312706] TB371FC_ANDROID_IMAGE_OK system
+[  274.085104] TB371FC_ANDROID_IMAGE_OK vendor
+TB371FC_ANDROID_IMAGE_OK vendor
+TB371FC_ANDROID_IMAGE_OK data
+[  331.888913] TB371FC_ANDROID_IMAGE_OK data
+TB371FC_SYSRQ_W_SCHEDULED delays=10,20,30
+[  334.003435] TB371FC_NATIVE_NCM_OFF CDC ACM re-enumerated
+TB371FC_KMSG 14,623,334003435,-;TB371FC_NATIVE_NCM_OFF CDC ACM re-enumerated
+[  334.008479] TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=1
+TB371FC_KMSG 14,627,334008479,-;TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=1
+[  336.281833] init: init second stage started!
+TB371FC_KMSG 14,693,336281833,-;init: init second stage started!
+TB371FC_SYSRQ_W_REQUEST sequence=1
+TB371FC_SYSRQ_W_WRITE_COMPLETE sequence=1
+[  342.174002] sysrq: Show Blocked State
+TB371FC_KMSG 6,1358,342174002,-;sysrq: Show Blocked State
+[  342.964327] init: Service 'exec 8 (/system/bin/vdc keymaster earlyBootEnded)' (pid 398) exited with status 0 waiting took 0.083000 seconds
+TB371FC_KMSG 14,1467,342964327,-;init: Service 'exec 8 (/system/bin/vdc keymaster earlyBootEnded)' (pid 398) exited with status 0 waiting took 0.083000 seconds
+TB371FC_SYSRQ_W_REQUEST sequence=2
+TB371FC_SYSRQ_W_WRITE_COMPLETE sequence=2
+[  352.079079] sysrq: Show Blocked State
+[  352.079163] task:khugepaged      state:D stack:0     pid:67    tgid:67    ppid:2      task_flags:0x200040 flags:0x00000010
+[  352.079280]  __flush_work+0x220/0x2a4
+[  352.079295]  flush_workTB371FC_KMSG 6,1577,352079079,-;sysrq: Show Blocked State
+TB371FC_KMSG 6,1578,352079163,-;task:khugepaged      state:D stack:0     pid:67    tgid:67    ppid:2      task_flags:0x200040 flags:0x00000010

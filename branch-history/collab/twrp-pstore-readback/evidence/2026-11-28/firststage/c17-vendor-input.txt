@@ -1,0 +1,10 @@
+/local-user/Documents/Codex/coloros16/TB371FC-C17-KSU-Clean-20261118.zip
+['format', 'product', 'slot', 'super_bytes', 'super_sha256', 'recovery_partition_bytes', 'parts', 'files', 'logical_partitions']
+format 1
+product spinel
+slot a
+super_bytes 12884901888
+super_sha256 e32ac32b007f33225843fac3edbac9002955775669f77263ad1beb390a62f457
+recovery_partition_bytes 104857600
+{'name': 'vendor_a', 'offset': 2045771776, 'bytes': 899739648, 'sha256': '60e4060dac130e5d956fb22c5c88e0a47cbbfaa7fc4b67ef40fee1b6bbf4e56f', 'source': 'worklog/runs/0020-c17-shared-data/vendor-a-c17-shared-data.img'}
+{'name': 'odm_a', 'offset': 2946498560, 'bytes': 15138816, 'sha256': 'eec06da5d0fbab6808028cc7341a495ed810de30b7f931db988ca664a9525a17', 'source': 'base-c16/odm_a.img'}

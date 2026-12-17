@@ -1,0 +1,40 @@
+# 2026-12-06 视频硬解交接：Venus AVC/HEVC 持久化全路径验收完成
+
+## 当前结论
+
+- **验证状态**：`DEVICE_VERIFIED`（AVC/H.264 与 HEVC/H.265 硬件解码已在冷启动免手动状态下通过全路径 60/60 + EOS、自动选型与真实解码帧画质核验，且 144Hz 显示与既有外设基线零回归）。
+- **测试设备**：匿名标识 `device-01`（Lenovo TB371FC / SM8250，A 槽，`product: spinel`，`unlocked: yes`）。
+- **唯一有效路线**：ACK `6.18.65-tb371fc-android16-firststage+` + 普通 `boot_a` + `dtbo_a` + 机内物理 UFS `super`（LineageOS 23 / Android 16）。`recovery_a` 永久保留原厂 TWRP，未触碰。
+
+## 本阶段已完成的关键修复与集成
+
+1. **内核驱动补丁**（[0012-media-venus-vdec-fix-dmabuf-rebind-and-merge-separate-csd.patch](file:///Users/xiuyityer/Documents/ChatGPT/6.18%20内核移植/patches/ack-61865/0012-media-venus-vdec-fix-dmabuf-rebind-and-merge-separate-csd.patch)）：
+   - 修复 `vdec_buf_cleanup()` 在 `V4L2_MEMORY_DMABUF` 换绑槽位 0 时 `inst->buf_count` 瞬时归零误调 `vdec_session_release(inst)` 导致 `event session error 1004` 的主线 Bug；
+   - 在 `vdec.c` 内部实现零 ABI 变更的 16-slot CSD 缓存表，将初始化阶段分离提交的纯 H.264/HEVC CSD 包自动合并到首个含 VCL slice 的帧前送入 Venus 固件。
+2. **AIDL V4L2 Codec2 组件修复**（[codec2-v4l2-fix-noshow-and-dmabuf-slot-reuse.patch](file:///Users/xiuyityer/Documents/ChatGPT/6.18%20内核移植/patches/diagnostic/codec2-v4l2-fix-noshow-and-dmabuf-slot-reuse.patch)）：
+   - 禁用 `V4L2DecodeComponent::detectNoShowFrameWorksAndReportIfFinished`，解决 HEVC 59/60 丢帧；
+   - 绕过内联 `VideoFramePool::shouldDropBuffer` 误丢弃并在 `V4L2Decoder::onVideoFrameReady()` 复用空闲 CAPTURE slot，解决 ByteBuffer 22–23 帧停滞。
+3. **持久化打包与冷启动零干预**（[pack-ack618-ufs-cloud.sh](file:///Users/xiuyityer/Documents/ChatGPT/6.18%20内核移植/scripts/los23/native/pack-ack618-ufs-cloud.sh)）：
+   - 集成 Venus 固件、V4L2 Codec2 库、独立 VINTF 声明、`media_codecs_c2.xml` 注册（移除不可用的 `c2.qti.avc/hevc.decoder`）及 `/vendor/etc/init/init.tb371fc.video.rc`；
+   - 通过 `on post-fs-data` 将服务可执行文件复制至 `/data/misc/tb371fc-c2-v4l2-service`（`unrestricted` linker namespace）避开高通旧 Gralloc mapper 冲突，实现开机自动注册 `android.hardware.media.c2.IComponentStore/v4l2`。
+
+## 实机验收摘要与镜像哈希
+
+- 详细验收报告：[61-2026-12-06-VENUS-AVC-HEVC-PERSISTENT-VERIFIED.md](file:///Users/xiuyityer/Documents/ChatGPT/6.18%20内核移植/docs/PORTING/61-2026-12-06-VENUS-AVC-HEVC-PERSISTENT-VERIFIED.md)
+- 脱敏原始证据：[2026-12-06-venus-codec2-persistent-verified.txt](file:///Users/xiuyityer/Documents/ChatGPT/6.18%20内核移植/evidence/android/2026-12-06-venus-codec2-persistent-verified.txt)
+- 镜像 SHA-256：
+  - `boot_a.img`: `e035606a1278ddbfcf03714a941cea0fd3d983c6a6a7d95dbba0945a123402dc`（含 `0013` 息屏 USB 修复；`#10`）
+  - `dtbo_a.img`: `45fc5e3255adb44d9c3979bb6af9b87508da1508a9230585c38c976be45274c8`
+  - `vendor-ufs.raw`: `2cfc40d9cccf38165ccc95743063d320bbd33d4c6a7506a08b67a797d930897a`
+  - `super.img`: `defc973f6384e7d912f58734a08c40dbf597e371b81d7062254c183fab08c8a5`
+- 冷启动免手动通过项：
+  - `MediaCodec.createDecoderByType("video/avc")` -> `c2.v4l2.avc.decoder`；`video/hevc` -> `c2.v4l2.hevc.decoder`
+  - AVC / HEVC × Surface (`render=true`) / ByteBuffer × 分离 CSD / Inline CSD 全部 `60/60 + EOS`
+  - 导出第 30 帧 PNG 画面清晰无花屏，Venus IRQ `4 -> 634 -> 1269`，`dmesg` 零错误
+  - 息屏 USB 持续在线（[62-2026-12-06-USB-SCREEN-OFF-DISCONNECT-FIX.md](file:///Users/xiuyityer/Documents/ChatGPT/6.18%20内核移植/docs/PORTING/62-2026-12-06-USB-SCREEN-OFF-DISCONNECT-FIX.md)）：息屏 `Dozing` 30 秒 10/10 保持 `configured/high-speed`，无 `HS-PHY not in L2`（拔线后自动 `pm_relax` 恢复 `s2idle`）
+  - 144Hz（`144.00002 Hz`）、SLPI/ADSP `running`、AP500U 手写笔、触控、POGO 键盘/触控板、`wlan0`、USB ADB 均无回归
+
+## 后续建议方向
+
+1. **高分辨率（1080p/4K）视频应用实测与视频硬件编码（`venus-enc`）**（按需扩展）。
+2. **蓝牙 / 扬声器 / 麦克风等剩余外设持续完善**。
