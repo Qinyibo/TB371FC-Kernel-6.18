@@ -1,0 +1,55 @@
+Linux source: fd7cfd39c88596fec816639ad83cbf3e9d316372
+Ubuntu clang version 21.1.8 (++20251221032922+2078da43e25a-1~exp1~20251221153059.70)
+Ubuntu LLD 21.1.8 (compatible with GNU linkers)
+Final kernel release: 6.18.64-tb371fc-diag
+# CONFIG_PSTORE is not set
+Final .config SHA256: c86cd6b79446bba1501489342cf70ae2df439829f81566fc028dce26e2eb4092
+ARM64 Image SHA256: 6a9f71e03455c897085b64d01806661e88adf853394c8fb49ce5c43a2d836248
+PASS clean configuration and both Device Tree Blobs repeat byte for byte
+R5 kernel_size = 0x3089010
+R5 kernel_addr = 0x8000
+R5 ramdisk_size = 0x123bed
+R5 ramdisk_addr = 0x1000000
+R5 second_size = 0x0
+R5 second_addr = 0x0
+R5 tags_addr = 0x100
+R5 page_size = 0x1000
+R5 dtb_addr = 0x1f00000
+R5 command line keys: console earlycon androidboot.hardware androidboot.console androidboot.memcg lpm_levels.sleep_disabled video msm_rtb.filter service_locator.enable androidboot.usbcontroller swiotlb loop.max_part cgroup.memory reboot buildvariant
+usb2: stock overlay 2 failed offline
+Failed to apply 'stock-overlay-2.dtb': FDT_ERR_NOTFOUND
+usb2: stock overlay 7 failed offline
+Failed to apply 'stock-overlay-7.dtb': FDT_ERR_NOTFOUND
+usb2-ufs: stock overlay 2 failed offline
+Failed to apply 'stock-overlay-2.dtb': FDT_ERR_NOTFOUND
+usb2-ufs: stock overlay 7 failed offline
+Failed to apply 'stock-overlay-7.dtb': FDT_ERR_NOTFOUND
+usb2: DWC3 peripheral at high-speed, secondary SD controller disabled, UFS disabled
+usb2-ufs: DWC3 peripheral at high-speed, secondary SD controller disabled, UFS okay
+USB2 and USB2+UFS DTB sources differ only in UFS controller/PHY status.
+PASS identical package bytes for tb371fc-linux618-usb2-diag.img
+PASS independent unpacking matched Image, DTB, init and BusyBox for tb371fc-linux618-usb2-diag.img
+PASS identical package bytes for tb371fc-linux618-usb2-ufs-diag.img
+PASS independent unpacking matched Image, DTB, init and BusyBox for tb371fc-linux618-usb2-ufs-diag.img
+PASS tb371fc-linux618-usb2-diag.img: boot v2 header geometry matches R5, 72089600 bytes
+PASS tb371fc-linux618-usb2-ufs-diag.img: boot v2 header geometry matches R5, 72089600 bytes
+boot.img ARM64 text_offset=0x80000, image_size=0x3a3d000, flags=0xa
+tb371fc-linux618-usb2-diag.img ARM64 text_offset=0x0, image_size=0x4580000, flags=0xa
+tb371fc-linux618-usb2-ufs-diag.img ARM64 text_offset=0x0, image_size=0x4580000, flags=0xa
+linked: dwc3_qcom_probe
+linked: dwc3_probe
+linked: acm_alloc_instance
+linked: qcom_snps_hsphy_probe
+linked: ufs_qcom_probe
+linked: qmp_ufs_probe
+tb371fc-linux618-usb2-diag.img: OK
+tb371fc-linux618-usb2-ufs-diag.img: OK
+
+USB2 device trial (user-authorized one-time fastboot boot)
+product=spinel, unlocked=yes, mode=bootloader, slot=a
+Sending 'boot.img' (70400 KB)                      OKAY [  1.822s]
+Booting                                            FAILED (remote: 'unknown command')
+fastboot: error: Command failed
+Bootloader reboot accepted
+ADB sys.boot_completed=1 build=OPD2413_16.0.0.210(CN01) slot=_a
+ADB kernel: Linux localhost 4.19.325-perf+ #50 SMP PREEMPT Tue Nov 10 2026 21:00:00 +0800 aarch64 Toybox

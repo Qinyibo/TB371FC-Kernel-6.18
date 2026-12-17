@@ -1,0 +1,176 @@
+diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
+index fc8edbc65..3c4fdb6a4 100644
+--- a/arch/arm64/boot/dts/qcom/Makefile
++++ b/arch/arm64/boot/dts/qcom/Makefile
+@@ -281,6 +281,8 @@ dtb-$(CONFIG_ARCH_QCOM)	+= sm8150-sony-xperia-kumano-bahamut.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8150-sony-xperia-kumano-griffin.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-hdk.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-lenovo-tb371fc.dtb
++dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-lenovo-tb371fc-display-tianma.dtb
++dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-lenovo-tb371fc-display-boe.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-mtp.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-samsung-r8q.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-samsung-x1q.dtb
+diff --git a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-display-boe.dts b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-display-boe.dts
+new file mode 100644
+index 000000000..87f279759
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-display-boe.dts
+@@ -0,0 +1,10 @@
++// SPDX-License-Identifier: BSD-3-Clause
++#include "sm8250-lenovo-tb371fc-native-display.dtsi"
++
++&display_backlight {
++	lenovo,backlight-config = <0xda>;
++};
++
++&display_panel {
++	compatible = "lenovo,tb371fc-boe-nt36532", "novatek,nt36523";
++};
+diff --git a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-display-tianma.dts b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-display-tianma.dts
+new file mode 100644
+index 000000000..c193dcbaa
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-display-tianma.dts
+@@ -0,0 +1,10 @@
++// SPDX-License-Identifier: BSD-3-Clause
++#include "sm8250-lenovo-tb371fc-native-display.dtsi"
++
++&display_backlight {
++	lenovo,backlight-config = <0xdb>;
++};
++
++&display_panel {
++	compatible = "lenovo,tb371fc-tianma-nt36532", "novatek,nt36523";
++};
+diff --git a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-native-display.dtsi b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-native-display.dtsi
+new file mode 100644
+index 000000000..939dacab8
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-native-display.dtsi
+@@ -0,0 +1,125 @@
++// SPDX-License-Identifier: BSD-3-Clause
++#include "sm8250-lenovo-tb371fc.dts"
++
++&apps_rsc {
++	regulators-0 {
++		vdd-l7-l12-l14-l15-supply = <&display_s5a>;
++		vdd-s5-supply = <&vph_pwr>;
++
++		display_s5a: smps5 {
++			regulator-name = "vreg_s5a";
++			regulator-min-microvolt = <1824000>;
++			regulator-max-microvolt = <2040000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		display_l14a: ldo14 {
++			regulator-name = "vreg_l14a";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1880000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++	};
++};
++
++&qupv3_id_1 {
++	status = "okay";
++};
++
++&gpi_dma0 {
++	status = "okay";
++};
++
++&gpi_dma1 {
++	status = "okay";
++};
++
++&i2c5 {
++	status = "okay";
++
++	display_backlight: backlight@11 {
++		compatible = "lenovo,tb371fc-ktz8866";
++		reg = <0x11>;
++		lenovo,secondary-bus = <&i2c11>;
++		enable-gpios = <&tlmm 33 GPIO_ACTIVE_HIGH>,
++			       <&tlmm 54 GPIO_ACTIVE_HIGH>,
++			       <&tlmm 77 GPIO_ACTIVE_HIGH>,
++			       <&tlmm 78 GPIO_ACTIVE_HIGH>;
++	};
++};
++
++&i2c11 {
++	status = "okay";
++};
++
++&mdss {
++	status = "okay";
++};
++
++&mdss_dsi0 {
++	qcom,dual-dsi-mode;
++	qcom,master-dsi;
++	qcom,sync-dual-dsi;
++	vdda-supply = <&vreg_l9a>;
++	status = "okay";
++
++	display_panel: panel@0 {
++		reg = <0>;
++		backlight = <&display_backlight>;
++		reset-gpios = <&tlmm 69 GPIO_ACTIVE_LOW>;
++		vddio-supply = <&display_l14a>;
++		rotation = <270>;
++
++		ports {
++			#address-cells = <1>;
++			#size-cells = <0>;
++
++			port@0 {
++				reg = <0>;
++
++				panel_in_0: endpoint {
++					remote-endpoint = <&mdss_dsi0_out>;
++				};
++			};
++
++			port@1 {
++				reg = <1>;
++
++				panel_in_1: endpoint {
++					remote-endpoint = <&mdss_dsi1_out>;
++				};
++			};
++		};
++	};
++};
++
++&mdss_dsi0_out {
++	data-lanes = <0 1 2 3>;
++	remote-endpoint = <&panel_in_0>;
++};
++
++&mdss_dsi0_phy {
++	compatible = "lenovo,tb371fc-dsi-phy-7nm";
++	vdds-supply = <&vreg_l5a>;
++	status = "okay";
++};
++
++&mdss_dsi1 {
++	qcom,dual-dsi-mode;
++	qcom,sync-dual-dsi;
++	assigned-clock-parents = <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
++				 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>;
++	vdda-supply = <&vreg_l9a>;
++	status = "okay";
++};
++
++&mdss_dsi1_out {
++	data-lanes = <0 1 2 3>;
++	remote-endpoint = <&panel_in_1>;
++};
++
++&mdss_dsi1_phy {
++	compatible = "lenovo,tb371fc-dsi-phy-7nm";
++	vdds-supply = <&vreg_l5a>;
++	status = "okay";
++};

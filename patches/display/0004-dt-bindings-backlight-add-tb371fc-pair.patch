@@ -1,0 +1,53 @@
+diff --git a/Documentation/devicetree/bindings/leds/backlight/lenovo,tb371fc-ktz8866.yaml b/Documentation/devicetree/bindings/leds/backlight/lenovo,tb371fc-ktz8866.yaml
+new file mode 100644
+index 000000000..9eef9f5bd
+--- /dev/null
++++ b/Documentation/devicetree/bindings/leds/backlight/lenovo,tb371fc-ktz8866.yaml
+@@ -0,0 +1,47 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/leds/backlight/lenovo,tb371fc-ktz8866.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Lenovo TB371FC paired KTZ8866 backlight
++
++maintainers:
++  - TB371FC Kernel Evolution <<EMAIL>.github.com>
++
++description: |
++  Two KTZ8866 parts at the same address on separate I2C buses drive one
++  backlight. The part on the secondary bus also supplies LCD bias.
++
++properties:
++  compatible:
++    const: lenovo,tb371fc-ktz8866
++
++  reg:
++    maxItems: 1
++    description: Address 0x11, shared by both chips on their respective buses.
++
++  lenovo,secondary-bus:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description: I2C controller for the second KTZ8866 at the same address.
++
++  enable-gpios:
++    items:
++      - description: Board display enable GPIO
++      - description: Hardware enable GPIO
++      - description: Positive bias enable GPIO
++      - description: Negative bias enable GPIO
++
++  lenovo,backlight-config:
++    $ref: /schemas/types.yaml#/definitions/uint32
++    enum: [0xda, 0xdb]
++    description: Stock backlight configuration byte for the BOE or Tianma panel.
++
++required:
++  - compatible
++  - reg
++  - lenovo,secondary-bus
++  - enable-gpios
++  - lenovo,backlight-config
++
++additionalProperties: false

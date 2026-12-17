@@ -1,0 +1,18 @@
+Ubuntu clang version 21.1.8 (++20251221032922+2078da43e25a-1~exp1~20251221153059.70)
+Ubuntu LLD 21.1.8 (compatible with GNU linkers)
+6.18.64-tb371fc-display
+Effective .config SHA256: cadc83d53a1c438885cc6b11c2242367ae246b864353f43735ffa7ef645d6c52
+PASS independent configuration matches
+ffff800080ac6b10 T dpu_encoder_prepare_for_kickoff
+ffff800080b08408 t nt36523_probe
+ffff800080f0599c t acm_alloc_instance
+ffff800080f3f07c t nvt_ts_probe
+ffff800080fa6a8c t tsens_probe
+ffff800080fc8990 t qcom_cpufreq_hw_driver_probe
+PASS independent package and unpack tianma-display
+PASS independent package and unpack tianma-display-touch
+PASS valid-display
+PASS delayed-sysfs
+PASS wrong-stride
+PASS valid-display-touch
+PASS two-touch-devices

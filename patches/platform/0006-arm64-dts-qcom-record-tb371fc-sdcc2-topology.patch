@@ -1,0 +1,94 @@
+Subject: [PATCH 3/3] arm64: dts: qcom: Record TB371FC SDCC2 wiring
+
+Describe the archived board rails, detect and redriver GPIOs, and
+pin states. Keep the controller disabled at this compile stage.
+
+diff --git a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc.dts b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc.dts
+index 5f8d24378..6888cb61a 100644
+--- a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc.dts
++++ b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc.dts
+@@ -89,6 +89,8 @@ regulators-1 {
+ 
+ 		vdd-s8-supply = <&vph_pwr>;
+ 		vdd-bob-supply = <&vph_pwr>;
++		vdd-l4-l5-l6-supply = <&vreg_bob>;
++		vdd-l9-l10-supply = <&vreg_bob>;
+ 
+ 		vreg_s8c: smps8 {
+ 			regulator-name = "vreg_s8c";
+@@ -97,6 +99,20 @@ vreg_s8c: smps8 {
+ 			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+ 		};
+ 
++		vreg_l6c: ldo6 {
++			regulator-name = "vreg_l6c";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <2960000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l9c: ldo9 {
++			regulator-name = "vreg_l9c";
++			regulator-min-microvolt = <2704000>;
++			regulator-max-microvolt = <2960000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
+ 		vreg_bob: bob {
+ 			regulator-name = "vreg_bob";
+ 			regulator-min-microvolt = <3008000>;
+@@ -110,6 +126,54 @@ &qupv3_id_0 {
+ 	status = "okay";
+ };
+ 
++&sdhc_2 {
++	bus-width = <4>;
++	cd-gpios = <&tlmm 14 GPIO_ACTIVE_HIGH>;
++	redriver-power-gpios = <&tlmm 75 GPIO_ACTIVE_HIGH>;
++	vmmc-supply = <&vreg_l9c>;
++	vqmmc-supply = <&vreg_l6c>;
++	pinctrl-names = "default", "sleep";
++	pinctrl-0 = <&sdcc2_active &sdcc2_cd>;
++	pinctrl-1 = <&sdcc2_sleep &sdcc2_cd>;
++};
++
++&tlmm {
++	sdcc2_active: sdcc2-active-state {
++		clk-pins {
++			pins = "sdc2_clk";
++			bias-disable;
++			drive-strength = <16>;
++		};
++
++		cmd-data-pins {
++			pins = "sdc2_cmd", "sdc2_data";
++			bias-pull-up;
++			drive-strength = <16>;
++		};
++	};
++
++	sdcc2_cd: sdcc2-cd-state {
++		pins = "gpio14";
++		function = "gpio";
++		bias-pull-up;
++		drive-strength = <2>;
++	};
++
++	sdcc2_sleep: sdcc2-sleep-state {
++		clk-pins {
++			pins = "sdc2_clk";
++			bias-disable;
++			drive-strength = <2>;
++		};
++
++		cmd-data-pins {
++			pins = "sdc2_cmd", "sdc2_data";
++			bias-pull-up;
++			drive-strength = <2>;
++		};
++	};
++};
++
+ &uart2 {
+ 	status = "okay";
+ };

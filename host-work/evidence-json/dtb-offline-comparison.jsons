@@ -1,0 +1,1343 @@
+{
+  "image": "boot.img",
+  "entries": [
+    {
+      "offset": 0,
+      "size": 538819,
+      "root": {
+        "model": [
+          "Qualcomm Technologies, Inc. kona v2.1 SoC"
+        ],
+        "compatible": [
+          "qcom,kona"
+        ],
+        "qcom,msm-id": [
+          356,
+          131073
+        ],
+        "qcom,board-id": [
+          0,
+          0
+        ]
+      },
+      "matches": [
+        [
+          "compatible",
+          "qcom,cnss-qca6390"
+        ],
+        [
+          "compatible",
+          "tfa,tfa98xx"
+        ],
+        [
+          "node",
+          "qca6390"
+        ],
+        [
+          "node",
+          "qcom,cnss-qca6390@b0000000"
+        ],
+        [
+          "node",
+          "tfa98xx@34"
+        ],
+        [
+          "node",
+          "tfa98xx@35"
+        ],
+        [
+          "node",
+          "tfa98xx@36"
+        ],
+        [
+          "node",
+          "tfa98xx@37"
+        ],
+        [
+          "node",
+          "wcd938x_reset_active"
+        ],
+        [
+          "node",
+          "wcd938x_reset_sleep"
+        ]
+      ]
+    },
+    {
+      "offset": 538819,
+      "size": 538795,
+      "root": {
+        "model": [
+          "Qualcomm Technologies, Inc. kona v2 SoC"
+        ],
+        "compatible": [
+          "qcom,kona"
+        ],
+        "qcom,msm-id": [
+          356,
+          131072
+        ],
+        "qcom,board-id": [
+          0,
+          0
+        ]
+      },
+      "matches": [
+        [
+          "compatible",
+          "qcom,cnss-qca6390"
+        ],
+        [
+          "compatible",
+          "tfa,tfa98xx"
+        ],
+        [
+          "node",
+          "qca6390"
+        ],
+        [
+          "node",
+          "qcom,cnss-qca6390@b0000000"
+        ],
+        [
+          "node",
+          "tfa98xx@34"
+        ],
+        [
+          "node",
+          "tfa98xx@35"
+        ],
+        [
+          "node",
+          "tfa98xx@36"
+        ],
+        [
+          "node",
+          "tfa98xx@37"
+        ],
+        [
+          "node",
+          "wcd938x_reset_active"
+        ],
+        [
+          "node",
+          "wcd938x_reset_sleep"
+        ]
+      ]
+    },
+    {
+      "offset": 1077614,
+      "size": 531877,
+      "root": {
+        "model": [
+          "Qualcomm Technologies, Inc. kona v1 SoC"
+        ],
+        "compatible": [
+          "qcom,kona"
+        ],
+        "qcom,msm-id": [
+          356,
+          65536
+        ],
+        "qcom,board-id": [
+          0,
+          0
+        ]
+      },
+      "matches": [
+        [
+          "compatible",
+          "qcom,cnss-qca6390"
+        ],
+        [
+          "compatible",
+          "tfa,tfa98xx"
+        ],
+        [
+          "node",
+          "qca6390"
+        ],
+        [
+          "node",
+          "qcom,cnss-qca6390@b0000000"
+        ],
+        [
+          "node",
+          "tfa98xx@34"
+        ],
+        [
+          "node",
+          "tfa98xx@35"
+        ],
+        [
+          "node",
+          "tfa98xx@36"
+        ],
+        [
+          "node",
+          "tfa98xx@37"
+        ],
+        [
+          "node",
+          "wcd938x_reset_active"
+        ],
+        [
+          "node",
+          "wcd938x_reset_sleep"
+        ]
+      ]
+    }
+  ],
+  "hits": [
+    [
+      "compatible",
+      "qcom,cnss-qca6390",
+      3
+    ],
+    [
+      "compatible",
+      "tfa,tfa98xx",
+      3
+    ],
+    [
+      "node",
+      "qca6390",
+      3
+    ],
+    [
+      "node",
+      "qcom,cnss-qca6390@b0000000",
+      3
+    ],
+    [
+      "node",
+      "tfa98xx@34",
+      3
+    ],
+    [
+      "node",
+      "tfa98xx@35",
+      3
+    ],
+    [
+      "node",
+      "tfa98xx@36",
+      3
+    ],
+    [
+      "node",
+      "tfa98xx@37",
+      3
+    ],
+    [
+      "node",
+      "wcd938x_reset_active",
+      3
+    ],
+    [
+      "node",
+      "wcd938x_reset_sleep",
+      3
+    ]
+  ]
+}
+{
+  "image": "dtbo.img",
+  "entries": [
+    {
+      "index": 0,
+      "overlay_id": 0,
+      "revision": 0,
+      "size": 178952,
+      "root": {
+        "model": [
+          "Qualcomm Technologies, Inc. kona RUMI"
+        ],
+        "compatible": [
+          "qcom,kona-rumi",
+          "qcom,kona",
+          "qcom,rumi"
+        ],
+        "qcom,board-id": [
+          65551,
+          0
+        ]
+      },
+      "matches": [
+        [
+          "node",
+          "qcom,mdss_dsi_panel_spinel_boe_nt36532_dsc_3k_video"
+        ],
+        [
+          "node",
+          "qcom,mdss_dsi_panel_spinel_tianma_nt36532_dsc_3k_video"
+        ]
+      ]
+    },
+    {
+      "index": 1,
+      "overlay_id": 0,
+      "revision": 0,
+      "size": 252410,
+      "root": {
+        "model": [
+          "Qualcomm Technologies, Inc. kona CDP"
+        ],
+        "compatible": [
+          "qcom,kona-cdp",
+          "qcom,kona",
+          "qcom,cdp"
+        ],
+        "qcom,board-id": [
+          65537,
+          0
+        ]
+      },
+      "matches": [
+        [
+          "compatible",
+          "novatek,NVT-ts"
+        ],
+        [
+          "compatible",
+          "qca,qca6390"
+        ],
+        [
+          "compatible",
+          "qcom,wcd938x-codec"
+        ],
+        [
+          "compatible",
+          "qcom,wcd938x-slave"
+        ],
+        [
+          "node",
+          "bt_qca6390"
+        ],
+        [
+          "node",
+          "novatek@62"
+        ],
+        [
+          "node",
+          "qcom,mdss_dsi_panel_spinel_boe_nt36532_dsc_3k_video"
+        ],
+        [
+          "node",
+          "qcom,mdss_dsi_panel_spinel_tianma_nt36532_dsc_3k_video"
+        ],
+        [
+          "node",
+          "wcd938x-codec"
+        ],
+        [
+          "node",
+          "wcd938x-rx-slave"
+        ],
+        [
+          "node",
+          "wcd938x-tx-slave"
+        ]
+      ]
+    },
+    {
+      "index": 2,
+      "overlay_id": 0,
+      "revision": 0,
+      "size": 502232,
+      "root": {
+        "model": [
+          "Qualcomm Technologies, Inc. kona QRD"
+        ],
+        "compatible": [
+          "qcom,kona-qrd",
+          "qcom,kona",
+          "qcom,qrd"
+        ],
+        "qcom,board-id": [
+          11,
+          0
+        ]
+      },
+      "matches": [
+        [
+          "compatible",
+          "ktz,ktz8866a"
+        ],
+        [
+          "compatible",
+          "ktz,ktz8866b"
+        ],
+        [
+          "compatible",
+          "mitsumi,mm8013c06"
+        ],
+        [
+          "compatible",
+          "novatek,NVT-ts-spi"
+        ],
+        [
+          "compatible",
+          "novatek-mp-criteria-6067"
+        ],
+        [
+          "compatible",
+          "novatek-mp-criteria-6068"
+        ],
+        [
+          "compatible",
+          "qca,qca6390"
+        ],
+        [
+          "compatible",
+          "qcom,wcd938x-codec"
+        ],
+        [
+          "compatible",
+          "qcom,wcd938x-slave"
+        ],
+        [
+          "node",
+          "bt_qca6390"
+        ],
+        [
+          "node",
+          "ktz8866@11"
+        ],
+        [
+          "node",
+          "mitsumi,mm8013@55"
+        ],
+        [
+          "node",
+          "novatek-mp-criteria-6067@0"
+        ],
+        [
+          "node",
+          "novatek-mp-criteria-6068@0"
+        ],
+        [
+          "node",
+          "novatek@0"
+        ],
+        [
+          "node",
+          "qcom,mdss_dsi_panel_spinel_boe_nt36532_dsc_3k_video"
+        ],
+        [
+          "node",
+          "qcom,mdss_dsi_panel_spinel_tianma_nt36532_dsc_3k_video"
+        ],
+        [
+          "node",
+          "wcd938x-codec"
+        ],
+        [
+          "node",
+          "wcd938x-rx-slave"
+        ],
+        [
+          "node",
+          "wcd938x-tx-slave"
+        ]
+      ]
+    },
+    {
+      "index": 3,
+      "overlay_id": 0,
+      "revision": 0,
+      "size": 253233,
+      "root": {
+        "model": [
+          "Qualcomm Technologies, Inc. kona CDP (LCD) tron"
+        ],
+        "compatible": [
+          "qcom,kona-cdp",
+          "qcom,kona",
+          "qcom,cdp"
+        ],
+        "qcom,board-id": [
+          16908289,
+          0
+        ]
+      },
+      "matches": [
+        [
+          "compatible",
+          "novatek,NVT-ts"
+        ],
+        [
+          "compatible",
+          "qca,qca6390"
+        ],
+        [
+          "compatible",
+          "qcom,wcd938x-codec"
+        ],
+        [
+          "compatible",
+          "qcom,wcd938x-slave"
+        ],
+        [
+          "node",
+          "bt_qca6390"
+        ],
+        [
+          "node",
+          "novatek@62"
+        ],
+        [
+          "node",
+          "qcom,mdss_dsi_panel_spinel_boe_nt36532_dsc_3k_video"
+        ],
+        [
+          "node",
+          "qcom,mdss_dsi_panel_spinel_tianma_nt36532_dsc_3k_video"
+        ],
+        [
+          "node",
+          "wcd938x-codec"
+        ],
+        [
+          "node",
+          "wcd938x-rx-slave"
+        ],
+        [
+          "node",
+          "wcd938x-tx-slave"
+        ]
+      ]
+    },
+    {
+      "index": 4,
+      "overlay_id": 0,
+      "revision": 0,
+      "size": 295329,
+      "root": {
+        "model": [
+          "Qualcomm Technologies, Inc. kona standalone MTP"
+        ],
+        "compatible": [
+          "qcom,kona-mtp",
+          "qcom,kona",
+          "qcom,mtp"
+        ],
+        "qcom,board-id": [
+          33619976,
+          0
+        ]
+      },
+      "matches": [
+        [
+          "compatible",
+          "qca,qca6390"
+        ],
+        [
+          "compatible",
+          "qcom,wcd938x-codec"
+        ],
+        [
+          "compatible",
+          "qcom,wcd938x-slave"
+        ],
+        [
+          "node",
+          "bt_qca6390"
+        ],
+        [
+          "node",
+          "qcom,mdss_dsi_panel_spinel_boe_nt36532_dsc_3k_video"
+        ],
+        [
+          "node",
+          "qcom,mdss_dsi_panel_spinel_tianma_nt36532_dsc_3k_video"
+        ],
+        [
+          "node",
+          "wcd938x-codec"
+        ],
+        [
+          "node",
+          "wcd938x-codec-ar"
+        ],
+        [
+          "node",
+          "wcd938x-rx-slave"
+        ],
+        [
+          "node",
+          "wcd938x-rx-slave-ar"
+        ],
+        [
+          "node",
+          "wcd938x-tx-slave"
+        ],
+        [
+          "node",
+          "wcd938x-tx-slave_ar"
+        ]
+      ]
+    },
+    {
+      "index": 5,
+      "overlay_id": 0,
+      "revision": 0,
+      "size": 315883,
+      "root": {
+        "model": [
+          "Qualcomm Technologies, Inc. kona XR 5G UltraSound"
+        ],
+        "compatible": [
+          "qcom,kona-mtp",
+          "qcom,kona",
+          "qcom,mtp"
+        ],
+        "qcom,board-id": [
+          16973832,
+          0
+        ]
+      },
+      "matches": [
+        [
+          "compatible",
+          "qca,qca6390"
+        ],
+        [
+          "compatible",
+          "qcom,wcd938x-codec"
+        ],
+        [
+          "compatible",
+          "qcom,wcd938x-slave"
+        ],
+        [
+          "node",
+          "bt_qca6390"
+        ],
+        [
+          "node",
+          "qcom,mdss_dsi_panel_spinel_boe_nt36532_dsc_3k_video"
+        ],
+        [
+          "node",
+          "qcom,mdss_dsi_panel_spinel_tianma_nt36532_dsc_3k_video"
+        ],
+        [
+          "node",
+          "wcd938x-codec"
+        ],
+        [
+          "node",
+          "wcd938x-codec-ar"
+        ],
+        [
+          "node",
+          "wcd938x-rx-slave"
+        ],
+        [
+          "node",
+          "wcd938x-rx-slave-ar"
+        ],
+        [
+          "node",
+          "wcd938x-tx-slave"
+        ],
+        [
+          "node",
+          "wcd938x-tx-slave_ar"
+        ]
+      ]
+    },
+    {
+      "index": 6,
+      "overlay_id": 0,
+      "revision": 0,
+      "size": 304421,
+      "root": {
+        "model": [
+          "Qualcomm Technologies, Inc. kona AR Glass"
+        ],
+        "compatible": [
+          "qcom,kona-mtp",
+          "qcom,kona",
+          "qcom,mtp"
+        ],
+        "qcom,board-id": [
+          17039368,
+          0
+        ]
+      },
+      "matches": [
+        [
+          "compatible",
+          "qca,qca6390"
+        ],
+        [
+          "compatible",
+          "qcom,wcd938x-codec"
+        ],
+        [
+          "compatible",
+          "qcom,wcd938x-slave"
+        ],
+        [
+          "node",
+          "bt_qca6390"
+        ],
+        [
+          "node",
+          "qcom,mdss_dsi_panel_spinel_boe_nt36532_dsc_3k_video"
+        ],
+        [
+          "node",
+          "qcom,mdss_dsi_panel_spinel_tianma_nt36532_dsc_3k_video"
+        ],
+        [
+          "node",
+          "wcd938x-codec"
+        ],
+        [
+          "node",
+          "wcd938x-codec-ar"
+        ],
+        [
+          "node",
+          "wcd938x-rx-slave"
+        ],
+        [
+          "node",
+          "wcd938x-rx-slave-ar"
+        ],
+        [
+          "node",
+          "wcd938x-tx-slave"
+        ],
+        [
+          "node",
+          "wcd938x-tx-slave_ar"
+        ]
+      ]
+    },
+    {
+      "index": 7,
+      "overlay_id": 0,
+      "revision": 0,
+      "size": 505767,
+      "root": {
+        "model": [
+          "Qualcomm Technologies, Inc. kona HDK"
+        ],
+        "compatible": [
+          "qcom,kona-hdk",
+          "qcom,kona",
+          "qcom,hdk"
+        ],
+        "qcom,board-id": [
+          65567,
+          1
+        ]
+      },
+      "matches": [
+        [
+          "compatible",
+          "ktz,ktz8866a"
+        ],
+        [
+          "compatible",
+          "ktz,ktz8866b"
+        ],
+        [
+          "compatible",
+          "mitsumi,mm8013c06"
+        ],
+        [
+          "compatible",
+          "novatek,NVT-ts-spi"
+        ],
+        [
+          "compatible",
+          "novatek-mp-criteria-6067"
+        ],
+        [
+          "compatible",
+          "novatek-mp-criteria-6068"
+        ],
+        [
+          "compatible",
+          "qca,qca6390"
+        ],
+        [
+          "compatible",
+          "qcom,wcd938x-codec"
+        ],
+        [
+          "compatible",
+          "qcom,wcd938x-slave"
+        ],
+        [
+          "node",
+          "bt_qca6390"
+        ],
+        [
+          "node",
+          "ktz8866@11"
+        ],
+        [
+          "node",
+          "mitsumi,mm8013@55"
+        ],
+        [
+          "node",
+          "novatek-mp-criteria-6067@0"
+        ],
+        [
+          "node",
+          "novatek-mp-criteria-6068@0"
+        ],
+        [
+          "node",
+          "novatek@0"
+        ],
+        [
+          "node",
+          "qcom,mdss_dsi_panel_spinel_boe_nt36532_dsc_3k_video"
+        ],
+        [
+          "node",
+          "qcom,mdss_dsi_panel_spinel_tianma_nt36532_dsc_3k_video"
+        ],
+        [
+          "node",
+          "wcd938x-codec"
+        ],
+        [
+          "node",
+          "wcd938x-rx-slave"
+        ],
+        [
+          "node",
+          "wcd938x-tx-slave"
+        ]
+      ]
+    },
+    {
+      "index": 8,
+      "overlay_id": 0,
+      "revision": 0,
+      "size": 314530,
+      "root": {
+        "model": [
+          "Qualcomm Technologies, Inc. kona XR 5G Fusion"
+        ],
+        "compatible": [
+          "qcom,kona-mtp",
+          "qcom,kona",
+          "qcom,mtp"
+        ],
+        "qcom,board-id": [
+          16908296,
+          0
+        ]
+      },
+      "matches": [
+        [
+          "compatible",
+          "qca,qca6390"
+        ],
+        [
+          "compatible",
+          "qcom,wcd938x-codec"
+        ],
+        [
+          "compatible",
+          "qcom,wcd938x-slave"
+        ],
+        [
+          "node",
+          "bt_qca6390"
+        ],
+        [
+          "node",
+          "qcom,mdss_dsi_panel_spinel_boe_nt36532_dsc_3k_video"
+        ],
+        [
+          "node",
+          "qcom,mdss_dsi_panel_spinel_tianma_nt36532_dsc_3k_video"
+        ],
+        [
+          "node",
+          "wcd938x-codec"
+        ],
+        [
+          "node",
+          "wcd938x-codec-ar"
+        ],
+        [
+          "node",
+          "wcd938x-rx-slave"
+        ],
+        [
+          "node",
+          "wcd938x-rx-slave-ar"
+        ],
+        [
+          "node",
+          "wcd938x-tx-slave"
+        ],
+        [
+          "node",
+          "wcd938x-tx-slave_ar"
+        ]
+      ]
+    },
+    {
+      "index": 9,
+      "overlay_id": 0,
+      "revision": 0,
+      "size": 295457,
+      "root": {
+        "model": [
+          "Qualcomm Technologies, Inc. kona MTP (WS)"
+        ],
+        "compatible": [
+          "qcom,kona-mtp",
+          "qcom,kona",
+          "qcom,mtp"
+        ],
+        "qcom,board-id": [
+          50397192,
+          0
+        ]
+      },
+      "matches": [
+        [
+          "compatible",
+          "qca,qca6390"
+        ],
+        [
+          "compatible",
+          "qcom,wcd938x-codec"
+        ],
+        [
+          "compatible",
+          "qcom,wcd938x-slave"
+        ],
+        [
+          "node",
+          "bt_qca6390"
+        ],
+        [
+          "node",
+          "qcom,mdss_dsi_panel_spinel_boe_nt36532_dsc_3k_video"
+        ],
+        [
+          "node",
+          "qcom,mdss_dsi_panel_spinel_tianma_nt36532_dsc_3k_video"
+        ],
+        [
+          "node",
+          "wcd938x-codec"
+        ],
+        [
+          "node",
+          "wcd938x-codec-ar"
+        ],
+        [
+          "node",
+          "wcd938x-rx-slave"
+        ],
+        [
+          "node",
+          "wcd938x-rx-slave-ar"
+        ],
+        [
+          "node",
+          "wcd938x-tx-slave"
+        ],
+        [
+          "node",
+          "wcd938x-tx-slave_ar"
+        ]
+      ]
+    },
+    {
+      "index": 10,
+      "overlay_id": 0,
+      "revision": 0,
+      "size": 261292,
+      "root": {
+        "model": [
+          "Qualcomm Technologies, Inc. XR kona Standalone"
+        ],
+        "compatible": [
+          "qcom,kona-mtp",
+          "qcom,kona",
+          "qcom,mtp"
+        ],
+        "qcom,board-id": [
+          16842760,
+          0
+        ]
+      },
+      "matches": [
+        [
+          "compatible",
+          "qca,qca6390"
+        ],
+        [
+          "compatible",
+          "qcom,wcd938x-codec"
+        ],
+        [
+          "compatible",
+          "qcom,wcd938x-slave"
+        ],
+        [
+          "node",
+          "bt_qca6390"
+        ],
+        [
+          "node",
+          "qcom,mdss_dsi_panel_spinel_boe_nt36532_dsc_3k_video"
+        ],
+        [
+          "node",
+          "qcom,mdss_dsi_panel_spinel_tianma_nt36532_dsc_3k_video"
+        ],
+        [
+          "node",
+          "wcd938x-codec"
+        ],
+        [
+          "node",
+          "wcd938x-rx-slave"
+        ],
+        [
+          "node",
+          "wcd938x-tx-slave"
+        ]
+      ]
+    },
+    {
+      "index": 11,
+      "overlay_id": 0,
+      "revision": 0,
+      "size": 271669,
+      "root": {
+        "model": [
+          "Qualcomm Technologies, Inc. kona XR APQ SKU4"
+        ],
+        "compatible": [
+          "qcom,kona-mtp",
+          "qcom,kona",
+          "qcom,mtp"
+        ],
+        "qcom,board-id": [
+          17104904,
+          0
+        ]
+      },
+      "matches": [
+        [
+          "compatible",
+          "qca,qca6390"
+        ],
+        [
+          "compatible",
+          "qcom,wcd938x-codec"
+        ],
+        [
+          "compatible",
+          "qcom,wcd938x-slave"
+        ],
+        [
+          "node",
+          "bt_qca6390"
+        ],
+        [
+          "node",
+          "qcom,mdss_dsi_panel_spinel_boe_nt36532_dsc_3k_video"
+        ],
+        [
+          "node",
+          "qcom,mdss_dsi_panel_spinel_tianma_nt36532_dsc_3k_video"
+        ],
+        [
+          "node",
+          "wcd938x-codec"
+        ],
+        [
+          "node",
+          "wcd938x-rx-slave"
+        ],
+        [
+          "node",
+          "wcd938x-tx-slave"
+        ]
+      ]
+    },
+    {
+      "index": 12,
+      "overlay_id": 0,
+      "revision": 0,
+      "size": 295200,
+      "root": {
+        "model": [
+          "Qualcomm Technologies, Inc. kona MTP"
+        ],
+        "compatible": [
+          "qcom,kona-mtp",
+          "qcom,kona",
+          "qcom,mtp"
+        ],
+        "qcom,board-id": [
+          65544,
+          0
+        ]
+      },
+      "matches": [
+        [
+          "compatible",
+          "qca,qca6390"
+        ],
+        [
+          "compatible",
+          "qcom,wcd938x-codec"
+        ],
+        [
+          "compatible",
+          "qcom,wcd938x-slave"
+        ],
+        [
+          "node",
+          "bt_qca6390"
+        ],
+        [
+          "node",
+          "qcom,mdss_dsi_panel_spinel_boe_nt36532_dsc_3k_video"
+        ],
+        [
+          "node",
+          "qcom,mdss_dsi_panel_spinel_tianma_nt36532_dsc_3k_video"
+        ],
+        [
+          "node",
+          "wcd938x-codec"
+        ],
+        [
+          "node",
+          "wcd938x-codec-ar"
+        ],
+        [
+          "node",
+          "wcd938x-rx-slave"
+        ],
+        [
+          "node",
+          "wcd938x-rx-slave-ar"
+        ],
+        [
+          "node",
+          "wcd938x-tx-slave"
+        ],
+        [
+          "node",
+          "wcd938x-tx-slave_ar"
+        ]
+      ]
+    },
+    {
+      "index": 13,
+      "overlay_id": 0,
+      "revision": 0,
+      "size": 253108,
+      "root": {
+        "model": [
+          "Qualcomm Technologies, Inc. kona CDP (LCD)"
+        ],
+        "compatible": [
+          "qcom,kona-cdp",
+          "qcom,kona",
+          "qcom,cdp"
+        ],
+        "qcom,board-id": [
+          65793,
+          0
+        ]
+      },
+      "matches": [
+        [
+          "compatible",
+          "novatek,NVT-ts"
+        ],
+        [
+          "compatible",
+          "qca,qca6390"
+        ],
+        [
+          "compatible",
+          "qcom,wcd938x-codec"
+        ],
+        [
+          "compatible",
+          "qcom,wcd938x-slave"
+        ],
+        [
+          "node",
+          "bt_qca6390"
+        ],
+        [
+          "node",
+          "novatek@62"
+        ],
+        [
+          "node",
+          "qcom,mdss_dsi_panel_spinel_boe_nt36532_dsc_3k_video"
+        ],
+        [
+          "node",
+          "qcom,mdss_dsi_panel_spinel_tianma_nt36532_dsc_3k_video"
+        ],
+        [
+          "node",
+          "wcd938x-codec"
+        ],
+        [
+          "node",
+          "wcd938x-rx-slave"
+        ],
+        [
+          "node",
+          "wcd938x-tx-slave"
+        ]
+      ]
+    }
+  ],
+  "hits": [
+    [
+      "compatible",
+      "ktz,ktz8866a",
+      2
+    ],
+    [
+      "compatible",
+      "ktz,ktz8866b",
+      2
+    ],
+    [
+      "compatible",
+      "mitsumi,mm8013c06",
+      2
+    ],
+    [
+      "compatible",
+      "novatek,NVT-ts",
+      3
+    ],
+    [
+      "compatible",
+      "novatek,NVT-ts-spi",
+      2
+    ],
+    [
+      "compatible",
+      "novatek-mp-criteria-6067",
+      2
+    ],
+    [
+      "compatible",
+      "novatek-mp-criteria-6068",
+      2
+    ],
+    [
+      "compatible",
+      "qca,qca6390",
+      13
+    ],
+    [
+      "compatible",
+      "qcom,wcd938x-codec",
+      13
+    ],
+    [
+      "compatible",
+      "qcom,wcd938x-slave",
+      13
+    ],
+    [
+      "node",
+      "bt_qca6390",
+      13
+    ],
+    [
+      "node",
+      "ktz8866@11",
+      2
+    ],
+    [
+      "node",
+      "mitsumi,mm8013@55",
+      2
+    ],
+    [
+      "node",
+      "novatek-mp-criteria-6067@0",
+      2
+    ],
+    [
+      "node",
+      "novatek-mp-criteria-6068@0",
+      2
+    ],
+    [
+      "node",
+      "novatek@0",
+      2
+    ],
+    [
+      "node",
+      "novatek@62",
+      3
+    ],
+    [
+      "node",
+      "qcom,mdss_dsi_panel_spinel_boe_nt36532_dsc_3k_video",
+      14
+    ],
+    [
+      "node",
+      "qcom,mdss_dsi_panel_spinel_tianma_nt36532_dsc_3k_video",
+      14
+    ],
+    [
+      "node",
+      "wcd938x-codec",
+      13
+    ],
+    [
+      "node",
+      "wcd938x-codec-ar",
+      6
+    ],
+    [
+      "node",
+      "wcd938x-rx-slave",
+      13
+    ],
+    [
+      "node",
+      "wcd938x-rx-slave-ar",
+      6
+    ],
+    [
+      "node",
+      "wcd938x-tx-slave",
+      13
+    ],
+    [
+      "node",
+      "wcd938x-tx-slave_ar",
+      6
+    ]
+  ]
+}

@@ -1,0 +1,19 @@
+Sending 'recovery_a' (83440 KB)                    OKAY [  2.052s]
+Writing 'recovery_a'                               OKAY [  0.259s]
+Finished. Total time: 2.366s
+Rebooting into recovery                            OKAY [  0.002s]
+Finished. Total time: 0.002s
+Restoring exact recovery_a archive
+Sending 'recovery_a' (102400 KB)                   OKAY [  2.523s]
+Writing 'recovery_a'                               OKAY [  0.301s]
+Finished. Total time: 2.843s
+Rebooting                                          OKAY [  0.000s]
+Finished. Total time: 0.000s
+sys.boot_completed=1
+ro.build.display.id=OPD2413_16.0.0.210(CN01)
+ro.boot.slot_suffix=_a
+kernel=4.19.325-perf+ #50 SMP PREEMPT Tue Nov 10 2026 21:00:00 +0800
+recovery_a live=2fb51812b4625573a6ee654b093731a56720fde5a68fa9552acda6a8bd464fd7 archive=2fb51812b4625573a6ee654b093731a56720fde5a68fa9552acda6a8bd464fd7 match=True
+vbmeta_a live=5faf802f3d821512505c42a9fa0dba5b969f135fd5ec3bf6686e8448e741a169 archive=5faf802f3d821512505c42a9fa0dba5b969f135fd5ec3bf6686e8448e741a169 match=True
+dtbo_a live=d82c51b5b85c8a9c7d8a163d4fc24e61f7abbd93f5728a7235dcfb809e3b8b17 archive=d82c51b5b85c8a9c7d8a163d4fc24e61f7abbd93f5728a7235dcfb809e3b8b17 match=True
+Matched 3/3

@@ -1,0 +1,42 @@
+# TB371FC 6.18 / kexec 产物 SHA256
+# 校验：sha256sum -c ARTIFACTS-SHA256.txt
+# GitHub Release: https://github.com/Qinyibo/TB371FC-Kernel-Evolution/releases/tag/artifacts-2026-11-21-kexec-handoff
+# 下载：https://github.com/Qinyibo/TB371FC-Kernel-Evolution/releases/download/artifacts-2026-11-21-kexec-handoff/<asset-name>
+# 本机根目录：
+# <HOST-HOME>\Documents\Codex\2026-11-20\new-chat-6\outputs\
+#
+# Release 资产名与本机相对路径的差异：
+#   tb371fc-linux618-shared-display-adreno-Image  == tianma-display/Image
+#                                                  == tianma-display-touch/Image
+#                                                  == adreno/Image
+#   kexec-usb2-Image / *-initramfs.cpio.gz / pcie-wlan-Image / check-adreno650 以资产名为准
+
+# Recovery kexec 跳转（只刷 recovery_a）
+746a459f0d34f243e7c70bf4146cca8aa35be7b34fc651273ab8fff9650aa4c7  85442560  tb371fc-recovery-handoff/tb371fc-r108-kexec-handoff.img
+884ac5680b1c931790a5f970c0283169ce0fe758f4a838dff6a08ca7913fe9ac  85442560  tb371fc-recovery-handoff-v2/tb371fc-r108-kexec-handoff-wdt.img
+659b595567112f24baf96a7a380925df73c1fe489ae3890bba63b7eda3aceff2  85438464  tb371fc-recovery-handoff-v3/tb371fc-r108-kexec-handoff-wdt-off.img
+b4a0d88c204b2ed8bd98702d1400d12d3e35753ec2269dd57ab84f64b49251d6  85442560  tb371fc-recovery-load-check/tb371fc-r108-kexec-load-check.img
+
+# Linux 6.18 USB2 诊断 boot 镜像（bootloader 对 boot 返回 unknown command）
+645e8e120902fc55d07062e66201e753485fa89d8509b74a2eaeacf407bab165  72089600  tb371fc-linux618-diagnostic/tb371fc-linux618-usb2-diag.img
+4af5f1ca94316dcf8ce4155a2b52050105f9851387bc2924297c6044c57d2766  72089600  tb371fc-linux618-diagnostic/tb371fc-linux618-usb2-ufs-diag.img
+
+# ACK16 诊断镜像
+0e3cd0a1572cd4294568d2f6e326079cf8559ee4250c0fc9e554da0299e58d77  36208640  tb371fc-ack16-diagnostic/tb371fc-ack16-usb2-diag.img
+b3ef3e13147d435901b037b7fa3e1fe2775907c7d4cdda6381c89c65de31e52e  36274176  tb371fc-ack16-diagnostic/tb371fc-ack16-usb2-ufs-diag.img
+
+# kexec 载荷 Image（不入库；board.dtb / cmdline 已放在 host-work/outputs-raw/）
+6a9f71e03455c897085b64d01806661e88adf853394c8fb49ce5c43a2d836248  70965760  tb371fc-linux618-diagnostic/kexec-usb2/Image
+28955e465173a6cc7fc48d858b6a386e8a91586c72bb9285dac44d774bdaede5   1006287  tb371fc-linux618-diagnostic/kexec-usb2/initramfs.cpio.gz
+ad9b1ef1278e38c72da4462408fb99c3345d871be4da33e37290e6ba4cbce73c  42666496  tb371fc-linux618-display/tianma-display/Image
+7849e569fcec54090234d652ee47aaa5f6154747bd4ee7df3cfb804184b40ccc   1058708  tb371fc-linux618-display/tianma-display/initramfs.cpio.gz
+ad9b1ef1278e38c72da4462408fb99c3345d871be4da33e37290e6ba4cbce73c  42666496  tb371fc-linux618-display/tianma-display-touch/Image
+0b84f5ac1e861c18a65570782d6fa60c3535aedaacb587c3b44e46cd4c799e54   1164162  tb371fc-linux618-display/tianma-display-touch/initramfs.cpio.gz
+ad9b1ef1278e38c72da4462408fb99c3345d871be4da33e37290e6ba4cbce73c  42666496  tb371fc-linux618-peripherals/adreno/Image
+a6d6c78603684bc7c8ed03c2020a39bbac1191f7e2e7560a9a16565ac1a015f4   1109107  tb371fc-linux618-peripherals/adreno/initramfs.cpio.gz
+3d14eb78d6c6fd76955cd951c0e2e58a4de173a6829410837e1dcab4ca7c75f9  42797568  tb371fc-linux618-peripherals/pcie-wlan/Image
+5d037a4c754d660688658dcb9a1d5947d38f2aa39b002bd4c027be8b8a0edcb2   1151862  tb371fc-linux618-peripherals/pcie-wlan/initramfs.cpio.gz
+0cb9adce5fb50a898fba5e91651efcd3f3c1da9d8a2fc5dbc9ed6e5ded5dc8a3     71240  tb371fc-linux618-peripherals/render-check/check-adreno650
+
+# 本机构建树中的参考 Image.gz（不在 outputs/）
+4a739799725e818fc4f9ca52334952a129b6a13fb57c8e201ea716401568a326  14942274  ../work/tb371fc-ufs-early-build/Image.gz
