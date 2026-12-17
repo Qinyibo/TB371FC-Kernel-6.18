@@ -1,0 +1,11 @@
+01-09 07:55:48.034  1879  2027 E PersistentDataBlockService: java.io.FileNotFoundException: /dev/block/bootdevice/by-name/frp: open failed: EACCES (Permission denied)
+01-09 07:55:48.034  1879  2027 E PersistentDataBlockService: 	at java.io.FileInputStream.<init>(FileInputStream.java:179)
+01-09 07:55:48.034  1879  2027 E PersistentDataBlockService: Caused by: android.system.ErrnoException: open failed: EACCES (Permission denied)
+01-09 07:55:48.034  1879  2027 E PersistentDataBlockService: failed to format block
+01-09 07:55:48.034  1879  2027 E PersistentDataBlockService: java.io.FileNotFoundException: /dev/block/bootdevice/by-name/frp: open failed: EACCES (Permission denied)
+01-09 07:55:48.034  1879  2027 E PersistentDataBlockService: 	at java.io.RandomAccessFile.<init>(RandomAccessFile.java:307)
+01-09 07:55:48.034  1879  2027 E PersistentDataBlockService: 	at java.io.RandomAccessFile.<init>(RandomAccessFile.java:237)
+01-09 07:55:48.034  1879  2027 E PersistentDataBlockService: 	at java.io.RandomAccessFile.<init>(RandomAccessFile.java:154)
+01-09 07:55:48.034  1879  2027 E PersistentDataBlockService: 	at com.android.server.pdb.PersistentDataBlockService.formatPartitionLocked(PersistentDataBlockService.java:542)
+01-09 07:55:48.034  1879  2027 E PersistentDataBlockService: Caused by: android.system.ErrnoException: open failed: EACCES (Permission denied)
+01-09 07:55:48.490  1879  1879 V SystemServerTiming: StartAudioService took to complete: 140ms

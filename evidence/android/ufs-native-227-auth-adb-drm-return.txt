@@ -1,0 +1,64 @@
+TB371FC 227 authenticated ADB and late DRM return, 2026-12-04 Asia/Shanghai.
+
+Base 226, same Image/modules/DTB, early panel init, scratch encrypted
+metadata and userdata. Android system/vendor are read directly from UFS.
+Only test recovery_a and the verified temporary vendor were installed.
+The diagnostic return program issues RESTART2 directly from a child and
+reports returned errno or a pending child stack. No production reboot
+behavior or extra write scope is introduced.
+
+Added androidboot.tb371fc_usb_adb=1 for the existing GSI configfs rule.
+Removed four LSM names (lockdown, yama, loadpin, safesetid) whose Kconfig
+options are unset to keep the complete command line in the first 512-byte
+boot field. Auth remains enabled. Boot image test-227.img SHA-256:
+15195443f3be3f950b74211d329547277478921ea24cc7e66e40ab7ecc9dff69
+Raw: D:/capture/test-227-ack-return-adb/.
+
+device-r1/cdc.log:573 displays a connected DSI-1 mode 2944x1840 at
+8.982047 s, :1808 selects the intended Android init rule, :2663 records
+init_user0 exiting 0 at 23.690803 s, and :3654 reports FFS ready=1 with
+adbd running. usb-descriptors.txt shows VID 1d6b PID 0106 exposing ACM
+and ff/42/01 ADB interface. Windows sees COM8 and the ADB child.
+Default local ADB port 5037 authenticated TB371FC-LINUX618-DIAG and
+returned ACK 6.18.65, SDK 36, ro.adb.secure=1, A slot and boot ID
+29e7eff2-f0f5-41a1-9a24-133826936792. Libusb port 5038 did not find
+the device in this round. The user saw the boot animation. SurfaceFlinger
+held PID 845 while system_server and Zygote recycled. boot_completed was
+unset. A crash-buffer copy attempted late in the same boot failed with
+an I/O error; the framework crash root cause remains unverified.
+
+adb-reboot-tasks.txt reports the guard child 4196 in an interruptible
+sleep, wchan drm_atomic_helper_swap_state. Its stack shows RESTART2 reached
+__arm64_sys_reboot -> kernel_restart -> device_shutdown ->
+msm_kms_shutdown -> drm_atomic_helper_shutdown -> disable_all ->
+drm_atomic_helper_commit -> drm_atomic_helper_swap_state.
+This identifies the failure for this boot below the reboot syscall.
+A host command first checked exact boot ID, task name, complete stack and
+all 97 UFS block nodes still read-only. Then it sent TERM to that one
+task, reusing the recovery proven in 162. The same bootloader Fastboot
+returned without a manual keypress. This is a diagnostic recovery, not a
+fix for graceful shutdown with an active display.
+
+Restored from same-device Fastboot to original TWRP. Full readback
+matched recovery_a 2fb51812b4625573a6ee654b093731a56720fde5a68fa9552acda6a8bd464fd7,
+vendor_a b08b1c213f00078be587f28bfeed298f2db80f1e36f463d266d28f38d25cd016,
+boot_a 123f86d1650656ad2581687d59d5bc587b3948d6852ed8e667415dc501833626,
+and misc 8da2a417164d16dc15e3d41de1e769b8cf652c65254f784055d3c82a25c56a06.
+Normal boot_a and FBE on physical userdata remain open.
+
+R2 used exactly the same 227 image, with the native 5037 ADB observer
+started before boot. Raw: D:/capture/test-227-ack-return-adb-live-r2/.
+Authenticated samples: boot ef7235f3-4783-47c6-9d8e-ee81ac390d2c, SDK
+36, ro.adb.secure=1, A; SurfaceFlinger PID 853 ran across framework
+restarts. crash.log:542,740,1000,1352 record four system_server fatal
+exceptions on PhotonicModulator. Each came from ILights.setLightState
+returning ServiceSpecificException code -13 (EACCES). The earlier
+device-r1/cdc.log:2912,3270 reports the test's existing Lights alias
+setup did not resolve 5-0011 and was not bound. The Linux backlight
+device name/permissions still need direct Android-namespace readback to
+distinguish an absent node from a different path or access failure.
+framework.log separately shows PDB file EACCES. The repeated fatal stack
+identifies the first crash boundary to fix; it does not resolve PDB.
+ADB was still authenticated at uptime 64.55 and then detached after the
+65-second guard. No TERM was sent in R2. The same A-slot bootloader
+appeared, and original TWRP, vendor and misc passed full readback.

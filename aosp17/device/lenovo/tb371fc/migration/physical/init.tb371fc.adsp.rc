@@ -1,0 +1,25 @@
+on fs
+    mkdir /mnt/vendor 0755 root root
+    mkdir /mnt/vendor/persist 0771 root system
+    wait /dev/block/platform/soc@0/1d84000.ufshc/by-name/persist 5
+    mount ext4 /dev/block/platform/soc@0/1d84000.ufshc/by-name/persist /mnt/vendor/persist ro noatime nosuid nodev
+    mkdir /dev/sns_reg_rw 0775 root system
+    mkdir /dev/sns_reg_rw/registry 0775 root system
+    exec -- /vendor/bin/tb371fc-sensor-registry
+    start vendor.tb371fc_pd_mapper
+    wait /dev/fastrpc-sdsp 5
+    start vendor.tb371fc_hexagonrpcd_sdsp
+
+on boot
+    start vendor.sensors.qti
+    start vendor.sensors-hal-2-0-multihal
+
+service vendor.tb371fc_pd_mapper /vendor/bin/pd-mapper
+    user root
+    group root system
+    disabled
+
+service vendor.tb371fc_hexagonrpcd_sdsp /vendor/bin/hexagonrpcd -f /dev/fastrpc-sdsp -d sdsp -s -R /vendor/etc/hexagonrpcd-root
+    user root
+    group root system
+    disabled

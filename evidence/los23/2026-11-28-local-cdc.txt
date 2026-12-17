@@ -1,0 +1,81 @@
+TB371FC device01 / spinel / A slot. 2026-11-28 (+08:00).
+Each candidate write targeted only recovery_a with the same-device backup checked.
+
+[local-test-009]
+Recovery SHA-256 f1ff523dc497d167bd7ebcc4d6159f9922c0e1198c70fc66f8c20b372ba1b787
+Sending 'recovery_a' (77952 KB)                    OKAY [  2.027s]
+Writing 'recovery_a'                               OKAY [  0.161s]
+[    7.927877] TB371FC R108 source handoff: 6.18 handoff ready: waiting for one host trigger
+Returned to Fastboot. product=spinel slot=a is-userspace=no
+Offline initramfs comparison found a referenced but missing /bin/tb371fc-modules.
+
+[local-test-009-r2]
+Recovery SHA-256 d4fdec1a82d6d80056a07cf3ad7a86c22cd1820b38a6b306ee77914a1311951a
+Sending 'recovery_a' (77952 KB)                    OKAY [  2.031s]
+Writing 'recovery_a'                               OKAY [  0.169s]
+[    1.590209] TB371FC-LINUX618-DIAG: hardware watchdog armed
+[    2.598922] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+[    2.600445] TB371FC_ANDROID_IMAGE_READY system 1334270664
+[    2.689646] TB371FC_ANDROID_IMAGE_ACCEPT system 1334270664
+Sending system, 1,334,270,664 bytes
+serial.serialutil.SerialTimeoutException: Write timeout
+
+[local-test-009-r3]
+Recovery SHA-256 092da0aec9e511bdd0f5a08280ca7e91452cd4fb83b2297e40006005175bb6f6
+[    2.617900] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+[    4.543163] TB371FC_ANDROID_IMAGE_ACCEPT system 1334270664
+[    4.700621] TB371FC_ANDROID_TRANSFER_FIRST bytes=4095
+RuntimeError: system: CDC write timed out after 3,506,176 confirmed bytes
+Subsequently confirmed bootloader Fastboot on device01, slot a.
+
+[local-test-009-r3-paced]
+Rebooted the preceding verified recovery image, without another flash.
+The host used 4 KiB writes with pacing. The observer reported a visibly lit black panel during the transfer, before the Android init handoff.
+[    2.648505] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+[  723.921051] TB371FC_ANDROID_IMAGE_OK system
+[  926.650143] TB371FC_ANDROID_IMAGE_OK vendor
+[  985.045012] TB371FC_ANDROID_IMAGE_OK data
+[  985.051521] TB371FC_NATIVE_WATCHDOG_RELEASED
+[  987.404280] init: Loading SELinux policy
+[  987.586215] init: init second stage started!
+[  993.737167] watchdogd: watchdogd started (interval 10, margin 20)!
+uid=2000(shell) gid=2000(shell) groups=2000(shell),1007(log),3009(readproc) context=u:r:shell:s0
+6.18.64-tb371fc-android16-firststage
+ro.build.version.sdk=36
+ro.boot.slot_suffix=_a
+sys.boot_completed=
+init.svc.watchdogd-gsi=running
+init.svc.servicemanager=running
+init.svc.adbd=
+init.svc.zygote=
+sys.usb.config=
+sys.usb.state=
+sys.usb.ffs.ready=
+sys.usb.controller=a600000.usb
+38 29 7:0 / / ro,nodev,relatime shared:1 - ext4 /dev/block/loop0 ro,seclabel,norecovery
+39 38 7:1 / /vendor ro,relatime shared:8 - erofs /dev/block/loop1 ro,seclabel,user_xattr,acl,cache_strategy=readaround
+100 30 0:38 / /dev/binderfs rw,relatime shared:24 - binder binder rw,max=1048576,stats=global
+112 38 7:2 / /data rw,nosuid,nodev,noatime shared:28 - ext4 /dev/block/loop2 rw,seclabel
+ls: /dev/usb-ffs/adb: No such file or directory
+ls: /dev/qseecom: No such file or directory
+Host ADB listed no tablet. Fastboot was independently verified after the host tool 45 s observation window.
+
+[local-test-009-r5-ncm-attach]
+Recovery SHA-256 d12b8d1d32733eb881fd0ece9189dd4f7870ff8a610db0391a75ba1993926f0b
+Windows reported UsbNcm Host Device, own test IPv4 address preferred.
+The first Windows run saw a transient empty COM device name. Attached to the same live Stage-2 NCM/CDC gadget after COM5 enumerated.
+[    3.664041] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+[   91.410156] TB371FC_ANDROID_IMAGE_ACCEPT system 1334270664
+[  243.576655] TB371FC_ANDROID_IMAGE_OK system
+[  250.555765] TB371FC_ANDROID_IMAGE_ACCEPT vendor 377399475
+[  285.623625] TB371FC_ANDROID_IMAGE_OK vendor
+[  285.822699] TB371FC_ANDROID_IMAGE_ACCEPT data 9375921
+[  346.971863] TB371FC_ANDROID_IMAGE_OK data
+[  346.978023] TB371FC_NATIVE_WATCHDOG_RELEASED
+[  349.476928] init: init second stage started!
+6.18.64-tb371fc-android16-firststage
+ro.build.version.sdk=36
+sys.boot_completed=
+init.svc.adbd=
+Returned to Fastboot. product=spinel slot=a is-userspace=no
+First transfer acknowledgement to final device-side SHA-256 completion: 255.56 s. Paced serial baseline: 980.50 s.

@@ -1,0 +1,48 @@
+--- a/tb371fc_firstcard_listen.c
++++ b/tb371fc_firstcard_listen.c
+@@ -20,8 +20,11 @@
+ static unsigned int audition_addr = 0x34;
+ module_param(audition_addr, uint, 0400);
+ MODULE_PARM_DESC(audition_addr, "Select exactly one QS codec for this supervised playback");
+-static struct device_node *amp_node[1];
+-static struct snd_soc_dai_link_component amp[1];
++static bool qs_group;
++module_param(qs_group, bool, 0400);
++MODULE_PARM_DESC(qs_group, "TB371FC supervised four-QS group");
++static struct device_node *amp_node[ARRAY_SIZE(amp_node_names)];
++static struct snd_soc_dai_link_component amp[ARRAY_SIZE(amp_node_names)];
+ static struct platform_device *pdev;
+ static struct device_node *asm_node, *afe_node, *adm_node;
+ static struct snd_soc_dai_link_component fe_cpu, fe_platform, be_cpu, be_platform;
+@@ -108,7 +111,7 @@
+   .id = PRIMARY_TDM_RX_0, .name = "Primary TDM RX enumeration",
+   .stream_name = "Primary TDM RX enumeration", .cpus = &be_cpu, .num_cpus = 1,
+   .platforms = &be_platform, .num_platforms = 1,
+-  .codecs = amp, .num_codecs = ARRAY_SIZE(amp),
++  .codecs = amp, .num_codecs = 1,
+   .no_pcm = 1, .playback_only = 1, .nonatomic = 1, .ops = &tb_be_ops, .be_hw_params_fixup = tb_be_fixup,
+  },
+ };
+@@ -145,8 +148,7 @@
+ 
+  if (audition_addr < 0x34 || audition_addr > 0x37)
+   return -EINVAL;
+- if (ARRAY_SIZE(amp) != 1)
+-  return -EINVAL;
++ links[1].num_codecs = qs_group ? ARRAY_SIZE(amp) : 1;
+ 
+  asm_node = of_find_node_by_path(APR_PATH "/service@7/dais");
+  afe_node = of_find_node_by_path(APR_PATH "/service@4/dais");
+@@ -159,8 +161,10 @@
+  ret = named_dai(&be_cpu, afe_node, PRIMARY_TDM_RX_0);
+  if (ret)
+   goto fail;
+- for (i = 0; i < ARRAY_SIZE(amp_node); i++) {
+-  amp_node[i] = of_find_node_by_path(amp_node_names[audition_addr - 0x34]);
++ for (i = 0; i < links[1].num_codecs; i++) {
++  unsigned int n = qs_group ? i : audition_addr - 0x34;
++
++  amp_node[i] = of_find_node_by_path(amp_node_names[n]);
+   if (!amp_node[i] || !of_device_is_available(amp_node[i]) ||
+       !of_device_is_compatible(amp_node[i], "nxp,tfa9894")) {
+    ret = -ENODEV;

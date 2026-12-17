@@ -1,0 +1,13 @@
+/artifacts/
+/out/
+/scratch/
+__pycache__/
+*.img
+*.ko
+*.apk
+*.raw
+*.zst
+
+# 2026-12-17 narrow re-inclusion for archive bin evidence
+!archive-20261216/images/**
+!archive-20261216/candidates-20261216/**/*.ko

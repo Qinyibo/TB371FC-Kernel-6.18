@@ -1,0 +1,2 @@
+obj-m += tb371fc_live_fe.o tb371fc_live_card.o tb371fc_live_afe.o tb371fc_live_zero.o
+ccflags-y += -I$(srctree)/sound/soc/qcom

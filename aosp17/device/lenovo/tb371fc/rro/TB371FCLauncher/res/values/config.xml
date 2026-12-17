@@ -1,0 +1,5 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <!-- Keep full-resolution recents thumbnails cached across overview visits. -->
+    <bool name="config_enableTaskSnapshotPreloading">false</bool>
+</resources>

@@ -1,0 +1,13 @@
+01-09 07:55:47.070  1502  1502 D SystemServerTiming: StartWindowManagerService
+01-09 07:55:47.099  1502  1502 V SystemServerTiming: StartWindowManagerService took to complete: 29ms
+01-09 07:55:47.466  1502  1502 D SystemServerTiming: UpdatePackagesIfNeeded
+01-09 07:55:48.049  1502  1942 I ArtService: Dexopt result: [packageName = com.android.systemui] DexContainerFileDexoptResult{dexContainerFile=/system/system_ext/priv-app/SystemUI/SystemUI.apk, primaryAbi=true, abi=arm64-v8a, actualCompilerFilter=speed, status=SKIPPED, dex2oatWallTimeMillis=0, dex2oatCpuTimeMillis=0, sizeBytes=0, sizeBeforeBytes=0, extendedStatusFlags=[]}
+01-09 07:55:48.055  1502  1502 V SystemServerTiming: UpdatePackagesIfNeeded took to complete: 588ms
+01-09 07:55:48.412  1502  1502 D SystemServerTiming: StartAudioService
+01-09 07:55:48.413  1502  1502 I SystemServiceManager: Starting com.android.server.audio.AudioService$Lifecycle
+01-09 07:55:50.733   838   838 E adsprpcd: vendor/qcom/proprietary/adsprpc/src/adsprpcd.c:56:adsp daemon will restart after 25ms...
+01-09 07:55:50.757   839   839 E ion     : open /dev/ion failed: No such file or directory
+01-09 07:55:50.757   839   839 E adsprpcd: vendor/qcom/proprietary/adsprpc/src/rpcmem_android.c:154:Error: rpcmem_init_internal: ion_open failed, errno No such file or directory (init count: 1) !
+01-09 07:55:50.757   839   839 E adsprpcd: vendor/qcom/proprietary/adsprpc/src/rpcmem_android.c:166:Error 0x2: rpcmem_init_internal failed
+01-09 07:55:50.757   839   839 I adsprpcd: vendor/qcom/proprietary/adsprpc/src/fastrpc_apps_user.c:3092: fastrpc_apps_user_init done with default domain:0 and &fastrpc_trace:0xfdd78d066fa0
+01-09 07:55:50.757   839   839 I adsprpcd: vendor/qcom/proprietary/adsprpc/src/fastrpc_apps_user.c:1345: remote_handle_open: Successfully opened handle 0x0 for '":;./\createstaticpd:audiopd on domain 0

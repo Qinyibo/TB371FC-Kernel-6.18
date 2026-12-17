@@ -1,0 +1,4 @@
+boot v2 SHA1 ID verified
+Image, cmdline, initramfs identical to v32
+DTB differs from v32 only in gpio-reserved-ranges: <0 181> -> <0 180>
+SHA256 c9cca2305363f9cd22f3602b9362846515310a9812eb60c8df3bde0a0f342464

@@ -1,0 +1,26 @@
+{'product': 'spinel', 'serialno': '<DEVICE-SERIAL>', 'current-slot': 'a', 'is-userspace': 'no', 'unlocked': 'yes', 'recovery_a_size': 104857600}
+Backup: 104857600 bytes 2fb51812b4625573a6ee654b093731a56720fde5a68fa9552acda6a8bd464fd7
+Candidate: 75190272 bytes da8034f6de61fb893b09d88d3f52e6b08724a7ee8521d086683a2dc4224d21e0
+Sending 'recovery_a' (73428 KB)                    OKAY [  1.835s]
+Writing 'recovery_a'                               OKAY [  0.197s]
+Finished. Total time: 2.077s
+
+Rebooting into recovery                            OKAY [  0.002s]
+Finished. Total time: 0.002s
+
+CDC COM3 USB VID:PID=1D6B:0104 SER= LOCATION=1-1
+R108 accepted host trigger for Linux 6.18
+CDC COM4 USB VID:PID=1D6B:0104 SER= LOCATION=1-1
+CDC > shell iomem
+CDC > read-head boot_a
+CDC > read-head boot_a
+Baseline PASS, 8 cores, 6 LUNs, watchdog and boot_a head 8a63217d92ba20cc94649e8ab1ef4d13e2f44185a7f8fdbc977e4e3aad53f7db
+Live RAM map matches Tianma R5 (7702966272 bytes)
+Loading pci-pwrctrl-pwrseq.ko 6.18.64-tb371fc-diag-m2-dirty SHA-256 df576fa0523bfd4d32b46900d7ae034e1abddcd276b6fff7aeefb6a6f5dabc3b
+CDC > pcie status
+QCA6390 PCIe device 0000:01:00.0: 0x17cb:0x1101 subsystem 0x17cb:0x0108
+TB371FC OK pcie
+TB371FC REPLY END
+
+CDC > shell dmesg
+WLAN trial returned to Fastboot: {'product': 'spinel', 'serialno': '<DEVICE-SERIAL>', 'current-slot': 'a', 'is-userspace': 'no', 'unlocked': 'yes', 'recovery_a_size': 104857600}

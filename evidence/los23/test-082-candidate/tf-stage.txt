@@ -1,0 +1,30 @@
+== before ==
+ls: cannot access '/mnt/t/TB371FC-LOS23': No such file or directory
+df: /mnt/t: No such file or directory
+
+== keep the 081 R2 vendor as the rollback copy ==
+skip backup (missing source or backup already exists)
+
+== decompress the new vendor onto the card ==
+gunzip_rc=1
+new raw sha=
+want       =de0f47362d69bb4ebf9daae97984a10b491091d20f66754357f1da0694eed110
+REFUSED: hash mismatch, old file left in place
+
+== copy the image-list ==
+cp: cannot create regular file '/mnt/t/TB371FC-LOS23/image-list': No such file or directory
+copy_rc=1
+
+== after ==
+ls: cannot access '/mnt/t/TB371FC-LOS23': No such file or directory
+
+== hashes of the three payload files actually on the card ==
+sha256sum: /mnt/t/TB371FC-LOS23/vendor-graphics-v2.raw: No such file or directory
+sha256sum: /mnt/t/TB371FC-LOS23/system.raw: No such file or directory
+sha256sum: /mnt/t/TB371FC-LOS23/data.gz: No such file or directory
+--- expected from image-list ---
+data 158011760 67bb43eeee88ce85f06e042accc80486666cc74f7973325c6794da5bf4235707
+system 1334271980 6bcc3cc42f832a844d00f5204535e09346fd314635df784a42f8d7d227ef7567
+vendor 385564830 de0f47362d69bb4ebf9daae97984a10b491091d20f66754357f1da0694eed110
+df: /mnt/t: No such file or directory
+DONE

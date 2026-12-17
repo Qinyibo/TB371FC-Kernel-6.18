@@ -1,0 +1,30 @@
+cc_binary {
+    name: "android.hardware.power-service.tb371fc",
+    vendor: true,
+    relative_install_path: "hw",
+    compile_multilib: "64",
+    defaults: ["android.hardware.power-ndk_shared"],
+    srcs: ["Power.cpp", "PerfHints.cpp", "Sessions.cpp"],
+    header_libs: ["libutils_headers"],
+    shared_libs: [
+        "android.hardware.common-V2-ndk",
+        "android.hardware.common.fmq-V1-ndk",
+        "libbinder_ndk",
+        "liblog",
+        "libfmq",
+        "libcutils",
+        "libbase",
+        "libperfmgr",
+    ],
+    required: ["tb371fc.powerhint"],
+    init_rc: ["power.tb371fc.rc"],
+    vintf_fragments: ["power.tb371fc.xml"],
+    cflags: ["-Wall", "-Werror"],
+}
+
+prebuilt_etc {
+    name: "tb371fc.powerhint",
+    vendor: true,
+    src: "powerhint.json",
+    filename_from_src: true,
+}

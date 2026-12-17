@@ -1,0 +1,330 @@
+From 37303f0c5d83217c29a4bc0d8c689cd9e174af51 Mon Sep 17 00:00:00 2001
+From: TB371FC ROM Project <<EMAIL>>
+Date: Sat, 21 Nov 2026 18:50:10 +0800
+Subject: [PATCH] tb371fc: add /proc/memory_monitor and /proc/nandswap compat
+ with ZRAM_WRITEBACK
+
+---
+ fs/proc/Makefile                 |   2 +
+ fs/proc/oplus_nandswap_compat.c  | 133 ++++++++++++++++++++++++++
+ fs/proc/tb371fc_memory_monitor.c | 158 +++++++++++++++++++++++++++++++
+ 3 files changed, 293 insertions(+)
+ create mode 100755 fs/proc/oplus_nandswap_compat.c
+ create mode 100755 fs/proc/tb371fc_memory_monitor.c
+
+diff --git a/fs/proc/Makefile b/fs/proc/Makefile
+index 3f849ca0e..994fe045f 100644
+--- a/fs/proc/Makefile
++++ b/fs/proc/Makefile
+@@ -34,3 +34,5 @@ proc-$(CONFIG_PROC_KCORE)	+= kcore.o
+ proc-$(CONFIG_PROC_VMCORE)	+= vmcore.o
+ proc-$(CONFIG_PRINTK)	+= kmsg.o
+ proc-$(CONFIG_PROC_PAGE_MONITOR)	+= page.o
++proc-y	+= tb371fc_memory_monitor.o
++proc-y	+= oplus_nandswap_compat.o
+diff --git a/fs/proc/oplus_nandswap_compat.c b/fs/proc/oplus_nandswap_compat.c
+new file mode 100755
+index 000000000..79c37a349
+--- /dev/null
++++ b/fs/proc/oplus_nandswap_compat.c
+@@ -0,0 +1,133 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * TB371FC: minimal /proc/nandswap compatibility nodes for ColorOS init.oplus.nandswap.sh
++ * and init.oplus.nandswap.rc. Actual page writeback & loop backing are handled by upstream
++ * CONFIG_ZRAM_WRITEBACK on /sys/block/zram0/backing_dev.
++ */
++#include <linux/atomic.h>
++#include <linux/init.h>
++#include <linux/kernel.h>
++#include <linux/proc_fs.h>
++#include <linux/seq_file.h>
++#include <linux/uaccess.h>
++#include <linux/uidgid.h>
++
++static atomic_t ns_fn_enable = ATOMIC_INIT(0);
++static atomic_t ns_dev_life = ATOMIC_INIT(0);
++static atomic_t ns_swap_ctl = ATOMIC_INIT(0);
++static atomic_t ns_swap_limit = ATOMIC_INIT(786432);
++
++#define DEFINE_NS_INT_PROC(name, mode, var, readonly)			\
++static int ns_##name##_show(struct seq_file *m, void *v)		\
++{									\
++	seq_printf(m, "%d\n", atomic_read(&(var)));			\
++	return 0;							\
++}									\
++static int ns_##name##_open(struct inode *inode, struct file *file)	\
++{									\
++	return single_open(file, ns_##name##_show, NULL);		\
++}									\
++static ssize_t ns_##name##_write(struct file *file,			\
++				 const char __user *ubuf,		\
++				 size_t count, loff_t *ppos)		\
++{									\
++	char buf[32];							\
++	int val;							\
++	size_t n = min(count, sizeof(buf) - 1);				\
++	if (readonly)							\
++		return -EACCES;						\
++	if (copy_from_user(buf, ubuf, n))				\
++		return -EFAULT;						\
++	buf[n] = '\0';							\
++	strim(buf);							\
++	if (kstrtoint(buf, 10, &val))					\
++		return -EINVAL;						\
++	atomic_set(&(var), val);					\
++	return count;							\
++}									\
++static const struct file_operations ns_##name##_fops = {		\
++	.owner = THIS_MODULE,						\
++	.open = ns_##name##_open,					\
++	.read = seq_read,						\
++	.write = ns_##name##_write,					\
++	.llseek = seq_lseek,						\
++	.release = single_release,					\
++}
++
++static int ns_stat_info_show(struct seq_file *m, void *v)
++{
++	seq_printf(m, "fn_enable:%d\ndev_life:%d\nswap_ctl:%d\nswap_limit:%d\n",
++		   atomic_read(&ns_fn_enable),
++		   atomic_read(&ns_dev_life),
++		   atomic_read(&ns_swap_ctl),
++		   atomic_read(&ns_swap_limit));
++	return 0;
++}
++
++static int ns_stat_info_open(struct inode *inode, struct file *file)
++{
++	return single_open(file, ns_stat_info_show, NULL);
++}
++
++static const struct file_operations ns_stat_info_fops = {
++	.owner = THIS_MODULE,
++	.open = ns_stat_info_open,
++	.read = seq_read,
++	.llseek = seq_lseek,
++	.release = single_release,
++};
++
++static int ns_life_protect_show(struct seq_file *m, void *v)
++{
++	/* dev_life == 1 disables/caps writeback on worn flash; 0 = healthy protection active */
++	seq_printf(m, "%d\n", atomic_read(&ns_dev_life) ? 0 : 1);
++	return 0;
++}
++
++static int ns_life_protect_open(struct inode *inode, struct file *file)
++{
++	return single_open(file, ns_life_protect_show, NULL);
++}
++
++static const struct file_operations ns_life_protect_fops = {
++	.owner = THIS_MODULE,
++	.open = ns_life_protect_open,
++	.read = seq_read,
++	.llseek = seq_lseek,
++	.release = single_release,
++};
++
++DEFINE_NS_INT_PROC(fn_enable, 0660, ns_fn_enable, 0);
++DEFINE_NS_INT_PROC(dev_life, 0660, ns_dev_life, 0);
++DEFINE_NS_INT_PROC(swap_ctl, 0660, ns_swap_ctl, 0);
++DEFINE_NS_INT_PROC(swap_limit, 0660, ns_swap_limit, 0);
++
++static int __init oplus_nandswap_compat_init(void)
++{
++	struct proc_dir_entry *dir, *e;
++
++	dir = proc_mkdir("nandswap", NULL);
++	if (!dir)
++		return -ENOMEM;
++
++	e = proc_create("fn_enable", 0660, dir, &ns_fn_enable_fops);
++	if (e) proc_set_user(e, GLOBAL_ROOT_UID, KGIDT_INIT(1000));
++
++	e = proc_create("dev_life", 0660, dir, &ns_dev_life_fops);
++	if (e) proc_set_user(e, GLOBAL_ROOT_UID, KGIDT_INIT(1000));
++
++	e = proc_create("swap_ctl", 0660, dir, &ns_swap_ctl_fops);
++	if (e) proc_set_user(e, GLOBAL_ROOT_UID, KGIDT_INIT(1000));
++
++	e = proc_create("swap_limit", 0660, dir, &ns_swap_limit_fops);
++	if (e) proc_set_user(e, GLOBAL_ROOT_UID, KGIDT_INIT(1000));
++
++	e = proc_create("stat_info", 0440, dir, &ns_stat_info_fops);
++	if (e) proc_set_user(e, GLOBAL_ROOT_UID, KGIDT_INIT(1000));
++
++	e = proc_create("life_protect", 0440, dir, &ns_life_protect_fops);
++	if (e) proc_set_user(e, GLOBAL_ROOT_UID, KGIDT_INIT(1000));
++
++	return 0;
++}
++late_initcall(oplus_nandswap_compat_init);
+diff --git a/fs/proc/tb371fc_memory_monitor.c b/fs/proc/tb371fc_memory_monitor.c
+new file mode 100755
+index 000000000..f20c34fe2
+--- /dev/null
++++ b/fs/proc/tb371fc_memory_monitor.c
+@@ -0,0 +1,158 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * TB371FC: minimal /proc/memory_monitor provider for ColorOS Athena.
++ *
++ * Athena (com.oplus.athena) asks the OPPO performance HAL for per-process
++ * memory; the HAL reads /proc/memory_monitor, which the ported Lenovo 4.19
++ * kernel does not have, so Athena kills with "0MB" data. This file emits the
++ * text format Athena's parser (p.c.n) expects, one line per process:
++ *
++ *   comm pid uid adj rss swap ion gpu file ppid      (sizes in KB)
++ *
++ * Athena derives anon = rss - file and total = rss + swap + ion + gpu.
++ * ion and gpu are reported as 0 (no per-process accounting in this kernel).
++ * A header line starting with "task_name" is skipped by the parser.
++ *
++ * Writing selects the scope of the next read: "0" = all processes,
++ * "p<pid>" = one thread group, "u<uid>" = one uid. Read-only use of mm
++ * counters; no allocation per process, no policy decisions in the kernel.
++ */
++#include <linux/init.h>
++#include <linux/kernel.h>
++#include <linux/mm.h>
++#include <linux/mutex.h>
++#include <linux/proc_fs.h>
++#include <linux/sched.h>
++#include <linux/sched/signal.h>
++#include <linux/seq_file.h>
++#include <linux/uaccess.h>
++#include <linux/uidgid.h>
++
++enum mm_filter_kind { MMF_ALL, MMF_PID, MMF_UID };
++
++static DEFINE_MUTEX(mm_filter_lock);
++static enum mm_filter_kind mm_filter_kind = MMF_ALL;
++static long mm_filter_val;
++
++#define PAGES_TO_KB(p) ((unsigned long)(p) << (PAGE_SHIFT - 10))
++
++static void mm_sanitize_comm(char *s)
++{
++	for (; *s; s++)
++		if (*s == ' ' || *s == '\t' || *s == '\n')
++			*s = '_';
++}
++
++static int memory_monitor_show(struct seq_file *m, void *v)
++{
++	struct task_struct *p;
++	enum mm_filter_kind kind;
++	long val;
++
++	mutex_lock(&mm_filter_lock);
++	kind = mm_filter_kind;
++	val = mm_filter_val;
++	mutex_unlock(&mm_filter_lock);
++
++	seq_puts(m, "task_name pid uid adj rss swap ion gpu file ppid\n");
++
++	rcu_read_lock();
++	for_each_process(p) {
++		char comm[TASK_COMM_LEN];
++		unsigned long anon, file, shmem, swap;
++		struct mm_struct *mm;
++		uid_t uid;
++		pid_t tgid, ppid;
++		int adj;
++
++		if (p->flags & PF_KTHREAD)
++			continue;
++		tgid = task_tgid_nr(p);
++		uid = from_kuid_munged(&init_user_ns, task_uid(p));
++		if (kind == MMF_PID && tgid != val)
++			continue;
++		if (kind == MMF_UID && uid != val)
++			continue;
++
++		task_lock(p);
++		mm = p->mm;
++		if (!mm) {
++			task_unlock(p);
++			continue;
++		}
++		anon = get_mm_counter(mm, MM_ANONPAGES);
++		file = get_mm_counter(mm, MM_FILEPAGES);
++		shmem = get_mm_counter(mm, MM_SHMEMPAGES);
++		swap = get_mm_counter(mm, MM_SWAPENTS);
++		adj = p->signal->oom_score_adj;
++		strlcpy(comm, p->comm, sizeof(comm));
++		task_unlock(p);
++
++		ppid = task_tgid_nr(rcu_dereference(p->real_parent));
++		mm_sanitize_comm(comm);
++		if (!comm[0])
++			strlcpy(comm, "?", sizeof(comm));
++
++		seq_printf(m, "%s %d %u %d %lu %lu 0 0 %lu %d\n",
++			   comm, tgid, uid, adj,
++			   PAGES_TO_KB(anon + file + shmem), PAGES_TO_KB(swap),
++			   PAGES_TO_KB(file + shmem), ppid);
++	}
++	rcu_read_unlock();
++	return 0;
++}
++
++static int memory_monitor_open(struct inode *inode, struct file *file)
++{
++	return single_open(file, memory_monitor_show, NULL);
++}
++
++static ssize_t memory_monitor_write(struct file *file, const char __user *ubuf,
++				    size_t count, loff_t *ppos)
++{
++	char buf[24];
++	enum mm_filter_kind kind = MMF_ALL;
++	long val = 0;
++	size_t n = min(count, sizeof(buf) - 1);
++
++	if (copy_from_user(buf, ubuf, n))
++		return -EFAULT;
++	buf[n] = '\0';
++	strim(buf);
++
++	if (buf[0] == 'p' || buf[0] == 'u') {
++		if (kstrtol(buf + 1, 10, &val) || val < 0)
++			return -EINVAL;
++		kind = buf[0] == 'p' ? MMF_PID : MMF_UID;
++	} else if (strcmp(buf, "0") && buf[0] != '\0') {
++		return -EINVAL;
++	}
++
++	mutex_lock(&mm_filter_lock);
++	mm_filter_kind = kind;
++	mm_filter_val = val;
++	mutex_unlock(&mm_filter_lock);
++	return count;
++}
++
++static const struct file_operations memory_monitor_fops = {
++	.owner = THIS_MODULE,
++	.open = memory_monitor_open,
++	.read = seq_read,
++	.write = memory_monitor_write,
++	.llseek = seq_lseek,
++	.release = single_release,
++};
++
++static int __init memory_monitor_init(void)
++{
++	struct proc_dir_entry *e;
++
++	/* root:system 0660 - the HAL runs as root, Athena runs in system_server */
++	e = proc_create("memory_monitor", 0660, NULL, &memory_monitor_fops);
++	if (!e)
++		return -ENOMEM;
++	proc_set_user(e, GLOBAL_ROOT_UID, KGIDT_INIT(1000));
++	return 0;
++}
++late_initcall(memory_monitor_init);
+-- 
+2.43.0
+

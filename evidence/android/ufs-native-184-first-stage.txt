@@ -1,0 +1,60 @@
+TB371FC 184 native Android first stage, 2026-12-03 Asia/Shanghai
+Host artifact directory: D:/capture/test-184-ack-ufs-fbe
+DeepSeek read-only fstab audit: 873c07966d978f17ee11fcd6e2de7847, terminal succeeded.
+It confirmed fstab consistency and listed missing normal-boot, AVB, slot B and data evidence.
+The findings were checked against read-only EROFS mounts and official Android 16 init source.
+
+LineageOS system mount:
+  /init -> /system/bin/init
+  /system/bin/init: AArch64, interpreter /system/bin/bootstrap/linker64
+  SHA-256 ce188a8abd9f7cdc26985ee70a14c9c44380fa420ddea3c97436deec55337e26
+  SDK 36; security patch 2026-01-01
+  /product -> /system/product, /system_ext -> /system/system_ext, /odm populated
+  See 182 mount-paths.txt.
+Old device boot examined by exact known rollback digest:
+  boot header v2, page size 4096, OS version 11.0.0, SPL 2024-02.
+
+Android 16 first-stage init provenance:
+  SDK manifest: https://dl.google.com/android/repository/sys-img/android/sys-img2-3.xml
+  https://dl.google.com/android/repository/sys-img/android/arm64-v8a-36_r02.zip
+  Retrieval used HTTP ranges for only the ramdisk member, so the SDK archive-level
+  digest was not recomputed. ZIP member CRC-32 2d03d462 verified during extraction.
+  arm64-v8a/ramdisk.img: 2090397 B
+  SHA-256 216cc9bc4f4ade4a1b300b6d79e6907f07517d61d131b91dac2bad70854f901c
+  /init: AArch64 static ELF, BuildID 611ea1904a96019098ce0c44375b61ed, no PT_INTERP
+  SHA-256 791508ed71b84ee8869417ee751966d3bf337ec6a2b99cd34f1d34cc3ec6119b
+  Embedded first-stage mount error and selinux_setup strings found.
+  first-stage-seed.cpio.gz:
+  SHA-256 cbbdcebb7e2305696bb7bf783426c085a2c2d4f5439ae3fb28d4e930575f0ff6
+
+Boot assembler tested with the previous full build in a disposable WSL directory.
+  Old Image, DTB, CPIO and every input compare equal to the corresponding unpacked result.
+  Module dependency list empty for KTZ8866 and NT36523.
+  Both module release strings and imported symbol CRCs match their kernel.
+  DSI modules in modules.load: KTZ8866, then NT36523.
+  UFS controller enabled, TLMM 1c 4 and PDC wakeup-parent phandle 76 preserved.
+
+Runtime and vendor observations:
+  <DEVICE-SERIAL>, spinel, A, unlocked, bootloader fastboot, 3687 mV. No partition writes.
+  fastboot getvar snapshot-update-status returned none.
+  etc/init/hw/init.target.rc:89,108 explicitly read /vendor/etc/fstab.qcom.
+  This vendor fstab still includes original ext4 logical mounts and wrappedkey_v0 for /data.
+  Both need native-path handling before the image can be used for normal Android boot.
+
+New ACK build: android17-6.18-LTS source pin c22205f6c5bc5c483d45ffd8d39340a505976a2a, clang r596125.
+WSL make Image modules returned 0; kernel config enables the five requested FBE features.
+olddefconfig exposed disabled MMC_CRYPTO and SCSI_UFS_CRYPTO dependencies.
+Test-184 finished at 16:29:41 +08:00. Image, .config and Module.symvers verified.
+Full ACK boot output: D:/capture/test-184-ack-ufs-fbe/native-boot/boot.img
+51,593,216 bytes. Header v2, 4096-byte page, Android 16.0.0, SPL 2026-01.
+Input Image, DTB, ramdisk, init, fstab and selected modules matched the unpacked result.
+This boot image is offline only. Board AVB installation, new data and independent recovery
+remain pending. 183 direct read-only diagnostic is still the next permitted hardware test.
+
+539da87e9cf099c811ae2b224475c2ab0313296aa51b72e434f1d4e2ef675816  Image
+6c1fcc365565005a25c2e945487fcc9d11109053548f9d2087e239c4060e5f81  .config
+35150e93676f722ff463c9be72c6554cc1b4e90f0a9f4a9a4d47712bf090db42  Module.symvers
+
+6de14c13df5afb0d32b8b9a80cb1fa3aa7f4cf8b1b94f9b07987001a43f010b1  boot.img
+58b529abe0be816be27d2e99b6ede8d2c87b5e4690078fde5d64dbf176bb6d95  tb371fc-ktz8866.ko
+1277610888b1789f28224a771cd3a8aef240f085883b5f23ebe388b9b35108a5  panel-novatek-nt36523.ko

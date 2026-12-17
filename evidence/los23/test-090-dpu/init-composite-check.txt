@@ -1,0 +1,43 @@
+== local-test-087-sd-audit-off ==
+-rw-r--r-- 1 root root 4108885 Dec  1 03:37 /var/tmp/tb371fc-los23-local-20261128/local-test-087-sd-audit-off/payload/initramfs.cpio.gz
+99b85857326b96316e530f3f960f3b515796cb7933c16dfe4f9d70d187201b88  /var/tmp/tb371fc-los23-local-20261128/local-test-087-sd-audit-off/payload/initramfs.cpio.gz
+init sha256: 162d449ee6fc4e83d24343fc397b1224ec545e5d50eb61af285b4aac7ec9bf39  size=15351
+-- gadget class lines --
+76:write_attribute "$gadget/bDeviceClass" 0x02
+-- composite hints --
+53:"$bb" mount -t configfs configfs /sys/kernel/config || stop 'could not mount configfs'
+60:        [ -z "$udc" ] || stop 'found more than one primary UDC'
+67:[ -n "$udc" ] || stop 'primary UDC did not register within 30 seconds'
+74:write_attribute "$gadget/idVendor" 0x1d6b
+75:write_attribute "$gadget/idProduct" 0x0104
+83:write_attribute "$gadget/UDC" "${udc##*/}"
+
+== local-test-084-sd-usb-composite ==
+-rw-r--r-- 1 root root 4108701 Dec  1 02:55 /var/tmp/tb371fc-los23-local-20261128/local-test-084-sd-usb-composite/payload/initramfs.cpio.gz
+f6f8a001d29a6d7d42f2d29e7fa999ad38dbb1df89b2cb2c6898141508579632  /var/tmp/tb371fc-los23-local-20261128/local-test-084-sd-usb-composite/payload/initramfs.cpio.gz
+init sha256: 7136498290017016279be049b6241d2ec2e8d1a6a94016bea768b33df54f6a3c  size=14817
+-- gadget class lines --
+76:write_attribute "$gadget/bDeviceClass" 0xef
+-- composite hints --
+53:"$bb" mount -t configfs configfs /sys/kernel/config || stop 'could not mount configfs'
+60:        [ -z "$udc" ] || stop 'found more than one primary UDC'
+67:[ -n "$udc" ] || stop 'primary UDC did not register within 30 seconds'
+74:write_attribute "$gadget/idVendor" 0x1d6b
+75:write_attribute "$gadget/idProduct" 0x0104
+84:write_attribute "$gadget/UDC" "${udc##*/}"
+
+== local-test-090-dpu-fix ==
+-rw-r--r-- 1 root root 4102950 Nov 30 23:24 /var/tmp/tb371fc-los23-local-20261128/local-test-090-dpu-fix/payload/initramfs.cpio.gz
+841561e9c2366de99261d1af17e5e80f265b260aec241ad85055ecfd4c8481dd  /var/tmp/tb371fc-los23-local-20261128/local-test-090-dpu-fix/payload/initramfs.cpio.gz
+init sha256: 0c7627f88259b7d8364ac60d48eab9872cdf82b640eb3d7f5d7ea5af666f3ec2  size=14459
+-- gadget class lines --
+76:write_attribute "$gadget/bDeviceClass" 0x02
+-- composite hints --
+53:"$bb" mount -t configfs configfs /sys/kernel/config || stop 'could not mount configfs'
+60:        [ -z "$udc" ] || stop 'found more than one primary UDC'
+67:[ -n "$udc" ] || stop 'primary UDC did not register within 30 seconds'
+74:write_attribute "$gadget/idVendor" 0x1d6b
+75:write_attribute "$gadget/idProduct" 0x0104
+83:write_attribute "$gadget/UDC" "${udc##*/}"
+
+DONE

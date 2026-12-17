@@ -1,0 +1,6 @@
+memfd size=-1 expected=4096
+memfd name ioctl=-1 exact_nul_termination=0
+memfd file ID ioctl=-1 matches_inode=0
+memfd protection old=-1 set=-1 new=-1 seal=0
+ordinary tmpfs size ioctl=-1 errno=25 expected=25
+probe_status=1

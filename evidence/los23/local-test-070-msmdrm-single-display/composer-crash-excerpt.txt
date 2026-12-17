@@ -1,0 +1,18 @@
+01-01 00:01:46.395  1376  1376 F DEBUG   :       #00 pc 000000000003f5e4  /vendor/lib64/libsdedrm.so (sde_drm::DRMPlane::GetTypeInfo(std::__1::map<sde_drm::DRMProperty, std::__1::tuple<unsigned long, _drmModeProperty*>, std::__1::less<sde_drm::DRMProperty>, std::__1::allocator<std::__1::pair<sde_drm::DRMProperty const, std::__1::tuple<unsigned long, _drmModeProperty*>>>> const&)+124) (BuildId: ff88846ce25b4b30a03c8ff3ebbac001)
+01-01 00:01:46.395  1376  1376 F DEBUG   :       #01 pc 000000000003f3e0  /vendor/lib64/libsdedrm.so (sde_drm::DRMPlane::ParseProperties()+2776) (BuildId: ff88846ce25b4b30a03c8ff3ebbac001)
+01-01 00:01:46.395  1376  1376 F DEBUG   :       #02 pc 000000000003e5c8  /vendor/lib64/libsdedrm.so (sde_drm::DRMPlane::InitAndParse(_drmModePlane*)+24) (BuildId: ff88846ce25b4b30a03c8ff3ebbac001)
+01-01 00:01:46.395  1376  1376 F DEBUG   :       #03 pc 000000000003e528  /vendor/lib64/libsdedrm.so (sde_drm::DRMPlaneManager::Init()+432) (BuildId: ff88846ce25b4b30a03c8ff3ebbac001)
+01-01 00:01:46.395  1376  1376 F DEBUG   :       #04 pc 0000000000026ccc  /vendor/lib64/libsdedrm.so (sde_drm::DRMManager::Init(int)+292) (BuildId: ff88846ce25b4b30a03c8ff3ebbac001)
+01-01 00:01:46.395  1376  1376 F DEBUG   :       #05 pc 0000000000026b30  /vendor/lib64/libsdedrm.so (sde_drm::DRMManager::GetInstance(int) (.cfi)+100) (BuildId: ff88846ce25b4b30a03c8ff3ebbac001)
+01-01 00:01:46.395  1376  1376 F DEBUG   :       #07 pc 0000000000076fd8  /vendor/lib64/libsdmcore.so (sdm::HWInfoDRM::Init()+124) (BuildId: 0f2588a052527f73a66730c3c3051400)
+01-01 00:01:46.395  1376  1376 F DEBUG   :       #10 pc 00000000000494d4  /vendor/bin/hw/vendor.qti.hardware.display.composer-service (main.cfi+1532) (BuildId: 43f39ba57db96f2233a79f0d0a036abe)
+01-01 00:01:51.410  1502  1502 F DEBUG   : Cmdline: /vendor/bin/hw/vendor.qti.hardware.display.composer-service
+01-01 00:01:51.410  1502  1502 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0000000000000028
+01-01 00:01:51.410  1502  1502 F DEBUG   :       #00 pc 000000000003f5e4  /vendor/lib64/libsdedrm.so (sde_drm::DRMPlane::GetTypeInfo(std::__1::map<sde_drm::DRMProperty, std::__1::tuple<unsigned long, _drmModeProperty*>, std::__1::less<sde_drm::DRMProperty>, std::__1::allocator<std::__1::pair<sde_drm::DRMProperty const, std::__1::tuple<unsigned long, _drmModeProperty*>>>> const&)+124) (BuildId: ff88846ce25b4b30a03c8ff3ebbac001)
+01-01 00:01:51.410  1502  1502 F DEBUG   :       #01 pc 000000000003f3e0  /vendor/lib64/libsdedrm.so (sde_drm::DRMPlane::ParseProperties()+2776) (BuildId: ff88846ce25b4b30a03c8ff3ebbac001)
+01-01 00:01:51.410  1502  1502 F DEBUG   :       #02 pc 000000000003e5c8  /vendor/lib64/libsdedrm.so (sde_drm::DRMPlane::InitAndParse(_drmModePlane*)+24) (BuildId: ff88846ce25b4b30a03c8ff3ebbac001)
+01-01 00:01:51.410  1502  1502 F DEBUG   :       #03 pc 000000000003e528  /vendor/lib64/libsdedrm.so (sde_drm::DRMPlaneManager::Init()+432) (BuildId: ff88846ce25b4b30a03c8ff3ebbac001)
+01-01 00:01:51.410  1502  1502 F DEBUG   :       #04 pc 0000000000026ccc  /vendor/lib64/libsdedrm.so (sde_drm::DRMManager::Init(int)+292) (BuildId: ff88846ce25b4b30a03c8ff3ebbac001)
+01-01 00:01:51.410  1502  1502 F DEBUG   :       #05 pc 0000000000026b30  /vendor/lib64/libsdedrm.so (sde_drm::DRMManager::GetInstance(int) (.cfi)+100) (BuildId: ff88846ce25b4b30a03c8ff3ebbac001)
+01-01 00:01:51.410  1502  1502 F DEBUG   :       #07 pc 0000000000076fd8  /vendor/lib64/libsdmcore.so (sdm::HWInfoDRM::Init()+124) (BuildId: 0f2588a052527f73a66730c3c3051400)
+01-01 00:01:51.411  1502  1502 F DEBUG   :       #10 pc 00000000000494d4  /vendor/bin/hw/vendor.qti.hardware.display.composer-service (main.cfi+1532) (BuildId: 43f39ba57db96f2233a79f0d0a036abe)

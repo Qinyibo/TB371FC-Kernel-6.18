@@ -1,0 +1,22 @@
+Subject: [PATCH] usb: typec: qcom: keep TCPM current request across sink enable
+
+TCPM programs its Rp-derived or PD current limit before calling
+set_vbus() to enable sink charging. Resetting requested_icl_ma in the
+sink-enable branch discarded the 3A Rp request from a 3A USB-C source,
+so the APSD work reapplied only the 1.6A floor.
+
+Keep the TCPM request across sink enable and reset it only when sink
+charging is disabled. Verified with an Honor laptop USB-C charger:
+power_operation_mode=3.0A, ICL 0x1370=0x3c (3A), AICL 0x1108=0x30
+(2.4A), and the battery charged at about -1.2A with the screen awake.
+
+--- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
++++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
+@@ -508,7 +508,6 @@
+ 	} else {
+ 		port->sink_enabled = true;
+ 		port->apsd_tcpc = tcpc;
+-		port->requested_icl_ma = 0;
+ 		port->apsd_target_ma = 0;
+ 		port->apsd_retry = 0;
+ 		mod_delayed_work(system_wq, &port->apsd_dwork,

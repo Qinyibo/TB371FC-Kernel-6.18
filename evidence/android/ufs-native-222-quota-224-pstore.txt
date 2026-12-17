@@ -1,0 +1,42 @@
+TB371FC 222 F2FS quota and 224 ramoops retention, 2026-12-04 Asia/Shanghai.
+
+222: ACK c22205f6 rebuilt with only QFMT_V2 n -> y and QUOTA_TREE added.
+Base is verified 223: same DTB, command line, scratch encrypted /data and
+scratch /metadata, physical /misc, native UFS EROFS system/vendor. All UFS
+LUNs stayed read-only under the diagnostic guard. Shipped modules were
+rebuilt against this Image (including the external touch module), checked
+against Module.symvers and stripped of debug data. The unchanged source
+files in the unpacked ramdisk and the installed module bytes were compared.
+Boot v2 test-222.img 56905728 bytes SHA-256:
+d17912bb4354a44eda6f5a487a06cd036c2d5b00c91c640c460353474978634c
+Image SHA-256 cdbe02274320680aa73c0451c7f52c4308c568f6bdd07950ea3ee1bbced8b12e
+Module.symvers SHA-256 84cc6316e274fdbf37bec05361bec0e7094fe12bf6c666772b38dca975a5ad50
+Raw: D:/capture/test-222-ack-fbe-quota/.
+
+222 device-r1/cdc.log lines 1894-1901 record F2FS quota structures written by
+make_f2fs. Lines 1916-1917 show dm-49 mounted at 10.866830 s without the
+kernel's quota -ESRCH from 223. Lines 1926 and 1938 show post-fs-data and
+prepareCheckpoint exit 0 at 10.909089 s. The guard returns at 14.012378 s
+(2225); no user-0 result was observed. Direct quota accounting and persistent
+FBE remain for subsequent tests. Same device returned to Fastboot on A.
+Full readback after restore: vendor_a b08b1c213f00078be587f28bfeed298f2db80f1e36f463d266d28f38d25cd016
+recovery_a 2fb51812b4625573a6ee654b093731a56720fde5a68fa9552acda6a8bd464fd7
+misc 8da2a417164d16dc15e3d41de1e769b8cf652c65254f784055d3c82a25c56a06
+
+224: 213 control with only one initramfs /init line added. It emits
+TB371FC_PSTORE_CONTROL_224_d2a7149a13584bdc to /dev/kmsg after reading
+pstore. test-224.img SHA-256:
+a38659007f1df33d86d7275a3b76ef9307a107fbf5a6e77300f666a87c73b58a
+Raw: D:/capture/test-224-ack-pstore-retention-control/.
+seed-r2/cdc.log:499 captures the fresh marker at 2.931193 s; :2360
+records the 11.084445 s guard return. After Fastboot enumerated, the same
+recovery image was rebooted without reflashing. readback-r2/cdc.log:482-490
+shows the ramoops backend at 0x9e400000 registered and the pstore read
+completed without an exported retained record. The new marker at :491
+was written after that read and is from the current boot. Both runs returned
+to same-device A-slot Fastboot. Original recovery_a passed full readback.
+The first host attempt received a USB status error at the command response
+even though the device rebooted. The repeated capture continued monitoring
+after that response. No prior marker was recovered through the tested
+reboot path, so negative pstore evidence cannot place 217 relative to ACK
+entry. The PMIC reset type for normal-boot failures remains unmeasured.

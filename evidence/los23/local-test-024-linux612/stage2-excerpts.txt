@@ -1,0 +1,40 @@
+[    2.600432] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+[    2.608438] TB371FC_NATIVE_CPUFREQ before-transfer [    2.600432] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+TB371FC_NATIVE_CPUFREQ before-transfer [    2.600432] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+[    2.615312] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+[    3.036206] ufshcd-qcom 1d84000.ufshc: ufshcd_err_handler started; HBA state eh_non_fatal; powered 1; shutting down 0; saved_err = 4; saved_uic_err = 64; force_reset = 0
+[    3.040682] ufshcd-qcom 1d84000.ufshc: ufshcd_check_errors: saved_err 0x4 saved_uic_err 0x42
+[    3.040877] ufshcd-qcom 1d84000.ufshc: ufshcd_check_errors: saved_err 0x4 saved_uic_err 0x42
+[    3.120621] ufshcd-qcom 1d84000.ufshc: ufshcd_err_handler finished; HBA state operational
+[    3.120652] ufshcd-qcom 1d84000.ufshc: ufshcd_err_handler started; HBA state operational; powered 1; shutting down 0; saved_err = 0; saved_uic_err = 0; force_reset = 0
+[  227.161430] TB371FC_ANDROID_IMAGE_OK system
+TB371FC_ANDROID_IMAGE_OK system
+[  285.396845] TB371FC_ANDROID_IMAGE_OK vendor
+TB371FC_ANDROID_IMAGE_OK vendor
+[  346.586227] TB371FC_ANDROID_IMAGE_OK data
+TB371FC_ANDROID_IMAGE_OK data
+[  346.590645] TB371FC_NATIVE_CPUFREQ after-transfer online=0-7
+TB371FC_NATIVE_CPUFREQ after-transfer online=0-7
+TB371FC_NATIVE_CPUFREQ after-transfer [    2.600432] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+[  346.600812] TB371FC_NATIVE_CPUFREQ after-transfer [    2.600432] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+[  346.603309] TB371FC_NATIVE_CPUFREQ after-transfer [    2.608438] TB371FC_NATIVE_CPUFREQ before-transfer [    2.600432] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+[  346.604467] TB371FC_NATIVE_CPUFREQ after-transfer [  346.590645] TB371FC_NATIVE_CPUFREQ after-transfer online=0-7
+TB371FC_NATIVE_CPUFREQ after-transfer [    2.608438] TB371FC_NATIVE_CPUFREQ before-transfer [    2.600432] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+TB371FC_NATIVE_CPUFREQ after-transfer [  346.590645] TB371FC_NATIVE_CPUFREQ after-transfer online=0-7
+[  346.607892] init: init first stage started!
+init: init first stage started!
+[  348.815632] init: init second stage started!
+init: init second stage started!
+[  349.069028] apexd-bootstrap: Found bootstrap APEX /system/apex/com.android.tzdata.apex
+[  349.069081] apexd-bootstrap: Found bootstrap APEX /system/apex/com.android.i18n.apex
+[  349.069095] apexd-bootstrap: Found bootstrap APEX /system/apex/com.android.runtime.apex
+[  349.069104] apexd-bootstrap: Found bootstrap APEX /system/system_ext/apex/com.android.vndk.v30.apex
+[  349.069112] apexd-bootstrap: Found bootstrap APEX /system/apex/com.android.virt.apex
+[  349.069121] apexd-bootstrap: Found bootstrap APEX /vendor/apex/com.android.hardware.gatekeeper.nonsecure.apex
+[  349.069139] apexd-bootstrap: Need to pre-allocate 50 loop devices
+[  349.196787] apexd-bootstrap: wait for '/dev/loop-control' took 127ms
+[  349.196987] apexd-bootstrap: Loop device 0 already in use
+[  349.197029] apexd-bootstrap: Loop device 1 already in use
+[  349.197069] apexd-bootstrap: Loop device 2 already in use

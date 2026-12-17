@@ -1,0 +1,21 @@
+Subject: [PATCH] usb: typec: qcom: distinguish PD reset from sink detach
+
+On the TB371FC PM8150B a VBUS drop 42 ms into a hard reset
+reports CC open. This restarts the entire TCPM attach sequence.
+Use the PMIC's CC detach condition. No change to ICL or PDOs.
+
+Based on Vladislav Poplavskiy's linux-usb proposal, patch 1/4 (2026-12-11).
+Link: https://lore.kernel.org/linux-usb/<EMAIL>/
+
+--- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
++++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
+@@ -768,2 +768,7 @@
+-	/* Set CC threshold to 1.6 Volts | tPDdebounce = 10-20ms */
+-	mask = SEL_SRC_UPPER_REF | USE_TPD_FOR_EXITING_ATTACHSRC;
++	/*
++	 * A PD hard reset cycles VBUS without opening CC. Let TCPM
++	 * handle that transition via its VBUS IRQ, preserving its reset
++	 * count. Physical detach still opens CC.
++	 */
++	mask = SEL_SRC_UPPER_REF | USE_TPD_FOR_EXITING_ATTACHSRC |
++	       EXIT_SNK_BASED_ON_CC;

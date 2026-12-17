@@ -1,0 +1,56 @@
+--- a/drivers/video/backlight/tb371fc-ktz8866.c
++++ b/drivers/video/backlight/tb371fc-ktz8866.c
+@@ -23,6 +23,8 @@
+ 	struct regmap *secondary;
+ 	struct gpio_descs *enable;
+ 	bool powered;
++	bool brightness_valid;
++	unsigned int brightness;
+ };
+ 
+ static const struct regmap_config tb371fc_regmap = {
+@@ -41,7 +43,8 @@
+ {
+ 	struct tb371fc_backlight *bl = bl_get_data(backlight);
+ 	unsigned int user_level = backlight_get_brightness(backlight);
+-	unsigned int level = user_level ? min_t(unsigned int, (user_level * TB371FC_HW_BL_MAX + 127U) / 255U, TB371FC_HW_BL_MAX) : 0;
++	unsigned int level = DIV_ROUND_CLOSEST(user_level * TB371FC_HW_BL_MAX,
++					       TB371FC_BL_MAX);
+ 	const struct reg_sequence brightness[] = {
+ 		{ KTZ_BRT_LSB, level & 7 },
+ 		{ KTZ_BRT_MSB, level >> 3 },
+@@ -49,14 +52,22 @@
+ 	};
+ 	int ret;
+ 
++	if (bl->brightness_valid && bl->brightness == level)
++		return 0;
++
+ 	ret = regmap_multi_reg_write(bl->primary, brightness, ARRAY_SIZE(brightness));
+ 	if (!ret)
+ 		ret = regmap_multi_reg_write(bl->secondary, brightness,
+ 					     ARRAY_SIZE(brightness));
+-	if (ret)
++	if (ret) {
++		bl->brightness_valid = false;
+ 		tb371fc_blank(bl);
+-
+-	return ret;
++		return ret;
++	}
++
++	bl->brightness = level;
++	bl->brightness_valid = true;
++	return 0;
+ }
+ 
+ static const struct backlight_ops tb371fc_backlight_ops = {
+@@ -145,7 +156,7 @@
+ 		.type = BACKLIGHT_RAW,
+ 		.scale = BACKLIGHT_SCALE_LINEAR,
+ 		.max_brightness = TB371FC_BL_MAX,
+-		.brightness = 128,
++		.brightness = 102,
+ 		.power = BACKLIGHT_POWER_OFF,
+ 	};
+ 	struct tb371fc_backlight *bl;

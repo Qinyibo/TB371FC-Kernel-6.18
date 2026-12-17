@@ -1,0 +1,86 @@
+Source: local-test-041-device/stage1-cdc.log (line numbers)
+
+446: [    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 1465288
+447: [    0.000000] Kernel command line: cgroup_disable=pressure rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kpti=off console=ttyMSM0,115200n8 androidboot.hardware=qcom androidboot.usbcontroller=a600000.dwc3 rdinit=/init loglevel=7 panic=0 raid=noautodetect efi=noruntime watchdog_v2.enable=0 maxcpus=1 androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=<DEVICE-SERIAL> androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_panel_spinel_tianma_nt36532_dsc_3k_video: lt9611uxc.cont_splash_en=1 ro.boot.lcm_otp_info=04 androidboot.efuse=1 androidboot.slot_suffix=_a rootwait ro init=/init androidboot.dtbo_idx=2 androidboot.dtb_idx=0 androidboot.pcbaidinfo=Prc androidboot.pcbaverinfo=SOVP androidboot.hwboardid=SOVP_Prc androidboot.secureboot=1
+448: [    0.000000] cgroup: Disabling pressure control group feature
+678: [    0.512481] usb_phy_generic soc:usb_nop_phy: Linked as a consumer to regulator.0
+679: [    0.513151] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0 Power-on reason: Triggered from Hard Reset and 'cold' boot
+680: [    0.513180] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0: Power-off reason: Triggered from PS_HOLD (PS_HOLD/MSM Controlled Shutdown)
+681: [    0.513422] input: qpnp_pon as /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-00/c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800/input/input0
+682: [    0.513834] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150b@2:qcom,power-on@800: PMIC@SID2 Power-on reason: Triggered from CBL (External Power Supply) and 'cold' boot
+683: [    0.513861] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150b@2:qcom,power-on@800: PMIC@SID2: Power-off reason: Triggered from SOFT (Software)
+684: [    0.514086] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4 Power-on reason: Triggered from PON1 (Secondary PMIC) and 'cold' boot
+685: [    0.514112] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4: Power-off reason: Triggered from SOFT (Software)
+686: [    0.514326] spmi spmi-0: pmic_arb_wait_for_done: transaction failed (0x3)
+2751: [    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 1465288
+2752: [    0.000000] Kernel command line: cgroup_disable=pressure rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kpti=off console=ttyMSM0,115200n8 androidboot.hardware=qcom androidboot.usbcontroller=a600000.dwc3 rdinit=/init loglevel=7 panic=0 raid=noautodetect efi=noruntime watchdog_v2.enable=0 maxcpus=1 androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=<DEVICE-SERIAL> androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_panel_spinel_tianma_nt36532_dsc_3k_video: lt9611uxc.cont_splash_en=1 ro.boot.lcm_otp_info=04 androidboot.efuse=1 androidboot.slot_suffix=_a rootwait ro init=/init androidboot.dtbo_idx=2 androidboot.dtb_idx=0 androidboot.pcbaidinfo=Prc androidboot.pcbaverinfo=SOVP androidboot.hwboardid=SOVP_Prc androidboot.secureboot=1
+2753: [    0.000000] cgroup: Disabling pressure control group feature
+2983: [    0.512481] usb_phy_generic soc:usb_nop_phy: Linked as a consumer to regulator.0
+2984: [    0.513151] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0 Power-on reason: Triggered from Hard Reset and 'cold' boot
+2985: [    0.513180] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0: Power-off reason: Triggered from PS_HOLD (PS_HOLD/MSM Controlled Shutdown)
+2986: [    0.513422] input: qpnp_pon as /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-00/c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800/input/input0
+2987: [    0.513834] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150b@2:qcom,power-on@800: PMIC@SID2 Power-on reason: Triggered from CBL (External Power Supply) and 'cold' boot
+2988: [    0.513861] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150b@2:qcom,power-on@800: PMIC@SID2: Power-off reason: Triggered from SOFT (Software)
+2989: [    0.514086] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4 Power-on reason: Triggered from PON1 (Secondary PMIC) and 'cold' boot
+2990: [    0.514112] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4: Power-off reason: Triggered from SOFT (Software)
+2991: [    0.514326] spmi spmi-0: pmic_arb_wait_for_done: transaction failed (0x3)
+4611: [    7.395460] QCOM-BATT: usb_icl_vote_callback: battery: ICL vote client=USB_PSY_VOTER icl=500000 comm=kworker/0:3
+4612: [    7.848900] TB371FC R108 source handoff: 6.18 handoff ready: waiting for one host trigger
+4613: [   10.331142] QCOM-BATT: usb_icl_vote_callback: battery: ICL vote client=USB_PSY_VOTER icl=500000 comm=kworker/0:6
+5068: [    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 1465288
+5069: [    0.000000] Kernel command line: cgroup_disable=pressure rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kpti=off console=ttyMSM0,115200n8 androidboot.hardware=qcom androidboot.usbcontroller=a600000.dwc3 rdinit=/init loglevel=7 panic=0 raid=noautodetect efi=noruntime watchdog_v2.enable=0 maxcpus=1 androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=<DEVICE-SERIAL> androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_panel_spinel_tianma_nt36532_dsc_3k_video: lt9611uxc.cont_splash_en=1 ro.boot.lcm_otp_info=04 androidboot.efuse=1 androidboot.slot_suffix=_a rootwait ro init=/init androidboot.dtbo_idx=2 androidboot.dtb_idx=0 androidboot.pcbaidinfo=Prc androidboot.pcbaverinfo=SOVP androidboot.hwboardid=SOVP_Prc androidboot.secureboot=1
+5070: [    0.000000] cgroup: Disabling pressure control group feature
+5300: [    0.512481] usb_phy_generic soc:usb_nop_phy: Linked as a consumer to regulator.0
+5301: [    0.513151] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0 Power-on reason: Triggered from Hard Reset and 'cold' boot
+5302: [    0.513180] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0: Power-off reason: Triggered from PS_HOLD (PS_HOLD/MSM Controlled Shutdown)
+5303: [    0.513422] input: qpnp_pon as /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-00/c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800/input/input0
+5304: [    0.513834] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150b@2:qcom,power-on@800: PMIC@SID2 Power-on reason: Triggered from CBL (External Power Supply) and 'cold' boot
+5305: [    0.513861] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150b@2:qcom,power-on@800: PMIC@SID2: Power-off reason: Triggered from SOFT (Software)
+5306: [    0.514086] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4 Power-on reason: Triggered from PON1 (Secondary PMIC) and 'cold' boot
+5307: [    0.514112] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4: Power-off reason: Triggered from SOFT (Software)
+5308: [    0.514326] spmi spmi-0: pmic_arb_wait_for_done: transaction failed (0x3)
+6924: [    7.395460] QCOM-BATT: usb_icl_vote_callback: battery: ICL vote client=USB_PSY_VOTER icl=500000 comm=kworker/0:3
+6925: [    7.848900] TB371FC R108 source handoff: 6.18 handoff ready: waiting for one host trigger
+6926: [   10.331142] QCOM-BATT: usb_icl_vote_callback: battery: ICL vote client=USB_PSY_VOTER icl=500000 comm=kworker/0:6
+7401: [    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 1465288
+7402: [    0.000000] Kernel command line: cgroup_disable=pressure rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kpti=off console=ttyMSM0,115200n8 androidboot.hardware=qcom androidboot.usbcontroller=a600000.dwc3 rdinit=/init loglevel=7 panic=0 raid=noautodetect efi=noruntime watchdog_v2.enable=0 maxcpus=1 androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=<DEVICE-SERIAL> androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_panel_spinel_tianma_nt36532_dsc_3k_video: lt9611uxc.cont_splash_en=1 ro.boot.lcm_otp_info=04 androidboot.efuse=1 androidboot.slot_suffix=_a rootwait ro init=/init androidboot.dtbo_idx=2 androidboot.dtb_idx=0 androidboot.pcbaidinfo=Prc androidboot.pcbaverinfo=SOVP androidboot.hwboardid=SOVP_Prc androidboot.secureboot=1
+7403: [    0.000000] cgroup: Disabling pressure control group feature
+7633: [    0.512481] usb_phy_generic soc:usb_nop_phy: Linked as a consumer to regulator.0
+7634: [    0.513151] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0 Power-on reason: Triggered from Hard Reset and 'cold' boot
+7635: [    0.513180] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0: Power-off reason: Triggered from PS_HOLD (PS_HOLD/MSM Controlled Shutdown)
+7636: [    0.513422] input: qpnp_pon as /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-00/c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800/input/input0
+7637: [    0.513834] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150b@2:qcom,power-on@800: PMIC@SID2 Power-on reason: Triggered from CBL (External Power Supply) and 'cold' boot
+7638: [    0.513861] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150b@2:qcom,power-on@800: PMIC@SID2: Power-off reason: Triggered from SOFT (Software)
+7639: [    0.514086] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4 Power-on reason: Triggered from PON1 (Secondary PMIC) and 'cold' boot
+7640: [    0.514112] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4: Power-off reason: Triggered from SOFT (Software)
+7641: [    0.514326] spmi spmi-0: pmic_arb_wait_for_done: transaction failed (0x3)
+9261: [    7.395460] QCOM-BATT: usb_icl_vote_callback: battery: ICL vote client=USB_PSY_VOTER icl=500000 comm=kworker/0:3
+9262: [    7.848900] TB371FC R108 source handoff: 6.18 handoff ready: waiting for one host trigger
+9263: [   10.331142] QCOM-BATT: usb_icl_vote_callback: battery: ICL vote client=USB_PSY_VOTER icl=500000 comm=kworker/0:6
+9753: [    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 1465288
+9754: [    0.000000] Kernel command line: cgroup_disable=pressure rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kpti=off console=ttyMSM0,115200n8 androidboot.hardware=qcom androidboot.usbcontroller=a600000.dwc3 rdinit=/init loglevel=7 panic=0 raid=noautodetect efi=noruntime watchdog_v2.enable=0 maxcpus=1 androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=<DEVICE-SERIAL> androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_panel_spinel_tianma_nt36532_dsc_3k_video: lt9611uxc.cont_splash_en=1 ro.boot.lcm_otp_info=04 androidboot.efuse=1 androidboot.slot_suffix=_a rootwait ro init=/init androidboot.dtbo_idx=2 androidboot.dtb_idx=0 androidboot.pcbaidinfo=Prc androidboot.pcbaverinfo=SOVP androidboot.hwboardid=SOVP_Prc androidboot.secureboot=1
+9755: [    0.000000] cgroup: Disabling pressure control group feature
+9985: [    0.513187] usb_phy_generic soc:usb_nop_phy: Linked as a consumer to regulator.0
+9986: [    0.513832] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0 Power-on reason: Triggered from Hard Reset and 'cold' boot
+9987: [    0.513860] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0: Power-off reason: Triggered from PS_HOLD (PS_HOLD/MSM Controlled Shutdown)
+9988: [    0.514102] input: qpnp_pon as /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-00/c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800/input/input0
+9989: [    0.514519] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150b@2:qcom,power-on@800: PMIC@SID2 Power-on reason: Triggered from CBL (External Power Supply) and 'cold' boot
+9990: [    0.514545] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150b@2:qcom,power-on@800: PMIC@SID2: Power-off reason: Triggered from SOFT (Software)
+9991: [    0.514769] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4 Power-on reason: Triggered from PON1 (Secondary PMIC) and 'cold' boot
+9992: [    0.514795] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4: Power-off reason: Triggered from SOFT (Software)
+9993: [    0.515007] spmi spmi-0: pmic_arb_wait_for_done: transaction failed (0x3)
+12061: [    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 1465288
+12062: [    0.000000] Kernel command line: cgroup_disable=pressure rcupdate.rcu_expedited=1 rcu_nocbs=0-7 kpti=off console=ttyMSM0,115200n8 androidboot.hardware=qcom androidboot.usbcontroller=a600000.dwc3 rdinit=/init loglevel=7 panic=0 raid=noautodetect efi=noruntime watchdog_v2.enable=0 maxcpus=1 androidboot.verifiedbootstate=orange androidboot.keymaster=1  androidboot.bootdevice=1d84000.ufshc androidboot.fstab_suffix=default androidboot.boot_devices=soc/1d84000.ufshc androidboot.serialno=<DEVICE-SERIAL> androidboot.baseband=apq msm_drm.dsi_display0=qcom,mdss_dsi_panel_spinel_tianma_nt36532_dsc_3k_video: lt9611uxc.cont_splash_en=1 ro.boot.lcm_otp_info=04 androidboot.efuse=1 androidboot.slot_suffix=_a rootwait ro init=/init androidboot.dtbo_idx=2 androidboot.dtb_idx=0 androidboot.pcbaidinfo=Prc androidboot.pcbaverinfo=SOVP androidboot.hwboardid=SOVP_Prc androidboot.secureboot=1
+12063: [    0.000000] cgroup: Disabling pressure control group feature
+12293: [    0.513187] usb_phy_generic soc:usb_nop_phy: Linked as a consumer to regulator.0
+12294: [    0.513832] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0 Power-on reason: Triggered from Hard Reset and 'cold' boot
+12295: [    0.513860] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0: Power-off reason: Triggered from PS_HOLD (PS_HOLD/MSM Controlled Shutdown)
+12296: [    0.514102] input: qpnp_pon as /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-00/c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800/input/input0
+12297: [    0.514519] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150b@2:qcom,power-on@800: PMIC@SID2 Power-on reason: Triggered from CBL (External Power Supply) and 'cold' boot
+12298: [    0.514545] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150b@2:qcom,power-on@800: PMIC@SID2: Power-off reason: Triggered from SOFT (Software)
+12299: [    0.514769] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4 Power-on reason: Triggered from PON1 (Secondary PMIC) and 'cold' boot
+12300: [    0.514795] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4: Power-off reason: Triggered from SOFT (Software)
+12301: [    0.515007] spmi spmi-0: pmic_arb_wait_for_done: transaction failed (0x3)
+13921: [    7.143180] QCOM-BATT: usb_icl_vote_callback: battery: ICL vote client=USB_PSY_VOTER icl=500000 comm=kworker/0:6
+13922: [    7.830364] TB371FC R108 source handoff: 6.18 handoff ready: waiting for one host trigger
+13923: [   10.125362] QCOM-BATT: usb_icl_vote_callback: battery: ICL vote client=USB_PSY_VOTER icl=500000 comm=kworker/0:3

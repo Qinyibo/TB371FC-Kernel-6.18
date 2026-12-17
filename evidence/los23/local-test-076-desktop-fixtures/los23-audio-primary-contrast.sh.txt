@@ -1,0 +1,9 @@
+/vendor/lib/hw/audio.primary.default.so: OK
+/vendor/lib/hw/audio.primary.kona.so: OK
+ro.hardware=tb371fc
+ro.hardware.audio.primary=
+ro.board.platform=kona
+-rw-r--r-- 1 root root u:object_r:vendor_file:s0    9248 1970-01-01 00:00 /vendor/lib/hw/audio.primary.default.so
+-rw-r--r-- 1 root root u:object_r:vendor_file:s0  525768 1970-01-01 00:00 /vendor/lib/hw/audio.primary.kona.so
+old_hal_pid=935 uptime=95.56 609.33
+/vendor/lib/hw/audio.primary.kona.so: OK

@@ -1,0 +1,41 @@
+TB371FC 216-218 normal boot discrimination, 2026-12-04 Asia/Shanghai.
+
+216 positive control restored the tested 199 payload (4.19.325-perf+,
+original boot DTB, TWRP ramdisk with boot_probe=199), zero-padded to
+100663296 bytes. Original TWRP remained in recovery_a.
+control.img SHA-256 cf8336ce99ff84008b8686ddcbc33fb82ec5dbb73ca36be4e8d83ba4ab1a111b.
+Normal Fastboot reboot reached authenticated ADB at 24.282 s. New boot
+ID, A slot, serial, ro.boot.tb371fc_boot_probe=199 and /proc/cmdline
+confirmed the unique boot_a payload. ADB reboot returned to same Fastboot,
+the written and rollback boot_a hashes both passed readback from TWRP.
+Raw: D:/capture/test-216-419-normal-positive-control/.
+
+217 changed only byte 120 of the 96 MiB 214 image, panic=10 -> panic=19.
+test-217-full.img SHA-256 357e5c26751bb35825a78230b34364ad26b43dc765b58b9fdeedf4d894cd1d0d.
+Same TWRP retained, same normal reboot. Reboot acknowledged monotonic
+3.484 s; same-device Fastboot first seen at 18.250 s, a 14.766 s gap.
+214 was 10.562 s, so the measured return shifted by 4.204 s, not the
+9-second parameter delta. A slot 7 -> 6, CDC 0 bytes, no observed ADB.
+There is no conclusive timing or direct evidence to place the failure
+at ABL versus early ACK. Raw: D:/capture/test-217-ack-panic-delay/.
+
+218 started unchanged 213 via recovery_a immediately after 217 returned
+to Fastboot. It mounted pstore and registered ramoops at 0x9e400000
+before reporting zero retained files (raw cdc.log lines 504-512).
+218 reached Android first stage and returned to same Fastboot.
+This reset pathway did not supply panic data. It does not exclude a
+panic, establish whether 217 reached Linux, or identify the reset source.
+Raw: D:/capture/test-218-post217-pstore/.
+
+After 218, exact original TWRP was restored, verified and used to read
+back the entire 217 candidate at the expected digest. The pre-test boot_a
+was then restored and verified as 123f86d1650656ad2581687d59d5bc587b3948d6852ed8e667415dc501833626.
+The tablet ended in the original TWRP on A slot with root ADB available.
+
+Offline reproduction for the committed fstab helper used the verified
+190 DTB: default output canonical DT is identical to real test 212,
+including named read-only metadata, system, vendor, vbmeta parts,
+GPIO 28-31 reservation and PDC parent. Explicit native vendor fstab
+retains the writable metadata option. A vendor row using /dev/block/sda11
+was rejected before creating the output directory.
+Validation script is in the 218 capture directory.

@@ -1,0 +1,12 @@
+service vendor.camera-provider /vendor/bin/hw/android.hardware.camera.provider-service.tb371fc
+    interface aidl android.hardware.camera.provider.ICameraProvider/internal/0
+    class hal
+    user cameraserver
+    group audio camera input drmrpc
+    ioprio rt 4
+    capabilities SYS_NICE
+    task_profiles CameraServiceCapacity MaxPerformance
+    disabled
+
+on property:vendor.tb371fc.camera.ready=1
+    start vendor.camera-provider

@@ -1,0 +1,304 @@
+== file ==
+-rw-r--r-- 1 ubuntu ubuntu 84643 Nov 28 02:51 /var/tmp/tb371fc-overnight-20261128/full/source/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
+0d23b41dd1b5f29c0d9403a4389d7805d85e3adc153443b2260f742855e81fea  /var/tmp/tb371fc-overnight-20261128/full/source/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
+
+== all frame_done_timeout references ==
+157: * @frame_done_timeout_ms:	frame done timeout in ms
+158: * @frame_done_timeout_cnt:	atomic counter tracking the number of frame
+199:	atomic_t frame_done_timeout_ms;
+200:	atomic_t frame_done_timeout_cnt;
+1339:	atomic_set(&dpu_enc->frame_done_timeout_cnt, 0);
+1417:	if (atomic_xchg(&dpu_enc->frame_done_timeout_ms, 0)) {
+1590:			atomic_set(&dpu_enc->frame_done_timeout_ms, 0);
+2136:	atomic_set(&dpu_enc->frame_done_timeout_ms, timeout_ms);
+2505:				atomic_read(&dpu_enc->frame_done_timeout_cnt));
+2705:static void dpu_encoder_frame_done_timeout(struct timer_list *t)
+2721:	} else if (!atomic_xchg(&dpu_enc->frame_done_timeout_ms, 0)) {
+2728:	if (atomic_inc_return(&dpu_enc->frame_done_timeout_cnt) == 1)
+2732:	trace_dpu_enc_frame_done_timeout(DRMID(drm_enc), event);
+2780:	atomic_set(&dpu_enc->frame_done_timeout_ms, 0);
+2781:	atomic_set(&dpu_enc->frame_done_timeout_cnt, 0);
+2783:			dpu_encoder_frame_done_timeout, 0);
+
+== 1320-1350 (reset counter) ==
+	if (dpu_enc->cur_master && dpu_enc->cur_master->ops.restore)
+		dpu_enc->cur_master->ops.restore(dpu_enc->cur_master);
+
+	_dpu_encoder_virt_enable_helper(drm_enc);
+
+out:
+	mutex_unlock(&dpu_enc->enc_lock);
+}
+
+static void dpu_encoder_virt_atomic_enable(struct drm_encoder *drm_enc,
+					struct drm_atomic_state *state)
+{
+	struct dpu_encoder_virt *dpu_enc = NULL;
+	int ret = 0;
+	struct drm_display_mode *cur_mode = NULL;
+
+	dpu_enc = to_dpu_encoder_virt(drm_enc);
+	dpu_enc->dsc = dpu_encoder_get_dsc_config(drm_enc);
+
+	atomic_set(&dpu_enc->frame_done_timeout_cnt, 0);
+
+	mutex_lock(&dpu_enc->enc_lock);
+
+	dpu_enc->commit_done_timedout = false;
+
+	dpu_enc->connector = drm_atomic_get_new_connector_for_encoder(state, drm_enc);
+
+	cur_mode = &dpu_enc->base.crtc->state->adjusted_mode;
+
+	dpu_enc->wide_bus_en = dpu_encoder_is_widebus_enabled(drm_enc);
+
+
+== 1400-1440 (frame done callback) ==
+
+	trace_dpu_enc_disable(DRMID(drm_enc));
+
+	/* wait for idle */
+	dpu_encoder_wait_for_tx_complete(drm_enc);
+
+	dpu_encoder_resource_control(drm_enc, DPU_ENC_RC_EVENT_PRE_STOP);
+
+	for (i = 0; i < dpu_enc->num_phys_encs; i++) {
+		struct dpu_encoder_phys *phys = dpu_enc->phys_encs[i];
+
+		if (phys->ops.disable)
+			phys->ops.disable(phys);
+	}
+
+
+	/* after phys waits for frame-done, should be no more frames pending */
+	if (atomic_xchg(&dpu_enc->frame_done_timeout_ms, 0)) {
+		DPU_ERROR("enc%d timeout pending\n", drm_enc->base.id);
+		timer_delete_sync(&dpu_enc->frame_done_timer);
+	}
+
+	dpu_encoder_resource_control(drm_enc, DPU_ENC_RC_EVENT_STOP);
+
+	dpu_enc->connector = NULL;
+
+	DPU_DEBUG_ENC(dpu_enc, "encoder disabled\n");
+
+	mutex_unlock(&dpu_enc->enc_lock);
+}
+
+static struct dpu_hw_intf *dpu_encoder_get_intf(const struct dpu_mdss_cfg *catalog,
+		struct dpu_rm *dpu_rm,
+		enum dpu_intf_type type, u32 controller_id)
+{
+	int i = 0;
+
+	if (type == INTF_WB)
+		return NULL;
+
+	for (i = 0; i < catalog->intf_count; i++) {
+
+== 1570-1620 (commit / arm timer) ==
+			 * suppress frame_done without waiter,
+			 * likely autorefresh
+			 */
+			trace_dpu_enc_frame_done_cb_not_busy(DRMID(drm_enc), event,
+					dpu_encoder_helper_get_intf_type(ready_phys->intf_mode),
+					ready_phys->hw_intf ? ready_phys->hw_intf->idx : -1,
+					ready_phys->hw_wb ? ready_phys->hw_wb->idx : -1);
+			return;
+		}
+
+		/* One of the physical encoders has become idle */
+		for (i = 0; i < dpu_enc->num_phys_encs; i++) {
+			if (dpu_enc->phys_encs[i] == ready_phys) {
+				trace_dpu_enc_frame_done_cb(DRMID(drm_enc), i,
+						dpu_enc->frame_busy_mask[0]);
+				clear_bit(i, dpu_enc->frame_busy_mask);
+			}
+		}
+
+		if (!dpu_enc->frame_busy_mask[0]) {
+			atomic_set(&dpu_enc->frame_done_timeout_ms, 0);
+			timer_delete(&dpu_enc->frame_done_timer);
+
+			dpu_encoder_resource_control(drm_enc,
+					DPU_ENC_RC_EVENT_FRAME_DONE);
+
+			if (dpu_enc->crtc)
+				dpu_crtc_frame_event_cb(dpu_enc->crtc, event);
+		}
+	} else {
+		if (dpu_enc->crtc)
+			dpu_crtc_frame_event_cb(dpu_enc->crtc, event);
+	}
+}
+
+static void dpu_encoder_off_work(struct work_struct *work)
+{
+	struct dpu_encoder_virt *dpu_enc = container_of(work,
+			struct dpu_encoder_virt, delayed_off_work.work);
+
+	dpu_encoder_resource_control(&dpu_enc->base,
+						DPU_ENC_RC_EVENT_ENTER_IDLE);
+
+	dpu_encoder_frame_done_callback(&dpu_enc->base, NULL,
+				DPU_ENCODER_FRAME_EVENT_IDLE);
+}
+
+/**
+ * _dpu_encoder_trigger_flush - trigger flush for a physical encoder
+ * @drm_enc: Pointer to drm encoder structure
+ * @phys: Pointer to physical encoder structure
+
+== 2690-2760 (timeout handler) ==
+		}
+
+		ret = dpu_encoder_virt_add_phys_encs(dpu_kms->dev, disp_info,
+				dpu_enc, &phys_params);
+		if (ret) {
+			DPU_ERROR_ENC(dpu_enc, "failed to add phys encs\n");
+			break;
+		}
+	}
+
+	mutex_unlock(&dpu_enc->enc_lock);
+
+	return ret;
+}
+
+static void dpu_encoder_frame_done_timeout(struct timer_list *t)
+{
+	struct dpu_encoder_virt *dpu_enc = timer_container_of(dpu_enc, t,
+							      frame_done_timer);
+	struct drm_encoder *drm_enc = &dpu_enc->base;
+	u32 event;
+
+	if (!drm_enc->dev) {
+		DPU_ERROR("invalid parameters\n");
+		return;
+	}
+
+	if (!dpu_enc->frame_busy_mask[0] || !dpu_enc->crtc) {
+		DRM_DEBUG_KMS("id:%u invalid timeout frame_busy_mask=%lu\n",
+			      DRMID(drm_enc), dpu_enc->frame_busy_mask[0]);
+		return;
+	} else if (!atomic_xchg(&dpu_enc->frame_done_timeout_ms, 0)) {
+		DRM_DEBUG_KMS("id:%u invalid timeout\n", DRMID(drm_enc));
+		return;
+	}
+
+	DPU_ERROR_ENC_RATELIMITED(dpu_enc, "frame done timeout\n");
+
+	if (atomic_inc_return(&dpu_enc->frame_done_timeout_cnt) == 1)
+		msm_disp_snapshot_state(drm_enc->dev);
+
+	event = DPU_ENCODER_FRAME_EVENT_ERROR;
+	trace_dpu_enc_frame_done_timeout(DRMID(drm_enc), event);
+	dpu_crtc_frame_event_cb(dpu_enc->crtc, event);
+}
+
+static const struct drm_encoder_helper_funcs dpu_encoder_helper_funcs = {
+	.atomic_mode_set = dpu_encoder_virt_atomic_mode_set,
+	.atomic_disable = dpu_encoder_virt_atomic_disable,
+	.atomic_enable = dpu_encoder_virt_atomic_enable,
+};
+
+static const struct drm_encoder_funcs dpu_encoder_funcs = {
+	.debugfs_init = dpu_encoder_debugfs_init,
+};
+
+/**
+ * dpu_encoder_init - initialize virtual encoder object
+ * @dev:        Pointer to drm device structure
+ * @drm_enc_mode: corresponding DRM_MODE_ENCODER_* constant
+ * @disp_info:  Pointer to display information structure
+ * Returns:     Pointer to newly created drm encoder
+ */
+struct drm_encoder *dpu_encoder_init(struct drm_device *dev,
+		int drm_enc_mode,
+		struct msm_display_info *disp_info)
+{
+	struct msm_drm_private *priv = dev->dev_private;
+	struct dpu_kms *dpu_kms = to_dpu_kms(priv->kms);
+	struct dpu_encoder_virt *dpu_enc;
+	int ret;
+
+== 2760-2820 (after the handler) ==
+	int ret;
+
+	dpu_enc = drmm_encoder_alloc(dev, struct dpu_encoder_virt, base,
+				     &dpu_encoder_funcs, drm_enc_mode, NULL);
+	if (IS_ERR(dpu_enc))
+		return ERR_CAST(dpu_enc);
+
+	drm_encoder_helper_add(&dpu_enc->base, &dpu_encoder_helper_funcs);
+
+	spin_lock_init(&dpu_enc->enc_spinlock);
+	dpu_enc->enabled = false;
+	mutex_init(&dpu_enc->enc_lock);
+	mutex_init(&dpu_enc->rc_lock);
+
+	ret = dpu_encoder_setup_display(dpu_enc, dpu_kms, disp_info);
+	if (ret) {
+		DPU_ERROR("failed to setup encoder\n");
+		return ERR_PTR(-ENOMEM);
+	}
+
+	atomic_set(&dpu_enc->frame_done_timeout_ms, 0);
+	atomic_set(&dpu_enc->frame_done_timeout_cnt, 0);
+	timer_setup(&dpu_enc->frame_done_timer,
+			dpu_encoder_frame_done_timeout, 0);
+
+	INIT_DELAYED_WORK(&dpu_enc->delayed_off_work,
+			dpu_encoder_off_work);
+	dpu_enc->idle_timeout = IDLE_TIMEOUT;
+
+	memcpy(&dpu_enc->disp_info, disp_info, sizeof(*disp_info));
+
+	DPU_DEBUG_ENC(dpu_enc, "created\n");
+
+	return &dpu_enc->base;
+}
+
+/**
+ * dpu_encoder_wait_for_commit_done() - Wait for encoder to flush pending state
+ * @drm_enc:	encoder pointer
+ *
+ * Wait for hardware to have flushed the current pending changes to hardware at
+ * a vblank or CTL_START. Physical encoders will map this differently depending
+ * on the type: vid mode -> vsync_irq, cmd mode -> CTL_START.
+ *
+ * Return: 0 on success, -EWOULDBLOCK if already signaled, error otherwise
+ */
+int dpu_encoder_wait_for_commit_done(struct drm_encoder *drm_enc)
+{
+	struct dpu_encoder_virt *dpu_enc = NULL;
+	int i, ret = 0;
+
+	if (!drm_enc) {
+		DPU_ERROR("invalid encoder\n");
+		return -EINVAL;
+	}
+	dpu_enc = to_dpu_encoder_virt(drm_enc);
+	DPU_DEBUG_ENC(dpu_enc, "\n");
+
+	for (i = 0; i < dpu_enc->num_phys_encs; i++) {
+		struct dpu_encoder_phys *phys = dpu_enc->phys_encs[i];
+
+
+== encoder timer setup / del_timer ==
+160: * @frame_done_timer:		watchdog timer for frame done event
+201:	struct timer_list frame_done_timer;
+1419:		timer_delete_sync(&dpu_enc->frame_done_timer);
+1591:			timer_delete(&dpu_enc->frame_done_timer);
+2124: * dpu_encoder_start_frame_done_timer - Start the encoder frame done timer
+2127:void dpu_encoder_start_frame_done_timer(struct drm_encoder *drm_enc)
+2137:	mod_timer(&dpu_enc->frame_done_timer,
+2708:							      frame_done_timer);
+2782:	timer_setup(&dpu_enc->frame_done_timer,
+
+== source tree git ==
+fatal: detected dubious ownership in repository at '/var/tmp/tb371fc-overnight-20261128/full/source'
+To add an exception for this directory, call:
+
+	git config --global --add safe.directory /var/tmp/tb371fc-overnight-20261128/full/source
+DONE

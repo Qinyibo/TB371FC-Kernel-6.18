@@ -1,0 +1,49 @@
+0
+128
+ae01000.display-controller
+bridges
+client-1
+client-10
+client-11
+client-4
+client-5
+client-6
+client-8
+client-9
+plane[42]: plane-0
+	crtc=crtc-0
+	fb=103
+		allocated by = android.hardwar
+		refcount=2
+		format=AB24 little-endian (0x34324241)
+		modifier=0x500000000000001
+		size=2944x1840
+		layers:
+			size[0]=2944x1840
+			pitch[0]=11776
+			offset[0]=0
+			obj[0]:
+				name=0
+				refcount=5
+				start=00105a20
+				size=21946368
+				imported=no
+	crtc-pos=2944x1840+0+0
+	src-pos=2944.000000x1840.000000+0.000000+0.000000
+	rotation=1
+	normalized-zpos=0
+	color-encoding=ITU-R BT.601 YCbCr
+	color-range=YCbCr limited range
+	color_mgmt_changed=0
+	stage=1
+	sspp[0]=sspp_0
+	multirect_mode[0]=parallel
+	multirect_index[0]=rect_0
+	src[0]=1472x1840+0+0
+	dst[0]=1472x1840+0+0
+	sspp[1]=sspp_0
+	multirect_mode[1]=parallel
+	multirect_index[1]=rect_1
+	src[1]=1472x1840+1472+0
+	dst[1]=1472x1840+1472+0
+plane[48]: plane-1

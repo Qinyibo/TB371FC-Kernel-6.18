@@ -1,0 +1,30 @@
+{
+  "dtb_sha256": "66fd0d4c6f3d3d9a1e2fc9d6113e9bf91912bae0df44bee17f350826c93c4d69",
+  "ranges_end_exclusive": [
+    [
+      "0xa4000000",
+      "0xae200000"
+    ]
+  ],
+  "usable_bytes": 169869312,
+  "kexec_mem_min": "0xa4000000",
+  "kexec_mem_max_inclusive": "0xae1fffff",
+  "diagnostic_dt_overrides": {
+    "/soc/clock-controller@ad00000": {
+      "status": "disabled"
+    },
+    "/soc/clock-controller@abf0000": {
+      "status": "disabled"
+    },
+    "/soc/clock-controller@af00000": {
+      "status": "disabled"
+    },
+    "/soc/pinctrl@f100000": {
+      "wakeup-parent": null,
+      "gpio-reserved-ranges": [
+        0,
+        181
+      ]
+    }
+  }
+}

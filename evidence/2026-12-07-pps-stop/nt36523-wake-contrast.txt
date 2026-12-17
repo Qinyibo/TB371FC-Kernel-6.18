@@ -1,0 +1,35 @@
+2026-12-07 17:25–17:27 CST, device-01, candidate super e7477909c0ff
+
+ADB first returned at kernel uptime 23.53 s. Before test input:
+23.53 154.23
+
+227:          0          0          0          0          0          0          0          0  msmgpio  68 Edge      NVT-ts-spi
+[    3.168075] [NVT-ts-spi] nvt_panel_resume_work 1872: panel_enabled: initializing/reloading touch firmware
+[    3.363052] [NVT-ts-spi] nvt_update_firmware 849: Update firmware success! <187698 us>
+[    3.444436] [NVT-ts-spi] nvt_panel_resume_work 1894: panel_enabled: touch ready fw_ver=0x1A pid=0x6068 abs=18400x29440
+[   21.412325] [NVT-ts-spi] nvt_panel_disabling 1908: panel_disabling: suspending touch before display disable
+[   22.047055] [NVT-ts-spi] nvt_panel_resume_work 1872: panel_enabled: initializing/reloading touch firmware
+[   22.235205] [NVT-ts-spi] nvt_update_firmware 849: Update firmware success! <188117 us>
+[   22.332351] [NVT-ts-spi] nvt_panel_resume_work 1894: panel_enabled: touch ready fw_ver=0x1A pid=0x6068 abs=18400x29440
+/dev/input/event3
+
+Device reported Dozing at uptime 59.36 s. No events had been observed.
+
+After wake at 102.198 s, first observed physical touch down and up:
+[     103.783935] EV_KEY       BTN_TOUCH            DOWN
+[     103.833604] EV_KEY       BTN_TOUCH            UP
+
+After wake and input:
+114.19 798.12
+227:        289          0          0          0          0          0          0          0  msmgpio  68 Edge      NVT-ts-spi
+[    3.168075] [NVT-ts-spi] nvt_panel_resume_work 1872: panel_enabled: initializing/reloading touch firmware
+[    3.363052] [NVT-ts-spi] nvt_update_firmware 849: Update firmware success! <187698 us>
+[    3.444436] [NVT-ts-spi] nvt_panel_resume_work 1894: panel_enabled: touch ready fw_ver=0x1A pid=0x6068 abs=18400x29440
+[   21.412325] [NVT-ts-spi] nvt_panel_disabling 1908: panel_disabling: suspending touch before display disable
+[   22.047055] [NVT-ts-spi] nvt_panel_resume_work 1872: panel_enabled: initializing/reloading touch firmware
+[   22.235205] [NVT-ts-spi] nvt_update_firmware 849: Update firmware success! <188117 us>
+[   22.332351] [NVT-ts-spi] nvt_panel_resume_work 1894: panel_enabled: touch ready fw_ver=0x1A pid=0x6068 abs=18400x29440
+[   45.922483] [NVT-ts-spi] nvt_panel_disabling 1908: panel_disabling: suspending touch before display disable
+[  102.586914] [NVT-ts-spi] nvt_panel_resume_work 1872: panel_enabled: initializing/reloading touch firmware
+[  102.776701] [NVT-ts-spi] nvt_update_firmware 849: Update firmware success! <189714 us>
+[  102.848710] [NVT-ts-spi] nvt_panel_resume_work 1894: panel_enabled: touch ready fw_ver=0x1A pid=0x6068 abs=18400x29440

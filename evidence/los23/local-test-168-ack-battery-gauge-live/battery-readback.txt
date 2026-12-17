@@ -1,0 +1,34 @@
+168 recovery_a SHA-256 0a0cd892224b246ae084b857a71f1d4893f8112d0a3f58c82f8ccd5b35847572
+Fastboot <DEVICE-SERIAL> spinel a unlocked is-userspace=no partition-size=104857600 battery-voltage=3672 battery-soc-ok=yes
+Matched rollback recovery hash 2fb51812b4625573a6ee654b093731a56720fde5a68fa9552acda6a8bd464fd7
+Only recovery_a was flashed. TF remained in the tablet.
+R108 1.660763 s MM8013 battery identifier 0x0101, probe success
+ACK 0.756068 s 98c000.i2c default bus frequency 100 kHz
+[   89.212742] TB371FC_NATIVE_SD MM8013 fuel-gauge module inserted
+[   89.212804] TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=1
+
+boot_id=34b994af-b4bb-4fa5-beac-51cc47cf9091
+uptime=110.86
+binding=/sys/bus/i2c/drivers/mm8013
+device=/sys/devices/platform/soc@0/9c0000.geniqup/98c000.i2c/i2c-3/3-0055
+present=1 capacity=5 voltage_now=3680000 temp=234 status=Charging current_now=0
+
+uptime=236.43 boot_completed=1
+kernel capacity=4 voltage_now=3621000 temp=234 current_now=911000 status=Discharging
+health-hal-2-1=running
+Android BatteryService present=true level=5 voltage=3636 temperature=233 status=3 health=2
+Android AC-powered=false USB-powered=false max-charging-current=0 charge-counter=0
+
+uptime=254.09 kernel capacity=4 status=Discharging
+2026-12-03T06:57:50.6642273+08:00 requested normal reboot with authenticated ADB, exit 0
+2026-12-03T06:58:15+08:00 R108 CDC re-enumerated, stock Android not seen
+R108 78.070783 s handoff trigger was not received
+CDC SHA-256 185a48779504b3100557f5523d73597b0af2681121940dc42f4abf08dd13c9c0
+Android battery snapshot SHA-256 389120fed8e0801225d03358583fe5e808d1450ced383aac049172315065f774
+
+2026-12-03T07:03:47+08:00 new R108 generation accepted handoff, no flash
+2026-12-03T07:05:57.8235138+08:00 new authenticated ACK boot e50fecc7-a6ae-4393-ab52-5fa495996a7a uptime=111.84 capacity=4
+2026-12-03T07:06:22.8505960+08:00 after ADB return: <DEVICE-SERIAL> spinel a is-userspace=no battery-voltage=3667 battery-soc-ok=yes
+Fastboot normal reboot returned OKAY. No additional flash.
+2026-12-03T07:06:41+08:00 R108 CDC re-enumerated
+2026-12-03T07:07:01+08:00 R108 CDC present, ADB and Fastboot absent

@@ -1,0 +1,169 @@
+From: TB371FC kernel porting team
+Subject: [PATCH] drm/msm/dsi: set TB371FC panel refresh register on modeset
+
+Cache the adjusted refresh rate in the DSI manager bridge. After panel
+prepare and before the first DPU video kickoff, send the stock Tianma
+page, unlock and B3 commands. 60 and 120 Hz use the same B3 value.
+Use the DSI1 trigger host when bonded command synchronization is active so
+both links receive each command through the existing manager transfer path.
+
+For TB371FC 144 Hz, validate the DPU clock using the active width as the
+runtime performance calculation does. Each mixer processes half the width.
+Keep the existing core clock ceiling and link OPP checks.
+
+diff --git a/drivers/gpu/drm/msm/dsi/dsi_manager.c b/drivers/gpu/drm/msm/dsi/dsi_manager.c
+index ca400924d..404bd2363 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi_manager.c
++++ b/drivers/gpu/drm/msm/dsi/dsi_manager.c
+@@ -8,6 +8,8 @@
+ #include "msm_kms.h"
+ #include "dsi.h"
+ 
++#include <video/mipi_display.h>
++
+ #define DSI_CLOCK_MASTER	DSI_0
+ #define DSI_CLOCK_SLAVE		DSI_1
+ 
+@@ -198,6 +200,7 @@ static void dsi_mgr_phy_disable(int id)
+ struct dsi_bridge {
+ 	struct drm_bridge base;
+ 	int id;
++	int refresh_rate;
+ };
+ 
+ #define to_dsi_bridge(x) container_of(x, struct dsi_bridge, base)
+@@ -393,6 +396,7 @@ static void dsi_mgr_bridge_mode_set(struct drm_bridge *bridge,
+ 	bool is_bonded_dsi = IS_BONDED_DSI();
+ 
+ 	DBG("set mode: " DRM_MODE_FMT, DRM_MODE_ARG(mode));
++	to_dsi_bridge(bridge)->refresh_rate = drm_mode_vrefresh(adjusted_mode);
+ 
+ 	if (is_bonded_dsi && !IS_MASTER_DSI_LINK(id))
+ 		return;
+@@ -402,6 +406,71 @@ static void dsi_mgr_bridge_mode_set(struct drm_bridge *bridge,
+ 		msm_dsi_host_set_display_mode(other_dsi->host, adjusted_mode);
+ }
+ 
++static int dsi_mgr_panel_set_refresh_rate(struct drm_bridge *bridge)
++{
++	static const u8 page[] = { 0xff, 0x10 };
++	static const u8 unlock[] = { 0xfb, 0x01 };
++	static const u8 refresh_120[] = { 0xb3, 0x40 };
++	static const u8 refresh_144[] = { 0xb3, 0x00 };
++	struct dsi_bridge *dsi_bridge = to_dsi_bridge(bridge);
++	struct msm_dsi *msm_dsi = dsi_mgr_get_dsi(dsi_bridge->id);
++	struct mipi_dsi_host *host;
++	struct mipi_dsi_msg msg = {
++		.channel = 0,
++		.type = MIPI_DSI_DCS_LONG_WRITE,
++		.flags = MIPI_DSI_MSG_USE_LPM,
++	};
++	struct device_node *panel_node;
++	int transfer_id, ret;
++	const u8 *refresh;
++
++	panel_node = msm_dsi->next_bridge ? msm_dsi->next_bridge->of_node : NULL;
++	if (!panel_node ||
++	    !of_device_is_compatible(panel_node, "lenovo,tb371fc-tianma-nt36532") ||
++	    (IS_BONDED_DSI() && !IS_MASTER_DSI_LINK(dsi_bridge->id)))
++		return 0;
++
++	if (dsi_bridge->refresh_rate != 60 && dsi_bridge->refresh_rate != 120 &&
++	    dsi_bridge->refresh_rate != 144)
++		return -EINVAL;
++
++	refresh = dsi_bridge->refresh_rate == 144 ? refresh_144 : refresh_120;
++	transfer_id = IS_SYNC_NEEDED() ? DSI_1 : dsi_bridge->id;
++	msm_dsi = dsi_mgr_get_dsi(transfer_id);
++	if (!msm_dsi)
++		return -ENODEV;
++	host = msm_dsi->host;
++
++	msg.tx_buf = page;
++	msg.tx_len = sizeof(page);
++	ret = host->ops->transfer(host, &msg);
++	if (ret < 0)
++		return ret;
++
++	msg.tx_buf = unlock;
++	ret = host->ops->transfer(host, &msg);
++	if (ret < 0)
++		return ret;
++
++	msg.tx_buf = refresh;
++	ret = host->ops->transfer(host, &msg);
++	if (ret < 0)
++		return ret;
++
++	dev_info(&msm_dsi->pdev->dev, "TB371FC Tianma %d Hz: DCS B3=%#04x\n",
++		 dsi_bridge->refresh_rate, refresh[1]);
++	return 0;
++}
++
++static void dsi_mgr_bridge_enable(struct drm_bridge *bridge)
++{
++	int ret;
++
++	ret = dsi_mgr_panel_set_refresh_rate(bridge);
++	if (ret)
++		DRM_ERROR("failed to set TB371FC panel refresh rate: %d\n", ret);
++}
++
+ static enum drm_mode_status dsi_mgr_bridge_mode_valid(struct drm_bridge *bridge,
+ 						      const struct drm_display_info *info,
+ 						      const struct drm_display_mode *mode)
+@@ -447,6 +516,7 @@ static int dsi_mgr_bridge_attach(struct drm_bridge *bridge,
+ static const struct drm_bridge_funcs dsi_mgr_bridge_funcs = {
+ 	.attach = dsi_mgr_bridge_attach,
+ 	.pre_enable = dsi_mgr_bridge_pre_enable,
++	.enable = dsi_mgr_bridge_enable,
+ 	.post_disable = dsi_mgr_bridge_post_disable,
+ 	.mode_set = dsi_mgr_bridge_mode_set,
+ 	.mode_valid = dsi_mgr_bridge_mode_valid,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
+@@ -12,6 +12,7 @@
+ #include <linux/debugfs.h>
+ #include <linux/ktime.h>
+ #include <linux/bits.h>
++#include <linux/of.h>
+ 
+ #include <drm/drm_atomic.h>
+ #include <drm/drm_blend.h>
+@@ -1534,25 +1535,33 @@ static enum drm_mode_status dpu_crtc_mode_valid(struct drm_crtc *crtc,
+ {
+ 	struct dpu_kms *dpu_kms = _dpu_crtc_get_kms(crtc);
+ 	u64 adjusted_mode_clk;
++	u64 mode_clk = (u64)mode->clock * 1000;
+ 
+ 	/* if there is no 3d_mux block we cannot merge LMs so we cannot
+ 	 * split the large layer into 2 LMs, filter out such modes
+ 	 */
+ 	if (!dpu_kms->catalog->caps->has_3d_merge &&
+ 	    mode->hdisplay > dpu_kms->catalog->caps->max_mixer_width)
+ 		return MODE_BAD_HVALUE;
+ 
+-	adjusted_mode_clk = dpu_core_perf_adjusted_mode_clk(mode->clock,
++	/* The bonded Tianma path splits the active pixels across two mixers. */
++	if (dpu_kms->catalog->caps->has_3d_merge &&
++	    mode->hdisplay == 2944 && mode->vdisplay == 1840 &&
++	    mode->clock == 1030248 && drm_mode_vrefresh(mode) == 144 &&
++	    of_machine_is_compatible("lenovo,tb371fc"))
++		mode_clk = (u64)mode->vtotal * mode->hdisplay * drm_mode_vrefresh(mode);
++
++	adjusted_mode_clk = dpu_core_perf_adjusted_mode_clk(mode_clk,
+ 							    dpu_kms->perf.perf_cfg);
+ 
+ 	if (dpu_kms->catalog->caps->has_3d_merge)
+ 		adjusted_mode_clk /= 2;
+ 
+ 	/*
+ 	 * The given mode, adjusted for the perf clock factor, should not exceed
+ 	 * the max core clock rate
+ 	 */
+-	if (dpu_kms->perf.max_core_clk_rate < adjusted_mode_clk * 1000)
++	if (dpu_kms->perf.max_core_clk_rate < adjusted_mode_clk)
+ 		return MODE_CLOCK_HIGH;
+ 
+ 	/*

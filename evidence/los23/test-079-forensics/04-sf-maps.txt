@@ -1,0 +1,912 @@
+﻿beeff90e0000-beeff92a6000 r--p 00000000 07:00 635                        /system/bin/surfaceflinger
+beeff92a8000-beeff984c000 r-xp 001c8000 07:00 635                        /system/bin/surfaceflinger
+beeff984c000-beeff9888000 r--p 0076c000 07:00 635                        /system/bin/surfaceflinger
+beeff9888000-beeff988c000 rw-p 007a8000 07:00 635                        /system/bin/surfaceflinger
+beeff988c000-beeff9891000 rw-p 00000000 00:00 0 
+f2364cc00000-f2364dbf0000 ---p 00000000 00:00 0 
+f2364dbf0000-f2364dbf4000 rw-p 00000000 00:00 0 
+f2364dbf4000-f2364dc00000 ---p 00000000 00:00 0 
+f2364dcfc000-f2364dd00000 ---p 00000000 00:00 0 
+f2364dd00000-f2364ddfc000 rw-p 00000000 00:00 0 
+f2364ddfc000-f2364de00000 ---p 00000000 00:00 0 
+f2364de00000-f2364e4dc000 ---p 00000000 00:00 0 
+f2364e4dc000-f2364e4e0000 rw-p 00000000 00:00 0 
+f2364e4e0000-f2364fb58000 ---p 00000000 00:00 0 
+f2364fb58000-f2364fb5c000 rw-p 00000000 00:00 0 
+f2364fb5c000-f2364fe00000 ---p 00000000 00:00 0 
+f2364fe5b000-f2364fe5f000 ---p 00000000 00:00 0 
+f2364fe5f000-f2364ff5b000 rw-p 00000000 00:00 0 
+f2364ff5b000-f2364ff63000 ---p 00000000 00:00 0 
+f2364ff63000-f2365005f000 rw-p 00000000 00:00 0 
+f2365005f000-f23650064000 ---p 00000000 00:00 0 
+f23650064000-f236500f3000 rw-p 00000000 00:00 0 
+f236500f3000-f236500f5000 ---p 00000000 00:00 0 
+f236500f5000-f23650184000 rw-p 00000000 00:00 0 
+f23650184000-f23650185000 ---p 00000000 00:00 0 
+f23650185000-f2365018c000 r--p 00000000 07:01 16545596                   /vendor/lib64/hw/gralloc.kona.so
+f2365018c000-f23650192000 r-xp 00007000 07:01 16545596                   /vendor/lib64/hw/gralloc.kona.so
+f23650192000-f23650193000 r--p 0000d000 07:01 16545596                   /vendor/lib64/hw/gralloc.kona.so
+f23650193000-f23650194000 rw-p 0000d000 07:01 16545596                   /vendor/lib64/hw/gralloc.kona.so
+f236501d9000-f236501e0000 r--p 00000000 07:01 16531697                   /vendor/lib64/libgrallocutils.so
+f236501e0000-f236501e9000 r-xp 00007000 07:01 16531697                   /vendor/lib64/libgrallocutils.so
+f236501e9000-f236501ea000 r--p 00010000 07:01 16531697                   /vendor/lib64/libgrallocutils.so
+f236501ea000-f236501eb000 rw-p 00010000 07:01 16531697                   /vendor/lib64/libgrallocutils.so
+f23650203000-f2365020b000 r--p 00000000 07:12 546                        /apex/com.android.vndk.v30/lib64/libgralloctypes.so
+f2365020b000-f23650214000 r-xp 00008000 07:12 546                        /apex/com.android.vndk.v30/lib64/libgralloctypes.so
+f23650214000-f23650215000 r--p 00011000 07:12 546                        /apex/com.android.vndk.v30/lib64/libgralloctypes.so
+f23650215000-f23650216000 rw-p 00011000 07:12 546                        /apex/com.android.vndk.v30/lib64/libgralloctypes.so
+f23650263000-f23650266000 r--p 00000000 07:01 16533578                   /vendor/lib64/libqdMetaData.so
+f23650266000-f23650269000 r-xp 00003000 07:01 16533578                   /vendor/lib64/libqdMetaData.so
+f23650269000-f2365026a000 r--p 00006000 07:01 16533578                   /vendor/lib64/libqdMetaData.so
+f2365026a000-f2365026b000 rw-p 00006000 07:01 16533578                   /vendor/lib64/libqdMetaData.so
+f2365028d000-f23650290000 r--p 00000000 07:01 16531689                   /vendor/lib64/libgralloc.qti.so
+f23650290000-f23650294000 r-xp 00003000 07:01 16531689                   /vendor/lib64/libgralloc.qti.so
+f23650294000-f23650295000 r--p 00007000 07:01 16531689                   /vendor/lib64/libgralloc.qti.so
+f23650295000-f23650296000 rw-p 00007000 07:01 16531689                   /vendor/lib64/libgralloc.qti.so
+f236502df000-f236502ec000 r--p 00000000 07:01 16531692                   /vendor/lib64/libgralloccore.so
+f236502ec000-f236502f8000 r-xp 0000d000 07:01 16531692                   /vendor/lib64/libgralloccore.so
+f236502f8000-f236502f9000 r--p 00019000 07:01 16531692                   /vendor/lib64/libgralloccore.so
+f236502f9000-f236502fa000 rw-p 00019000 07:01 16531692                   /vendor/lib64/libgralloccore.so
+f236502fa000-f236502fb000 rw-p 00000000 00:00 0 
+f23650323000-f2365032f000 r--p 00000000 07:01 16545864                   /vendor/lib64/hw/android.hardware.graphics.mapper@4.0-impl-qti-display.so
+f2365032f000-f23650338000 r-xp 0000c000 07:01 16545864                   /vendor/lib64/hw/android.hardware.graphics.mapper@4.0-impl-qti-display.so
+f23650338000-f2365033a000 r--p 00015000 07:01 16545864                   /vendor/lib64/hw/android.hardware.graphics.mapper@4.0-impl-qti-display.so
+f2365033a000-f2365033b000 rw-p 00016000 07:01 16545864                   /vendor/lib64/hw/android.hardware.graphics.mapper@4.0-impl-qti-display.so
+f2365034e000-f2365034f000 r--p 00000000 07:12 369                        /apex/com.android.vndk.v30/lib64/android.hardware.common-V1-ndk_platform.so
+f2365034f000-f23650350000 r-xp 00001000 07:12 369                        /apex/com.android.vndk.v30/lib64/android.hardware.common-V1-ndk_platform.so
+f23650350000-f23650351000 r--p 00002000 07:12 369                        /apex/com.android.vndk.v30/lib64/android.hardware.common-V1-ndk_platform.so
+f23650351000-f23650352000 rw-p 00002000 07:12 369                        /apex/com.android.vndk.v30/lib64/android.hardware.common-V1-ndk_platform.so
+f236503a1000-f236503a3000 r--p 00000000 07:12 397                        /apex/com.android.vndk.v30/lib64/android.hardware.graphics.common-V1-ndk_platform.so
+f236503a3000-f236503a5000 r-xp 00002000 07:12 397                        /apex/com.android.vndk.v30/lib64/android.hardware.graphics.common-V1-ndk_platform.so
+f236503a5000-f236503a6000 r--p 00004000 07:12 397                        /apex/com.android.vndk.v30/lib64/android.hardware.graphics.common-V1-ndk_platform.so
+f236503a6000-f236503a7000 rw-p 00004000 07:12 397                        /apex/com.android.vndk.v30/lib64/android.hardware.graphics.common-V1-ndk_platform.so
+f236503d2000-f236504d0000 r--p 00000000 00:27 5                          /dev/binderfs/hwbinder
+f236504d0000-f236504d4000 r--p 00000000 07:00 2962                       /system/lib64/libcgrouprc.so
+f236504d4000-f236504df000 r-xp 00004000 07:00 2962                       /system/lib64/libcgrouprc.so
+f236504df000-f236504e0000 ---p 00000000 00:00 0 
+f236504e0000-f236504e1000 r--p 00010000 07:00 2962                       /system/lib64/libcgrouprc.so
+f236504e1000-f236504e4000 ---p 00000000 00:00 0 
+f236504e4000-f236504e5000 rw-p 00000000 00:00 0 
+f23650528000-f23650533000 r--p 00000000 07:12 407                        /apex/com.android.vndk.v30/lib64/android.hardware.graphics.mapper@3.0.so
+f23650533000-f2365053d000 r-xp 0000b000 07:12 407                        /apex/com.android.vndk.v30/lib64/android.hardware.graphics.mapper@3.0.so
+f2365053d000-f2365053f000 r--p 00015000 07:12 407                        /apex/com.android.vndk.v30/lib64/android.hardware.graphics.mapper@3.0.so
+f2365053f000-f23650540000 rw-p 00016000 07:12 407                        /apex/com.android.vndk.v30/lib64/android.hardware.graphics.mapper@3.0.so
+f23650554000-f2365055f000 r--p 00000000 07:12 406                        /apex/com.android.vndk.v30/lib64/android.hardware.graphics.mapper@2.1.so
+f2365055f000-f23650568000 r-xp 0000b000 07:12 406                        /apex/com.android.vndk.v30/lib64/android.hardware.graphics.mapper@2.1.so
+f23650568000-f2365056a000 r--p 00014000 07:12 406                        /apex/com.android.vndk.v30/lib64/android.hardware.graphics.mapper@2.1.so
+f2365056a000-f2365056b000 rw-p 00015000 07:12 406                        /apex/com.android.vndk.v30/lib64/android.hardware.graphics.mapper@2.1.so
+f23650580000-f23650590000 r--p 00000000 07:01 16535525                   /vendor/lib64/vendor.qti.hardware.display.mapper@2.0.so
+f23650590000-f2365059f000 r-xp 00010000 07:01 16535525                   /vendor/lib64/vendor.qti.hardware.display.mapper@2.0.so
+f2365059f000-f236505a2000 r--p 0001f000 07:01 16535525                   /vendor/lib64/vendor.qti.hardware.display.mapper@2.0.so
+f236505a2000-f236505a3000 rw-p 00021000 07:01 16535525                   /vendor/lib64/vendor.qti.hardware.display.mapper@2.0.so
+f236505f5000-f236505f6000 r--p 00000000 07:12 399                        /apex/com.android.vndk.v30/lib64/android.hardware.graphics.common@1.1.so
+f236505f6000-f236505f7000 r-xp 00001000 07:12 399                        /apex/com.android.vndk.v30/lib64/android.hardware.graphics.common@1.1.so
+f236505f7000-f236505f8000 r--p 00002000 07:12 399                        /apex/com.android.vndk.v30/lib64/android.hardware.graphics.common@1.1.so
+f23650618000-f23650619000 r--p 00000000 07:12 400                        /apex/com.android.vndk.v30/lib64/android.hardware.graphics.common@1.2.so
+f23650619000-f2365061a000 r-xp 00001000 07:12 400                        /apex/com.android.vndk.v30/lib64/android.hardware.graphics.common@1.2.so
+f2365061a000-f2365061b000 r--p 00002000 07:12 400                        /apex/com.android.vndk.v30/lib64/android.hardware.graphics.common@1.2.so
+f23650644000-f236507a5000 r--p 00000000 07:01 16532002                   /vendor/lib64/libllvm-glnext.so
+f236507a5000-f236512fb000 r-xp 00161000 07:01 16532002                   /vendor/lib64/libllvm-glnext.so
+f236512fb000-f23651335000 r--p 00cb7000 07:01 16532002                   /vendor/lib64/libllvm-glnext.so
+f23651335000-f2365133d000 rw-p 00cf0000 07:01 16532002                   /vendor/lib64/libllvm-glnext.so
+f2365133d000-f23651368000 rw-p 00000000 00:00 0 
+f236513c2000-f236513d3000 r--p 00000000 07:01 16535535                   /vendor/lib64/vendor.qti.hardware.display.mapper@4.0.so
+f236513d3000-f236513e3000 r-xp 00011000 07:01 16535535                   /vendor/lib64/vendor.qti.hardware.display.mapper@4.0.so
+f236513e3000-f236513e6000 r--p 00021000 07:01 16535535                   /vendor/lib64/vendor.qti.hardware.display.mapper@4.0.so
+f236513e6000-f236513e7000 rw-p 00023000 07:01 16535535                   /vendor/lib64/vendor.qti.hardware.display.mapper@4.0.so
+f23651400000-f23653a00000 ---p 00000000 00:00 0 
+f23653a17000-f23653ada000 r--p 00000000 07:01 16545717                   /vendor/lib64/egl/libGLESv2_adreno.so
+f23653ada000-f23653dd3000 r-xp 000c3000 07:01 16545717                   /vendor/lib64/egl/libGLESv2_adreno.so
+f23653dd3000-f23653ddd000 r--p 003bc000 07:01 16545717                   /vendor/lib64/egl/libGLESv2_adreno.so
+f23653ddd000-f23653de6000 rw-p 003c5000 07:01 16545717                   /vendor/lib64/egl/libGLESv2_adreno.so
+f23653de6000-f23653dee000 rw-p 00000000 00:00 0 
+f23653e00000-f23655000000 ---p 00000000 00:00 0 
+f2365506e000-f23655129000 r--p 00000000 07:01 16531904                   /vendor/lib64/libgsl.so
+f23655129000-f23655274000 r-xp 000bb000 07:01 16531904                   /vendor/lib64/libgsl.so
+f23655274000-f23655275000 r--p 00206000 07:01 16531904                   /vendor/lib64/libgsl.so
+f23655275000-f23655276000 rw-p 00206000 07:01 16531904                   /vendor/lib64/libgsl.so
+f23655276000-f23655277000 rw-p 00000000 00:00 0 
+f236552c1000-f236552d8000 r--p 00000000 07:12 571                        /apex/com.android.vndk.v30/lib64/libprocessgroup.so
+f236552d8000-f236552fd000 r-xp 00017000 07:12 571                        /apex/com.android.vndk.v30/lib64/libprocessgroup.so
+f236552fd000-f236552ff000 r--p 0003c000 07:12 571                        /apex/com.android.vndk.v30/lib64/libprocessgroup.so
+f236552ff000-f23655300000 rw-p 0003d000 07:12 571                        /apex/com.android.vndk.v30/lib64/libprocessgroup.so
+f2365530c000-f23655312000 r--p 00000000 07:01 16545148                   /vendor/lib64/egl/eglSubDriverAndroid.so
+f23655312000-f2365531c000 r-xp 00006000 07:01 16545148                   /vendor/lib64/egl/eglSubDriverAndroid.so
+f2365531c000-f2365531e000 r--p 00010000 07:01 16545148                   /vendor/lib64/egl/eglSubDriverAndroid.so
+f2365531e000-f2365531f000 rw-p 00011000 07:01 16545148                   /vendor/lib64/egl/eglSubDriverAndroid.so
+f23655340000-f2365534f000 r--p 00000000 07:12 589                        /apex/com.android.vndk.v30/lib64/libutils.so
+f2365534f000-f2365535c000 r-xp 0000f000 07:12 589                        /apex/com.android.vndk.v30/lib64/libutils.so
+f2365535c000-f2365535d000 r--p 0001c000 07:12 589                        /apex/com.android.vndk.v30/lib64/libutils.so
+f2365535d000-f2365535e000 rw-p 0001c000 07:12 589                        /apex/com.android.vndk.v30/lib64/libutils.so
+f236553a6000-f236553b1000 r--p 00000000 07:12 405                        /apex/com.android.vndk.v30/lib64/android.hardware.graphics.mapper@2.0.so
+f236553b1000-f236553b9000 r-xp 0000b000 07:12 405                        /apex/com.android.vndk.v30/lib64/android.hardware.graphics.mapper@2.0.so
+f236553b9000-f236553bb000 r--p 00013000 07:12 405                        /apex/com.android.vndk.v30/lib64/android.hardware.graphics.mapper@2.0.so
+f236553bb000-f236553bc000 rw-p 00014000 07:12 405                        /apex/com.android.vndk.v30/lib64/android.hardware.graphics.mapper@2.0.so
+f236553dc000-f236553dd000 r--p 00000000 07:12 398                        /apex/com.android.vndk.v30/lib64/android.hardware.graphics.common@1.0.so
+f236553dd000-f236553de000 r-xp 00001000 07:12 398                        /apex/com.android.vndk.v30/lib64/android.hardware.graphics.common@1.0.so
+f236553de000-f236553df000 r--p 00002000 07:12 398                        /apex/com.android.vndk.v30/lib64/android.hardware.graphics.common@1.0.so
+f23655400000-f23657e00000 ---p 00000000 00:00 0 
+f23657e47000-f23657e55000 r--p 00000000 07:12 408                        /apex/com.android.vndk.v30/lib64/android.hardware.graphics.mapper@4.0.so
+f23657e55000-f23657e62000 r-xp 0000e000 07:12 408                        /apex/com.android.vndk.v30/lib64/android.hardware.graphics.mapper@4.0.so
+f23657e62000-f23657e64000 r--p 0001b000 07:12 408                        /apex/com.android.vndk.v30/lib64/android.hardware.graphics.mapper@4.0.so
+f23657e64000-f23657e65000 rw-p 0001c000 07:12 408                        /apex/com.android.vndk.v30/lib64/android.hardware.graphics.mapper@4.0.so
+f23657e91000-f23657ed4000 r--p 00000000 07:12 551                        /apex/com.android.vndk.v30/lib64/libhidlbase.so
+f23657ed4000-f23657f2b000 r-xp 00043000 07:12 551                        /apex/com.android.vndk.v30/lib64/libhidlbase.so
+f23657f2b000-f23657f36000 r--p 0009a000 07:12 551                        /apex/com.android.vndk.v30/lib64/libhidlbase.so
+f23657f36000-f23657f37000 rw-p 000a4000 07:12 551                        /apex/com.android.vndk.v30/lib64/libhidlbase.so
+f23657f42000-f23657f8d000 r--p 00000000 07:12 526                        /apex/com.android.vndk.v30/lib64/libc++.so
+f23657f8d000-f23657fe6000 r-xp 0004b000 07:12 526                        /apex/com.android.vndk.v30/lib64/libc++.so
+f23657fe6000-f23657fed000 r--p 000a4000 07:12 526                        /apex/com.android.vndk.v30/lib64/libc++.so
+f23657fed000-f23657fee000 rw-p 000aa000 07:12 526                        /apex/com.android.vndk.v30/lib64/libc++.so
+f23657fee000-f23657ff1000 rw-p 00000000 00:00 0 
+f23658000000-f23658e90000 ---p 00000000 00:00 0 
+f23658e90000-f23658e94000 rw-p 00000000 00:00 0 
+f23658e94000-f23659000000 ---p 00000000 00:00 0 
+f2365905e000-f2365906d000 r--p 00000000 07:01 16535530                   /vendor/lib64/vendor.qti.hardware.display.mapper@3.0.so
+f2365906d000-f2365907b000 r-xp 0000f000 07:01 16535530                   /vendor/lib64/vendor.qti.hardware.display.mapper@3.0.so
+f2365907b000-f2365907d000 r--p 0001d000 07:01 16535530                   /vendor/lib64/vendor.qti.hardware.display.mapper@3.0.so
+f2365907d000-f2365907e000 rw-p 0001e000 07:01 16535530                   /vendor/lib64/vendor.qti.hardware.display.mapper@3.0.so
+f23659082000-f23659094000 r--p 00000000 07:01 16535546                   /vendor/lib64/vendor.qti.hardware.display.mapperextensions@1.1.so
+f23659094000-f236590a4000 r-xp 00012000 07:01 16535546                   /vendor/lib64/vendor.qti.hardware.display.mapperextensions@1.1.so
+f236590a4000-f236590a7000 r--p 00022000 07:01 16535546                   /vendor/lib64/vendor.qti.hardware.display.mapperextensions@1.1.so
+f236590a7000-f236590a8000 rw-p 00024000 07:01 16535546                   /vendor/lib64/vendor.qti.hardware.display.mapperextensions@1.1.so
+f236590fc000-f23659100000 ---p 00000000 00:00 0 
+f23659100000-f236591fc000 rw-p 00000000 00:00 0 
+f236591fc000-f23659200000 ---p 00000000 00:00 0 
+f23659200000-f236593b0000 ---p 00000000 00:00 0 
+f236593b0000-f236593b4000 rw-p 00000000 00:00 0 
+f236593b4000-f2365a200000 ---p 00000000 00:00 0 
+f2365a250000-f2365a263000 r--p 00000000 07:01 16535540                   /vendor/lib64/vendor.qti.hardware.display.mapperextensions@1.0.so
+f2365a263000-f2365a276000 r-xp 00013000 07:01 16535540                   /vendor/lib64/vendor.qti.hardware.display.mapperextensions@1.0.so
+f2365a276000-f2365a279000 r--p 00026000 07:01 16535540                   /vendor/lib64/vendor.qti.hardware.display.mapperextensions@1.0.so
+f2365a279000-f2365a27a000 rw-p 00028000 07:01 16535540                   /vendor/lib64/vendor.qti.hardware.display.mapperextensions@1.0.so
+f2365a29e000-f2365a29f000 r--p 00000000 07:12 548                        /apex/com.android.vndk.v30/lib64/libhardware.so
+f2365a29f000-f2365a2a0000 r-xp 00001000 07:12 548                        /apex/com.android.vndk.v30/lib64/libhardware.so
+f2365a2a0000-f2365a2a1000 r--p 00002000 07:12 548                        /apex/com.android.vndk.v30/lib64/libhardware.so
+f2365a2fc000-f2365a300000 ---p 00000000 00:00 0 
+f2365a300000-f2365a3fc000 rw-p 00000000 00:00 0 
+f2365a3fc000-f2365a400000 ---p 00000000 00:00 0 
+f2365a400000-f2365b2e4000 ---p 00000000 00:00 0 
+f2365b2e4000-f2365b2e8000 rw-p 00000000 00:00 0 
+f2365b2e8000-f2365b400000 ---p 00000000 00:00 0 
+f2365b440000-f2365b451000 r--p 00000000 07:01 16545386                   /vendor/lib64/egl/libGLESv1_CM_adreno.so
+f2365b451000-f2365b478000 r-xp 00011000 07:01 16545386                   /vendor/lib64/egl/libGLESv1_CM_adreno.so
+f2365b478000-f2365b479000 r--p 00038000 07:01 16545386                   /vendor/lib64/egl/libGLESv1_CM_adreno.so
+f2365b479000-f2365b47a000 rw-p 00038000 07:01 16545386                   /vendor/lib64/egl/libGLESv1_CM_adreno.so
+f2365b47a000-f2365b47b000 rw-p 00000000 00:00 0 
+f2365b481000-f2365b490000 r--p 00000000 07:12 521                        /apex/com.android.vndk.v30/lib64/libbase.so
+f2365b490000-f2365b4bc000 r-xp 0000f000 07:12 521                        /apex/com.android.vndk.v30/lib64/libbase.so
+f2365b4bc000-f2365b4bd000 r--p 0003b000 07:12 521                        /apex/com.android.vndk.v30/lib64/libbase.so
+f2365b4bd000-f2365b4be000 rw-p 0003b000 07:12 521                        /apex/com.android.vndk.v30/lib64/libbase.so
+f2365b4fc000-f2365b500000 ---p 00000000 00:00 0 
+f2365b500000-f2365b5fc000 rw-p 00000000 00:00 0 
+f2365b5fc000-f2365b600000 ---p 00000000 00:00 0 
+f2365b600000-f2365be60000 ---p 00000000 00:00 0 
+f2365be60000-f2365be64000 rw-p 00000000 00:00 0 
+f2365be64000-f2365c600000 ---p 00000000 00:00 0 
+f2365c64e000-f2365c655000 r--p 00000000 07:01 16530507                   /vendor/lib64/libadreno_utils.so
+f2365c655000-f2365c661000 r-xp 00007000 07:01 16530507                   /vendor/lib64/libadreno_utils.so
+f2365c661000-f2365c662000 r--p 00013000 07:01 16530507                   /vendor/lib64/libadreno_utils.so
+f2365c662000-f2365c663000 rw-p 00013000 07:01 16530507                   /vendor/lib64/libadreno_utils.so
+f2365c663000-f2365c665000 rw-p 00000000 00:00 0 
+f2365c6ab000-f2365c6ac000 r--p 00000000 07:12 553                        /apex/com.android.vndk.v30/lib64/libion.so
+f2365c6ac000-f2365c6ad000 r-xp 00001000 07:12 553                        /apex/com.android.vndk.v30/lib64/libion.so
+f2365c6ad000-f2365c6ae000 r--p 00002000 07:12 553                        /apex/com.android.vndk.v30/lib64/libion.so
+f2365c6ae000-f2365c6af000 rw-p 00002000 07:12 553                        /apex/com.android.vndk.v30/lib64/libion.so
+f2365c6c1000-f2365c6c8000 r--p 00000000 07:12 594                        /apex/com.android.vndk.v30/lib64/libz.so
+f2365c6c8000-f2365c6d6000 r-xp 00007000 07:12 594                        /apex/com.android.vndk.v30/lib64/libz.so
+f2365c6d6000-f2365c6d7000 r--p 00015000 07:12 594                        /apex/com.android.vndk.v30/lib64/libz.so
+f2365c6d7000-f2365c6d8000 rw-p 00015000 07:12 594                        /apex/com.android.vndk.v30/lib64/libz.so
+f2365c700000-f2365c704000 ---p 00000000 00:00 0 
+f2365c704000-f2365c800000 rw-p 00000000 00:00 0 
+f2365c800000-f2365c804000 ---p 00000000 00:00 0 
+f2365c804000-f2365c902000 r--p 00000000 00:27 4                          /dev/binderfs/binder
+f2365c902000-f2365ca00000 r--p 00000000 00:27 5                          /dev/binderfs/hwbinder
+f2365ca00000-f2365ca10000 ---p 00000000 00:00 0 
+f2365ca10000-f2365ca50000 rw-p 00000000 00:00 0 
+f2365ca50000-f2366ca03000 ---p 00000000 00:00 0 
+f2366ca03000-f2366ca43000 rw-p 00000000 00:00 0 
+f2366ca43000-f2367ca05000 ---p 00000000 00:00 0 
+f2367ca05000-f2367ca85000 rw-p 00000000 00:00 0 
+f2367ca85000-f2368ca05000 ---p 00000000 00:00 0 
+f2368ca05000-f2368ca45000 rw-p 00000000 00:00 0 
+f2368ca45000-f2369ca0a000 ---p 00000000 00:00 0 
+f2369ca0a000-f2369ca4a000 rw-p 00000000 00:00 0 
+f2369ca4a000-f236aca0e000 ---p 00000000 00:00 0 
+f236aca0e000-f236aca4e000 rw-p 00000000 00:00 0 
+f236aca4e000-f236bca05000 ---p 00000000 00:00 0 
+f236bca05000-f236bca45000 rw-p 00000000 00:00 0 
+f236bca45000-f236cca03000 ---p 00000000 00:00 0 
+f236cca03000-f236cca43000 rw-p 00000000 00:00 0 
+f236cca43000-f236dca09000 ---p 00000000 00:00 0 
+f236dca09000-f236dca49000 rw-p 00000000 00:00 0 
+f236dca49000-f236eca0c000 ---p 00000000 00:00 0 
+f236eca0c000-f236eca4c000 rw-p 00000000 00:00 0 
+f236eca4c000-f236fca0e000 ---p 00000000 00:00 0 
+f236fca0e000-f236fca4e000 rw-p 00000000 00:00 0 
+f236fca4e000-f2370ca0c000 ---p 00000000 00:00 0 
+f2370ca0c000-f2370ca4c000 rw-p 00000000 00:00 0 
+f2370ca4c000-f2371ca10000 ---p 00000000 00:00 0 
+f2371ca10000-f2371ca50000 rw-p 00000000 00:00 0 
+f2371ca50000-f2372ca07000 ---p 00000000 00:00 0 
+f2372ca07000-f2372ca47000 rw-p 00000000 00:00 0 
+f2372ca47000-f2373ca09000 ---p 00000000 00:00 0 
+f2373ca09000-f2373ca49000 rw-p 00000000 00:00 0 
+f2373ca49000-f2374ca04000 ---p 00000000 00:00 0 
+f2374ca04000-f2374ca44000 rw-p 00000000 00:00 0 
+f2374ca44000-f2376ca07000 ---p 00000000 00:00 0 
+f2376ca07000-f2376ca47000 rw-p 00000000 00:00 0 
+f2376ca47000-f2377ca0e000 ---p 00000000 00:00 0 
+f2377ca0e000-f2377ca4e000 rw-p 00000000 00:00 0 
+f2377ca4e000-f2378ca0a000 ---p 00000000 00:00 0 
+f2378ca0a000-f2378ca4a000 rw-p 00000000 00:00 0 
+f2378ca4a000-f2379ca09000 ---p 00000000 00:00 0 
+f2379ca09000-f2379ca49000 rw-p 00000000 00:00 0 
+f2379ca49000-f237aca04000 ---p 00000000 00:00 0 
+f237aca04000-f237aca44000 rw-p 00000000 00:00 0 
+f237aca44000-f237bca08000 ---p 00000000 00:00 0 
+f237bca08000-f237bca48000 rw-p 00000000 00:00 0 
+f237bca48000-f237cca09000 ---p 00000000 00:00 0 
+f237cca09000-f237cca49000 rw-p 00000000 00:00 0 
+f237cca49000-f237dca0c000 ---p 00000000 00:00 0 
+f237dca0c000-f237dca4c000 rw-p 00000000 00:00 0 
+f237dca4c000-f237eca0e000 ---p 00000000 00:00 0 
+f237eca0e000-f237eca4e000 rw-p 00000000 00:00 0 
+f237eca4e000-f237fca0e000 ---p 00000000 00:00 0 
+f237fca0e000-f237fca4e000 rw-p 00000000 00:00 0 
+f237fca4e000-f2380ca07000 ---p 00000000 00:00 0 
+f2380ca07000-f2380ca47000 rw-p 00000000 00:00 0 
+f2380ca47000-f2381ca10000 ---p 00000000 00:00 0 
+f2381ca10000-f2381ca50000 rw-p 00000000 00:00 0 
+f2381ca50000-f2382ca07000 ---p 00000000 00:00 0 
+f2382ca07000-f2382ca47000 rw-p 00000000 00:00 0 
+f2382ca47000-f2383ca08000 ---p 00000000 00:00 0 
+f2383ca08000-f2383ca48000 rw-p 00000000 00:00 0 
+f2383ca48000-f2384ca06000 ---p 00000000 00:00 0 
+f2384ca06000-f2384ca46000 rw-p 00000000 00:00 0 
+f2384ca46000-f2385ca03000 ---p 00000000 00:00 0 
+f2385ca03000-f2385ca43000 rw-p 00000000 00:00 0 
+f2385ca43000-f238cc17f000 ---p 00000000 00:00 0 
+f238cc17f000-f238cc180000 r--p 00000000 00:00 0 
+f238cc180000-f238e5bb2000 ---p 00000000 00:00 0 
+f238e5bb2000-f238e5bb3000 r--p 00000000 00:00 0 
+f238e5bb3000-f238e5bc7000 ---p 00000000 00:00 0 
+f238e5bc7000-f238e5bc8000 r--p 00000000 00:00 0 
+f238e5bc8000-f238eca00000 ---p 00000000 00:00 0 
+f238eca6f000-f238eca8a000 r--p 00000000 07:00 2685                       /system/lib64/android.hardware.graphics.composer@2.1.so
+f238eca8a000-f238eca8b000 ---p 00000000 00:00 0 
+f238eca8b000-f238ecab6000 r-xp 0001c000 07:00 2685                       /system/lib64/android.hardware.graphics.composer@2.1.so
+f238ecab6000-f238ecab7000 ---p 00000000 00:00 0 
+f238ecab7000-f238ecabc000 r--p 00048000 07:00 2685                       /system/lib64/android.hardware.graphics.composer@2.1.so
+f238ecabc000-f238ecabf000 ---p 00000000 00:00 0 
+f238ecabf000-f238ecac0000 rw-p 00050000 07:00 2685                       /system/lib64/android.hardware.graphics.composer@2.1.so
+f238ecb0d000-f238ecb12000 r--p 00000000 07:01 16544123                   /vendor/lib64/egl/libEGL_adreno.so
+f238ecb12000-f238ecb16000 r-xp 00005000 07:01 16544123                   /vendor/lib64/egl/libEGL_adreno.so
+f238ecb16000-f238ecb17000 r--p 00009000 07:01 16544123                   /vendor/lib64/egl/libEGL_adreno.so
+f238ecb17000-f238ecb18000 rw-p 00009000 07:01 16544123                   /vendor/lib64/egl/libEGL_adreno.so
+f238ecb45000-f238ecb4c000 r--p 00000000 07:12 538                        /apex/com.android.vndk.v30/lib64/libcutils.so
+f238ecb4c000-f238ecb54000 r-xp 00007000 07:12 538                        /apex/com.android.vndk.v30/lib64/libcutils.so
+f238ecb54000-f238ecb56000 r--p 0000f000 07:12 538                        /apex/com.android.vndk.v30/lib64/libcutils.so
+f238ecb56000-f238ecb57000 rw-p 00010000 07:12 538                        /apex/com.android.vndk.v30/lib64/libcutils.so
+f238ecba0000-f238ecc00000 rw-p 00000000 00:00 0 
+f238ecc00000-f238eec00000 ---p 00000000 00:00 0 
+f238eec40000-f238eec41000 r--p 00000000 07:00 2648                       /system/lib64/android.hardware.configstore-utils.so
+f238eec41000-f238eec44000 ---p 00000000 00:00 0 
+f238eec44000-f238eec45000 r-xp 00004000 07:00 2648                       /system/lib64/android.hardware.configstore-utils.so
+f238eec45000-f238eec48000 ---p 00000000 00:00 0 
+f238eec48000-f238eec49000 r--p 00008000 07:00 2648                       /system/lib64/android.hardware.configstore-utils.so
+f238eec8a000-f238eec8b000 r--p 00000000 07:00 3160                       /system/lib64/libnativeloader_lazy.so
+f238eec8b000-f238eec8e000 ---p 00000000 00:00 0 
+f238eec8e000-f238eec8f000 r-xp 00004000 07:00 3160                       /system/lib64/libnativeloader_lazy.so
+f238eec8f000-f238eec92000 ---p 00000000 00:00 0 
+f238eec92000-f238eec93000 r--p 00008000 07:00 3160                       /system/lib64/libnativeloader_lazy.so
+f238eec93000-f238eec96000 ---p 00000000 00:00 0 
+f238eec96000-f238eec97000 rw-p 00000000 00:00 0 
+f238eecdf000-f238eece9000 r--p 00000000 07:00 2675                       /system/lib64/android.hardware.graphics.allocator@2.0.so
+f238eece9000-f238eeceb000 ---p 00000000 00:00 0 
+f238eeceb000-f238eecf5000 r-xp 0000c000 07:00 2675                       /system/lib64/android.hardware.graphics.allocator@2.0.so
+f238eecf5000-f238eecf7000 ---p 00000000 00:00 0 
+f238eecf7000-f238eecf9000 r--p 00018000 07:00 2675                       /system/lib64/android.hardware.graphics.allocator@2.0.so
+f238eecf9000-f238eecfb000 ---p 00000000 00:00 0 
+f238eecfb000-f238eecfc000 rw-p 0001c000 07:00 2675                       /system/lib64/android.hardware.graphics.allocator@2.0.so
+f238eed1f000-f238eed24000 r--p 00000000 07:00 2674                       /system/lib64/android.hardware.graphics.allocator-V2-ndk.so
+f238eed24000-f238eed27000 ---p 00000000 00:00 0 
+f238eed27000-f238eed2b000 r-xp 00008000 07:00 2674                       /system/lib64/android.hardware.graphics.allocator-V2-ndk.so
+f238eed2b000-f238eed2c000 r--p 0000c000 07:00 2674                       /system/lib64/android.hardware.graphics.allocator-V2-ndk.so
+f238eed2c000-f238eed2f000 ---p 00000000 00:00 0 
+f238eed2f000-f238eed30000 rw-p 00010000 07:00 2674                       /system/lib64/android.hardware.graphics.allocator-V2-ndk.so
+f238eed48000-f238eed53000 r--p 00000000 07:00 2723                       /system/lib64/android.hardware.power@1.3.so
+f238eed53000-f238eed54000 ---p 00000000 00:00 0 
+f238eed54000-f238eed5f000 r-xp 0000c000 07:00 2723                       /system/lib64/android.hardware.power@1.3.so
+f238eed5f000-f238eed60000 ---p 00000000 00:00 0 
+f238eed60000-f238eed63000 r--p 00018000 07:00 2723                       /system/lib64/android.hardware.power@1.3.so
+f238eed63000-f238eed64000 ---p 00000000 00:00 0 
+f238eed64000-f238eed65000 rw-p 0001c000 07:00 2723                       /system/lib64/android.hardware.power@1.3.so
+f238eeda2000-f238eeda3000 r--p 00000000 07:00 3270                       /system/lib64/libsync.so
+f238eeda3000-f238eeda6000 ---p 00000000 00:00 0 
+f238eeda6000-f238eeda7000 r-xp 00004000 07:00 3270                       /system/lib64/libsync.so
+f238eeda7000-f238eedaa000 ---p 00000000 00:00 0 
+f238eedaa000-f238eedab000 r--p 00008000 07:00 3270                       /system/lib64/libsync.so
+f238eedab000-f238eedae000 ---p 00000000 00:00 0 
+f238eedae000-f238eedaf000 rw-p 00000000 00:00 0 
+f238eedda000-f238eede2000 r--p 00000000 07:00 3048                       /system/lib64/libgraphicsenv.so
+f238eede2000-f238eede9000 r-xp 00008000 07:00 3048                       /system/lib64/libgraphicsenv.so
+f238eede9000-f238eedea000 ---p 00000000 00:00 0 
+f238eedea000-f238eedec000 r--p 00010000 07:00 3048                       /system/lib64/libgraphicsenv.so
+f238eedec000-f238eedee000 ---p 00000000 00:00 0 
+f238eedee000-f238eedef000 rw-p 00014000 07:00 3048                       /system/lib64/libgraphicsenv.so
+f238eee0b000-f238eee16000 r--p 00000000 07:00 2689                       /system/lib64/android.hardware.graphics.mapper@2.0.so
+f238eee16000-f238eee17000 ---p 00000000 00:00 0 
+f238eee17000-f238eee22000 r-xp 0000c000 07:00 2689                       /system/lib64/android.hardware.graphics.mapper@2.0.so
+f238eee22000-f238eee23000 ---p 00000000 00:00 0 
+f238eee23000-f238eee25000 r--p 00018000 07:00 2689                       /system/lib64/android.hardware.graphics.mapper@2.0.so
+f238eee25000-f238eee27000 ---p 00000000 00:00 0 
+f238eee27000-f238eee28000 rw-p 0001c000 07:00 2689                       /system/lib64/android.hardware.graphics.mapper@2.0.so
+f238eee61000-f238eee6a000 r--p 00000000 07:00 2848                       /system/lib64/libSurfaceFlingerProp.so
+f238eee6a000-f238eee6d000 ---p 00000000 00:00 0 
+f238eee6d000-f238eee77000 r-xp 0000c000 07:00 2848                       /system/lib64/libSurfaceFlingerProp.so
+f238eee77000-f238eee79000 ---p 00000000 00:00 0 
+f238eee79000-f238eee7a000 r--p 00018000 07:00 2848                       /system/lib64/libSurfaceFlingerProp.so
+f238eee7a000-f238eee7d000 ---p 00000000 00:00 0 
+f238eee7d000-f238eee7e000 rw-p 00000000 00:00 0 
+f238eee90000-f238eee9c000 r--p 00000000 07:00 2691                       /system/lib64/android.hardware.graphics.mapper@3.0.so
+f238eee9c000-f238eeea9000 r-xp 0000c000 07:00 2691                       /system/lib64/android.hardware.graphics.mapper@3.0.so
+f238eeea9000-f238eeeac000 ---p 00000000 00:00 0 
+f238eeeac000-f238eeeae000 r--p 0001c000 07:00 2691                       /system/lib64/android.hardware.graphics.mapper@3.0.so
+f238eeeae000-f238eeeb0000 ---p 00000000 00:00 0 
+f238eeeb0000-f238eeeb1000 rw-p 00020000 07:00 2691                       /system/lib64/android.hardware.graphics.mapper@3.0.so
+f238eeec4000-f238eeecd000 r--p 00000000 07:00 3119                       /system/lib64/liblzma.so
+f238eeecd000-f238eeed0000 ---p 00000000 00:00 0 
+f238eeed0000-f238eeeed000 r-xp 0000c000 07:00 3119                       /system/lib64/liblzma.so
+f238eeeed000-f238eeef0000 ---p 00000000 00:00 0 
+f238eeef0000-f238eeef1000 r--p 0002c000 07:00 3119                       /system/lib64/liblzma.so
+f238eeef1000-f238eeef4000 ---p 00000000 00:00 0 
+f238eeef4000-f238eeef5000 rw-p 00030000 07:00 3119                       /system/lib64/liblzma.so
+f238eeef5000-f238eef00000 rw-p 00000000 00:00 0 
+f238eef1f000-f238eef27000 r--p 00000000 07:00 2861                       /system/lib64/libaconfig_storage_read_api_cc.so
+f238eef27000-f238eef34000 r-xp 00008000 07:00 2861                       /system/lib64/libaconfig_storage_read_api_cc.so
+f238eef34000-f238eef37000 ---p 00000000 00:00 0 
+f238eef37000-f238eef39000 r--p 00018000 07:00 2861                       /system/lib64/libaconfig_storage_read_api_cc.so
+f238eef39000-f238eef3b000 ---p 00000000 00:00 0 
+f238eef3b000-f238eef3c000 rw-p 0001c000 07:00 2861                       /system/lib64/libaconfig_storage_read_api_cc.so
+f238eef52000-f238eef53000 r--p 00000000 07:00 3298                       /system/lib64/libvndksupport.so
+f238eef53000-f238eef56000 ---p 00000000 00:00 0 
+f238eef56000-f238eef57000 r-xp 00004000 07:00 3298                       /system/lib64/libvndksupport.so
+f238eef57000-f238eef5a000 ---p 00000000 00:00 0 
+f238eef5a000-f238eef5b000 r--p 00008000 07:00 3298                       /system/lib64/libvndksupport.so
+f238eef5b000-f238eef5e000 ---p 00000000 00:00 0 
+f238eef5e000-f238eef5f000 rw-p 00000000 00:00 0 
+f238eef86000-f238eef93000 r--p 00000000 07:00 2650                       /system/lib64/android.hardware.configstore@1.1.so
+f238eef93000-f238eef96000 ---p 00000000 00:00 0 
+f238eef96000-f238eefa2000 r-xp 00010000 07:00 2650                       /system/lib64/android.hardware.configstore@1.1.so
+f238eefa2000-f238eefa5000 r--p 0001c000 07:00 2650                       /system/lib64/android.hardware.configstore@1.1.so
+f238eefa5000-f238eefa6000 ---p 00000000 00:00 0 
+f238eefa6000-f238eefa7000 rw-p 00020000 07:00 2650                       /system/lib64/android.hardware.configstore@1.1.so
+f238eeff3000-f238eeff5000 r--p 00000000 07:00 3263                       /system/lib64/libstatsbootstrap.so
+f238eeff5000-f238eeff7000 ---p 00000000 00:00 0 
+f238eeff7000-f238eeff8000 r-xp 00004000 07:00 3263                       /system/lib64/libstatsbootstrap.so
+f238eeff8000-f238eeffb000 ---p 00000000 00:00 0 
+f238eeffb000-f238eeffc000 r--p 00008000 07:00 3263                       /system/lib64/libstatsbootstrap.so
+f238eeffc000-f238eefff000 ---p 00000000 00:00 0 
+f238eefff000-f238ef000000 rw-p 00000000 00:00 0 
+f238ef02d000-f238ef06e000 r--p 00000000 07:00 3197                       /system/lib64/libprotobuf-cpp-lite.so
+f238ef06e000-f238ef071000 ---p 00000000 00:00 0 
+f238ef071000-f238ef0b6000 r-xp 00044000 07:00 3197                       /system/lib64/libprotobuf-cpp-lite.so
+f238ef0b6000-f238ef0b9000 ---p 00000000 00:00 0 
+f238ef0b9000-f238ef0bb000 r--p 0008c000 07:00 3197                       /system/lib64/libprotobuf-cpp-lite.so
+f238ef0bb000-f238ef0bd000 ---p 00000000 00:00 0 
+f238ef0bd000-f238ef0be000 rw-p 00090000 07:00 3197                       /system/lib64/libprotobuf-cpp-lite.so
+f238ef11d000-f238ef126000 r--p 00000000 07:00 3340                       /system/lib64/vendor.samsung.hardware.miscpower@2.0.so
+f238ef126000-f238ef129000 ---p 00000000 00:00 0 
+f238ef129000-f238ef131000 r-xp 0000c000 07:00 3340                       /system/lib64/vendor.samsung.hardware.miscpower@2.0.so
+f238ef131000-f238ef133000 r--p 00014000 07:00 3340                       /system/lib64/vendor.samsung.hardware.miscpower@2.0.so
+f238ef133000-f238ef135000 ---p 00000000 00:00 0 
+f238ef135000-f238ef136000 rw-p 00018000 07:00 3340                       /system/lib64/vendor.samsung.hardware.miscpower@2.0.so
+f238ef140000-f238ef141000 r--p 00000000 07:00 2683                       /system/lib64/android.hardware.graphics.common@1.2.so
+f238ef141000-f238ef144000 ---p 00000000 00:00 0 
+f238ef144000-f238ef145000 r-xp 00004000 07:00 2683                       /system/lib64/android.hardware.graphics.common@1.2.so
+f238ef145000-f238ef148000 ---p 00000000 00:00 0 
+f238ef148000-f238ef149000 r--p 00008000 07:00 2683                       /system/lib64/android.hardware.graphics.common@1.2.so
+f238ef180000-f238ef181000 r--p 00000000 07:00 2681                       /system/lib64/android.hardware.graphics.common@1.0.so
+f238ef181000-f238ef184000 ---p 00000000 00:00 0 
+f238ef184000-f238ef185000 r-xp 00004000 07:00 2681                       /system/lib64/android.hardware.graphics.common@1.0.so
+f238ef185000-f238ef188000 ---p 00000000 00:00 0 
+f238ef188000-f238ef189000 r--p 00008000 07:00 2681                       /system/lib64/android.hardware.graphics.common@1.0.so
+f238ef1c9000-f238ef1ca000 r--p 00000000 07:00 2682                       /system/lib64/android.hardware.graphics.common@1.1.so
+f238ef1ca000-f238ef1cd000 ---p 00000000 00:00 0 
+f238ef1cd000-f238ef1ce000 r-xp 00004000 07:00 2682                       /system/lib64/android.hardware.graphics.common@1.1.so
+f238ef1ce000-f238ef1d1000 ---p 00000000 00:00 0 
+f238ef1d1000-f238ef1d2000 r--p 00008000 07:00 2682                       /system/lib64/android.hardware.graphics.common@1.1.so
+f238ef200000-f238f1000000 ---p 00000000 00:00 0 
+f238f104b000-f238f1055000 r--p 00000000 07:00 2720                       /system/lib64/android.hardware.power@1.0.so
+f238f1055000-f238f1057000 ---p 00000000 00:00 0 
+f238f1057000-f238f1061000 r-xp 0000c000 07:00 2720                       /system/lib64/android.hardware.power@1.0.so
+f238f1061000-f238f1063000 ---p 00000000 00:00 0 
+f238f1063000-f238f1065000 r--p 00018000 07:00 2720                       /system/lib64/android.hardware.power@1.0.so
+f238f1065000-f238f1067000 ---p 00000000 00:00 0 
+f238f1067000-f238f1068000 rw-p 0001c000 07:00 2720                       /system/lib64/android.hardware.power@1.0.so
+f238f109f000-f238f10ab000 r--p 00000000 07:00 2716                       /system/lib64/android.hardware.power-V6-ndk.so
+f238f10ab000-f238f10b7000 r-xp 0000c000 07:00 2716                       /system/lib64/android.hardware.power-V6-ndk.so
+f238f10b7000-f238f10b9000 r--p 00018000 07:00 2716                       /system/lib64/android.hardware.power-V6-ndk.so
+f238f10b9000-f238f10bb000 ---p 00000000 00:00 0 
+f238f10bb000-f238f10bc000 rw-p 0001c000 07:00 2716                       /system/lib64/android.hardware.power-V6-ndk.so
+f238f10c7000-f238f10d5000 r--p 00000000 07:00 2649                       /system/lib64/android.hardware.configstore@1.0.so
+f238f10d5000-f238f10d7000 ---p 00000000 00:00 0 
+f238f10d7000-f238f10e9000 r-xp 00010000 07:00 2649                       /system/lib64/android.hardware.configstore@1.0.so
+f238f10e9000-f238f10eb000 ---p 00000000 00:00 0 
+f238f10eb000-f238f10ee000 r--p 00024000 07:00 2649                       /system/lib64/android.hardware.configstore@1.0.so
+f238f10ee000-f238f10ef000 ---p 00000000 00:00 0 
+f238f10ef000-f238f10f0000 rw-p 00028000 07:00 2649                       /system/lib64/android.hardware.configstore@1.0.so
+f238f1123000-f238f116c000 r--p 00000000 07:00 2930                       /system/lib64/libbinder.so
+f238f116c000-f238f116f000 ---p 00000000 00:00 0 
+f238f116f000-f238f11de000 r-xp 0004c000 07:00 2930                       /system/lib64/libbinder.so
+f238f11de000-f238f11df000 ---p 00000000 00:00 0 
+f238f11df000-f238f11ee000 r--p 000bc000 07:00 2930                       /system/lib64/libbinder.so
+f238f11ee000-f238f11ef000 ---p 00000000 00:00 0 
+f238f11ef000-f238f11f0000 rw-p 000cc000 07:00 2930                       /system/lib64/libbinder.so
+f238f1200000-f238f1400000 ---p 00000000 00:00 0 
+f238f1441000-f238f1453000 r--p 00000000 07:00 2836                       /system/lib64/libGLESv2.so
+f238f1453000-f238f1455000 ---p 00000000 00:00 0 
+f238f1455000-f238f145b000 r-xp 00014000 07:00 2836                       /system/lib64/libGLESv2.so
+f238f145b000-f238f145d000 ---p 00000000 00:00 0 
+f238f145d000-f238f145e000 r--p 0001c000 07:00 2836                       /system/lib64/libGLESv2.so
+f238f14b1000-f238f14b2000 r--p 00000000 07:00 3266                       /system/lib64/libstatslog_surfaceflinger.so
+f238f14b2000-f238f14b5000 ---p 00000000 00:00 0 
+f238f14b5000-f238f14b6000 r-xp 00004000 07:00 3266                       /system/lib64/libstatslog_surfaceflinger.so
+f238f14b6000-f238f14b9000 ---p 00000000 00:00 0 
+f238f14b9000-f238f14ba000 r--p 00008000 07:00 3266                       /system/lib64/libstatslog_surfaceflinger.so
+f238f14fc000-f238f152b000 r--p 00000000 07:00 3287                       /system/lib64/libunwindstack.so
+f238f152b000-f238f152c000 ---p 00000000 00:00 0 
+f238f152c000-f238f15a0000 r-xp 00030000 07:00 3287                       /system/lib64/libunwindstack.so
+f238f15a0000-f238f15a8000 r--p 000a4000 07:00 3287                       /system/lib64/libunwindstack.so
+f238f15a8000-f238f15a9000 rw-p 000ac000 07:00 3287                       /system/lib64/libunwindstack.so
+f238f1600000-f238f3a00000 ---p 00000000 00:00 0 
+f238f3a50000-f238f3a5b000 r--p 00000000 07:00 2721                       /system/lib64/android.hardware.power@1.1.so
+f238f3a5b000-f238f3a5c000 ---p 00000000 00:00 0 
+f238f3a5c000-f238f3a67000 r-xp 0000c000 07:00 2721                       /system/lib64/android.hardware.power@1.1.so
+f238f3a67000-f238f3a68000 ---p 00000000 00:00 0 
+f238f3a68000-f238f3a6a000 r--p 00018000 07:00 2721                       /system/lib64/android.hardware.power@1.1.so
+f238f3a6a000-f238f3a6c000 ---p 00000000 00:00 0 
+f238f3a6c000-f238f3a6d000 rw-p 0001c000 07:00 2721                       /system/lib64/android.hardware.power@1.1.so
+f238f3a9d000-f238f3aa8000 r--p 00000000 07:00 2690                       /system/lib64/android.hardware.graphics.mapper@2.1.so
+f238f3aa8000-f238f3aa9000 ---p 00000000 00:00 0 
+f238f3aa9000-f238f3ab5000 r-xp 0000c000 07:00 2690                       /system/lib64/android.hardware.graphics.mapper@2.1.so
+f238f3ab5000-f238f3ab7000 r--p 00018000 07:00 2690                       /system/lib64/android.hardware.graphics.mapper@2.1.so
+f238f3ab7000-f238f3ab9000 ---p 00000000 00:00 0 
+f238f3ab9000-f238f3aba000 rw-p 0001c000 07:00 2690                       /system/lib64/android.hardware.graphics.mapper@2.1.so
+f238f3ad5000-f238f3ad7000 r--p 00000000 07:00 2645                       /system/lib64/android.hardware.common-V2-ndk.so
+f238f3ad7000-f238f3ad9000 ---p 00000000 00:00 0 
+f238f3ad9000-f238f3ada000 r-xp 00004000 07:00 2645                       /system/lib64/android.hardware.common-V2-ndk.so
+f238f3ada000-f238f3add000 ---p 00000000 00:00 0 
+f238f3add000-f238f3ade000 r--p 00008000 07:00 2645                       /system/lib64/android.hardware.common-V2-ndk.so
+f238f3ade000-f238f3ae1000 ---p 00000000 00:00 0 
+f238f3ae1000-f238f3ae2000 rw-p 0000c000 07:00 2645                       /system/lib64/android.hardware.common-V2-ndk.so
+f238f3b00000-f238f3b27000 r--p 00000000 07:00 3182                       /system/lib64/libperfetto_c.so
+f238f3b27000-f238f3b28000 ---p 00000000 00:00 0 
+f238f3b28000-f238f3bbb000 r-xp 00028000 07:00 3182                       /system/lib64/libperfetto_c.so
+f238f3bbb000-f238f3bbc000 ---p 00000000 00:00 0 
+f238f3bbc000-f238f3bc1000 r--p 000bc000 07:00 3182                       /system/lib64/libperfetto_c.so
+f238f3bc1000-f238f3bc4000 ---p 00000000 00:00 0 
+f238f3bc4000-f238f3bc5000 rw-p 000c4000 07:00 3182                       /system/lib64/libperfetto_c.so
+f238f3bc5000-f238f3bc6000 rw-p 00000000 00:00 0 
+f238f3c12000-f238f3c35000 r--p 00000000 07:00 3189                       /system/lib64/libpowermanager.so
+f238f3c35000-f238f3c36000 ---p 00000000 00:00 0 
+f238f3c36000-f238f3c5b000 r-xp 00024000 07:00 3189                       /system/lib64/libpowermanager.so
+f238f3c5b000-f238f3c5e000 ---p 00000000 00:00 0 
+f238f3c5e000-f238f3c67000 r--p 0004c000 07:00 3189                       /system/lib64/libpowermanager.so
+f238f3c67000-f238f3c6a000 ---p 00000000 00:00 0 
+f238f3c6a000-f238f3c6b000 rw-p 00058000 07:00 3189                       /system/lib64/libpowermanager.so
+f238f3c89000-f238f3c8a000 r--p 00000000 07:00 3158                       /system/lib64/libnativebridge_lazy.so
+f238f3c8a000-f238f3c8d000 ---p 00000000 00:00 0 
+f238f3c8d000-f238f3c8e000 r-xp 00004000 07:00 3158                       /system/lib64/libnativebridge_lazy.so
+f238f3c8e000-f238f3c91000 ---p 00000000 00:00 0 
+f238f3c91000-f238f3c92000 r--p 00008000 07:00 3158                       /system/lib64/libnativebridge_lazy.so
+f238f3c92000-f238f3c95000 ---p 00000000 00:00 0 
+f238f3c95000-f238f3c96000 rw-p 00000000 00:00 0 
+f238f3cc8000-f238f3cd1000 r--p 00000000 07:00 2677                       /system/lib64/android.hardware.graphics.allocator@4.0.so
+f238f3cd1000-f238f3cd4000 ---p 00000000 00:00 0 
+f238f3cd4000-f238f3cdd000 r-xp 0000c000 07:00 2677                       /system/lib64/android.hardware.graphics.allocator@4.0.so
+f238f3cdd000-f238f3ce0000 ---p 00000000 00:00 0 
+f238f3ce0000-f238f3ce2000 r--p 00018000 07:00 2677                       /system/lib64/android.hardware.graphics.allocator@4.0.so
+f238f3ce2000-f238f3ce4000 ---p 00000000 00:00 0 
+f238f3ce4000-f238f3ce5000 rw-p 0001c000 07:00 2677                       /system/lib64/android.hardware.graphics.allocator@4.0.so
+f238f3d0b000-f238f3d19000 r--p 00000000 07:00 3290                       /system/lib64/libutils.so
+f238f3d19000-f238f3d1b000 ---p 00000000 00:00 0 
+f238f3d1b000-f238f3d2c000 r-xp 00010000 07:00 3290                       /system/lib64/libutils.so
+f238f3d2c000-f238f3d2f000 ---p 00000000 00:00 0 
+f238f3d2f000-f238f3d30000 r--p 00024000 07:00 3290                       /system/lib64/libutils.so
+f238f3d30000-f238f3d33000 ---p 00000000 00:00 0 
+f238f3d33000-f238f3d34000 rw-p 00028000 07:00 3290                       /system/lib64/libutils.so
+f238f3d5f000-f238f3d61000 r--p 00000000 07:00 2764                       /system/lib64/android.os.flags-aconfig-cc-host.so
+f238f3d61000-f238f3d63000 ---p 00000000 00:00 0 
+f238f3d63000-f238f3d64000 r-xp 00004000 07:00 2764                       /system/lib64/android.os.flags-aconfig-cc-host.so
+f238f3d64000-f238f3d67000 ---p 00000000 00:00 0 
+f238f3d67000-f238f3d68000 r--p 00008000 07:00 2764                       /system/lib64/android.os.flags-aconfig-cc-host.so
+f238f3d68000-f238f3d6b000 ---p 00000000 00:00 0 
+f238f3d6b000-f238f3d6c000 rw-p 00000000 00:00 0 
+f238f3d94000-f238f3dbb000 r--p 00000000 07:00 2688                       /system/lib64/android.hardware.graphics.composer@2.4.so
+f238f3dbb000-f238f3dbc000 ---p 00000000 00:00 0 
+f238f3dbc000-f238f3dec000 r-xp 00028000 07:00 2688                       /system/lib64/android.hardware.graphics.composer@2.4.so
+f238f3dec000-f238f3df3000 r--p 00058000 07:00 2688                       /system/lib64/android.hardware.graphics.composer@2.4.so
+f238f3df3000-f238f3df4000 ---p 00000000 00:00 0 
+f238f3df4000-f238f3df5000 rw-p 00060000 07:00 2688                       /system/lib64/android.hardware.graphics.composer@2.4.so
+f238f3e03000-f238f3e5a000 r--p 00000000 07:13 41                         /apex/com.android.runtime/lib64/bionic/libc.so
+f238f3e5a000-f238f3e5b000 ---p 00000000 00:00 0 
+f238f3e5b000-f238f3eea000 r-xp 00058000 07:13 41                         /apex/com.android.runtime/lib64/bionic/libc.so
+f238f3eea000-f238f3eeb000 ---p 00000000 00:00 0 
+f238f3eeb000-f238f3eef000 r--p 000e8000 07:13 41                         /apex/com.android.runtime/lib64/bionic/libc.so
+f238f3eef000-f238f3ef0000 rw-p 000ec000 07:13 41                         /apex/com.android.runtime/lib64/bionic/libc.so
+f238f3ef0000-f238f3f07000 rw-p 00000000 00:00 0 
+f238f3f07000-f238f3f0b000 r--p 00000000 00:00 0 
+f238f3f0b000-f238f3f13000 rw-p 00000000 00:00 0 
+f238f3f57000-f238f3f59000 r--p 00000000 07:00 3322                       /system/lib64/server_configurable_flags.so
+f238f3f59000-f238f3f5b000 ---p 00000000 00:00 0 
+f238f3f5b000-f238f3f5d000 r-xp 00004000 07:00 3322                       /system/lib64/server_configurable_flags.so
+f238f3f5d000-f238f3f5f000 ---p 00000000 00:00 0 
+f238f3f5f000-f238f3f60000 r--p 00008000 07:00 3322                       /system/lib64/server_configurable_flags.so
+f238f3f91000-f238f3f9f000 r--p 00000000 07:00 2886                       /system/lib64/libapexsupport.so
+f238f3f9f000-f238f3fa1000 ---p 00000000 00:00 0 
+f238f3fa1000-f238f3fb6000 r-xp 00010000 07:00 2886                       /system/lib64/libapexsupport.so
+f238f3fb6000-f238f3fb9000 ---p 00000000 00:00 0 
+f238f3fb9000-f238f3fbc000 r--p 00028000 07:00 2886                       /system/lib64/libapexsupport.so
+f238f3fbc000-f238f3fbd000 ---p 00000000 00:00 0 
+f238f3fbd000-f238f3fbe000 rw-p 0002c000 07:00 2886                       /system/lib64/libapexsupport.so
+f238f3fc9000-f238f3fca000 r--p 00000000 07:00 3013                       /system/lib64/libegl_flags.so
+f238f3fca000-f238f3fcd000 ---p 00000000 00:00 0 
+f238f3fcd000-f238f3fce000 r-xp 00004000 07:00 3013                       /system/lib64/libegl_flags.so
+f238f3fce000-f238f3fd1000 ---p 00000000 00:00 0 
+f238f3fd1000-f238f3fd2000 r--p 00008000 07:00 3013                       /system/lib64/libegl_flags.so
+f238f3fd2000-f238f3fd5000 ---p 00000000 00:00 0 
+f238f3fd5000-f238f3fd6000 rw-p 00000000 00:00 0 
+f238f4009000-f238f400d000 r--p 00000000 07:00 2570                       /system/lib64/android.adpf.sessionmanager_aidl-ndk.so
+f238f400d000-f238f4010000 r-xp 00004000 07:00 2570                       /system/lib64/android.adpf.sessionmanager_aidl-ndk.so
+f238f4010000-f238f4011000 ---p 00000000 00:00 0 
+f238f4011000-f238f4012000 r--p 00008000 07:00 2570                       /system/lib64/android.adpf.sessionmanager_aidl-ndk.so
+f238f4012000-f238f4015000 ---p 00000000 00:00 0 
+f238f4015000-f238f4016000 rw-p 0000c000 07:00 2570                       /system/lib64/android.adpf.sessionmanager_aidl-ndk.so
+f238f4063000-f238f4066000 r--p 00000000 07:00 2680                       /system/lib64/android.hardware.graphics.common-V6-ndk.so
+f238f4066000-f238f4067000 ---p 00000000 00:00 0 
+f238f4067000-f238f406a000 r-xp 00004000 07:00 2680                       /system/lib64/android.hardware.graphics.common-V6-ndk.so
+f238f406a000-f238f406b000 ---p 00000000 00:00 0 
+f238f406b000-f238f406c000 r--p 00008000 07:00 2680                       /system/lib64/android.hardware.graphics.common-V6-ndk.so
+f238f406c000-f238f406f000 ---p 00000000 00:00 0 
+f238f406f000-f238f4070000 rw-p 0000c000 07:00 2680                       /system/lib64/android.hardware.graphics.common-V6-ndk.so
+f238f4081000-f238f408a000 r--p 00000000 07:00 2993                       /system/lib64/libcutils.so
+f238f408a000-f238f408d000 ---p 00000000 00:00 0 
+f238f408d000-f238f4097000 r-xp 0000c000 07:00 2993                       /system/lib64/libcutils.so
+f238f4097000-f238f4099000 ---p 00000000 00:00 0 
+f238f4099000-f238f409b000 r--p 00018000 07:00 2993                       /system/lib64/libcutils.so
+f238f409b000-f238f409d000 ---p 00000000 00:00 0 
+f238f409d000-f238f409e000 rw-p 0001c000 07:00 2993                       /system/lib64/libcutils.so
+f238f40df000-f238f4157000 r--p 00000000 07:00 2955                       /system/lib64/libc++.so
+f238f4157000-f238f415a000 ---p 00000000 00:00 0 
+f238f415a000-f238f41da000 r-xp 00077000 07:00 2955                       /system/lib64/libc++.so
+f238f41da000-f238f41dd000 ---p 00000000 00:00 0 
+f238f41dd000-f238f41e5000 r--p 000f6000 07:00 2955                       /system/lib64/libc++.so
+f238f41e5000-f238f41e8000 ---p 00000000 00:00 0 
+f238f41e8000-f238f41e9000 rw-p 000fd000 07:00 2955                       /system/lib64/libc++.so
+f238f41e9000-f238f41f1000 rw-p 00000000 00:00 0 
+f238f4200000-f238f4e00000 ---p 00000000 00:00 0 
+f238f4e5e000-f238f4e60000 r--p 00000000 07:00 3037                       /system/lib64/libfmq.so
+f238f4e60000-f238f4e62000 ---p 00000000 00:00 0 
+f238f4e62000-f238f4e64000 r-xp 00004000 07:00 3037                       /system/lib64/libfmq.so
+f238f4e64000-f238f4e66000 ---p 00000000 00:00 0 
+f238f4e66000-f238f4e67000 r--p 00008000 07:00 3037                       /system/lib64/libfmq.so
+f238f4e67000-f238f4e6a000 ---p 00000000 00:00 0 
+f238f4e6a000-f238f4e6b000 rw-p 00000000 00:00 0 
+f238f4e91000-f238f4eac000 r--p 00000000 07:00 3192                       /system/lib64/libprocessgroup.so
+f238f4eac000-f238f4ead000 ---p 00000000 00:00 0 
+f238f4ead000-f238f4ee5000 r-xp 0001c000 07:00 3192                       /system/lib64/libprocessgroup.so
+f238f4ee5000-f238f4ee7000 r--p 00054000 07:00 3192                       /system/lib64/libprocessgroup.so
+f238f4ee7000-f238f4ee9000 ---p 00000000 00:00 0 
+f238f4ee9000-f238f4eea000 rw-p 00000000 00:00 0 
+f238f4f0a000-f238f4f1b000 r--p 00000000 07:00 2931                       /system/lib64/libbinder_ndk.so
+f238f4f1b000-f238f4f1e000 ---p 00000000 00:00 0 
+f238f4f1e000-f238f4f30000 r-xp 00014000 07:00 2931                       /system/lib64/libbinder_ndk.so
+f238f4f30000-f238f4f32000 ---p 00000000 00:00 0 
+f238f4f32000-f238f4f34000 r--p 00028000 07:00 2931                       /system/lib64/libbinder_ndk.so
+f238f4f34000-f238f4f36000 ---p 00000000 00:00 0 
+f238f4f36000-f238f4f37000 rw-p 00000000 00:00 0 
+f238f4f60000-f238f4f76000 r--p 00000000 07:00 2678                       /system/lib64/android.hardware.graphics.bufferqueue@1.0.so
+f238f4f76000-f238f4f78000 ---p 00000000 00:00 0 
+f238f4f78000-f238f4f99000 r-xp 00018000 07:00 2678                       /system/lib64/android.hardware.graphics.bufferqueue@1.0.so
+f238f4f99000-f238f4f9c000 ---p 00000000 00:00 0 
+f238f4f9c000-f238f4fa0000 r--p 0003c000 07:00 2678                       /system/lib64/android.hardware.graphics.bufferqueue@1.0.so
+f238f4fa0000-f238f4fa1000 rw-p 00040000 07:00 2678                       /system/lib64/android.hardware.graphics.bufferqueue@1.0.so
+f238f4fd0000-f238f4fd5000 r--p 00000000 07:00 3111                       /system/lib64/liblog.so
+f238f4fd5000-f238f4fd8000 ---p 00000000 00:00 0 
+f238f4fd8000-f238f4fe2000 r-xp 00008000 07:00 3111                       /system/lib64/liblog.so
+f238f4fe2000-f238f4fe4000 ---p 00000000 00:00 0 
+f238f4fe4000-f238f4fe5000 r--p 00014000 07:00 3111                       /system/lib64/liblog.so
+f238f4fe5000-f238f4fe8000 ---p 00000000 00:00 0 
+f238f4fe8000-f238f4fe9000 rw-p 00018000 07:00 3111                       /system/lib64/liblog.so
+f238f5002000-f238f5003000 r--p 00000000 07:00 3053                       /system/lib64/libhardware.so
+f238f5003000-f238f5006000 ---p 00000000 00:00 0 
+f238f5006000-f238f5007000 r-xp 00004000 07:00 3053                       /system/lib64/libhardware.so
+f238f5007000-f238f500a000 ---p 00000000 00:00 0 
+f238f500a000-f238f500b000 r--p 00008000 07:00 3053                       /system/lib64/libhardware.so
+f238f504c000-f238f50e0000 r--p 00000000 07:00 3050                       /system/lib64/libgui.so
+f238f50e0000-f238f51af000 r-xp 00094000 07:00 3050                       /system/lib64/libgui.so
+f238f51af000-f238f51b0000 ---p 00000000 00:00 0 
+f238f51b0000-f238f51d4000 r--p 00164000 07:00 3050                       /system/lib64/libgui.so
+f238f51d4000-f238f51d5000 rw-p 00188000 07:00 3050                       /system/lib64/libgui.so
+f238f5200000-f238f9000000 ---p 00000000 00:00 0 
+f238f9041000-f238f9054000 r--p 00000000 07:13 45                         /apex/com.android.runtime/lib64/bionic/libm.so
+f238f9054000-f238f9055000 ---p 00000000 00:00 0 
+f238f9055000-f238f9079000 r-xp 00014000 07:13 45                         /apex/com.android.runtime/lib64/bionic/libm.so
+f238f9079000-f238f907a000 r--p 00038000 07:13 45                         /apex/com.android.runtime/lib64/bionic/libm.so
+f238f907a000-f238f907d000 ---p 00000000 00:00 0 
+f238f907d000-f238f907e000 rw-p 0003c000 07:13 45                         /apex/com.android.runtime/lib64/bionic/libm.so
+f238f9088000-f238f909c000 r--p 00000000 07:00 3301                       /system/lib64/libvulkan.so
+f238f909c000-f238f90b5000 r-xp 00014000 07:00 3301                       /system/lib64/libvulkan.so
+f238f90b5000-f238f90b8000 ---p 00000000 00:00 0 
+f238f90b8000-f238f90ba000 r--p 00030000 07:00 3301                       /system/lib64/libvulkan.so
+f238f90ba000-f238f90bc000 ---p 00000000 00:00 0 
+f238f90bc000-f238f90bd000 rw-p 00034000 07:00 3301                       /system/lib64/libvulkan.so
+f238f90dd000-f238f90e7000 r--p 00000000 07:00 2676                       /system/lib64/android.hardware.graphics.allocator@3.0.so
+f238f90e7000-f238f90e9000 ---p 00000000 00:00 0 
+f238f90e9000-f238f90f3000 r-xp 0000c000 07:00 2676                       /system/lib64/android.hardware.graphics.allocator@3.0.so
+f238f90f3000-f238f90f5000 ---p 00000000 00:00 0 
+f238f90f5000-f238f90f7000 r--p 00018000 07:00 2676                       /system/lib64/android.hardware.graphics.allocator@3.0.so
+f238f90f7000-f238f90f9000 ---p 00000000 00:00 0 
+f238f90f9000-f238f90fa000 rw-p 0001c000 07:00 2676                       /system/lib64/android.hardware.graphics.allocator@3.0.so
+f238f9109000-f238f9135000 r--p 00000000 07:00 3283                       /system/lib64/libui.so
+f238f9135000-f238f916f000 r-xp 0002c000 07:00 3283                       /system/lib64/libui.so
+f238f916f000-f238f9171000 ---p 00000000 00:00 0 
+f238f9171000-f238f9174000 r--p 00068000 07:00 3283                       /system/lib64/libui.so
+f238f9174000-f238f9175000 ---p 00000000 00:00 0 
+f238f9175000-f238f9177000 rw-p 00000000 00:00 0 
+f238f9183000-f238f919b000 r--p 00000000 07:00 2686                       /system/lib64/android.hardware.graphics.composer@2.2.so
+f238f919b000-f238f91bb000 r-xp 00018000 07:00 2686                       /system/lib64/android.hardware.graphics.composer@2.2.so
+f238f91bb000-f238f91bf000 r--p 00038000 07:00 2686                       /system/lib64/android.hardware.graphics.composer@2.2.so
+f238f91bf000-f238f91c0000 rw-p 0003c000 07:00 2686                       /system/lib64/android.hardware.graphics.composer@2.2.so
+f238f91c0000-f238f91d4000 r--p 00000000 07:00 2679                       /system/lib64/android.hardware.graphics.bufferqueue@2.0.so
+f238f91d4000-f238f91f0000 r-xp 00014000 07:00 2679                       /system/lib64/android.hardware.graphics.bufferqueue@2.0.so
+f238f91f0000-f238f91f4000 r--p 00030000 07:00 2679                       /system/lib64/android.hardware.graphics.bufferqueue@2.0.so
+f238f91f4000-f238f91f5000 rw-p 00034000 07:00 2679                       /system/lib64/android.hardware.graphics.bufferqueue@2.0.so
+f238f920a000-f238f920f000 r--p 00000000 07:00 3161                       /system/lib64/libnativewindow.so
+f238f920f000-f238f9212000 ---p 00000000 00:00 0 
+f238f9212000-f238f9215000 r-xp 00008000 07:00 3161                       /system/lib64/libnativewindow.so
+f238f9215000-f238f9216000 ---p 00000000 00:00 0 
+f238f9216000-f238f9217000 r--p 0000c000 07:00 3161                       /system/lib64/libnativewindow.so
+f238f9217000-f238f921a000 ---p 00000000 00:00 0 
+f238f921a000-f238f921b000 rw-p 00000000 00:00 0 
+f238f9249000-f238f9268000 r--p 00000000 07:00 2687                       /system/lib64/android.hardware.graphics.composer@2.3.so
+f238f9268000-f238f9269000 ---p 00000000 00:00 0 
+f238f9269000-f238f9290000 r-xp 00020000 07:00 2687                       /system/lib64/android.hardware.graphics.composer@2.3.so
+f238f9290000-f238f9291000 ---p 00000000 00:00 0 
+f238f9291000-f238f9296000 r--p 00048000 07:00 2687                       /system/lib64/android.hardware.graphics.composer@2.3.so
+f238f9296000-f238f9299000 ---p 00000000 00:00 0 
+f238f9299000-f238f929a000 rw-p 00050000 07:00 2687                       /system/lib64/android.hardware.graphics.composer@2.3.so
+f238f92c0000-f238f9300000 r--p 00000000 07:00 3064                       /system/lib64/libhidlbase.so
+f238f9300000-f238f9360000 r-xp 00040000 07:00 3064                       /system/lib64/libhidlbase.so
+f238f9360000-f238f936b000 r--p 000a0000 07:00 3064                       /system/lib64/libhidlbase.so
+f238f936b000-f238f936c000 ---p 00000000 00:00 0 
+f238f936c000-f238f936d000 rw-p 000ac000 07:00 3064                       /system/lib64/libhidlbase.so
+f238f93b0000-f238f93b1000 r--p 00000000 07:00 2647                       /system/lib64/android.hardware.common.fmq-V1-ndk.so
+f238f93b1000-f238f93b4000 ---p 00000000 00:00 0 
+f238f93b4000-f238f93b5000 r-xp 00004000 07:00 2647                       /system/lib64/android.hardware.common.fmq-V1-ndk.so
+f238f93b5000-f238f93b8000 ---p 00000000 00:00 0 
+f238f93b8000-f238f93b9000 r--p 00008000 07:00 2647                       /system/lib64/android.hardware.common.fmq-V1-ndk.so
+f238f93b9000-f238f93bc000 ---p 00000000 00:00 0 
+f238f93bc000-f238f93bd000 rw-p 0000c000 07:00 2647                       /system/lib64/android.hardware.common.fmq-V1-ndk.so
+f238f93cf000-f238f93d4000 r--p 00000000 07:00 3281                       /system/lib64/libtracing_perfetto.so
+f238f93d4000-f238f93d7000 ---p 00000000 00:00 0 
+f238f93d7000-f238f93db000 r-xp 00008000 07:00 3281                       /system/lib64/libtracing_perfetto.so
+f238f93db000-f238f93dc000 r--p 0000c000 07:00 3281                       /system/lib64/libtracing_perfetto.so
+f238f93dc000-f238f93df000 ---p 00000000 00:00 0 
+f238f93df000-f238f93e0000 rw-p 00010000 07:00 3281                       /system/lib64/libtracing_perfetto.so
+f238f9414000-f238f9429000 r--p 00000000 07:00 2830                       /system/lib64/libEGL.so
+f238f9429000-f238f942c000 ---p 00000000 00:00 0 
+f238f942c000-f238f944b000 r-xp 00018000 07:00 2830                       /system/lib64/libEGL.so
+f238f944b000-f238f944c000 ---p 00000000 00:00 0 
+f238f944c000-f238f9451000 r--p 00038000 07:00 2830                       /system/lib64/libEGL.so
+f238f9451000-f238f9454000 ---p 00000000 00:00 0 
+f238f9454000-f238f9455000 rw-p 00040000 07:00 2830                       /system/lib64/libEGL.so
+f238f9455000-f238f945d000 rw-p 00000000 00:00 0 
+f238f9483000-f238f949e000 r--p 00000000 07:00 2684                       /system/lib64/android.hardware.graphics.composer3-V4-ndk.so
+f238f949e000-f238f949f000 ---p 00000000 00:00 0 
+f238f949f000-f238f94bb000 r-xp 0001c000 07:00 2684                       /system/lib64/android.hardware.graphics.composer3-V4-ndk.so
+f238f94bb000-f238f94bd000 r--p 00038000 07:00 2684                       /system/lib64/android.hardware.graphics.composer3-V4-ndk.so
+f238f94bd000-f238f94bf000 ---p 00000000 00:00 0 
+f238f94bf000-f238f94c0000 rw-p 0003c000 07:00 2684                       /system/lib64/android.hardware.graphics.composer3-V4-ndk.so
+f238f94c1000-f238f94c6000 r--p 00000000 07:00 2766                       /system/lib64/android.os.statsbootstrap_aidl-cpp.so
+f238f94c6000-f238f94c9000 ---p 00000000 00:00 0 
+f238f94c9000-f238f94cc000 r-xp 00008000 07:00 2766                       /system/lib64/android.os.statsbootstrap_aidl-cpp.so
+f238f94cc000-f238f94cd000 ---p 00000000 00:00 0 
+f238f94cd000-f238f94cf000 r--p 0000c000 07:00 2766                       /system/lib64/android.os.statsbootstrap_aidl-cpp.so
+f238f94cf000-f238f94d1000 ---p 00000000 00:00 0 
+f238f94d1000-f238f94d2000 rw-p 00010000 07:00 2766                       /system/lib64/android.os.statsbootstrap_aidl-cpp.so
+f238f951f000-f238f9527000 r--p 00000000 07:00 3047                       /system/lib64/libgralloctypes.so
+f238f9527000-f238f9531000 r-xp 00008000 07:00 3047                       /system/lib64/libgralloctypes.so
+f238f9531000-f238f9533000 ---p 00000000 00:00 0 
+f238f9533000-f238f9534000 r--p 00014000 07:00 3047                       /system/lib64/libgralloctypes.so
+f238f9534000-f238f9537000 ---p 00000000 00:00 0 
+f238f9537000-f238f9538000 rw-p 00000000 00:00 0 
+f238f9570000-f238f9571000 r--p 00000000 07:00 2655                       /system/lib64/android.hardware.drm.common-V1-ndk.so
+f238f9571000-f238f9574000 ---p 00000000 00:00 0 
+f238f9574000-f238f9575000 r-xp 00004000 07:00 2655                       /system/lib64/android.hardware.drm.common-V1-ndk.so
+f238f9575000-f238f9578000 ---p 00000000 00:00 0 
+f238f9578000-f238f9579000 r--p 00008000 07:00 2655                       /system/lib64/android.hardware.drm.common-V1-ndk.so
+f238f9579000-f238f957c000 ---p 00000000 00:00 0 
+f238f957c000-f238f957d000 rw-p 0000c000 07:00 2655                       /system/lib64/android.hardware.drm.common-V1-ndk.so
+f238f9581000-f238f9592000 r--p 00000000 07:00 3186                       /system/lib64/libpng.so
+f238f9592000-f238f9595000 ---p 00000000 00:00 0 
+f238f9595000-f238f95bc000 r-xp 00014000 07:00 3186                       /system/lib64/libpng.so
+f238f95bc000-f238f95bd000 ---p 00000000 00:00 0 
+f238f95bd000-f238f95be000 r--p 0003c000 07:00 3186                       /system/lib64/libpng.so
+f238f95c1000-f238f95c2000 r--p 00000000 07:13 43                         /apex/com.android.runtime/lib64/bionic/libdl.so
+f238f95c2000-f238f95c5000 ---p 00000000 00:00 0 
+f238f95c5000-f238f95c6000 r-xp 00004000 07:13 43                         /apex/com.android.runtime/lib64/bionic/libdl.so
+f238f95c6000-f238f95c9000 ---p 00000000 00:00 0 
+f238f95c9000-f238f95ca000 r--p 00008000 07:13 43                         /apex/com.android.runtime/lib64/bionic/libdl.so
+f238f95ca000-f238f95cd000 ---p 00000000 00:00 0 
+f238f95cd000-f238f95ce000 r--p 00000000 00:00 0 
+f238f95ce000-f238f95d1000 rw-p 00000000 00:00 0 
+f238f9630000-f238f9631000 r--p 00000000 07:13 44                         /apex/com.android.runtime/lib64/bionic/libdl_android.so
+f238f9631000-f238f9634000 ---p 00000000 00:00 0 
+f238f9634000-f238f9635000 r-xp 00004000 07:13 44                         /apex/com.android.runtime/lib64/bionic/libdl_android.so
+f238f9635000-f238f9638000 ---p 00000000 00:00 0 
+f238f9638000-f238f9639000 r--p 00008000 07:13 44                         /apex/com.android.runtime/lib64/bionic/libdl_android.so
+f238f9664000-f238f966d000 r--p 00000000 07:00 3276                       /system/lib64/libtimestats_atoms_proto.so
+f238f966d000-f238f9670000 ---p 00000000 00:00 0 
+f238f9670000-f238f9678000 r-xp 0000c000 07:00 3276                       /system/lib64/libtimestats_atoms_proto.so
+f238f9678000-f238f9679000 r--p 00014000 07:00 3276                       /system/lib64/libtimestats_atoms_proto.so
+f238f9679000-f238f967c000 ---p 00000000 00:00 0 
+f238f967c000-f238f967d000 rw-p 00018000 07:00 3276                       /system/lib64/libtimestats_atoms_proto.so
+f238f969a000-f238f969b000 r--p 00000000 07:00 2713                       /system/lib64/android.hardware.media@1.0.so
+f238f969b000-f238f969e000 ---p 00000000 00:00 0 
+f238f969e000-f238f969f000 r-xp 00004000 07:00 2713                       /system/lib64/android.hardware.media@1.0.so
+f238f969f000-f238f96a2000 ---p 00000000 00:00 0 
+f238f96a2000-f238f96a3000 r--p 00008000 07:00 2713                       /system/lib64/android.hardware.media@1.0.so
+f238f96d8000-f238f96de000 r--p 00000000 07:00 2834                       /system/lib64/libGLESv1_CM.so
+f238f96de000-f238f96e0000 ---p 00000000 00:00 0 
+f238f96e0000-f238f96e2000 r-xp 00008000 07:00 2834                       /system/lib64/libGLESv1_CM.so
+f238f96e2000-f238f96e4000 ---p 00000000 00:00 0 
+f238f96e4000-f238f96e5000 r--p 0000c000 07:00 2834                       /system/lib64/libGLESv1_CM.so
+f238f9700000-f238f9702000 r--p 00000000 07:00 2756                       /system/lib64/android.hidl.token@1.0-utils.so
+f238f9702000-f238f9704000 ---p 00000000 00:00 0 
+f238f9704000-f238f9705000 r-xp 00004000 07:00 2756                       /system/lib64/android.hidl.token@1.0-utils.so
+f238f9705000-f238f9708000 ---p 00000000 00:00 0 
+f238f9708000-f238f9709000 r--p 00008000 07:00 2756                       /system/lib64/android.hidl.token@1.0-utils.so
+f238f9709000-f238f970c000 ---p 00000000 00:00 0 
+f238f970c000-f238f970d000 rw-p 00000000 00:00 0 
+f238f974f000-f238f9757000 r--p 00000000 07:00 3309                       /system/lib64/libz.so
+f238f9757000-f238f9767000 r-xp 00008000 07:00 3309                       /system/lib64/libz.so
+f238f9767000-f238f9768000 r--p 00018000 07:00 3309                       /system/lib64/libz.so
+f238f9768000-f238f976b000 ---p 00000000 00:00 0 
+f238f976b000-f238f976c000 rw-p 00000000 00:00 0 
+f238f9785000-f238f9794000 r--p 00000000 07:00 2925                       /system/lib64/libbase.so
+f238f9794000-f238f9795000 ---p 00000000 00:00 0 
+f238f9795000-f238f97b2000 r-xp 00010000 07:00 2925                       /system/lib64/libbase.so
+f238f97b2000-f238f97b5000 ---p 00000000 00:00 0 
+f238f97b5000-f238f97b6000 r--p 00030000 07:00 2925                       /system/lib64/libbase.so
+f238f97b6000-f238f97b9000 ---p 00000000 00:00 0 
+f238f97b9000-f238f97ba000 rw-p 00034000 07:00 2925                       /system/lib64/libbase.so
+f238f97cc000-f238f97d7000 r--p 00000000 07:00 2722                       /system/lib64/android.hardware.power@1.2.so
+f238f97d7000-f238f97d8000 ---p 00000000 00:00 0 
+f238f97d8000-f238f97e2000 r-xp 0000c000 07:00 2722                       /system/lib64/android.hardware.power@1.2.so
+f238f97e2000-f238f97e4000 ---p 00000000 00:00 0 
+f238f97e4000-f238f97e6000 r--p 00018000 07:00 2722                       /system/lib64/android.hardware.power@1.2.so
+f238f97e6000-f238f97e8000 ---p 00000000 00:00 0 
+f238f97e8000-f238f97e9000 rw-p 0001c000 07:00 2722                       /system/lib64/android.hardware.power@1.2.so
+f238f9816000-f238f981f000 r--p 00000000 07:00 2757                       /system/lib64/android.hidl.token@1.0.so
+f238f981f000-f238f9822000 ---p 00000000 00:00 0 
+f238f9822000-f238f982c000 r-xp 0000c000 07:00 2757                       /system/lib64/android.hidl.token@1.0.so
+f238f982c000-f238f982e000 ---p 00000000 00:00 0 
+f238f982e000-f238f9830000 r--p 00018000 07:00 2757                       /system/lib64/android.hidl.token@1.0.so
+f238f9830000-f238f9832000 ---p 00000000 00:00 0 
+f238f9832000-f238f9833000 rw-p 0001c000 07:00 2757                       /system/lib64/android.hidl.token@1.0.so
+f238f984f000-f238f985e000 r--p 00000000 07:00 2692                       /system/lib64/android.hardware.graphics.mapper@4.0.so
+f238f985e000-f238f985f000 ---p 00000000 00:00 0 
+f238f985f000-f238f9872000 r-xp 00010000 07:00 2692                       /system/lib64/android.hardware.graphics.mapper@4.0.so
+f238f9872000-f238f9873000 ---p 00000000 00:00 0 
+f238f9873000-f238f9876000 r--p 00024000 07:00 2692                       /system/lib64/android.hardware.graphics.mapper@4.0.so
+f238f9876000-f238f9877000 ---p 00000000 00:00 0 
+f238f9877000-f238f9878000 rw-p 00028000 07:00 2692                       /system/lib64/android.hardware.graphics.mapper@4.0.so
+f238f9881000-f238f988a000 r--p 00000000 07:00 3312                       /system/lib64/libziparchive.so
+f238f988a000-f238f988d000 ---p 00000000 00:00 0 
+f238f988d000-f238f9899000 r-xp 0000c000 07:00 3312                       /system/lib64/libziparchive.so
+f238f9899000-f238f989a000 r--p 00018000 07:00 3312                       /system/lib64/libziparchive.so
+f238f989a000-f238f989d000 ---p 00000000 00:00 0 
+f238f989d000-f238f989e000 rw-p 00000000 00:00 0 
+f238f98f0000-f238f98f2000 rw-p 00000000 00:00 0 
+f238f98f9000-f238f98fd000 ---p 00000000 00:00 0 
+f238f98fd000-f238f9905000 rw-p 00000000 00:00 0 
+f238f9905000-f238f9909000 ---p 00000000 00:00 0 
+f238f9909000-f238f9911000 rw-p 00000000 00:00 0 
+f238f9911000-f238f9915000 ---p 00000000 00:00 0 
+f238f9915000-f238f991d000 rw-p 00000000 00:00 0 
+f238f991d000-f238f993d000 r--s 00000000 00:1d 288                        /dev/__properties__/u:object_r:servicemanager_prop:s0
+f238f993d000-f238f995d000 r--s 00000000 00:1d 455                        /dev/__properties__/u:object_r:vndk_prop:s0
+f238f995d000-f238f995e000 rw-p 00000000 00:00 0 
+f238f9962000-f238f9982000 r--s 00000000 00:1d 344                        /dev/__properties__/u:object_r:userdebug_or_eng_prop:s0
+f238f9982000-f238f9983000 rw-p 00000000 00:00 0 
+f238f998d000-f238f99ad000 r--s 00000000 00:1d 417                        /dev/__properties__/u:object_r:vendor_public_vendor_default_prop:s0
+f238f99ad000-f238f99cd000 r--s 00000000 00:1d 159                        /dev/__properties__/u:object_r:exported_default_prop:s0
+f238f99cd000-f238f99ed000 r--s 00000000 00:1d 176                        /dev/__properties__/u:object_r:graphics_config_writable_prop:s0
+f238f99ed000-f238f99ee000 ---p 00000000 00:00 0 
+f238f99ee000-f238f9a0e000 rw-p 00000000 00:00 0 
+f238f9a0e000-f238f9a0f000 ---p 00000000 00:00 0 
+f238f9a0f000-f238f9a2f000 r--s 00000000 00:1d 61                         /dev/__properties__/u:object_r:build_vendor_prop:s0
+f238f9a2f000-f238f9a4f000 r--s 00000000 00:1d 213                        /dev/__properties__/u:object_r:log_file_logger_prop:s0
+f238f9a4f000-f238f9a6f000 r--s 00000000 00:1d 51                         /dev/__properties__/u:object_r:bootloader_prop:s0
+f238f9a6f000-f238f9a70000 rw-p 00000000 00:00 0 
+f238f9a78000-f238f9a7c000 ---p 00000000 00:00 0 
+f238f9a7c000-f238f9a84000 rw-p 00000000 00:00 0 
+f238f9a84000-f238f9aa4000 r--s 00000000 00:1d 270                        /dev/__properties__/u:object_r:qemu_sf_lcd_density_prop:s0
+f238f9aa4000-f238f9ac4000 r--s 00000000 00:1d 112                        /dev/__properties__/u:object_r:default_prop:s0
+f238f9ac4000-f238f9ac8000 ---p 00000000 00:00 0 
+f238f9ac8000-f238f9ad0000 rw-p 00000000 00:00 0 
+f238f9ad0000-f238f9ad4000 ---p 00000000 00:00 0 
+f238f9ad4000-f238f9adc000 rw-p 00000000 00:00 0 
+f238f9adc000-f238f9ae0000 ---p 00000000 00:00 0 
+f238f9ae0000-f238f9ae8000 rw-p 00000000 00:00 0 
+f238f9ae8000-f238f9b08000 r--s 00000000 00:1d 215                        /dev/__properties__/u:object_r:log_tag_prop:s0
+f238f9b08000-f238f9b0b000 r--p 00000000 07:00 3164                       /system/lib64/libnetd_client.so
+f238f9b0b000-f238f9b0c000 ---p 00000000 00:00 0 
+f238f9b0c000-f238f9b10000 r-xp 00004000 07:00 3164                       /system/lib64/libnetd_client.so
+f238f9b10000-f238f9b11000 r--p 00008000 07:00 3164                       /system/lib64/libnetd_client.so
+f238f9b11000-f238f9b14000 ---p 00000000 00:00 0 
+f238f9b14000-f238f9b15000 rw-p 0000c000 07:00 3164                       /system/lib64/libnetd_client.so
+f238f9b16000-f238f9b1e000 r--p 00000000 00:00 0 
+f238f9b1e000-f238f9b3e000 r--s 00000000 00:1d 303                        /dev/__properties__/u:object_r:surfaceflinger_prop:s0
+f238f9b3e000-f238f9b5e000 r--s 00000000 00:1d 188                        /dev/__properties__/u:object_r:hwservicemanager_prop:s0
+f238f9b5e000-f238f9b7e000 r--s 00000000 00:1d 183                        /dev/__properties__/u:object_r:heapprofd_prop:s0
+f238f9b7e000-f238f9b9e000 r--s 00000000 00:1d 207                        /dev/__properties__/u:object_r:libc_debug_prop:s0
+f238f9b9e000-f238f9bbe000 r--s 00000000 00:1d 178                        /dev/__properties__/u:object_r:gwp_asan_prop:s0
+f238f9bbe000-f238f9bde000 r--s 00000000 00:1d 108                        /dev/__properties__/u:object_r:debug_prop:s0
+f238f9bde000-f238f9bfe000 r--s 00000000 00:1d 471                        /dev/__properties__/properties_serial
+f238f9bfe000-f238f9c1b000 r--s 00000000 00:1d 18                         /dev/__properties__/property_info
+f238f9c1b000-f238f9c3b000 r--s 00000000 00:1d 55                         /dev/__properties__/u:object_r:bq_config_prop:s0
+f238f9c3b000-f238f9c5b000 r--s 00000000 00:1d 60                         /dev/__properties__/u:object_r:build_prop:s0
+f238f9c5b000-f238f9c7b000 r--s 00000000 00:1d 436                        /dev/__properties__/u:object_r:vendor_socket_hook_prop:s0
+f238f9c7b000-f238f9d3b000 r--p 00000000 00:00 0 
+f238f9d3b000-f238f9d3d000 rw-p 00000000 00:00 0 
+f238f9d44000-f238f9d49000 rw-p 00000000 00:00 0 
+f238f9d49000-f238f9d4d000 ---p 00000000 00:00 0 
+f238f9d4d000-f238f9d51000 rw-p 00000000 00:00 0 
+f238f9d51000-f238f9d55000 ---p 00000000 00:00 0 
+f238f9d55000-f238f9d5e000 rw-p 00000000 00:00 0 
+f238f9d5e000-f238f9d7e000 r--s 00000000 00:1d 455                        /dev/__properties__/u:object_r:vndk_prop:s0
+f238f9d7e000-f238f9d80000 rw-p 00000000 00:00 0 
+f238f9d80000-f238f9da0000 r--s 00000000 00:1d 125                        /dev/__properties__/u:object_r:device_config_memory_safety_native_prop:s0
+f238f9da0000-f238f9e00000 r--p 00000000 00:00 0 
+f238f9e00000-f238fa04c000 ---p 00000000 00:00 0 
+f238fa04c000-f238fa050000 rw-p 00000000 00:00 0 
+f238fa050000-f238fae00000 ---p 00000000 00:00 0 
+f238fae00000-f238fae01000 rw-p 00000000 00:00 0 
+f238fae02000-f238fae04000 rw-p 00000000 00:00 0 
+f238fae05000-f238fae06000 rw-p 00000000 00:00 0 
+f238fae0a000-f238fae0b000 rw-p 00000000 00:00 0 
+f238fae0e000-f238fae0f000 rw-p 00000000 00:00 0 
+f238fae11000-f238fae13000 rw-p 00000000 00:00 0 
+f238fae14000-f238fae1a000 rw-p 00000000 00:00 0 
+f238fae1a000-f238fae1c000 rw-p 00000000 00:00 0 
+f238fae1c000-f238fae3c000 r--s 00000000 00:1d 33                         /dev/__properties__/u:object_r:arm64_memtag_prop:s0
+f238fae3c000-f238fae5c000 r--s 00000000 00:1d 108                        /dev/__properties__/u:object_r:debug_prop:s0
+f238fae5c000-f238fae5d000 ---p 00000000 00:00 0 
+f238fae5d000-f238fae65000 rw-p 00000000 00:00 0 
+f238fae65000-f238fae66000 ---p 00000000 00:00 0 
+f238fae66000-f238fae86000 r--s 00000000 00:1d 471                        /dev/__properties__/properties_serial
+f238fae86000-f238fae8b000 rw-p 00000000 00:00 0 
+f238fae8b000-f238faea8000 r--s 00000000 00:1d 18                         /dev/__properties__/property_info
+f238faea8000-f238faf08000 r--p 00000000 00:00 0 
+f238faf08000-f238faf09000 rw-p 00000000 00:00 0 
+f238faf09000-f238faf0a000 r--p 00000000 00:00 0 
+f238faf0a000-f238faf0e000 ---p 00000000 00:00 0 
+f238faf0e000-f238faf16000 rw-p 00000000 00:00 0 
+f238faf16000-f238faf1a000 r--p 00000000 00:00 0                          [vvar]
+f238faf1a000-f238faf1c000 r-xp 00000000 00:00 0                          [vdso]
+f238faf1c000-f238faf65000 r--p 00000000 07:13 16                         /apex/com.android.runtime/bin/linker64
+f238faf66000-f238faf68000 rw-p 00000000 00:00 0 
+f238faf68000-f238fb09f000 r-xp 0004c000 07:13 16                         /apex/com.android.runtime/bin/linker64
+f238fb09f000-f238fb0a0000 rw-p 00000000 00:00 0 
+f238fb0a0000-f238fb0aa000 r--p 00184000 07:13 16                         /apex/com.android.runtime/bin/linker64
+f238fb0aa000-f238fb0ac000 rw-p 00000000 00:00 0 
+f238fb0ac000-f238fb0ad000 rw-p 00190000 07:13 16                         /apex/com.android.runtime/bin/linker64
+f238fb0ad000-f238fb0b8000 rw-p 00000000 00:00 0 
+f238fb0b8000-f238fb0bc000 r--p 00000000 00:00 0 
+f238fb0bc000-f238fb0c9000 rw-p 00000000 00:00 0 
+ffffd2713000-ffffd2735000 rw-p 00000000 00:00 0                          [stack]
+

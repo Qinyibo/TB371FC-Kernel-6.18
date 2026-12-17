@@ -1,0 +1,172 @@
+--- a/tools/camera/s5k4h7-rawcal/tb371fc_camera_provider_rear_color.cpp
++++ b/tools/camera/s5k4h7-rawcal/tb371fc_camera_provider_rear_color.cpp
+@@ -594,25 +594,61 @@
+     return found;
+ }
+ 
+-static std::string find_flash_led_brightness_path(int *out_torch_val = nullptr) {
+-    if (out_torch_val) *out_torch_val = 0;
+-    return "";
++/*
++ * Do not use generic LED brightness. Its sysfs store queues async work
++ * and accepts the request even when the PMIC fails to apply it.
++ * The TB371FC-specific endpoint is opt-in, synchronous and must return
++ * hardware-confirmed 0/1. It is absent on the unmodified kernel.
++ */
++static constexpr char kTorchGate[] =
++    "/sys/class/leds/white:torch/device/tb371fc_torch_sync";
++static constexpr char kTorchOfNode[] =
++    "/sys/class/leds/white:torch/device/of_node";
++static constexpr char kTorchExpectedNode[] =
++    "/sys/firmware/devicetree/base/soc@0/spmi@c440000/pmic@5/led-controller@d300";
++
++static bool verify_torch_endpoint() {
++    char node[4096];
++    return realpath(kTorchOfNode, node) && strcmp(node, kTorchExpectedNode) == 0;
++}
++
++static int read_torch_state() {
++    if (!verify_torch_endpoint())
++        return -ENODEV;
++    int fd = open(kTorchGate, O_RDONLY | O_CLOEXEC | O_NOFOLLOW);
++    if (fd < 0) return -errno;
++    char value[4] {};
++    ssize_t got;
++    do { got = read(fd, value, sizeof(value)); } while (got < 0 && errno == EINTR);
++    int e = got < 0 ? -errno : -EIO;
++    close(fd);
++    if (got == 2 && value[1] == '\n' && (value[0] == '0' || value[0] == '1'))
++        return value[0] - '0';
++    return e;
++}
++
++static int set_torch_state(bool enabled) {
++    if (!verify_torch_endpoint())
++        return -ENODEV;
++    int state = read_torch_state();
++    if (enabled && state < 0)
++        return state;
++    if (state == (int)enabled)
++        return 0;
++    /* Even if initial read failed during OFF, still attempt hardware OFF write. */
++    int fd = open(kTorchGate, O_WRONLY | O_CLOEXEC | O_NOFOLLOW);
++    if (fd < 0) return -errno;
++    const char buf[] = { enabled ? '1' : '0', '\n' };
++    ssize_t n;
++    do { n = write(fd, buf, sizeof(buf)); } while (n < 0 && errno == EINTR);
++    int ret = n < 0 ? -errno : n == sizeof(buf) ? 0 : -EIO;
++    close(fd);
++    if (ret < 0) return ret;
++    int after = read_torch_state();
++    return after == (int)enabled ? 0 : (after < 0 ? after : -EIO);
+ }
+ 
+ static bool write_flash_torch_hw(bool enabled) {
+-    int torch_val = 100;
+-    std::string bpath = find_flash_led_brightness_path(&torch_val);
+-    if (bpath.empty()) return false;
+-    int fd = open(bpath.c_str(), O_WRONLY | O_CLOEXEC);
+-    if (fd < 0) {
+-        ALOGW("open(%s) failed: %s", bpath.c_str(), strerror(errno));
+-        return false;
+-    }
+-    char buf[16];
+-    int n = snprintf(buf, sizeof(buf), "%d\n", enabled ? torch_val : 0);
+-    ssize_t wr = write(fd, buf, (size_t)n);
+-    close(fd);
+-    return wr > 0;
++    return set_torch_state(enabled) == 0;
+ }
+ 
+ static std::string resolve_char_devnode(uint32_t major_num, uint32_t minor_num) {
+@@ -1155,7 +1182,7 @@
+     add_u8(ACAMERA_LENS_FACING, {spec.meta_facing});
+     add_i32(ACAMERA_SENSOR_ORIENTATION, {get_sensor_orientation(cam_id)});
+     add_u8(ACAMERA_FLASH_INFO_AVAILABLE,
+-           {cam_id == 0 ? (uint8_t)ACAMERA_FLASH_INFO_AVAILABLE_TRUE
++           {(cam_id == 0 && read_torch_state() >= 0) ? (uint8_t)ACAMERA_FLASH_INFO_AVAILABLE_TRUE
+                         : (uint8_t)ACAMERA_FLASH_INFO_AVAILABLE_FALSE});
+ 
+     add_u8(ACAMERA_COLOR_CORRECTION_AVAILABLE_ABERRATION_MODES,
+@@ -1163,14 +1190,8 @@
+     add_u8(ACAMERA_CONTROL_AE_AVAILABLE_ANTIBANDING_MODES,
+            {ACAMERA_CONTROL_AE_ANTIBANDING_MODE_OFF, ACAMERA_CONTROL_AE_ANTIBANDING_MODE_50HZ,
+             ACAMERA_CONTROL_AE_ANTIBANDING_MODE_60HZ, ACAMERA_CONTROL_AE_ANTIBANDING_MODE_AUTO});
+-    if (cam_id == 0) {
+-        add_u8(ACAMERA_CONTROL_AE_AVAILABLE_MODES,
+-               {ACAMERA_CONTROL_AE_MODE_OFF, ACAMERA_CONTROL_AE_MODE_ON,
+-                ACAMERA_CONTROL_AE_MODE_ON_AUTO_FLASH, ACAMERA_CONTROL_AE_MODE_ON_ALWAYS_FLASH});
+-    } else {
+-        add_u8(ACAMERA_CONTROL_AE_AVAILABLE_MODES,
+-               {ACAMERA_CONTROL_AE_MODE_OFF, ACAMERA_CONTROL_AE_MODE_ON});
+-    }
++    add_u8(ACAMERA_CONTROL_AE_AVAILABLE_MODES,
++           {ACAMERA_CONTROL_AE_MODE_OFF, ACAMERA_CONTROL_AE_MODE_ON});
+     add_i32(ACAMERA_CONTROL_AE_AVAILABLE_TARGET_FPS_RANGES, {15, 30, 30, 30});
+     add_i32(ACAMERA_CONTROL_AE_COMPENSATION_RANGE, {-6, 6});
+     camera_metadata_rational_t comp_step {1, 2};
+@@ -2018,7 +2039,7 @@
+             uint8_t ae_state = ACAMERA_CONTROL_AE_STATE_CONVERGED;
+             uint8_t awb_state = ACAMERA_CONTROL_AWB_STATE_CONVERGED;
+             uint8_t af_state = ACAMERA_CONTROL_AF_STATE_INACTIVE;
+-            uint8_t flash_state = (dev->cam_id == 0)
++            uint8_t flash_state = (dev->cam_id == 0 && read_torch_state() >= 0)
+                 ? (uint8_t)ACAMERA_FLASH_STATE_READY
+                 : (uint8_t)ACAMERA_FLASH_STATE_UNAVAILABLE;
+             uint8_t lens_state = ACAMERA_LENS_STATE_STATIONARY;
+@@ -2033,10 +2054,12 @@
+                     want_torch = true;
+                 }
+                 if (want_torch != dev->cam_torch_on) {
+-                    write_flash_torch_hw(want_torch);
+-                    dev->cam_torch_on = want_torch;
++                    if (write_flash_torch_hw(want_torch))
++                        dev->cam_torch_on = want_torch;
++                    else
++                        flash_state = ACAMERA_FLASH_STATE_UNAVAILABLE;
+                 }
+-                if (dev->cam_torch_on) {
++                if (dev->cam_torch_on && flash_state != ACAMERA_FLASH_STATE_UNAVAILABLE) {
+                     flash_state = ACAMERA_FLASH_STATE_FIRED;
+                 }
+             }
+@@ -2390,7 +2413,7 @@
+             if (g_cam0_open_count == 0) {
+                 g_ext_torch_enabled = false;
+                 cb = g_module_callbacks;
+-                restore_avail = !find_flash_led_brightness_path().empty();
++                restore_avail = read_torch_state() == 0;
+             }
+         }
+         if (cb && cb->torch_mode_status_change && restore_avail) {
+@@ -2485,7 +2508,7 @@
+     {
+         std::lock_guard<std::mutex> lk(g_hal_mtx);
+         g_module_callbacks = callbacks;
+-        has_flash = !find_flash_led_brightness_path().empty();
++        has_flash = read_torch_state() >= 0;
+         torch_on = g_ext_torch_enabled;
+     }
+     if (callbacks && callbacks->torch_mode_status_change && has_flash) {
+@@ -2511,9 +2534,8 @@
+         if (g_cam0_open_count > 0) {
+             return -EBUSY;
+         }
+-        if (!write_flash_torch_hw(enabled)) {
+-            return -ENOSYS;
+-        }
++        const int rc = set_torch_state(enabled);
++        if (rc < 0) return rc == -ENODEV ? -ENOSYS : rc;
+         g_ext_torch_enabled = enabled;
+         cb = g_module_callbacks;
+     }
+@@ -2550,7 +2572,8 @@
+         {
+             std::lock_guard<std::mutex> lk(g_hal_mtx);
+             if (g_ext_torch_enabled) {
+-                write_flash_torch_hw(false);
++                if (!write_flash_torch_hw(false))
++                    return -EIO;
+                 g_ext_torch_enabled = false;
+             }
+             ++g_cam0_open_count;

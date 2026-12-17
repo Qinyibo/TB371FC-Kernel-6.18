@@ -1,0 +1,43 @@
+28d75a33434590abad69ec9a5cf3d627492ade0d07c079f9cc8b230440db26d3 r108-runtime.dtb
+df115f7f66491efac1476721e4ba2c350b7f884deb749c349152226b9bf48cf0 r108-iomem.txt
+9ba8cf9dd03b04b862e5c2966f0540091da0da1369ba4ed8ee714a4c1d50d504 board.dtb
+Candidate memory: 19 banks, 7702966272 bytes
+OEM hyp_region@80000000 no-map 0x80000000..0x80600000 candidate RAM=none uncovered=none
+OEM xbl_aop_region@80700000 no-map 0x80700000..0x80860000 candidate RAM=none uncovered=none
+OEM reserved-memory@80860000 no-map 0x80860000..0x80880000 candidate RAM=none uncovered=none
+OEM res_xbl_uefi_log_region@80880000 no-map 0x80880000..0x80894000 candidate RAM=none uncovered=none
+OEM smem_region@80900000 no-map 0x80900000..0x80b00000 candidate RAM=none uncovered=none
+OEM removed_region@80b00000 no-map 0x80b00000..0x85e00000 candidate RAM=none uncovered=none
+OEM pil_camera_region@86200000 no-map 0x86200000..0x86700000 candidate RAM=none uncovered=none
+OEM pil_wlan_fw_region@86700000 no-map 0x86700000..0x86800000 candidate RAM=none uncovered=none
+OEM pil_ipa_fw_region@86800000 no-map 0x86800000..0x86810000 candidate RAM=none uncovered=none
+OEM pil_ipa_gsi_region@86810000 no-map 0x86810000..0x8681a000 candidate RAM=none uncovered=none
+OEM pil_gpu_region@8681a000 no-map 0x8681a000..0x8681c000 candidate RAM=none uncovered=none
+OEM pil_npu_region@86900000 no-map 0x86900000..0x86e00000 candidate RAM=none uncovered=none
+OEM pil_video_region@86e00000 no-map 0x86e00000..0x87300000 candidate RAM=none uncovered=none
+OEM pil_cvp_region@87300000 no-map 0x87300000..0x87800000 candidate RAM=none uncovered=none
+OEM pil_cdsp_region@87800000 no-map 0x87800000..0x88c00000 candidate RAM=none uncovered=none
+OEM pil_slpi_region@88c00000 no-map 0x88c00000..0x8a100000 candidate RAM=none uncovered=none
+OEM pil_adsp_region@8a100000 no-map 0x8a100000..0x8be00000 candidate RAM=none uncovered=none
+OEM pil_spss_region@8be00000 no-map 0x8be00000..0x8bf00000 candidate RAM=none uncovered=none
+OEM cdsp_secure_heap@8bf00000 no-map 0x8bf00000..0x90500000 candidate RAM=none uncovered=none
+Dynamic OEM node adsp_region: mapped
+Dynamic OEM node sdsp_region: mapped
+Dynamic OEM node cdsp_region: mapped
+OEM cont_splash_region@9c000000 mapped 0x9c000000..0x9e300000 candidate RAM=none uncovered=none
+OEM disp_rdump_region@9c000000 mapped 0x9c000000..0x9c800000 candidate RAM=none uncovered=none
+OEM dfps_data_region@9e300000 mapped 0x9e300000..0x9e400000 candidate RAM=none uncovered=none
+Dynamic OEM node mem_dump_region: mapped
+Dynamic OEM node sp_region: mapped
+Dynamic OEM node user_contig_region: mapped
+Dynamic OEM node qseecom_region: mapped
+Dynamic OEM node qseecom_ta_region: mapped
+Dynamic OEM node secure_display_region: mapped
+Dynamic OEM node cnss_wlan_region: mapped
+OEM boot_log_region@0 no-map 0xb0000000..0xb0080000 candidate RAM=none uncovered=none
+Dynamic OEM node linux,cma: mapped
+Dynamic OEM node mailbox_region: no-map
+Measured OEM dynamic mailbox 0xffc00000..0xffc20000 candidate RAM=none
+Active OEM fixed intervals: 23, no-map: 20, header reserve-map entries: 0
+Candidate banks outside OEM iomem usable union: none
+Unprotected OEM reservation overlaps: none

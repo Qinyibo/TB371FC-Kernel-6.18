@@ -1,0 +1,5 @@
+service vendor.boot-tb371fc /vendor/bin/hw/android.hardware.boot-service.tb371fc
+    interface aidl android.hardware.boot.IBootControl/default
+    class early_hal
+    user root
+    group root

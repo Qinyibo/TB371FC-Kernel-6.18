@@ -1,0 +1,172 @@
+--- a/card/tb371fc_firstcard_listen.c
++++ b/card/tb371fc_firstcard_listen.c
+@@ -302,0 +303,2 @@
++	.dapm_routes = wcd_mic_routes,
++	.num_dapm_routes = ARRAY_SIZE(wcd_mic_routes),
+@@ -308,0 +311 @@
++	int ret;
+@@ -311 +314,4 @@
+-	return snd_soc_get_dai_name(&args, &dlc->dai_name);
++	ret = snd_soc_get_dai_name(&args, &dlc->dai_name);
++	if (ret)
++		return dev_err_probe(card.dev, ret, "DAI %pOF id %u\n", node, id);
++	return 0;
+@@ -333,2 +339,14 @@
+-static int __init tb371fc_live_card_init(void)
+-{
++static int tb371fc_card_probe(struct platform_device *device)
++{
++	static const struct {
++		const char *path;
++		struct device_node **node;
++	} required[] = {
++		{ APR_PATH "/service@7/dais", &asm_node },
++		{ APR_PATH "/service@4/dais", &afe_node },
++		{ APR_PATH "/service@8/routing", &adm_node },
++		{ VA_PATH, &va_node },
++		{ TX_PATH, &tx_node },
++		{ SWR2_PATH, &swr2_node },
++		{ WCD_PATH, &wcd_node },
++	};
+@@ -336,10 +354,3 @@
+-	int ret = -ENODEV;
+-
+-	if (!of_machine_is_compatible("lenovo,tb371fc") &&
+-	    !of_machine_is_compatible("lenovo,spinel"))
+-		return -ENODEV;
+-
+-	if (audition_addr < 0x34 || audition_addr > 0x37 ||
+-	    (android_media && (!qs_group || !permit_test_pcm)))
+-		return -EINVAL;
+-
++	int ret;
++
++	card.dev = &device->dev;
+@@ -347,6 +358,8 @@
+-
+-	asm_node = of_find_node_by_path(APR_PATH "/service@7/dais");
+-	afe_node = of_find_node_by_path(APR_PATH "/service@4/dais");
+-	adm_node = of_find_node_by_path(APR_PATH "/service@8/routing");
+-	if (!asm_node || !afe_node || !adm_node)
+-		goto fail;
++	for (i = 0; i < ARRAY_SIZE(required); i++) {
++		*required[i].node = of_find_node_by_path(required[i].path);
++		if (!of_device_is_available(*required[i].node)) {
++			ret = dev_err_probe(card.dev, -ENODEV, "missing or disabled %s\n",
++					    required[i].path);
++			goto fail;
++		}
++	}
+@@ -366 +379,2 @@
+-			ret = -ENODEV;
++			ret = dev_err_probe(card.dev, -ENODEV, "invalid codec %s\n",
++					    amp_node_names[n]);
+@@ -377,38 +391,21 @@
+-	card.num_links = 2;
+-	va_node = of_find_node_by_path(VA_PATH);
+-	if (va_node && of_device_is_available(va_node) &&
+-	    (cap_fe_cpu.of_node = asm_node, cap_fe_cpu.dai_name = "MultiMedia2", 1) &&
+-	    !named_dai(&cap_be_cpu, afe_node, VA_CODEC_DMA_TX_0) &&
+-	    !named_dai(&va_codec, va_node, 0)) {
+-		card.num_links = 4;
+-		pr_info("TB371FC_QS_CARD: enabled VA_CODEC_DMA_TX_0 capture (MultiMedia2)\n");
+-
+-		tx_node = of_find_node_by_path(TX_PATH);
+-		swr2_node = of_find_node_by_path(SWR2_PATH);
+-		wcd_node = of_find_node_by_path(WCD_PATH);
+-		if (tx_node && swr2_node && wcd_node &&
+-		    of_device_is_available(tx_node) &&
+-		    of_device_is_available(swr2_node) &&
+-		    of_device_is_available(wcd_node) &&
+-		    !named_dai(&tx_cap_be_cpu, afe_node, TX_CODEC_DMA_TX_3) &&
+-		    !named_dai(&tx_cap_codecs[0], wcd_node, 1) &&
+-		    !named_dai(&tx_cap_codecs[1], swr2_node, 0) &&
+-		    !named_dai(&tx_cap_codecs[2], tx_node, 0)) {
+-			card.num_links = 5;
+-			card.dapm_routes = wcd_mic_routes;
+-			card.num_dapm_routes = ARRAY_SIZE(wcd_mic_routes);
+-			pr_info("TB371FC_QS_CARD: enabled TX_CODEC_DMA_TX_3 capture (wcd938x+swr2+txmacro)\n");
+-		} else {
+-			pr_warn("TB371FC_QS_CARD: TX_CODEC_DMA_TX_3 unavailable (tx=%d swr2=%d wcd=%d)\n",
+-				!!tx_node, !!swr2_node, !!wcd_node);
+-		}
+-	} else {
+-		pr_info("TB371FC_QS_CARD: capture unavailable, playback-only mode\n");
+-	}
+-
+-	pdev = platform_device_register_simple("tb371fc-firstcard", PLATFORM_DEVID_NONE, NULL, 0);
+-	if (IS_ERR(pdev)) {
+-		ret = PTR_ERR(pdev);
+-		goto fail;
+-	}
+-	card.dev = &pdev->dev;
++	cap_fe_cpu.of_node = asm_node;
++	cap_fe_cpu.dai_name = "MultiMedia2";
++	ret = named_dai(&cap_be_cpu, afe_node, VA_CODEC_DMA_TX_0);
++	if (ret)
++		goto fail;
++	ret = named_dai(&va_codec, va_node, 0);
++	if (ret)
++		goto fail;
++	ret = named_dai(&tx_cap_be_cpu, afe_node, TX_CODEC_DMA_TX_3);
++	if (ret)
++		goto fail;
++	ret = named_dai(&tx_cap_codecs[0], wcd_node, 1);
++	if (ret)
++		goto fail;
++	ret = named_dai(&tx_cap_codecs[1], swr2_node, 0);
++	if (ret)
++		goto fail;
++	ret = named_dai(&tx_cap_codecs[2], tx_node, 0);
++	if (ret)
++		goto fail;
++
+@@ -417 +414 @@
+-		platform_device_unregister(pdev);
++		dev_err_probe(card.dev, ret, "register %s\n", card.name);
+@@ -427,0 +425,40 @@
++static void tb371fc_card_remove(struct platform_device *device)
++{
++	snd_soc_unregister_card(&card);
++	put_nodes();
++}
++
++/* Keep the board device registered when APR or a SoundWire DAI defers. */
++static struct platform_driver tb371fc_card_driver = {
++	.driver = {
++		.name = "tb371fc-firstcard",
++		.suppress_bind_attrs = true,
++	},
++	.probe = tb371fc_card_probe,
++	.remove = tb371fc_card_remove,
++};
++
++static int __init tb371fc_live_card_init(void)
++{
++	int ret;
++
++	if (!of_machine_is_compatible("lenovo,tb371fc") &&
++	    !of_machine_is_compatible("lenovo,spinel"))
++		return -ENODEV;
++
++	if (audition_addr < 0x34 || audition_addr > 0x37 ||
++	    (android_media && (!qs_group || !permit_test_pcm)))
++		return -EINVAL;
++
++	ret = platform_driver_register(&tb371fc_card_driver);
++	if (ret)
++		return ret;
++	pdev = platform_device_register_simple(tb371fc_card_driver.driver.name,
++					       PLATFORM_DEVID_NONE, NULL, 0);
++	if (IS_ERR(pdev)) {
++		platform_driver_unregister(&tb371fc_card_driver);
++		return PTR_ERR(pdev);
++	}
++	return 0;
++}
++
+@@ -430 +466,0 @@
+-	snd_soc_unregister_card(&card);
+@@ -432 +468 @@
+-	put_nodes();
++	platform_driver_unregister(&tb371fc_card_driver);

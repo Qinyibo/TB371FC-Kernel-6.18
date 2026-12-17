@@ -1,0 +1,52 @@
+--- known-digital-candidate.dts
++++ speaker-pins-candidate.dts
+@@ -2310,7 +2310,39 @@
+ 				pinctrl-names = "default";
+ 				power-domains = <0x34 0x00>;
+ 				reg = <0x00 0x884000 0x00 0x4000>;
+-				status = "disabled";
++				status = "okay";
++
++				tfa98xx@34 {
++					compatible = "tfa,tfa98xx";
++					reg = <0x34>;
++					reset-gpio = <0x4a 0x73 0x00>;
++					reset-polarity = <0x01>;
++					status = "disabled";
++				};
++
++				tfa98xx@35 {
++					compatible = "tfa,tfa98xx";
++					reg = <0x35>;
++					reset-gpio = <0x4a 0x75 0x00>;
++					reset-polarity = <0x01>;
++					status = "disabled";
++				};
++
++				tfa98xx@36 {
++					compatible = "tfa,tfa98xx";
++					reg = <0x36>;
++					reset-gpio = <0x4a 0x76 0x00>;
++					reset-polarity = <0x01>;
++					status = "disabled";
++				};
++
++				tfa98xx@37 {
++					compatible = "tfa,tfa98xx";
++					reg = <0x37>;
++					reset-gpio = <0x4a 0x74 0x00>;
++					reset-polarity = <0x01>;
++					status = "disabled";
++				};
+ 			};
+ 
+ 			i2c@888000 {
+@@ -2713,7 +2745,7 @@
+ 				pinctrl-names = "default";
+ 				power-domains = <0x34 0x00>;
+ 				reg = <0x00 0x988000 0x00 0x4000>;
+-				status = "okay";
++				status = "disabled";
+ 			};
+ 
+ 			serial@998000 {

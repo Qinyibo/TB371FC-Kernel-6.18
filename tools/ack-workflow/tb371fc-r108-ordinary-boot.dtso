@@ -1,0 +1,17 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+	qcom,board-id = <0x0b 0x00>;
+	/* R108 uses the selected overlay's root compatible at ordinary boot. */
+	compatible = "lenovo,tb371fc", "qcom,sm8250";
+	model = "Qualcomm Technologies, Inc. kona QRD";
+
+	fragment@0 {
+		target = <&tb371fc_boot_chosen>;
+		__overlay__ {
+			/* Diagnostic marker for verifying this entry in the final FDT. */
+			tb371fc,dtbo-control = "entry-2";
+		};
+	};
+};

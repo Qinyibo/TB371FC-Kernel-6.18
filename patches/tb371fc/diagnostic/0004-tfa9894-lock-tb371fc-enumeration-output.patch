@@ -1,0 +1,77 @@
+--- a/sound/soc/codecs/tfa98xx-downstream/tfa98xx.c
++++ b/sound/soc/codecs/tfa98xx-downstream/tfa98xx.c
+@@ -70,6 +70,17 @@
+ module_param(fw_name, charp, 0444);
+ MODULE_PARM_DESC(fw_name, "TFA98xx DSP firmware (container file) name.");
+ 
++static bool tb371fc_probe_only = true;
++module_param(tb371fc_probe_only, bool, 0400);
++MODULE_PARM_DESC(tb371fc_probe_only, "On TB371FC restrict an enumeration probe to 0x34 and disable DSP/output");
++
++static bool tb371fc_output_locked(void)
++{
++	return tb371fc_probe_only &&
++		(of_machine_is_compatible("lenovo,tb371fc") ||
++		 of_machine_is_compatible("lenovo,spinel"));
++}
++
+ static int tfa98xx_get_fssel(unsigned int rate);
+ static void tfa98xx_interrupt_enable(struct tfa98xx *tfa98xx, bool enable);
+ 
+@@ -119,6 +130,9 @@
+ 	enum tfa_error err;
+ 	ktime_t start_time, stop_time;
+ 	u64 delta_time;
++
++	if (tb371fc_output_locked())
++		return tfa_error_bad_param;
+ 
+ 	start_time = ktime_get_boottime();
+ 	err = tfa_dev_start(tfa98xx->tfa, next_profile, vstep);
+@@ -1270,7 +1284,11 @@
+ 
+ 
+ 	tfa98xx->dsp_fw_state = TFA98XX_DSP_FW_OK;
+-	/* pr_debug("Firmware init complete\n"); */
++	/* In enumeration mode, never preload or expose playback controls. */
++	if (tb371fc_output_locked()) {
++		dev_info(tfa98xx->dev, "TB371FC: QS file validated; DSP/output remain locked\n");
++		return;
++	}
+ 
+ 	/* Only controls for master device */
+ 	if (tfa98xx->tfa->dev_idx == 0)
+@@ -1910,6 +1928,11 @@
+ 		return dev_err_probe(&i2c->dev, -EINVAL,
+ 				     "explicit TB371FC speaker calibration required\n");
+ 
++	if (tb371fc_output_locked() &&
++	    (i2c->addr != 0x34 || strcmp(fw_name, "tfa98xx_QS.cnt")))
++		return dev_err_probe(&i2c->dev, -EPERM,
++				     "TB371FC enumeration is limited to confirmed QS at 0x34\n");
++
+ 	pr_info("addr=0x%x\n", i2c->addr);
+ 
+ 	if (!i2c_check_functionality(i2c->adapter, I2C_FUNC_I2C)) {
+@@ -1945,6 +1968,10 @@
+ 		return ret;
+ 	}
+ 
++	if (tb371fc_output_locked()) {
++		tfa98xx->reset_gpio = -EINVAL;
++		tfa98xx->irq_gpio = -EINVAL;
++	}
+ 	if (gpio_is_valid(tfa98xx->reset_gpio)) {
+ 		ret = devm_gpio_request_one(&i2c->dev, tfa98xx->reset_gpio,
+ 					    GPIOF_OUT_INIT_LOW, "TFA98XX_RST");
+@@ -1959,8 +1986,8 @@
+ 			return ret;
+ 	}
+ 
+-	/* Power up! */
+-	tfa98xx_ext_reset(tfa98xx);
++	if (!tb371fc_output_locked())
++		tfa98xx_ext_reset(tfa98xx);
+ 
+ 	ret = regmap_read(tfa98xx->regmap, 0x03, &reg);
+ 	if (ret < 0) {

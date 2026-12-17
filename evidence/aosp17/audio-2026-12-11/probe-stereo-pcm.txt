@@ -1,0 +1,20 @@
+PRIMARY_TDM_RX_0 Audio Mixer MultiMedia1: On
+access: RW_INTERLEAVED
+format: S16_LE
+subformat: STD
+channels: 2
+rate: 48000 (48000/1)
+period_size: 1440
+buffer_size: 5760
+state: RUNNING
+owner_pid   : 8315
+trigger_time: 1796997950.067149113
+tstamp      : 1796997950.074920779
+delay       : 5760
+avail       : 0
+avail_max   : 1440
+-----
+hw_ptr      : 1440
+appl_ptr    : 7200
+Playing sample: 2 ch, 48000 hz, 16 bit 192000 bytes
+Draining... Wait 120000 us

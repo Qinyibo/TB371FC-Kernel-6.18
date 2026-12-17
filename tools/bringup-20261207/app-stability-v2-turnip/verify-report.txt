@@ -1,0 +1,94 @@
+Mesa 25.2.8 Android API 30 (NDK r26d) Cross-Compilation Report
+==============================================================
+
+--- /mnt/c/Users/<HOSTUSER>/.gemini/antigravity/brain/b627741f-03c8-4bcf-be59-1dbb7a492eb0/scratch/mesa-out/lib64/hw/vulkan.freedreno.so ---
+-rwxrwxrwx 1 root root 11M Dec  7 09:54 /mnt/c/Users/<HOSTUSER>/.gemini/antigravity/brain/b627741f-03c8-4bcf-be59-1dbb7a492eb0/scratch/mesa-out/lib64/hw/vulkan.freedreno.so
+/mnt/c/Users/<HOSTUSER>/.gemini/antigravity/brain/b627741f-03c8-4bcf-be59-1dbb7a492eb0/scratch/mesa-out/lib64/hw/vulkan.freedreno.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, BuildID[sha1]=95efb4255742b10d92a532dc6f3166dcc961f765, stripped
+ 0x0000000000000001 (NEEDED)             Shared library: [libcutils.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libhardware.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [liblog.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libnativewindow.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libsync.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libz.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libdrm.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libdl.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so]
+ 0x000000000000000e (SONAME)             Library soname: [libvulkan_freedreno.so]
+Key exports:
+0000000000a65da8 D HMI
+LIBC symbol versions:
+@LIBC @LIBC_N @LIBC_P @LIBC_R 
+
+--- /mnt/c/Users/<HOSTUSER>/.gemini/antigravity/brain/b627741f-03c8-4bcf-be59-1dbb7a492eb0/scratch/mesa-out/lib/hw/vulkan.freedreno.so ---
+-rwxrwxrwx 1 root root 9.7M Dec  7 09:54 /mnt/c/Users/<HOSTUSER>/.gemini/antigravity/brain/b627741f-03c8-4bcf-be59-1dbb7a492eb0/scratch/mesa-out/lib/hw/vulkan.freedreno.so
+/mnt/c/Users/<HOSTUSER>/.gemini/antigravity/brain/b627741f-03c8-4bcf-be59-1dbb7a492eb0/scratch/mesa-out/lib/hw/vulkan.freedreno.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=4352f8db5ece2aedc8a3da8da9c061713f81face, stripped
+ 0x00000001 (NEEDED)                     Shared library: [libcutils.so]
+ 0x00000001 (NEEDED)                     Shared library: [libhardware.so]
+ 0x00000001 (NEEDED)                     Shared library: [liblog.so]
+ 0x00000001 (NEEDED)                     Shared library: [libnativewindow.so]
+ 0x00000001 (NEEDED)                     Shared library: [libsync.so]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so]
+ 0x00000001 (NEEDED)                     Shared library: [libz.so]
+ 0x00000001 (NEEDED)                     Shared library: [libdrm.so]
+ 0x00000001 (NEEDED)                     Shared library: [libdl.so]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so]
+ 0x0000000e (SONAME)                     Library soname: [libvulkan_freedreno.so]
+Key exports:
+009b236c D HMI
+LIBC symbol versions:
+@LIBC @LIBC_N @LIBC_P @LIBC_Q @LIBC_R 
+
+--- /mnt/c/Users/<HOSTUSER>/.gemini/antigravity/brain/b627741f-03c8-4bcf-be59-1dbb7a492eb0/scratch/mesa-out/lib/egl/libEGL_mesa.so ---
+-rwxrwxrwx 1 root root 249K Dec  7 09:54 /mnt/c/Users/<HOSTUSER>/.gemini/antigravity/brain/b627741f-03c8-4bcf-be59-1dbb7a492eb0/scratch/mesa-out/lib/egl/libEGL_mesa.so
+/mnt/c/Users/<HOSTUSER>/.gemini/antigravity/brain/b627741f-03c8-4bcf-be59-1dbb7a492eb0/scratch/mesa-out/lib/egl/libEGL_mesa.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=0ed75eb807b2d2eb27c369499b072ac82d657192, stripped
+ 0x00000001 (NEEDED)                     Shared library: [libgallium_dri.so]
+ 0x00000001 (NEEDED)                     Shared library: [libcutils.so]
+ 0x00000001 (NEEDED)                     Shared library: [libhardware.so]
+ 0x00000001 (NEEDED)                     Shared library: [liblog.so]
+ 0x00000001 (NEEDED)                     Shared library: [libnativewindow.so]
+ 0x00000001 (NEEDED)                     Shared library: [libsync.so]
+ 0x00000001 (NEEDED)                     Shared library: [libdrm.so]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so]
+ 0x00000001 (NEEDED)                     Shared library: [libdl.so]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so]
+ 0x0000000e (SONAME)                     Library soname: [libEGL_mesa.so]
+Key exports:
+0001b970 T eglGetProcAddress
+LIBC symbol versions:
+@LIBC @LIBC_Q @LIBC_R 
+
+--- /mnt/c/Users/<HOSTUSER>/.gemini/antigravity/brain/b627741f-03c8-4bcf-be59-1dbb7a492eb0/scratch/mesa-out/lib/egl/libGLESv2_mesa.so ---
+-rwxrwxrwx 1 root root 42K Dec  7 09:54 /mnt/c/Users/<HOSTUSER>/.gemini/antigravity/brain/b627741f-03c8-4bcf-be59-1dbb7a492eb0/scratch/mesa-out/lib/egl/libGLESv2_mesa.so
+/mnt/c/Users/<HOSTUSER>/.gemini/antigravity/brain/b627741f-03c8-4bcf-be59-1dbb7a492eb0/scratch/mesa-out/lib/egl/libGLESv2_mesa.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=90e362e2a0fe0d3fd407949865e886de359de079, stripped
+ 0x00000001 (NEEDED)                     Shared library: [libgallium_dri.so]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so]
+ 0x0000000e (SONAME)                     Library soname: [libGLESv2_mesa.so]
+Key exports:
+00006704 T glDrawArrays
+00006744 T glDrawArraysIndirect
+0000677c T glDrawArraysInstanced
+LIBC symbol versions:
+@LIBC @LIBC_Q 
+
+--- /mnt/c/Users/<HOSTUSER>/.gemini/antigravity/brain/b627741f-03c8-4bcf-be59-1dbb7a492eb0/scratch/mesa-out/lib/libgallium_dri.so ---
+-rwxrwxrwx 1 root root 14M Dec  7 09:54 /mnt/c/Users/<HOSTUSER>/.gemini/antigravity/brain/b627741f-03c8-4bcf-be59-1dbb7a492eb0/scratch/mesa-out/lib/libgallium_dri.so
+/mnt/c/Users/<HOSTUSER>/.gemini/antigravity/brain/b627741f-03c8-4bcf-be59-1dbb7a492eb0/scratch/mesa-out/lib/libgallium_dri.so: ELF 32-bit LSB shared object, ARM, EABI5 version 1 (SYSV), dynamically linked, BuildID[sha1]=1fc11c2ec2277087161ff8cf0a50dab1d71ae5cd, stripped
+ 0x00000001 (NEEDED)                     Shared library: [libcutils.so]
+ 0x00000001 (NEEDED)                     Shared library: [liblog.so]
+ 0x00000001 (NEEDED)                     Shared library: [libsync.so]
+ 0x00000001 (NEEDED)                     Shared library: [libdrm.so]
+ 0x00000001 (NEEDED)                     Shared library: [libz.so]
+ 0x00000001 (NEEDED)                     Shared library: [libm.so]
+ 0x00000001 (NEEDED)                     Shared library: [libdl.so]
+ 0x00000001 (NEEDED)                     Shared library: [libc.so]
+ 0x0000000e (SONAME)                     Library soname: [libgallium_dri.so]
+Key exports:
+LIBC symbol versions:
+@LIBC @LIBC_N @LIBC_O @LIBC_P @LIBC_Q @LIBC_R 
+
+=== Missing drm* symbols vs stock vendor libdrm.so ===
+64-bit vulkan.freedreno.so missing drm*:
+32-bit vulkan.freedreno.so missing drm*:
+32-bit libEGL_mesa.so missing drm*:
+32-bit libgallium_dri.so missing drm*:

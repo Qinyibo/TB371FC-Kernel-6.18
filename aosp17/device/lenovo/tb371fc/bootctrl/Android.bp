@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: Apache-2.0
+cc_binary {
+    name: "android.hardware.boot-service.tb371fc",
+    defaults: ["libboot_control_defaults"],
+    vendor: true,
+    compile_multilib: "64",
+    srcs: ["ActiveSlot.cpp", "service.cpp"],
+    init_rc: ["bootctrl.rc"],
+    vintf_fragments: ["bootctrl.xml"],
+    static_libs: [
+        "android.hardware.boot-V1-ndk",
+        "android.hardware.boot@1.1",
+        "libtb371fc_bootctrl_qti",
+        "libboot_control",
+    ],
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+        "libcutils",
+        "libz",
+    ],
+}

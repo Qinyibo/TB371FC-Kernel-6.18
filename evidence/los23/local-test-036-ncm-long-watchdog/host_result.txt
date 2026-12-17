@@ -1,0 +1,1 @@
+test-036 only changed watchdog.open_timeout from 480 to 1120 seconds relative to test-032. It did not yield a completed console probe or ADB. Device is confirmed back in bootloader Fastboot.

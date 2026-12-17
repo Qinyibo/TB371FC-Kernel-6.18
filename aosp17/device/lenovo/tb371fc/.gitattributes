@@ -1,0 +1,10 @@
+tools/*.sh text eol=lf
+migration/*.tsv text eol=lf
+migration/*.patch text eol=lf
+proprietary-files.txt text eol=lf
+patches/**/*.patch text eol=lf
+patches/**/*.sh text eol=lf
+*.mk text eol=lf
+migration/first-stage/firmware.sha256 text eol=lf
+lights/* text eol=lf
+tools/extract-inputs.py text eol=lf

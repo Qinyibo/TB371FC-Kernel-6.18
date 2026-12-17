@@ -1,0 +1,26 @@
+{
+  "source": "artifacts/2026-11-27/v34/readback",
+  "simulation_only_changes": {
+    "/timer/interrupts": [
+      1,
+      13,
+      8,
+      1,
+      14,
+      8,
+      1,
+      11,
+      8,
+      1,
+      12,
+      8
+    ],
+    "/timer/clock-frequency": 19200000,
+    "/timer/always-on": true
+  },
+  "sha256": {
+    "Image": "bd5f07093a1f0374ff07e7273d6c265d7f626ec07ba46e3a99d918b4e7992cc8",
+    "board.dtb": "963751b4fad0a821b4fa1fc86370334ff392dd61992cc06c6f60dedd832dd23a",
+    "initramfs.cpio.gz": "a0c0f2f4b8734d560aa335043e6e1beafb8cfe297eee1c5c51a8ac5f43891dd5"
+  }
+}

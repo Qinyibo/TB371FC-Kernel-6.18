@@ -1,0 +1,38 @@
+TB371FC 223 physical misc control, 2026-12-04 Asia/Shanghai.
+
+Same spinel <DEVICE-SERIAL>, A slot and temporary vendor as test 221.
+The boot v2 Image, ramdisk and command line are byte-identical to 221.
+The only DT change is /firmware/android/fstab/misc/dev:
+  /dev/block/loop3 -> /dev/block/by-name/misc
+The row remains emmc defaults defaults. Scratch metadata still uses loop7
+and encrypted scratch userdata still uses loop6. The physical UFS guard
+reported six drives and 97 block nodes locked read-only at 3.851641 s.
+test-223.img SHA-256:
+71425f141c9dfc7ad6639af26db3dfd87e5e20aba2187715550a1cfc8e77b324
+
+Raw device timestamps and host cdc.log lines:
+  10.755567  Scratch F2FS format successful on encrypted mapper (1877).
+  10.757945  AIDL IBootControl/default not present in VINTF (1878).
+  10.763545  F2FS quota initialization still reports -3 (1879).
+  10.763796  F2FS on dm-49 mounted (1882).
+  10.769474  mount_all late succeeded (1893), followed by post-fs-data.
+  10.800926  vold checkpoint prepareCheckpoint returned 0 (1903).
+  14.071924  Diagnostic deadline returned to bootloader (2194).
+Same-device Fastboot confirmed slot a, retries 7, unbootable no, 3772 mV.
+
+Before and after, original TWRP ADB resolved the physical misc alias to
+/dev/block/sda3 and read all 1048576 bytes with identical SHA-256:
+8da2a417164d16dc15e3d41de1e769b8cf652c65254f784055d3c82a25c56a06
+Original recovery_a and pre-test vendor were restored. The restored
+vendor 899739648-byte readback SHA-256 matched the rollback image:
+b08b1c213f00078be587f28bfeed298f2db80f1e36f463d266d28f38d25cd016
+
+Offline helper validation: the generated read-only DT matches the 212 DT
+plus the 223 misc row. The writable-metadata variant still has that row.
+The vendor renderer modifies the stock misc alias to the new path and
+preserves the other rows. An unverified loop3 input row is rejected.
+
+This verifies the physical read-only misc fstab route through post-fs-data
+with scratch FBE. HAL registration, slot writes, persistent userdata
+and user 0 remain for separate verification.
+Raw: D:/capture/test-223-ack-fbe-physical-misc-ro/.

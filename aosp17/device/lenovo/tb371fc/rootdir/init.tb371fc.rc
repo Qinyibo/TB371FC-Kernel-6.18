@@ -1,0 +1,51 @@
+# SPDX-License-Identifier: Apache-2.0
+# ro.hardware and ro.boot.fstab_suffix are both tb371fc.
+on init
+    symlink /dev/block/platform/soc@0/1d84000.ufshc /dev/block/bootdevice
+    mkdir /dev/cpuset/display 0755 system system
+    write /dev/cpuset/display/mems 0
+    write /dev/cpuset/display/cpus 4-7
+    chown system system /dev/cpuset/display/tasks
+    chown system system /dev/cpuset/display/cgroup.procs
+    chmod 0664 /dev/cpuset/display/tasks
+    chmod 0664 /dev/cpuset/display/cgroup.procs
+
+on fs
+    mount_all /vendor/etc/fstab.tb371fc --early
+    mkdir /mnt/vendor 0755 root root
+    mkdir /mnt/vendor/persist 0771 root system
+    mount ext4 /dev/block/platform/soc@0/1d84000.ufshc/by-name/persist /mnt/vendor/persist ro noatime nosuid nodev wait
+
+on late-fs
+    mount_all /vendor/etc/fstab.tb371fc --late
+
+on boot
+    insmod /vendor/lib/modules/tb371fc_smb1396_pps.ko enable=0
+    insmod /vendor/lib/modules/tb371fc_ctn730.ko
+    insmod /vendor/lib/modules/camcc-sm8250.ko
+    insmod /vendor/lib/modules/i2c-qcom-cci.ko
+    insmod /vendor/lib/modules/s5k4h7.ko
+    insmod /vendor/lib/modules/hi1339_raw.ko
+    insmod /vendor/lib/modules/tb371fc_gt9772.ko
+    insmod /vendor/lib/modules/videobuf2-dma-sg.ko
+    insmod /vendor/lib/modules/qcom-camss.ko
+    setprop vendor.tb371fc.camera.ready 1
+    # Display services have their own cpuset before early_hal starts.
+    write /dev/cpuset/top-app/cpus 0-7
+    write /dev/cpuset/foreground/cpus 0-7
+    write /dev/cpuset/background/cpus 0-3
+    write /dev/cpuset/system-background/cpus 0-3
+    write /dev/cpuset/restricted/cpus 0-3
+    write /dev/cpuset/camera-daemon/cpus 0-7
+    # drmhwc and lights write the panel backlight nodes.
+    chown system system /sys/class/backlight/panel0-backlight/brightness
+    chmod 0664 /sys/class/backlight/panel0-backlight/brightness
+    chown system system /sys/class/backlight/panel0-backlight/bl_power
+    chmod 0664 /sys/class/backlight/panel0-backlight/bl_power
+
+on early-init
+    insmod /vendor/lib/modules/fuse.ko
+    insmod /vendor/lib/modules/sdhci-msm.ko
+    insmod /vendor/lib/modules/qcom_pd_mapper.ko
+    # Both ADSP and SLPI need the split firmware on the mounted Vendor.
+    insmod /vendor/lib/modules/qcom_q6v5_pas.ko

@@ -1,0 +1,38 @@
+[
+  {
+    "Class": "Ports",
+    "FriendlyName": "通信端口 (COM1)",
+    "Status": "OK",
+    "InstanceId": "ACPI\\PNP0501\\0"
+  },
+  {
+    "Class": "AndroidUsbDeviceClass",
+    "FriendlyName": "Android Bootloader Interface",
+    "Status": "OK",
+    "InstanceId": "USB\\VID_18D1&PID_D00D\\<DEVICE-SERIAL>"
+  },
+  {
+    "Class": "USB",
+    "FriendlyName": "USB 根集线器(USB 3.0)",
+    "Status": "OK",
+    "InstanceId": "USB\\ROOT_HUB30\\4&163CF0F&0&0"
+  },
+  {
+    "Class": "USB",
+    "FriendlyName": "Intel(R) USB 3.20 可扩展主机控制器 - 1.20 (Microsoft)",
+    "Status": "OK",
+    "InstanceId": "PCI\\VEN_8086&DEV_7AE0&SUBSYS_00000000&REV_11\\3&11583659&0&A0"
+  },
+  {
+    "Class": "USB",
+    "FriendlyName": "USB Composite Device",
+    "Status": "OK",
+    "InstanceId": "USB\\VID_0416&PID_7372\\5&47B74AE&0&4"
+  },
+  {
+    "Class": "USB",
+    "FriendlyName": "USB Composite Device",
+    "Status": "OK",
+    "InstanceId": "USB\\VID_1D57&PID_FA65\\5&47B74AE&0&5"
+  }
+]

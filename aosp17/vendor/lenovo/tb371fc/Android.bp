@@ -1,0 +1,570 @@
+// SPDX-License-Identifier: Apache-2.0
+// Only the Qualcomm GPT and UFS implementation. No competing HAL service.
+package {
+    default_applicable_licenses: ["tb371fc_bootctrl_license"],
+}
+
+license {
+    name: "tb371fc_bootctrl_license",
+    license_kinds: ["SPDX-license-identifier-BSD"],
+    license_text: ["caf/NOTICE"],
+}
+
+cc_library_static {
+    name: "libtb371fc_bootctrl_qti",
+    vendor: true,
+    compile_multilib: "64",
+    srcs: [
+        "caf/1.1/libboot_control_qti/libboot_control_qti.cpp",
+        "caf/gpt-utils/gpt-utils.cpp",
+        "caf/gpt-utils/recovery-ufs-bsg.cpp",
+    ],
+    export_include_dirs: [
+        "caf/1.1/libboot_control_qti",
+        "caf/gpt-utils",
+    ],
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-D_BSG_FRAMEWORK_KERNEL_HEADERS",
+    ],
+    shared_libs: [
+        "libbase",
+        "libcutils",
+        "liblog",
+        "libz",
+    ],
+    static_libs: [
+        "android.hardware.boot@1.1",
+        "libboot_control",
+        "libbootloader_message",
+        "libfstab",
+    ],
+}
+
+// The 17 SSC exceptions and 9 QSEE/Goodix exceptions apply to the
+// pinned 4 KiB kernel only. Keep them off shared defaults.
+// Soong must continue checking each SONAME, DT_NEEDED and symbol import.
+// The QTI mapper DSOs implement private types used by SSC, not a display service.
+license {
+    name: "tb371fc_stock_license",
+    license_kinds: ["legacy_proprietary"],
+}
+
+cc_defaults {
+    name: "tb371fc_stock_blob",
+    vendor: true,
+    compile_multilib: "64",
+    stl: "none",
+    strip: {
+        none: true,
+    },
+}
+
+cc_prebuilt_library_shared {
+    name: "libdiag",
+    defaults: ["tb371fc_stock_blob"],
+    ignore_max_page_size: true,
+    licenses: ["tb371fc_stock_license"],
+    srcs: ["proprietary/lib64/libdiag.so"],
+    shared_libs: [
+        "libc++",
+        "libcutils",
+        "liblog",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "libprotobuf-cpp-lite-3.9.1",
+    defaults: ["tb371fc_stock_blob"],
+    ignore_max_page_size: true,
+    licenses: ["tb371fc_stock_license"],
+    srcs: ["proprietary/lib64/libprotobuf-cpp-lite-3.9.1.so"],
+    shared_libs: [
+        "libc++",
+        "liblog",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "libqmi_cci",
+    defaults: ["tb371fc_stock_blob"],
+    ignore_max_page_size: true,
+    licenses: ["tb371fc_stock_license"],
+    srcs: ["proprietary/lib64/libqmi_cci.so"],
+    shared_libs: [
+        "libc++",
+        "libcutils",
+        "liblog",
+        "libqmi_encdec",
+        "libutils",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "libqmi_common_so",
+    defaults: ["tb371fc_stock_blob"],
+    ignore_max_page_size: true,
+    licenses: ["tb371fc_stock_license"],
+    srcs: ["proprietary/lib64/libqmi_common_so.so"],
+    shared_libs: [
+        "libc++",
+        "libcutils",
+        "libutils",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "libqmi_encdec",
+    defaults: ["tb371fc_stock_blob"],
+    ignore_max_page_size: true,
+    licenses: ["tb371fc_stock_license"],
+    srcs: ["proprietary/lib64/libqmi_encdec.so"],
+    shared_libs: [
+        "libc++",
+        "libcutils",
+        "libutils",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "libsensorslog",
+    defaults: ["tb371fc_stock_blob"],
+    ignore_max_page_size: true,
+    licenses: ["tb371fc_stock_license"],
+    srcs: ["proprietary/lib64/libsensorslog.so"],
+    shared_libs: [
+        "libc++",
+        "liblog",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "libsns_fastRPC_util",
+    defaults: ["tb371fc_stock_blob"],
+    ignore_max_page_size: true,
+    licenses: ["tb371fc_stock_license"],
+    srcs: ["proprietary/lib64/libsns_fastRPC_util.so"],
+    shared_libs: [
+        "libc++",
+        "libcutils",
+        "liblog",
+        "libutils",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "libsns_low_lat_stream_stub",
+    defaults: ["tb371fc_stock_blob"],
+    ignore_max_page_size: true,
+    licenses: ["tb371fc_stock_license"],
+    srcs: ["proprietary/lib64/libsns_low_lat_stream_stub.so"],
+    shared_libs: [
+        "libc++",
+        "libcutils",
+        "liblog",
+        "libsns_fastRPC_util",
+        "libutils",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "libsnsapi",
+    defaults: ["tb371fc_stock_blob"],
+    ignore_max_page_size: true,
+    licenses: ["tb371fc_stock_license"],
+    srcs: ["proprietary/lib64/libsnsapi.so"],
+    shared_libs: [
+        "libc++",
+        "libcutils",
+        "libprotobuf-cpp-lite-3.9.1",
+        "libqmi_cci",
+        "libqmi_common_so",
+        "libqmi_encdec",
+        "libutils",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "libsnsdiaglog",
+    defaults: ["tb371fc_stock_blob"],
+    ignore_max_page_size: true,
+    licenses: ["tb371fc_stock_license"],
+    srcs: ["proprietary/lib64/libsnsdiaglog.so"],
+    shared_libs: [
+        "libc++",
+        "libcutils",
+        "libdiag",
+        "liblog",
+        "libprotobuf-cpp-lite-3.9.1",
+        "libsensorslog",
+        "libsnsapi",
+        "libssc",
+        "libutils",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "libssc",
+    defaults: ["tb371fc_stock_blob"],
+    ignore_max_page_size: true,
+    licenses: ["tb371fc_stock_license"],
+    srcs: ["proprietary/lib64/libssc.so"],
+    shared_libs: [
+        "libc++",
+        "libcutils",
+        "liblog",
+        "libprotobuf-cpp-lite-3.9.1",
+        "libqmi_cci",
+        "libqmi_common_so",
+        "libqmi_encdec",
+        "libsensorslog",
+        "libsnsapi",
+        "libutils",
+    ],
+}
+
+cc_prebuilt_binary {
+    name: "sensors.qti",
+    defaults: ["tb371fc_stock_blob"],
+    ignore_max_page_size: true,
+    licenses: ["tb371fc_stock_license"],
+    srcs: ["proprietary/bin/sensors.qti"],
+    shared_libs: [
+        "libc++",
+        "libcutils",
+        "libdiag",
+        "liblog",
+        "libprotobuf-cpp-lite-3.9.1",
+        "libsensorslog",
+        "libsnsapi",
+        "libssc",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "sensors.ssc",
+    defaults: ["tb371fc_stock_blob"],
+    ignore_max_page_size: true,
+    licenses: ["tb371fc_stock_license"],
+    srcs: ["proprietary/lib64/sensors.ssc.so"],
+    required: ["libsns_low_lat_stream_stub"],
+    shared_libs: [
+        "android.hardware.graphics.mapper@2.0",
+        "android.hardware.graphics.mapper@3.0",
+        "android.hardware.sensors@2.0",
+        "android.hardware.sensors@2.0-ScopedWakelock",
+        "libc++",
+        "libcutils",
+        "libhardware",
+        "libhidlbase",
+        "liblog",
+        "libprotobuf-cpp-lite-3.9.1",
+        "libsensorslog",
+        "libsns_fastRPC_util",
+        "libsnsapi",
+        "libsnsdiaglog",
+        "libssc",
+        "libutils",
+        "vendor.qti.hardware.display.mapper@1.1",
+        "vendor.qti.hardware.display.mapper@3.0",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.display.mapper@1.0",
+    defaults: ["tb371fc_stock_blob"],
+    ignore_max_page_size: true,
+    licenses: ["tb371fc_stock_license"],
+    srcs: ["proprietary/lib64/vendor.qti.hardware.display.mapper@1.0.so"],
+    shared_libs: [
+        "android.hardware.graphics.common@1.0",
+        "android.hardware.graphics.common@1.1",
+        "android.hardware.graphics.mapper@2.0",
+        "android.hardware.graphics.mapper@2.1",
+        "libc++",
+        "libcutils",
+        "libhidlbase",
+        "liblog",
+        "libutils",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.display.mapper@1.1",
+    defaults: ["tb371fc_stock_blob"],
+    ignore_max_page_size: true,
+    licenses: ["tb371fc_stock_license"],
+    srcs: ["proprietary/lib64/vendor.qti.hardware.display.mapper@1.1.so"],
+    shared_libs: [
+        "android.hardware.graphics.common@1.0",
+        "android.hardware.graphics.common@1.1",
+        "android.hardware.graphics.mapper@2.0",
+        "android.hardware.graphics.mapper@2.1",
+        "libc++",
+        "libcutils",
+        "libhidlbase",
+        "liblog",
+        "libutils",
+        "vendor.qti.hardware.display.mapper@1.0",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.display.mapper@3.0",
+    defaults: ["tb371fc_stock_blob"],
+    ignore_max_page_size: true,
+    licenses: ["tb371fc_stock_license"],
+    srcs: ["proprietary/lib64/vendor.qti.hardware.display.mapper@3.0.so"],
+    shared_libs: [
+        "android.hardware.graphics.common@1.0",
+        "android.hardware.graphics.common@1.1",
+        "android.hardware.graphics.common@1.2",
+        "android.hardware.graphics.mapper@3.0",
+        "libc++",
+        "libcutils",
+        "libhidlbase",
+        "liblog",
+        "libutils",
+        "vendor.qti.hardware.display.mapperextensions@1.0",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.display.mapperextensions@1.0",
+    defaults: ["tb371fc_stock_blob"],
+    ignore_max_page_size: true,
+    licenses: ["tb371fc_stock_license"],
+    srcs: ["proprietary/lib64/vendor.qti.hardware.display.mapperextensions@1.0.so"],
+    shared_libs: [
+        "libc++",
+        "libcutils",
+        "libhidlbase",
+        "liblog",
+        "libutils",
+    ],
+}
+
+// DSP firmware, not an arm64 shared library.
+prebuilt_rfsa {
+    name: "tb371fc.sensors.low_lat.skel",
+    vendor: true,
+    licenses: ["tb371fc_stock_license"],
+    sub_dir: "adsp",
+    src: "proprietary/lib64/rfsa/adsp/libsns_low_lat_stream_skel.so",
+    filename_from_src: true,
+}
+
+// ZUI Goodix and QSEECom inputs pinned by proprietary-files.txt.
+cc_prebuilt_binary {
+    name: "qseecomd",
+    vendor: true,
+    compile_multilib: "64",
+    licenses: ["tb371fc_stock_license"],
+    strip: {
+        none: true,
+    },
+    ignore_max_page_size: true,
+    srcs: ["proprietary/bin/qseecomd"],
+    shared_libs: [
+        "libc++",
+        "libcutils",
+        "libdrmfs",
+        "liblog",
+        "libQSEEComAPI",
+        "libutils",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "libQSEEComAPI",
+    defaults: ["tb371fc_stock_blob"],
+    licenses: ["tb371fc_stock_license"],
+    ignore_max_page_size: true,
+    srcs: ["proprietary/lib64/libQSEEComAPI.so"],
+    shared_libs: [
+        "libc++",
+        "libcutils",
+        "libion.tb371fc",
+        "liblog",
+        "libutils",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "libdrmfs",
+    defaults: ["tb371fc_stock_blob"],
+    licenses: ["tb371fc_stock_license"],
+    ignore_max_page_size: true,
+    srcs: ["proprietary/lib64/libdrmfs.so"],
+    shared_libs: [
+        "libc++",
+        "libcutils",
+        "libdiag",
+        "liblog",
+        "libQSEEComAPI",
+        "libutils",
+        "libxml2",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "librpmb",
+    defaults: ["tb371fc_stock_blob"],
+    licenses: ["tb371fc_stock_license"],
+    ignore_max_page_size: true,
+    srcs: ["proprietary/lib64/librpmb.so"],
+    shared_libs: [
+        "libc++",
+        "liblog",
+        "libQSEEComAPI",
+        "libutils",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "libssd",
+    defaults: ["tb371fc_stock_blob"],
+    licenses: ["tb371fc_stock_license"],
+    ignore_max_page_size: true,
+    srcs: ["proprietary/lib64/libssd.so"],
+    shared_libs: [
+        "libc++",
+        "libcutils",
+        "libdiag",
+        "liblog",
+        "libQSEEComAPI",
+        "libutils",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "libqisl",
+    defaults: ["tb371fc_stock_blob"],
+    licenses: ["tb371fc_stock_license"],
+    ignore_max_page_size: true,
+    srcs: ["proprietary/lib64/libqisl.so"],
+    shared_libs: [
+        "libc++",
+        "libcutils",
+        "liblog",
+        "libQSEEComAPI",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "libspl",
+    defaults: ["tb371fc_stock_blob"],
+    licenses: ["tb371fc_stock_license"],
+    ignore_max_page_size: true,
+    srcs: ["proprietary/lib64/libspl.so"],
+    shared_libs: [
+        "libc++",
+        "libcutils",
+        "liblog",
+        "libQSEEComAPI",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "libgf_ca",
+    defaults: ["tb371fc_stock_blob"],
+    licenses: ["tb371fc_stock_license"],
+    srcs: ["proprietary/lib64/libgf_ca.so"],
+    shared_libs: [
+        "libcutils",
+        "libhardware",
+        "libion.tb371fc",
+        "liblog",
+        "libQSEEComAPI",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "libgf_hal",
+    defaults: ["tb371fc_stock_blob"],
+    licenses: ["tb371fc_stock_license"],
+    srcs: ["proprietary/lib64/libgf_hal.so"],
+    shared_libs: [
+        "libbinder",
+        "libcutils",
+        "libgf_ca",
+        "liblog",
+        "libutils",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "libvendor.goodix.hardware.biometrics.fingerprint@2.1",
+    defaults: ["tb371fc_stock_blob"],
+    licenses: ["tb371fc_stock_license"],
+    ignore_max_page_size: true,
+    srcs: ["proprietary/lib64/libvendor.goodix.hardware.biometrics.fingerprint@2.1.so"],
+    shared_libs: [
+        "libbase",
+        "libc++",
+        "libcgrouprc",
+        "libcutils",
+        "libhardware",
+        "libhidlbase",
+        "libion.tb371fc",
+        "liblog",
+        "liblzma",
+        "libprocessgroup",
+        "libunwindstack",
+        "libutils",
+        "libvndksupport",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "libgoodixhwfingerprint",
+    defaults: ["tb371fc_stock_blob"],
+    licenses: ["tb371fc_stock_license"],
+    ignore_max_page_size: true,
+    srcs: ["proprietary/lib64/libgoodixhwfingerprint.so"],
+    shared_libs: [
+        "libbase",
+        "libc++",
+        "libcgrouprc",
+        "libcutils",
+        "libgf_ca",
+        "libgf_hal",
+        "libhardware",
+        "libhidlbase",
+        "libion.tb371fc",
+        "liblog",
+        "liblzma",
+        "libprocessgroup",
+        "libQSEEComAPI",
+        "libunwindstack",
+        "libutils",
+        "libvendor.goodix.hardware.biometrics.fingerprint@2.1",
+        "libvndksupport",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "fingerprint.goodix.tb371fc",
+    stem: "libfingerprint.default",
+    required: ["tb371fc.fingerprint.hwlink"],
+    defaults: ["tb371fc_stock_blob"],
+    relative_install_path: "hw",
+    licenses: ["tb371fc_stock_license"],
+    srcs: ["proprietary/lib64/hw/fingerprint.default.so"],
+    shared_libs: [
+        "libbinder",
+        "libgf_hal",
+        "libgoodixhwfingerprint",
+        "liblog",
+    ],
+}
+
+// libhardware looks up fingerprint.default.so. Install the vendor DSO
+// under its real SONAME, avoiding the AOSP sample of the same module name.
+install_symlink {
+    name: "tb371fc.fingerprint.hwlink",
+    vendor: true,
+    installed_location: "lib64/hw/fingerprint.default.so",
+    symlink_target: "libfingerprint.default.so",
+}

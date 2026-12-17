@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: Apache-2.0
+cc_binary {
+    name: "android.hardware.gatekeeper-service.tb371fc",
+    relative_install_path: "hw",
+    vendor: true,
+    init_rc: ["android.hardware.gatekeeper-service.tb371fc.rc"],
+    vintf_fragments: ["android.hardware.gatekeeper-service.tb371fc.xml"],
+    srcs: [
+        "QseeGatekeeper.cpp",
+        "service.cpp",
+    ],
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+        "liblog",
+        "android.hardware.gatekeeper-V1-ndk",
+        "android.hardware.security.keymint-V1-ndk",
+        "android.hardware.security.secureclock-V1-ndk",
+    ],
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+    ],
+}

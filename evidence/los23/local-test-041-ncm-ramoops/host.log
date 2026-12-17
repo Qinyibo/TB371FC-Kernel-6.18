@@ -1,0 +1,62 @@
+Sending 'recovery_a' (78208 KB)                    OKAY [  2.037s]
+Writing 'recovery_a'                               OKAY [  0.173s]
+Finished. Total time: 2.277s
+Opened  COM3
+Opened TB371FC-LINUX618-DIAG COM5
+TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+TB371FC_NATIVE_CPUFREQ before-transfer policy0 unavailable
+TB371FC_NATIVE_CPUFREQ before-transfer policy4 unavailable
+TB371FC_NATIVE_CPUFREQ before-transfer policy7 unavailable
+[    2.662942] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+[    2.663005] TB371FC_NATIVE_CPUFREQ before-transfer policy0 unavailable
+[    2.663044] TB371FC_NATIVE_CPUFREQ before-transfer policy4 unavailable
+[    2.663078] TB371FC_NATIVE_CPUFREQ before-transfer policy7 unavailable
+TB371FC_NATIVE_CPUFREQ before-transfer [    0.000000] Kernel command line: console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=10 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive androidboot.tb371fc_usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 nohz=off csdlock_debug=1 trace_event=ipi:ipi_raise,ipi:ipi_entry,csd:csd_queue_cpu,csd:csd_function_entry,csd:csd_function_exit trace_buf_size=32K ftrace_dump_on_oops sysctl.kernel.panic_on_rcu_stall=1
+[    2.671200] TB371FC_NATIVE_CPUFREQ before-transfer [    0.000000] Kernel command line: console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=10 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive androidboot.tb371fcTB371FC_NATIVE_CPUFREQ before-transfer [    0.246085] qcom-cpufreq-hw 18591000.cpufreq: CPUFreq HW driver failed to register
+TB371FC_NATIVE_CPUFREQ before-transfer [    2.662942] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+TB371FC_NATIVE_CPUFREQ before-transfer [    2.663005] TB371FC_NATIVE_CPUFREQ before-transfer policy0 unavailable
+TB371FC_NATIVE_CPUFREQ before-transfer [    2.663044] TB371FC_NATIVE_CPUFREQ before-transfer policy4 unavailable
+TB371FC_NATIVE_CPUFREQ before-transfer [    2.663078] TB371FC_NATIVE_CPUFREQ before-transfer policy7 unavailable
+[    2.671373] TB371FC_NATIVE_CPUFREQ before-transfer [    0.246085] qcom-cpufreq-hw 18591000.cpufreq: CPUFreq HW driver failed to register
+[    2.671490] TB371FC_NATIVE_CPUFREQ before-transfer [    2.662942] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+[    2.671618] TB371FC_NATIVE_CPUFREQ before-transfer [    2.663005] TB371FC_NATIVE_CPUFREQ before-transfer policy0 unavailable
+[    2.671740] TB371FC_NATIVE_CPUFREQ before-transfer [    2.663044] TB371FC_NATIVE_CPUFREQ before-transfer policy4 unavailable
+[    2.671866] TB371FC_NATIVE_CPUFREQ before-transfer [    2.663078] TB371FC_NATIVE_CPUFREQ before-transfer policy7 unavailable
+[    2.682981] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+[    2.684440] TB371FC_ANDROID_IMAGE_READY system 1334271980
+TB371FC_ANDROID_IMAGE_READY system 1334271980
+[    2.701490] TB371FC_ANDROID_IMAGE_ACCEPT system 1334271980
+Sending system, 1,334,271,980 bytes
+Host sent 1,334,271,980 bytes over USB NCM for system.gz
+TB371FC_ANDROID_IMAGE_ACCEPT system 1334271980
+[    5.093603] TB371FC_ANDROID_TRANSFER_FIRST bytes=1460
+TB371FC_ANDROID_TRANSFER_FIRST bytes=1460
+[  212.659590] TB371FC_ANDROID_IMAGE_OK system
+[  212.659807] TB371FC_ANDROID_IMAGE_READY vendor 388797253
+TB371FC_ANDROID_IMAGE_OK system
+TB371FC_ANDROID_IMAGE_READY vendor 388797253
+[  212.713014] TB371FC_ANDROID_IMAGE_ACCEPT vendor 388797253
+Sending vendor, 388,797,253 bytes
+Host sent 388,797,253 bytes over USB NCM for vendor.gz
+TB371FC_ANDROID_IMAGE_ACCEPT vendor 388797253
+[  212.822275] TB371FC_ANDROID_TRANSFER_FIRST bytes=14600
+TB371FC_ANDROID_TRANSFER_FIRST bytes=14600
+[  270.866654] TB371FC_ANDROID_IMAGE_OK vendor
+[  270.866857] TB371FC_ANDROID_IMAGE_READY data 9375921
+TB371FC_ANDROID_IMAGE_OK vendor
+TB371FC_ANDROID_IMAGE_READY data 9375921
+[  270.918689] TB371FC_ANDROID_IMAGE_ACCEPT data 9375921
+Sending data, 9,375,921 bytes
+Host sent 9,375,921 bytes over USB NCM for data.gz
+TB371FC_ANDROID_IMAGE_ACCEPT data 9375921
+[  271.043676] TB371FC_ANDROID_TRANSFER_FIRST bytes=1460
+TB371FC_ANDROID_TRANSFER_FIRST bytes=1460
+Opened  COM4
+[  334.277359] TB371FC_NATIVE_NCM_OFF CDC ACM re-enumerated
+[  334.277407] TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=1
+[  334.277492] TB371FC_NATIVE_WATCHDOG_KERNEL
+TB371FC_NATIVE_NCM_OFF CDC ACM re-enumerated
+TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=1
+TB371FC_NATIVE_WATCHDOG_KERNEL
+Opened  COM3

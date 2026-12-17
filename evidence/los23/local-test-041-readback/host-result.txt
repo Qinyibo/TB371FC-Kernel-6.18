@@ -1,0 +1,1 @@
+Same test-041 image reused without reflashing. All three Android images passed board-side checks and Android init started. pstore mounted but contained no previous-boot record. R108 PMIC reports Hard Reset + cold boot; power-off reason PS_HOLD. Device returned to same <DEVICE-SERIAL> spinel A-slot Fastboot; ADB absent.

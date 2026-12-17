@@ -1,0 +1,30 @@
+diff --git a/start-native.sh b/start-native.sh
+--- a/start-native.sh
++++ b/start-native.sh
+@@ -1,3 +1,10 @@
++abort_transfer()
++{
++    log "$*"
++    /bin/tb371fc-reboot
++    "$bb" reboot -f
++}
++
+ if ! "$bb" grep -qw 'tb371fc.pon-bootloader=1' /proc/cmdline ||
+     [ ! -r /sys/firmware/devicetree/base/soc@0/spmi@c440000/pmic@0/pon@800/mode-bootloader ]; then
+     stop 'missing the measured PON return path'
+@@ -38,10 +45,12 @@
+     [ "${#size}" -le 10 ] && [ "$size" -gt 0 ] && [ "$size" -le 3000000000 ] ||
+         stop "size out of range for $name"
+     printf '<6>TB371FC_ANDROID_IMAGE_ACCEPT %s %s\n' "$name" "$size" > /dev/kmsg
+-    "$bb" head -c "$size" < /dev/ttyGS0 | "$bb" gunzip -c | /bin/tb371fc-sparse "/tb371fc-images/$name.raw" ||
+-        stop "receive failed for $name"
++    if ! (set -o pipefail; /bin/tb371fc-cdc-receive "$size" < /dev/ttyGS0 2>/dev/kmsg |
++        "$bb" gunzip -c | /bin/tb371fc-sparse "/tb371fc-images/$name.raw"); then
++        abort_transfer "receive failed for $name"
++    fi
+     printf '%s  %s\n' "$digest" "/tb371fc-images/$name.raw" | "$bb" sha256sum -c - > /dev/kmsg 2>&1 ||
+-        stop "hash mismatch for $name"
++        abort_transfer "hash mismatch for $name"
+     printf '<6>TB371FC_ANDROID_IMAGE_OK %s\n' "$name" > /dev/kmsg
+ done < /tb371fc-image-list
+ "$bb" losetup -r /dev/loop0 /tb371fc-images/system.raw || stop 'system loop setup failed'

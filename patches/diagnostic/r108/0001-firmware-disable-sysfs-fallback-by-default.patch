@@ -1,0 +1,17 @@
+Subject: [PATCH] firmware: disable sysfs fallback in the R108 kexec carrier
+
+Stage-1 is a dedicated recovery carrier with its own ramdisk. Disable
+the sysfs fallback from boot so firmware helper requests cannot hold
+the usermode-helper lock during shutdown and delay the kexec handoff.
+
+diff --git a/drivers/base/firmware_loader/fallback_table.c b/drivers/base/firmware_loader/fallback_table.c
+--- a/drivers/base/firmware_loader/fallback_table.c
++++ b/drivers/base/firmware_loader/fallback_table.c
+@@ -24,6 +24,7 @@
+ 
+ struct firmware_fallback_config fw_fallback_config = {
+ 	.force_sysfs_fallback = IS_ENABLED(CONFIG_FW_LOADER_USER_HELPER_FALLBACK),
++	.ignore_sysfs_fallback = 1,
+ 	.loading_timeout = 60,
+ 	.old_timeout = 60,
+ };

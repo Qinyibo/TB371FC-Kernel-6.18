@@ -1,0 +1,88 @@
+[    2.689000] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+[    2.689388] TB371FC_NATIVE_CPUFREQ before-transfer policy0 driver=qcom-cpufreq-hw related=0 1 2 3
+[    2.689685] TB371FC_NATIVE_CPUFREQ before-transfer policy4 driver=qcom-cpufreq-hw related=4 5 6
+[    2.689957] TB371FC_NATIVE_CPUFREQ before-transfer policy7 driver=qcom-cpufreq-hw related=7
+TB371FC_NATIVE_CPUFREQ before-transfer policy0 driver=qcom-cpufreq-hw related=0 1 2 3
+TB371FC_NATIVE_CPUFREQ before-transfer policy4 driver=qcom-cpufreq-hw related=4 5 6
+TB371FC_NATIVE_CPUFREQ before-transfer policy7 driver=qcom-cpufreq-hw related=7
+TB371FC_NATIVE_NMI kernel [    0.000000] GICv3: Pseudo-NMIs enabled using forced ICC_PMR_EL1 synchronisation
+TB371FC_NATIVE_NMI kernel [    0.309643] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 (0,8000003f) counters available, using NMIs
+[    2.703318] TB371FC_NATIVE_NMI kernel [    0.000000] GICv3: Pseudo-NMIs enabled using forced ICC_PMR_EL1 synchronisation
+[    2.703950] TB371FC_NATIVE_NMI kernel [    0.309643] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 (0,8000003f) counters available, using NMIs
+[    2.704423] TB371FC_NATIVE_NMI kernel [    0.315246] NMI watchdog: Enabled. Permanently consumes one hw-PMU counter.
+TB371FC_NATIVE_NMI kernel [    0.315246] NMI watchdog: Enabled. Permanently consumes one hw-PMU counter.
+TB371FC_NATIVE_NMI before-transfer cpus=0-7 nmi_watchdog=1 watchdog_thresh=4
+[    2.706451] TB371FC_NATIVE_NMI before-transfer cpus=0-7 nmi_watchdog=1 watchdog_thresh=4
+TB371FC_NATIVE_NMI before-transfer 135:          0          0          0          0          0          0          0          0    GICv3  23 Level     arm-pmu
+[    2.708024] TB371FC_NATIVE_NMI before-transfer 135:          0          0          0          0          0          0          0          0    GICv3  23 Level     arm-pmu
+[    2.708449] TB371FC_NATIVE_NMI before-transfer IPI3:         0          0          0          0          0          0          0          0       CPU stop NMIs
+[    2.708886] TB371FC_NATIVE_NMI before-transfer IPI6:         0          0          0          0          0          0          0          0       CPU backtrace interrupts
+TB371FC_NATIVE_NMI before-transfer IPI3:         0          0          0          0          0          0          0          0       CPU stop NMIs
+TB371FC_NATIVE_NMI before-transfer IPI6:         0          0          0          0          0          0          0          0       CPU backtrace interrupts
+[    2.714265] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+[  184.398233] TB371FC_ANDROID_IMAGE_OK system
+TB371FC_ANDROID_IMAGE_OK system
+TB371FC_ANDROID_IMAGE_OK vendor
+[  235.364011] TB371FC_ANDROID_IMAGE_OK vendor
+[  251.325572] TB371FC_ANDROID_IMAGE_OK data
+TB371FC_ANDROID_IMAGE_OK data
+[  251.330346] TB371FC_NATIVE_CPUFREQ after-transfer online=0-7
+[  251.330817] TB371FC_NATIVE_CPUFREQ after-transfer policy0 driver=qcom-cpufreq-hw related=0 1 2 3
+[  251.331098] TB371FC_NATIVE_CPUFREQ after-transfer policy4 driver=qcom-cpufreq-hw related=4 5 6
+[  251.331357] TB371FC_NATIVE_CPUFREQ after-transfer policy7 driver=qcom-cpufreq-hw related=7
+TB371FC_NATIVE_CPUFREQ after-transfer online=0-7
+TB371FC_NATIVE_CPUFREQ after-transfer policy0 driver=qcom-cpufreq-hw related=0 1 2 3
+TB371FC_NATIVE_CPUFREQ after-transfer policy4 driver=qcom-cpufreq-hw related=4 5 6
+TB371FC_NATIVE_CPUFREQ after-transfer policy7 driver=qcom-cpufreq-hw related=7
+[  251.347629] TB371FC_NATIVE_NMI after-transfer cpus=0-7 nmi_watchdog=1 watchdog_thresh=4
+TB371FC_NATIVE_NMI after-transfer cpus=0-7 nmi_watchdog=1 watchdog_thresh=4
+[  251.349542] TB371FC_NATIVE_NMI after-transfer 135:         17         52         17         36          5          4          3         45    GICv3  23 Level     arm-pmu
+[  251.350185] TB371FC_NATIVE_NMI after-transfer IPI3:         0          0          0          0          0          0          0          0       CPU stop NMIs
+[  251.350865] TB371FC_NATIVE_NMI after-transfer IPI6:         0          0          0          0          0          0          0          0       CPU backtrace interrupts
+TB371FC_NATIVE_NMI after-transfer 135:         17         52         17         36          5          4          3         45    GICv3  23 Level     arm-pmu
+TB371FC_NATIVE_NMI after-transfer IPI3:         0          0          0          0          0          0          0          0       CPU stop NMIs
+TB371FC_NATIVE_NMI after-transfer IPI6:         0          0          0          0          0          0          0          0       CPU backtrace interrupts
+[  251.351713] TB371FC_NATIVE_WATCHDOG_KERNEL
+TB371FC_NATIVE_WATCHDOG_KERNEL
+[  252.430374] init: init second stage started!
+init: init second stage started!
+[  253.034035] init: SVC_EXEC service 'boringssl_self_test64_vendor' pid 335 (uid 0 gid 0+0 context default) started; waiting...
+init: SVC_EXEC service 'boringssl_self_test64_vendor' pid 335 (uid 0 gid 0+0 context default) started; waiting...
+[  253.254340] init: SVC_EXEC service 'boringssl_self_test64' pid 361 (uid 9999 gid 0+0 context default) started; waiting...
+init: SVC_EXEC service 'boringssl_self_test64' pid 361 (uid 9999 gid 0+0 context default) started; waiting...
+[  274.264114] rcu: INFO: rcu_preempt detected stalls on CPUs/tasks:
+[  274.264135] rcu: 	2-...0: (0 ticks this GP) idle=cd14/1/0x4000000000000000 softirq=382/387 fqs=1876
+[  274.264148] rcu: 	3-...0: (0 ticks this GP) idle=aeb4/1/0x4000000000000000 softirq=374/383 fqs=1876
+[  274.264171] Sending NMI from CPU 6 to CPUs 2:
+[  284.266413] Sending NMI from CPU 6 to CPUs 3:
+[  284.266425] watchdog: BUG: soft lockup - CPU#5 stuck for 9s! [rcu_preempt:15]
+[  284.266458] pc : _raw_spin_unlock_irqrestore+0x50/0x58
+[  284.266472] lr : rcu_gp_fqs_loop+0x584/0x87c
+[  294.268599] rcu: rcu_preempt kthread starved for 2498 jiffies! g-279 f0x0 RCU_GP_DOING_FQS(6) ->state=0x0 ->cpu=7
+[  294.268604] watchdog: BUG: soft lockup - CPU#7 stuck for 10s! [rcu_preempt:15]
+[  294.268619] pc : _raw_spin_unlock_irqrestore+0x50/0x58
+[  294.268623] lr : rcu_gp_fqs_loop+0x584/0x87c
+[  294.268828] Sending NMI from CPU 6 to CPUs 7:
+[  294.268837] NMI backtrace for cpu 7 skipped: idling at cpu_do_idle+0x64/0x68
+TB371FC_ANDROID_CONSOLE_BEGIN
+Permissive
+ro.build.version.sdk=36
+init.svc.vendor.keymint-default=
+init.svc.watchdogd-gsi=
+[  357.288113] rcu: INFO: rcu_preempt detected stalls on CPUs/tasks:
+[  357.288132] rcu: 	2-...0: (0 ticks this GP) idle=cd14/1/0x4000000000000000 softirq=382/387 fqs=5472
+[  357.288147] rcu: 	3-...0: (0 ticks this GP) idle=aeb4/1/0x4000000000000000 softirq=374/383 fqs=5472
+[  357.288169] Sending NMI from CPU 4 to CPUs 2:
+[  367.290650] Sending NMI from CPU 4 to CPUs 3:
+[  367.290662] watchdog: BUG: soft lockup - CPU#0 stuck for 10s! [rcu_preempt:15]
+[  367.290705] pc : _raw_spin_unlock_irqrestore+0x50/0x58
+[  367.290720] lr : rcu_gp_fqs_loop+0x584/0x87c
+[  377.293175] rcu: rcu_preempt kthread starved for 2495 jiffies! g-279 f0x0 RCU_GP_DOING_FQS(6) ->state=0x0 ->cpu=7
+[  377.293180] watchdog: BUG: soft lockup - CPU#7 stuck for 10s! [rcu_preempt:15]
+[  377.293192] pc : _raw_spin_unlock_irqrestore+0x50/0x58
+[  377.293196] lr : rcu_gp_fqs_loop+0x584/0x87c
+[  377.293401] Sending NMI from CPU 4 to CPUs 7:
+[  377.293409] NMI backtrace for cpu 7 skipped: idling at cpu_do_idle+0x64/0x68
+[  377.294431] sched: DL replenish lagged too much

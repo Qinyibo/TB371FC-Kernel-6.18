@@ -1,0 +1,11 @@
+{
+  "source": "artifacts/2026-11-27/qemu/input-v34-deferred",
+  "simulation_only_changes": {
+    "/soc@0/rsc@18200000/power-domains": "removed because QEMU does not register the PSCI CPU-cluster power domain"
+  },
+  "sha256": {
+    "board.dtb": "8bf28622141433921b3eea682f2fe063a006a8b81c0df1f831d75cecb7e9b289",
+    "Image": "bd5f07093a1f0374ff07e7273d6c265d7f626ec07ba46e3a99d918b4e7992cc8",
+    "initramfs.cpio.gz": "f4973429b168888a33528cbf9fba6ac9abe769ef4dc7ec05d978a94fb020d6ed"
+  }
+}

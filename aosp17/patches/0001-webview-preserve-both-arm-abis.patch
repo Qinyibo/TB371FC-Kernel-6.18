@@ -1,0 +1,18 @@
+From: TB371FC AOSP port
+Subject: [PATCH] webview: retain embedded JNI libraries across supported ABIs
+
+AOSP's arm64 WebView prebuilt declares multiArch and includes ARM64 and
+ARM32 JNI. The QPR2 release's default APK stripping removes the second
+ABI in this product, so PackageManager rejects the system provider.
+Keep both ABIs from the original prebuilt.
+
+--- a/Android.bp
++++ b/Android.bp
+@@ -71,6 +71,7 @@
+ webview_app_import {
+     name: "webview",
+     product_specific: true,
++    strip_unused_jni_arch: false,
+     default_dev_cert: true,
+     required: [
+         "libwebviewchromium_loader",

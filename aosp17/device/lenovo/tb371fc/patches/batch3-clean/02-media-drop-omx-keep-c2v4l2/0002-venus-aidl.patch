@@ -1,0 +1,43 @@
+diff --git a/venus/venus.mk b/venus/venus.mk
+new file mode 100644
+--- /dev/null
++++ b/venus/venus.mk
+@@ -0,0 +1,11 @@
++ENABLE_C2_V4L2 := 1
++ifeq ($(ENABLE_C2_V4L2),1)
++PRODUCT_PACKAGES += tb371fc_codec2_venus
++PRODUCT_VENDOR_PROPERTIES += \
++    media.c2.hal.selection=aidl \
++    debug.stagefright.ccodec=4 \
++    debug.stagefright.c2inputsurface=-1 \
++    debug.c2.use_dmabufheaps=1
++PRODUCT_COPY_FILES += \
++    device/lenovo/tb371fc/venus/media_codecs_c2.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_c2.xml
++endif
+diff --git a/venus/media_codecs_c2.xml b/venus/media_codecs_c2.xml
+new file mode 100644
+--- /dev/null
++++ b/venus/media_codecs_c2.xml
+@@ -0,0 +1,22 @@
++<MediaCodecs>
++  <Decoders>
++    <MediaCodec name="c2.v4l2.avc.decoder" type="video/avc">
++      <Limit name="size" min="128x128" max="3840x2160" />
++      <Limit name="alignment" value="2x2" />
++      <Limit name="block-size" value="16x16" />
++      <Limit name="bitrate" range="1-120000000" />
++      <Limit name="frame-rate" range="1-120" />
++      <Limit name="concurrent-instances" max="8" />
++      <Feature name="adaptive-playback" />
++    </MediaCodec>
++    <MediaCodec name="c2.v4l2.hevc.decoder" type="video/hevc">
++      <Limit name="size" min="128x128" max="3840x2160" />
++      <Limit name="alignment" value="2x2" />
++      <Limit name="block-size" value="16x16" />
++      <Limit name="bitrate" range="1-120000000" />
++      <Limit name="frame-rate" range="1-120" />
++      <Limit name="concurrent-instances" max="8" />
++      <Feature name="adaptive-playback" />
++    </MediaCodec>
++  </Decoders>
++</MediaCodecs>

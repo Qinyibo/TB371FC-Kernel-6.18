@@ -1,0 +1,37 @@
+Host time: 2026-12-07 13:06:29 +0800
+Device: device-01 TB371FC, same running ACK 6.18.65; workspace base eee074b.
+After the user-approved append and naturally occurring group selection in
+append-enrollment-order.txt. Exactly one standard enumeration, verified unlocked
+and idle, no new group selection; output contains only status and count.
+before:
+"count":2
+HAL deaths since last reboot: 0
+Current operation: null
+enumerate_status=0
+ca_enter operation=1015
+ca_transport rc=0
+ca_postfill
+ca_status rc=0
+hal_status rc=0
+hal_count count=0
+hal_process=unchanged
+after:
+"count":2
+HAL deaths since last reboot: 0
+Current operation: null
+wrap=0 offset=0
+probes=removed
+
+Independent read-only directory metadata comparison between the Goodix HAL and
+qseecomd process views (directory identities compared, not logged):
+selinux=Permissive
+qseecomd_uid_gid=1000:1000
+goodix_hal_uid_gid=1000:1000
+mount_namespace=same
+fpdata_directory_view=same owner_mode=1000:1000:700
+tzstorage_directory_view=same owner_mode=1000:1000:770
+goodix_work_directory_view=same owner_mode=1000:1000:770
+process_identity=unchanged
+
+These directory-level checks do not verify which file the trusted component
+requests, nor file-level authorization, persistent storage contents or decoding.

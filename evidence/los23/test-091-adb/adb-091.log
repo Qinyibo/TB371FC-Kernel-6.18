@@ -1,0 +1,33 @@
+10:01:33.243 watch start port=5038
+10:04:26.702 ADB SIGHT: TB371FC-LINUX618-DIAG	device
+10:04:26.705 SETUP BEGIN
+10:04:26.764 uptime=84.72 556.61
+10:04:26.933 whoami=0 secure=1 boot_completed=
+10:04:26.935 -- DAC before --
+10:04:26.989 700 0 0 /sys/class/backlight 700 0 0 /dev/block/bootdevice 700 0 0 /dev/block/bootdevice/by-name
+10:04:27.156 -- DAC after --
+10:04:27.211 755 0 0 /sys/class/backlight 711 0 0 /dev/block/bootdevice 711 0 0 /dev/block/bootdevice/by-name
+10:04:27.211 -- watchdog inventory --
+10:04:27.272 classes=watchdog0
+10:04:27.330 watchdog0 identity=qcom_wdt
+10:04:27.628 watchdog0 state=active timeout=30 pretimeout=1 timeleft=cat: /sys/class/watchdog/watchdog0/timeleft: No such file or directory bootstatus=0
+10:04:27.684 watchdog1 identity=cat: /sys/class/watchdog/watchdog1/identity: No such file or directory
+10:04:27.954 watchdog1 state=cat: /sys/class/watchdog/watchdog1/state: No such file or directory timeout=cat: /sys/class/watchdog/watchdog1/timeout: No such file or directory pretimeout=cat: /sys/class/watchdog/watchdog1/pretimeout: No such file or directory timeleft=cat: /sys/class/watchdog/watchdog1/timeleft: No such file or directory bootstatus=cat: /sys/class/watchdog/watchdog1/bootstatus: No such file or directory
+10:04:28.008 cmdline=console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=10 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive androidboot.tb371fc_usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 nohz=off csdlock_debug=1 trace_event=ipi:ipi_raise,ipi:ipi_entry,csd:csd_queue_cpu,csd:csd_function_entry,csd:csd_function_exit trace_buf_size=32K ftrace_dump_on_oops sysctl.kernel.panic_on_rcu_stall=1
+10:04:28.073 dmesg-wd=[   83.934009] type=1400 audit(83.927:960): avc:  denied  { open } for  comm="cat" path="/sys/devices/platform/soc@0/17c10000.watchdog/watchdog/watchdog0/state" dev="sysfs" ino=22686 scontext=u:r:shell:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1 [   84.047170] type=1400 audit(84.039:963): avc:  denied  { search } for  comm="grep" name="tb371fc-watchdog" dev="tracefs" ino=12714 scontext=u:r:shell:s0 tcontext=u:object_r:debugfs_tracing_instances:s0 tclass=dir permissive=1 [   84.047223] type=1400 audit(84.039:964): avc:  denied  { open } for  comm="grep" path="/sys/kernel/tracing/instances/tb371fc-watchdog/trace" dev="tracefs" ino=12723 scontext=u:r:shell:s0 tcontext=u:object_r:debugfs_tracing_instances:s0 tclass=file permissive=1 [   84.047272] type=1400 audit(84.039:965): avc:  denied  { getattr } for  comm="grep" path="/sys/kernel/tracing/instances/tb371fc-watchdog/trace" dev="tracefs" ino=12723 scontext=u:r:shell:s0 tcontext=u:object_r:debugfs_tracing_instances:s0 tclass=file permissive=1 [   84.145024] TB371FC_DIAG WDT up=83.72 watchdog0=active/30/? trace=on pings_ok=[watchdog0@80.744623] fail=[]
+10:04:28.075 -- adjust effective timeout (probe only, read back) --
+10:04:28.115 write timeout=40 rc: /system/bin/sh: can't create /sys/class/watchdog/watchdog0/timeout: Permission denied rc=1
+10:04:28.166 readback timeout=30
+10:04:28.202 write pretimeout=15 rc: rc=1 /system/bin/sh: can't create /sys/class/watchdog/watchdog0/pretimeout: Permission denied
+10:04:28.257 readback pretimeout=1
+10:04:28.259 SETUP END
+10:04:28.625 sample up=86.26 557.33 boot_completed= bootanim= sf=running powerctl= wd_timeleft=cat: /sys/class/watchdog/watchdog0/timeleft: No such file or directory dpu_to=0
+10:04:33.652 sample up=91.29 564.20 boot_completed= bootanim=running sf=running powerctl= wd_timeleft=cat: /sys/class/watchdog/watchdog0/timeleft: No such file or directory dpu_to=0
+10:04:38.714 sample up=96.32 578.15 boot_completed= bootanim=running sf=running powerctl= wd_timeleft=cat: /sys/class/watchdog/watchdog0/timeleft: No such file or directory dpu_to=0
+10:04:43.777 sample up=101.41 602.81 boot_completed= bootanim=running sf=running powerctl= wd_timeleft=cat: /sys/class/watchdog/watchdog0/timeleft: No such file or directory dpu_to=0
+10:04:48.777 sample up=106.43 619.58 boot_completed= bootanim=running sf=running powerctl= wd_timeleft=cat: /sys/class/watchdog/watchdog0/timeleft: No such file or directory dpu_to=0
+10:04:54.732 sample up=112.37 640.62 boot_completed= bootanim=running sf=running powerctl= wd_timeleft=cat: /sys/class/watchdog/watchdog0/timeleft: No such file or directory dpu_to=0
+10:04:59.781 sample up=117.40 655.41 boot_completed= bootanim=running sf=running powerctl= wd_timeleft=cat: /sys/class/watchdog/watchdog0/timeleft: No such file or directory dpu_to=0
+10:05:52.472 sample up=error: closed boot_completed=adb.exe: no devices/emulators found bootanim=adb.exe: no devices/emulators found sf=adb.exe: no devices/emulators found powerctl=adb.exe: no devices/emulators found wd_timeleft=adb.exe: no devices/emulators found dpu_to=adb.exe: no devices/emulators found
+10:05:53.402 DEVICE GONE
+10:05:53.404 watch end seen=True done=True

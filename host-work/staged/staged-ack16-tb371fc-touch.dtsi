@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: BSD-3-Clause
+#include "sm8250-lenovo-tb371fc-usb2-ufs.dts"
+
+&qupv3_id_2 {
+	status = "okay";
+};
+
+&gpi_dma2 {
+	status = "okay";
+};
+
+&spi14 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&qup_spi14_cs &qup_spi14_data_clk>;
+	status = "okay";
+
+	touchscreen: touchscreen@0 {
+		compatible = "novatek,NVT-ts-spi";
+		reg = <0>;
+		spi-max-frequency = <9600000>;
+		reset-gpios = <&tlmm 56 GPIO_ACTIVE_LOW>;
+		irq-gpios = <&tlmm 68 GPIO_ACTIVE_HIGH>;
+		novatek,super-resolution = <10>;
+		novatek,swrst-n8-addr = <0x1fb43e>;
+	};
+};

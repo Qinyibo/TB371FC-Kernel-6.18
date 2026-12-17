@@ -1,0 +1,4 @@
+repack-member.sh text eol=lf
+bootctrl/rebuild-bootctl-boot.sh text eol=lf
+early-ufs/*.sh text eol=lf
+early-ufs/*.py text eol=lf

@@ -1,0 +1,16 @@
+// SPDX-License-Identifier: Apache-2.0
+cc_binary {
+    name: "android.hardware.health-service.tb371fc",
+    vendor: true,
+    relative_install_path: "hw",
+    compile_multilib: "64",
+    defaults: ["libhealth_aidl_impl_user"],
+    static_libs: ["libhealth_aidl_impl"],
+    srcs: ["main.cpp"],
+    init_rc: ["android.hardware.health-service.tb371fc.rc"],
+    vintf_fragments: ["android.hardware.health-service.tb371fc.xml"],
+    overrides: [
+        "android.hardware.health-service.example",
+        "charger",
+    ],
+}

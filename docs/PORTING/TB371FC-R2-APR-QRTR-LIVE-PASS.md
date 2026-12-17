@@ -1,0 +1,7 @@
+# TB371FC R2 ADSP: QRTR and APR live result
+
+On the built-in ADSP diagnostic boot verified in 1b34a48, ADSP was running and GLINK advertised both `IPCRTR` and `apr_audio_svc`. APR bound to the latter and the expected DT OF node. After eight added ABI-checked modules (PDR message and interface, APR, PD mapper, Q6 core and AFE, Q6 DSP common and AFE clocks), ADSP remained running, but the APR bus still had no services. All four APR service nodes use audio PD `avs/audio`, path `msm/adsp/audio_pd`; do not disable that guard to force enumeration.
+
+Inspection showed `rpmsg:IPCRTR` **had no driver**. Wi-Fi already used base `qrtr` over `qrtr-mhi`; that is not the ADSP transport. The matching `qrtr-smd.ko` had 12 imported symbol CRCs checked against the active kernel; SHA-256 `1044e3a587ceac0f9f7cf766e5d25305cc8aa2dc58724ddbc81ceb530f93d441`. Immediately after its volatile insertion, IPCRTR was bound to `qcom_smd_qrtr`, and the actual APR audio services 4:3, 4:4, 4:7 and 4:8 appeared while the same ADSP and wired UDC stayed up. This is now a board-verified dependency for the digital audio module closure. Do not add Wi-Fi changes.
+
+A host-verified next candidate enables only the diagnostic soundcard and software SPDIF dummy codec. It keeps the ADSP working kernel and ramdisk, preserves deployed DTBO index 2, and includes no TFA codec nodes. Packed boot SHA-256 `a6a282c9dc3fd10d19fae17f4eff1dcefdf8b0353950a9e783426f21a384236f`. This candidate was not installed when this note was written. APR verification is not PCM registration or actual playback.

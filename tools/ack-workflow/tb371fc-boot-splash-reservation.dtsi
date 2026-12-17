@@ -1,0 +1,8 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
+/* Stock ABL scanout and display ramdump share this physical window. */
+&{/reserved-memory} {
+	boot-splash@9c000000 {
+		reg = <0x0 0x9c000000 0x0 0x02300000>;
+		no-map;
+	};
+};

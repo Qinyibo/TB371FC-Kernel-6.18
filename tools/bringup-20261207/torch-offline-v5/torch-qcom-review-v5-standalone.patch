@@ -1,0 +1,399 @@
+--- a/drivers/leds/flash/leds-qcom-flash.c
++++ b/drivers/leds/flash/leds-qcom-flash.c
+@@ -9,6 +9,7 @@
+ #include <linux/led-class-flash.h>
+ #include <linux/module.h>
+ #include <linux/platform_device.h>
++#include <linux/workqueue.h>
+ #include <linux/property.h>
+ #include <linux/regmap.h>
+ #include <media/v4l2-flash-led-class.h>
+@@ -176,8 +177,14 @@
+ 	u8			chan_en_bits;
+ 	u8			revision;
+ 	u8			torch_clamp;
++	bool			torch_fault_latched;
++	struct qcom_flash_led	*leds[4];
++	struct delayed_work	torch_timeout_work;
+ };
+ 
++#define TB371FC_TORCH_MAX_MS		(15U * 60U * 1000U)
++#define TB371FC_TORCH_SYNC_MA		50U
++
+ struct qcom_flash_led {
+ 	struct qcom_flash_data		*flash_data;
+ 	struct led_classdev_flash	flash;
+@@ -220,9 +227,15 @@
+ {
+ 	struct qcom_flash_data *flash_data = led->flash_data;
+ 	u32 therm_ma, avail_ma, thrsh[3], min_thrsh, sts;
+-	int rc = 0;
++	u32 allowed_ma = 0;
++	int rc = 0, restore_rc;
++	bool restore_failed = false;
+ 
+ 	mutex_lock(&flash_data->lock);
++	if (strobe && flash_data->torch_fault_latched) {
++		rc = -EIO;
++		goto unlock;
++	}
+ 	/*
+ 	 * Put previously allocated current into allowed budget in either of these two cases:
+ 	 * 1) LED is disabled;
+@@ -267,7 +280,7 @@
+ 
+ 	rc = regmap_field_write(flash_data->r_fields[REG_THERM_THRSH1], min_thrsh);
+ 	if (rc < 0)
+-		goto unlock;
++		goto restore;
+ 
+ 	if (flash_data->hw_type == QCOM_MVFLASH_4CH)
+ 		min_thrsh = OTST2_4CH_MIN_VAL;
+@@ -312,25 +325,35 @@
+ 	else
+ 		avail_ma = therm_ma - flash_data->total_ma;
+ 
+-	*current_ma = min_t(u32, *current_ma, avail_ma);
+-	led->current_in_use_ma = *current_ma;
+-	flash_data->total_ma += led->current_in_use_ma;
+-
+-	dev_dbg(led->flash.led_cdev.dev, "allowed flash current: %dmA, total current: %dmA\n",
+-					led->current_in_use_ma, flash_data->total_ma);
++	allowed_ma = min_t(u32, *current_ma, avail_ma);
+ 
+ restore:
+-	/* Restore to default thermal threshold settings */
+-	rc = regmap_field_write(flash_data->r_fields[REG_THERM_THRSH1], thrsh[0]);
+-	if (rc < 0)
+-		goto unlock;
+-
+-	rc = regmap_field_write(flash_data->r_fields[REG_THERM_THRSH2], thrsh[1]);
+-	if (rc < 0)
++	/* Try every restore, and never mask the first I/O error. */
++	restore_rc = regmap_field_write(flash_data->r_fields[REG_THERM_THRSH1], thrsh[0]);
++	restore_failed |= !!restore_rc;
++	if (!rc)
++		rc = restore_rc;
++	restore_rc = regmap_field_write(flash_data->r_fields[REG_THERM_THRSH2], thrsh[1]);
++	restore_failed |= !!restore_rc;
++	if (!rc)
++		rc = restore_rc;
++	if (flash_data->hw_type == QCOM_MVFLASH_3CH) {
++		restore_rc = regmap_field_write(flash_data->r_fields[REG_THERM_THRSH3], thrsh[2]);
++		restore_failed |= !!restore_rc;
++		if (!rc)
++			rc = restore_rc;
++	}
++	if (restore_failed)
++		flash_data->torch_fault_latched = true;
++	if (rc)
+ 		goto unlock;
+ 
+-	if (flash_data->hw_type == QCOM_MVFLASH_3CH)
+-		rc = regmap_field_write(flash_data->r_fields[REG_THERM_THRSH3], thrsh[2]);
++	/* Commit the new allowance only after the thermal checks and restores. */
++	*current_ma = allowed_ma;
++	led->current_in_use_ma = allowed_ma;
++	flash_data->total_ma += allowed_ma;
++	dev_dbg(led->flash.led_cdev.dev, "allowed flash current: %dmA, total current: %dmA\n",
++		allowed_ma, flash_data->total_ma);
+ 
+ unlock:
+ 	mutex_unlock(&flash_data->lock);
+@@ -581,41 +604,102 @@
+ 	return 0;
+ }
+ 
++/*
++ * A failed bus operation does not prove the write did not take effect.
++ * Attempt both independent off paths, even if the first fails.
++ */
++static int qcom_flash_check_torch_command(struct qcom_flash_led *led, bool on)
++{
++	struct qcom_flash_data *data = led->flash_data;
++	u32 channels, module, mask = 0;
++	int i, rc;
++
++	for (i = 0; i < led->chan_count; i++)
++		mask |= BIT(led->chan_id[i]);
++
++	mutex_lock(&data->lock);
++	rc = regmap_field_read(data->r_fields[REG_CHAN_EN], &channels);
++	if (rc)
++		goto out;
++
++	/* Other channels may legitimately keep the common module enabled. */
++	if (!on && (channels & mask)) {
++		rc = -EIO;
++		goto out;
++	}
++	if (!on && channels)
++		goto out;
++
++	rc = regmap_field_read(data->r_fields[REG_MODULE_EN], &module);
++	if (rc)
++		goto out;
++	if (on ? ((channels & mask) != mask || !module) : module)
++		rc = -EIO;
++out:
++	mutex_unlock(&data->lock);
++	return rc;
++}
++
++static int qcom_flash_force_torch_off(struct qcom_flash_led *led)
++{
++	struct qcom_flash_data *data = led->flash_data;
++	u32 current_ma = 0;
++	int rc, module_rc;
++
++	rc = set_flash_strobe(led, SW_STROBE, false);
++	module_rc = set_flash_module_en(led, false);
++	if (!rc && !module_rc)
++		rc = qcom_flash_check_torch_command(led, false);
++	if (rc || module_rc) {
++		mutex_lock(&data->lock);
++		data->torch_fault_latched = true;
++		mutex_unlock(&data->lock);
++		return rc ? rc : module_rc;
++	}
++	update_allowed_flash_current(led, &current_ma, false);
++	return 0;
++}
++
+ static int qcom_flash_led_brightness_set(struct led_classdev *led_cdev,
+ 					enum led_brightness brightness)
+ {
+ 	struct led_classdev_flash *fled_cdev = lcdev_to_flcdev(led_cdev);
+ 	struct qcom_flash_led *led = flcdev_to_qcom_fled(fled_cdev);
+ 	u32 current_ma = brightness * led->max_torch_current_ma / LED_FULL;
+-	bool enable = !!brightness;
+ 	int rc;
+ 
+-	rc = set_flash_strobe(led, SW_STROBE, false);
+-	if (rc)
++	rc = qcom_flash_force_torch_off(led);
++	if (rc || !brightness)
+ 		return rc;
+ 
+-	rc = set_flash_module_en(led, false);
++	rc = update_allowed_flash_current(led, &current_ma, true);
+ 	if (rc)
+ 		return rc;
+-
+-	rc = update_allowed_flash_current(led, &current_ma, enable);
+-	if (rc < 0)
+-		return rc;
++	if (!current_ma)
++		return -EBUSY;
+ 
+ 	rc = set_flash_current(led, current_ma, TORCH_MODE);
+ 	if (rc)
+-		return rc;
++		goto fail_off;
+ 
+-	/* Disable flash timeout for torch LED */
++	/* The board-specific successor must bound torch runtime. */
+ 	rc = set_flash_timeout(led, 0);
+ 	if (rc)
+-		return rc;
++		goto fail_off;
+ 
+-	rc = set_flash_module_en(led, enable);
++	rc = set_flash_module_en(led, true);
+ 	if (rc)
+-		return rc;
++		goto fail_off;
++
++	rc = set_flash_strobe(led, SW_STROBE, true);
++	if (!rc)
++		rc = qcom_flash_check_torch_command(led, true);
++	if (!rc)
++		return 0;
+ 
+-	return set_flash_strobe(led, SW_STROBE, enable);
++fail_off:
++	qcom_flash_force_torch_off(led);
++	return rc;
+ }
+ 
+ static const struct led_flash_ops qcom_flash_ops = {
+@@ -835,6 +919,111 @@
+ 	return qcom_flash_v4l2_init(dev, led, node);
+ }
+ 
++static void qcom_flash_all_torch_off(struct qcom_flash_data *flash_data)
++{
++	int i;
++
++	for (i = 0; i < flash_data->leds_count && i < ARRAY_SIZE(flash_data->leds); i++) {
++		if (flash_data->leds[i])
++			qcom_flash_force_torch_off(flash_data->leds[i]);
++	}
++}
++
++static void qcom_flash_torch_timeout_work(struct work_struct *work)
++{
++	struct qcom_flash_data *flash_data =
++		container_of(work, struct qcom_flash_data, torch_timeout_work.work);
++
++	qcom_flash_all_torch_off(flash_data);
++}
++
++static ssize_t tb371fc_torch_sync_show(struct device *dev,
++				       struct device_attribute *attr, char *buf)
++{
++	struct qcom_flash_data *data = dev_get_drvdata(dev);
++	struct qcom_flash_led *led;
++	int rc_on, rc_off;
++
++	if (!data || !data->leds_count || !data->leds[0])
++		return -ENODEV;
++	led = data->leds[0];
++
++	rc_on = qcom_flash_check_torch_command(led, true);
++	if (!rc_on)
++		return sysfs_emit(buf, "1\n");
++	rc_off = qcom_flash_check_torch_command(led, false);
++	if (!rc_off)
++		return sysfs_emit(buf, "0\n");
++	return -EIO;
++}
++
++static ssize_t tb371fc_torch_sync_store(struct device *dev,
++					struct device_attribute *attr,
++					const char *buf, size_t count)
++{
++	struct qcom_flash_data *data = dev_get_drvdata(dev);
++	struct qcom_flash_led *led;
++	bool enable;
++	int rc;
++
++	if (!data || !data->leds_count || !data->leds[0])
++		return -ENODEV;
++	led = data->leds[0];
++
++	rc = kstrtobool(buf, &enable);
++	if (rc)
++		return rc;
++
++	if (!enable) {
++		cancel_delayed_work_sync(&data->torch_timeout_work);
++		rc = qcom_flash_force_torch_off(led);
++		return rc ? rc : count;
++	}
++
++	mutex_lock(&data->lock);
++	if (data->torch_fault_latched) {
++		mutex_unlock(&data->lock);
++		return -EIO;
++	}
++	mutex_unlock(&data->lock);
++
++	rc = qcom_flash_led_brightness_set(&led->flash.led_cdev,
++		min_t(u32, LED_FULL,
++		      led->max_torch_current_ma ?
++		      DIV_ROUND_UP(TB371FC_TORCH_SYNC_MA * LED_FULL, led->max_torch_current_ma) : 1));
++	if (rc)
++		return rc;
++
++	mod_delayed_work(system_wq, &data->torch_timeout_work,
++			 msecs_to_jiffies(TB371FC_TORCH_MAX_MS));
++	return count;
++}
++
++static DEVICE_ATTR_RW(tb371fc_torch_sync);
++
++static int qcom_flash_led_suspend(struct device *dev)
++{
++	struct qcom_flash_data *flash_data = dev_get_drvdata(dev);
++
++	if (flash_data) {
++		cancel_delayed_work_sync(&flash_data->torch_timeout_work);
++		qcom_flash_all_torch_off(flash_data);
++	}
++	return 0;
++}
++
++static SIMPLE_DEV_PM_OPS(qcom_flash_led_pm_ops, qcom_flash_led_suspend, NULL);
++
++static void qcom_flash_led_shutdown(struct platform_device *pdev)
++{
++	struct qcom_flash_data *flash_data = platform_get_drvdata(pdev);
++
++	if (flash_data) {
++		cancel_delayed_work_sync(&flash_data->torch_timeout_work);
++		qcom_flash_all_torch_off(flash_data);
++	}
++}
++
+ static int qcom_flash_led_probe(struct platform_device *pdev)
+ {
+ 	struct qcom_flash_data *flash_data;
+@@ -924,6 +1113,7 @@
+ 
+ 	platform_set_drvdata(pdev, flash_data);
+ 	mutex_init(&flash_data->lock);
++	INIT_DELAYED_WORK(&flash_data->torch_timeout_work, qcom_flash_torch_timeout_work);
+ 
+ 	count = device_get_child_node_count(dev);
+ 	if (count == 0 || count > flash_data->max_channels) {
+@@ -948,13 +1138,25 @@
+ 		if (rc < 0)
+ 			goto release;
+ 
++		if (flash_data->leds_count < ARRAY_SIZE(flash_data->leds))
++			flash_data->leds[flash_data->leds_count] = led;
+ 		flash_data->leds_count++;
+ 	}
+ 
+-	return regmap_field_write(flash_data->r_fields[REG_TORCH_CLAMP], flash_data->torch_clamp);
++	rc = regmap_field_write(flash_data->r_fields[REG_TORCH_CLAMP], flash_data->torch_clamp);
++	if (rc)
++		goto release;
++	rc = device_create_file(dev, &dev_attr_tb371fc_torch_sync);
++	if (rc)
++		goto release;
++	return 0;
+ release:
+-	while (flash_data->v4l2_flash[flash_data->leds_count] && flash_data->leds_count)
+-		v4l2_flash_release(flash_data->v4l2_flash[flash_data->leds_count--]);
++	while (flash_data->leds_count) {
++		struct v4l2_flash *v4l2_flash = flash_data->v4l2_flash[--flash_data->leds_count];
++
++		if (v4l2_flash)
++			v4l2_flash_release(v4l2_flash);
++	}
+ 	return rc;
+ }
+ 
+@@ -962,8 +1164,16 @@
+ {
+ 	struct qcom_flash_data *flash_data = platform_get_drvdata(pdev);
+ 
+-	while (flash_data->v4l2_flash[flash_data->leds_count] && flash_data->leds_count)
+-		v4l2_flash_release(flash_data->v4l2_flash[flash_data->leds_count--]);
++	device_remove_file(&pdev->dev, &dev_attr_tb371fc_torch_sync);
++	cancel_delayed_work_sync(&flash_data->torch_timeout_work);
++	qcom_flash_all_torch_off(flash_data);
++
++	while (flash_data->leds_count) {
++		struct v4l2_flash *v4l2_flash = flash_data->v4l2_flash[--flash_data->leds_count];
++
++		if (v4l2_flash)
++			v4l2_flash_release(v4l2_flash);
++	}
+ 
+ 	mutex_destroy(&flash_data->lock);
+ }
+@@ -978,9 +1188,11 @@
+ 	.driver = {
+ 		.name = "leds-qcom-flash",
+ 		.of_match_table = qcom_flash_led_match_table,
++		.pm = &qcom_flash_led_pm_ops,
+ 	},
+ 	.probe = qcom_flash_led_probe,
+ 	.remove = qcom_flash_led_remove,
++	.shutdown = qcom_flash_led_shutdown,
+ };
+ 
+ module_platform_driver(qcom_flash_led_driver);

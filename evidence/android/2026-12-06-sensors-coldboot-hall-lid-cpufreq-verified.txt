@@ -1,0 +1,70 @@
+# TB371FC 实机冷启动零干预验收证据：41 项传感器自愈 + 霍尔合盖息屏 + cpufreq/cpuidle 解锁 + 崩溃清理
+# Date (CST): 2026-12-06 16:15–17:05
+# Device: device-01 (Lenovo TB371FC / SM8250, product: spinel, current-slot: a, unlocked: yes)
+# Kernel: 6.18.65-tb371fc-android16-firststage+ (CONFIG_INPUT_UINPUT=y)
+# Images (not committed to git):
+#   boot_a.img     SHA-256: 2755be53e8427a7ea2939f31a420713d3e208af75a65e6439470e92f32cc40bd
+#   dtbo_a.img     SHA-256: 45fc5e3255adb44d9c3979bb6af9b87508da1508a9230585c38c976be45274c8
+#   vendor-ufs.raw SHA-256: e50890f484dfa751b832cafd6f838f41e35d7b84fc50aa858133b0fbd960eb31
+#   super.img      SHA-256: 7a5d8252c102e527aed20a4422aa7b9f4d2197811fc86d858a9b39036c5f904d
+#   tb371fc-hall-lid (ARM64 Bionic PIE) SHA-256: 2c050a58977b3c9bd684e42486a2dcfd527b272df7d3eb79cf82798c6a9e6f31
+
+=== 1. FASTBOOT FLASH & COLD REBOOT ===
+product: spinel
+current-slot: a
+unlocked: yes
+Sending 'boot_a' (65080 KB)                        OKAY [  0.160s]
+Writing 'boot_a'                                   OKAY [  0.118s]
+Sending sparse 'super' 1/5..5/5                    OKAY [ 44.222s]
+Rebooting                                          OKAY [  3.551s]
+boot_completed=1 at iter=30
+reached uptime=98s
+
+=== 2. KERNEL / UINPUT / FIRMWARE PATH ===
+uname -r: 6.18.65-tb371fc-android16-firststage+
+/proc/config.gz: CONFIG_INPUT_UINPUT=y
+/dev/uinput: crw-rw-rw- 1 uhid uhid 10, 223 /dev/uinput
+/sys/module/firmware_class/parameters/path: /vendor/firmware
+
+=== 3. COLD BOOT ZERO-TOUCH 41 SENSORS ===
+Total 41 h/w sensors, 41 running 0 disabled clients:
+0x0000000b) bmi3x0 Accelerometer Non-wakeup | BOSCH           | ver: 65536 | type: android.sensor.accelerometer(1) | perm: n/a | flags: 0x00000980
+0x00000033) tcs3408 Ambient Light Sensor Non-wakeup | ams AG          | ver: 256 | type: android.sensor.light(5) | perm: n/a | flags: 0x00000002
+0x000003fd) bu52053nvx Hall Effect Sensor Non-wakeup | ROHM            | ver: 393224 | type: qti.sensor.hall_effect(33171002) | perm: n/a | flags: 0x00000002
+0x000003fe) bu52053nvx Hall Effect Sensor Wakeup | ROHM            | ver: 393224 | type: qti.sensor.hall_effect(33171002) | perm: n/a | flags: 0x00000003
+bu52053nvx Hall Effect Sensor Wakeup: last 1 events
+bmi3x0 Accelerometer Non-wakeup: last 50 events
+bmi3x0 Accelerometer Non-wakeup (handle=0x0000000b, connections=1)
+bu52053nvx Hall Effect Sensor Wakeup (handle=0x000003fe, connections=1)
+
+=== 4. HALL LID SWITCH (ROHM bu52053nvx ACTIVE-LOW -> /dev/uinput SW_LID) ===
+add device 1: /dev/input/event8
+  name:     "TB371FC Hall Lid Switch"
+  events:
+    SW  (0005): SW_LID
+InputReader:
+  10: TB371FC Hall Lid Switch (Classes: SWITCH, Enabled: true)
+Polarity verification:
+  - Open cover  -> raw=1.00 -> TB371FC_HALL_INVERT=1 -> SW_LID=0 -> mLidState=LID_OPEN,  mWakefulness=Awake
+  - Close cover -> raw=0.00 -> TB371FC_HALL_INVERT=1 -> SW_LID=1 -> mLidState=LID_CLOSED, mLastSleepReason=lid_switch (Asleep)
+  - User physical cover close/open test: PASS (instant sleep on close, instant wake on open)
+
+=== 5. CPUFREQ + CPUIDLE UNLOCK VERIFICATION ===
+policy0: drv=qcom-cpufreq-hw gov=schedutil min=300000 max=1804800 (idle cur=691200, load cur=1804800)
+policy4: drv=qcom-cpufreq-hw gov=schedutil min=710400 max=2419200 (idle cur=1670400, load cur=2419200)
+policy7: drv=qcom-cpufreq-hw gov=schedutil min=844800 max=2841600 (idle cur=844800, load cur=2841600)
+cpuidle driver: psci_idle
+  state0: WFI           usage=67091 -> 72531 (+5440 during 10s screen-off)
+  state1: cpu-sleep-0-0 usage=10060 -> 10913 (+853, time 9.75s -> 13.33s during 10s screen-off)
+Screen-off 10s USB check: mWakefulness=Dozing, udc/state=configured (no disconnect)
+
+=== 6. BASELINE NON-REGRESSION & CRASH CLEANUP ===
+[   46.451507] TB371FC_QS_CARD: registered TB371FCFirstTFA codecs=4 qs_group=1 android_media=1
+[   59.470473] TB371FC_GROUP: all four unmuted
+Service android.hardware.media.c2.IComponentStore/v4l2: found
+bluetooth_manager: enabled: true, state: ON
+Removed crashing/spamming vendor init/vintf entries:
+  qvrd_vndr.rc, sxrd.rc, ims_rtp_daemon.rc, android.hardware.drm@1.1-service.wfdhdcp.rc,
+  vendor.qti.qspmhal@1.0-service.rc, vendor.qti.hardware.dsp@1.0-service.rc,
+  android.hardware.biometrics.fingerprint@2.1-service.{rc,xml}
+Post-boot runtime crash logcat: 0 recurring crashes

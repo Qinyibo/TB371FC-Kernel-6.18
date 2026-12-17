@@ -1,0 +1,228 @@
+diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
+index 3c4fdb6a4a8817665f2f6b76a1e8a648e76e7ca0..fdbce674ac34e796a3f1556eacab5d578c6d3a52 100644
+--- a/arch/arm64/boot/dts/qcom/Makefile
++++ b/arch/arm64/boot/dts/qcom/Makefile
+@@ -281,6 +281,11 @@ dtb-$(CONFIG_ARCH_QCOM)	+= sm8150-sony-xperia-kumano-bahamut.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8150-sony-xperia-kumano-griffin.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-hdk.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-lenovo-tb371fc.dtb
++dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-lenovo-tb371fc-usb2.dtb
++dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-lenovo-tb371fc-usb2-display-tianma.dtb
++dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-lenovo-tb371fc-usb2-display-tianma-touch.dtb
++dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-lenovo-tb371fc-usb2-display-boe.dtb
++dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-lenovo-tb371fc-usb2-display-boe-touch.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-lenovo-tb371fc-display-tianma.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-lenovo-tb371fc-display-boe.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-mtp.dtb
+diff --git a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-display-boe.dts b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-display-boe.dts
+index 87f2797595923aa322c1e0904e0c748ef27642c2..88c28a9cd9fc960d0158e0441276b23eaba76fb5 100644
+--- a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-display-boe.dts
++++ b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-display-boe.dts
+@@ -1,4 +1,6 @@
+ // SPDX-License-Identifier: BSD-3-Clause
++#include "sm8250-lenovo-tb371fc.dts"
++#include "sm8250-lenovo-tb371fc-s5a.dtsi"
+ #include "sm8250-lenovo-tb371fc-native-display.dtsi"
+ 
+ &display_backlight {
+diff --git a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-display-tianma.dts b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-display-tianma.dts
+index c193dcbaa395b420af701a1fe88f7708b6277c7e..56025c844cba2c66b7e6c907d2ae08a4cdfdc08b 100644
+--- a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-display-tianma.dts
++++ b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-display-tianma.dts
+@@ -1,4 +1,6 @@
+ // SPDX-License-Identifier: BSD-3-Clause
++#include "sm8250-lenovo-tb371fc.dts"
++#include "sm8250-lenovo-tb371fc-s5a.dtsi"
+ #include "sm8250-lenovo-tb371fc-native-display.dtsi"
+ 
+ &display_backlight {
+diff --git a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-native-display.dtsi b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-native-display.dtsi
+index 939dacab8867cf6948fcc8ccded8386ea077f959..fc10246a417d6097f35bfb13c6cc0b05cb516237 100644
+--- a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-native-display.dtsi
++++ b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-native-display.dtsi
+@@ -1,17 +1,7 @@
+ // SPDX-License-Identifier: BSD-3-Clause
+-#include "sm8250-lenovo-tb371fc.dts"
+ 
+ &apps_rsc {
+ 	regulators-0 {
+-		vdd-l7-l12-l14-l15-supply = <&display_s5a>;
+-		vdd-s5-supply = <&vph_pwr>;
+-
+-		display_s5a: smps5 {
+-			regulator-name = "vreg_s5a";
+-			regulator-min-microvolt = <1824000>;
+-			regulator-max-microvolt = <2040000>;
+-			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
+-		};
+ 
+ 		display_l14a: ldo14 {
+ 			regulator-name = "vreg_l14a";
+diff --git a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-s5a.dtsi b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-s5a.dtsi
+new file mode 100644
+index 0000000000000000000000000000000000000000..5c931f19cb79b18bdfb7b18cecd00fc9589b9c9e
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-s5a.dtsi
+@@ -0,0 +1,15 @@
++// SPDX-License-Identifier: BSD-3-Clause
++
++&apps_rsc {
++	regulators-0 {
++		vdd-l7-l12-l14-l15-supply = <&vreg_s5a>;
++		vdd-s5-supply = <&vph_pwr>;
++
++		vreg_s5a: smps5 {
++			regulator-name = "vreg_s5a";
++			regulator-min-microvolt = <1824000>;
++			regulator-max-microvolt = <2040000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++	};
++};
+diff --git a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-touch.dtsi b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-touch.dtsi
+new file mode 100644
+index 0000000000000000000000000000000000000000..cc6de4173fb15942104ce074577ab0f34463c8ab
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-touch.dtsi
+@@ -0,0 +1,25 @@
++// SPDX-License-Identifier: BSD-3-Clause
++
++&qupv3_id_2 {
++	status = "okay";
++};
++
++&gpi_dma2 {
++	status = "okay";
++};
++
++&spi14 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&qup_spi14_cs &qup_spi14_data_clk>;
++	status = "okay";
++
++	touchscreen: touchscreen@0 {
++		compatible = "novatek,NVT-ts-spi";
++		reg = <0>;
++		spi-max-frequency = <9600000>;
++		reset-gpios = <&tlmm 56 GPIO_ACTIVE_LOW>;
++		irq-gpios = <&tlmm 68 GPIO_ACTIVE_HIGH>;
++		novatek,super-resolution = <10>;
++		novatek,swrst-n8-addr = <0x1fb43e>;
++	};
++};
+diff --git a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-usb2-display-boe-touch.dts b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-usb2-display-boe-touch.dts
+new file mode 100644
+index 0000000000000000000000000000000000000000..005c9adf2aa65c786b03dfcf5eb50c8592a1f0f1
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-usb2-display-boe-touch.dts
+@@ -0,0 +1,7 @@
++// SPDX-License-Identifier: BSD-3-Clause
++#include "sm8250-lenovo-tb371fc-usb2-display-boe.dts"
++#include "sm8250-lenovo-tb371fc-touch.dtsi"
++
++&touchscreen {
++	firmware-name = "novatek_ts_fw_boe_6.bin";
++};
+diff --git a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-usb2-display-boe.dts b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-usb2-display-boe.dts
+new file mode 100644
+index 0000000000000000000000000000000000000000..2a17d44f3e778960078cf741a6165352d0a1af30
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-usb2-display-boe.dts
+@@ -0,0 +1,11 @@
++// SPDX-License-Identifier: BSD-3-Clause
++#include "sm8250-lenovo-tb371fc-usb2.dts"
++#include "sm8250-lenovo-tb371fc-native-display.dtsi"
++
++&display_backlight {
++	lenovo,backlight-config = <0xda>;
++};
++
++&display_panel {
++	compatible = "lenovo,tb371fc-boe-nt36532", "novatek,nt36523";
++};
+diff --git a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-usb2-display-tianma-touch.dts b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-usb2-display-tianma-touch.dts
+new file mode 100644
+index 0000000000000000000000000000000000000000..40f22992a25b6c31e753cc9a5c5d3bd3b9c242f1
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-usb2-display-tianma-touch.dts
+@@ -0,0 +1,7 @@
++// SPDX-License-Identifier: BSD-3-Clause
++#include "sm8250-lenovo-tb371fc-usb2-display-tianma.dts"
++#include "sm8250-lenovo-tb371fc-touch.dtsi"
++
++&touchscreen {
++	firmware-name = "novatek_ts_tm_fw_6.bin";
++};
+diff --git a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-usb2-display-tianma.dts b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-usb2-display-tianma.dts
+new file mode 100644
+index 0000000000000000000000000000000000000000..69c97cc2a8117b7ddfdf9e32086774b4fd4578f3
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-usb2-display-tianma.dts
+@@ -0,0 +1,11 @@
++// SPDX-License-Identifier: BSD-3-Clause
++#include "sm8250-lenovo-tb371fc-usb2.dts"
++#include "sm8250-lenovo-tb371fc-native-display.dtsi"
++
++&display_backlight {
++	lenovo,backlight-config = <0xdb>;
++};
++
++&display_panel {
++	compatible = "lenovo,tb371fc-tianma-nt36532", "novatek,nt36523";
++};
+diff --git a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-usb2.dts b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-usb2.dts
+new file mode 100644
+index 0000000000000000000000000000000000000000..457a2b04ec33603687e7ce234b434c8d3bfd6991
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-usb2.dts
+@@ -0,0 +1,50 @@
++// SPDX-License-Identifier: BSD-3-Clause
++#include "sm8250-lenovo-tb371fc.dts"
++#include "sm8250-lenovo-tb371fc-s5a.dtsi"
++
++&apps_rsc {
++	regulators-0 {
++		vdd-l2-l10-supply = <&vreg_bob>;
++
++		vreg_l2a: ldo2 {
++			regulator-name = "vreg_l2a";
++			regulator-min-microvolt = <3072000>;
++			regulator-max-microvolt = <3072000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l12a: ldo12 {
++			regulator-name = "vreg_l12a";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++	};
++};
++
++&usb_1 {
++	qcom,select-utmi-as-pipe-clk;
++	status = "okay";
++};
++
++&usb_1_dwc3 {
++	dr_mode = "peripheral";
++	maximum-speed = "high-speed";
++	phys = <&usb_1_hsphy>;
++	phy-names = "usb2-phy";
++};
++
++&usb_1_dwc3_ss_out {
++	/delete-property/ remote-endpoint;
++};
++
++&usb_1_hsphy {
++	vdda-pll-supply = <&vreg_l5a>;
++	vdda18-supply = <&vreg_l12a>;
++	vdda33-supply = <&vreg_l2a>;
++	status = "okay";
++};
++
++&usb_1_qmpphy_usb_ss_in {
++	/delete-property/ remote-endpoint;
++};

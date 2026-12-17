@@ -1,0 +1,10 @@
+# R2 Android playback → real Q6 PCM (diagnostic pass)
+
+The active vendor HIDL service was 32-bit. Its /vendor/lib/hw/audio.primary.kona.so was a bind mount of audio.primary.default.so, 9,248 bytes, and both read back SHA256 2a561fee586392372a2f3fde272cd3f4319d65e897acbd2748751b1b36807d1a. The larger 64-bit Kona HAL is not used by this process. This explains user-space playback counters without a kernel PCM owner; alias mismatch alone was not enough.
+
+* A/B: with the corrected PRIMARY_TDM_RX_0 route enabled on the isolated dummy card, tinyplay drove the four-channel Q6 PCM (hardware pointer 21600 at 0.45 s). The original stub did not open it, even after a full vendor-audio service restart.
+* Built the 32-bit AOSP legacy ABI diagnostic bridge, artifact SHA256 7f181ee783f2e2b535dfe6b62d5eafc9116c4b0feb6959af67ca82ffa5435592, and temporarily overlaid only the test HAL. It is restricted to the TB371FCQ6ZeroPr dummy card. It never copies input audio samples to the PCM, and contains no physical codec controls.
+* Without touching the playback page: in the vendor audio process /dev/snd/pcmC0D0p opened and the ALSA state was RUNNING. hw_ptr samples 76,320 → 142,560 → 210,240 → 276,480; stable reported delay 5,760 frames. This is an actual Android → HIDL → PCM → ADSP pass with all-zero data, not proof of audible output.
+* Teardown: ordinary unmount returned EBUSY. Detached only the temporary overlaid file and verified the original stub hash before attempting to restart the service. The tablet underwent an unexpected system reboot around this latter attempt (different boot ID on next ADB connection). No bootloader/reboot command or partition writes in this test. ADB and original HAL SHA were independently confirmed after boot. Exact trigger is not confirmed. Do not repeat live HAL/service teardown while a Q6 stream is open; implement graceful stop/close and capture independent CDC and reset logs first.
+
+Remaining: measured stock calibration selection for this exact board, four-codec protected playback, and per-speaker acoustic acceptance. The bridge here is an intentionally silent lab adapter, not a production HAL.

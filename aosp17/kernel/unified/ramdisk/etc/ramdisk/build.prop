@@ -1,0 +1,10 @@
+# This ACK uses memfd. API 33 predates automatic selection.
+sys.use_memfd=true
+
+# TB371FC 8 GiB ART profile. Zygote reads these when creating the VM.
+dalvik.vm.heapstartsize=8m
+dalvik.vm.heapgrowthlimit=384m
+dalvik.vm.heapsize=768m
+dalvik.vm.heaptargetutilization=0.75
+dalvik.vm.heapminfree=2m
+dalvik.vm.heapmaxfree=16m

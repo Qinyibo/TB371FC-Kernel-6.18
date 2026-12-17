@@ -1,0 +1,30 @@
+{'product': 'spinel', 'serialno': '<DEVICE-SERIAL>', 'current-slot': 'a', 'is-userspace': 'no', 'unlocked': 'yes', 'recovery_a_size': 104857600}
+Rebooting into recovery                            OKAY [  0.013s]
+Finished. Total time: 0.013s
+
+CDC COM3 USB VID:PID=1D6B:0104 SER= LOCATION=1-1
+R108 accepted host trigger for Linux 6.18
+CDC COM4 USB VID:PID=1D6B:0104 SER= LOCATION=1-1
+CDC > shell iomem
+CDC > read-head boot_a
+CDC > read-head boot_a
+Baseline PASS, 8 cores, 6 LUNs, watchdog and boot_a head 8a63217d92ba20cc94649e8ab1ef4d13e2f44185a7f8fdbc977e4e3aad53f7db
+Loading tb371fc-ktz8866.ko 334776 bytes, 6.18.64-tb371fc-diag-m2-dirty, SHA-256 9d9bdcdfdad8683741518b0c6f8075596556ddb078a6a3c103e4cd57d891e9a5
+CDC > shell lsmod
+CDC > shell dmesg
+CDC > shell display
+Loading panel-novatek-nt36523.ko 806056 bytes, 6.18.64-tb371fc-diag-m2-dirty, SHA-256 049449b51bac8f68bdf5e26b7ae05e2cb26fdd22ba1a5c42d461d92727482653
+CDC > shell lsmod
+CDC > shell dmesg
+CDC > shell display
+CDC > display pattern
+TB371FC ERROR display command
+TB371FC REPLY END
+
+CDC > shell display
+CDC > display brightness low
+CDC > display brightness high
+CDC > display brightness restore
+CDC > shell dmesg
+{'product': 'spinel', 'serialno': '<DEVICE-SERIAL>', 'current-slot': 'a', 'is-userspace': 'no', 'unlocked': 'yes', 'recovery_a_size': 104857600}
+Verified Linux 6.18 CDC command return to Fastboot

@@ -1,0 +1,28 @@
+# Upstream repo: https://github.com/linux-msm/hexagonrpc
+# Base commit: 3702396f3ef64a9e56af3aabc4d926f7007dd7ea
+diff --git a/hexagonrpcd/rpcd_builder.c b/hexagonrpcd/rpcd_builder.c
+index 2488c68..4116f83 100644
+--- a/hexagonrpcd/rpcd_builder.c
++++ b/hexagonrpcd/rpcd_builder.c
+@@ -162,9 +162,7 @@ struct hexagonfs_dirent *construct_root_dir(const char *prefix, const char *dsp)
+ 	 */
+ 	persist_dir = hfs_mkdir("persist", 1,
+ 				hfs_mkdir("sensors", 1,
+-					hfs_mkdir("registry", 1,
+-						hfs_map("registry", sns_reg)
+-					)
++					hfs_map("registry", sns_reg)
+ 				)
+ 		      );
+ 
+@@ -173,9 +171,7 @@ struct hexagonfs_dirent *construct_root_dir(const char *prefix, const char *dsp)
+ 	 */
+ 	sns_dir = hfs_mkdir("sns", 1,
+ 			hfs_mkdir("sensors", 1,
+-				hfs_mkdir("registry", 1,
+-					hfs_map("registry", sns_reg)
+-				)
++				hfs_map("registry", sns_reg)
+ 			)
+ 		  );
+ 

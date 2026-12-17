@@ -1,0 +1,10 @@
+strace: Process 643 attached
+openat(AT_FDCWD, "/sys/class/leds/red/trigger", O_RDWR) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/sys/class/leds/green/trigger", O_RDWR) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/sys/class/leds/blue/trigger", O_RDWR) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/sys/class/backlight/panel0-backlight/brightness", O_RDWR) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/sys/class/leds/red/trigger", O_RDWR) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/sys/class/leds/green/trigger", O_RDWR) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/sys/class/leds/blue/trigger", O_RDWR) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/sys/class/backlight/panel0-backlight/brightness", O_RDWR) = -1 ENOENT (No such file or directory)
+strace: Process 643 detached

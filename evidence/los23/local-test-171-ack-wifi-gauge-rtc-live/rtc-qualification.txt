@@ -1,0 +1,53 @@
+test=171
+recovery_sha256=5ff9916d6258235e912671483725f86859fed976ccaedcd1b2b789541b7cac96
+board=<DEVICE-SERIAL> product=spinel slot=a unlocked=yes is-userspace=no
+original_recovery_sha256=2fb51812b4625573a6ee654b093731a56720fde5a68fa9552acda6a8bd464fd7
+
+R1 raw logs D:/capture/test-171-ack-wifi-gauge-rtc-live and -aux
+2026-12-03T08:39:48+08:00 verified 171 written only to recovery_a, reboot recovery accepted
+2026-12-03T08:40:26+08:00 R108 trigger sent after both readiness markers
+2026-12-03T08:40:47.079+08:00 PID 0105 enumerated with ACM and NCM interfaces
+171 R1: COM5 attached by discovery but no console_opened or stage-2 bytes; Windows NCM interface Disconnected
+171 R1: no vendor NBD session, no authenticated ADB, no RTC test
+2026-12-03T08:42:17.766+08:00 COM5 console_open_failed, Windows reported device did not function
+2026-12-03T08:42:18.094+08:00 PID 0105 absent
+2026-12-03T08:42:22.032+08:00 same Fastboot serial enumerated, product spinel later read back, 3768 mV
+console-cdc.txt sha256=50335a27ad252879c8511f458869c42571c3ba458dca0e03e18650a0cf6adabd
+events.jsonl sha256=f007e432b5c365a40e2259bf97d10c03e57f85dfed5cf96cbd4f03d634f02c89
+usb-timeline.jsonl sha256=fd958df2b54f47a780392a25e4ca28486c6ed31c264b556832b677978396dc99
+
+R2 raw logs D:/capture/test-171-ack-wifi-gauge-rtc-live-r2 and -aux
+R2 rebooted the verified 171 in recovery_a; no additional flash
+2026-12-03T08:44:22.111+08:00 COM5 opened
+[76.053695] NCM interface usb0 ready in dedicated network namespace
+[82.066839] NBD read-only sample OK nbd1 bytes=537075712
+vendor: closed after 537075712 bytes
+[107.982534] /tb371fc-images/vendor.raw: OK
+[110.248000] TB371FC_NATIVE_NCM_OFF CDC ACM re-enumerated
+[123.969950] MM8013 fuel-gauge module inserted
+[123.972662] rtc-pm8xxx c440000.spmi:pmic@0:rtc@6000: registered as rtc0
+[123.972720] rtc-pm8xxx c440000.spmi:pmic@0:rtc@6000: setting system clock to 1970-02-02T14:07:16 UTC (2815636)
+[123.973118] PM8150 RTC module loaded before Android handoff
+142.42 authenticated ADB boot_id=47eb9afc-9ba6-4a39-9101-13734e87845f
+157.99 rtc0 path=/sys/firmware/devicetree/base/soc@0/spmi@c440000/pmic@0/rtc@6000 hctosys=1 wakeup=enabled
+157.99 pm8xxx_rtc_alarm Linux IRQ 217 pmic_arb, all online CPU counts zero
+238.72 sys.boot_completed=1, Android battery and Wi-Fi vendor from 170 preserved
+238.72 Android wall clock Fri Jan 9 07:56:15 UTC 2026
+256.79 same boot after unsuccessful awake alarm test
+260.96 mWakefulness=Awake, all IRQ 217 counts still zero
+second awake probe scheduled_rtc_epoch=2815816 from rtc_now=2815806, alarm_IRQ=yes, IRQ 217 zero
+second awake probe last rtc_now=2815810 alarm=2815816 alarm_IRQ=yes
+[298.424775] nvt_panel_disabling: suspending touch before display disable
+Android log PowerManagerService: Going to sleep due to timeout (uid 1000, screenOffTimeout=60000)
+2026-12-03T08:49:19+08:00 USB and ADB serial disappear before deadline sample, no explicit suspend request
+[298.950190] PM: suspend entry (s2idle), recovered from the kernel ring after reconnect
+[837.836719] PM: pm_system_irq_wakeup: 181 triggered PCIe PME
+[838.839778] NVT-ts-spi spi14.0: error -EPERM: touch firmware did not resume
+[838.861685] PM: suspend exit
+2026-12-03T08:58:19.767+08:00 authenticated ADB recovered
+841.69 same boot_id=47eb9afc-9ba6-4a39-9101-13734e87845f, sys.boot_completed=1
+2026-12-03T08:58:22.892+08:00 ADB lost again
+2026-12-03T09:00:57.470+08:00 capture finished usb_present=false adb_online=false; no Fastboot observed
+R2 console-cdc.txt sha256=478548e351df5e7af5492c01c0f9e8bef2d2154cba9a13dab40fed1c2211e21a
+R2 kernel-kmsg.txt sha256=9d89f18015f90975b3301daf217c7b34b9f0241c11f325464cd34ac5306e9424
+R2 events.jsonl sha256=7beca312b7587c28d15016e61315e8dcffb18b170bb27a17fcb49b2c19e7587f

@@ -1,0 +1,5 @@
+# TB371FC: Android's ashmem-to-memfd compatibility with the ACK 6.18 kernel.
+# Only private close-on-exec sealable memfds, data sizing, and sealing ops.
+memfd_create: arg1 == 3
+ftruncate: 1
+fcntl: arg1 == 1033 && arg2 == 6 || arg1 == 1033 && arg2 == 16 || arg1 == 1034

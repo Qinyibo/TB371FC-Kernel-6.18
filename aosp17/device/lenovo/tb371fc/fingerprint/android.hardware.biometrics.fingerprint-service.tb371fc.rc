@@ -1,0 +1,19 @@
+on post-fs-data
+    mkdir /data/vendor/tzstorage 0770 system system
+    mkdir /data/vendor/goodix 0770 system system
+    restorecon_recursive /data/vendor/goodix
+
+service vendor.qseecomd /vendor/bin/qseecomd
+    class core
+    user root
+    group root
+
+service vendor.fingerprint-tb371fc /vendor/bin/hw/android.hardware.biometrics.fingerprint-service.tb371fc
+    interface aidl android.hardware.biometrics.fingerprint.IFingerprint/default
+    class late_start
+    user system
+    group system input uhid
+    disabled
+
+on property:vendor.sys.listeners.registered=true
+    start vendor.fingerprint-tb371fc

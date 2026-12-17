@@ -1,0 +1,35 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+    fragment@0 {
+        target-path = "/soc@0/remoteproc@17300000/glink-edge/apr/service@4/dais";
+        __overlay__ {
+            #address-cells = <1>;
+            #size-cells = <0>;
+
+            /* VA_CODEC_DMA_TX_0 and WCD938x TX_CODEC_DMA_TX_3. */
+            dai@6e {
+                reg = <110>;
+            };
+
+            dai@78 {
+                reg = <120>;
+            };
+        };
+    };
+
+    fragment@1 {
+        target-path = "/soc@0/remoteproc@17300000/glink-edge/apr/service@7/dais";
+        __overlay__ {
+            #address-cells = <1>;
+            #size-cells = <0>;
+
+            /* MultiMedia2 capture. */
+            dai@1 {
+                reg = <1>;
+                direction = <1>;
+            };
+        };
+    };
+};

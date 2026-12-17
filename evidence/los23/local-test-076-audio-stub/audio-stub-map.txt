@@ -1,0 +1,16 @@
+153.77 887.55
+ro.hardware=tb371fc
+ro.hardware.audio.primary=
+ro.board.platform=kona
+init.svc_debug_pid.vendor.audio-hal=3417
+sys.use_memfd=true
+1793:16541640
+1793:16541640
+2a561fee586392372a2f3fde272cd3f4319d65e897acbd2748751b1b36807d1a  /vendor/lib/hw/audio.primary.kona.so
+hal_pid=3417
+f32df000-f32e0000 r--p 00000000 07:01 16541640                           /vendor/lib/hw/audio.primary.kona.so
+f32e0000-f32e2000 r-xp 00000000 07:01 16541640                           /vendor/lib/hw/audio.primary.kona.so
+f32e2000-f32e3000 r--p 00001000 07:01 16541640                           /vendor/lib/hw/audio.primary.kona.so
+f32e3000-f32e4000 rw-p 00001000 07:01 16541640                           /vendor/lib/hw/audio.primary.kona.so
+Service media.audio_flinger: found
+Service media.audio_policy: found

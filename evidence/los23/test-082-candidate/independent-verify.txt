@@ -1,0 +1,82 @@
+== listed image-list ==
+data 158011760 67bb43eeee88ce85f06e042accc80486666cc74f7973325c6794da5bf4235707
+system 1334271980 6bcc3cc42f832a844d00f5204535e09346fd314635df784a42f8d7d227ef7567
+vendor 385564830 de0f47362d69bb4ebf9daae97984a10b491091d20f66754357f1da0694eed110
+
+== vendor.gz on disk ==
+-rwxrwxrwx 1 root root 385564830 Dec  1 01:10 /mnt/c/Users/<HOSTUSER>/Documents/Codex/2026-11-28/new-chat-4/outputs/tb371fc-linux618-android16/local-test-082-diag-vendor/vendor.gz
+gz_size=385564830  image-list_size=385564830  match=YES
+
+== decompress and hash the raw vendor ==
+raw_size=537067520
+raw_sha =de0f47362d69bb4ebf9daae97984a10b491091d20f66754357f1da0694eed110
+image-list sha=de0f47362d69bb4ebf9daae97984a10b491091d20f66754357f1da0694eed110  match=YES
+
+== erofs integrity ==
+fsck_rc=0
+
+== beacon files inside the image ==
+extract_rc=0
+PRESENT bin/los23-diag-beacon.sh
+-rwxr-xr-x 1 root root 12682 Jan  1  1970 /var/tmp/verify-082-ex/bin/los23-diag-beacon.sh
+5f9c29fd4ad062eb7f061e41ed951f9157b1a51e0eed04a4631889bb95945cd2  /var/tmp/verify-082-ex/bin/los23-diag-beacon.sh
+PRESENT etc/init/tb371fc-diag-beacon.rc
+-rw-r--r-- 1 root root 1682 Jan  1  1970 /var/tmp/verify-082-ex/etc/init/tb371fc-diag-beacon.rc
+96359c6a9da66ce6f370cb2554d9b1f255f469e5e9a1504267eb21ecc3ac3498  /var/tmp/verify-082-ex/etc/init/tb371fc-diag-beacon.rc
+
+== the rc content ==
+# SPDX-License-Identifier: GPL-2.0
+#
+# DRAFT - Android init service for the low-rate diagnostic beacon.
+# Target path in the vendor image: /vendor/etc/init/tb371fc-diag-beacon.rc
+# Script target path:             /vendor/bin/los23-diag-beacon.sh
+#
+# Why this exists: the Stage-2 initramfs can spawn the same script before
+# Android takes over, but that process is an orphan after /init execs Android
+# init.  This service makes the beacon a first-class Android service so it is
+# restarted and survives SELinux/zygote transitions.
+#
+# Both instances guard against double output with a pid file, so enabling this
+# service does not duplicate the stream when the initramfs instance is alive.
+
+service tb371fc-diag-beacon /system/bin/sh /vendor/bin/los23-diag-beacon.sh
+    class core
+    user root
+    group root system shell
+    seclabel u:r:shell:s0
+    stdio null
+    setenv TB371FC_DIAG_STATE /data/vendor/tb371fc/diag
+    setenv TB371FC_DIAG_TAG android
+    setenv TB371FC_DIAG_FALLBACK /data/vendor/tb371fc/diag/beacon.log
+    disabled
+
+on early-init
+    mkdir /data/vendor/tb371fc 0770 root system
+    mkdir /data/vendor/tb371fc/diag 0770 root system
+
+# post-fs-data is the earliest point where the service can run with /data
+# mounted and properties live; it is well before boot_completed.
+on post-fs-data
+    start tb371fc-diag-beacon
+
+# ffs.ready fires when the diagnostic gadget has been re-enumerated as 0106,
+# i.e. exactly the window in which test-081 R2 went silent.
+on property:sys.usb.ffs.ready=1
+    start tb371fc-diag-beacon
+
+# Belt and braces: if ffs never comes up (adbd never starts), still beacon.
+on property:sys.boot_completed=1
+    start tb371fc-diag-beacon
+
+== autoconfig printk level inside the image ==
+30:    printf '<3>TB371FC_AUTOCONFIG: %s\n' "$*" > "$KMSG" 2>/dev/null
+31:    echo "TB371FC_AUTOCONFIG: $*"
+370:    printf '<3>TB371FC_AUTOCONFIG: DONE ok=%s fail=%s failed=[%s]\n' \
+level3_count=2
+level6_count=0
+331:    level=$(awk '{print $1}' /proc/sys/kernel/printk)
+337:    level=$(awk '{print $1}' /proc/sys/kernel/printk)
+
+== beacon self-check of printk prefixes ==
+      3 <3>
+DONE

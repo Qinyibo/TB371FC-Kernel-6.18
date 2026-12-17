@@ -1,0 +1,140 @@
+--- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c
++++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c
+@@ -104 +104,2 @@
+-	spinlock_t			lock;		/* Register atomicity */
++	spinlock_t			lock;
++	bool signal_tx_pending;		/* Register atomicity */
+@@ -190,0 +192 @@
++	pmic_typec_pdphy->signal_tx_pending = false;
+@@ -203,2 +205,3 @@
+-	if (type == TCPC_TX_CABLE_RESET || type == TCPC_TX_HARD_RESET)
+-		val |= TX_CONTROL_FRAME_TYPE(1);
++	/* Frame type zero is Hard Reset; type one is Cable Reset. */
++	if (type == TCPC_TX_CABLE_RESET)
++		val |= TX_CONTROL_FRAME_TYPE_CABLE_RESET;
+@@ -208,0 +212 @@
++	pmic_typec_pdphy->signal_tx_pending = !ret;
+@@ -229,0 +234 @@
++	pmic_typec_pdphy->signal_tx_pending = false;
+@@ -379 +383,0 @@
+-	struct device *dev = pmic_typec_pdphy->dev;
+@@ -382,2 +386,11 @@
+-	case PMIC_PDPHY_SIG_TX_IRQ:
+-		dev_err(dev, "isr: tx_sig\n");
++	case PMIC_PDPHY_SIG_TX_IRQ: {
++		unsigned long flags;
++		bool pending;
++
++		spin_lock_irqsave(&pmic_typec_pdphy->lock, flags);
++		pending = pmic_typec_pdphy->signal_tx_pending;
++		pmic_typec_pdphy->signal_tx_pending = false;
++		if (pending)
++			tcpm_pd_transmit_complete(pmic_typec_pdphy->tcpm_port,
++						  TCPC_TX_SUCCESS);
++		spin_unlock_irqrestore(&pmic_typec_pdphy->lock, flags);
+@@ -384,0 +398 @@
++	}
+--- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
++++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
+@@ -11,0 +12 @@
++#include <linux/of.h>
+@@ -336,0 +338,92 @@
++#define TB371FC_SMB5_PERPH_TYPE		0x1004
++#define TB371FC_SMB5_CHGR_TYPE		0x02
++#define TB371FC_SMB5_AICL_ICL_STATUS	0x1108
++#define TB371FC_SMB5_USBIN_CMD_IL	0x1340
++#define TB371FC_SMB5_USBIN_SUSPEND_BIT	BIT(0)
++#define TB371FC_SMB5_USBIN_ICL_CFG	0x1370
++#define TB371FC_SMB5_ICL_STEP_MA	50U
++#define TB371FC_SMB5_SAFE_ICL_MA	500U
++#define TB371FC_SMB5_MAX_ICL_MA		3000U
++
++static bool tb371fc_smb5_verify(struct pmic_typec_port *port)
++{
++	unsigned int kind = 0;
++
++	if (!of_machine_is_compatible("lenovo,tb371fc"))
++		return false;
++	if (regmap_read(port->regmap, TB371FC_SMB5_PERPH_TYPE, &kind))
++		return false;
++	return kind == TB371FC_SMB5_CHGR_TYPE;
++}
++
++static int tb371fc_smb5_set_icl_ma(struct pmic_typec_port *port,
++				   struct tcpc_dev *tcpc, u32 req_ma)
++{
++	bool fixed_5v_only = fwnode_property_read_bool(tcpc->fwnode,
++						       "lenovo,fixed-5v-test-only");
++	u32 cap_ma = fixed_5v_only ? TB371FC_SMB5_SAFE_ICL_MA : TB371FC_SMB5_MAX_ICL_MA;
++	/* TCPM passes 0 mA for TYPEC_CC_RP_DEF (non-PD default 500mA); true sink-off uses 0x1340 bit 0. */
++	u32 eff_ma = req_ma ? req_ma : TB371FC_SMB5_SAFE_ICL_MA;
++	u32 target_ma = min(eff_ma, cap_ma);
++	u8 code = target_ma / TB371FC_SMB5_ICL_STEP_MA;
++	unsigned int cfg_rb = 0, aicl_rb = 0;
++	int ret;
++
++	if (!tb371fc_smb5_verify(port))
++		return -ENODEV;
++
++	ret = regmap_write(port->regmap, TB371FC_SMB5_USBIN_ICL_CFG, code);
++	if (ret)
++		return ret;
++
++	ret = regmap_read(port->regmap, TB371FC_SMB5_USBIN_ICL_CFG, &cfg_rb);
++	if (ret)
++		return ret;
++	if ((u8)cfg_rb != code)
++		return -EIO;
++
++	regmap_read(port->regmap, TB371FC_SMB5_AICL_ICL_STATUS, &aicl_rb);
++	dev_info(port->dev, "tb371fc smb5 icl req=%umA target=%umA cfg=%umA aicl=%umA\n",
++		req_ma, target_ma, (u32)cfg_rb * TB371FC_SMB5_ICL_STEP_MA,
++		(u32)aicl_rb * TB371FC_SMB5_ICL_STEP_MA);
++	return 0;
++}
++
++static int tb371fc_smb5_set_sink(struct pmic_typec_port *port,
++				 struct tcpc_dev *tcpc, bool sink)
++{
++	unsigned int val = sink ? 0 : TB371FC_SMB5_USBIN_SUSPEND_BIT;
++	unsigned int rb = 0;
++	int ret;
++
++	if (!tb371fc_smb5_verify(port))
++		return 0;
++
++	if (!sink)
++		tb371fc_smb5_set_icl_ma(port, tcpc, TB371FC_SMB5_SAFE_ICL_MA);
++
++	ret = regmap_update_bits(port->regmap, TB371FC_SMB5_USBIN_CMD_IL,
++				 TB371FC_SMB5_USBIN_SUSPEND_BIT, val);
++	if (ret)
++		return ret;
++	ret = regmap_read(port->regmap, TB371FC_SMB5_USBIN_CMD_IL, &rb);
++	if (ret)
++		return ret;
++	if ((rb & TB371FC_SMB5_USBIN_SUSPEND_BIT) != val)
++		return -EIO;
++	return 0;
++}
++
++static int qcom_pmic_typec_port_set_current_limit(struct tcpc_dev *tcpc,
++						  u32 max_ma, u32 mv)
++{
++	struct pmic_typec *tcpm = tcpc_to_tcpm(tcpc);
++	struct pmic_typec_port *port = tcpm->pmic_typec_port;
++	int ret;
++
++	mutex_lock(&port->vbus_lock);
++	ret = tb371fc_smb5_set_icl_ma(port, tcpc, max_ma);
++	mutex_unlock(&port->vbus_lock);
++	return ret;
++}
++
+@@ -343,0 +437,3 @@
++	ret = tb371fc_smb5_set_sink(pmic_typec_port, tcpc, sink);
++	if (ret)
++		goto done;
+@@ -765,0 +862,2 @@
++	if (of_machine_is_compatible("lenovo,tb371fc"))
++		tcpm->tcpc.set_current_limit = qcom_pmic_typec_port_set_current_limit;

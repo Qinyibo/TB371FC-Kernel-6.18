@@ -1,0 +1,18 @@
+6.18.64-tb371fc-android16-firststage
+36
+1
+/TB371FC-LOS23/vendor-074.raw
+/data.raw
+/dev/block/loop0 / ext4 ro,seclabel,relatime,norecovery 0 0
+/dev/block/loop1 /vendor erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/loop0 /vendor/etc/usb_audio_policy_configuration.xml ext4 ro,seclabel,nodev,relatime,norecovery 0 0
+/dev/block/loop2 /data ext4 rw,seclabel,nosuid,nodev,noatime 0 0
+/dev/block/loop2 /data_mirror/data_ce/null ext4 rw,seclabel,nosuid,nodev,noatime 0 0
+/dev/block/loop2 /data_mirror/data_de/null ext4 rw,seclabel,nosuid,nodev,noatime 0 0
+/dev/block/loop2 /data_mirror/misc_ce/null ext4 rw,seclabel,nosuid,nodev,noatime 0 0
+/dev/block/loop2 /data_mirror/misc_de/null ext4 rw,seclabel,nosuid,nodev,noatime 0 0
+/dev/block/loop2 /data_mirror/storage_area ext4 rw,seclabel,nosuid,nodev,noatime 0 0
+/dev/block/loop2 /data_mirror/cur_profiles ext4 rw,seclabel,nosuid,nodev,noatime 0 0
+/dev/block/loop2 /data_mirror/ref_profiles ext4 rw,seclabel,nosuid,nodev,noatime 0 0
+/dev/block/loop2 /data/user/0 ext4 rw,seclabel,nosuid,nodev,noatime 0 0
+/dev/block/loop2 /data_mirror/data_ce/null/0 ext4 rw,seclabel,nosuid,nodev,noatime 0 0

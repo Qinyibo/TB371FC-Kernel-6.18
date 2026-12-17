@@ -1,0 +1,39 @@
+Source: local-test-052-device/stage2-cdc.log (line numbers)
+
+1: TB371FC_PSTORE_BEGIN status=mounted
+2: TB371FC_PSTORE_DRIVER_LOG_BEGIN
+3: [    0.000000] OF: reserved mem: 0x000000009e400000..0x000000009e4fffff (1024 KiB) map non-reusable ramoops@9e400000
+4: [    0.041817] pstore: Using crash dump compression: deflate
+5: [    0.041823] printk: legacy console [ramoops-1] enabled
+6: [    0.042168] pstore: Registered ramoops as persistent store backend
+7: [    0.042173] ramoops: using 0x100000@0x9e400000, ecc: 0
+8: TB371FC_PSTORE_DRIVER_LOG_END
+9: TB371FC_PSTORE_END
+10: [    2.669699] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+14: TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+18: [    2.677297] TB371FC_NATIVE_CPUFREQ before-transfer [    0.000000] Kernel command line: console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=10 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive androidboot.tb371fc_usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 nohz=off csdlock_debug=1 trace_event=ipi:ipi_raise,ipi:ipi_entry,csd:csd_queue_cpu,csd:csd_function_entry,csd:csd_function_exit trace_buf_size=32K ftrace_dump_on_oops sysctl.kernel.panic_on_rcu_stall=1
+20: [    2.677706] TB371FC_NATIVE_CPUFREQ before-transfer [    2.669699] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+24: TB371FC_NATIVE_CPUFREQ before-transfer [    0.000000] Kernel command line: console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=10 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive androidboot.tb371fc_usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 nohz=off csdlock_debug=1 trace_event=ipi:ipi_raise,ipi:ipi_entry,csd:csd_queue_cpu,csd:csd_function_entry,csd:csd_function_exit trace_buf_size=32K ftrace_dump_on_oops sysctl.kernel.panic_on_rcu_stall=1
+26: TB371FC_NATIVE_CPUFREQ before-transfer [    2.669699] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+30: [    2.689004] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+32: TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+38: [   12.768702] sm8250-gpucc 3d90000.clock-controller: sync_state() pending due to 3d6a000.gmu
+39: [   12.768720] qnoc-sm8250 163d000.interconnect: sync_state() pending due to 9091000.pmu
+40: [   12.768727] qnoc-sm8250 9100000.interconnect: sync_state() pending due to 90b6400.pmu
+41: [   12.768740] gcc-sm8250 100000.clock-controller: sync_state() pending due to 18591000.cpufreq
+42: [   27.769107] TB371FC_NATIVE_SD no SD card detected by SDCC2 within 25 seconds
+43: [   27.769164] TB371FC_NATIVE_SD read-only probe incomplete
+44: TB371FC_NATIVE_SD no SD card detected by SDCC2 within 25 seconds
+45: TB371FC_NATIVE_SD read-only probe incomplete
+46: [   27.775603] TB371FC_NATIVE_SD [    0.173199] platform 8804000.mmc: Adding to iommu group 8
+47: [   27.775780] TB371FC_NATIVE_SD [    0.214595] sdhci: Secure Digital Host Controller Interface driver
+48: [   27.775906] TB371FC_NATIVE_SD [    0.214601] sdhci: Copyright(c) Pierre Ossman
+49: [   27.776066] TB371FC_NATIVE_SD [    0.216177] sdhci-pltfm: SDHCI platform and OF driver helper
+50: [   27.776191] TB371FC_NATIVE_SD [    2.692465] sdhci_msm 8804000.mmc: Got CD GPIO
+51: [   27.776379] TB371FC_NATIVE_SD [    2.739911] mmc0:TB371FC_NATIVE_SD [    0.173199] platform 8804000.mmc: Adding to iommu group 8
+52: TB371FC_NATIVE_SD [    0.214595] sdhci: Secure Digital Host Controller Interface driver
+53: TB371FC_NATIVE_SD [    0.214601] sdhci: Copyright(c) Pierre Ossman
+54: TB371FC_NATIVE_SD [    0.216177] sdhci-pltfm: SDHCI platform and OF driver helper
+55: TB371FC_NATIVE_SD [    2.692465] sdhci_msm 8804000.mmc: Got CD GPIO
+56: TB371FC_NATIVE_SD [    2.739911] mmc0: SDHCI controller on 8804000.mmc [8804000.mmc] using ADMA 64-bit
+57:  SDHCI controller on 8804000.mmc [8804000.mmc] using ADMA 64-bit

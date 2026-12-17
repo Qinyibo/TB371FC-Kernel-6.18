@@ -1,0 +1,2 @@
+# V4L2Device::open uses eventfd(0, EFD_CLOEXEC | EFD_NONBLOCK) to wake poll.
+eventfd2: arg0 == 0 && arg1 == 0x80800

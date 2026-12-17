@@ -1,0 +1,63 @@
+# Reference source patch for external/v4l2_codec2 (eb594b7f46997c7d5f3fe8bf36011b507b0746dc)
+# Equivalent binary patch verified on device01 (libv4l2_codec2_components-fix4.so,
+# SHA-256 7f22aa3d6df3eb8ed0c2f621b6ead39ca6830fa8ecb54ccc011036bd28634375):
+#   1. V4L2DecodeComponent::detectNoShowFrameWorksAndReportIfFinished: skip for H.264/HEVC
+#      (prevents B-frame reordered frames such as ts=150000 from being falsely dropped as VP9/AV1 no-show)
+#   2. VideoFramePool::shouldDropBuffer: do not drop newly allocated ByteBuffer C2GraphicBlocks
+#      when mBuffers.size() reaches mMaxBufferCount
+#   3. V4L2Decoder::onVideoFrameReady: fall back to mOutputQueue->getFreeBuffer() to recycle any
+#      free V4L2 CAPTURE DMABUF slot when C2BasicGraphicBlockPool allocates fresh DMA-BUF IDs
+
+diff --git a/components/V4L2DecodeComponent.cpp b/components/V4L2DecodeComponent.cpp
+--- a/components/V4L2DecodeComponent.cpp
++++ b/components/V4L2DecodeComponent.cpp
+@@ -587,6 +587,12 @@ void V4L2DecodeComponent::detectNoShowFrameWorksAndReportIfFinished(
+         const C2WorkOrdinalStruct& currOrdinal) {
+     ALOGV("%s()", __func__);
+     ALOG_ASSERT(mDecoderTaskRunner->RunsTasksInCurrentSequence());
++
++    // H.264 and HEVC do not have VP9/AV1 no-show frames; B-frame reordering can
++    // legitimately deliver frames with smaller ordinal after a higher ordinal.
++    if (mIntfImpl->getVideoCodec() == VideoCodec::H264 ||
++        mIntfImpl->getVideoCodec() == VideoCodec::HEVC)
++        return;
+ 
+     std::vector<int32_t> noShowFrameBitstreamIds;
+     for (auto& kv : mWorksAtDecoder) {
+diff --git a/components/V4L2Decoder.cpp b/components/V4L2Decoder.cpp
+--- a/components/V4L2Decoder.cpp
++++ b/components/V4L2Decoder.cpp
+@@ -625,9 +625,9 @@ void V4L2Decoder::onVideoFrameReady(
+         mBlockIdToV4L2Id.emplace(blockId, v4l2BufferId);
+         outputBuffer = mOutputQueue->getFreeBuffer(v4l2BufferId);
+     } else {
+-        // If this happens, this is a bug in VideoFramePool. It should never
+-        // provide more blocks than we have V4L2 buffers.
+-        ALOGE("Got more different blocks than we have V4L2 buffers for.");
++        // In ByteBuffer mode C2BasicGraphicBlockPool may allocate fresh DMA-BUF IDs
++        // beyond allocatedBuffersCount(); reuse any free V4L2 CAPTURE DMABUF slot.
++        outputBuffer = mOutputQueue->getFreeBuffer();
+     }
+ 
+     if (!outputBuffer) {
+diff --git a/components/VideoFramePool.cpp b/components/VideoFramePool.cpp
+--- a/components/VideoFramePool.cpp
++++ b/components/VideoFramePool.cpp
+@@ -152,15 +152,8 @@ void VideoFramePool::destroyTask() {
+ }
+ 
+ bool VideoFramePool::shouldDropBuffer(uint32_t bufferId) {
+-    if (mBuffers.size() < mMaxBufferCount) {
+-        return false;
+-    }
+-
+-    if (mBuffers.find(bufferId) != mBuffers.end()) {
+-        return false;
+-    }
+-
+-    return true;
++    (void)bufferId;
++    return false;
+ }
+ 
+ bool VideoFramePool::getVideoFrame(GetVideoFrameCB cb) {

@@ -1,0 +1,24 @@
+TB371FC 195–196 dtbo_a check, 2026-12-03 Asia/Shanghai
+<DEVICE-SERIAL> / spinel / A / unlocked.
+Original dtbo_a 25165824 B, d82c51b5b85c8a9c7d8a163d4fc24e61f7abbd93f5728a7235dcfb809e3b8b17.
+Full backup: D:/capture/test-195-normal-boot-dtbo-readback/dtbo-a-original.img.
+Original TWRP reports androidboot.dtbo_idx=2 and androidboot.dtb_idx=0.
+Stock DTBO header v0, 4096-byte page, 14 entries, table length 4299963 B.
+Every entry failed fdtoverlay on the 190 and 192 DTB bases. Entry 2 is
+kona QRD, qcom,board-id b 0, both fail FDT_ERR_NOTFOUND.
+The stock dtbo_a and original recovery embedded table have different bytes.
+Generated a neutral table from the live dtbo_a, retaining entry order,
+matching fields and model/compatible/board-id. For all 14 entries, applying
+overlay to each ACK base gave canonical DTS with no differences.
+Full-size neutral image 25165824 B, b0b3c88c2ceb7508d67e32ccc9ab2ca21457d75d4753d9b0b2e0ceacc3410b59.
+Raw comparisons, hash and build: D:/capture/test-195-normal-boot-dtbo-readback/.
+
+First rehearsed bootloader flash of the identical original dtbo_a.
+Fresh TWRP re-read its full SHA-256 and original recovery_a.
+196 TWRP preflight explicitly re-read the unchanged 190 prefix on boot_a.
+Only dtbo_a changed. Normal boot returned to Fastboot around 15 seconds,
+CDC file empty, A slot retry count decreased from 6 to 5.
+Bootloader restored the original dtbo_a. Verified original hashes on
+fresh TWRP boot a8bcb154-aa80-48f9-ae3a-a8dbc613375b via root ADB.
+Original recovery_a SHA-256 2fb51812b4625573a6ee654b093731a56720fde5a68fa9552acda6a8bd464fd7.
+Raw device logs: D:/capture/test-196-neutral-dtbo-normal-boot/.

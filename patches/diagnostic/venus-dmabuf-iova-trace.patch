@@ -1,0 +1,69 @@
+From: Codex <<EMAIL>.github.com>
+Subject: [PATCH] media: trace Venus DMA-BUF IOVA ownership
+
+Trace DMA-BUF inode, VB2 queue/index, mapped IOVA, and the address submitted
+to HFI. This correlates the SMMU fault address with its backing buffer and
+shows whether the mapping was removed before the fault.
+
+--- a/drivers/media/common/videobuf2/videobuf2-dma-contig.c
++++ b/drivers/media/common/videobuf2/videobuf2-dma-contig.c
+@@ -11,6 +11,7 @@
+  */
+ 
+ #include <linux/dma-buf.h>
++#include <linux/fs.h>
+ #include <linux/module.h>
+ #include <linux/refcount.h>
+ #include <linux/scatterlist.h>
+@@ -724,6 +725,11 @@
+ 	buf->dma_addr = sg_dma_address(sgt->sgl);
+ 	buf->dma_sgt = sgt;
+ 	buf->vaddr = NULL;
++	dev_info(buf->dev,
++		 "VB2_DMA map q=%u idx=%u inode=%llu iova=%pad contiguous=%lu required=%lu nents=%u dir=%d\n",
++		 buf->vb->vb2_queue->type, buf->vb->index,
++		 (unsigned long long)file_inode(buf->db_attach->dmabuf->file)->i_ino,
++		 &buf->dma_addr, contig_size, buf->size, sgt->nents, buf->dma_dir);
+ 
+ 	return 0;
+ }
+@@ -748,6 +754,11 @@
+ 		dma_buf_vunmap_unlocked(buf->db_attach->dmabuf, &map);
+ 		buf->vaddr = NULL;
+ 	}
++	dev_info(buf->dev,
++		 "VB2_DMA unmap q=%u idx=%u inode=%llu iova=%pad nents=%u dir=%d\n",
++		 buf->vb->vb2_queue->type, buf->vb->index,
++		 (unsigned long long)file_inode(buf->db_attach->dmabuf->file)->i_ino,
++		 &buf->dma_addr, sgt->nents, buf->dma_dir);
+ 	dma_buf_unmap_attachment_unlocked(buf->db_attach, sgt, buf->dma_dir);
+ 
+ 	buf->dma_addr = 0;
+@@ -797,6 +808,11 @@
+ 	buf->dma_dir = vb->vb2_queue->dma_dir;
+ 	buf->size = size;
+ 	buf->db_attach = dba;
++	dev_info(buf->dev,
++		 "VB2_DMA attach q=%u idx=%u inode=%llu size=%lu dbuf_size=%zu dir=%d\n",
++		 vb->vb2_queue->type, vb->index,
++		 (unsigned long long)file_inode(dbuf->file)->i_ino, size,
++		 dbuf->size, buf->dma_dir);
+ 
+ 	return buf;
+ }
+--- a/drivers/media/platform/qcom/venus/helpers.c
++++ b/drivers/media/platform/qcom/venus/helpers.c
+@@ -531,6 +531,13 @@
+ 		fdata.filled_len = 0;
+ 		fdata.offset = 0;
+ 	}
++
++	if (inst->codec_state == VENUS_DEC_STATE_INIT)
++		dev_info(inst->core->dev,
++			 "VENUS_DMA submit q=%u idx=%u kind=%u iova=%pad alloc=%u filled=%u offset=%u\n",
++			 type, vbuf->vb2_buf.index, fdata.buffer_type,
++			 &fdata.device_addr, fdata.alloc_len, fdata.filled_len,
++			 fdata.offset);
+ 
+ 	return hfi_session_process_buf(inst, &fdata);
+ }

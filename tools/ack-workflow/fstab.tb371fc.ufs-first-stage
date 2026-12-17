@@ -1,0 +1,7 @@
+# Native partition paths for the verified EROFS system and vendor pair.
+# The GSI carries product and system_ext inside system, and includes its odm tree.
+# Boot Control resolves the unslotted misc partition through the default fstab.
+/dev/block/by-name/misc /misc emmc defaults defaults
+/dev/block/by-name/metadata /metadata ext4 ro,noload,noatime,nosuid,nodev wait,first_stage_mount
+system /system erofs ro wait,slotselect,logical,first_stage_mount,avb=vbmeta_system
+vendor /vendor erofs ro wait,slotselect,logical,first_stage_mount,avb

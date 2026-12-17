@@ -1,0 +1,99 @@
+[    2.658997] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+[   10.725907] qnoc-sm8250 163d000.interconnect: sync_state() pending due to 1dfa000.crypto
+[   10.725913] qnoc-sm8250 1700000.interconnect: sync_state() pending due to 1dfa000.crypto
+[  220.149263] TB371FC_ANDROID_IMAGE_OK system
+TB371FC_ANDROID_IMAGE_OK system
+[  276.807590] TB371FC_ANDROID_IMAGE_OK vendor
+TB371FC_ANDROID_IMAGE_OK vendor
+[  331.915234] TB371FC_ANDROID_IMAGE_OK data
+TB371FC_ANDROID_IMAGE_OK data
+[  334.143146] init: init second stage started!
+init: init second stage started!
+[  335.463634] watchdogd: watchdogd started (interval 10, margin 20)!
+[  340.540619] servicemanager: Caller(pid=372,uid=9999,sid=u:r:hal_keymaster_default:s0) Found android.hardware.security.keymint.IKeyMintDevice/default in device VINTF manifest.
+[  340.541243] servicemanager: Caller(pid=372,uid=9999,sid=u:r:hal_keymaster_default:s0) Found android.hardware.security.secureclock.ISecureClock/default in device VINTF manifest.
+[  340.541870] servicemanager: Caller(pid=372,uid=9999,sid=u:r:hal_keymaster_default:s0) Found android.hardware.security.sharedsecret.ISharedSecret/default in device VINTF manifest.
+[  340.542498] servicemanager: Caller(pid=372,uid=9999,sid=u:r:hal_keymaster_default:s0) Found android.hardware.security.keymint.IRemotelyProvisionedComponent/default in device VINTF manifest.
+[  340.550521] servicemanager: Caller(pid=377,uid=1000,sid=u:r:hal_gatekeeper_default:s0) Found android.hardware.security.sharedsecret.ISharedSecret/gatekeeper in device VINTF manifest.
+TB371FC_ANDROID_EARLY_KEYMINT
+grep: /proc/372/maps: Permission denied
+KEYMINT_LINKER_LIST
+	libcrypto.so => /vendor/lib64/tb371fc-soft-security/libcrypto.so (0xf92e0163b000)
+	libc++.so => /vendor/lib64/tb371fc-soft-security/libc++.so (0xf92e06abd000)
+	libc++.so => /system/lib64/libc++.so (0xf92e050e4000)
+KEYMINT_LINKER_RC=0
+console:/ $ watchdog: BUG: soft lockup - CPU#4 stuck for 23s! [init:1]
+[  361.501785] rcu: INFO: rcu_preempt detected stalls on CPUs/tasks:
+[  361.501804] rcu: 	7-...0: (1 GPs behind) idle=b51c/1/0x4000000000000000 softirq=1504/1505 fqs=2142
+[  361.501818] rcu: 	(detected by 6, t=5252 jiffies, g=1669, q=14812 ncpus=8)
+[  361.501827] Sending NMI from CPU 6 to CPUs 7:
+[  364.013782] watchdog: BUG: soft lockup - CPU#4 stuck for 23s! [init:1]
+[  364.013790] Modules linked in:
+[  364.013797] CPU: 4 UID: 0 PID: 1 Comm: init Not tainted 6.18.64-tb371fc-android16-firststage #1 PREEMPT
+[  364.013804] Hardware name: Lenovo Xiaoxin Pad Pro 12.7 (TB371FC) (DT)
+[  364.013807] pstate: 20400005 (nzCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[  364.013813] pc : smp_call_function_many_cond+0x470/0x670
+[  364.013825] lr : smp_call_function_many_cond+0x430/0x670
+[  364.013831] sp : ffff800082edbc10
+[  364.013833] x29: ffff800082edbc60 x28: 0000000000000004 x27: ffff80008272fd08
+[  364.013841] x26: ffff80008272bc68 x25: 0000000000000001 x24: ffff80008272c000
+[  364.013848] x23: ffff80008046d814 x22: ffff0001f73facc0 x21: ffff80008046d968
+[  364.013854] x20: ffff0001f7390100 x19: 0000000000000000 x18: 0000000000000000
+[  364.013860] x17: 0000000000000000 x16: ffffffffffffffc0 x15: 0000000000000001
+[  364.013866] x14: ffffffffffffffc0 x13: ffffffffffffffff x12: 00000000000000ff
+[  364.013873] x11: 0000000000000010 x10: 0000000000000000 x9 : 0000000000000011
+[  364.013879] x8 : ffff0001f73facc8 x7 : 0000000000000000 x6 : 000000000000003f
+[  364.013886] x5 : 0000000000000040 x4 : ffff80008046d814 x3 : 0000000000000008
+[  364.013892] x2 : 0000000000000007 x1 : 0000000000000007 x0 : 0000000000000007
+[  364.013898] Call trace:
+[  364.013900]  smp_call_function_many_cond+0x470/0x670 (P)
+[  364.013909]  on_each_cpu_cond_mask+0x3c/0x6c
+[  364.013916]  invalidate_bh_lrus+0x30/0x3c
+[  364.013927]  blkdev_flush_mapping+0x48/0x104
+[  364.013936]  bdev_release+0x154/0x210
+[  364.013942]  blkdev_release+0x14/0x24
+[  364.013948]  __fput+0xf8/0x2d8
+[  364.013958]  fput_close_sync+0x44/0x114
+[  364.013966]  __arm64_sys_close+0xb0/0xfc
+[  364.013973]  invoke_syscall+0x40/0xb8
+[  364.013985]  el0_svc_common+0xa8/0xd8
+[  364.013994]  do_el0_svc+0x1c/0x28
+[  364.014004]  el0_svc+0x3c/0x94
+[  364.014012]  el0t_64_sync_handler+0x68/0xdc
+[  364.014019]  el0t_64_sync+0x198/0x19c
+sys.boot_completed=
+apexd.status=
+init.svc.apexd=
+init.svc.vendor.keymint-default=running
+init.svc.keystore2=running
+init.svc.vold=running
+init.svc.zygote=
+init.svc.adbd=
+init.svc.watchdogd-gsi=running
+init.svc.surfaceflinger=
+grep: /proc/372/maps: Permission denied
+KEYMINT_LINKER_LIST
+	libcrypto.so => /vendor/lib64/tb371fc-soft-security/libcrypto.so (0xf893eaa10000)
+	libc++.so => /vendor/lib64/tb371fc-soft-security/libc++.so (0xf893eeeea000)
+	libc++.so => /system/lib64/libc++.so (0xf893ec691000)
+KEYMINT_LINKER_RC=0
+watchdog: BUG: soft lockup - CPU#4 stuck for 45s! [init:1]
+01-01 00:05:40.540     0     0 I servicemanager: Caller(pid=372,uid=9999,sid=u:r:hal_keymaster_default:s0) Found android.hardware.security.keymint.IKeyMintDevice/default in device VINTF manifest.
+01-01 00:05:40.542     0     0 I servicemanager: Caller(pid=372,uid=9999,sid=u:r:hal_keymaster_default:s0) Found android.hardware.security.keymint.IRemotelyProvisionedComponent/default in device VINTF manifest.
+01-01 00:05:40.550     0     0 I servicemanager: Caller(pid=377,uid=1000,sid=u:r:hal_gatekeeper_default:s0) Found android.hardware.security.sharedsecret.ISharedSecret/gatekeeper in device VINTF manifest.
+Service android.hardware.security.keymint.IKeyMintDevice/default: found
+Service android.hardware.security.keymint.IRemotelyProvisionedComponent/default: found
+Service android.hardware.security.secureclock.ISecureClock/default: found
+Service android.hardware.security.sharedsecret.ISharedSecret/default: found
+Service android.hardware.security.sharedsecret.ISharedSecret/gatekeeper: found
+Service android.hardware.gatekeeper.IGatekeeper/default: found
+Service android.security.maintenance: found
+TB371FC_ANDROID_FRAMEWORK complete= adbd= zygote= surfaceflinger=
+TB371FC_ANDROID_FRAMEWORK complete= adbd= zygote= surfaceflinger=
+watchdog: BUG: soft lockup - CPU#4 stuck for 67s! [init:1]
+watchdog: BUG: soft lockup - CPU#4 stuck for 131s! [init:1]
+watchdog: BUG: soft lockup - CPU#4 stuck for 153s! [init:1]
+watchdog: BUG: soft lockup - CPU#4 stuck for 175s! [init:1]
+watchdog: BUG: soft lockup - CPU#4 stuck for 198s! [init:1]
+watchdog: BUG: soft lockup - CPU#4 stuck for 220s! [init:1]

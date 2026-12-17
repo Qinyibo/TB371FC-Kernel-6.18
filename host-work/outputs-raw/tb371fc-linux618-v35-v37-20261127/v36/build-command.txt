@@ -1,0 +1,15 @@
+# Run from the repository root. Choose a new output path for a rebuild.
+run=artifacts/2026-11-27
+old=artifacts/2026-11-26/kexec-next
+dtc=artifacts/2026-11-26/dtc
+python3 scripts/repack-tb371fc-kexec-ram.py \
+  --carrier "$old/tb371fc-r108-kexec-handoff-wdt-off.img" \
+  --board "$run/v36/board-ufs-no-reset-gpio.dtb" --audit "$run/v36/audit.json" \
+  --entry-fb "$old/current-runtime.dtb" \
+  --entry-fb-before-mmu --entry-fb-after-mmu --entry-fb-after-early-map --entry-fb-virtual-entry --entry-fb-c-entry \
+  --splash-console --splash-console-only --splash-initcall-debug --splash-show-debug \
+  --splash-skip-bad-irq-dump --splash-trace-deferred-probe \
+  --stage2-full-report --host-trigger --kernel-usb-shutdown --trace-handoff --trace-handoff-state \
+  --stage1-no-wlan --stage1-no-firmware-fallback --stage1-single-cpu \
+  --fdtget "$dtc/fdtget" --fdtput "$dtc/fdtput" \
+  --output "$run/v36/tb371fc-r108-kexec-v36-ufs-no-reset-gpio.img"

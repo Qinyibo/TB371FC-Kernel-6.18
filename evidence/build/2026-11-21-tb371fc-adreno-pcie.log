@@ -1,0 +1,154 @@
+TB371FC Linux 6.18 GPU and WLAN PCIe build verification (2026-11-21 Asia/Shanghai)
+BUILD_ONLY. No operation on the tablet.
+fd7cfd39c88596fec816639ad83cbf3e9d316372
+Ubuntu clang version 21.1.8 (++20251221032922+2078da43e25a-1~exp1~20251221153059.70)
+Using /var/tmp/tb371fc-evolution-6.18.64/native-display/config-before-pcie-wlan as base
+Merging /mnt/c/Users/<HOSTUSER>/Documents/Codex/2026-11-20/new-chat-6/work/TB371FC-Kernel-Evolution/configs/tb371fc-linux618-pcie-wlan.config
+Value of CONFIG_LOCALVERSION is redefined by fragment /mnt/c/Users/<HOSTUSER>/Documents/Codex/2026-11-20/new-chat-6/work/TB371FC-Kernel-Evolution/configs/tb371fc-linux618-pcie-wlan.config:
+Previous value: CONFIG_LOCALVERSION="-tb371fc-display"
+New value: CONFIG_LOCALVERSION="-tb371fc-pcie-wlan"
+
+Value of CONFIG_PHY_QCOM_QMP is redefined by fragment /mnt/c/Users/<HOSTUSER>/Documents/Codex/2026-11-20/new-chat-6/work/TB371FC-Kernel-Evolution/configs/tb371fc-linux618-pcie-wlan.config:
+Previous value: CONFIG_PHY_QCOM_QMP=m
+New value: CONFIG_PHY_QCOM_QMP=y
+
+Value of CONFIG_PHY_QCOM_QMP_PCIE is redefined by fragment /mnt/c/Users/<HOSTUSER>/Documents/Codex/2026-11-20/new-chat-6/work/TB371FC-Kernel-Evolution/configs/tb371fc-linux618-pcie-wlan.config:
+Previous value: CONFIG_PHY_QCOM_QMP_PCIE=m
+New value: CONFIG_PHY_QCOM_QMP_PCIE=y
+
+Value of CONFIG_POWER_SEQUENCING is redefined by fragment /mnt/c/Users/<HOSTUSER>/Documents/Codex/2026-11-20/new-chat-6/work/TB371FC-Kernel-Evolution/configs/tb371fc-linux618-pcie-wlan.config:
+Previous value: CONFIG_POWER_SEQUENCING=m
+New value: CONFIG_POWER_SEQUENCING=y
+
+Value of CONFIG_POWER_SEQUENCING_QCOM_WCN is redefined by fragment /mnt/c/Users/<HOSTUSER>/Documents/Codex/2026-11-20/new-chat-6/work/TB371FC-Kernel-Evolution/configs/tb371fc-linux618-pcie-wlan.config:
+Previous value: CONFIG_POWER_SEQUENCING_QCOM_WCN=m
+New value: CONFIG_POWER_SEQUENCING_QCOM_WCN=y
+
+#
+# merged configuration written to /var/tmp/tb371fc-evolution-6.18.64/native-display/complete-out/.config (needs make)
+#
+make: Entering directory '/var/tmp/tb371fc-evolution-6.18.64/native-display/source'
+make[1]: Entering directory '/var/tmp/tb371fc-evolution-6.18.64/native-display/complete-out'
+  GEN     Makefile
+#
+# configuration written to .config
+#
+make[1]: Leaving directory '/var/tmp/tb371fc-evolution-6.18.64/native-display/complete-out'
+make: Leaving directory '/var/tmp/tb371fc-evolution-6.18.64/native-display/source'
+CONFIG_PCIE_QCOM=y
+CONFIG_PCI_MSI=y
+CONFIG_PHY_QCOM_QMP=y
+CONFIG_PHY_QCOM_QMP_PCIE=y
+CONFIG_POWER_SEQUENCING=y
+CONFIG_POWER_SEQUENCING_QCOM_WCN=y
+CONFIG_PCI_PWRCTRL_PWRSEQ=m
+CONFIG_ATH11K=m
+CONFIG_ATH11K_PCI=m
+make: Entering directory '/var/tmp/tb371fc-evolution-6.18.64/native-display/source'
+make[1]: Entering directory '/var/tmp/tb371fc-evolution-6.18.64/native-display/complete-out'
+  SYNC    include/config/auto.conf.cmd
+  GEN     Makefile
+  UPD     include/config/kernel.release
+  GEN     Makefile
+  UPD     include/generated/utsrelease.h
+  DTC     arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-usb2-display-tianma-pcie.dtb
+  CALL    /var/tmp/tb371fc-evolution-6.18.64/native-display/source/scripts/checksyscalls.sh
+  CC      init/version.o
+  CC      drivers/phy/qualcomm/phy-qcom-qmp-pcie.o
+  CC      kernel/sys.o
+  AR      init/built-in.a
+  CC      drivers/base/firmware_loader/main.o
+  AR      drivers/phy/qualcomm/built-in.a
+  AR      drivers/phy/built-in.a
+  AR      drivers/base/firmware_loader/built-in.a
+  CC      drivers/power/sequencing/core.o
+  CC      drivers/power/sequencing/pwrseq-qcom-wcn.o
+  AR      drivers/base/built-in.a
+  AR      drivers/power/sequencing/built-in.a
+  AR      drivers/power/built-in.a
+  CC      kernel/module/main.o
+  UPD     kernel/config_data
+  GZIP    kernel/config_data.gz
+  CC      kernel/configs.o
+  AR      kernel/module/built-in.a
+  AR      kernel/built-in.a
+  CC      drivers/gpu/drm/msm/msm_gpu.o
+  CC      drivers/gpu/drm/msm/disp/msm_disp_snapshot_util.o
+  AR      drivers/gpu/drm/msm/built-in.a
+  AR      drivers/gpu/drm/built-in.a
+  AR      drivers/gpu/built-in.a
+  AR      drivers/built-in.a
+  AR      built-in.a
+  AR      vmlinux.a
+  LD      vmlinux.o
+  MODPOST vmlinux.symvers
+  CC      .vmlinux.export.o
+  CC      init/version-timestamp.o
+  KSYMS   .tmp_vmlinux0.kallsyms.S
+  AS      .tmp_vmlinux0.kallsyms.o
+  LD      .tmp_vmlinux1
+  NM      .tmp_vmlinux1.syms
+  KSYMS   .tmp_vmlinux1.kallsyms.S
+  AS      .tmp_vmlinux1.kallsyms.o
+  LD      .tmp_vmlinux2
+  NM      .tmp_vmlinux2.syms
+  KSYMS   .tmp_vmlinux2.kallsyms.S
+  AS      .tmp_vmlinux2.kallsyms.o
+  LD      vmlinux.unstripped
+  NM      System.map
+  SORTTAB vmlinux.unstripped
+  OBJCOPY vmlinux
+  GEN     modules.builtin.modinfo
+  GEN     modules.builtin
+  OBJCOPY arch/arm64/boot/Image
+make[1]: Leaving directory '/var/tmp/tb371fc-evolution-6.18.64/native-display/complete-out'
+make: Leaving directory '/var/tmp/tb371fc-evolution-6.18.64/native-display/source'
+make: Entering directory '/var/tmp/tb371fc-evolution-6.18.64/native-display/source'
+make[1]: Entering directory '/var/tmp/tb371fc-evolution-6.18.64/native-display/complete-out'
+  GEN     Makefile
+  CALL    /var/tmp/tb371fc-evolution-6.18.64/native-display/source/scripts/checksyscalls.sh
+  LDS     scripts/module.lds
+  CC [M]  drivers/pci/pwrctrl/pci-pwrctrl-pwrseq.o
+  MODPOST Module.symvers
+  CC [M]  drivers/pci/pwrctrl/pci-pwrctrl-pwrseq.mod.o
+  CC [M]  .module-common.o
+  LD [M]  drivers/pci/pwrctrl/pci-pwrctrl-pwrseq.ko
+make[1]: Leaving directory '/var/tmp/tb371fc-evolution-6.18.64/native-display/complete-out'
+make: Leaving directory '/var/tmp/tb371fc-evolution-6.18.64/native-display/source'
+6.18.64-tb371fc-pcie-wlan
+3d14eb78d6c6fd76955cd951c0e2e58a4de173a6829410837e1dcab4ca7c75f9  /var/tmp/tb371fc-evolution-6.18.64/native-display/complete-out/arch/arm64/boot/Image
+4b56f6ce6d03badfdc88b19f1a818957f2a2e3377ce6e3da797268c9d4ff5f8f  /var/tmp/tb371fc-evolution-6.18.64/native-display/complete-out/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-usb2-display-tianma-pcie.dtb
+f32e794ec7737010d7373c531344815b1189498afd056322e483e41dc64a9657  /var/tmp/tb371fc-evolution-6.18.64/native-display/complete-out/drivers/pci/pwrctrl/pci-pwrctrl-pwrseq.ko
+1888f0f73fb832d1585173c8346f8ce7add6d83ac5cc697aee19126e530a3f3a  /var/tmp/tb371fc-evolution-6.18.64/native-display/complete-out/.config
+Matching PCIe module
+  Class:                             ELF64
+  Machine:                           AArch64
+  [    b2]  depends=
+  [   163]  vermagic=6.18.64-tb371fc-pcie-wlan SMP preempt mod_unload aarch64
+ffff80008068d8ec t qmp_pcie_probe
+ffff80008077c28c t qcom_pcie_probe
+ffff800080f90d40 t pwrseq_qcom_wcn_probe
+Repeated packaging and both existing payload controls: PASS
+PASS adreno one
+PASS adreno none
+PASS adreno multiple
+PASS pcie one
+PASS pcie wrong-domain
+PASS pcie none
+GLES pixel test ARM64 ELF
+  Class:                             ELF64
+  Machine:                           AArch64
+      [Requesting program interpreter: /lib/ld-linux-aarch64.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libEGL.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libGLESv2.so.2]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgbm.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+adreno/Image: OK
+adreno/board.dtb: OK
+adreno/initramfs.cpio.gz: OK
+adreno/cmdline: OK
+pcie-wlan/Image: OK
+pcie-wlan/board.dtb: OK
+pcie-wlan/initramfs.cpio.gz: OK
+pcie-wlan/cmdline: OK
+render-check/check-adreno650: OK

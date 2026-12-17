@@ -1,0 +1,47 @@
+TB371FC 227 R4 narrow Lights A/B, 2026-12-04 Asia/Shanghai.
+
+R3 never reached Fastboot preflight and made no candidate write. R4 reused
+the verified 227 recovery image and scratch FBE test vendor, with system
+and vendor on internal UFS. Same table, board, A slot and authenticated
+ADB. Raw: D:/capture/test-227-ack-return-adb-lights-r4/.
+
+lights-snapshot.txt: primary 5-0011 bound to tb371fc-ktz8866; secondary
+11-0011 is its dummy client. The framework-visible class path is already
+/sys/class/backlight/panel0-backlight. Its symlink resolves to the same
+I2C class instance under 994000.i2c. Kernel reports max 255. Requested and
+actual brightness were both 128, with brightness set to 0644 root:root.
+This explains the stale test automation expecting class name 5-0011.
+
+At 47.44 s, authenticated ADB verified boot ID
+277b8fef-4a0d-4ff1-8f19-53ca98943932, A slot, the exact driver and the
+same brightness inode through its two paths. It changed only that
+attribute's runtime Unix permissions to 0664 root:system. At 56.88 s
+Android's requested and actual brightness were 102, SurfaceFlinger
+remained alive, and system_server 2227 exposed PowerManager. SELinux was
+Permissive. The probe itself did not write any brightness value.
+
+crash.log:542-543 captured the preceding PhotonicModulator EACCES.
+After the permission change the next fatal exception, lines 1100-1109,
+was from system_server main and explicitly named PersistentDataBlockService
+init timeout. Framework boot completion remains unset. Production SELinux
+policy and persistent storage remain separate validations.
+
+The 65-second guard returned the device automatically to A-slot bootloader
+Fastboot. The original full vendor and recovery_a and the physical misc
+match the digest values in ufs-native-227-auth-adb-drm-return.txt.
+
+228 repeat: vendor-228.img 537174016 bytes SHA-256
+860d4db8e35ab7a3ef587753916831ab6b552e5a9bf04e07248265d699d5858d.
+Expected full vendor extent after install SHA-256
+d2a8b1736266262f6b653262c38d6463b080c0d31268d719efc7fc8909a37190.
+The 2792-entry EROFS inventory verifies original xattrs, ownership and
+file bytes except etc/ueventd.rc. That file adds one backlight class rule.
+Same boot image and FBE topology. Raw: D:/capture/test-228-ueventd-lights/.
+Authenticated lights-snapshot.txt reported 0664 root:system on brightness
+without a live chmod. crash.log:902-911 confirms PDB init timeout.
+The scratch loop53 node is 0660 root:system and backed by a file in the
+RAM userdata mount. Both /dev/block/bootdevice and its by-name directory
+were 0700 root:root. This precludes system UID traversal independently
+of SELinux. The node's actual upstream access is still tested separately.
+The device returned automatically and original vendor, recovery and misc
+digests matched. SELinux enforcing has not been validated in this variant.

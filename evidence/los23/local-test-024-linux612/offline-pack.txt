@@ -1,0 +1,9 @@
+offline pack only; the tablet was not queried or written
+packed 2026-11-29 02:18:07-02:18:26 Asia/Shanghai
+script host-work/session-helpers/2026-11-28-codex/los23-local/los23-pack-cmdline-contrast.sh linux612
+Linux 6.12.114 Image reused after the existing build finished naturally; no rebuild or second build
+readback of Image, board.dtb, initramfs and cmdline from packed recovery passed
+Android RAM images, board.dtb and initramfs reused from local-test-022-nohz-off
+cmdline matches the test-022 payload; no csdlock_debug=1
+Image SHA-256 differs from the test-022 Linux 6.18.64 Image as required
+recovery image left on the host and is not committed

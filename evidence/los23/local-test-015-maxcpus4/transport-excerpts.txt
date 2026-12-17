@@ -1,0 +1,13 @@
+local-test-015-device
+[    2.830299] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+[   10.980235] platform 18591000.cpufreq: deferred probe pending: qcom-cpufreq-hw: Failed to find icc paths
+[  139.583616] TB371FC_ANDROID_IMAGE_OK system
+[  139.609895] TB371FC_ANDROID_IMAGE_ACCEPT vendor 387079317
+Windows send: TimeoutError: timed out
+
+local-test-015-retry
+[    2.830204] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+[   10.980940] platform 18591000.cpufreq: deferred probe pending: qcom-cpufreq-hw: Failed to find icc paths
+[  139.239315] TB371FC_ANDROID_IMAGE_OK system
+[  139.296507] TB371FC_ANDROID_IMAGE_ACCEPT vendor 387079317
+Windows send: TimeoutError: timed out

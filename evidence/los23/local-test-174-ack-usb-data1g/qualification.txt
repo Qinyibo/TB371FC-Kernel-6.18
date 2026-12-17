@@ -1,0 +1,14 @@
+174 USB-only 1 GiB data comparison, <DEVICE-SERIAL> (spinel), unlocked bootloader Fastboot, slot a
+Recovery SHA-256 b4f3fadd91c8bff995dfbbf5586dfa85eb1de805f4820daef81ca7765b677f3a
+Writing recovery_a OKAY. Fastboot total 2.433s.
+NBD served system 1617625088 bytes, vendor 537075712 bytes, data 153329664 bytes.
+Board SHA-256 verification passed for all three exports and the expanded 1073741824-byte data image.
+Kernel uptime at data export verified 119.009261s; data raw verified 156.216110s.
+
+Boot ID d8d49b81-9e9c-4363-9707-74ad2f61c93c
+Authenticated ADB at host +242.23s; boot_completed=1 at host +266.34s
+ro.adb.secure=1, CPU online 0-7, SD block nodes=0
+/dev/block/loop0 / erofs ro; /dev/block/loop1 /vendor erofs ro; /dev/block/loop2 /data ext4 rw
+/data reports 607592 KiB available in this boot.
+Return to same bootloader Fastboot via ADB at 2026-12-03T03:50:20.546Z.
+Fastboot battery 3727 mV, battery-soc-ok=yes. Android gauge last 16%, Discharging.

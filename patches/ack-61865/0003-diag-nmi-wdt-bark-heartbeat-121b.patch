@@ -1,0 +1,234 @@
+Subject: [PATCH] diag: qcom_wdt NMI/IRQ bark pretimeout, 3s lockup thresh, snapshot markers & 2s heartbeat (test-121b)
+
+--- a/drivers/watchdog/qcom-wdt.c
++++ b/drivers/watchdog/qcom-wdt.c
+@@ -8,6 +8,10 @@
+ #include <linux/io.h>
+ #include <linux/kernel.h>
+ #include <linux/module.h>
++#include <linux/nmi.h>
++#include <linux/panic.h>
++#include <linux/sched/debug.h>
++#include <asm/irq_regs.h>
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
+ #include <linux/watchdog.h>
+@@ -62,10 +66,35 @@
+ 	return container_of(wdd, struct qcom_wdt, wdd);
+ }
+ 
++static irqreturn_t qcom_wdt_nmi_isr(int irq, void *arg)
++{
++	struct watchdog_device *wdd = arg;
++	struct qcom_wdt *wdt = to_qcom_wdt(wdd);
++	struct pt_regs *regs = get_irq_regs();
++
++	pr_emerg("TB371FC_WDT_NMI_BARK cpu=%d sts=0x%x timeout=%u pretimeout=%u\n",
++		 smp_processor_id(), readl(wdt_addr(wdt, WDT_STS)),
++		 wdd->timeout, wdd->pretimeout);
++	if (regs)
++		show_regs(regs);
++	trigger_all_cpu_backtrace();
++	nmi_panic(regs, "qcom_wdt NMI pretimeout bark");
++
++	return IRQ_HANDLED;
++}
++
+ static irqreturn_t qcom_wdt_isr(int irq, void *arg)
+ {
+ 	struct watchdog_device *wdd = arg;
+-
++	struct qcom_wdt *wdt = to_qcom_wdt(wdd);
++	struct pt_regs *regs = get_irq_regs();
++
++	pr_emerg("TB371FC_WDT_IRQ_BARK cpu=%d sts=0x%x timeout=%u pretimeout=%u\n",
++		 smp_processor_id(), readl(wdt_addr(wdt, WDT_STS)),
++		 wdd->timeout, wdd->pretimeout);
++	if (regs)
++		show_regs(regs);
++	trigger_all_cpu_backtrace();
+ 	watchdog_notify_pretimeout(wdd);
+ 
+ 	return IRQ_HANDLED;
+@@ -74,7 +103,14 @@
+ static int qcom_wdt_start(struct watchdog_device *wdd)
+ {
+ 	struct qcom_wdt *wdt = to_qcom_wdt(wdd);
+-	unsigned int bark = wdd->timeout - wdd->pretimeout;
++	unsigned int pt = wdd->pretimeout;
++	unsigned int bark;
++
++	if (wdd->timeout >= 15 && pt < 8) {
++		pt = 8;
++		wdd->pretimeout = 8;
++	}
++	bark = wdd->timeout - pt;
+ 
+ 	writel(0, wdt_addr(wdt, WDT_EN));
+ 	writel(1, wdt_addr(wdt, WDT_RST));
+@@ -110,6 +146,8 @@
+ static int qcom_wdt_set_pretimeout(struct watchdog_device *wdd,
+ 				   unsigned int timeout)
+ {
++	if (wdd->timeout >= 15 && timeout < 8)
++		timeout = 8;
+ 	wdd->pretimeout = timeout;
+ 	return qcom_wdt_start(wdd);
+ }
+@@ -253,13 +291,22 @@
+ 	/* check if there is pretimeout support */
+ 	irq = platform_get_irq_optional(pdev, 0);
+ 	if (data->pretimeout && irq > 0) {
+-		ret = devm_request_irq(dev, irq, qcom_wdt_isr, 0,
+-				       "wdt_bark", &wdt->wdd);
+-		if (ret)
+-			return ret;
++		ret = request_nmi(irq, qcom_wdt_nmi_isr,
++				  IRQF_PERCPU | IRQF_NO_AUTOEN,
++				  "wdt_bark", &wdt->wdd);
++		if (!ret) {
++			enable_nmi(irq);
++			dev_info(dev, "TB371FC_WDT_PROBE irq=%d mode=NMI pretimeout=8\n", irq);
++		} else {
++			dev_info(dev, "TB371FC_WDT_PROBE irq=%d request_nmi_rc=%d fallback=IRQ pretimeout=8\n", irq, ret);
++			ret = devm_request_irq(dev, irq, qcom_wdt_isr, 0,
++					       "wdt_bark", &wdt->wdd);
++			if (ret)
++				return ret;
++		}
+ 
+ 		wdt->wdd.info = &qcom_wdt_pt_info;
+-		wdt->wdd.pretimeout = 1;
++		wdt->wdd.pretimeout = 8;
+ 	} else {
+ 		if (irq == -EPROBE_DEFER)
+ 			return -EPROBE_DEFER;
+--- a/kernel/watchdog.c
++++ b/kernel/watchdog.c
+@@ -48,7 +48,7 @@
+ int __read_mostly watchdog_user_enabled = 1;
+ static int __read_mostly watchdog_hardlockup_user_enabled = WATCHDOG_HARDLOCKUP_DEFAULT;
+ static int __read_mostly watchdog_softlockup_user_enabled = 1;
+-int __read_mostly watchdog_thresh = 10;
++int __read_mostly watchdog_thresh = 3;
+ static int __read_mostly watchdog_thresh_next;
+ static int __read_mostly watchdog_hardlockup_available;
+ 
+--- a/drivers/gpu/drm/msm/disp/msm_disp_snapshot_util.c
++++ b/drivers/gpu/drm/msm/disp/msm_disp_snapshot_util.c
+@@ -143,6 +143,7 @@
+ 		if (!kms->dp[i])
+ 			continue;
+ 
++		pr_err("TB371FC_SNAP step=dp idx=%d\n", i);
+ 		msm_dp_snapshot(disp_state, kms->dp[i]);
+ 	}
+ 
+@@ -150,13 +151,18 @@
+ 		if (!kms->dsi[i])
+ 			continue;
+ 
++		pr_err("TB371FC_SNAP step=dsi idx=%d\n", i);
+ 		msm_dsi_snapshot(disp_state, kms->dsi[i]);
+ 	}
+ 
+-	if (kms->funcs->snapshot)
++	if (kms->funcs->snapshot) {
++		pr_err("TB371FC_SNAP step=kms\n");
+ 		kms->funcs->snapshot(disp_state, kms);
+-
++	}
++
++	pr_err("TB371FC_SNAP step=atomic\n");
+ 	msm_disp_capture_atomic_state(disp_state);
++	pr_err("TB371FC_SNAP step=done\n");
+ }
+ 
+ void msm_disp_state_free(void *data)
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
+@@ -10,6 +10,24 @@
+ #define pr_fmt(fmt)	"[drm:%s:%d] " fmt, __func__, __LINE__
+ 
+ #include <linux/debugfs.h>
++#include <linux/timer.h>
++
++atomic_t tb371fc_cnt_commit = ATOMIC_INIT(0);
++atomic_t tb371fc_cnt_fdone = ATOMIC_INIT(0);
++atomic_t tb371fc_cnt_fdt = ATOMIC_INIT(0);
++atomic_t tb371fc_cnt_gmu = ATOMIC_INIT(0);
++static struct timer_list tb371fc_hb_timer;
++
++static void tb371fc_hb_cb(struct timer_list *t)
++{
++	pr_info("TB371FC_HB cpu=%d jif=%lu commit=%d fdone=%d fdt=%d gmu=%d\n",
++		smp_processor_id(), jiffies,
++		atomic_read(&tb371fc_cnt_commit),
++		atomic_read(&tb371fc_cnt_fdone),
++		atomic_read(&tb371fc_cnt_fdt),
++		atomic_read(&tb371fc_cnt_gmu));
++	mod_timer(&tb371fc_hb_timer, jiffies + msecs_to_jiffies(2000));
++}
+ #include <linux/dma-buf.h>
+ #include <linux/of_irq.h>
+ #include <linux/pm_opp.h>
+@@ -514,6 +532,7 @@
+ 		return;
+ 	}
+ 
++	atomic_inc(&tb371fc_cnt_commit);
+ 	list_for_each_entry(encoder, &dev->mode_config.encoder_list, head) {
+ 		if (encoder->crtc != crtc)
+ 			continue;
+@@ -1371,6 +1390,9 @@
+ 	}
+ 
+ 	dpu_vbif_init_memtypes(dpu_kms);
++
++	timer_setup(&tb371fc_hb_timer, tb371fc_hb_cb, 0);
++	mod_timer(&tb371fc_hb_timer, jiffies + msecs_to_jiffies(2000));
+ 
+ 	pm_runtime_put_sync(&dpu_kms->pdev->dev);
+ 
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
+@@ -2721,6 +2721,14 @@
+ 		return;
+ 	}
+ 
++	{
++		extern atomic_t tb371fc_cnt_fdt;
++		atomic_inc(&tb371fc_cnt_fdt);
++		pr_err("TB371FC_FDT cpu=%d enc=%u busy=0x%lx cnt=%d\n",
++		       smp_processor_id(), DRMID(drm_enc),
++		       dpu_enc->frame_busy_mask[0],
++		       atomic_read(&dpu_enc->frame_done_timeout_cnt));
++	}
+ 	DPU_ERROR_ENC_RATELIMITED(dpu_enc, "frame done timeout\n");
+ 
+ 	if (atomic_inc_return(&dpu_enc->frame_done_timeout_cnt) == 1)
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_vid.c
+@@ -358,6 +358,10 @@
+ 		atomic_add_unless(&phys_enc->pending_kickoff_cnt, -1, 0);
+ 	spin_unlock_irqrestore(phys_enc->enc_spinlock, lock_flags);
+ 
++	{
++		extern atomic_t tb371fc_cnt_fdone;
++		atomic_inc(&tb371fc_cnt_fdone);
++	}
+ 	/* Signal any waiting atomic commit thread */
+ 	wake_up_all(&phys_enc->pending_kickoff_wq);
+ 
+--- a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
++++ b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
+@@ -1093,7 +1093,8 @@
+ 
+ int a6xx_gmu_resume(struct a6xx_gpu *a6xx_gpu)
+ {
+-	pr_err("TB371FC_MK:a6xx_gmu_resume enter\n");
++	extern atomic_t tb371fc_cnt_gmu;
++	atomic_inc(&tb371fc_cnt_gmu);
+ 	struct adreno_gpu *adreno_gpu = &a6xx_gpu->base;
+ 	struct msm_gpu *gpu = &adreno_gpu->base;
+ 	struct a6xx_gmu *gmu = &a6xx_gpu->gmu;

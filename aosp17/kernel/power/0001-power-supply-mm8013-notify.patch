@@ -1,0 +1,88 @@
+Subject: [PATCH] power: supply: mm8013: notify consumers on gauge changes
+
+The tablet has no wired gauge IRQ. Health continues to display old
+values when the USB supply is stable and no other source sends a
+uevent. Sample in freezable work and notify on charge state, capacity
+or 10 mV of accumulated voltage change. Do not change gauge sign or
+charge controls. Cancel the worker before releasing the power supply.
+
+---
+--- a/drivers/power/supply/mm8013.c
++++ b/drivers/power/supply/mm8013.c
+@@ -4,9 +4,11 @@
+  * Copyright (c) 2023, Linaro Limited
+  */
+ #include <linux/delay.h>
++#include <linux/devm-helpers.h>
+ #include <linux/i2c.h>
+ #include <linux/power_supply.h>
+ #include <linux/regmap.h>
++#include <linux/workqueue.h>
+ 
+ #define REG_BATID			0x00 /* This one is very unclear */
+  #define BATID_101			0x0101 /* 107kOhm */
+@@ -42,6 +44,11 @@
+ struct mm8013_chip {
+ 	struct i2c_client *client;
+ 	struct regmap *regmap;
++	struct power_supply *psy;
++	struct delayed_work poll;
++	int soc;
++	int status;
++	int voltage_uv;
+ };
+ 
+ static int mm8013_checkdevice(struct mm8013_chip *chip)
+@@ -245,6 +252,38 @@
+ 	.val_format_endian = REGMAP_ENDIAN_LITTLE,
+ };
+ 
++/* No alert IRQ on this board. Notify consumers outside get_property(). */
++static void mm8013_poll(struct work_struct *work)
++{
++	struct mm8013_chip *chip = container_of(to_delayed_work(work),
++						struct mm8013_chip, poll);
++	union power_supply_propval soc, status, uv;
++	int ret;
++
++	ret = mm8013_get_property(chip->psy, POWER_SUPPLY_PROP_CAPACITY, &soc);
++	if (ret)
++		goto out;
++	ret = mm8013_get_property(chip->psy, POWER_SUPPLY_PROP_STATUS, &status);
++	if (ret)
++		goto out;
++	ret = mm8013_get_property(chip->psy, POWER_SUPPLY_PROP_VOLTAGE_NOW, &uv);
++	if (ret)
++		goto out;
++
++	/* Suppress notifications for small voltage fluctuations. */
++	if (chip->soc != soc.intval || chip->status != status.intval ||
++	    abs(chip->voltage_uv - uv.intval) >= 10000) {
++		chip->soc = soc.intval;
++		chip->status = status.intval;
++		chip->voltage_uv = uv.intval;
++		power_supply_changed(chip->psy);
++	}
++out:
++	if (ret)
++		dev_err_ratelimited(&chip->client->dev, "poll failed: %d\n", ret);
++	queue_delayed_work(system_freezable_wq, &chip->poll, 10 * HZ);
++}
++
+ static int mm8013_probe(struct i2c_client *client)
+ {
+ 	struct power_supply_config psy_cfg = {};
+@@ -280,6 +319,13 @@
+ 	if (IS_ERR(psy))
+ 		return PTR_ERR(psy);
+ 
++	chip->psy = psy;
++	ret = devm_delayed_work_autocancel(dev, &chip->poll, mm8013_poll);
++	if (ret)
++		return ret;
++
++	queue_delayed_work(system_freezable_wq, &chip->poll, 10 * HZ);
++
+ 	return 0;
+ }
+ 

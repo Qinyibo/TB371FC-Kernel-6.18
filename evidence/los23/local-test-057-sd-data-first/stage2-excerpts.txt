@@ -1,0 +1,43 @@
+Source: local-test-057-device/stage2-cdc.log (line numbers)
+
+1: TB371FC_PSTORE_BEGIN status=mounted
+2: TB371FC_PSTORE_DRIVER_LOG_BEGIN
+3: [    0.000000] OF: reserved mem: 0x000000009e400000..0x000000009e4fffff (1024 KiB) map non-reusable ramoops@9e400000
+4: [    0.041756] pstore: Using crash dump compression: deflate
+5: [    0.041762] printk: legacy console [ramoops-1] enabled
+6: [    0.042106] pstore: Registered ramoops as persistent store backend
+7: [    0.042111] ramoops: using 0x100000@0x9e400000, ecc: 0
+8: TB371FC_PSTORE_DRIVER_LOG_END
+9: TB371FC_PSTORE_END
+10: [    2.681308] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+14: TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+18: [    2.691319] TB371FC_NATIVE_CPUFREQ before-transfer [    0.000000] Kernel command line: console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=10 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive androidboot.tb371fc_usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 nohz=off csdlock_debug=1 trace_event=ipi:ipi_raise,ipi:ipi_entry,csd:csd_queue_cpu,csd:csd_function_entry,csd:csd_function_exit trace_buf_size=32K ftrace_dump_on_oops sysctl.kernel.panic_on_rcu_stall=1
+20: [    2.691672] TB371FC_NATIVE_CPUFREQ before-transfer [    2.681308] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+24: TB371FC_NATIVE_CPUFREQ before-transfer [    0.000000] Kernel command line: console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=10 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive androidboot.tb371fc_usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 nohz=off csdlock_debug=1 trace_event=ipi:ipi_raise,ipi:ipi_entry,csd:csd_queue_cpu,csd:csd_function_entry,csd:csd_function_exit trace_buf_size=32K ftrace_dump_on_oops sysctl.kernel.panic_on_rcu_stall=1
+26: TB371FC_NATIVE_CPUFREQ before-transfer [    2.681308] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+30: [    2.703127] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+31: TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+37: [    3.769951] TB371FC_NATIVE_SD decompressing data
+38: [    3.772074] TB371FC_NATIVE_SD data progress raw_bytes=0 sd_sectors_read=99 available_kib=7053556
+39: TB371FC_NATIVE_SD decompressing data
+40: TB371FC_NATIVE_SD data progress raw_bytes=0 sd_sectors_read=99 available_kib=7053556
+48: [   12.769028] gcc-sm8250 100000.clock-controller: sync_state() pending due to 18591000.cpufreq
+49: [   13.775502] TB371FC_NATIVE_SD data progress raw_bytes=264110080 sd_sectors_read=202679 available_kib=6708368
+50: TB371FC_NATIVE_SD data progress raw_bytes=264110080 sd_sectors_read=202679 available_kib=6708368
+51: [   23.778995] TB371FC_NATIVE_SD data progress raw_bytes=671096832 sd_sectors_read=298470 available_kib=6640604
+52: TB371FC_NATIVE_SD data progress raw_bytes=671096832 sd_sectors_read=298470 available_kib=6640604
+53: [   33.782534] TB371FC_NATIVE_SD data progress raw_bytes=1207967744 sd_sectors_read=306410 available_kib=6671488
+54: TB371FC_NATIVE_SD data progress raw_bytes=1207967744 sd_sectors_read=306410 available_kib=6671488
+55: [   37.516427] TB371FC_NATIVE_SD verifying data
+56: TB371FC_NATIVE_SD verifying data
+57: [   75.326982] /tb371fc-images/data.raw: OK
+58: [   75.327426] TB371FC_ANDROID_IMAGE_OK data
+59: [   75.327612] TB371FC_NATIVE_SD verifying system
+60: TB371FC_ANDROID_IMAGE_OK data
+61: TB371FC_NATIVE_SD verifying system
+62: [  138.148724] random: crng init done
+63: [  301.805994] /mnt/tb371fc-sd/TB371FC-LOS23/system.raw: OK
+64: [  301.806421] TB371FC_ANDROID_IMAGE_OK system
+65: [  301.806587] TB371FC_NATIVE_SD verifying vendor
+66: TB371FC_ANDROID_IMAGE_OK system
+67: TB371FC_NATIVE_SD verifying vendor

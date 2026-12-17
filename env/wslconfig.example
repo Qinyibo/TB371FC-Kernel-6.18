@@ -1,0 +1,19 @@
+# 复制到 Windows 用户目录：%USERPROFILE%\.wslconfig
+# 修改后请在 PowerShell 执行 wsl --shutdown 并重新进入 WSL 生效
+
+[wsl2]
+# 模式 A：仅编译 Linux 6.18 / 4.19 内核与排查镜像（32GB 宿主机推荐 24GB，64GB 宿主机可用 32GB）
+# memory=32GB
+# swap=8GB
+
+# 模式 B：全编原生 Android 16（AOSP 16 / LineageOS 23 + Mesa）推荐配置（适用于 64GB RAM 宿主机）
+memory=48GB
+swap=16GB
+
+# 如宿主机为 12 核 20 线程（如 i7-12700），可留 16~20 线程；AOSP 链接期 OOM 时可适当降 make -j / soong 并发
+processors=16
+
+# 开启页面内存回收与镜像模式网络（如需走宿主机代理拉取 AOSP / GitHub）
+autoMemoryReclaim=gradual
+networkingMode=mirrored
+dnsTunneling=true

@@ -1,0 +1,9 @@
+service vendor.gatekeeper-tb371fc /vendor/bin/hw/android.hardware.gatekeeper-service.tb371fc
+    interface aidl android.hardware.gatekeeper.IGatekeeper/default
+    class hal
+    user system
+    group system
+    disabled
+
+on property:vendor.sys.listeners.registered=true
+    start vendor.gatekeeper-tb371fc

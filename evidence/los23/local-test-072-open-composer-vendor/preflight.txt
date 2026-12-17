@@ -1,0 +1,26 @@
+6.18.64-tb371fc-android16-firststage
+36
+1
+/dev/block/loop1 /vendor erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/TB371FC-LOS23/vendor-072.raw
+-rwxr-xr-x 1 root shell u:object_r:hal_graphics_composer_default_exec:s0  2870752 1970-01-01 00:00 /vendor/bin/hw/android.hardware.composer.hwc3-service.drm
+service vendor.hwcomposer-3 /vendor/bin/hw/android.hardware.composer.hwc3-service.drm
+    class hal animation
+    interface aidl android.hardware.graphics.composer3.IComposer/default
+    user system
+    group graphics drmrpc
+    capabilities SYS_NICE
+    disabled
+    oneshot
+    setenv LD_LIBRARY_PATH /vendor/lib64/tb371fc-graphics
+<manifest version="1.0" type="device">
+    <hal format="aidl">
+        <name>android.hardware.graphics.composer3</name>
+        <version>4</version>
+        <interface>
+            <name>IComposer</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+</manifest>
+19b34bd86496c626136ab7e1dec20fac18d7a269f81bccfffe79761c34ac817e  /vendor/bin/hw/android.hardware.composer.hwc3-service.drm

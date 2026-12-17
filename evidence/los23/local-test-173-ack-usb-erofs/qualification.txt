@@ -1,0 +1,18 @@
+173 USB-only, <DEVICE-SERIAL> (spinel), unlocked bootloader Fastboot, slot a
+Recovery SHA-256 074c8de95e79e762efd32c1ff804a5f122bede2724df9e138425478e011c6ad7
+Only recovery_a written (R1). R2 reused the installed image.
+NBD read-only exports served in full on each run:
+system 1617625088 bytes; vendor 537075712 bytes; data 158015488 bytes.
+Board SHA-256 verification passed for all exports and expanded data.
+
+R1 boot ID 89c3b02c-0088-4763-a4ad-adeb2faab960
+R1 authenticated ADB at host +267.93s (board uptime 212.73s)
+R1 boot_completed=1 at host +289.96s (board uptime 234.55s)
+R1 Fastboot returned on ADB request, 2026-12-03T03:37:35.023Z
+R2 boot ID e02e5d7d-c324-47b7-8c2b-7089e348cbdd
+R2 authenticated ADB at host +267.88s (board uptime 212.64s)
+R2 boot_completed=1 at host +288.88s (board uptime 233.41s)
+R2 Fastboot returned on ADB request, 2026-12-03T03:44:20.331Z
+Both: ro.adb.secure=1, CPU online 0-7, no SD block nodes, DSI-1 connected with 2944x1840 mode.
+Both: /dev/block/loop0 / erofs ro; /dev/block/loop1 /vendor erofs ro; /dev/block/loop2 /data ext4 rw.
+Backing files /system.raw, /vendor.raw and /data.raw. Visual output and touch unobserved.

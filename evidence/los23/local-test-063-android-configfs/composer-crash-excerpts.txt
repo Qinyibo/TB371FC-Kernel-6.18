@@ -1,0 +1,6 @@
+108:01-01 00:06:10.296  8300  8300 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0 in tid 8300 (vendor.qti.hard), pid 8300 (vendor.qti.hard)
+116:01-01 00:06:10.416  8317  8317 F DEBUG   : Cmdline: /vendor/bin/hw/vendor.qti.hardware.display.composer-service
+133:01-01 00:06:10.417  8317  8317 F DEBUG   :       #00 pc 0000000000049768  /vendor/bin/hw/vendor.qti.hardware.display.composer-service (main.cfi+2192) (BuildId: 43f39ba57db96f2233a79f0d0a036abe)
+290:01-01 00:06:15.305  8425  8425 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0 in tid 8425 (vendor.qti.hard), pid 8425 (vendor.qti.hard)
+298:01-01 00:06:15.403  8442  8442 F DEBUG   : Cmdline: /vendor/bin/hw/vendor.qti.hardware.display.composer-service
+315:01-01 00:06:15.403  8442  8442 F DEBUG   :       #00 pc 0000000000049768  /vendor/bin/hw/vendor.qti.hardware.display.composer-service (main.cfi+2192) (BuildId: 43f39ba57db96f2233a79f0d0a036abe)

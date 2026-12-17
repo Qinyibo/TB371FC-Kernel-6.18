@@ -1,0 +1,113 @@
+Subject: [PATCH] usb: typec: qcom: keep TB371FC high-voltage PD charging stable
+
+A 65W USB-C PD source negotiating 12V/2A drops VBUS about 0.8s after
+the contract while the tablet is charging. Disabling AICL alone at 2A,
+lowering the software ICL, or delaying the APSD work did not stop it.
+With the high-voltage contract active and charging disabled, the source
+stays up, so the input/charge load is tripping its protection.
+
+Use the stock SMB5 PD voltage allowance only after PS_RDY (FORCE_9V /
+FORCE_12V, or CONTINUOUS for PPS), cap high-voltage PD input power at
+18W, and hold AICL off while that high-voltage contract is active.
+Restore AICL and clear the voltage allowance when sink charging stops.
+Keep the stock 3A limit and AICL for 5V and non-PD sources.
+
+Verified on the 65W PD source: 12V/2A contract, 0x1344=0x04,
+0x1370=0x1108=0x1e (1500mA), 0x1380=0xc0, VBUS 11.73V, charger
+FULLON, and battery charging about -2.6A for a sustained interval with
+the screen awake.
+
+--- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
++++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
+@@ -350,9 +350,13 @@
+ #define TB371FC_SMB5_USBIN_SUSPEND_BIT	BIT(0)
+ #define TB371FC_SMB5_USBIN_ICL_CFG	0x1370
+ #define TB371FC_SMB5_USBIN_ADAPTER_ALLOW_OVERRIDE	0x1344
++#define TB371FC_SMB5_USBIN_AICL_OPTIONS_CFG	0x1380
++#define TB371FC_SMB5_AICL_EN_BIT		BIT(2)
++#define TB371FC_SMB5_AICL_PERIODIC_RERUN_EN_BIT	BIT(4)
+ #define TB371FC_SMB5_ICL_STEP_MA	50U
+ #define TB371FC_SMB5_SAFE_ICL_MA	500U
+ #define TB371FC_SMB5_MAX_ICL_MA		3000U
++#define TB371FC_SMB5_PD_MAX_POWER_UW		18000000U
+ #define TB371FC_SMB5_APSD_STATUS		0x1307
+ #define TB371FC_SMB5_APSD_RESULT		0x1308
+ #define TB371FC_SMB5_APSD_RESULT_MASK		GENMASK(6, 0)
+@@ -509,6 +513,14 @@
+ 				   TB371FC_SMB5_USBIN_ADAPTER_ALLOW_OVERRIDE, 0);
+ 		if (ret)
+ 			return ret;
++		ret = regmap_update_bits(port->regmap,
++					 TB371FC_SMB5_USBIN_AICL_OPTIONS_CFG,
++					 TB371FC_SMB5_AICL_EN_BIT |
++					 TB371FC_SMB5_AICL_PERIODIC_RERUN_EN_BIT,
++					 TB371FC_SMB5_AICL_EN_BIT |
++					 TB371FC_SMB5_AICL_PERIODIC_RERUN_EN_BIT);
++		if (ret)
++			return ret;
+ 		tb371fc_smb5_set_icl_ma(port, tcpc, TB371FC_SMB5_SAFE_ICL_MA);
+ 	} else {
+ 		port->sink_enabled = true;
+@@ -531,16 +543,60 @@
+ 	return 0;
+ }
+ 
++static void tb371fc_smb5_set_adapter_allowance(struct pmic_typec_port *port,
++						       u32 mv)
++{
++	u8 val;
++	int ret;
++
++	if (!tb371fc_smb5_verify(port))
++		return;
++
++	if (mv == 9000)
++		val = BIT(1);
++	else if (mv == 12000)
++		val = BIT(2);
++	else if (mv > 5000)
++		val = BIT(3); /* CONTINUOUS for PPS and intermediate PD voltages */
++	else
++		return;
++
++	ret = regmap_write(port->regmap,
++			   TB371FC_SMB5_USBIN_ADAPTER_ALLOW_OVERRIDE, val);
++	if (ret)
++		dev_warn(port->dev, "tb371fc smb5 allowance %umV write failed: %d\n",
++			 mv, ret);
++
++	/* AICL may otherwise raise the input limit above the PD contract. */
++	ret = regmap_update_bits(port->regmap,
++				 TB371FC_SMB5_USBIN_AICL_OPTIONS_CFG,
++				 TB371FC_SMB5_AICL_EN_BIT |
++				 TB371FC_SMB5_AICL_PERIODIC_RERUN_EN_BIT, 0);
++	if (ret)
++		dev_warn(port->dev, "tb371fc smb5 AICL disable failed: %d\n", ret);
++}
++
+ static int qcom_pmic_typec_port_set_current_limit(struct tcpc_dev *tcpc,
+ 						  u32 max_ma, u32 mv)
+ {
+ 	struct pmic_typec *tcpm = tcpc_to_tcpm(tcpc);
+ 	struct pmic_typec_port *port = tcpm->pmic_typec_port;
++	u32 limit_ma = max_ma;
+ 	int ret;
+ 
++	/*
++	 * The PM8150B AICL/ICL path can otherwise pull the source above its
++	 * 12V PDO current and trip the charger's protection. Keep high-voltage
++	 * PD input at or below 18W; this was the highest stable setting observed
++	 * on the test PD source.
++	 */
++	if (mv > 5000)
++		limit_ma = min(limit_ma, TB371FC_SMB5_PD_MAX_POWER_UW / mv);
++
+ 	mutex_lock(&port->vbus_lock);
+-	port->requested_icl_ma = max_ma;
+-	ret = tb371fc_smb5_set_icl_ma(port, tcpc, max_ma);
++	port->requested_icl_ma = limit_ma;
++	tb371fc_smb5_set_adapter_allowance(port, mv);
++	ret = tb371fc_smb5_set_icl_ma(port, tcpc, limit_ma);
+ 	mutex_unlock(&port->vbus_lock);
+ 	return ret;
+ }

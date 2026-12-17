@@ -1,0 +1,9 @@
+389.63 1900.65
+Permissive
+Uid:	1000	1000	1000	1000
+Gid:	1000	1000	1000	1000
+Groups:
+drwxrwxrwx 2 root root u:object_r:shell_data_file:s0  4096 2026-01-09 07:58 /sys/class/backlight
+lrwxrwxrwx 1 root root u:object_r:shell_data_file:s0    83 2026-01-09 07:58 /sys/class/backlight/panel0-backlight -> /sys/devices/platform/soc@0/9c0000.geniqup/994000.i2c/i2c-5/5-0011/backlight/5-0011
+644 0 0 25:39075
+-rw-r--r-- 1 root root u:object_r:sysfs:s0  4096 2026-01-09 07:56 /sys/class/backlight/panel0-backlight/brightness

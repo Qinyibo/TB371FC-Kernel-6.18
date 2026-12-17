@@ -1,0 +1,29 @@
+/dts-v1/;
+/plugin/;
+/ {
+ fragment@0 {
+  target-path = "/soc@0/cci@ac50000/i2c-bus@0/camera@20";
+  __overlay__ {
+   compatible = "lenovo,tb371fc-hi1339-raw";
+   port {
+    sensor_tx: endpoint {
+     clock-lanes = <0>;
+     data-lanes = <1 2 3 4>;
+     link-frequencies = /bits/ 64 <624000000>;
+     remote-endpoint = <&cam_rx>;
+    };
+   };
+  };
+ };
+ fragment@1 {
+  target-path = "/soc@0/camss@ac6a000/ports/port@1";
+  __overlay__ {
+   cam_rx: endpoint {
+    bus-type = <4>;
+    clock-lanes = <7>;
+    data-lanes = <0 1 2 3>;
+    remote-endpoint = <&sensor_tx>;
+   };
+  };
+ };
+};

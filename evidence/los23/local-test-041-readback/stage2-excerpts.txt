@@ -1,0 +1,210 @@
+Source: local-test-041-readback-device/stage2-cdc.log (line numbers)
+
+1: TB371FC_PSTORE_BEGIN status=mounted
+2: TB371FC_PSTORE_END
+3: [    2.670834] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+7: TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+11: [    2.678973] TB371FC_NATIVE_CPUFREQ before-transfer [    0.000000] Kernel command line: console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=10 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive androidboot.tb371fcTB371FC_NATIVE_CPUFREQ before-transfer [    0.000000] Kernel command line: console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=10 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive androidboot.tb371fc_usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 nohz=off csdlock_debug=1 trace_event=ipi:ipi_raise,ipi:ipi_entry,csd:csd_queue_cpu,csd:csd_function_entry,csd:csd_function_exit trace_buf_size=32K ftrace_dump_on_oops sysctl.kernel.panic_on_rcu_stall=1
+13: TB371FC_NATIVE_CPUFREQ before-transfer [    2.670834] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+14: _usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 nohz=off csdlock_debug=1 trace_event=ipi:ipi_raise,ipi:ipi_entry,csd:csd_queue_cpu,csd:csd_function_entry,csd:csd_function_exit trace_buf_size=32K ftrace_dump_on_oops sysctl.kernel.panic_on_rcu_stall=1
+23: [    2.686161] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+24: [    2.687750] TB371FC_ANDROID_IMAGE_READY system 1334271980
+25: TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+26: TB371FC_ANDROID_IMAGE_READY system 1334271980
+27: [    2.745126] TB371FC_ANDROID_IMAGE_ACCEPT system 1334271980
+28: TB371FC_ANDROID_IMAGE_ACCEPT system 1334271980
+41: [  220.538161] TB371FC_ANDROID_IMAGE_OK system
+42: [  220.538378] TB371FC_ANDROID_IMAGE_READY vendor 388797253
+43: TB371FC_ANDROID_IMAGE_OK system
+44: TB371FC_ANDROID_IMAGE_READY vendor 388797253
+45: [  220.553756] TB371FC_ANDROID_IMAGE_ACCEPT vendor 388797253
+46: TB371FC_ANDROID_IMAGE_ACCEPT vendor 388797253
+50: TB371FC_ANDROID_IMAGE_OK vendor
+51: [  278.775724] TB371FC_ANDROID_IMAGE_OK vendor
+52: [  278.775928] TB371FC_ANDROID_IMAGE_READY data 9375921
+53: TB371FC_ANDROID_IMAGE_READY data 9375921
+54: [  278.798454] TB371FC_ANDROID_IMAGE_ACCEPT data 9375921
+55: TB371FC_ANDROID_IMAGE_ACCEPT data 9375921
+58: [  336.153660] TB371FC_NATIVE_NCM_OFF CDC ACM re-enumerated
+61: TB371FC_NATIVE_NCM_OFF CDC ACM re-enumerated
+90: [  336.237789] init: Opening SELinux policy
+92: init: Opening SELinux policy
+93: [  336.242026] init: Loading SELinux policy
+94: init: Loading SELinux policy
+138: [  336.373513] init: init second stage started!
+139: init: init second stage started!
+222: init: Added '/system/etc/init/hw/init.zygote64_32.rc' to import list
+224: [  336.448078] init: Added '/system/etc/init/hw/init.zygote64_32.rc' to import list
+225: [  336.449084] init: Added '/system/etc/init/hw/init.boringssl.zygote64_32.rc' to import list
+233: init: Added '/system/etc/init/hw/init.boringssl.zygote64_32.rc' to import list
+234: [  336.451954] init: Parsing file /system/etc/init/hw/init.zygote64_32.rc...
+242: init: Parsing file /system/etc/init/hw/init.zygote64_32.rc...
+243: [  336.452094] init: Added '/system/etc/init/hw/init.zygote64.rc' to import list
+244: [  336.452194] init: Parsing file /system/etc/init/hw/init.zygote64.rc...
+245: [  336.452478] init: Parsing file /system/etc/init/hw/init.boringssl.zygote64_32.rc...
+248: [  336.453132] init: Parsing file /system/etc/init/adbd.rc...
+249: [  336.453283] init: No user specified for service 'adbd_system', so it is root.
+263: init: Added '/system/etc/init/hw/init.zygote64.rc' to import list
+264: init: Parsing file /system/etc/init/hw/init.zygote64.rc...
+265: init: Parsing file /system/etc/init/hw/init.boringssl.zygote64_32.rc...
+268: init: Parsing file /system/etc/init/adbd.rc...
+270: init: No user specified for service 'adbd_system', so it is root.
+295: [  336.457396] init: Added '/system/etc/init/hw/drmserver.zygote64_32.rc' to import list
+296: [  336.457465] init: Parsing file /system/etc/init/hw/drmserver.zygote64_32.rc...
+311: [  336.459604] init: Parsing file /system/etc/init/installd.rc...
+323: init: Added '/system/etc/init/hw/drmserver.zygote64_32.rc' to import list
+325: init: Parsing file /system/etc/init/hw/drmserver.zygote64_32.rc...
+340: init: Parsing file /system/etc/init/installd.rc...
+353: [  336.461739] init: Added '/system/etc/init/hw/mediaserver.zygote64_32.rc' to import list
+354: [  336.461790] init: Parsing file /system/etc/init/hw/mediaserver.zygote64_32.rc...
+379: init: Added '/system/etc/init/hw/mediaserver.zygote64_32.rc' to import list
+380: init: Parsing file /system/etc/init/hw/mediaserver.zygote64_32.rc...
+755: [  336.557014] apexd-bootstrap: Scanning /odm/apex for pre-installed ApexFiles
+757: [  336.557070] apexd-bootstrap: Scanning /vendor/apex for pre-installed ApexFiles
+759: [  336.557207] apexd-bootstrap: Found pre-installed APEX /vendor/apex/com.android.hardware.gatekeeper.nonsecure.apex
+760: [  336.557225] apexd-bootstrap: Scanning /product/apex for pre-installed ApexFiles
+763: [  336.557277] apexd-bootstrap: Scanning /system_ext/apex for pre-installed ApexFiles
+765: [  336.557432] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.vndk.v33.apex
+766: [  336.557446] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.compos.apex
+767: [  336.557458] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.vndk.v34.apex
+768: [  336.557468] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.vndk.v28.apex
+769: [  336.557479] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.vndk.v30.apex
+770: [  336.557490] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.vndk.v32.apex
+771: [  336.557500] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.vndk.v29.apex
+772: [  336.557509] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.vndk.v31.apex
+773: [  336.557559] apexd-bootstrap: Scanning /system/apex for pre-installed ApexFiles
+774: [  336.557834] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.runtime.apex
+775: [  336.557849] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.virt.apex
+776: [  336.557861] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.apex.cts.shim.apex
+777: [  336.557873] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.adbd.capex
+778: [  336.557884] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.mediaprovider.capex
+779: [  336.557893] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.adservices.capex
+780: [  336.557902] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.media.swcodec.capex
+781: [  336.557911] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.media.capex
+782: [  336.557922] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.os.statsd.apex
+783: [  336.557931] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.wifi.capex
+784: [  336.557940] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.bt.apex
+785: [  336.557949] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.scheduling.capex
+786: [  336.557958] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.tethering.capex
+787: [  336.557968] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.appsearch.capex
+788: [  336.557977] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.extservices.capex
+789: [  336.557986] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.uwb.capex
+790: [  336.557995] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.i18n.apex
+791: [  336.558004] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.conscrypt.capex
+792: [  336.558013] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.crashrecovery.capex
+793: [  336.558022] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.ondevicepersonalization.capex
+794: [  336.558032] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.resolv.capex
+795: [  336.558041] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.permission.capex
+796: [  336.558050] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.healthfitness.apex
+797: [  336.558059] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.nfcservices.capex
+798: [  336.558099] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.neuralnetworks.capex
+799: [  336.558109] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.uprobestats.capex
+800: [  336.558118] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.profiling.capex
+801: [  336.558127] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.sdkext.apex
+802: [  336.558136] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.rkpd.apex
+803: [  336.558145] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.ipsec.capex
+804: [  336.558154] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.art.capex
+805: [  336.558163] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.devicelock.apex
+806: [  336.558173] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.cellbroadcast.capex
+807: [  336.558182] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.configinfrastructure.capex
+808: [  336.558192] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.tzdata.apex
+845: [  336.983838] apexd-bootstrap: Activated 6 packages.
+1005: [  337.285700] init: processing action (ro.product.cpu.abilist32=* && init) from (/system/etc/init/hw/init.boringssl.zygote64_32.rc:1)
+1010: init: processing action (ro.product.cpu.abilist32=* && init) from (/system/etc/init/hw/init.boringssl.zygote64_32.rc:1)
+1047: [  337.302497] logd: Ignored bug_map definition in /system/etc/selinux/bug_map: 'system_server overlayfs_file file b/142390309', (scontext, tcontext, tclass) denial combination is already tagged with bug metadata 'b/142390309'
+1048: [  337.302520] logd: Ignored bug_map definition in /system/etc/selinux/bug_map: 'system_server sdcardfs file b/77856826', (scontext, tcontext, tclass) denial combination is already tagged with bug metadata 'b/77856826'
+1049: [  337.302545] logd: Ignored bug_map definition in /system/etc/selinux/bug_map: 'system_server zygote process b/77856826', (scontext, tcontext, tclass) denial combination is already tagged with bug metadata 'b/77856826'
+1052: [  337.302615] logd: Ignored bug_map definition in /system/etc/selinux/bug_map: 'zygote untrusted_app_25 process b/77925912', (scontext, tcontext, tclass) denial combination is already tagged with bug metadata 'b/77925912'
+1057: [  337.307669] init: processing action (ro.product.cpu.abilist64=* && init) from (/system/etc/init/hw/init.boringssl.zygote64_32.rc:3)
+1061: init: processing action (ro.product.cpu.abilist64=* && init) from (/system/etc/init/hw/init.boringssl.zygote64_32.rc:3)
+1162: [  337.407365] init: Command 'mkdir /metadata/staged-install 0770 root system' action=post-fs (/system/etc/init/hw/init.rc:664) took 0ms and failed: mkdir() failed on /metadata/staged-install: Read-only file system
+1173: init: Command 'mkdir /metadata/staged-install 0770 root system' action=post-fs (/system/etc/init/hw/init.rc:664) took 0ms and failed: mkdir() failed on /metadata/staged-install: Read-only file system
+1259: [  337.733793] watchdogd: watchdogd started (interval 10, margin 20)!
+1287: [  342.749987] init: starting service 'vendor.boot-hal-1-1'...
+1289: init: starting service 'vendor.boot-hal-1-1'...
+1292: [  342.753647] init: ... started service 'vendor.boot-hal-1-1' has pid 388
+1294: init: ... started service 'vendor.boot-hal-1-1' has pid 388
+1336: [  342.791846] init: Service 'vendor.boot-hal-1-1' (pid 388) exited with status 1
+1338: init: Service 'vendor.boot-hal-1-1' (pid 388) exited with status 1
+1339: init: Sending signal 9 to service 'vendor.boot-hal-1-1' (pid 388) process group...
+1340: [  342.791905] init: Sending signal 9 to service 'vendor.boot-hal-1-1' (pid 388) process group...
+1394: [  342.833025] init: starting service 'exec 8 (/system/bin/vdc keymaster earlyBootEnded)'...
+1396: [  342.835571] init: ... started service 'exec 8 (/system/bin/vdc keymaster earlyBootEnded)' has pid 410
+1397: [  342.835629] init: SVC_EXEC service 'exec 8 (/system/bin/vdc keymaster earlyBootEnded)' pid 410 (uid 1000 gid 1000+0 context default) started; waiting...
+1398: init: starting service 'exec 8 (/system/bin/vdc keymaster earlyBootEnded)'...
+1399: init: ... started service 'exec 8 (/system/bin/vdc keymaster earlyBootEnded)' has pid 410
+1400: init: SVC_EXEC service 'exec 8 (/system/bin/vdc keymaster earlyBootEnded)' pid 410 (uid 1000 gid 1000+0 context default) started; waiting...
+1404: [  342.868634] init: Service 'exec 8 (/system/bin/vdc keymaster earlyBootEnded)' (pid 410) exited with status 0 waiting took 0.034000 seconds
+1405: [  342.868701] init: Sending signal 9 to service 'exec 8 (/system/bin/vdc keymaster earlyBootEnded)' (pid 410) process group...
+1411: init: Service 'exec 8 (/system/bin/vdc keymaster earlyBootEnded)' (pid 410) exited with status 0 waiting took 0.034000 seconds
+1412: init: Sending signal 9 to service 'exec 8 (/system/bin/vdc keymaster earlyBootEnded)' (pid 410) process group...
+1447: [  342.901517] apexd: Scanning /odm/apex for pre-installed ApexFiles
+1449: [  342.901579] apexd: Scanning /vendor/apex for pre-installed ApexFiles
+1450: [  342.901682] apexd: Found pre-installed APEX /vendor/apex/com.android.hardware.gatekeeper.nonsecure.apex
+1451: [  342.901722] apexd: Scanning /product/apex for pre-installed ApexFiles
+1453: [  342.901771] apexd: Scanning /system_ext/apex for pre-installed ApexFiles
+1454: [  342.901854] apexd: Found pre-installed APEX /system_ext/apex/com.android.vndk.v33.apex
+1455: [  342.901893] apexd: Found pre-installed APEX /system_ext/apex/com.android.compos.apex
+1456: [  342.901909] apexd: Found pre-installed APEX /system_ext/apex/com.android.vndk.v34.apex
+1457: [  342.901922] apexd: Found pre-installed APEX /system_ext/apex/com.android.vndk.v28.apex
+1458: [  342.901936] apexd: Found pre-installed APEX /system_ext/apex/com.android.vndk.v30.apex
+1459: [  342.901946] apexd: Found pre-installed APEX /system_ext/apex/com.android.vndk.v32.apex
+1460: [  342.901956] apexd: Found pre-installed APEX /system_ext/apex/com.android.vndk.v29.apex
+1461: [  342.901966] apexd: Found pre-installed APEX /system_ext/apex/com.android.vndk.v31.apex
+1462: [  342.901977] apexd: Scanning /system/apex for pre-installed ApexFiles
+1463: [  342.902206] apexd: Found pre-installed APEX /system/apex/com.android.runtime.apex
+1464: [  342.902242] apexd: Found pre-installed APEX /system/apex/com.android.virt.apex
+1465: [  342.902256] apexd: Found pre-installed APEX /system/apex/com.android.apex.cts.shim.apex
+1466: [  342.902268] apexd: Found pre-installed APEX /system/apex/com.android.adbd.capex
+1467: [  342.902281] apexd: Found pre-installed APEX /system/apex/com.android.mediaprovider.capex
+1468: [  342.902293] apexd: Found pre-installed APEX /system/apex/com.android.adservices.capex
+1469: [  342.902305] apexd: Found pre-installed APEX /system/apex/com.android.media.swcodec.capex
+1470: [  342.902315] apexd: Found pre-installed APEX /system/apex/com.android.media.capex
+1471: [  342.902326] apexd: Found pre-installed APEX /system/apex/com.android.os.statsd.apex
+1472: [  342.902335] apexd: Found pre-installed APEX /system/apex/com.android.wifi.capex
+1473: [  342.902344] apexd: Found pre-installed APEX /system/apex/com.android.bt.apex
+1474: [  342.902353] apexd: Found pre-installed APEX /system/apex/com.android.scheduling.capex
+1475: [  342.902363] apexd: Found pre-installed APEX /system/apex/com.android.tethering.capex
+1476: [  342.902372] apexd: Found pre-installed APEX /system/apex/com.android.appsearch.capex
+1477: [  342.902383] apexd: Found pre-installed APEX /system/apex/com.android.extservices.capex
+1478: [  342.902392] apexd: Found pre-installed APEX /system/apex/com.android.uwb.capex
+1479: [  342.902401] apexd: Found pre-installed APEX /system/apex/com.android.i18n.apex
+1480: [  342.902410] apexd: Found pre-installed APEX /system/apex/com.android.conscrypt.capex
+1481: [  342.902419] apexd: Found pre-installed APEX /system/apex/com.android.crashrecovery.capex
+1482: [  342.902429] apexd: Found pre-installed APEX /system/apex/com.android.ondevicepersonalization.capex
+1483: [  342.902438] apexd: Found pre-installed APEX /system/apex/com.android.resolv.capex
+1484: [  342.902447] apexd: Found pre-installed APEX /system/apex/com.android.permission.capex
+1485: [  342.902456] apexd: Found pre-installed APEX /system/apex/com.android.healthfitness.apex
+1486: [  342.902465] apexd: Found pre-installed APEX /system/apex/com.android.nfcservices.capex
+1487: [  342.902508] apexd: Found pre-installed APEX /system/apex/com.android.neuralnetworks.capex
+1488: [  342.902521] apexd: Found pre-installed APEX /system/apex/com.android.uprobestats.capex
+1489: [  342.902533] apexd: Found pre-installed APEX /system/apex/com.android.profiling.capex
+1490: [  342.902544] apexd: Found pre-installed APEX /system/apex/com.android.sdkext.apex
+1491: [  342.902556] apexd: Found pre-installed APEX /system/apex/com.android.rkpd.apex
+1492: [  342.902566] apexd: Found pre-installed APEX /system/apex/com.android.ipsec.capex
+1493: [  342.902575] apexd: Found pre-installed APEX /system/apex/com.android.art.capex
+1494: [  342.902584] apexd: Found pre-installed APEX /system/apex/com.android.devicelock.apex
+1495: [  342.902593] apexd: Found pre-installed APEX /system/apex/com.android.cellbroadcast.capex
+1496: [  342.902603] apexd: Found pre-installed APEX /system/apex/com.android.configinfrastructure.capex
+1497: [  342.902612] apexd: Found pre-installed APEX /system/apex/com.android.tzdata.apex
+1515: [  342.912731] apexd: Decompressing/system/apex/com.android.wifi.capex to /data/apex/decompressed/com.android.wifi@360499999.decompressed.apex
+1538: init: Not setting encryption policy on: /data/system_ce
+1539: init: Not setting encryption policy on: /data/system_de
+1540: init: Not setting encryption policy on: /data/user
+1541: init: Not setting encryption policy on: /data/user_de
+1542: init: Not setting encryption policy on: /data/vendor_ce
+1543: init: Not setting encryption policy on: /data/vendor_de
+1544: init: Not setting encryption policy on: /data/storage_area
+1545: [  342.932216] init: starting service 'exec 10 (/system/bin/chattr +F /data/media)'...
+1546: init: starting service 'exec 10 (/system/bin/chattr +F /data/media)'...
+1547: [  342.968207] init: ... started service 'exec 10 (/system/bin/chattr +F /data/media)' has pid 416
+1548: [  342.968333] init: SVC_EXEC service 'exec 10 (/system/bin/chattr +F /data/media)' pid 416 (uid 1023 gid 1023+0 context default) started; waiting...
+1549: init: ... started service 'exec 10 (/system/bin/chattr +F /data/media)' has pid 416
+1550: init: SVC_EXEC service 'exec 10 (/system/bin/chattr +F /data/media)' pid 416 (uid 1023 gid 1023+0 context default) started; waiting...
+1551: [  342.986330] init: Service 'exec 10 (/system/bin/chattr +F /data/media)' (pid 416) exited with status 1 waiting took 0.052000 seconds
+1552: [  342.986394] init: Sending signal 9 to service 'exec 10 (/system/bin/chattr +F /data/media)' (pid 416) process group...
+1553: [  342.986675] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1023/pid_416
+1554: init: Service 'exec 10 (/system/bin/chattr +F /data/media)' (pid 416) exited with status 1 waiting took 0.052000 seconds
+1555: init: Sending signal 9 to service 'exec 10 (/system/bin/chattr +F /data/media)' (pid 416) process group...
+1556: [  347.756172] init: starting service 'vendor.boot-hal-1-1'...
+1557: init: starting service 'vendor.boot-hal-1-1'...

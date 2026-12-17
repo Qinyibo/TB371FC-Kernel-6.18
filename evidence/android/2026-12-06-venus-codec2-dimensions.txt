@@ -1,0 +1,65 @@
+2026-12-06 CST | TB371FC device-01 | slot _a
+boot_a SHA-256 ccd60bcbd68749da59552f2a776b2c93dc6d1cdee76599cfbd2088e967147483
+Linux localhost 6.18.65-tb371fc-android16-firststage+ #9 SMP PREEMPT Sat Dec 5 21:59:45 CST 2026 aarch64 Toybox
+Probe source commit 391eccec7b12f6d54ac1cb2f1d2ee0e75c7211ff
+
+Reference libv4l2_codec2_components.so SHA-256:
+dffe4b836c9077d64af0b131ad03234601711bcfccc62f9c21e69c6669a54614
+setupInputFormat AArch64 disassembly:
+320e4: 92800008  mov x8, #0xffffffffffffffff
+320ec: 910003e2  mov x2, sp
+320f8: f90003e8  str x8, [sp]
+32124: 94006257  bl V4L2Queue::setFormat
+
+Venus IRQ before: 386
+S_FMT request=4294967295x4294967295
+S_FMT negotiated=8192x8192 sizeimage=50331648
+DMABUF input slots=16
+VIDIOC_STREAMON(OUTPUT_MPLANE): Invalid argument
+unspecified rc=1
+Venus IRQ after: 388
+qcom-venus aa00000.video-codec: HW can't support this load
+
+S_FMT request=176x144
+S_FMT negotiated=176x144 sizeimage=1048576
+DMABUF input slots=16
+STREAMON(OUTPUT_MPLANE)=ok
+sample rc=0
+Venus IRQ after: 392
+G_PARM returned ENOTTY in both tests.
+
+Temporary binary experiment, replacing instruction at ELF file offset 0x320e4
+from 0x92800008 to 0xaa1f03e8 (write zero to x8). No partition writes.
+Modified library SHA-256 36d9ae537740eed7cc4ee464ab531ac51b5749edecf76dafe05dc3ef912885c0
+IComponentStore/v4l2: found
+AVC c2.v4l2.avc.decoder hardware=true software=false
+Creating c2.v4l2.avc.decoder
+java.lang.IllegalStateException: Pending dequeue output buffer request cancelled
+    at android.media.MediaCodec.native_dequeueOutputBuffer(Native Method)
+probe rc=1
+Venus IRQ before/after: 392/404
+qcom-venus aa00000.video-codec: session error: event id:1004 (0), session id:[redacted]
+qcom-venus-decoder aa00000.video-codec:video-decoder: dec: event session error 1004
+
+No decoded-frame or EOS result. Temporary binds removed. init.svc.media=running.
+
+Bounded strace follow-up on the same temporary library:
+VIDIOC_S_FMT OUTPUT_MPLANE H264: 0x0 request -> 128x128, sizeimage=1048576
+VIDIOC_REQBUFS OUTPUT_MPLANE DMABUF: 16 -> 16
+VIDIOC_STREAMON OUTPUT_MPLANE: 0
+First two OUTPUT_MPLANE QBUF calls succeeded. First DQBUF succeeded.
+Next VIDIOC_DQBUF OUTPUT_MPLANE: -1 EIO
+No DQEVENT or CAPTURE_MPLANE STREAMON before teardown.
+Venus IRQ before/after: 437/449
+V4L2Decoder: Failed to dequeue buffer from input queue.
+V4L2DecodeComponent: reportError(error=14)
+Kernel repeated HFI session error 0x1004.
+An earlier traced run timed out with zero frames instead of returning EIO.
+The trace does not decode the per-plane V4L2 payload values.
+
+Independent kernel trace instance, vb2:vb2_buf_queue filtered to OUTPUT_MPLANE:
+Input plane bytesused began 28, 10, 4780, 960, 480, 246.
+This confirms nonempty payload lengths at vb2 despite the top-level
+bytesused=0 reported by strace for a multiplanar buffer.
+Probe timed out with frames=0. Venus IRQ before/after: 449/482.
+The trace instance was removed after the run.

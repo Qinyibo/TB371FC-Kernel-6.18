@@ -1,0 +1,99 @@
+Subject: [PATCH] usb: typec: qcom: pdphy: reset the PHY for each PD session
+
+The PD PHY is enabled once in qcom_pmic_typec_pdphy_start() and is never
+reset for a new PD session. After a Hard Reset that follows an unanswered
+Soft_Reset, the PHY on PM8150B receives nothing: no msg-rx and no
+msg-rx-discarded interrupt, so the source's repeated Source_Capabilities
+are missed, the next Hard Reset fails, and the port stays at 5V.
+
+Reset the PHY when TCPM turns RX on after it was off, while keeping the
+PHY interrupts disabled and the Hard Reset work flushed, and hand the
+RX buffer back before re-enabling the interrupts.
+
+Based on Vladislav Poplavskiy's linux-usb v2 series, patch 3/4
+(2026-12-12). Verified on TB371FC with an Honor 65W laptop USB-C charger:
+Source_Capabilities and a 12V/2A contract are now received.
+
+--- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c
++++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c
+@@ -103,6 +103,7 @@
+ 	struct regulator		*vdd_pdphy;
+ 	spinlock_t			lock;
+ 	bool signal_tx_pending;		/* Register atomicity */
++	bool rx_on;
+ };
+ 
+ static void qcom_pmic_typec_pdphy_reset_on(struct pmic_typec_pdphy *pmic_typec_pdphy)
+@@ -419,10 +420,11 @@
+ 	return IRQ_HANDLED;
+ }
+ 
+-static int qcom_pmic_typec_pdphy_set_pd_rx(struct tcpc_dev *tcpc, bool on)
++static int pmic_typec_pdphy_reset(struct pmic_typec_pdphy *pmic_typec_pdphy);
++
++static int qcom_pmic_typec_pdphy_write_rx_ack(struct pmic_typec_pdphy *pmic_typec_pdphy,
++					      bool on)
+ {
+-	struct pmic_typec *tcpm = tcpc_to_tcpm(tcpc);
+-	struct pmic_typec_pdphy *pmic_typec_pdphy = tcpm->pmic_typec_pdphy;
+ 	unsigned long flags;
+ 	int ret;
+ 
+@@ -433,6 +435,49 @@
+ 
+ 	spin_unlock_irqrestore(&pmic_typec_pdphy->lock, flags);
+ 
++	return ret;
++}
++
++/*
++ * Start a PD session from a freshly reset PHY, as the downstream driver does
++ * on every attach (pd_phy_open()): after a Hard Reset the PHY may otherwise
++ * receive nothing at all. Keep its interrupts and the Hard Reset work out of
++ * the way meanwhile, and hand the RX buffer to the PHY before they are back.
++ */
++static int qcom_pmic_typec_pdphy_restart(struct pmic_typec_pdphy *pmic_typec_pdphy)
++{
++	int i, ret;
++
++	for (i = 0; i < pmic_typec_pdphy->nr_irqs; i++)
++		disable_irq(pmic_typec_pdphy->irq_data[i].irq);
++
++	flush_work(&pmic_typec_pdphy->reset_work);
++
++	ret = pmic_typec_pdphy_reset(pmic_typec_pdphy);
++	if (!ret)
++		ret = qcom_pmic_typec_pdphy_write_rx_ack(pmic_typec_pdphy, true);
++
++	for (i = 0; i < pmic_typec_pdphy->nr_irqs; i++)
++		enable_irq(pmic_typec_pdphy->irq_data[i].irq);
++
++	return ret;
++}
++
++static int qcom_pmic_typec_pdphy_set_pd_rx(struct tcpc_dev *tcpc, bool on)
++{
++	struct pmic_typec *tcpm = tcpc_to_tcpm(tcpc);
++	struct pmic_typec_pdphy *pmic_typec_pdphy = tcpm->pmic_typec_pdphy;
++	int ret;
++
++	/* TCPM also enables RX within a session, e.g. after a Soft_Reset */
++	if (on && !pmic_typec_pdphy->rx_on)
++		ret = qcom_pmic_typec_pdphy_restart(pmic_typec_pdphy);
++	else
++		ret = qcom_pmic_typec_pdphy_write_rx_ack(pmic_typec_pdphy, on);
++
++	if (!ret)
++		pmic_typec_pdphy->rx_on = on;
++
+ 	dev_dbg(pmic_typec_pdphy->dev, "set_pd_rx: %s\n", str_on_off(on));
+ 
+ 	return ret;
+@@ -534,6 +579,7 @@
+ 		return ret;
+ 
+ 	pmic_typec_pdphy->tcpm_port = tcpm_port;
++	pmic_typec_pdphy->rx_on = false;
+ 
+ 	ret = pmic_typec_pdphy_reset(pmic_typec_pdphy);
+ 	if (ret)

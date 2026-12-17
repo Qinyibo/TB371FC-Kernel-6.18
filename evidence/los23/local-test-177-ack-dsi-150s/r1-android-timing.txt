@@ -1,0 +1,44 @@
+177 R1, recovery SHA-256 cd5acb26e2155c33affdfdac597602b1230b582fd1272708eb116539d0a89ba0
+Returned to same-device A-slot bootloader Fastboot on ADB request.
+No SurfaceFlinger SIGABRT in the saved boot kmsg; one boot_progress_system_run.
+
+3c8b62cd-8136-43d9-8a54-26e0d6fa1d90
+191.93 1171.08
+zygote=842
+system_server=1392
+surfaceflinger=999
+bootanim=stopped
+boot_completed=1
+/sys/class/drm/card0-DSI-1/status: connected
+/sys/class/drm/card0-DSI-1/modes: 2944x1840
+/sys/class/backlight/panel0-backlight/actual_brightness: 102
+[   64.266367] block nbd0: NBD_DISCONNECT
+[   81.511275] block nbd1: NBD_DISCONNECT
+[   96.755811] block nbd2: NBD_DISCONNECT
+[  139.227834] TB371FC-LINUX618-DIAG: USB RAM phase=data-ready uptime=139.21 available_kib=1836636 tmpfs_free_kib=2278724
+[  152.544681] TB371FC: releasing delayed DSI probe
+--------- beginning of events
+[use event payload milliseconds] 842   842 I boot_progress_start: 164895
+[use event payload milliseconds] 1392  1392 I boot_progress_system_run: 168401
+[use event payload milliseconds] 1392  1392 I boot_progress_pms_start: 170120
+[use event payload milliseconds] 1392  1392 I boot_progress_pms_ready: 173534
+   179.724  1392  1392 I boot_progress_ams_ready: 179724
+   182.964  1392  1511 I boot_progress_enable_screen: 182964
+   188.911  1392  1511 I wm_boot_animation_done: 188911
+[use event payload milliseconds] 1392  1392 D SystemServerTiming: StartDisplayManager
+[use event payload milliseconds] 1392  1392 V SystemServerTiming: StartDisplayManager took to complete: 12ms
+[use event payload milliseconds] 1392  1392 D SystemServerTiming: WaitForDisplay
+[use event payload milliseconds] 1392  1392 V SystemServerTiming: WaitForDisplay took to complete: 1151ms
+   177.759  1392  1392 D SystemServerTiming: StartPersistentDataBlock
+   177.760  1392  1392 V SystemServerTiming: StartPersistentDataBlock took to complete: 1ms
+      topResumedActivity=ActivityRecord{206733861 u0 org.lineageos.setupwizard/.WelcomeActivity t6}
+
+Board markers:
+6,600,816346,-;TB371FC: delaying DSI probe by 150000 ms
+6,601,818257,-;TB371FC: delaying DSI probe by 150000 ms
+6,606,913782,-;TB371FC: delaying DSI probe by 150000 ms
+6,609,915611,-;TB371FC: delaying DSI probe by 150000 ms
+6,611,917427,-;TB371FC: delaying DSI probe by 150000 ms
+6,619,919849,-;TB371FC: delaying DSI probe by 150000 ms
+6,631,922010,-;TB371FC: delaying DSI probe by 150000 ms
+6,662,941057,-;TB371FC: delaying DSI probe by 150000 ms

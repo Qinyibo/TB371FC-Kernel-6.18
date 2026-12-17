@@ -1,0 +1,59 @@
+Source: local-test-026-device/stage2-cdc.log (line numbers)
+
+1: [    2.625807] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+5: TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+9: [    2.633333] TB371FC_NATIVE_CPUFREQ before-transfer [    0.000000] Kernel command line: console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=10 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=480 androidboot.selinux=permissive androidboot.tb371fc_usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 nohz=off csdlock_debug=1 trace_event=ipi:ipi_raise,ipi:ipi_entry,csd:csd_queue_cpu,csd:csd_function_entry,csd:csd_function_exit trace_buf_size=32K ftrace_dump_on_oops sysctl.kernel.panic_on_rcu_stall=1
+11: [    2.633679] TB371FC_NATIVE_CPUFREQ before-transfer [    2.625807] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+15: TB371FC_NATIVE_CPUFREQ before-transfer [    0.000000] Kernel command line: console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=10 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=480 androidboot.selinux=permissive androidboot.tb371fc_usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 nohz=off csdlock_debug=1 trace_event=ipi:ipi_raise,ipi:ipi_entry,csd:csd_queue_cpu,csd:csd_function_entry,csd:csd_function_exit trace_buf_size=32K ftrace_dump_on_oops sysctl.kernel.panic_on_rcu_stall=1
+17: TB371FC_NATIVE_CPUFREQ before-transfer [    2.625807] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+21: [    2.645151] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+22: [    2.646827] TB371FC_ANDROID_IMAGE_READY system 1334271980
+23: TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+24: TB371FC_ANDROID_IMAGE_READY system 1334271980
+25: [    2.761705] TB371FC_ANDROID_IMAGE_ACCEPT system 1334271980
+26: TB371FC_ANDROID_IMAGE_ACCEPT system 1334271980
+39: [  220.060145] TB371FC_ANDROID_IMAGE_OK system
+40: [  220.060349] TB371FC_ANDROID_IMAGE_READY vendor 388306840
+41: TB371FC_ANDROID_IMAGE_OK system
+42: TB371FC_ANDROID_IMAGE_READY vendor 388306840
+43: [  220.160030] TB371FC_ANDROID_IMAGE_ACCEPT vendor 388306840
+44: TB371FC_ANDROID_IMAGE_ACCEPT vendor 388306840
+48: [  278.308051] TB371FC_ANDROID_IMAGE_OK vendor
+49: [  278.308249] TB371FC_ANDROID_IMAGE_READY data 13746385
+50: TB371FC_ANDROID_IMAGE_OK vendor
+51: TB371FC_ANDROID_IMAGE_READY data 13746385
+52: [  278.340843] TB371FC_ANDROID_IMAGE_ACCEPT data 13746385
+53: TB371FC_ANDROID_IMAGE_ACCEPT data 13746385
+57: TB371FC_ANDROID_IMAGE_OK data
+58: [  340.180533] TB371FC_ANDROID_IMAGE_OK data
+62: [  340.185095] TB371FC_NATIVE_CPUFREQ after-transfer online=0-7
+66: TB371FC_NATIVE_CPUFREQ after-transfer online=0-7
+70: [  340.195735] TB371FC_NATIVE_CPUFREQ after-transfer [    0.000000] Kernel command line: console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=10 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=480 androidboot.selinux=permissive androidboot.tb371fc_uTB371FC_NATIVE_CPUFREQ after-transfer [    0.000000] Kernel command line: console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=10 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=480 androidboot.selinux=permissive androidboot.tb371fc_usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 nohz=off csdlock_debug=1 trace_event=ipi:ipi_raise,ipi:ipi_entry,csd:csd_queue_cpu,csd:csd_function_entry,csd:csd_function_exit trace_buf_size=32K ftrace_dump_on_oops sysctl.kernel.panic_on_rcu_stall=1
+72: TB371FC_NATIVE_CPUFREQ after-transfer [    2.625807] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+76: TB371FC_NATIVE_CPUFREQ after-transfer [    2.633333] TB371FC_NATIVE_CPUFREQ before-transfer [    0.000000] Kernel command line: console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=10 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=480 androidboot.selinux=permissive androidboot.tb371fc_usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 nohz=off csdlock_debug=1 trace_event=ipi:ipi_raise,ipi:ipi_entry,csd:csd_queue_cpu,csd:csd_function_entry,csd:csd_function_exit trace_buf_size=32K ftrace_dump_on_oops sysctl.kernel.panic_on_rcu_stall=1
+78: TB371FC_NATIVE_CPUFREQ after-transfer [    2.633679] TB371FC_NATIVE_CPUFREQ before-transfer [    2.625807] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+81: sb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 nohz=off csdlock_debug=1 trace_event=ipi:ipi_raise,ipi:ipi_entry,csd:csd_queue_cpu,csd:csd_function_entry,csd:csd_function_exit trace_buf_size=32K ftrace_dump_on_oops sysctl.kernel.panic_on_rcu_stall=1
+85: TB371FC_NATIVE_CPUFREQ after-transfer [  340.185095] TB371FC_NATIVE_CPUFREQ after-transfer online=0-7
+91: [  340.197842] TB371FC_NATIVE_CPUFREQ after-transfer [    2.633333] TB371FC_NATIVE_CPUFREQ before-transfer [    0.000000] Kernel command line: console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=10 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=480 androidboot.selinux=permissive androidboot.tb371fc_usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 nohz=off csdlock_debug=1 trace_event=ipi:ipi_raise,ipi:ipi_entry,csd:csd_queue_cpu,csd:csd_function_entry,csd:csd_function_exit trace_buf_size=32K ftrace_dump_on_oops sysctl.kernel.panic_on_rcu_stall=1
+93: [  340.198330] TB371FC_NATIVE_CPUFREQ after-transfer [    2.633679] TB371FC_NATIVE_CPUFREQ before-transfer [    2.625807] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+98: [  340.199380] TB371FC_NATIVE_CPUFREQ after-transfer [  340.185095] TB371FC_NATIVE_CPUFREQ after-transfer online=0-7
+124: EXT4-fs (loop0): mounted filesystem cac7497c-6b1c-5071-bd06-239f6b49b557 ro without journal. Quota mode: none.
+125: init: [libfs_mgr] __mount(source=/dev/block/loop0,target=/system,type=ext4)=0: Success
+126: [  340.255404] init: Switching root to '/system'
+127: [  340.256383] erofs (device loop1): mounted with root inode @ nid 54.
+128: [  340.256438] init: [libfs_mgr] __mount(source=/dev/block/loop1,target=/vendor,type=erofs)=0: Success
+129: [  340.257596] init: Skipped setting INIT_AVB_VERSION (not in recovery mode)
+130: init: Switching root to '/system'
+131: init: [libfs_mgr] __mount(source=/dev/block/loop1,target=/vendor,type=erofs)=0: Success
+132: init: Skipped setting INIT_AVB_VERSION (not in recovery mode)
+133: [  340.284847] init: [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+134: [  340.285603] init: Opening SELinux policy
+135: [  340.285980] init: No precompiled sepolicy at /vendor/etc/selinux/precompiled_sepolicy: No such file or directory
+136: [  340.286019] init: Compiling SELinux policy
+137: [  340.287010] init: Missing /system/etc/selinux/plat_sepolicy_genfs_202404.cil; skipping
+138: init: [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+139: init: Opening SELinux policy
+140: init: No precompiled sepolicy at /vendor/etc/selinux/precompiled_sepolicy: No such file or directory
+141: init: Compiling SELinux policy
+142: init: Missing /system/etc/selinux/plat_sepolicy_genfs_202404.cil; skipping
+143: [  359.232332] watchdog0: pretimeout event

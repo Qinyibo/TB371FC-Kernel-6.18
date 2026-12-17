@@ -1,0 +1,11 @@
+--- a/tfa98xx.c
++++ b/tfa98xx.c
+@@ -1837,7 +1837,7 @@
+ 		    substream->stream != SNDRV_PCM_STREAM_PLAYBACK ||
+ 		    tfa98xx->dsp_fw_state != TFA98XX_DSP_FW_OK || rate != 48000 ||
+ 		    params_channels(params) != 4 ||
+-		    params_format(params) != SNDRV_PCM_FORMAT_S32_LE)
++		    params_format(params) != SNDRV_PCM_FORMAT_S16_LE)
+ 			return -EPERM;
+ 		/* No writable mixer/calibration controls in the diagnostic. */
+ 		prof_idx = -ENOENT;

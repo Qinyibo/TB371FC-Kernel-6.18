@@ -1,0 +1,38 @@
+--- a/tb371fc_firstcard_listen.c
++++ b/tb371fc_firstcard_listen.c
+@@ -29,6 +29,9 @@
+ static struct device_node *asm_node, *afe_node, *adm_node;
+ static struct snd_soc_dai_link_component fe_cpu, fe_platform, be_cpu, be_platform;
+ 
++static bool android_media;
++module_param(android_media, bool, 0400);
++MODULE_PARM_DESC(android_media, "Enable normal Android playback in four-QS mode only");
+ static bool permit_test_pcm;
+ module_param(permit_test_pcm, bool, 0400);
+ MODULE_PARM_DESC(permit_test_pcm, "Permit a foreground supervised one-codec test PCM");
+@@ -37,7 +40,8 @@
+ static int tb_fe_startup(struct snd_pcm_substream *s)
+ {
+  int rc;
+- if (!permit_test_pcm || strcmp(current->comm, "tb371fc-beep") ||
++ if (!permit_test_pcm ||
++     (!android_media && strcmp(current->comm, "tb371fc-beep")) ||
+      s->stream != SNDRV_PCM_STREAM_PLAYBACK) {
+   pr_info_ratelimited("TB371FC_PCM: FE blocked opt=%d task=%s stream=%d\n",
+                       permit_test_pcm, current->comm, s->stream);
+@@ -146,7 +150,8 @@
+      !of_machine_is_compatible("lenovo,spinel"))
+   return -ENODEV;
+ 
+- if (audition_addr < 0x34 || audition_addr > 0x37)
++ if (audition_addr < 0x34 || audition_addr > 0x37 ||
++     (android_media && (!qs_group || !permit_test_pcm)))
+   return -EINVAL;
+  links[1].num_codecs = qs_group ? ARRAY_SIZE(amp) : 1;
+ 
+@@ -203,4 +208,4 @@
+ module_init(tb371fc_live_card_init);
+ module_exit(tb371fc_live_card_exit);
+ MODULE_LICENSE("GPL");
+-MODULE_DESCRIPTION("TB371FC native one-codec ASoC preflight, playback unconditionally blocked");
++MODULE_DESCRIPTION("TB371FC QS ASoC, audio requires boot-scoped opt-in");

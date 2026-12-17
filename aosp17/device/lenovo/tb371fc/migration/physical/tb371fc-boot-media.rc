@@ -1,0 +1,7 @@
+on early-init
+    setprop media.settings.xml /vendor/etc/media_profiles.xml
+    setprop debug.stagefright.c2inputsurface -1
+    # DMA-BUF, Gralloc, BufferQueue and BLOB (C2 allocator IDs 16..19).
+    # Frame recycling requires a pooled allocator for byte-buffer output.
+    setprop debug.stagefright.c2-poolmask 983040
+    insmod /vendor/lib/modules/fuse.ko

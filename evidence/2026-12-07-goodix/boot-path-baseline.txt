@@ -1,0 +1,18 @@
+2026-12-07 CST, device-01, USB ADB read-only, workspace HEAD eee074b
+No partition readback; the running kernel release identifies the installed baseline family only.
+hardware=tb371fc
+slot=_a
+kernel=6.18.65-tb371fc-android16-firststage+
+selinux=Permissive
+boot_completed=1
+qsee_listeners=true
+gatekeeper=running
+fingerprint_hal=running
+bootdevice_link=/dev/block/tb371fc-ufshc
+active_frp=/dev/block/loop48
+direct_ufs_frp=/dev/block/sda5
+active_ssd=/dev/block/sda1
+direct_ufs_ssd=/dev/block/sda1
+framework_enrolled_first_entry=1
+hal_deaths=0
+fingerprint_queue=busy

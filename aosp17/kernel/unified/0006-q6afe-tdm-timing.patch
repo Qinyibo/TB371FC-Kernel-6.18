@@ -1,0 +1,61 @@
+Subject: [PATCH] ASoC: qdsp6: send all parsed TDM timing fields to the AFE
+
+The DAI parses data output, sync polarity and data delay but drops
+them before creating the DSP configuration. Forward them through
+the existing typed TDM configuration and reject invalid parameters.
+
+---
+diff --git a/sound/soc/qcom/qdsp6/q6afe.h b/sound/soc/qcom/qdsp6/q6afe.h
+--- a/sound/soc/qcom/qdsp6/q6afe.h
++++ b/sound/soc/qcom/qdsp6/q6afe.h
+@@ -189,6 +189,9 @@
+ 	u16	sync_mode;
+ 	u16	sync_src;
+ 	u16	nslots_per_frame;
++	u16	data_out_enable;
++	u16	invert_sync;
++	u16	data_delay;
+ 	u16	slot_width;
+ 	u16	slot_mask;
+ 	u32	data_align_type;
+diff --git a/sound/soc/qcom/qdsp6/q6afe-dai.c b/sound/soc/qcom/qdsp6/q6afe-dai.c
+--- a/sound/soc/qcom/qdsp6/q6afe-dai.c
++++ b/sound/soc/qcom/qdsp6/q6afe-dai.c
+@@ -271,13 +271,20 @@
+ {
+ 	struct q6afe_dai_data *dai_data = dev_get_drvdata(dai->dev);
+ 	struct q6afe_tdm_cfg *tdm = &dai_data->port_config[dai->id].tdm;
++	const struct q6afe_dai_priv_data *priv = &dai_data->priv[dai->id];
++
++	if (priv->data_out_enable > 1 || priv->invert_sync > 1 || priv->data_delay > 2)
++		return -EINVAL;
+ 
+ 	tdm->bit_width = params_width(params);
+ 	tdm->sample_rate = params_rate(params);
+ 	tdm->num_channels = params_channels(params);
+-	tdm->data_align_type = dai_data->priv[dai->id].data_align;
+-	tdm->sync_src = dai_data->priv[dai->id].sync_src;
+-	tdm->sync_mode = dai_data->priv[dai->id].sync_mode;
++	tdm->data_align_type = priv->data_align;
++	tdm->sync_src = priv->sync_src;
++	tdm->sync_mode = priv->sync_mode;
++	tdm->data_out_enable = priv->data_out_enable;
++	tdm->invert_sync = priv->invert_sync;
++	tdm->data_delay = priv->data_delay;
+ 
+ 	return 0;
+ }
+diff --git a/sound/soc/qcom/qdsp6/q6afe.c b/sound/soc/qcom/qdsp6/q6afe.c
+--- a/sound/soc/qcom/qdsp6/q6afe.c
++++ b/sound/soc/qcom/qdsp6/q6afe.c
+@@ -1393,7 +1393,9 @@
+ 	pcfg->tdm_cfg.sync_mode = cfg->sync_mode;
+ 	pcfg->tdm_cfg.sync_src = cfg->sync_src;
+ 	pcfg->tdm_cfg.nslots_per_frame = cfg->nslots_per_frame;
+-
++	pcfg->tdm_cfg.ctrl_data_out_enable = cfg->data_out_enable;
++	pcfg->tdm_cfg.ctrl_invert_sync_pulse = cfg->invert_sync;
++	pcfg->tdm_cfg.ctrl_sync_data_delay = cfg->data_delay;
+ 	pcfg->tdm_cfg.slot_width = cfg->slot_width;
+ 	pcfg->tdm_cfg.slot_mask = cfg->slot_mask;
+ 	port->scfg = kzalloc(sizeof(*port->scfg), GFP_KERNEL);

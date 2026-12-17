@@ -1,0 +1,70 @@
+Round 2: tb371fc-r108-kexec-handoff-wdt.img 884ac5680b1c931790a5f970c0283169ce0fe758f4a838dff6a08ca7913fe9ac
+[01:05:55 +0.4s] precheck OPD2413_16.0.0.210(CN01) _a
+[01:05:55 +0.8s] pre: 2fb51812b4625573a6ee654b093731a56720fde5a68fa9552acda6a8bd464fd7  /dev/block/by-name/recovery_a
+[01:05:55 +0.8s] pre: 5faf802f3d821512505c42a9fa0dba5b969f135fd5ec3bf6686e8448e741a169  /dev/block/by-name/vbmeta_a
+[01:05:55 +0.8s] pre: d82c51b5b85c8a9c7d8a163d4fc24e61f7abbd93f5728a7235dcfb809e3b8b17  /dev/block/by-name/dtbo_a
+[01:06:06 +11.3s] current-slot: a | is-userspace: no | partition-size:recovery_a:  0x6400000 | unlocked: yes
+[01:06:08 +13.5s] Sending 'recovery_a' (83440 KB)                    OKAY [  2.104s]
+[01:06:08 +13.8s] Writing 'recovery_a'                               OKAY [  0.339s]
+[01:06:08 +13.9s] Finished. Total time: 2.507s
+[01:06:08 +13.9s] Rebooting into recovery                            OKAY [  0.002s]
+[01:06:08 +13.9s] Finished. Total time: 0.002s
+[01:06:08 +0s] waiting for stage 1
+[01:06:26 +18.1s] stage 1 on COM3
+[01:06:29 +21.1s] S1: kernel: 4.19.325-perf+-recovery-kexec
+[01:06:29 +21.1s] S1: online CPUs: 0-7
+[01:06:29 +21.1s] S1: [    1.601083] TB371FC-R108-STAGE1: CDC ACM bound to a600000.dwc3
+[01:06:29 +21.1s] S1: [    3.169450] TB371FC USB gadget report: 6.18 diagnostic kexec_loaded=1
+[01:06:29 +21.1s] S1: [    3.170343] TB371FC USB gadget report: 6.18 handoff cancelled: MSM apps watchdog could not be disabled
+[01:06:29 +21.1s] S1: [    3.179519] TB371FC USB gadget report: 6.18 diagnostic kexec_loaded=0 after unload
+[01:06:29 +21.1s] watching for disconnect / stage 2 / reboot (120s)
+[01:08:30 +142.2s] observation done
+[01:09:41] Waiting for <DEVICE-SERIAL> in Fastboot (up to 900s)...
+[01:10:55] fastboot: current-slot: a Finished. Total time: 0.003s | partition-size:recovery_a:  0x6400000 Finished. Total time: 0.013s
+[01:10:55] Restoring TWRP recovery_a
+[01:10:58] Sending 'recovery_a' (102400 KB)                   OKAY [  2.532s]
+[01:10:58] Writing 'recovery_a'                               OKAY [  0.308s]
+[01:10:58] Finished. Total time: 2.859s
+[01:10:58] Rebooting                                          OKAY [  0.000s]
+[01:10:58] Finished. Total time: 0.000s
+[01:11:22] command is: 'reboot' and there is no value
+[01:11:22] Done processing script file
+[01:11:57] R5: OPD2413_16.0.0.210(CN01) _a 4.19.325-perf+
+[01:11:58] recovery_a match=True
+[01:11:58] vbmeta_a match=True
+[01:11:58] dtbo_a match=True
+[01:11:58] Matched 3/3
+
+Round 3: tb371fc-r108-kexec-handoff-wdt-off.img 659b595567112f24baf96a7a380925df73c1fe489ae3890bba63b7eda3aceff2
+[01:15:35 +0.4s] precheck OPD2413_16.0.0.210(CN01) _a
+[01:15:46 +11s] current-slot: a | is-userspace: no | partition-size:recovery_a:  0x6400000 | unlocked: yes
+[01:15:48 +13.2s] Sending 'recovery_a' (83436 KB)                    OKAY [  2.089s]
+[01:15:48 +13.6s] Writing 'recovery_a'                               OKAY [  0.414s]
+[01:15:48 +13.6s] Finished. Total time: 2.554s
+[01:15:48 +13.6s] Rebooting into recovery                            OKAY [  0.002s]
+[01:15:48 +13.6s] Finished. Total time: 0.002s
+[01:15:48 +0s] waiting for stage 1
+[01:16:07 +18.3s] stage 1 on COM3
+[01:16:09 +21.3s] S1: kernel: 4.19.325-perf+-recovery-kexec
+[01:16:09 +21.3s] S1: online CPUs: 0-7
+[01:16:09 +21.3s] S1: [    1.704744] TB371FC-R108-STAGE1: CDC ACM bound to a600000.dwc3
+[01:16:09 +21.3s] S1: [    3.287830] TB371FC USB gadget report: 6.18 diagnostic kexec_loaded=1
+[01:16:09 +21.3s] S1: [    3.289792] TB371FC USB gadget report: 6.18 handoff: MSM apps watchdog not started (watchdog_v2.enable=0)
+[01:16:09 +21.3s] S1: [    3.289836] TB371FC USB gadget report: 6.18 handoff armed: disconnecting USB and executing kexec in 12 seconds
+[01:16:09 +21.3s] S1: TB371FC-R108-STAGE1 END
+[01:16:09 +21.3s] watching for disconnect / stage 2 / reboot (150s)
+[01:16:18 +30.1s] stage 1 USB gone
+[01:18:40 +171.8s] OBSERVATION DONE - waiting for Fastboot to roll back (900s)
+[01:20:14 +265.4s] Restoring TWRP recovery_a
+[01:20:16 +268.1s] Sending 'recovery_a' (102400 KB)                   OKAY [  2.608s]
+[01:20:17 +268.4s] Writing 'recovery_a'                               OKAY [  0.300s]
+[01:20:17 +268.4s] Finished. Total time: 2.926s
+[01:20:17 +268.4s] Rebooting                                          OKAY [  0.000s]
+[01:20:17 +268.4s] Finished. Total time: 0.000s
+[01:20:41 +293.1s] command is: 'reboot' and there is no value
+[01:20:41 +293.1s] Done processing script file
+[01:21:08 +319.5s] R5: OPD2413_16.0.0.210(CN01) _a 4.19.325-perf+
+[01:21:08 +320.1s] recovery_a match=True
+[01:21:08 +320.1s] vbmeta_a match=True
+[01:21:08 +320.1s] dtbo_a match=True
+[01:21:08 +320.1s] Matched 3/3

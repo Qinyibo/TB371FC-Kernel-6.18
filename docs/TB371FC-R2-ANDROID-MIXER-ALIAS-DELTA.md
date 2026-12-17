@@ -1,0 +1,7 @@
+# Android speaker route: data-plane follow-up
+
+During the live Jelly loop, AudioFlinger routed to logical SPEAKER and advanced its frame counter. The active proprietary HIDL service loaded /vendor/lib/hw/audio.primary.kona.so. No /dev/snd descriptor was observed under that service PID at sample time and the only ALSA playback substream stayed closed. Do not equate HAL write counters with hardware writes.
+
+Live 6.18 card controls include **PRIMARY_TDM_RX_0 Audio Mixer MultiMedia1** and **PRIMARY_TDM_RX_0 Audio Mixer MultiMedia5**. Both were Off during browser playback. The stock board QRD mixer file asks for **PRI_TDM_RX_0 Audio Mixer MultiMedia1** and **PRI_TDM_RX_0 Audio Mixer MultiMedia5**, respectively. That exact spelling mismatch matters; this isn't an absent Q6 routing mixer. The QRD speaker block also asks for Channels/Four, Format/S32_LE, and SampleRate/KHZ_48, which the current diagnostic card does not expose under those names. The generic mixer_paths.xml still selects WSA for speaker and must not be used as an equivalent.
+
+When integrating Android, determine which mixer XML the HAL actually loads before swapping it. Keep the alias correction scoped to QRD speaker paths, and only replace the stock format controls with machine-driver fixed parameters once a protected codec path exposes and validates those parameters. Do not unmute or force mixer controls on the live test build as a substitute for mapping the four-codec card and confirming its calibration.

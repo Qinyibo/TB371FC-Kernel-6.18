@@ -1,0 +1,5 @@
+Test 033 host result
+Captured 2026-11-29 CST for device <DEVICE-SERIAL>, product spinel, A slot, unlocked Fastboot.
+Candidate recovery SHA-256: 799808e2ae10b2e49360eb25c420fbb5b859eebe5f71d35d84d82d4eaeff8a70 (80,080,896 bytes; recovery_a capacity 104,857,600 bytes). Only recovery_a was written.
+The candidate used CDC ACM only for all three compressed RAM images. The board decompressed and verified system successfully at kernel uptime 696.061005 and vendor at 894.813758. While sending data, the Windows serial write timed out after 2,965,504 confirmed compressed bytes. The 9,375,921-byte data image did not reach board-side acceptance or hash verification.
+USB ADB did not enumerate. After the host sender exited, Fastboot identified <DEVICE-SERIAL> again. Since the sender timed out before completing data, this round does not test Android startup and does not by itself establish whether the underlying fault is the CDC gadget, USB controller, or host serial path. Raw logs remain in local `outputs/tb371fc-linux618-android16/local-test-033-device/` and `local-test-033-device-host.log`.

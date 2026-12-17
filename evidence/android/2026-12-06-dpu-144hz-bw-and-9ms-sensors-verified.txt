@@ -1,0 +1,40 @@
+# TB371FC 144Hz DPU 带宽拒帧修复 + 9ms 原生快速冷启动传感器实机验收证据
+
+- 日期时间：2026-12-06 20:44 CST
+- 设备标识：`device-01`（Lenovo TB371FC / SM8250，`product: spinel`，`current-slot: a`，`unlocked: yes`）
+- 验证层级：`DEVICE_VERIFIED`（冷启动零干预、无 72s 等待、无软重启）
+- 镜像三件套 SHA-256：
+  - `boot_a.img`: `dd424d08b0c6c02e8ca41e8bdbb5e29f6f8cd9f58a99f7caabad412f63a962fd`
+  - `vendor-ufs.raw`: `c85d77539daebf70312a06e59013c975c629b8d4e63fcb38ed00d9c038a8e49c`
+  - `super.img`: `83b69f5ef94b25522e41ad5c67d26f26613b7c29d90d5c9aa18cb357399b037d`
+  - `hexagonrpcd` (0001+0002): `8f2d63d132588a69d63a66cc63bef047ab69dbd164de04a53375ab2ee40200d1`
+  - `Image` (DPU max_bw_high=24000000): `aef6bfde797831bbf4121bd2970002824b6c5a381cf63148b1a8e2369f9e1bdf`
+
+## 1. 冷启动 30.52s 首次就绪与 9ms 传感器服务验收
+
+```text
+=== 1. Uptime & Fast Coldboot Sensors (zero wait, zero soft-reboot!) ===
+30.52 185.04
+Total 41 h/w sensors, 41 running 0 disabled clients:
+0x000003fd) bu52053nvx Hall Effect Sensor Non-wakeup | ROHM | ver: 393224 | type: qti.sensor.hall_effect(33171002)
+0x000003fe) bu52053nvx Hall Effect Sensor Wakeup     | ROHM | ver: 393224 | type: qti.sensor.hall_effect(33171002)
+bu52053nvx Hall Effect Sensor Wakeup (handle=0x000003fe, connections=1)
+Total sensor entries: 52
+SystemServerTimingAsync: StartNativeSensorService took to complete: 9ms
+sns_reg_rw files: 281 | persist mount: (ro,seclabel,nosuid,nodev,noatime)
+
+=== 2. DPU 144Hz Bandwidth Check ===
+DPU exceeds_bw count: 0
+
+=== 3. FUSE Storage & Audio HAL & PCM ===
+private mounted null
+emulated;0 mounted null
+00-00: MultiMedia1 (*) :  : playback 1
+00-02: MultiMedia2 (*) :  : capture 1
+/vendor/lib/hw/audio.primary.kona.so mapped in android.hardware.audio.service
+
+=== 4. Baseline Services & Subsystems ===
+Hall-lid: 2219 Hexagon: 479 pd-mapper: 478
+CPU0 gov: schedutil exfat: 1
+Loaded modules: tb371fc_firstcard_listen, snd_usb_audio, snd_soc_wcd938x, fuse
+```

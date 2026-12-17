@@ -1,0 +1,125 @@
+--- a/drivers/input/touchscreen/nt36523/nt36xxx.c
++++ b/drivers/input/touchscreen/nt36523/nt36xxx.c
+@@ -66,6 +66,14 @@
+ #endif
+ 
+ static uint8_t bTouchIsAwake;
++
++static u8 pen_submode;
++module_param(pen_submode, byte, 0644);
++MODULE_PARM_DESC(pen_submode, "Lenovo TB371FC 0x7B pen cmd 4th byte submode (default 0)");
++
++static bool debug_pen_raw;
++module_param(debug_pen_raw, bool, 0644);
++MODULE_PARM_DESC(debug_pen_raw, "Rate-limited dump of raw point_data[61..98] bytes");
+ static DEFINE_MUTEX(nvt_device_lock);
+ 
+ /*******************************************************
+@@ -1120,6 +1128,14 @@
+ 
+ 	input_sync(ts->input_dev);
+ 
++	if (debug_pen_raw) {
++		pr_info_ratelimited("[NVT-pen-raw] 61..79: %02X %02X %02X %02X %02X | %02X %02X %02X %02X %02X %02X %02X %02X %02X %02X %02X %02X %02X %02X\n",
++			point_data[61], point_data[62], point_data[63], point_data[64], point_data[65],
++			point_data[66], point_data[67], point_data[68], point_data[69], point_data[70],
++			point_data[71], point_data[72], point_data[73], point_data[74], point_data[75],
++			point_data[76], point_data[77], point_data[78], point_data[79]);
++	}
++
+ 	if (ts->pen_support && ts->pen_input_dev_enable && !(ts->pen_is_charge)) {
+ /*
+ 		//--- dump pen buf ---
+@@ -1169,7 +1185,7 @@
+ 			} else if (pen_format_id == 0xF0) {
+ 				// report Pen ID
+ 			} else {
+-				NVT_ERR("Unknown pen format id!\n");
++				NVT_ERR("Unknown pen format id: 0x%02X!\n", pen_format_id);
+ 				goto XFER_ERROR;
+ 			}
+ 		} else { // pen_format_id = 0xFF, i.e. no pen present
+@@ -1239,41 +1255,70 @@
+ 	return -ENODEV;
+ }
+ 
++/*
++ * Lenovo TB371FC stock ZUI firmware (novatek_ts_tm_fw_6.bin) uses a 4-byte
++ * 0x7B host command with INVERTED polarity vs Xiaomi Pad 5:
++ *   {EVENT_MAP_HOST_CMD(0x50), 0x7B, 0x01, submode} -> ENABLE pen scan
++ *   {EVENT_MAP_HOST_CMD(0x50), 0x7B, 0x00, 0x00}    -> DISABLE pen scan
++ * Firmware ACKs by clearing EVENT_MAP_HOST_CMD (buf[1] == 0x00) within 20ms.
++ */
+ static int32_t disable_pen_input_device(bool disable)
+ {
+ 	uint8_t buf[8] = {0};
+ 	int32_t ret = 0;
++	int retry;
++	u8 enable_val, sub_val;
+ 
+ 	if (!ts || !ts->pen_support)
+ 		return 0;
+ 
+ 	NVT_LOG("++\n");
+ 	if (!bTouchIsAwake || !ts) {
+-		NVT_LOG("touch suspend, stop set pen state %s", disable ? "DISABLE" : "ENABLE");
++		NVT_LOG("touch suspend, stop set pen state %s\n", disable ? "DISABLE" : "ENABLE");
+ 		goto nvt_set_pen_enable_out;
+ 	}
+ 
+ 	msleep(35);
+ 	disable = (!(ts->pen_input_dev_enable) || ts->pen_is_charge) ? true : disable;
++	enable_val = disable ? 0x00 : 0x01;
++	sub_val = disable ? 0x00 : pen_submode;
+ 
+-	//---set xdata index to EVENT BUF ADDR---
+-	ret = nvt_set_page(ts->mmap->EVENT_BUF_ADDR | EVENT_MAP_HOST_CMD);
++	ret = nvt_set_page(ts->mmap->EVENT_BUF_ADDR);
+ 	if (ret < 0) {
+ 		NVT_ERR("Set event buffer index fail!\n");
+ 		goto nvt_set_pen_enable_out;
+ 	}
+ 
+-	buf[0] = EVENT_MAP_HOST_CMD;
+-	buf[1] = 0x7B;
+-	buf[2] = !!disable;
+-	ret = CTP_SPI_WRITE(ts->client, buf, 3);
+-	if (ret < 0) {
+-		NVT_ERR("set pen %s failed!\n", disable ? "DISABLE" : "ENABLE");
+-		goto nvt_set_pen_enable_out;
++	for (retry = 0; retry < 5; retry++) {
++		buf[0] = EVENT_MAP_HOST_CMD;
++		buf[1] = 0x7B;
++		buf[2] = enable_val;
++		buf[3] = sub_val;
++		ret = CTP_SPI_WRITE(ts->client, buf, 4);
++		if (ret < 0) {
++			NVT_ERR("send Cmd 0x7B 0x%02X 0x%02X write failed (%d)\n",
++				enable_val, sub_val, ret);
++			goto nvt_set_pen_enable_out;
++		}
++
++		msleep(20);
++
++		buf[0] = EVENT_MAP_HOST_CMD;
++		buf[1] = 0xFF;
++		buf[2] = 0xFF;
++		buf[3] = 0xFF;
++		ret = CTP_SPI_READ(ts->client, buf, 4);
++		if (ret >= 0 && buf[1] == 0x00) {
++			NVT_LOG("send Cmd 0x7B 0x%02X 0x%02X success, tried %d times (%s pen)\n",
++				enable_val, sub_val, retry + 1,
++				disable ? "DISABLE" : "ENABLE");
++			goto nvt_set_pen_enable_out;
++		}
+ 	}
+-	NVT_LOG("pen charge state is %s, %s pen input device\n",
+-	ts->pen_is_charge ? "ENABLE" : "DISABLE",
+-	disable ? "DISABLE" : "ENABLE");
++
++	NVT_ERR("send Cmd 0x7B 0x%02X 0x%02X failed, buf[1]=0x%02X\n",
++		enable_val, sub_val, buf[1]);
++	ret = -EIO;
+ 
+ nvt_set_pen_enable_out:
+ 	NVT_LOG("--\n");

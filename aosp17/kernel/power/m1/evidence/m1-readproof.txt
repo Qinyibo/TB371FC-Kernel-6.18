@@ -1,0 +1,31 @@
+1
+RUNNING_UNLOCKED
+1464.05 11092.96
+41168d4908910ea56c6a3bf740ad55c779188a3e9f4ce556cd18138977427515  -
+4b6bfc33fe5464373bafad1f7d53c133e7b6f64140216f85774ea2ac50cd934b  -
+29ac8b8b47495551353623507096a3d3eb3021a8edecd9aea42dd9dc91bd9e23  /vendor/etc/selinux/vendor_sepolicy.cil
+u:object_r:sysfs_batteryinfo:s0 /sys/class/power_supply/tcpm-source-psy-c440000.spmi:pmic@2:typec@1500/current_max
+u:object_r:sysfs_batteryinfo:s0 /sys/class/power_supply/tcpm-source-psy-c440000.spmi:pmic@2:typec@1500/current_now
+u:object_r:sysfs_batteryinfo:s0 /sys/class/power_supply/tcpm-source-psy-c440000.spmi:pmic@2:typec@1500/online
+u:object_r:sysfs_batteryinfo:s0 /sys/class/power_supply/tcpm-source-psy-c440000.spmi:pmic@2:typec@1500/type
+u:object_r:sysfs_batteryinfo:s0 /sys/class/power_supply/tcpm-source-psy-c440000.spmi:pmic@2:typec@1500/usb_type
+u:object_r:sysfs_batteryinfo:s0 /sys/class/power_supply/tcpm-source-psy-c440000.spmi:pmic@2:typec@1500/voltage_max
+u:object_r:sysfs_batteryinfo:s0 /sys/class/power_supply/tcpm-source-psy-c440000.spmi:pmic@2:typec@1500/voltage_min
+u:object_r:sysfs_batteryinfo:s0 /sys/class/power_supply/tcpm-source-psy-c440000.spmi:pmic@2:typec@1500/voltage_now
+1550: 07
+239:          2          0          0          0          0          0          0          0 pmic_arb 560988197 Edge      sig-tx
+242:          0          0          0          0          0          0          0          0 pmic_arb 561184805 Edge      msg-rx
+Discharging
+-152000
+3762000
+2486000
+187
+28
+  status: 2
+  level: 28
+  temperature: 187
+      mLevel=28
+      mCharging=true
+N
+0
+HAL Ready: false

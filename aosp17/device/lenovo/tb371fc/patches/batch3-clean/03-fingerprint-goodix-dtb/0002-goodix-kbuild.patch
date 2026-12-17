@@ -1,0 +1,5 @@
+--- a/tools/biometrics/goodix-fp/Kbuild
++++ b/tools/biometrics/goodix-fp/Kbuild
+@@ -1 +1 @@
+-obj-m += tb371fc_goodix_diag.o
++obj-m += tb371fc_goodix_fp.o

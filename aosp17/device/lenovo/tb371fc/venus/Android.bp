@@ -1,0 +1,28 @@
+cc_binary {
+    name: "tb371fc_codec2_venus",
+    stem: "android.hardware.media.c2-default-service",
+    vendor: true,
+    relative_install_path: "hw",
+    compile_multilib: "64",
+    defaults: ["libcodec2-aidl-defaults"],
+    srcs: ["service.cpp"],
+    shared_libs: [
+        "libavservices_minijail",
+        "libbase",
+        "//external/v4l2_codec2:libv4l2_codec2_v4l2",
+    ],
+    init_rc: ["tb371fc-codec2-venus.rc"],
+    vintf_fragments: ["tb371fc-codec2-venus.xml"],
+    required: [
+        "android.hardware.media.c2-default-seccomp_policy",
+        "tb371fc_codec2_venus_seccomp",
+    ],
+}
+
+prebuilt_etc {
+    name: "tb371fc_codec2_venus_seccomp",
+    vendor: true,
+    sub_dir: "seccomp_policy",
+    src: "android.hardware.media.c2-extended-seccomp_policy",
+    filename_from_src: true,
+}

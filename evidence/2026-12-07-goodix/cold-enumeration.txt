@@ -1,0 +1,18 @@
+
+running
+running
+wrap=0 offset=0
+ fingerprint@2.1-7849    [007] DBZff   136.633115: group_rc:  rc=0
+ fingerprint@2.1-7849    [007] DBZff   136.650643: enum_rc:  rc=0
+ fingerprint@2.1-7849    [007] DBZff   136.650652: enum_count:  count=0
+ fingerprint@2.1-7849    [007] DBZff   136.669382: enum_rc:  rc=0
+ fingerprint@2.1-7849    [007] DBZff   136.669389: enum_count:  count=0
+01-08 20:55:47.694  1099  1099 E AndroidRuntime: Caused by: java.lang.IllegalStateException: Gatekeeper service not available
+01-08 20:57:41.202  7903  8126 D Biometrics/InternalCleanupClient: onEnumerated, remaining: 0
+01-08 20:57:41.202  7903  8126 E Biometrics/InternalEnumerateClient: doTemplateCleanup(): Removing dangling template from framework: <redacted>
+01-08 20:57:41.221  7903  8126 D Biometrics/InternalCleanupClient: onEnumerated, remaining: 0
+01-08 20:57:47.921  8810  8810 D nativeloader: Configuring vendor-clns-9 for unbundled vendor apk /vendor/app/QFingerprintService/QFingerprintService.apk. target_sdk_version=30, uses_libraries=, library_path=/vendor/app/QFingerprintService/lib/arm64:/vendor/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.qualcomm.qti.biometrics.fingerprint.service:/vendor/lib64
+"count":0
+HAL deaths since last reboot: 0
+/data/vendor_de/0/fpdata/finger_0_0.so 95754 bytes
+/data/vendor_de/0/fpdata/finger_0_0_bak.so 95754 bytes

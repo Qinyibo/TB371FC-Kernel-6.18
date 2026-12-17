@@ -1,0 +1,30 @@
+=== uptime ===
+157.97 1045.42
+=== mounts ===
+/dev/block/loop1 /vendor erofs ro,seclabel,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/block/loop2 /data ext4 rw,seclabel,nosuid,nodev,noatime 0 0
+=== Android properties ===
+1
+36
+
+restarting
+restarting
+restarting
+=== SE ===
+Permissive
+=== live CPUs ===
+0-7
+=== display status ===
+connected
+2944x1840
+enabled
+128
+=== files ===
+/system/bin/strace
+total 688
+-rwx------ 1 root root 703496 2026-11-29 12:25 tb371fc-drm-version
+=== services ===
+Service android.security.maintenance: found
+Service android.hardware.security.keymint.IKeyMintDevice/default: found
+Service SurfaceFlinger: not found
+Service android.hardware.graphics.composer3.IComposer/default: not found

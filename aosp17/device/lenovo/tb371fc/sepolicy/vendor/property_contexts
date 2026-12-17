@@ -1,0 +1,6 @@
+vendor.minigbm.debug u:object_r:vendor_tb_minigbm_prop:s0 exact string
+persist.vendor.sensors.sync_request u:object_r:vendor_tb_sensors_prop:s0 exact bool
+persist.vendor.sensors.allow_non_default_discovery u:object_r:vendor_tb_sensors_prop:s0 exact bool
+ro.vendor.bt.bdaddr_path u:object_r:vendor_tb_bt_address_prop:s0 exact string
+vendor.tb371fc.camera.ready u:object_r:vendor_tb_camera_prop:s0 exact string
+vendor.sys.listeners.registered u:object_r:vendor_tb_qseecom_prop:s0 exact bool

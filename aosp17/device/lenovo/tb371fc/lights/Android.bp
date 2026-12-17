@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: Apache-2.0
+rust_binary {
+    name: "android.hardware.lights-service.tb371fc",
+    relative_install_path: "hw",
+    init_rc: ["lights.tb371fc.rc"],
+    vintf_fragments: ["lights.tb371fc.xml"],
+    vendor: true,
+    rustlibs: ["libbinder_rs", "android.hardware.light-V3-rust"],
+    srcs: ["main.rs"],
+}

@@ -1,0 +1,32 @@
+TB371FC normal boot controls, 2026-12-03 Asia/Shanghai
+<DEVICE-SERIAL> / spinel / A / unlocked.
+
+198: device visible in Fastboot at 21:01. A bootable, retries 5, 3785 mV.
+Only recovery_a restored. Rebooted into original TWRP 3.7.1_12-0.
+Root ADB serial <DEVICE-SERIAL>, _a, boot ID 7ffbbff3-7e60-4898-ac65-29f765091ab3.
+recovery_a 104857600 B, 2fb51812b4625573a6ee654b093731a56720fde5a68fa9552acda6a8bd464fd7
+dtbo_a 25165824 B, d82c51b5b85c8a9c7d8a163d4fc24e61f7abbd93f5728a7235dcfb809e3b8b17
+Raw: D:/capture/test-198-restore-twrp/
+
+199: boot v2 / 81498112 B
+SHA-256 94467130369a39af25994f34c5332d49237fe3905ad855274ed81dfa22acd7be
+4.19 Image and DTB from original boot_a; ramdisk from original TWRP.
+Original normal boot cmdline plus androidboot.tb371fc_boot_probe=199.
+Normal reboot from Fastboot reached ADB in 21.844 s. Both /proc/cmdline
+and ro.boot.tb371fc_boot_probe showed 199. Linux 4.19.325-perf+ #53.
+ADB reboot to same-device bootloader Fastboot succeeded.
+Raw: D:/capture/test-199-4.19-normal-boot-control/
+
+200: boot v2 / 57110528 B
+SHA-256 4ee5d7e0651f7b89bc5aed827497658fc403da1c3c85deba029d3139259eb5b0
+190 exact Linux Image, DTB and ramdisk. Only cmdline changed, fitting
+500 bytes entirely in the base field. Flash only boot_a.
+15.078 s between the normal reboot acknowledgment and final same-device
+Fastboot confirmation. CDC capture 0 B. Final slot a, tries 6, 3785 mV.
+Raw: D:/capture/test-200-ack-short-cmdline-normal/
+
+ARM64 Image headers: 4.19 stock text_offset=0x80000, image_size=0x3a3d000;
+190 ACK text_offset=0x0, image_size=0x2ff0000. Both have arm64 magic and
+flags=0xa. Actual bootloader placement in normal mode remains unknown.
+No changes to installed system/vendor, original recovery or original dtbo
+after 198. No regular Android cold boot or data initialization was verified.

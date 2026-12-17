@@ -1,0 +1,40 @@
+TB371FC 212 direct ACK metadata read-only contrast, 2026-12-04 Asia/Shanghai.
+
+MiniMax handed back <DEVICE-SERIAL> in TWRP 4.19.157-perf+, slot _a,
+battery 3786 mV. Codex re-read SHA-256:
+  recovery_a  2fb51812b4625573a6ee654b093731a56720fde5a68fa9552acda6a8bd464fd7
+  boot_a      123f86d1650656ad2581687d59d5bc587b3948d6852ed8e667415dc501833626
+  dtbo_a      d82c51b5b85c8a9c7d8a163d4fc24e61f7abbd93f5728a7235dcfb809e3b8b17
+The boot_a hash is a new handoff baseline following MiniMax 210.
+No Codex flash to boot_a in this run.
+
+212 image 57110528 bytes, SHA-256:
+62cd5e1dfcc4d275ec425c17febe6230d51c13326e5359b6f5ef2b3e9160eb52
+Path D:/capture/test-212-ack-metadata-ro/test-212.img.
+Boot v2, 206 kernel and command line identical. Device-tree content matches
+the MiniMax 211 metadata fix after canonical ordering. 212 uses metadata
+mount flags ro,noload,noatime,nosuid,nodev and the AOSP named-device path.
+The only changed ramdisk member is tb371fc-android-guard, recompiled with
+an 11-second return deadline. All physical UFS nodes remain guarded RO.
+
+Identity and independent recovery backup verified before writing only
+recovery_a. Requested fastboot reboot recovery; neither R108 nor TF or
+per-boot USB payload transfer. The first CDC open was rejected by Windows,
+then COM7 opened and still yielded the kernel startup and AOSP records.
+Device-relative CDC excerpts (raw log line numbers in parentheses):
+  3.872846 Android first-stage handoff with UFS read-only (529)
+  3.898118 __mount(/dev/block/by-name/metadata, /metadata, ext4)=0 (540)
+  3.903869 __mount(/dev/block/dm-2, /system, erofs)=0
+  3.905605 __mount(/dev/block/dm-4, /vendor, erofs)=0
+  10.473726 SELinux: (dev sda15, type f2fs) has no security xattr handler (1794)
+  10.479143 __mount(/dev/block/by-name/userdata, /data, f2fs)=-1 (1802)
+  10.562540 same failure on retry (1855)
+  11.139732 TB371FC_ANDROID_RETURN reason=deadline (2402)
+  11.171808 reboot: Restarting system with command 'bootloader' (2408)
+Host confirmed same serial <DEVICE-SERIAL>, slot a, 3780 mV, tries 7,
+unbootable no, in bootloader Fastboot after the diagnostic.
+
+The metadata first-stage device and read-only mount pass on the device.
+The data failure is independent of the missing metadata mount. Writable
+metadata, FBE keys, user-0, ordinary boot from boot_a and desktop remain
+unverified. Raw CDC, runner, build script and checks are in D:/capture/.

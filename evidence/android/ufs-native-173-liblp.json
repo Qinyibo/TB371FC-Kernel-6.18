@@ -1,0 +1,257 @@
+{
+  "metadata_max_bytes": 65536,
+  "logical_block_size": 4096,
+  "slot_count": 3,
+  "matching_metadata_backups": true,
+  "slots": [
+    {
+      "version": "10.2",
+      "flags": 1,
+      "devices": [
+        {
+          "name": "super",
+          "size": 12884901888,
+          "first_logical_sector": 2048
+        }
+      ],
+      "groups": [
+        {
+          "name": "default",
+          "maximum_bytes": 0,
+          "used_bytes": 0,
+          "headroom_bytes": null
+        },
+        {
+          "name": "qti_dynamic_partitions_a",
+          "maximum_bytes": 12883853312,
+          "used_bytes": 12877033472,
+          "headroom_bytes": 6819840
+        },
+        {
+          "name": "qti_dynamic_partitions_b",
+          "maximum_bytes": 11811160064,
+          "used_bytes": 0,
+          "headroom_bytes": 11811160064
+        }
+      ],
+      "partitions": {
+        "odm_a": {
+          "bytes": 15138816,
+          "attributes": 0,
+          "group": "qti_dynamic_partitions_a"
+        },
+        "odm_b": {
+          "bytes": 0,
+          "attributes": 0,
+          "group": "qti_dynamic_partitions_b"
+        },
+        "product_a": {
+          "bytes": 16777216,
+          "attributes": 0,
+          "group": "qti_dynamic_partitions_a"
+        },
+        "product_b": {
+          "bytes": 0,
+          "attributes": 0,
+          "group": "qti_dynamic_partitions_b"
+        },
+        "system_a": {
+          "bytes": 9932111872,
+          "attributes": 0,
+          "group": "qti_dynamic_partitions_a"
+        },
+        "system_b": {
+          "bytes": 0,
+          "attributes": 0,
+          "group": "qti_dynamic_partitions_b"
+        },
+        "system_ext_a": {
+          "bytes": 2013265920,
+          "attributes": 0,
+          "group": "qti_dynamic_partitions_a"
+        },
+        "system_ext_b": {
+          "bytes": 0,
+          "attributes": 0,
+          "group": "qti_dynamic_partitions_b"
+        },
+        "vendor_a": {
+          "bytes": 899739648,
+          "attributes": 0,
+          "group": "qti_dynamic_partitions_a"
+        },
+        "vendor_b": {
+          "bytes": 0,
+          "attributes": 0,
+          "group": "qti_dynamic_partitions_b"
+        }
+      }
+    },
+    {
+      "version": "10.2",
+      "flags": 1,
+      "devices": [
+        {
+          "name": "super",
+          "size": 12884901888,
+          "first_logical_sector": 2048
+        }
+      ],
+      "groups": [
+        {
+          "name": "default",
+          "maximum_bytes": 0,
+          "used_bytes": 0,
+          "headroom_bytes": null
+        },
+        {
+          "name": "qti_dynamic_partitions_a",
+          "maximum_bytes": 12883853312,
+          "used_bytes": 12877033472,
+          "headroom_bytes": 6819840
+        },
+        {
+          "name": "qti_dynamic_partitions_b",
+          "maximum_bytes": 11811160064,
+          "used_bytes": 0,
+          "headroom_bytes": 11811160064
+        }
+      ],
+      "partitions": {
+        "odm_a": {
+          "bytes": 15138816,
+          "attributes": 0,
+          "group": "qti_dynamic_partitions_a"
+        },
+        "odm_b": {
+          "bytes": 0,
+          "attributes": 0,
+          "group": "qti_dynamic_partitions_b"
+        },
+        "product_a": {
+          "bytes": 16777216,
+          "attributes": 0,
+          "group": "qti_dynamic_partitions_a"
+        },
+        "product_b": {
+          "bytes": 0,
+          "attributes": 0,
+          "group": "qti_dynamic_partitions_b"
+        },
+        "system_a": {
+          "bytes": 9932111872,
+          "attributes": 0,
+          "group": "qti_dynamic_partitions_a"
+        },
+        "system_b": {
+          "bytes": 0,
+          "attributes": 0,
+          "group": "qti_dynamic_partitions_b"
+        },
+        "system_ext_a": {
+          "bytes": 2013265920,
+          "attributes": 0,
+          "group": "qti_dynamic_partitions_a"
+        },
+        "system_ext_b": {
+          "bytes": 0,
+          "attributes": 0,
+          "group": "qti_dynamic_partitions_b"
+        },
+        "vendor_a": {
+          "bytes": 899739648,
+          "attributes": 0,
+          "group": "qti_dynamic_partitions_a"
+        },
+        "vendor_b": {
+          "bytes": 0,
+          "attributes": 0,
+          "group": "qti_dynamic_partitions_b"
+        }
+      }
+    },
+    {
+      "version": "10.2",
+      "flags": 1,
+      "devices": [
+        {
+          "name": "super",
+          "size": 12884901888,
+          "first_logical_sector": 2048
+        }
+      ],
+      "groups": [
+        {
+          "name": "default",
+          "maximum_bytes": 0,
+          "used_bytes": 0,
+          "headroom_bytes": null
+        },
+        {
+          "name": "qti_dynamic_partitions_a",
+          "maximum_bytes": 12883853312,
+          "used_bytes": 12877033472,
+          "headroom_bytes": 6819840
+        },
+        {
+          "name": "qti_dynamic_partitions_b",
+          "maximum_bytes": 11811160064,
+          "used_bytes": 0,
+          "headroom_bytes": 11811160064
+        }
+      ],
+      "partitions": {
+        "odm_a": {
+          "bytes": 15138816,
+          "attributes": 0,
+          "group": "qti_dynamic_partitions_a"
+        },
+        "odm_b": {
+          "bytes": 0,
+          "attributes": 0,
+          "group": "qti_dynamic_partitions_b"
+        },
+        "product_a": {
+          "bytes": 16777216,
+          "attributes": 0,
+          "group": "qti_dynamic_partitions_a"
+        },
+        "product_b": {
+          "bytes": 0,
+          "attributes": 0,
+          "group": "qti_dynamic_partitions_b"
+        },
+        "system_a": {
+          "bytes": 9932111872,
+          "attributes": 0,
+          "group": "qti_dynamic_partitions_a"
+        },
+        "system_b": {
+          "bytes": 0,
+          "attributes": 0,
+          "group": "qti_dynamic_partitions_b"
+        },
+        "system_ext_a": {
+          "bytes": 2013265920,
+          "attributes": 0,
+          "group": "qti_dynamic_partitions_a"
+        },
+        "system_ext_b": {
+          "bytes": 0,
+          "attributes": 0,
+          "group": "qti_dynamic_partitions_b"
+        },
+        "vendor_a": {
+          "bytes": 899739648,
+          "attributes": 0,
+          "group": "qti_dynamic_partitions_a"
+        },
+        "vendor_b": {
+          "bytes": 0,
+          "attributes": 0,
+          "group": "qti_dynamic_partitions_b"
+        }
+      }
+    }
+  ]
+}

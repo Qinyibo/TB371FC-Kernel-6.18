@@ -1,0 +1,68 @@
+{'product': 'spinel', 'serialno': '<DEVICE-SERIAL>', 'current-slot': 'a', 'is-userspace': 'no', 'unlocked': 'yes', 'recovery_a_size': 104857600}
+Backup: 104857600 bytes 2fb51812b4625573a6ee654b093731a56720fde5a68fa9552acda6a8bd464fd7
+Candidate: 83161088 bytes bcb7d7b039a4d6376ae39027ef1a7b7790c04d4e2450c359c2e635c7a463bd11
+
+Sending 'recovery_a' (81212 KB)                    OKAY [  2.113s]
+Writing 'recovery_a'                               OKAY [  0.194s]
+Finished. Total time: 2.365s
+
+Rebooting into recovery                            OKAY [  0.005s]
+Finished. Total time: 0.005s
+
+CDC COM3 USB VID:PID=1D6B:0104 SER= LOCATION=1-1
+R108 accepted host trigger for Linux 6.18
+CDC COM4 USB VID:PID=1D6B:0104 SER= LOCATION=1-1
+CDC > shell iomem
+CDC > read-head boot_a
+CDC > read-head boot_a
+Baseline PASS, 8 cores, 6 LUNs, watchdog and boot_a head 8a63217d92ba20cc94649e8ab1ef4d13e2f44185a7f8fdbc977e4e3aad53f7db
+Live RAM map matches Tianma R5 (7702966272 bytes)
+Baseline returned to Fastboot: {'product': 'spinel', 'serialno': '<DEVICE-SERIAL>', 'current-slot': 'a', 'is-userspace': 'no', 'unlocked': 'yes', 'recovery_a_size': 104857600}
+Rebooting into recovery                            OKAY [  0.013s]
+Finished. Total time: 0.013s
+
+CDC COM3 USB VID:PID=1D6B:0104 SER= LOCATION=1-1
+R108 accepted host trigger for Linux 6.18
+CDC COM4 USB VID:PID=1D6B:0104 SER= LOCATION=1-1
+CDC > shell iomem
+CDC > read-head boot_a
+CDC > read-head boot_a
+Baseline PASS, 8 cores, 6 LUNs, watchdog and boot_a head 8a63217d92ba20cc94649e8ab1ef4d13e2f44185a7f8fdbc977e4e3aad53f7db
+Live RAM map matches Tianma R5 (7702966272 bytes)
+Loading tb371fc-ktz8866.ko 6.18.64-tb371fc-diag-m2-dirty SHA-256 bb219da827947d7c47792db53879745309c62ba431d055ff5977b44f4f6746f7
+Loading panel-novatek-nt36523.ko 6.18.64-tb371fc-diag-m2-dirty SHA-256 1308b98fcd3b8c8ee4b92b9c61c4cec95fb081d68fb01fcd86e317454ca91ea4
+CDC > shell lsmod
+CDC > gpu probe
+3d00000.gpu driver=adreno
+3d6a000.gmu driver=unbound
+DRM render node=/dev/dri/renderD128 dev=226:128
+/sys/bus/platform/drivers/msm_dpu
+DRM render open passed
+[    0.194853] platform 3d6a000.gmu: Adding to iommu group 1
+[   19.060903] adreno 3d00000.gpu: supply vdd not found, using dummy regulator
+[   19.060975] adreno 3d00000.gpu: supply vddcx not found, using dummy regulator
+[   19.087264] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] loaded qcom/a650_sqe.fw from new location
+[   19.087336] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] loaded qcom/a650_gmu.bin from new location
+[   19.088025] [drm] Loaded GMU firmware v2.1.8
+TB371FC OK gpu
+TB371FC REPLY END
+
+CDC > gpu render
+GLES process exit=126
+TB371FC ERROR gpu command
+TB371FC REPLY END
+
+CDC > shell dmesg
+Fastboot after failed trial: {'product': 'spinel', 'serialno': '<DEVICE-SERIAL>', 'current-slot': 'a', 'is-userspace': 'no', 'unlocked': 'yes', 'recovery_a_size': 104857600}
+python : Traceback (most recent call last):
+所在位置 行:2 字符: 313
++ ... mismatch'}; python -u work/gpu-device.py $image $expected "$out/run-s ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "<HOST-HOME>\Documents\Codex\2026-11-28\new-chat-4\work\gpu-device.py", line 124, in <module>
+    main()
+  File "<HOST-HOME>\Documents\Codex\2026-11-28\new-chat-4\work\gpu-device.py", line 99, in main
+    raise RuntimeError("Adreno GLES hardware pixel verification failed")
+RuntimeError: Adreno GLES hardware pixel verification failed

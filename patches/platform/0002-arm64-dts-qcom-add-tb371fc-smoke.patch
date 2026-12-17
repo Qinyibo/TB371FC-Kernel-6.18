@@ -1,0 +1,53 @@
+Subject: [PATCH 2/2] arm64: dts: qcom: Add TB371FC compile probe
+
+Add a minimal board description based on the SM8250 SoC DTSI. The
+archived Kona v2.1 DTB supplies the board tuple and the UART address.
+Use this description for compiler and device tree checks.
+
+diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
+index dffdb219f..fc8edbc65 100644
+--- a/arch/arm64/boot/dts/qcom/Makefile
++++ b/arch/arm64/boot/dts/qcom/Makefile
+@@ -280,6 +280,7 @@ dtb-$(CONFIG_ARCH_QCOM)	+= sm8150-mtp.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8150-sony-xperia-kumano-bahamut.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8150-sony-xperia-kumano-griffin.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-hdk.dtb
++dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-lenovo-tb371fc.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-mtp.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-samsung-r8q.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-samsung-x1q.dtb
+diff --git a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc.dts b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc.dts
+new file mode 100644
+index 000000000..0570dfaef
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc.dts
+@@ -0,0 +1,29 @@
++// SPDX-License-Identifier: BSD-3-Clause
++/dts-v1/;
++
++#include "sm8250.dtsi"
++
++/ {
++	model = "Lenovo Xiaoxin Pad Pro 12.7 (TB371FC)";
++	compatible = "lenovo,tb371fc", "qcom,sm8250";
++
++	/* Match the reference Kona v2.1 boot DTB selection tuple. */
++	qcom,msm-id = <0x164 0x20001>;
++	qcom,board-id = <0 0>;
++
++	aliases {
++		serial0 = &uart2;
++	};
++
++	chosen {
++		stdout-path = "serial0:115200n8";
++	};
++};
++
++&qupv3_id_0 {
++	status = "okay";
++};
++
++&uart2 {
++	status = "okay";
++};

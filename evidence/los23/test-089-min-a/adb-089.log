@@ -1,0 +1,23 @@
+08:56:09.843 watch start port=5038
+09:00:51.165 ADB FIRST SIGHT: TB371FC-LINUX618-DIAG	device
+09:00:51.167 STOP-SERVICES BEGIN
+09:00:51.222 uptime=213.41 1571.40
+09:00:51.265 boot_completed=
+09:00:51.423 before: zygote=running system_server= surfaceflinger=running
+09:00:51.579 stop wfdhdcphalservice          before=running      after=stopped
+09:00:51.729 stop wfdvndservice              before=running      after=stopped
+09:00:51.888 stop wifidisplayhalservice      before=running      after=stopped
+09:00:52.029 stop sxrd                       before=restarting   after=stopped
+09:00:52.166 stop qvrd_vndr                  before=restarting   after=stopped
+09:00:52.294 stop display-color-hal-1-0      before=restarting   after=stopped
+09:00:52.346 updatable_crashing=
+09:00:52.404 updatable_crashing_list=
+09:00:52.404 STOP-SERVICES END
+09:00:57.460 sample up=219.28 1578.63 boot_completed= zygote=running system_server= sf=running powerctl= updatable_crashing=
+09:01:02.447 sample up=224.35 1593.23 boot_completed= zygote=running system_server= sf=running powerctl= updatable_crashing=
+09:01:08.330 sample up=230.24 1623.29 boot_completed= zygote=running system_server= sf=running powerctl= updatable_crashing=1
+09:01:14.182 sample up=236.11 1641.60 boot_completed= zygote=running system_server= sf=running powerctl= updatable_crashing=1
+09:01:20.102 sample up=241.99 1666.88 boot_completed= zygote=running system_server= sf=running powerctl= updatable_crashing=1
+09:01:53.050 sample up=error: closed boot_completed=adb.exe: no devices/emulators found zygote=adb.exe: no devices/emulators found system_server=adb.exe: no devices/emulators found sf=adb.exe: no devices/emulators found powerctl=adb.exe: no devices/emulators found updatable_crashing=adb.exe: no devices/emulators found
+09:01:53.979 DEVICE GONE (last alive 28.3s ago)
+09:01:53.980 watch end seen=True stopped=True

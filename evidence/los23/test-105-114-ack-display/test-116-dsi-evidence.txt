@@ -1,0 +1,74 @@
+﻿[ 1099.537676] TB371FC_D115 pre id=1 ctrl=0x1f7 st0=0x0 clk_ctrl=0x23f clk_st=0x6343 intr=0x2010002
+[ 1099.542204] TB371FC_D115 pre id=1 lane_ctrl=0x10000000 cdma_ctrl=0x14000000 fifo=0x11111310 trig_ctrl=0x80001004 trig_dma=0x1 dma_base=0x2000 dma_len=0x4
+[ 1099.542562] TB371FC_D115 pre id=1 timeout=0x0 ack_err=0x0 dln0_err=0x88888 err_mask=0x13ff3be0 phy_reset=0x0 reset=0x0
+[ 1099.542708] TB371FC_PHY1: usecase=2 status_one=0x22 pll_locked=0 cmn_ctrl0=0x4e clk_cfg0=0x0 clk_cfg1=0x0 lock_ovr=0x80
+[ 1099.543094] TB371FC_D115 win id=1 i=0 st0=0x0 intr=0x2010002 cdma=0x14000000 fifo=0x11111310 trig_dma=0x1 dmalen=0x8
+[ 1099.543269] TB371FC_D115 win id=1 i=1 st0=0x0 intr=0x2010002 cdma=0x14000000 fifo=0x11111310 trig_dma=0x1 dmalen=0x8
+[ 1099.543422] TB371FC_D115 win id=1 i=2 st0=0x0 intr=0x2010002 cdma=0x14000000 fifo=0x11111310 trig_dma=0x1 dmalen=0x8
+[ 1099.543541] TB371FC_D115 win id=1 i=3 st0=0x0 intr=0x2010002 cdma=0x14000000 fifo=0x11111310 trig_dma=0x1 dmalen=0x8
+[ 1099.746191] TB371FC_D115 post id=1 ctrl=0x1f7 st0=0x0 clk_ctrl=0x23f clk_st=0x6343 intr=0x2010002
+[ 1099.746760] TB371FC_D115 post id=1 lane_ctrl=0x10000000 cdma_ctrl=0x14000000 fifo=0x11111310 trig_ctrl=0x80001004 trig_dma=0x1 dma_base=0x2000 dma_len=0x8
+[ 1099.746889] TB371FC_D115 post id=1 timeout=0x0 ack_err=0x0 dln0_err=0x88888 err_mask=0x13ff3be0 phy_reset=0x0 reset=0x0
+[ 1099.747035] TB371FC_PHY1: usecase=2 status_one=0x22 pll_locked=0 cmn_ctrl0=0x4e clk_cfg0=0x0 clk_cfg1=0x0 lock_ovr=0x80
+[ 1099.749262] panel-novatek-nt36523 ae94000.dsi.0: failed to initialize panel: -110
+[ 1100.615773] TB371FC_D115 pre id=1 ctrl=0x1f7 st0=0x0 clk_ctrl=0x23f clk_st=0x6343 intr=0x2010002
+[ 1100.616222] TB371FC_D115 pre id=1 lane_ctrl=0x10000000 cdma_ctrl=0x14000000 fifo=0x11111310 trig_ctrl=0x80001004 trig_dma=0x1 dma_base=0x2000 dma_len=0x8
+[ 1100.616355] TB371FC_D115 pre id=1 timeout=0x0 ack_err=0x0 dln0_err=0x88888 err_mask=0x13ff3be0 phy_reset=0x0 reset=0x0
+[ 1100.616529] TB371FC_PHY1: usecase=2 status_one=0x22 pll_locked=0 cmn_ctrl0=0x4e clk_cfg0=0x0 clk_cfg1=0x0 lock_ovr=0x80
+[ 1100.617011] TB371FC_D115 win id=1 i=0 st0=0x0 intr=0x2010002 cdma=0x14000000 fifo=0x11111310 trig_dma=0x1 dmalen=0x4
+[ 1100.617298] TB371FC_D115 win id=1 i=1 st0=0x0 intr=0x2010002 cdma=0x14000000 fifo=0x11111310 trig_dma=0x1 dmalen=0x4
+[ 1100.617449] TB371FC_D115 win id=1 i=2 st0=0x0 intr=0x2010002 cdma=0x14000000 fifo=0x11111310 trig_dma=0x1 dmalen=0x4
+[ 1100.617829] TB371FC_D115 win id=1 i=3 st0=0x0 intr=0x2010002 cdma=0x14000000 fifo=0x11111310 trig_dma=0x1 dmalen=0x4
+[ 1100.825546] TB371FC_D115 post id=1 ctrl=0x1f7 st0=0x0 clk_ctrl=0x23f clk_st=0x6343 intr=0x2010002
+[ 1100.825728] TB371FC_D115 post id=1 lane_ctrl=0x10000000 cdma_ctrl=0x14000000 fifo=0x11111310 trig_ctrl=0x80001004 trig_dma=0x1 dma_base=0x2000 dma_len=0x4
+[ 1100.825888] TB371FC_D115 post id=1 timeout=0x0 ack_err=0x0 dln0_err=0x88888 err_mask=0x13ff3be0 phy_reset=0x0 reset=0x0
+[ 1100.826069] TB371FC_PHY1: usecase=2 status_one=0x22 pll_locked=0 cmn_ctrl0=0x4e clk_cfg0=0x0 clk_cfg1=0x0 lock_ovr=0x80
+[ 1100.828029] TB371FC_D115 pre id=1 ctrl=0x1f7 st0=0x0 clk_ctrl=0x23f clk_st=0x6343 intr=0x2010002
+[ 1100.828049] TB371FC_D115 pre id=1 lane_ctrl=0x10000000 cdma_ctrl=0x14000000 fifo=0x11111310 trig_ctrl=0x80001004 trig_dma=0x1 dma_base=0x2000 dma_len=0x4
+[ 1100.828066] TB371FC_D115 pre id=1 timeout=0x0 ack_err=0x0 dln0_err=0x88888 err_mask=0x13ff3be0 phy_reset=0x0 reset=0x0
+[ 1100.828183] TB371FC_PHY1: usecase=2 status_one=0x22 pll_locked=0 cmn_ctrl0=0x4e clk_cfg0=0x0 clk_cfg1=0x0 lock_ovr=0x80
+[ 1100.828668] TB371FC_D115 win id=1 i=0 st0=0x0 intr=0x2010002 cdma=0x14000000 fifo=0x11111310 trig_dma=0x1 dmalen=0x4
+[ 1100.828901] TB371FC_D115 win id=1 i=1 st0=0x0 intr=0x2010002 cdma=0x14000000 fifo=0x11111310 trig_dma=0x1 dmalen=0x4
+[ 1100.829064] TB371FC_D115 win id=1 i=2 st0=0x0 intr=0x2010002 cdma=0x14000000 fifo=0x11111310 trig_dma=0x1 dmalen=0x4
+[ 1100.829208] TB371FC_D115 win id=1 i=3 st0=0x0 intr=0x2010002 cdma=0x14000000 fifo=0x11111310 trig_dma=0x1 dmalen=0x4
+[ 1101.030475] TB371FC_D115 post id=1 ctrl=0x1f7 st0=0x0 clk_ctrl=0x23f clk_st=0x6343 intr=0x2010002
+[ 1101.030896] TB371FC_D115 post id=1 lane_ctrl=0x10000000 cdma_ctrl=0x14000000 fifo=0x11111310 trig_ctrl=0x80001004 trig_dma=0x1 dma_base=0x2000 dma_len=0x4
+[ 1101.031002] TB371FC_D115 post id=1 timeout=0x0 ack_err=0x0 dln0_err=0x88888 err_mask=0x13ff3be0 phy_reset=0x0 reset=0x0
+[ 1101.031137] TB371FC_PHY1: usecase=2 status_one=0x22 pll_locked=0 cmn_ctrl0=0x4e clk_cfg0=0x0 clk_cfg1=0x0 lock_ovr=0x80
+[ 1106.766075] TB371FC_D115 pre id=1 ctrl=0x1f7 st0=0x0 clk_ctrl=0x23f clk_st=0x6343 intr=0x2010002
+[ 1106.766523] TB371FC_D115 pre id=1 lane_ctrl=0x10000000 cdma_ctrl=0x14000000 fifo=0x11111310 trig_ctrl=0x80001004 trig_dma=0x1 dma_base=0x2000 dma_len=0x4
+[ 1106.766644] TB371FC_D115 pre id=1 timeout=0x0 ack_err=0x0 dln0_err=0x88888 err_mask=0x13ff3be0 phy_reset=0x0 reset=0x0
+[ 1106.766777] TB371FC_PHY1: usecase=2 status_one=0x22 pll_locked=0 cmn_ctrl0=0x4e clk_cfg0=0x0 clk_cfg1=0x0 lock_ovr=0x80
+[ 1106.767151] TB371FC_D115 win id=1 i=0 st0=0x0 intr=0x2010002 cdma=0x14000000 fifo=0x11111310 trig_dma=0x1 dmalen=0x8
+[ 1106.767324] TB371FC_D115 win id=1 i=1 st0=0x0 intr=0x2010002 cdma=0x14000000 fifo=0x11111310 trig_dma=0x1 dmalen=0x8
+[ 1106.767464] TB371FC_D115 win id=1 i=2 st0=0x0 intr=0x2010002 cdma=0x14000000 fifo=0x11111310 trig_dma=0x1 dmalen=0x8
+[ 1106.767596] TB371FC_D115 win id=1 i=3 st0=0x0 intr=0x2010002 cdma=0x14000000 fifo=0x11111310 trig_dma=0x1 dmalen=0x8
+[ 1106.970437] TB371FC_D115 post id=1 ctrl=0x1f7 st0=0x0 clk_ctrl=0x23f clk_st=0x6343 intr=0x2010002
+[ 1106.970791] TB371FC_D115 post id=1 lane_ctrl=0x10000000 cdma_ctrl=0x14000000 fifo=0x11111310 trig_ctrl=0x80001004 trig_dma=0x1 dma_base=0x2000 dma_len=0x8
+[ 1106.970928] TB371FC_D115 post id=1 timeout=0x0 ack_err=0x0 dln0_err=0x88888 err_mask=0x13ff3be0 phy_reset=0x0 reset=0x0
+[ 1106.971050] TB371FC_PHY1: usecase=2 status_one=0x22 pll_locked=0 cmn_ctrl0=0x4e clk_cfg0=0x0 clk_cfg1=0x0 lock_ovr=0x80
+[ 1106.973025] panel-novatek-nt36523 ae94000.dsi.0: failed to initialize panel: -110
+[ 1107.824592] TB371FC_D115 pre id=1 ctrl=0x1f7 st0=0x0 clk_ctrl=0x23f clk_st=0x6343 intr=0x2010002
+[ 1107.824883] TB371FC_D115 pre id=1 lane_ctrl=0x10000000 cdma_ctrl=0x14000000 fifo=0x11111310 trig_ctrl=0x80001004 trig_dma=0x1 dma_base=0x2000 dma_len=0x8
+[ 1107.825004] TB371FC_D115 pre id=1 timeout=0x0 ack_err=0x0 dln0_err=0x88888 err_mask=0x13ff3be0 phy_reset=0x0 reset=0x0
+[ 1107.825110] TB371FC_PHY1: usecase=2 status_one=0x22 pll_locked=0 cmn_ctrl0=0x4e clk_cfg0=0x0 clk_cfg1=0x0 lock_ovr=0x80
+[ 1107.825473] TB371FC_D115 win id=1 i=0 st0=0x0 intr=0x2010002 cdma=0x14000000 fifo=0x11111310 trig_dma=0x1 dmalen=0x4
+[ 1107.826202] TB371FC_D115 win id=1 i=1 st0=0x0 intr=0x2010002 cdma=0x14000000 fifo=0x11111310 trig_dma=0x1 dmalen=0x4
+[ 1107.826417] TB371FC_D115 win id=1 i=2 st0=0x0 intr=0x2010002 cdma=0x14000000 fifo=0x11111310 trig_dma=0x1 dmalen=0x4
+[ 1107.826559] TB371FC_D115 win id=1 i=3 st0=0x0 intr=0x2010002 cdma=0x14000000 fifo=0x11111310 trig_dma=0x1 dmalen=0x4
+[ 1108.034623] TB371FC_D115 post id=1 ctrl=0x1f7 st0=0x0 clk_ctrl=0x23f clk_st=0x6343 intr=0x2010002
+[ 1108.035379] TB371FC_D115 post id=1 lane_ctrl=0x10000000 cdma_ctrl=0x14000000 fifo=0x11111310 trig_ctrl=0x80001004 trig_dma=0x1 dma_base=0x2000 dma_len=0x4
+[ 1108.035509] TB371FC_D115 post id=1 timeout=0x0 ack_err=0x0 dln0_err=0x88888 err_mask=0x13ff3be0 phy_reset=0x0 reset=0x0
+[ 1108.035643] TB371FC_PHY1: usecase=2 status_one=0x22 pll_locked=0 cmn_ctrl0=0x4e clk_cfg0=0x0 clk_cfg1=0x0 lock_ovr=0x80
+[ 1108.037999] TB371FC_D115 pre id=1 ctrl=0x1f7 st0=0x0 clk_ctrl=0x23f clk_st=0x6343 intr=0x2010002
+[ 1108.038295] TB371FC_D115 pre id=1 lane_ctrl=0x10000000 cdma_ctrl=0x14000000 fifo=0x11111310 trig_ctrl=0x80001004 trig_dma=0x1 dma_base=0x2000 dma_len=0x4
+[ 1108.038442] TB371FC_D115 pre id=1 timeout=0x0 ack_err=0x0 dln0_err=0x88888 err_mask=0x13ff3be0 phy_reset=0x0 reset=0x0
+[ 1108.038538] TB371FC_PHY1: usecase=2 status_one=0x22 pll_locked=0 cmn_ctrl0=0x4e clk_cfg0=0x0 clk_cfg1=0x0 lock_ovr=0x80
+[ 1108.038982] TB371FC_D115 win id=1 i=0 st0=0x0 intr=0x2010002 cdma=0x14000000 fifo=0x11111310 trig_dma=0x1 dmalen=0x4
+[ 1108.039208] TB371FC_D115 win id=1 i=1 st0=0x0 intr=0x2010002 cdma=0x14000000 fifo=0x11111310 trig_dma=0x1 dmalen=0x4
+[ 1108.039391] TB371FC_D115 win id=1 i=2 st0=0x0 intr=0x2010002 cdma=0x14000000 fifo=0x11111310 trig_dma=0x1 dmalen=0x4
+[ 1108.039553] TB371FC_D115 win id=1 i=3 st0=0x0 intr=0x2010002 cdma=0x14000000 fifo=0x11111310 trig_dma=0x1 dmalen=0x4
+[ 1108.246484] TB371FC_D115 post id=1 ctrl=0x1f7 st0=0x0 clk_ctrl=0x23f clk_st=0x6343 intr=0x2010002
+[ 1108.246932] TB371FC_D115 post id=1 lane_ctrl=0x10000000 cdma_ctrl=0x14000000 fifo=0x11111310 trig_ctrl=0x80001004 trig_dma=0x1 dma_base=0x2000 dma_len=0x4
+[ 1108.247051] TB371FC_D115 post id=1 timeout=0x0 ack_err=0x0 dln0_err=0x88888 err_mask=0x13ff3be0 phy_reset=0x0 reset=0x0
+[ 1108.247169] TB371FC_PHY1: usecase=2 status_one=0x22 pll_locked=0 cmn_ctrl0=0x4e clk_cfg0=0x0 clk_cfg1=0x0 lock_ovr=0x80

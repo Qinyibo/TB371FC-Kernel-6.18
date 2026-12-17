@@ -1,0 +1,41 @@
+TB371FC native UFS installation / normal-boot contrasts, 2026-12-03 Asia/Shanghai
+Device <DEVICE-SERIAL> / spinel / A / unlocked. Original TWRP kept independently.
+
+192 installed to logical mapper nodes via root ADB in original TWRP.
+system_a: D:/capture/test-186-ufs-recovery-audit/system.img
+1735544832 B, 688c8152d360d0895142d538e83107a4445abfefacc57ef1df8eff0ecddfa4c9.
+After fsync, mapper matched. An immediate read through the backing super
+device returned af4137ba4a9892e337620a34c5817b739cde6581033c3762a10eb24b050544e9.
+Stopped before vendor. Rebooted through Fastboot to original TWRP with a
+different boot ID, then both paths matched the installed candidate. For the
+next write, flushing the separate backing block cache before readback worked.
+vendor_a: D:/capture/test-186-ufs-recovery-audit/vendor.img
+541409280 B, f0aa7f96c915b6d01731d05f4722cba157a06dbbb1970550b9fb24b7b1886c76.
+Both logical and physical readbacks matched. The remaining extents were left
+in place. Original super metadata matched before and after both targets.
+boot_a: D:/capture/test-185-ack-ufs-data-preflight/native-boot/boot.img
+51593216 B, f219047f141406d9e7742b558aab0bdc7e7c6901d1aefa0efb4a561442fbabec.
+The normal bootloader confirmed the boot_a write. Before that write,
+recovery_a and both original vbmeta digests matched their known stock files.
+Normal reboot at 19:27:40.401; bootloader Fastboot at 19:27:55.253.
+Monotonic return at 14.719 s; slot a, retries 6. No Android USB enumeration.
+Logs: D:/capture/test-192-los23-native-ufs-boot/
+
+193 kept the 192 kernel and DTB, Android first-stage init, fstab and panel
+modules byte-identical. Added a CDC initramfs wrapper to boot_a and kept
+the installed system/vendor. Hash of normal boot candidate:
+eecbb6f08a424c5453fea4f6026307f678fde932e7445c9c6373b3f6bb394b61, 52932608 B.
+Same bootloader return at about 15 s; CDC capture zero bytes.
+Logs: D:/capture/test-193-native-first-stage-cdc/device-r1/
+
+194 wrote the exact proven 190 recovery-mode probe image to boot_a:
+048f9155bc010e080966e371cf17567c4007044ade1dd52c03d9cd7b3f3a24ce, 57110528 B.
+Normal boot returned to Fastboot around 15 s; CDC capture zero bytes.
+190 produced six UFS LUNs, five mounted stock filesystems and CDC logs
+when started from recovery_a. Thus comparing paths is higher value than
+adding more Android log collection to the normal boot image.
+Logs: D:/capture/test-194-known-ack-normal-boot/device-r1/
+
+No change to recovery_a, dtbo_a, vbmeta, B-slot payloads or userdata in
+192–194. Following 194, original recovery restarted over host-only controls.
+Absence of CDC alone does not identify the firmware or exact failure stage.

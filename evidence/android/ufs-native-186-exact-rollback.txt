@@ -1,0 +1,27 @@
+Exact v1.9.2 recovery source discovery, 2026-12-03 Asia/Shanghai
+<DEVICE-SERIAL>, A slot. This is a host-only check; no writes.
+The original flash-tail log references the full ROM directory below.
+A separate no-wipe v1.9.2 package carries boot and add-ons but is not this source.
+All digests below are SHA-256.
+
+{
+  "source": "C:\\Users\\Administrator\\Documents\\Codex\\2026-11-28\\lenovo-tb371fc-memory-optimization-rom-rom\\work\\TB371FC_ColorOS16_v27_r108_KB53_v1.9.2_KernelSU_FullROM_20261128\\super-parts-32m",
+  "parts_verified": 385,
+  "expanded_size": 12884901888,
+  "manifest_sha256": "0a111980d4c9115f65d2e292d38c6eb7ac3a389127fb7e55b0b56e7ea3c50ad6",
+  "elapsed_seconds": 9.7
+}
+
+odm_a 15138816 sha256=eec06da5d0fbab6808028cc7341a495ed810de30b7f931db988ca664a9525a17 live_extents_match=True
+product_a 16777216 sha256=81ac53e21ba52c106e5b487267bba97ebd68357138cd6de181ecef7f57930d39 live_extents_match=True
+system_a 9932111872 sha256=257a138b48afb87e3cd46c19052d3e74901c85de0a1b086655d02ad86af522e7 live_extents_match=True
+system_ext_a 2013265920 sha256=feb870fa253a52ee51e24ec4ea80155722277abb6e5943f971588d96c97e0735 live_extents_match=True
+vendor_a 899739648 sha256=69d0d33d3b2fc9fe95674693f4d5f51140fcb51e0ca4072018d8e7600ad32a65 live_extents_match=True
+
+boot_a.img 100663296 6f77311bff0f41c2e07e0d377c55c9601f8f3c805813dc2f755a1f2a106d089e
+vbmeta_a.img 65536 5faf802f3d821512505c42a9fa0dba5b969f135fd5ec3bf6686e8448e741a169
+vbmeta_system_a.img 65536 848f04a7cf01cbfc68640ece4895e1aa00c6ba5cbf385c81b395f51da0829fef
+
+All five logical digests match evidence/los23/local-test-179-ack-ufs-rollback/ufs-live-probe.txt.
+Both vbmeta digests match evidence/android/ufs-native-173-readback.json. The full boot digest matches 175.
+No packaged fastboot or install script was executed. This proves the bytes needed for rollback, not transfer or restore on the tablet.

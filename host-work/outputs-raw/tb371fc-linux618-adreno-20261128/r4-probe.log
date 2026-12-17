@@ -1,0 +1,13 @@
+3d00000.gpu driver=adreno
+3d6a000.gmu driver=unbound
+DRM render node=/dev/dri/renderD128 dev=226:128
+/sys/bus/platform/drivers/msm_dpu
+DRM render open passed
+[    0.180836] platform 3d6a000.gmu: Adding to iommu group 1
+[   18.979370] adreno 3d00000.gpu: supply vdd not found, using dummy regulator
+[   18.979460] adreno 3d00000.gpu: supply vddcx not found, using dummy regulator
+[   19.004525] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] loaded qcom/a650_sqe.fw from new location
+[   19.004625] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] loaded qcom/a650_gmu.bin from new location
+[   19.005303] [drm] Loaded GMU firmware v2.1.8
+TB371FC OK gpu
+TB371FC REPLY END

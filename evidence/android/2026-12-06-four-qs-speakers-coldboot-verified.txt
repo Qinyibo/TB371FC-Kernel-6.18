@@ -1,0 +1,55 @@
+# TB371FC ACK 6.18.65 四扬声器（4x TFA9894 QS）冷启动免手动实机验收证据（脱敏）
+
+- 验证状态：DEVICE_VERIFIED（含用户亲耳确认系统扬声器发声）
+- 测试时间：2026-12-06 15:24–15:35 CST
+- 设备标识：device-01（Lenovo TB371FC / SM8250, product: spinel, current-slot: a, unlocked: yes）
+- 基线分支：collab/ack618-usb-bugfix
+- 内核版本：Linux localhost 6.18.65-tb371fc-android16-firststage+ #10 SMP PREEMPT Sun Dec  6 14:41:41 CST 2026 aarch64
+- 刷写镜像与哈希（仅刷写已授权分区 boot_a 与 super，未触碰 recovery_a，dtbo_a 哈希未变）：
+  - boot_a.img SHA-256: 9b9ad6b84508aed35d25cdc79aea319ebab4298464a4f3dea6e51ffeb786ef09
+  - dtbo_a.img SHA-256: 45fc5e3255adb44d9c3979bb6af9b87508da1508a9230585c38c976be45274c8
+  - vendor-ufs.raw SHA-256: 832fe720200f67bf40fe0e7fab90bfbb60db89adebca8110faf9211f70fdb86f
+  - super.img SHA-256: 7fc0ed19248f6e44351af12b0f113d0a84369d4f0d3404157e2911709f491448
+  - /vendor/lib/hw/audio.primary.kona.so (ARM32) SHA-256: 4c88a253750f8455170a348ab9ba07a801ed0516d2b1d4523f597f566c08e74d
+  - /vendor/firmware/tfa98xx_QS.cnt SHA-256: a3f641609cbb617ea2c3169e5a9edc6c04f89a342e99fd96dacc44f216cdfa81
+
+## 1. 冷启动免手动声卡、HAL 与 4x TFA9894 自动注册状态
+
+$ cat /proc/asound/cards; cat /proc/asound/pcm
+ 0 [TB371FCFirstTFA]: tb371fc-firsttf - TB371FCFirstTFA
+                      TB371FCFirstTFA
+00-00: MultiMedia1 (*) :  : playback 1
+
+$ ls -la /vendor/lib/hw/audio.primary.kona.so
+-rw-r--r-- 1 root root 19300 1969-12-31 13:00 /vendor/lib/hw/audio.primary.kona.so
+
+$ mount | grep audio.primary || echo NO_STUB_BIND_MOUNT
+NO_STUB_BIND_MOUNT
+
+$ PID=$(pidof android.hardware.audio.service); echo AUDIO_HAL_PID=$PID; cat /proc/$PID/maps | grep -iE 'audio\.primary|tinyalsa' | awk '{print $6}' | sort -u
+AUDIO_HAL_PID=1207
+/apex/com.android.vndk.v30/lib/libtinyalsa.so
+/vendor/lib/hw/audio.primary.kona.so
+
+## 2. 冷启动 4 颗功放出厂校准校验与集体 UNMUTE 日志（零 MTP 写回）
+
+[   44.666419] tfa98xx 15-0034: TB371FC_SEQ: QS_INDEX_OK idx=0
+[   44.666952] tfa98xx 15-0035: TB371FC_SEQ: QS_INDEX_OK idx=3
+[   44.667716] tfa98xx 15-0036: TB371FC_SEQ: QS_INDEX_OK idx=2
+[   44.669059] tfa98xx 15-0037: TB371FC_SEQ: QS_INDEX_OK idx=1
+[   44.721103] TB371FC_QS_CARD: registered TB371FCFirstTFA codecs=4 qs_group=1 android_media=1
+[   46.410409] tfa98xx 15-0034: TB371FC_SEQ: CALIBRATION_OK otc=1 ex=1 re25=6626
+[   46.563592] tfa98xx 15-0037: TB371FC_SEQ: CALIBRATION_OK otc=1 ex=1 re25=7006
+[   46.718124] tfa98xx 15-0036: TB371FC_SEQ: CALIBRATION_OK otc=1 ex=1 re25=6892
+[   46.860479] tfa98xx 15-0035: TB371FC_SEQ: CALIBRATION_OK otc=1 ex=1 re25=7028
+[   46.990032] tfa98xx 15-0034: TB371FC_GROUP: UNMUTE rc=0
+[   46.990704] tfa98xx 15-0035: TB371FC_GROUP: UNMUTE rc=0
+[   46.991413] tfa98xx 15-0036: TB371FC_GROUP: UNMUTE rc=0
+[   46.992088] tfa98xx 15-0037: TB371FC_GROUP: UNMUTE rc=0
+[   46.992091] TB371FC_GROUP: all four unmuted
+
+## 3. 人工听音与无回归确认
+
+- 用户亲耳确认 Android 系统声音已通过四扬声器正常发声，播放结束后 4 颗功放全部正常执行 mute 与 out_standby，PCM 关闭。
+- Venus 硬解服务检查：Service android.hardware.media.c2.IComponentStore/v4l2: found
+- 有线 USB ADB 与 144Hz / 息屏 USB 保持基线无回归。

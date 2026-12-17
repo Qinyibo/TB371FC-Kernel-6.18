@@ -1,0 +1,120 @@
+diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
+index 0a84b0ae61910a5785c396c477c713683aab0323..71a2ec9c89c17928e78db65eb5ca7cecaef22479 100644
+--- a/arch/arm64/boot/dts/qcom/Makefile
++++ b/arch/arm64/boot/dts/qcom/Makefile
+@@ -284,6 +284,7 @@ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-lenovo-tb371fc.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-lenovo-tb371fc-usb2.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-lenovo-tb371fc-usb2-display-tianma.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-lenovo-tb371fc-usb2-display-tianma-adreno.dtb
++dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-lenovo-tb371fc-usb2-display-tianma-pcie.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-lenovo-tb371fc-usb2-display-tianma-touch.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-lenovo-tb371fc-usb2-display-boe.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-lenovo-tb371fc-usb2-display-boe-touch.dtb
+diff --git a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-usb2-display-tianma-pcie.dts b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-usb2-display-tianma-pcie.dts
+new file mode 100644
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-usb2-display-tianma-pcie.dts
+@@ -0,0 +1,3 @@
++// SPDX-License-Identifier: BSD-3-Clause
++#include "sm8250-lenovo-tb371fc-usb2-display-tianma.dts"
++#include "sm8250-lenovo-tb371fc-qca6390.dtsi"
+diff --git a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-qca6390.dtsi b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-qca6390.dtsi
+new file mode 100644
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-qca6390.dtsi
+@@ -0,0 +1,95 @@
++// SPDX-License-Identifier: BSD-3-Clause
++
++/ {
++	qca6390-pmu {
++		compatible = "qcom,qca6390-pmu";
++
++		pinctrl-names = "default";
++		pinctrl-0 = <&wlan_en_default>;
++
++		vddaon-supply = <&vreg_s6a>;
++		vddpmu-supply = <&vreg_s6a>;
++		vddrfa0p95-supply = <&vreg_s6a>;
++		vddrfa1p3-supply = <&vreg_s8c>;
++		vddrfa1p9-supply = <&vreg_s5a>;
++		vddpcie1p3-supply = <&vreg_s8c>;
++		vddpcie1p9-supply = <&vreg_s5a>;
++		vddio-supply = <&vreg_s4a>;
++
++		wlan-enable-gpios = <&tlmm 20 GPIO_ACTIVE_HIGH>;
++
++		regulators {
++			vreg_pmu_rfa_cmn: ldo0 {
++				regulator-name = "vreg_pmu_rfa_cmn";
++			};
++
++			vreg_pmu_aon_0p59: ldo1 {
++				regulator-name = "vreg_pmu_aon_0p59";
++			};
++
++			vreg_pmu_wlcx_0p8: ldo2 {
++				regulator-name = "vreg_pmu_wlcx_0p8";
++			};
++
++			vreg_pmu_wlmx_0p85: ldo3 {
++				regulator-name = "vreg_pmu_wlmx_0p85";
++			};
++
++			vreg_pmu_rfa_0p8: ldo5 {
++				regulator-name = "vreg_pmu_rfa_0p8";
++			};
++
++			vreg_pmu_rfa_1p2: ldo6 {
++				regulator-name = "vreg_pmu_rfa_1p2";
++			};
++
++			vreg_pmu_rfa_1p7: ldo7 {
++				regulator-name = "vreg_pmu_rfa_1p7";
++			};
++
++			vreg_pmu_pcie_0p9: ldo8 {
++				regulator-name = "vreg_pmu_pcie_0p9";
++			};
++
++			vreg_pmu_pcie_1p8: ldo9 {
++				regulator-name = "vreg_pmu_pcie_1p8";
++			};
++		};
++	};
++};
++
++&pcie0 {
++	status = "okay";
++};
++
++&pcie0_phy {
++	vdda-phy-supply = <&vreg_l5a>;
++	vdda-pll-supply = <&vreg_l9a>;
++	status = "okay";
++};
++
++&pcieport0 {
++	wifi@0 {
++		compatible = "pci17cb,1101";
++		reg = <0x10000 0 0 0 0>;
++
++		vddrfacmn-supply = <&vreg_pmu_rfa_cmn>;
++		vddaon-supply = <&vreg_pmu_aon_0p59>;
++		vddwlcx-supply = <&vreg_pmu_wlcx_0p8>;
++		vddwlmx-supply = <&vreg_pmu_wlmx_0p85>;
++		vddrfa0p8-supply = <&vreg_pmu_rfa_0p8>;
++		vddrfa1p2-supply = <&vreg_pmu_rfa_1p2>;
++		vddrfa1p7-supply = <&vreg_pmu_rfa_1p7>;
++		vddpcie0p9-supply = <&vreg_pmu_pcie_0p9>;
++		vddpcie1p8-supply = <&vreg_pmu_pcie_1p8>;
++	};
++};
++
++&tlmm {
++	wlan_en_default: wlan-en-default-state {
++		pins = "gpio20";
++		function = "gpio";
++		drive-strength = <16>;
++		bias-disable;
++	};
++};

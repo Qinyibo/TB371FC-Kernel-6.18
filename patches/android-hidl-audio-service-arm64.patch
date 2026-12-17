@@ -1,0 +1,15 @@
+diff --git a/audio/common/all-versions/default/service/Android.bp b/audio/common/all-versions/default/service/Android.bp
+--- a/audio/common/all-versions/default/service/Android.bp
++++ b/audio/common/all-versions/default/service/Android.bp
+@@ -5,7 +5,6 @@
+     vendor: true,
+-    // Only support 32 bit  as the binary must always be installed at the same
+-    // location for init to start it and the build system does not support
+-    // having two binaries installable to the same location even if they are
+-    // not installed in the same build.
+-    compile_multilib: "32",
++    // TB371FC vendor has a real ELF64 Kona primary. Build one service at
++    // the existing install path, with matching 64-bit HIDL implementations.
++    // This is a board-vendor build choice, not a change for other devices.
++    compile_multilib: "64",
+     srcs: ["service.cpp"],

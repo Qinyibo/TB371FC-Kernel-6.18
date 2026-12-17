@@ -1,0 +1,48 @@
+test=170
+host_date=2026-12-03 Asia/Shanghai
+board=<DEVICE-SERIAL> product=spinel slot=a unlocked=yes is-userspace=no
+recovery_a_size=104857600 battery_voltage_mv=3807 battery-soc-ok=yes
+original_recovery_sha256=2fb51812b4625573a6ee654b093731a56720fde5a68fa9552acda6a8bd464fd7
+test_recovery_sha256=eaa715237056e7de2d3d0ac3f95811975c4dd4d897b123c7b95a2b3e6b647f1d
+vendor_sha256=84e3f26efc3ea894cff9e0fc2233ccc85fb1e284aa4d29bb70b617120d7ba021
+raw_logs=D:/capture/test-170-ack-wifi-gauge-live
+host_probes=D:/capture/test-170-ack-wifi-gauge-live-aux
+
+Sending 'recovery_a' (82260 KB) OKAY [2.127s]
+Writing 'recovery_a' OKAY [0.200s]
+Rebooting into recovery OKAY [0.002s]
+vendor: closed after 537075712 bytes
+[2.982142] TB371FC_ANDROID_RETURN_ARMED uptime=2 deadline=900
+[93.683226] block nbd1: NBD_DISCONNECT
+[101.745457] /tb371fc-images/vendor.raw: OK
+[102.995195] TB371FC_ANDROID_RETURN_ARMED uptime=102 deadline=900
+[103.995499] TB371FC_NATIVE_NCM_OFF CDC ACM re-enumerated
+[105.671163] TB371FC_NATIVE_SD QCA6390 mac80211 phy0 ready before Android handoff
+[117.713919] TB371FC_NATIVE_SD MM8013 fuel-gauge module inserted
+[117.713985] TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=1
+
+boot_id=d53bab79-3f35-42d2-878a-bd2f30c3f928
+137.17 first authenticated ADB, capacity 22%
+146.98 MM8013 bound /sys/bus/i2c/drivers/mm8013
+209.57 Android battery present=true level=22 voltage=3756 temperature=226 status=3
+235.39 sys.boot_completed=1 screen_off_timeout_ms=1200000
+249.30 Wi-Fi supplicant=running 2.4_GHz_scan=18 5_GHz_scan=11 saved_count=0
+269.85 Wi-Fi Settings foreground, system loop0 and vendor loop1 read-only
+331.51 kernel=6.18.65-tb371fc-android16-firststage sdk=36 SELinux=Permissive
+331.51 ro.adb.secure=1 zygote64=5846 system_server=6309 surfaceflinger=5848
+331.51 Gatekeeper, KeyMint, SecureClock, SharedSecret/default and /gatekeeper, Keystore maintenance registered
+331.51 CPUs=0-7 DSI-1=connected mode=2944x1840 brightness=102
+331.51 touch_node=NVTCapacitiveTouchScreen watchdog0=active/30s
+398.41 Wi-Fi supplicant=running 2.4_GHz_scan=45 5_GHz_scan=15 saved_count=0 wlan0_ipv4_count=0
+398.41 Wi-Fi runtime directories: 0770 wifi:wifi u:object_r:wpa_data_file:s0
+398.41 MM8013 capacity=21 voltage_now=3770000 current_now=381000 status=Discharging temp=229
+398.41 Android battery present=true level=21 voltage=3774 temperature=229 status=3; AC and USB powered=false
+757.30 system_server=6309 boot_completed=1 capacity=21 voltage_now=3761000 status=Discharging
+843.83 system_server=6309 capacity=20 voltage_now=3742000 status=Discharging
+898.68 zygote64=5846 system_server=6309 surfaceflinger=5848 watchdog0 active, last ping at 891.567805
+[900.017479] TB371FC_ANDROID_RETURN reason=deadline uptime=900 deadline=900
+2026-12-03T08:35:39.837+08:00 Android USB absent
+2026-12-03T08:35:43.774+08:00 Fastboot <DEVICE-SERIAL> enumerated
+Fastboot readback product=spinel current-slot=a unlocked=yes is-userspace=no battery-soc-ok=yes battery-voltage=3768
+console-cdc.txt sha256=6ad14ccf0307b24ed72a32215770239ac40031f3ddd05e3eb55ac11aac4a3bad
+kernel-kmsg.txt sha256=4683de0cd433ea124ab2aa039a3d6d97524d98e5b5735003c4ece80942510be4

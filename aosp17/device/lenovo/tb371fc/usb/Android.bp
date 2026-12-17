@@ -1,0 +1,15 @@
+// SPDX-License-Identifier: Apache-2.0
+cc_binary {
+    name: "android.hardware.usb-service.tb371fc",
+    vendor: true,
+    relative_install_path: "hw",
+    compile_multilib: "64",
+    srcs: ["UsbPort.cpp"],
+    init_rc: ["usb.rc"],
+    vintf_fragments: ["usb.xml"],
+    static_libs: ["android.hardware.usb-V4-ndk"],
+    shared_libs: ["libbinder_ndk", "libcutils", "liblog"],
+    stl: "libc++_static",
+    cpp_std: "c++20",
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+}

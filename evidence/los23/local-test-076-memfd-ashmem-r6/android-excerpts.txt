@@ -1,0 +1,11 @@
+01-09 07:55:47.063  1485  1485 D SystemServerTiming: StartWindowManagerService
+01-09 07:55:47.087  1485  1485 V SystemServerTiming: StartWindowManagerService took to complete: 25ms
+01-09 07:55:47.449  1485  1485 D SystemServerTiming: UpdatePackagesIfNeeded
+01-09 07:55:48.061  1485  1485 V SystemServerTiming: UpdatePackagesIfNeeded took to complete: 611ms
+01-09 07:55:48.535  1485  1485 D SystemServerTiming: StartAudioService
+01-09 07:55:48.535  1485  1485 I SystemServiceManager: Starting com.android.server.audio.AudioService$Lifecycle
+01-09 07:55:49.824   437   437 E sscrpcd : vendor/qcom/proprietary/sensors-see/sscrpcd/src/sscrpcd.cpp:98:listener exits
+01-09 07:55:49.824   437   437 I sscrpcd : vendor/qcom/proprietary/adsprpc/src/fastrpc_apps_user.c:3024: fastrpc_apps_user_deinit done
+01-09 07:55:49.824   437   437 E sscrpcd : vendor/qcom/proprietary/sensors-see/sscrpcd/src/sscrpcd.cpp:109:sscrpcd daemon will restart after 25ms...
+01-09 07:55:49.825  1108  1108 W drmhwc  : Encountered multiple cursor planes for CRTC 90. Ignoring plane 84
+01-09 07:55:49.831  1208  1212 E qdgralloc: Invalid gralloc handle (at 0xb400f51afc20b8d0): ver(12/12) ints(34/23) fds(2/2)

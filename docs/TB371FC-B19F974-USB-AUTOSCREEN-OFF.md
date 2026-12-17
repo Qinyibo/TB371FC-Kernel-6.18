@@ -1,0 +1,5 @@
+# b19f974: automatic screen timeout and wired ADB
+
+2026-12-05 18:23–18:25 China Standard Time. Same boot and slot as [manual screen-off test](TB371FC-B19F974-USB-SCREEN-OFF-READBACK.md). Android reported its board-configured minimum screen-off timeout as 10000 ms, so screen_off_timeout was set to 10000 ms and intentionally left at that value. mStayOn=false. The test began awake; event log confirms the first blanking was an idle timeout about 10 s after screen-on, not a power-button action. A later wake/blank transition occurred during the test; do not describe the entire observation as continuous screen-off.
+
+About 80 s of host-only two-second ADB enumeration polls reported the same wired transport (transport_id 187), with no missing/offline state or transport change. At the end, Android reported Dozing, screen=false and the wired ADB shell read succeeded; UDC remained configured and boot ID unchanged. Kernel system-suspend success/fail counters remained 0/0. This passes the automatic screen-blanking USB test for this boot configuration, not system-suspend/resume or fastbootd.

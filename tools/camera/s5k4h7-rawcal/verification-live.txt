@@ -1,0 +1,28 @@
+FACING=1
+CAMERA=0 CODEC_SIZES=[1920x1440, 1920x1080, 1600x1200, 1440x1080, 1280x960, 1280x720, 960x720, 640x480, 320x240]
+PROFILE 4 720x480@30
+PROFILE 5 1280x720@30
+PROFILE 6 1920x1080@30
+ENCODER c2.android.avc.encoder surface=true software=true
+ENCODER OMX.google.h264.encoder surface=true software=true
+ENCODER c2.qti.avc.encoder surface=true software=false
+TRY default chosen=c2.android.avc.encoder
+CODEC_CONFIGURED default
+INPUT_SURFACE default
+JPEG_PASS 320x240 bytes=20966
+ENCODE_PASS default n=40 bytes=461537 camera=40 errors=0
+TRY c2.android.avc.encoder chosen=c2.android.avc.encoder
+CODEC_CONFIGURED c2.android.avc.encoder
+INPUT_SURFACE c2.android.avc.encoder
+JPEG_PASS 320x240 bytes=20493
+ENCODE_PASS c2.android.avc.encoder n=40 bytes=463915 camera=40 errors=0
+PROBE_END
+Success
+Starting: Intent { cmp=org.lineageos.aperture/.CameraLauncher }
+Status: ok
+LaunchState: COLD
+Activity: org.lineageos.aperture/.CameraActivity
+TotalTime: 780
+WaitTime: 783
+Complete
+acfce987698c253f4a9e47c8a498862061c412e5ac6dfb42412579aa97a024eb  /vendor/lib64/hw/camera.qcom.so

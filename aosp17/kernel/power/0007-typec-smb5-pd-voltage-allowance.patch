@@ -1,0 +1,73 @@
+Subject: [PATCH] usb: typec: qcom: allow SMB5 input voltage for PD contracts on TB371FC
+
+The TB371FC port driver only programs the SMB5 input current. When TCPM
+agrees a 12V PD contract, SMB5 still enforces its default 5V input
+voltage OV limit: USBIN_OV asserts and the charger enters PAUSE, so the
+battery discharges despite the PD contract.
+
+Mirror the stock SMB5 PD voltage allowance: when a PD Source_Capabilities
+message arrives, set USBIN_ADAPTER_ALLOW_OVERRIDE to CONTINUOUS before
+TCPM sends its Request, and clear it when sink charging stops. Verified
+on the Honor 65W laptop USB-C charger: 12V/2A contract, VBUS 11.6V,
+USBIN_OV clear, charger FULLON, and the battery charging.
+
+--- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c
++++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c
+@@ -49,6 +49,9 @@
+ #define USB_PDPHY_RX_ACKNOWLEDGE_REG	0x4B
+ #define RX_BUFFER_TOKEN			BIT(0)
+ 
++#define TB371FC_SMB5_USBIN_ADAPTER_ALLOW_OVERRIDE	0x1344
++#define TB371FC_SMB5_ADAPTER_ALLOW_CONTINUOUS		BIT(3)
++
+ #define USB_PDPHY_BIST_MODE_REG		0x4E
+ #define BIST_MODE_MASK			0xF
+ #define BIST_ENABLE			BIT(7)
+@@ -336,7 +339,7 @@
+ 	struct pd_message msg;
+ 	unsigned int size, rx_status;
+ 	unsigned long flags;
+-	int ret;
++	int ret, ret_allow;
+ 
+ 	spin_lock_irqsave(&pmic_typec_pdphy->lock, flags);
+ 
+@@ -365,6 +368,17 @@
+ 	if (ret)
+ 		goto done;
+ 
++	/* A PD source will transition to the requested PDO after our Request. */
++	if (pd_header_type_le(msg.header) == PD_DATA_SOURCE_CAP) {
++		ret_allow = regmap_write(pmic_typec_pdphy->regmap,
++					 TB371FC_SMB5_USBIN_ADAPTER_ALLOW_OVERRIDE,
++					 TB371FC_SMB5_ADAPTER_ALLOW_CONTINUOUS);
++		if (ret_allow)
++			dev_warn(pmic_typec_pdphy->dev,
++				 "failed to allow SMB5 PD input voltage: %d\n",
++				 ret_allow);
++	}
++
+ 	/* Return ownership of RX buffer to hardware */
+ 	ret = regmap_write(pmic_typec_pdphy->regmap,
+ 			   pmic_typec_pdphy->base + USB_PDPHY_RX_ACKNOWLEDGE_REG, 0);
+--- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
++++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
+@@ -349,6 +349,7 @@
+ #define TB371FC_SMB5_USBIN_CMD_IL	0x1340
+ #define TB371FC_SMB5_USBIN_SUSPEND_BIT	BIT(0)
+ #define TB371FC_SMB5_USBIN_ICL_CFG	0x1370
++#define TB371FC_SMB5_USBIN_ADAPTER_ALLOW_OVERRIDE	0x1344
+ #define TB371FC_SMB5_ICL_STEP_MA	50U
+ #define TB371FC_SMB5_SAFE_ICL_MA	500U
+ #define TB371FC_SMB5_MAX_ICL_MA		3000U
+@@ -504,6 +505,10 @@
+ 		port->apsd_tcpc = NULL;
+ 		port->apsd_target_ma = 0;
+ 		port->requested_icl_ma = 0;
++		ret = regmap_write(port->regmap,
++				   TB371FC_SMB5_USBIN_ADAPTER_ALLOW_OVERRIDE, 0);
++		if (ret)
++			return ret;
+ 		tb371fc_smb5_set_icl_ma(port, tcpc, TB371FC_SMB5_SAFE_ICL_MA);
+ 	} else {
+ 		port->sink_enabled = true;

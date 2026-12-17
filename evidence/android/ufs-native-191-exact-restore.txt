@@ -1,0 +1,44 @@
+TB371FC 191 independent recovery rehearsal
+2026-12-03 Asia/Shanghai, <DEVICE-SERIAL> / spinel / A / unlocked
+Raw output and operators: D:/capture/test-191-ufs-twrp-rollback/
+
+Original recovery_a written in bootloader; TWRP 3.7.1_12-0 entered via
+reboot recovery and verified root ADB, device serial and _a. TWRP recovery_a:
+2fb51812b4625573a6ee654b093731a56720fde5a68fa9552acda6a8bd464fd7, 104857600 B.
+Several local ADB servers are active. Port 5038 owned the first USB
+transport; port 5037 owned it after restarting TWRP. The empty port
+did not mean that the USB or recovery had failed.
+
+vendor_a: 899739648 B, 69d0d33d3b2fc9fe95674693f4d5f51140fcb51e0ca4072018d8e7600ad32a65.
+Exact original from D:/capture/test-179-ack-ufs-rollback/vendor_a-v192.raw.
+ADB file sync to tmpfs took 26.35 s, verified full device SHA-256.
+Matched the dm name, size, parent, mount namespace, empty holder list,
+physical extent digest, and original metadata digest. Wrote the whole
+original image with dd conv=notrunc,fsync and matched full SHA-256.
+A fresh TWRP boot re-read the mapper digest, and another fresh boot
+re-read the corresponding 899739648-byte physical vendor extent.
+
+system_a rollback: prefix 1735544832 B at logical offset 0
+SHA-256 a1175c0bf04914e47a8d5e447777d1248b0e7bf390b8a81d86343bf9705c72c2.
+Archive parser revalidated the complete 9932111872-byte original against
+the previously pinned device hash 257a138b48afb87e3cd46c19052d3e74901c85de0a1b086655d02ad86af522e7.
+The captured original super prefix and sparse archive identify the same
+system_a extent; only the candidate's 1735544832-byte range was exported.
+ADB sync 53.68 s. Matched staged file, live physical range, and logical
+mapping. Wrote exactly those already-matching bytes via the dm mapping,
+fsynced, and hashed the same range. A fresh TWRP boot matched it again.
+Rollback file: D:/capture/test-191-ufs-twrp-rollback/system_a-original-prefix.raw.
+
+boot_a: original 100663296 B, 6f77311bff0f41c2e07e0d377c55c9601f8f3c805813dc2f755a1f2a106d089e.
+Original file: D:/TB371FC-release/.patch_cache_v142/boot_a-kb53-ksu33055.img.
+Read matched before operation. The bootloader accepted flash boot_a for
+the exact original image; independent TWRP re-read full SHA-256.
+
+Original super metadata SHA-256 e997550814fc5ecca347a97930d953152a8fa97d8b050411166044008c66c4df
+matched before and after each logical write. No whole-super write,
+different OS bytes, slot switch, vbmeta, userdata or metadata writes.
+Observed recovery boot IDs in order:
+436872a7-b48b-4bbf-8e73-ea275aca9fa6, 33984f74-06f8-4566-9296-c6dccea0c3e3,
+6480dd2b-dea3-42cd-a96a-3a72e61a7b68.
+DeepSeek read-only audit job 106bf4cbe194f3b23eeb87b0b0a01984 completed.
+Audit inputs predated 191; no hardware operation was delegated.

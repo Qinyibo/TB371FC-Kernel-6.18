@@ -1,0 +1,25 @@
+2026-12-07 CST; local analysis, workspace base eee074b.
+Compared qseecomd from the retained TB371FC ZUI 16.0.474 vendor reference
+(image hash recorded in zui-vendor-reference.txt), byte-identical to the
+currently installed program. Its native listener startup path writes
+vendor.sys.listeners.registered=true. This is its own readiness signal, not
+proof that every possible listener is healthy or that the Goodix response is valid.
+The previous experimental packer could write that property itself; it also
+ignored nonzero HMAC setup exit status. The new readiness gate removes that
+forced success and requires native readiness, successful bounded HMAC, and
+unchanged qseecomd PID before requesting fingerprint start. The fallback checks
+the same current-boot marker and live PID. Gatekeeper start remains independent
+of the fingerprint gate. No setting was changed on the tablet.
+
+Host validation: packer and both embedded shell scripts pass syntax checks.
+The default blocked build still exits 2; SKIP_VENDOR=1 configuration check
+passes without building. Ten mocked readiness cases passed:
+ready, delayed native readiness, no readiness, stale flag with no daemon,
+HMAC error, daemon changes during HMAC, fallback same PID, fallback stale PID,
+fallback missing marker, fallback readiness flag false.
+
+The live kernel/main buffers no longer contain the first listener/HMAC startup
+events. In archived cold-diag.txt the start of the fingerprint service was
+requested after ten listener registrations and HMAC success, and the first
+enumeration in cold-enumeration.txt was still zero. That remains evidence
+against an early-start-only explanation. No full build or flash performed.

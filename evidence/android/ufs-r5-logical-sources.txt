@@ -1,0 +1,8 @@
+R108 R5 package, streaming read of five logical partitions from verified local sparse chunks.
+The hash and size columns are archive proof. live_extents_match compares only the physical mapping from 173 metadata.
+
+odm_a 15138816 sha256=eec06da5d0fbab6808028cc7341a495ed810de30b7f931db988ca664a9525a17 live_extents_match=True
+product_a 16777216 sha256=8f590c8e5c7a94d3d350c54b4eea6e6597d56d9f5eba4d0373ac5fd55d481bcd live_extents_match=True
+system_a 9932111872 sha256=8e119e3c515440837f7be591b182b1ef163f804bef1312e2c310025e5fc88b7b live_extents_match=True
+system_ext_a 2013265920 sha256=c82350bf2bfd31163c7d7bb95c4904d5d7cb7ace955decaaef9f668707b9d40c live_extents_match=True
+vendor_a 899739648 sha256=ae4b291db68eda3ed1155aa2b32a019c30983c7c8379f5f83faa8bc8eac2168f live_extents_match=True

@@ -1,0 +1,22 @@
+restarting
+
+--- current services ---
+Service android.hardware.graphics.composer3.IComposer/default: not found
+Service android.hardware.graphics.allocator.IAllocator/default: not found
+Service SurfaceFlinger: not found
+--- current HAL files ---
+/vendor/etc/vintf/manifest/vendor.qti.hardware.display.composer-service.xml-38-    </hal>
+/vendor/etc/vintf/manifest/vendor.qti.hardware.display.composer-service.xml-39-    <hal format="hidl">
+/vendor/etc/vintf/manifest/vendor.qti.hardware.display.composer-service.xml:40:        <name>android.hardware.graphics.composer</name>
+/vendor/etc/vintf/manifest/vendor.qti.hardware.display.composer-service.xml-41-        <transport>hwbinder</transport>
+/vendor/etc/vintf/manifest/vendor.qti.hardware.display.composer-service.xml-42-        <version>2.4</version>
+/vendor/etc/vintf/manifest/vendor.qti.hardware.display.composer-service.xml-43-        <interface>
+/vendor/etc/vintf/manifest/vendor.qti.hardware.display.composer-service.xml-44-            <name>IComposer</name>
+/vendor/etc/vintf/manifest/vendor.qti.hardware.display.composer-service.xml-45-            <instance>default</instance>
+--- current gralloc props ---
+[ro.hardware.egl]: [adreno]
+[vendor.gralloc.disable_ubwc]: [0]
+--- display ---
+connected
+2944x1840
+128

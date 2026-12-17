@@ -1,0 +1,37 @@
+Source: local-test-055-device/stage2-cdc.log (line numbers)
+
+1: TB371FC_PSTORE_BEGIN status=mounted
+2: TB371FC_PSTORE_DRIVER_LOG_BEGIN
+3: [    0.000000] OF: reserved mem: 0x000000009e400000..0x000000009e4fffff (1024 KiB) map non-reusable ramoops@9e400000
+4: [    0.041673] pstore: Using crash dump compression: deflate
+5: [    0.041678] printk: legacy console [ramoops-1] enabled
+6: [    0.042021] pstore: Registered ramoops as persistent store backend
+7: [    0.042026] ramoops: using 0x100000@0x9e400000, ecc: 0
+8: TB371FC_PSTORE_DRIVER_LOG_END
+9: TB371FC_PSTORE_END
+10: [    2.693252] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+14: TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+18: [    2.701322] TB371FC_NATIVE_CPUFREQ before-transfer [    0.000000] Kernel command line: console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=10 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive androidboot.tb371fc_usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 nohz=off csdlock_debug=1 trace_event=ipi:ipi_raise,ipi:ipi_entry,csd:csd_queue_cpu,csd:csd_function_entry,csd:csd_function_exit trace_buf_size=32K ftrace_dump_on_oops sysctl.kernel.panic_on_rcu_stall=1
+20: [    2.701608] TB371FC_NATIVE_CPUFREQ before-transfer [    2.693252] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+24: TB371FC_NATIVE_CPUFREQ before-transfer [    0.000000] Kernel command line: console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=10 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive androidboot.tb371fc_usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 nohz=off csdlock_debug=1 trace_event=ipi:ipi_raise,ipi:ipi_entry,csd:csd_queue_cpu,csd:csd_function_entry,csd:csd_function_exit trace_buf_size=32K ftrace_dump_on_oops sysctl.kernel.panic_on_rcu_stall=1
+26: TB371FC_NATIVE_CPUFREQ before-transfer [    2.693252] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+27: TB371FC_NATIVE_CPUFREQ before-transfer [    2.693315] TB371FC_NATIVE_CPUFREQ before-transfer policy0 unavailable
+28: TB371FC_NATIVE_CPUFREQ before-transfer [    2.693353] TB371FC_NATIVE_CPUFREQ before-transfer policy4 unavailable
+29: TB371FC_NATIVE_CPUFREQ before-transfer [    2.693387] TB371FC_NATIVE_CPUFREQ before-transfer policy7 unavailable
+30: [    2.708660] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+31: TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+32: [    2.711680] sdhci_msm 8804000.mmc: Got CD GPIO
+33: [    2.767679] mmc0: SDHCI controller on 8804000.mmc [8804000.mmc] using ADMA 64-bit
+34: [    3.129492] mmc0: new high speed SDXC card at address 59b4
+35: [    3.129880] mmcblk0: mmc0:59b4 SDU1 58.2 GiB
+36: [    3.132805]  mmcblk0: p1 p2 p3 p4 p5 p6 p7
+37: TB371FC_NATIVE_SD_EXPORT_READY sectors=122138624
+38: [   14.048452] gcc-sm8250 100000.clock-controller: sync_state() pending due to 793000.rng
+39: [   14.048471] qnoc-sm8250 163d000.interconnect: sync_state() pending due to 1dfa000.crypto
+40: [   14.048480] qnoc-sm8250 1700000.interconnect: sync_state() pending due to 1dfa000.crypto
+41: [   14.048488] gcc-sm8250 100000.clock-controller: sync_state() pending due to 3d6a000.gmu
+42: [   14.048495] sm8250-gpucc 3d90000.clock-controller: sync_state() pending due to 3d6a000.gmu
+43: [   14.048513] qnoc-sm8250 163d000.interconnect: sync_state() pending due to 9091000.pmu
+44: [   14.048520] qnoc-sm8250 9100000.interconnect: sync_state() pending due to 90b6400.pmu
+45: [   14.048533] gcc-sm8250 100000.clock-controller: sync_state() pending due to 18591000.cpufreq
+46: [   62.436397] random: crng init done

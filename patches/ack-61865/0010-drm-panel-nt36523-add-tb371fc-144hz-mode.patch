@@ -1,0 +1,55 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+Subject: [PATCH] drm/panel: nt36523: add TB371FC 144Hz mode
+
+Add a 144Hz mode for the TB371FC Tianma NT36532 panel. The
+same-model Linux 6.12 reference defines 144Hz with the stock 120Hz porches
+(VFP=26, VSYNC=2, VBP=182) and scales the pixel clock with refresh rate.
+The resulting mode clock is 1,030,248 kHz at 2944x1840.
+Reference: oproskyrin/TB371FC-6.12 at
+d157b92721fbeeab823f56a677b3593babf3afe6, panel-novatek-nt36523.c.
+
+This only registers the DRM mode. Hardware operation and mode switching
+remain subject to physical validation on the ACK 6.18.65 stack.
+
+--- a/drivers/gpu/drm/panel/panel-novatek-nt36523.c
++++ b/drivers/gpu/drm/panel/panel-novatek-nt36523.c
+@@ -1202,6 +1202,19 @@ static const struct drm_display_mode tb371fc_modes[] = {
+ 		.width_mm = 274,
+ 		.height_mm = 171,
+ 	},
++	{
++		.clock = 1030248,
++		.hdisplay = 2944,
++		.hsync_start = 3346,
++		.hsync_end = 3370,
++		.htotal = 3490,
++		.vdisplay = 1840,
++		.vsync_start = 1866,
++		.vsync_end = 1868,
++		.vtotal = 2050,
++		.width_mm = 274,
++		.height_mm = 171,
++	},
+ };
+ 
+ static const struct drm_dsc_config tb371fc_dsc = {
+@@ -1220,6 +1233,6 @@
+-#define TB371FC_DESC(_init) { \
++#define TB371FC_DESC(_init, _num_modes) { \
+ 	.modes = tb371fc_modes, \
+-	.num_modes = ARRAY_SIZE(tb371fc_modes), \
++	.num_modes = (_num_modes), \
+ 	.dsi_info = { .type = "TB371FC-NT36532", .channel = 0, .node = NULL }, \
+ 	.width_mm = 274, .height_mm = 171, .bpc = 8, .lanes = 4, \
+ 	.format = MIPI_DSI_FMT_RGB888, \
+@@ -1229,6 +1242,8 @@
+ }
+ 
+-static const struct panel_desc tb371fc_boe_desc = TB371FC_DESC(tb371fc_boe_init_sequence);
+-static const struct panel_desc tb371fc_tianma_desc = TB371FC_DESC(tb371fc_tianma_init_sequence);
++static const struct panel_desc tb371fc_boe_desc =
++	TB371FC_DESC(tb371fc_boe_init_sequence, 2);
++static const struct panel_desc tb371fc_tianma_desc =
++	TB371FC_DESC(tb371fc_tianma_init_sequence, ARRAY_SIZE(tb371fc_modes));
+ 
+ static int tb371fc_reset(struct panel_info *pinfo)

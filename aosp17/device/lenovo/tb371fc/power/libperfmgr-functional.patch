@@ -1,0 +1,12 @@
+--- a/power-libperfmgr/libperfmgr/include/perfmgr/EventNode.h
++++ b/power-libperfmgr/libperfmgr/include/perfmgr/EventNode.h
+@@ -20,2 +20,3 @@
+ #include <cstddef>
++#include <functional>
+ #include <string>
+--- a/power-libperfmgr/libperfmgr/include/perfmgr/HintManager.h
++++ b/power-libperfmgr/libperfmgr/include/perfmgr/HintManager.h
+@@ -24,2 +24,3 @@
+ #include <cstdint>
++#include <functional>
+ #include <memory>

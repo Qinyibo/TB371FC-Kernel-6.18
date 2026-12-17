@@ -1,0 +1,34 @@
+{
+  "Profiles": [
+    {
+      "Name": "SFMainPolicy",
+      "Actions": [
+        {
+          "Name": "WriteFile",
+          "Params": {
+            "FilePath": "/dev/cpuset/display/cgroup.procs",
+            "Value": "0"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "SFRenderEnginePolicy",
+      "Actions": [
+        {
+          "Name": "JoinCgroup",
+          "Params": {"Controller": "cpuset", "Path": "display"}
+        }
+      ]
+    },
+    {
+      "Name": "TB371FCDisplay",
+      "Actions": [
+        {
+          "Name": "JoinCgroup",
+          "Params": {"Controller": "cpuset", "Path": "display"}
+        }
+      ]
+    }
+  ]
+}

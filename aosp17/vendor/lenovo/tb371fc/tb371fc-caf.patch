@@ -1,0 +1,282 @@
+TB371FC: retain the C208 A/B attribute and UFS swap lists in firmware order.
+
+Use the board GPT implementation exclusively. Do not initialize misc at
+service startup or infer slot A from a failed suffix or block lookup.
+
+--- a/gpt-utils/gpt-utils.h
++++ b/gpt-utils/gpt-utils.h
+@@ -84,0 +85 @@
++// TB371FC C208 has 33 swap names and 39 A/B names. Keep both in order.
+@@ -88,2 +88,0 @@
+-	PTN_MULTIIMGOEM, \
+-	PTN_MULTIIMGQTI, \
+@@ -115,0 +115,2 @@
++	PTN_MULTIIMGOEM, \
++	PTN_MULTIIMGQTI, \
+@@ -118,36 +119 @@
+-	"cpucp", \
+-	"uefi", \
+-	"aop_config", \
+-	"uefisecapp", \
+-	"featenabler", \
+-	"vendor_boot", \
+-	"recovery", \
+-	"qweslicstore", \
+-	"xbl_ramdump", \
+-	"init_boot", \
+-	"cpucp_dtb", \
+-	"pvmfw", \
+-	"spuservice", \
+-	"ipafw", \
+-	"soccp_debug", \
+-	"soccp_dcd", \
+-	"pdp", \
+-	"pdp_cdb", \
+-	"fsg", \
+-	"vbmeta_system", \
+-	"prov", \
+-	"spss", \
+-	"storsec", \
+-	"logo", \
+-	"mdm1m9kefs3", \
+-	"nvdef", \
+-	"oem", \
+-	"storesec", \
+-	"systeminfo", \
+-	"hidden", \
+-	"cda", \
+-	"dto", \
+-	"aes", \
+-	"laf", \
+-	"splash", \
+-	"bootlocker"
++	"cpucp"
+--- a/1.1/libboot_control_qti/libboot_control_qti.cpp
++++ b/1.1/libboot_control_qti/libboot_control_qti.cpp
+@@ -56 +55,0 @@
+-#define BOOT_IMG_PTN_NAME "boot_"
+@@ -59 +57,0 @@
+-#define VENDOR_BOOTCTRL_ENABLE  "ro.vendor.bootctrl.enable"
+@@ -90,2 +87,0 @@
+-bool mGvmqPlatform = false;
+-
+@@ -93 +88,0 @@
+-using ::android::bootable::InitMiscVirtualAbMessageIfNeeded;
+@@ -97 +92 @@
+-unsigned int kMaxNumSlots = 2;
++static constexpr unsigned kMaxNumSlots = ARRAY_SIZE(slot_suffix_arr) - 1;
+@@ -138,2 +133 @@
+-		// Partition could not be found
+-		return PARTITION_MISSING;
++		return errno == ENOENT ? PARTITION_MISSING : PARTITION_STAT_ERROR;
+@@ -149,3 +143,3 @@
+-		return PARTITION_MISSING;
+-	}
+-	return PARTITION_FOUND;
++		return PARTITION_STAT_ERROR;
++	}
++	return S_ISBLK(st.st_mode) ? PARTITION_FOUND : PARTITION_STAT_ERROR;
+@@ -276 +270 @@
+-	if ((num_slots < 1) || (slot > num_slots - 1)) {
++	if (num_slots != kMaxNumSlots || slot >= num_slots) {
+@@ -489,5 +483,3 @@
+-	char platform[256];
+-	property_get(VENDOR_BOOTCTRL_ENABLE , platform, "");
+-	if (!strncmp(platform, "true", strlen("true")))
+-		mGvmqPlatform = true;
+-	return InitMiscVirtualAbMessageIfNeeded();
++	// This device boots from Qualcomm UFS. Virtual A/B metadata belongs
++	// to the snapshot API only. Registration must not write to misc.
++	return get_number_slots() == kMaxNumSlots && get_current_slot() < kMaxNumSlots;
+@@ -498,24 +490,6 @@
+-	if (mGvmqPlatform)
+-		return 2;
+-
+-	struct dirent *de = NULL;
+-	DIR *dir_bootdev = NULL;
+-	unsigned slot_count = 0;
+-	dir_bootdev = opendir(BOOTDEV_DIR);
+-	if (!dir_bootdev) {
+-		ALOGE("%s: Failed to open bootdev dir (%s)",
+-				__func__,
+-				strerror(errno));
+-		return 0;
+-	}
+-	while ((de = readdir(dir_bootdev))) {
+-		if (de->d_name[0] == '.')
+-			continue;
+-		static_assert(AB_SLOT_A_SUFFIX[0] == '_', "Breaking change to slot A suffix");
+-		static_assert(AB_SLOT_B_SUFFIX[0] == '_', "Breaking change to slot B suffix");
+-		if (!strncmp(de->d_name, BOOT_IMG_PTN_NAME,
+-					strlen(BOOT_IMG_PTN_NAME)))
+-			slot_count++;
+-	}
+-	closedir(dir_bootdev);
+-	return slot_count;
++	if (stat_block_device(BOOTDEV_DIR "/boot_a") != PARTITION_FOUND ||
++	    stat_block_device(BOOTDEV_DIR "/boot_b") != PARTITION_FOUND) {
++		ALOGE("Both boot partitions must be present");
++		return UINT_MAX;
++	}
++	return kMaxNumSlots;
+@@ -526,24 +500,4 @@
+-	//The HAL spec requires that we return a number between
+-	//0 to num_slots - 1. Since something went wrong here we
+-	//are just going to return the default slot.
+-
+-	uint32_t num_slots = 0;
+-	char bootSlotProp[PROPERTY_VALUE_MAX] = {'\0'};
+-	unsigned i = 0;
+-	num_slots = get_number_slots();
+-	if (num_slots <= 1) {
+-		//Slot 0 is the only slot around.
+-		return 0;
+-	}
+-	property_get(BOOT_SLOT_PROP, bootSlotProp, "N/A");
+-	if (!strncmp(bootSlotProp, "N/A", strlen("N/A"))) {
+-		ALOGE("%s: Unable to read boot slot property",
+-				__func__);
+-		return 0;
+-	}
+-	//Iterate through a list of partitons named as boot+suffix
+-	//and see which one is currently active.
+-	for (i = 0; slot_suffix_arr[i] != NULL ; i++) {
+-		if (!strncmp(bootSlotProp,
+-					slot_suffix_arr[i],
+-					strlen(slot_suffix_arr[i])))
++	char suffix[PROPERTY_VALUE_MAX];
++	if (property_get(BOOT_SLOT_PROP, suffix, nullptr) > 0) {
++		for (unsigned i = 0; i < kMaxNumSlots; ++i) {
++			if (!strcmp(suffix, slot_suffix_arr[i]))
+@@ -551,2 +505,4 @@
+-	}
+-	return 0;
++		}
++	}
++	ALOGE("Missing or invalid boot slot suffix");
++	return UINT_MAX;
+@@ -556,30 +512,3 @@
+-	if (mGvmqPlatform) {
+-		std::string err;
+-		std::string misc_blk_device = get_bootloader_message_blk_device(&err);
+-		if (misc_blk_device.empty()) {
+-			ALOGE("Could not find bootloader message block device: %s", err.c_str());
+-			return -1;
+-		}
+-		bootloader_message boot;
+-		if (!read_bootloader_message_from(&boot, misc_blk_device, &err)) {
+-			ALOGE(" Failed to read from %s due to %s ", misc_blk_device.c_str(), err.c_str());
+-			return -1;
+-		}
+-		ALOGV(" bootloader_message is : boot.reserved[0] = %c, boot.reserved[1] = %c",
+-					boot.reserved[0], boot.reserved[1]);
+-		boot.reserved[2] = 'y';
+-		if (!write_bootloader_message_to(boot, misc_blk_device, &err)) {
+-			ALOGE("Failed to write to %s  because : %s", misc_blk_device.c_str(), err.c_str());
+-			return -1;
+-		}
+-		bootloader_message boot_verify;
+-		if (!read_bootloader_message_from(&boot_verify, misc_blk_device, &err)) {
+-			ALOGE("Failed to read from %s due to %s ", misc_blk_device.c_str(), err.c_str());
+-			return -1;
+-		}
+-		ALOGV(" bootloader_message : boot_verify.reserved[0] = %c, boot_verify.reserved[1] = %c,boot_verify.reserved[2] = %c",
+-				boot_verify.reserved[0],boot_verify.reserved[1], boot_verify.reserved[2]);
+-	}
+-
+-	unsigned cur_slot = 0;
+-	cur_slot = get_current_slot();
++	const unsigned cur_slot = get_current_slot();
++	if (boot_control_check_slot_sanity(cur_slot))
++		return -1;
+@@ -596,35 +524,0 @@
+-	if (mGvmqPlatform) {
+-		std::string err;
+-		std::string misc_blk_device = get_bootloader_message_blk_device(&err);
+-		if (misc_blk_device.empty()) {
+-			ALOGE("Could not find bootloader message block device: %s", err.c_str());
+-			return -1;
+-		}
+-		unsigned current_slot = get_current_slot();
+-		uint32_t num_slots = get_number_slots();
+-		if ((num_slots < 1) || (current_slot > num_slots - 1)) {
+-			ALOGE("Invalid slot number");
+-			return -1;
+-		}
+-		bootloader_message boot;
+-		if(current_slot == 0)
+-			boot.reserved[0] = 'a';
+-		else
+-			boot.reserved[0] = 'b';
+-		if(slot == 0)
+-			boot.reserved[1] = 'a';
+-		else
+-			boot.reserved[1] = 'b';
+-		boot.reserved[2] = '\0';
+-		if (!write_bootloader_message_to(boot, misc_blk_device, &err)) {
+-			ALOGE("Failed to write to %s  because : %s", misc_blk_device.c_str(), err.c_str());
+-			return -1;
+-		}
+-		bootloader_message boot_verify;
+-		if (!read_bootloader_message_from(&boot_verify, misc_blk_device, &err)) {
+-			ALOGE("Failed to read from %s due to %s ", misc_blk_device.c_str(), err.c_str());
+-			return -1;
+-		}
+-		ALOGV("bootloader_message is : boot_verify.reserved[0] = %c, boot_verify.reserved[1] = %c,boot_verify.reserved[2] = %c",
+-			boot_verify.reserved[0],boot_verify.reserved[1], boot_verify.reserved[2]);
+-	}
+@@ -724,3 +617,0 @@
+-	if (mGvmqPlatform) {
+-		return slot < kMaxNumSlots && slot < get_number_slots();
+-	}
+@@ -745,17 +635,0 @@
+-	if (mGvmqPlatform) {
+-		std::string err;
+-		std::string misc_blk_device = get_bootloader_message_blk_device(&err);
+-		if (misc_blk_device.empty()) {
+-			ALOGE("Could not find bootloader message block device: %s", err.c_str());
+-			return -1;
+-		}
+-		bootloader_message boot_verify;
+-		if (!read_bootloader_message_from(&boot_verify, misc_blk_device, &err)) {
+-			ALOGE("Failed to read from %s due to %s ", misc_blk_device.c_str(), err.c_str());
+-			return -1;
+-		}
+-		if ((boot_verify.reserved[2] == 'y') && (slot == get_current_slot())) {
+-			return 1;
+-		}
+-		return -1;
+-	}
+@@ -785,0 +660,14 @@
++// Require a provisioned Virtual A/B record. Neither querying the HAL
++// nor a malformed record authorizes provisioning a new one.
++static bool has_snapshot_record()
++{
++	misc_virtual_ab_message message{};
++	std::string err;
++	if (!ReadMiscVirtualAbMessage(&message, &err)) {
++		ALOGE("Cannot read Virtual A/B record: %s", err.c_str());
++		return false;
++	}
++	return message.version == MISC_VIRTUAL_AB_MESSAGE_VERSION &&
++	       message.magic == MISC_VIRTUAL_AB_MAGIC_HEADER;
++}
++
+@@ -788,4 +676,3 @@
+-	bool retval = SetMiscVirtualAbMergeStatus(get_current_slot(), status);
+-	ALOGI("%s: MergeStatus = %d, current_slot = %d, returning: %s \n", __func__,
+-			status, get_current_slot(), retval ? "true" : "false");
+-	return retval;
++	const unsigned slot = get_current_slot();
++	return slot < kMaxNumSlots && has_snapshot_record() &&
++	       SetMiscVirtualAbMergeStatus(slot, status);
+@@ -795,0 +683 @@
++	const unsigned slot = get_current_slot();
+@@ -797,2 +685,2 @@
+-	if (!GetMiscVirtualAbMergeStatus(get_current_slot(), &status)) {
+-		ALOGI("%s: MergeStatus read from misc failed, returning unknown\n", __func__);
++	if (slot >= kMaxNumSlots || !has_snapshot_record() ||
++	    !GetMiscVirtualAbMergeStatus(slot, &status))
+@@ -800,2 +687,0 @@
+-	}
+-	ALOGI("%s: Returning MergeStatus = %d\n", __func__, status);

@@ -1,0 +1,272 @@
+diff --git a/scripts/los23/host/device_helper.py b/scripts/los23/host/device_helper.py
+index 6a7dff1..894f216 100644
+--- a/scripts/los23/host/device_helper.py
++++ b/scripts/los23/host/device_helper.py
+@@ -18,7 +18,9 @@ ADB = os.environ.get("TB371FC_ADB", "adb")
+ FASTBOOT = os.environ.get("TB371FC_FASTBOOT", "fastboot")
+ SERIAL = os.environ["TB371FC_DEVICE_SERIAL"]
+ BUILD = "OPD2413_15.0.1.801(CN01)"
+-BACKUP = SCRIPTS.parent / "artifacts/2026-11-25/inputs/recovery-a-full-rollback.img"
++BACKUP = Path(os.environ.get(
++    "TB371FC_ROLLBACK", SCRIPTS.parent / "artifacts/2026-11-25/inputs/recovery-a-full-rollback.img",
++))
+ BACKUP_SHA = "2fb51812b4625573a6ee654b093731a56720fde5a68fa9552acda6a8bd464fd7"
+ END = b"TB371FC REPLY END"
+ 
+diff --git a/scripts/los23/host/test-native-los.py b/scripts/los23/host/test-native-los.py
+index 4b2cbfc..98a6ad3 100644
+--- a/scripts/los23/host/test-native-los.py
++++ b/scripts/los23/host/test-native-los.py
+@@ -3,38 +3,96 @@ import json
+ import os
+ from pathlib import Path
+ import re
++import shutil
++import socket
+ import sys
+ import time
+ 
+ import serial
+ from serial.tools import list_ports
+-from device_helper import FASTBOOT, await_value, device, fastboot_ready, invoke, runner
++from device_helper import BACKUP, BACKUP_SHA, FASTBOOT, await_value, device, fastboot_ready, invoke, runner
+ 
+ RUN = Path(os.environ.get(
+     'TB371FC_LOS_RUN',
+     Path(__file__).resolve().parents[3] / 'artifacts/2026-11-28/android16-firststage-device01-73193d6',
+ )).resolve()
+ CANDIDATE = RUN / os.environ.get('TB371FC_CANDIDATE', 'candidate-test-006')
+-TRANSPORT = RUN / 'candidate-test-006' / 'transport-local'
++TRANSPORT = Path(os.environ.get('TB371FC_LOS_TRANSPORT', RUN / 'candidate-test-006' / 'transport-local'))
+ STAGE1 = 'TB371FC-R108-STAGE1'
+ STAGE2 = 'TB371FC-LINUX618-DIAG'
+ READY = re.compile(rb'TB371FC_ANDROID_IMAGE_READY (system|vendor|data) (\d+)')
+ ACCEPT = re.compile(rb'TB371FC_ANDROID_IMAGE_ACCEPT (system|vendor|data) (\d+)')
++CDC_WRITE_SIZE = 8 * 1024
++NCM_HOST = '<LAN-IP>'
++NCM_TABLET = ('<LAN-IP>', 3716)
++CONSOLE_PROBE = (
++    b"echo TB371FC_ANDROID_CONSOLE_BEGIN; id; uname -r; "
++    b"for p in ro.build.version.sdk ro.boot.slot_suffix sys.boot_completed "
++    b"init.svc.watchdogd-gsi init.svc.servicemanager init.svc.adbd init.svc.zygote apexd.status "
++    b"sys.usb.config sys.usb.state sys.usb.ffs.ready sys.usb.controller; do "
++    b'echo "$p=$(getprop "$p")"; done; '
++    b"grep -E '/dev/block/loop| /dev/binderfs ' /proc/self/mountinfo; "
++    b"ls -ld /dev/usb-ffs/adb /config/usb_gadget/g1 /dev/qseecom; "
++    b"echo TB371FC_ANDROID_CONSOLE_END\n"
++)
++SECURITY_PROBE = (
++    b"echo TB371FC_ANDROID_CONSOLE_BEGIN; id; uname -r; "
++    b"for p in ro.build.version.sdk ro.boot.slot_suffix sys.boot_completed apexd.status "
++    b"init.svc.vendor.keymint-default init.svc.vendor.gatekeeper_nonsecure "
++    b"init.svc.keystore2 init.svc.vold init.svc.zygote init.svc.adbd; do "
++    b'echo "$p=$(getprop "$p")"; done; '
++    b"for s in android.hardware.security.keymint.IKeyMintDevice/default "
++    b"android.hardware.gatekeeper.IGatekeeper/default android.security.maintenance; "
++    b'do service check "$s"; done; '
++    b"logcat -d -t 220 2>/dev/null | grep -Ei 'keymint|keymaster|gatekeeper|keystore2|vold|denied' | tail -n 30; "
++    b"echo TB371FC_ANDROID_CONSOLE_END\n"
++)
+ 
+ 
+-def send(port, name, size, stage_log):
++def send_over_ncm(path):
++    until = time.monotonic() + 45
++    while True:
++        try:
++            peer = socket.create_connection(NCM_TABLET, timeout=2, source_address=(NCM_HOST, 0))
++            break
++        except OSError:
++            if time.monotonic() >= until:
++                raise
++            time.sleep(0.25)
++    with peer, path.open('rb') as source:
++        peer.settimeout(30)
++        with peer.makefile('wb') as output:
++            shutil.copyfileobj(source, output, 256 * 1024)
++        peer.shutdown(socket.SHUT_WR)
++        print(f'Host sent {path.stat().st_size:,} bytes over USB NCM for {path.name}', flush=True)
++
++
++def send(port, name, size, stage_log, pace=False, ncm=False):
+     path = TRANSPORT / f'{name}.gz'
+     if path.stat().st_size != size:
+         raise RuntimeError(f'Size mismatch for {path.name}')
+     print(f'Sending {name}, {size:,} bytes', flush=True)
++    if ncm:
++        send_over_ncm(path)
++        return
+     sent = 0
+     tick = time.monotonic()
++    chunk_size = 4096 if pace else CDC_WRITE_SIZE
+     with path.open('rb') as source:
+-        while chunk := source.read(128 * 1024):
+-            port.write(chunk)
++        while chunk := source.read(chunk_size):
++            try:
++                written = port.write(chunk)
++            except serial.SerialTimeoutException as exc:
++                raise RuntimeError(f"{name}: CDC write timed out after {sent:,} confirmed bytes") from exc
++            if written != len(chunk):
++                raise RuntimeError(f"{name}: short CDC write at {sent:,} bytes ({written}/{len(chunk)})")
+             sent += len(chunk)
++            if sent == len(chunk):
++                print(f'{name}: first {sent:,} transport bytes written', flush=True)
+             if available := port.in_waiting:
+                 stage_log.write(port.read(available))
++            if pace:
++                time.sleep(0.001)
+             if time.monotonic() - tick >= 20:
+                 print(f'{name}: {sent:,}/{size:,}', flush=True)
+                 tick = time.monotonic()
+@@ -42,40 +100,49 @@ def send(port, name, size, stage_log):
+     print(f'Sent {name}', flush=True)
+ 
+ 
+-def capture(output, resume=False):
++def capture(output, resume=False, console_probe=None, pace=False, ncm=False):
+     stage1 = bytearray()
+     pending = bytearray()
+     sent = set()
+     requested = {}
+     announced = {}
+     triggered = False
++    stage1_endpoint = None
+     saw_stage2 = False
+     port = None
+     deadline = time.monotonic() + 180
++    probe_after = None
++    probes_sent = 0
+     try:
+         with (output / 'stage1-cdc.log').open('ab', buffering=0) as first, (output / 'stage2-cdc.log').open('ab', buffering=0) as second:
+             while time.monotonic() < deadline:
+                 endpoints = [item for item in list_ports.comports()
+-                             if item.vid == 0x1d6b and item.pid == 0x0104
+-                             and item.serial_number in {STAGE1, STAGE2}]
++                             if item.device and item.vid == 0x1d6b
++                             and item.pid in ({0x0104, 0x0105} if ncm else {0x0104})
++                             and item.serial_number in {STAGE1, STAGE2, None, ''}]
+                 if len(endpoints) > 1:
+                     raise RuntimeError('Ambiguous CDC endpoints')
+                 if not endpoints:
+                     if port:
+                         port.close()
+                         port = None
+-                    if saw_stage2 and runner.is_fastboot(device):
++                    if triggered and runner.is_fastboot(device):
+                         break
+                     time.sleep(0.2)
+                     continue
+                 entry = endpoints[0]
++                first_stage = entry.pid == 0x0104 and (
++                    entry.serial_number == STAGE1 or
++                    (not entry.serial_number and (not triggered or entry.device == stage1_endpoint))
++                )
+                 if port is None or port.port != entry.device:
+                     if port:
+                         port.close()
+                     port = serial.Serial(entry.device, 115200, timeout=0.1, write_timeout=10, xonxoff=False)
+                     print(f'Opened {entry.serial_number} {entry.device}', flush=True)
+-                    if entry.serial_number == STAGE2 and not saw_stage2:
++                    if not first_stage and not saw_stage2:
+                         saw_stage2 = True
++                        triggered = True
+                         deadline = time.monotonic() + 1200
+                         if resume:
+                             size = (TRANSPORT / 'system.gz').stat().st_size
+@@ -89,21 +156,38 @@ def capture(output, resume=False):
+                     port = None
+                     time.sleep(0.15)
+                     continue
+-                if entry.serial_number == STAGE1:
++                if first_stage:
+                     first.write(chunk)
+-                    if not triggered:
+-                        stage1.extend(chunk.replace(b'\r\n', b'\n'))
+-                        if b'online CPUs: 0\n' in stage1 and b'6.18 handoff ready: waiting for one host trigger' in stage1:
++                    stage1.extend(chunk.replace(b'\r\n', b'\n'))
++                    if b'online CPUs: 0\n' in stage1 and b'6.18 handoff ready: waiting for one host trigger' in stage1:
++                        if not triggered:
+                             port.write(b'TB371FC-LINUX618\n')
+-                            port.flush()
++                            stage1_endpoint = entry.device
+                             triggered = True
++                        else:
++                            port.write(b'TB371FC-FASTBOOT\n')
++                        port.flush()
++                        stage1.clear()
+                     continue
+                 second.write(chunk)
++                if console_probe and probe_after is not None and probes_sent < 3 and time.monotonic() >= probe_after:
++                    port.write(b'\nstty -echo\n' + console_probe)
++                    port.flush()
++                    probes_sent += 1
++                    probe_after = time.monotonic() + 12
+                 pending.extend(chunk)
+                 while b'\n' in pending:
+                     raw, _, pending = pending.partition(b'\n')
+                     if b'TB371FC_ANDROID_' in raw or b'TB371FC_NATIVE_' in raw or b'TB371FC-LINUX618-DIAG:' in raw:
+                         print(raw.decode(errors='replace'), flush=True)
++                    if console_probe and probe_after is None and any(mark in raw for mark in (
++                        b'TB371FC_NATIVE_WATCHDOG_RELEASED', b'TB371FC_NATIVE_WATCHDOG_RETAINED',
++                    )):
++                        probe_after = time.monotonic() + (55 if console_probe == SECURITY_PROBE else 25)
++                    if probes_sent and raw.strip() == b'TB371FC_ANDROID_CONSOLE_END':
++                        port.write(b'reboot bootloader\n')
++                        port.flush()
++                        return True
+                     if match := READY.search(raw):
+                         name, advertised_size = match[1].decode(), int(match[2])
+                         if name in announced:
+@@ -123,7 +207,7 @@ def capture(output, resume=False):
+                             raise RuntimeError(f'Unexpected acceptance of {name} with {size} bytes')
+                         if name in sent:
+                             continue
+-                        send(port, name, size, second)
++                        send(port, name, size, second, pace, ncm)
+                         sent.add(name)
+                     if b'TB371FC_ANDROID_REBOOT_BOOTLOADER' in raw:
+                         return
+@@ -146,20 +230,39 @@ def main():
+     digest, name = (CANDIDATE / 'recovery.sha256').read_text().split()
+     image = CANDIDATE / name
+     runner.verify_image(image, digest)
++    console_probe = None
++    if '--security-probe' in sys.argv[2:]:
++        console_probe = SECURITY_PROBE
++    elif '--console-probe' in sys.argv[2:]:
++        console_probe = CONSOLE_PROBE
++    ncm = '--ncm' in sys.argv[2:]
++    if '--attach' in sys.argv[2:]:
++        if not ncm:
++            raise RuntimeError('--attach requires the dedicated Stage-2 NCM endpoint')
++        console_complete = capture(output, resume=True, console_probe=console_probe, ncm=True)
++        result = await_value(75, fastboot_ready)
++        (output / 'returned-fastboot.json').write_text(json.dumps(result, indent=2) + '\n')
++        if console_probe and not console_complete:
++            raise RuntimeError('Returned to Fastboot without completing the Android console probe')
++        return
+     target = await_value(12, fastboot_ready)
+     size = int(invoke(FASTBOOT, 'getvar', 'partition-size:recovery_a').split('0x')[1].split()[0], 16)
+     if image.stat().st_size > size:
+         raise RuntimeError('Recovery image exceeds the confirmed partition size')
+     (output / 'preflight.json').write_text(json.dumps({**target, 'candidate_sha256': digest, 'partition_bytes': size}, indent=2) + '\n')
+     if '--reuse' not in sys.argv[2:]:
+-        flash = invoke(FASTBOOT, 'flash', 'recovery_a', str(image), timeout=60)
++        runner.verify_image(BACKUP, BACKUP_SHA, exact_size=True)
++        flash = runner.write_recovery(device, image, digest)
+         (output / 'flash.log').write_text(flash)
+         print(flash, end='', flush=True)
+     boot = invoke(FASTBOOT, 'reboot', 'recovery')
+     (output / 'reboot-recovery.log').write_text(boot)
+-    capture(output)
+-    result = await_value(45, fastboot_ready)
++    console_complete = capture(output, console_probe=console_probe, pace='--pace' in sys.argv[2:],
++                               ncm=ncm)
++    result = await_value(75, fastboot_ready)
+     (output / 'returned-fastboot.json').write_text(json.dumps(result, indent=2) + '\n')
++    if console_probe and not console_complete:
++        raise RuntimeError('Returned to Fastboot without completing the Android console probe')
+ 
+ 
+ if __name__ == '__main__':

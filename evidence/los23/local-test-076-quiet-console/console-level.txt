@@ -1,0 +1,22 @@
+215.42 1296.64
+4	4	1	7
+ttyGS0               -W- (EC  p  )  509:0
+ramoops-1            -W- (E   p a)
+Toybox 0.8.12-android multicall binary (see toybox --help)
+
+usage: dmesg [-Cc] [-r|-t|-T] [-n LEVEL] [-s SIZE] [-w|-W]
+
+Print or control the kernel ring buffer.
+
+-C	Clear ring buffer without printing
+-c	Clear ring buffer after printing
+-n	Set kernel logging LEVEL (1-8)
+-r	Raw output (with <level markers>)
+-S	Use syslog(2) rather than /dev/kmsg
+-s	Show the last SIZE many bytes
+-T	Human readable timestamps
+-t	Don't print timestamps
+-w	Keep waiting for more output (aka --follow)
+-W	Wait for output, only printing new messages
+console_rc=0
+4	4	1	7

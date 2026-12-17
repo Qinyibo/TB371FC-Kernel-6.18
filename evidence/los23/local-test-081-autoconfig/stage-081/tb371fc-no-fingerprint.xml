@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- test-081: fingerprint HAL is not present on the isolated recovery guest.
+     Bind-mounted over /vendor/etc/permissions/android.hardware.fingerprint.xml
+     by tb371fc-autoconfig.sh before system_server parses permissions. -->
+<permissions>
+    <unavailable-feature name="android.hardware.fingerprint" />
+</permissions>

@@ -1,0 +1,30 @@
+--- a/drivers/i2c/busses/i2c-qcom-cci.c
++++ b/drivers/i2c/busses/i2c-qcom-cci.c
+@@ -306,7 +306,7 @@
+ 			master, queue);
+ 		cci_reset(cci);
+ 		cci_init(cci);
+-		return -ETIMEDOUT;
++		return -EAGAIN;
+ 	}
+ 
+ 	return cci->master[master].status;
+@@ -490,6 +490,10 @@
+ 	if (ret)
+ 		return ret;
+ 
++	ret = cci_reset(cci);
++	if (ret)
++		return ret;
++
+ 	cci_init(cci);
+ 	return 0;
+ }
+@@ -541,6 +545,7 @@
+ 		master = &cci->master[idx];
+ 		master->adap.quirks = &cci->data->quirks;
+ 		master->adap.algo = &cci_algo;
++		master->adap.retries = 2;
+ 		master->adap.dev.parent = dev;
+ 		master->adap.dev.of_node = of_node_get(child);
+ 		ret = devm_add_action_or_reset(dev, cci_put_of_node, child);

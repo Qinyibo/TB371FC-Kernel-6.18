@@ -1,0 +1,37 @@
+TB371FC 206 minimal normal-boot control, 2026-12-04 Asia/Shanghai.
+
+207 reached Android after an ordinary Fastboot reboot with the complete 206
+ramdisk. Both boot_a and recovery_a held 206, so the logs do not independently
+identify which partition ABL loaded. This control used the same 206 Image,
+DTB, and boot command line,
+changing /init to print a unique CDC marker and return before Android.
+The fixture has a 45-second fallback, omits the optional Android beacon,
+and performs no physical UFS data writes after handoff. Its boot v2 image was
+padded to the verified 100663296-byte boot_a capacity. The two offline
+controls had identical boot fields and ramdisk/DTB readbacks. Their only
+payload difference is the equal-length ACK Image (206 vs 222).
+
+boot-a-check-good.img SHA-256:
+7d1ff254e46ec79ed10ce5edf36bd9582675358f5fd3997020e2fa682bded7f8
+boot-a-check-newer.img (offline only) SHA-256:
+98c6e2120e2d8f1b2406b10edcf0f17af8713063fd9f3b252e625a33004f476d
+Raw: D:/capture/boot-206-226-header-crosscheck/.
+
+<DEVICE-SERIAL> spinel A unlocked preflight passed. Flash of the 206 control
+to boot_a and ordinary Fastboot reboot were confirmed. The host recorded
+5.078 s for the reboot response and 20.547 s for the first same-device
+Fastboot listing (15.469 s). Identity checks completed at 20.844 s
+(15.766 s), A, tries 6, unbootable no, 3836 mV. CDC file 0 bytes, marker
+never seen. The second leg was skipped.
+This is a failed marker control, not a proof of ABL or ACK failure. 207's
+known-good result covered a different initramfs and an earlier device state.
+
+Original TWRP read the candidate back at the expected full hash. Original
+boot_a was then restored and read back at 123f86d1650656ad2581687d59d5bc587b3948d6852ed8e667415dc501833626.
+Original recovery_a remained at 2fb51812b4625573a6ee654b093731a56720fde5a68fa9552acda6a8bd464fd7.
+Final state is original TWRP on A. Readback of three additional complete partitions:
+  dtbo_a         d82c51b5b85c8a9c7d8a163d4fc24e61f7abbd93f5728a7235dcfb809e3b8b17
+  vbmeta_a       5faf802f3d821512505c42a9fa0dba5b969f135fd5ec3bf6686e8448e741a169
+  vbmeta_system_a 848f04a7cf01cbfc68640ece4895e1aa00c6ba5cbf385c81b395f51da0829fef
+All three matched the archived same-device measurements. Raw boot control
+events and restore log: device-good/. Digests: boot-control-partition-digests.txt.

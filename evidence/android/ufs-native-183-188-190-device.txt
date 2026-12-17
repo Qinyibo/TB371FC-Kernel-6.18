@@ -1,0 +1,53 @@
+TB371FC <DEVICE-SERIAL> / spinel / A / unlocked
+2026-12-03 Asia/Shanghai
+
+183 boot v2: 57,106,432 bytes
+sha256 6851a0e8b0a2a3a2c2401b667560d921ff74a51e6712325d9aeef8f6fb669852
+R1: ~5.36 s to bootloader Fastboot, zero CDC bytes. A later read unbootable, retries=0.
+R2: A bootable and retry=7 before and after. CDC 39,971 bytes:
+  [    1.839155] Run /init as init process
+  [    3.927751] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+  [    3.944936] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+  [    4.055254] TB371FC-LINUX618-DIAG: UFS read-only probe failed
+  [    6.087369] reboot: Restarting system with command 'bootloader'
+The exact unpacked ramdisk contains a block node dev/loop0 (7:0).
+With errexit, the old unconditional mknod of that node aborts before
+the super metadata verification marker. 190 accepts an existing direct
+node when its device numbers match sysfs and reports failures on CDC.
+Raw captures: D:/capture/test-183-ack-direct-ufs-probe/device-r1/ and device-r2/
+
+Restored original recovery_a and read all 104,857,600 bytes in TWRP.
+sha256 2fb51812b4625573a6ee654b093731a56720fde5a68fa9552acda6a8bd464fd7
+Root TWRP readback now excludes remote dd status from the binary stream.
+After reboot from original TWRP, ColorOS boot completion was unobserved.
+Before 190, same A slot was rearmed from 0 to 7 retries; B unchanged.
+Readback: D:/capture/test-183-ack-direct-ufs-probe/restore-r2/restored-recovery-readback.json
+
+188 TWRP file sync, ADB root, /tmp tmpfs, board hashes matched.
+vendor.img 541409280 bytes 17.11 s including size/hash
+sha256 f0aa7f96c915b6d01731d05f4722cba157a06dbbb1970550b9fb24b7b1886c76
+system.img 1735544832 bytes 54.25 s including size/hash
+sha256 688c8152d360d0895142d538e83107a4445abfefacc57ef1df8eff0ecddfa4c9
+Both scratch files removed; boot ID stable during transfer; ADB reboot bootloader succeeded.
+Raw events: D:/capture/test-188-twrp-transport/sync-transport-r2.jsonl
+
+189 offline only. 183 plus a neutral recovery DTBO table.
+57,114,624 bytes, sha256 2438f5234ebcab0a4873e1cf816bb13adc3e4bab9fe5ee81e89a1ffc479b5f9e
+
+190 boot v2: D:/capture/test-190-ack-direct-ufs-probe/test-190.img
+57,110,528 bytes, sha256 048f9155bc010e080966e371cf17567c4007044ade1dd52c03d9cd7b3f3a24ce
+Unpacked Image, DTB and command line identical to 183. Only ramdisk changed.
+  [    4.138453] TB371FC_NATIVE_UFS super metadata verified; mapping only bounded read-only ranges
+  [    4.147597] TB371FC_NATIVE_UFS mounted odm_a fs=ext4 read_only=1 root_entries=7
+  [    4.158870] TB371FC_NATIVE_UFS mounted product_a fs=ext4 read_only=1 root_entries=10
+  [    4.175033] TB371FC_NATIVE_UFS mounted system_a fs=ext4 read_only=1 root_entries=48
+  [    4.194253] TB371FC_NATIVE_UFS mounted system_ext_a fs=ext4 read_only=1 root_entries=14
+  [    4.213059] TB371FC_NATIVE_UFS mounted vendor_a fs=ext4 read_only=1 root_entries=16
+  [    4.217359] TB371FC_NATIVE_UFS PASS all five A-slot filesystems mounted and read from UFS
+  [    6.249744] reboot: Restarting system with command 'bootloader'
+Only recovery_a was flashed. USB carried diagnostic CDC serial.
+Final: <DEVICE-SERIAL> / spinel / A / bootloader Fastboot / 3789 mV / retries 7.
+190 stays in recovery_a. UFS probe tested the original ext4 filesystems;
+the new LineageOS images and Android first-stage init were not exercised.
+Raw: D:/capture/test-190-ack-direct-ufs-probe/device-r2/
+Build and readback: D:/capture/test-190-ack-direct-ufs-probe/

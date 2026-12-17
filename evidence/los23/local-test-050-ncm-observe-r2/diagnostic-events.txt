@@ -1,0 +1,39 @@
+42:[    2.742300] TB371FC_ANDROID_IMAGE_ACCEPT data 158011760
+43:TB371FC_ANDROID_IMAGE_ACCEPT data 158011760
+110:[   82.830775] TB371FC_NATIVE_NCM_OBSERVE phase=verified-data MemTotal:7254272kB MemFree:6836444kB MemAvailable:6749528kB Cached:334840kB Dirty:0kB Shmem:334840kB Slab:30680kB ctxt=202280 rx_bytes=162388990 rx_errors=0 rx_dropped=4
+111:TB371FC_NATIVE_NCM_OBSERVE phase=verified-data MemTotal:7254272kB MemFree:6836444kB MemAvailable:6749528kB Cached:334840kB Dirty:0kB Shmem:334840kB Slab:30680kB ctxt=202280 rx_bytes=162388990 rx_errors=0 rx_dropped=4
+112:[   82.832394] TB371FC_NATIVE_NCM_TMPFS phase=verified-data Filesystem           1K-blocks      Used Available Use% Mounted on
+113:[   82.832570] TB371FC_NATIVE_NCM_TMPFS phase=verified-data tmpfs                  4710400    327476   4382924   7% /tb371fc-images
+114:TB371FC_NATIVE_NCM_TMPFS phase=verified-data Filesystem           1K-blocks      Used Available Use% Mounted on
+115:TB371FC_NATIVE_NCM_TMPFS phase=verified-data tmpfs                  4710400    327476   4382924   7% /tb371fc-images
+118:[   84.719428] TB371FC_ANDROID_IMAGE_ACCEPT system 1334271980
+119:TB371FC_ANDROID_IMAGE_ACCEPT system 1334271980
+374:[  312.159054] TB371FC_NATIVE_NCM_OBSERVE phase=verified-system MemTotal:7254272kB MemFree:4239288kB MemAvailable:4155316kB Cached:2923532kB Dirty:0kB Shmem:2923532kB Slab:36868kB ctxt=910108 ncm_tcp_state=06 ncm_tcp_queue=00000000:00000000 rx_bytes=1533323162 rx_errors=0 rx_dropped=4
+376:TB371FC_NATIVE_NCM_OBSERVE phase=verified-system MemTotal:7254272kB MemFree:4239288kB MemAvailable:4155316kB Cached:2923532kB Dirty:0kB Shmem:2923532kB Slab:36868kB ctxt=910108 ncm_tcp_state=06 ncm_tcp_queue=00000000:00000000 rx_bytes=1533323162 rx_errors=0 rx_dropped=4
+377:[  312.160699] TB371FC_NATIVE_NCM_TMPFS phase=verified-system Filesystem           1K-blocks      Used Available Use% Mounted on
+378:[  312.160878] TB371FC_NATIVE_NCM_TMPFS phase=verified-system tmpfs                  4710400   2916168   1794232  62% /tb371fc-images
+379:TB371FC_NATIVE_NCM_TMPFS phase=verified-system Filesystem           1K-blocks      Used Available Use% Mounted on
+380:TB371FC_NATIVE_NCM_TMPFS phase=verified-system tmpfs                  4710400   2916168   1794232  62% /tb371fc-images
+383:[  312.228187] TB371FC_ANDROID_IMAGE_ACCEPT vendor 388797253
+384:TB371FC_ANDROID_IMAGE_ACCEPT vendor 388797253
+Last 20 raw CDC lines:
+[  333.045043] TB371FC_NATIVE_NCM_OBSERVE phase=periodic MemTotal:7254272kB MemFree:3990856kB MemAvailable:3907116kB Cached:3117996kB Dirty:0kB Shmem:3117996kB Slab:37336kB ctxt=986128 ncm_tcp_state=01 ncm_tcp_queue=00000000:00000000 rx_bytes=1687926710 rx_errors=0 rx_dropped=4
+TB371FC_NATIVE_NCM_OBSERVE phase=periodic MemTotal:7254272kB MemFree:3990856kB MemAvailable:3907116kB Cached:3117996kB Dirty:0kB Shmem:3117996kB Slab:37336kB ctxt=986128 ncm_tcp_state=01 ncm_tcp_queue=00000000:00000000 rx_bytes=1687926710 rx_errors=0 rx_dropped=4
+[  333.109212] TB371FC_ANDROID_TRANSFER_PROGRESS bytes=150994944 expected=388797253
+TB371FC_ANDROID_TRANSFER_PROGRESS bytes=150994944 expected=388797253
+[  335.334965] TB371FC_ANDROID_TRANSFER_PROGRESS bytes=167772160 expected=388797253
+TB371FC_ANDROID_TRANSFER_PROGRESS bytes=167772160 expected=388797253
+[  337.570527] TB371FC_ANDROID_TRANSFER_PROGRESS bytes=184549376 expected=388797253
+TB371FC_ANDROID_TRANSFER_PROGRESS bytes=184549376 expected=388797253
+[  338.050522] TB371FC_NATIVE_NCM_OBSERVE phase=periodic MemTotal:7254272kB MemFree:3930688kB MemAvailable:3847004kB Cached:3168756kB Dirty:0kB Shmem:3168756kB Slab:37460kB ctxt=1004357 ncm_tcp_state=01 ncm_tcp_queue=00000000:00000000 rx_bytes=1726577574 rx_errors=0 rx_dropped=4
+TB371FC_NATIVE_NCM_OBSERVE phase=periodic MemTotal:7254272kB MemFree:3930688kB MemAvailable:3847004kB Cached:3168756kB Dirty:0kB Shmem:3168756kB Slab:37460kB ctxt=1004357 ncm_tcp_state=01 ncm_tcp_queue=00000000:00000000 rx_bytes=1726577574 rx_errors=0 rx_dropped=4
+[  339.830542] TB371FC_ANDROID_TRANSFER_PROGRESS bytes=201326592 expected=388797253
+TB371FC_ANDROID_TRANSFER_PROGRESS bytes=201326592 expected=388797253
+[  342.076016] TB371FC_ANDROID_TRANSFER_PROGRESS bytes=218103808 expected=388797253
+TB371FC_ANDROID_TRANSFER_PROGRESS bytes=218103808 expected=388797253
+[  343.055657] TB371FC_NATIVE_NCM_OBSERVE phase=periodic MemTotal:7254272kB MemFree:3876760kB MemAvailable:3793124kB Cached:3211316kB Dirty:0kB Shmem:3211316kB Slab:37684kB ctxt=1022084 ncm_tcp_state=01 ncm_tcp_queue=00000000:00000000 rx_bytes=1764959094 rx_errors=0 rx_dropped=4
+TB371FC_NATIVE_NCM_OBSERVE phase=periodic MemTotal:7254272kB MemFree:3876760kB MemAvailable:3793124kB Cached:3211316kB Dirty:0kB Shmem:3211316kB Slab:37684kB ctxt=1022084 ncm_tcp_state=01 ncm_tcp_queue=00000000:00000000 rx_bytes=1764959094 rx_errors=0 rx_dropped=4
+[  344.314805] TB371FC_ANDROID_TRANSFER_PROGRESS bytes=234881024 expected=388797253
+TB371FC_ANDROID_TRANSFER_PROGRESS bytes=234881024 expected=388797253
+[  348.060838] TB371FC_NATIVE_NCM_OBSERVE phase=periodic MemTotal:7254272kB MemFree:3858732kB MemAvailable:3775120kB Cached:3233852kB Dirty:0kB Shmem:3233852kB Slab:37732kB ctxt=1030497 ncm_tcp_state=01 ncm_tcp_queue=00000000:001477E0 rx_bytes=1783315109 rx_errors=0 rx_dropped=4
+TB371FC_NATIVE_NCM_OBSERVE phase=periodic MemTotal:7254272kB MemFree:3858732kB MemAvailable:3775120kB Cached:3233852kB Dirty:0kB Shmem:3233852kB Slab:37732kB ctxt=1030497 ncm_tcp_state=01 ncm_tcp_queue=00000000:001477E0 rx_bytes=1783315109 rx_errors=0 rx_dropped=4

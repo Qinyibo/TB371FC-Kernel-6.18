@@ -1,0 +1,17 @@
+Subject: [PATCH 1/2] dt-bindings: arm: qcom: Add Lenovo TB371FC
+
+Document the board compatible for the SM8250-based Lenovo TB371FC
+so its dedicated board description can use a device-specific compatible.
+
+diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentation/devicetree/bindings/arm/qcom.yaml
+index 18b5ed044..750bc8085 100644
+--- a/Documentation/devicetree/bindings/arm/qcom.yaml
++++ b/Documentation/devicetree/bindings/arm/qcom.yaml
+@@ -987,6 +987,7 @@ properties:
+ 
+       - items:
+           - enum:
++              - lenovo,tb371fc
+               - qcom,qrb5165-rb5
+               - qcom,sm8250-hdk
+               - qcom,sm8250-mtp

@@ -1,0 +1,64 @@
+--- a/drm/DrmDisplayPipeline.cpp
++++ b/drm/DrmDisplayPipeline.cpp
+@@ -160,10 +160,14 @@
+         }
+       } else if (plane->GetType() == DRM_PLANE_TYPE_CURSOR) {
+         if (cursor) {
+-          ALOGW(
+-              "Encountered multiple cursor planes for CRTC %d. Ignoring "
+-              "plane %d",
+-              crtc->Get()->GetId(), plane->GetId());
++          static bool warned_multi_cursor = false;
++          if (!warned_multi_cursor) {
++            warned_multi_cursor = true;
++            ALOGW(
++                "Encountered multiple cursor planes for CRTC %d. Ignoring "
++                "plane %d",
++                crtc->Get()->GetId(), plane->GetId());
++          }
+         } else {
+           cursor = plane->BindPipeline(this, true);
+         }
+--- a/drm/DrmAtomicStateManager.cpp
++++ b/drm/DrmAtomicStateManager.cpp
+@@ -376,7 +376,11 @@
+   }
+ 
+   if (!use_log_gamma && (!gamma_lut_prop || !lut_size.has_value())) {
+-    ALOGV("Missing optional GAMMA_LUT property");
++    static bool warned_missing_gamma = false;
++    if (!warned_missing_gamma) {
++      warned_missing_gamma = true;
++      ALOGV("Missing optional GAMMA_LUT property");
++    }
+     return true;
+   }
+ 
+--- a/compositor/CompositionPlanner.h
++++ b/compositor/CompositionPlanner.h
+@@ -117,11 +117,20 @@
+       }
+     };
+ 
+-    const auto colorspace = get_colorspace(layers.front());
+-    return std::any_of(layers.begin() + 1, layers.end(),
+-                       [&](const auto& item) {
+-                         return get_colorspace(item) != colorspace;
+-                       });
++    using Cs = std::decay_t<decltype(get_colorspace(layers.front()))>;
++    Cs ref = Cs::kDefault;
++    for (const auto& item : layers) {
++      const auto cs = get_colorspace(item);
++      if (cs == Cs::kDefault) {
++        continue;
++      }
++      if (ref == Cs::kDefault) {
++        ref = cs;
++      } else if (cs != ref) {
++        return true;
++      }
++    }
++    return false;
+   }
+ };
+ 

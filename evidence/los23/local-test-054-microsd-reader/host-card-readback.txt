@@ -1,0 +1,13 @@
+2026-11-29 16:02 CST host readback, independent USB card reader
+Identified disk 3 by capacity, head SHA-256 and FAT32 volume
+Card capacity: 62534975488 bytes
+First 1048576 bytes SHA-256: beb4a2230f37a3e7276c5b743d5095528942f29eb918991da1962925cc46a495
+One 8 GiB FAT32 partition, label TB371FC_SD
+Writing system.raw
+Reusing verified vendor.raw
+Reusing verified data.gz
+6bcc3cc42f832a844d00f5204535e09346fd314635df784a42f8d7d227ef7567  system.raw
+547db99dc771f7e27af1ce813817555f18c6bf7875ed8c4183d580ac948a44f0  vendor.raw
+0a0628d04a8c8a2eae763f712c47835eafc5941925fb3d4a4fa3cfa50c678d2f  data.gz
+All card payloads passed SHA-256 and the volume was dismounted
+Host confirmed drive letter was no longer mounted; tablet <DEVICE-SERIAL> remained in Fastboot

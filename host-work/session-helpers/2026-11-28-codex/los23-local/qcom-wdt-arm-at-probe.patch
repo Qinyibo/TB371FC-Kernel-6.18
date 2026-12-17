@@ -1,0 +1,55 @@
+--- a/drivers/watchdog/qcom-wdt.c
++++ b/drivers/watchdog/qcom-wdt.c
+@@ -12,6 +12,11 @@
+ #include <linux/platform_device.h>
+ #include <linux/watchdog.h>
+ 
++static bool arm_at_probe;
++module_param(arm_at_probe, bool, 0444);
++MODULE_PARM_DESC(arm_at_probe,
++		 "Arm inactive watchdog hardware at probe and mark it running (default=false)");
++
+ enum wdt_reg {
+ 	WDT_RST,
+ 	WDT_EN,
+@@ -195,6 +200,7 @@
+ 
+ static int qcom_wdt_probe(struct platform_device *pdev)
+ {
++	bool was_running;
+ 	struct device *dev = &pdev->dev;
+ 	struct qcom_wdt *wdt;
+ 	struct resource *res;
+@@ -288,16 +294,27 @@
+ 	 * If WDT is already running, call WDT start which
+ 	 * will stop the WDT, set timeouts as bootloader
+ 	 * might use different ones and set running bit
+-	 * to inform the WDT subsystem to ping the WDT
+-	 */
+-	if (qcom_wdt_is_running(&wdt->wdd)) {
+-		qcom_wdt_start(&wdt->wdd);
++	 * to inform the WDT subsystem to ping the WDT.
++	 * arm_at_probe additionally arms inactive hardware; WDOG_ACTIVE
++	 * is left clear for userspace to set.
++	 */
++	was_running = qcom_wdt_is_running(&wdt->wdd);
++	if (was_running || arm_at_probe) {
++		ret = qcom_wdt_start(&wdt->wdd);
++		if (ret)
++			return ret;
+ 		set_bit(WDOG_HW_RUNNING, &wdt->wdd.status);
+ 	}
+ 
+ 	ret = devm_watchdog_register_device(dev, &wdt->wdd);
+-	if (ret)
++	if (ret) {
++		if (arm_at_probe && !was_running)
++			qcom_wdt_stop(&wdt->wdd);
+ 		return ret;
++	}
++
++	if (arm_at_probe)
++		dev_info(dev, "watchdog armed for kernel boot keepalive\n");
+ 
+ 	platform_set_drvdata(pdev, wdt);
+ 	return 0;

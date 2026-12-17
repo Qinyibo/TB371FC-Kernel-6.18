@@ -1,0 +1,34 @@
+--- a/drivers/gpu/drm/msm/dsi/dsi.c
++++ b/drivers/gpu/drm/msm/dsi/dsi.c
+@@ -169,20 +168,0 @@
+-/*
+- * TB371FC diagnostic: hold the DSI controller probe back so the link comes up
+- * only after the CDC console and ADB are alive.  Default 0 = stock behaviour.
+- */
+-static unsigned int tb371fc_dsi_delay_ms;
+-core_param(tb371fc_dsi_delay_ms, tb371fc_dsi_delay_ms, uint, 0644);
+-
+-static struct platform_device *tb371fc_dsi_pdev;
+-static bool tb371fc_dsi_released;
+-
+-static void tb371fc_dsi_reprobe(struct work_struct *work)
+-{
+-	tb371fc_dsi_released = true;
+-	pr_info("TB371FC: releasing delayed DSI probe\n");
+-	if (tb371fc_dsi_pdev)
+-		device_attach(&tb371fc_dsi_pdev->dev);
+-}
+-
+-static DECLARE_DELAYED_WORK(tb371fc_dsi_reprobe_work, tb371fc_dsi_reprobe);
+-
+@@ -192,10 +171,0 @@
+-	if (tb371fc_dsi_delay_ms && !tb371fc_dsi_released) {
+-		tb371fc_dsi_pdev = pdev;
+-		if (!delayed_work_pending(&tb371fc_dsi_reprobe_work))
+-			schedule_delayed_work(&tb371fc_dsi_reprobe_work,
+-					      msecs_to_jiffies(tb371fc_dsi_delay_ms));
+-		pr_info("TB371FC: delaying DSI probe by %u ms\n",
+-			tb371fc_dsi_delay_ms);
+-		return -EPROBE_DEFER;
+-	}
+-

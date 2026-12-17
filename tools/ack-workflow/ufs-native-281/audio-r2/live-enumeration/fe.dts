@@ -1,0 +1,12 @@
+/dts-v1/;
+/plugin/;
+/ {
+ fragment@0 {
+  target-path = "/soc@0/remoteproc@17300000/glink-edge/apr/service@7/dais";
+  __overlay__ {
+   #address-cells = <1>;
+   #size-cells = <0>;
+   dai@0 { reg = <0>; direction = <2>; };
+  };
+ };
+};

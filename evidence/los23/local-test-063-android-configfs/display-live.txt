@@ -1,0 +1,21 @@
+BEFORE
+version
+sdhci_msm 32768 0 - Live 0x0000000000000000
+AFTER
+panel_novatek_nt36523 114688 0 - Live 0x0000000000000000
+tb371fc_ktz8866 12288 0 - Live 0x0000000000000000
+sdhci_msm 32768 0 - Live 0x0000000000000000
+total 0
+crw-rw-rw- 1 root graphics 226,   0 1970-01-01 00:05 card0
+crw-rw-rw- 1 root graphics 226, 128 1970-01-01 00:05 renderD128
+card0
+card0-DSI-1
+card0-Writeback-1
+renderD128
+version
+/sys/class/drm/card0-DSI-1
+connected
+2944x1840
+/sys/class/backlight/5-0011
+128
+2047

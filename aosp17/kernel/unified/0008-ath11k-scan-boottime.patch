@@ -1,0 +1,21 @@
+Subject: [PATCH] wifi: ath11k: timestamp scan frames on WMI reception
+
+The TSF in a beacon or probe response belongs to the AP. Without a
+local timestamp, wificond compares that TSF against the start of the
+scan in CLOCK_BOOTTIME, losing fresh BSSes when the AP is younger
+than the station. Supply the receive time through mac80211. Leave the
+shared ACK timestamp field untouched for other management frames.
+
+---
+diff --git a/drivers/net/wireless/ath/ath11k/wmi.c b/drivers/net/wireless/ath/ath11k/wmi.c
+--- a/drivers/net/wireless/ath/ath11k/wmi.c
++++ b/drivers/net/wireless/ath/ath11k/wmi.c
+@@ -7675,2 +7675,6 @@ static void ath11k_mgmt_rx_event(struct ath11k_base *ab, struct sk_buff *skb)
+-	if (ieee80211_is_beacon(hdr->frame_control))
+-		ath11k_mac_handle_beacon(ar, skb);
++	if (ieee80211_is_beacon(hdr->frame_control) ||
++	    ieee80211_is_probe_resp(hdr->frame_control))
++		status->boottime_ns = ktime_get_boottime_ns();
++
++	if (ieee80211_is_beacon(hdr->frame_control))
++		ath11k_mac_handle_beacon(ar, skb);

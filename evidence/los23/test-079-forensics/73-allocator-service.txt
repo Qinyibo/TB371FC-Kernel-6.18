@@ -1,0 +1,11 @@
+﻿=== ps allocator ===
+system         620     1   10818620   4732 binder_ioctl_write_read 0 S android.hidl.allocator@1.0-service
+system         654     1   10941432   8036 binder_ioctl_write_read 0 S vendor.qti.hardware.display.allocator-service
+=== init svc ===
+[init.svc.vendor.graphics.allocator]: [stopped]
+[init.svc.vendor.qti.hardware.display.allocator]: [running]
+[init.svc_debug_pid.vendor.graphics.allocator]: []
+[init.svc_debug_pid.vendor.qti.hardware.display.allocator]: [654]
+=== rc 里有没有 allocator ===
+/vendor/etc/init/allocator.minigbm.rc
+/vendor/etc/init/vendor.qti.hardware.display.allocator-service.rc

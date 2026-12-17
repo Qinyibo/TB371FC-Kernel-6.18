@@ -1,0 +1,48 @@
+[    2.600480] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+[    2.608646] TB371FC_NATIVE_CPUFREQ before-transfer [    2.600480] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+TB371FC_NATIVE_CPUFREQ before-transfer [    2.600480] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+[    2.615479] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+[    3.032173] ufshcd-qcom 1d84000.ufshc: ufshcd_err_handler started; HBA state eh_non_fatal; powered 1; shutting down 0; saved_err = 4; saved_uic_err = 64; force_reset = 0
+[    3.036599] ufshcd-qcom 1d84000.ufshc: ufshcd_check_errors: saved_err 0x4 saved_uic_err 0x42
+[    3.036795] ufshcd-qcom 1d84000.ufshc: ufshcd_check_errors: saved_err 0x4 saved_uic_err 0x42
+[    3.120620] ufshcd-qcom 1d84000.ufshc: ufshcd_err_handler finished; HBA state operational
+[    3.120650] ufshcd-qcom 1d84000.ufshc: ufshcd_err_handler started; HBA state operational; powered 1; shutting down 0; saved_err = 0; saved_uic_err = 0; force_reset = 0
+[  211.576480] TB371FC_ANDROID_IMAGE_OK system
+TB371FC_ANDROID_IMAGE_OK system
+[  269.727457] TB371FC_ANDROID_IMAGE_OK vendor
+TB371FC_ANDROID_IMAGE_OK vendor
+[  330.932486] TB371FC_ANDROID_IMAGE_OK data
+TB371FC_ANDROID_IMAGE_OK data
+[  330.936837] TB371FC_NATIVE_CPUFREQ after-transfer online=0-7
+TB371FC_NATIVE_CPUFREQ after-transfer online=0-7
+TB371FC_NATIVE_CPUFREQ after-transfer [    2.600480] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+TB371FC_NATIVE_CPUFREQ after-transfer [    2.608646] TB371FC_NATIVE_CPUFREQ before-transfer [    2.600480] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+TB371FC_NATIVE_CPUFREQ after-transfer [  330.936837] TB371FC_NATIVE_CPUFREQ after-transfer online=0-7
+[  330.950374] TB371FC_NATIVE_CPUFREQ after-transfer [    2.600480] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+[  330.952528] TB371FC_NATIVE_CPUFREQ after-transfer [    2.608646] TB371FC_NATIVE_CPUFREQ before-transfer [    2.600480] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+[  330.953484] TB371FC_NATIVE_CPUFREQ after-transfer [  330.936837] TB371FC_NATIVE_CPUFREQ after-transfer online=0-7
+[  330.956644] init: init first stage started!
+init: init first stage started!
+[  333.159701] init: init second stage started!
+init: init second stage started!
+[  333.415605] apexd-bootstrap: Found bootstrap APEX /system/apex/com.android.tzdata.apex
+[  333.415632] apexd-bootstrap: Found bootstrap APEX /system/apex/com.android.i18n.apex
+[  333.415645] apexd-bootstrap: Found bootstrap APEX /system/apex/com.android.runtime.apex
+[  333.415653] apexd-bootstrap: Found bootstrap APEX /system/system_ext/apex/com.android.vndk.v30.apex
+[  333.415660] apexd-bootstrap: Found bootstrap APEX /system/apex/com.android.virt.apex
+[  333.415669] apexd-bootstrap: Found bootstrap APEX /vendor/apex/com.android.hardware.gatekeeper.nonsecure.apex
+[  333.415682] apexd-bootstrap: Need to pre-allocate 50 loop devices
+[  333.547128] apexd-bootstrap: wait for '/dev/loop-control' took 131ms
+[  333.547401] apexd-bootstrap: Loop device 0 already in use
+[  333.547498] apexd-bootstrap: Loop device 1 already in use
+[  333.547595] apexd-bootstrap: Loop device 2 already in use
+[  333.653150] apexd-bootstrap: Successfully mounted package /system/apex/com.android.virt.apex on /apex/com.android.virt@3 duration=56
+[  333.653185] apexd-bootstrap: Successfully mounted package /system/apex/com.android.tzdata.apex on /apex/com.android.tzdata@360499999 duration=56
+[  333.653433] apexd-bootstrap: Successfully mounted package /system/system_ext/apex/com.android.vndk.v30.apex on /apex/com.android.vndk.v30@1 duration=56
+[  333.656964] apexd-bootstrap: Successfully mounted package /system/apex/com.android.i18n.apex on /apex/com.android.i18n@1 duration=60
+[  333.669063] apexd-bootstrap: Successfully mounted package /system/apex/com.android.runtime.apex on /apex/com.android.runtime@1 duration=72
+[  333.869068] apexd-bootstrap: Successfully mounted package /vendor/apex/com.android.hardware.gatekeeper.nonsecure.apex on /apex/com.android.hardware.gatekeeper@1 duration=272
+[  333.966800] init: SVC_EXEC service 'boringssl_self_test32_vendor' pid 313 (uid 0 gid 0+0 context default) started; waiting...
+init: SVC_EXEC service 'boringssl_self_test32_vendor' pid 313 (uid 0 gid 0+0 context default) started; waiting...

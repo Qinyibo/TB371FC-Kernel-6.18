@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mixer>
+    <path name="speaker">
+        <ctl name="PRIMARY_TDM_RX_0 Audio Mixer MultiMedia1" value="1"/>
+    </path>
+
+    <path name="builtin-mic">
+        <ctl name="MultiMedia2 Mixer TX_CODEC_DMA_TX_3" value="1"/>
+        <ctl name="TX_AIF1_CAP Mixer DEC0" value="1"/>
+        <ctl name="TX_DEC0 Volume" value="84"/>
+        <ctl name="TX DMIC MUX0" value="ZERO"/>
+        <ctl name="TX DEC0 MUX" value="SWR_MIC"/>
+        <ctl name="TX0 MODE" value="ADC_NORMAL"/>
+        <ctl name="TX SMIC MUX0" value="ADC0"/>
+        <ctl name="ADC1 Switch" value="1"/>
+        <ctl name="ADC1_MIXER Switch" value="1"/>
+        <ctl name="ADC1 Volume" value="12"/>
+    </path>
+</mixer>

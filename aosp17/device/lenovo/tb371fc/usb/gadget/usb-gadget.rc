@@ -1,0 +1,5 @@
+service vendor.usb-gadget /vendor/bin/hw/android.hardware.usb.gadget-service.tb371fc
+    class hal
+    user system
+    group system usb
+    interface aidl android.hardware.usb.gadget.IUsbGadget/default

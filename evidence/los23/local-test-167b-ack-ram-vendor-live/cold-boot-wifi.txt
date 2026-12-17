@@ -1,0 +1,46 @@
+recovery_sha256=98b45c138386dd8b65d80e65e73554f5e180bb124adb509ac8774f328c9be65d
+vendor_sha256=84e3f26efc3ea894cff9e0fc2233ccc85fb1e284aa4d29bb70b617120d7ba021
+fastboot_preflight=<DEVICE-SERIAL> spinel a unlocked bootloader 104857600 battery-soc-ok=yes battery-voltage=3699
+recovery_a transfer and write OK
+vendor: closed after 537075712 bytes
+[   82.311416] TB371FC-LINUX618-DIAG: NBD read-only sample OK nbd1 bytes=537075712
+[   98.588446] block nbd1: NBD_DISCONNECT
+[  108.181796] /tb371fc-images/vendor.raw: OK
+[  108.184263] TB371FC-LINUX618-DIAG: Verified entire vendor image in RAM and closed the NBD session
+[  110.431627] TB371FC_NATIVE_NCM_OFF CDC ACM re-enumerated
+[  112.107543] TB371FC_NATIVE_SD QCA6390 mac80211 phy0 ready before Android handoff
+[  124.146852] TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=1
+2026-12-03T06:44:23+08:00 ADB_INTERFACE_SEEN
+boot_id=f1babf9a-be76-4cc9-98ab-ae63f474eee7
+vendor_filesystem=erofs vendor_block_device=/dev/block/loop1 vendor_backing_file=/vendor.raw
+system_loop_readonly=1 vendor_loop_readonly=1
+legacy_rc_absent legacy_manifest_absent
+0770 wifi:wifi u:object_r:wpa_data_file:s0 /data/vendor/wifi/wpa
+0770 wifi:wifi u:object_r:wpa_data_file:s0 /data/vendor/wifi/wpa/sockets
+239.75 s sys.boot_completed=1
+300.09 s ro.adb.secure=1 supplicant=running
+saved_network_count=0 network_list_reports_none=True
+wifi_bss=38 bss_2ghz=28 bss_5ghz=10
+active_scoped_firewall_rules=0
+
+316.80 s wifi_associated=True saved_networks=2 wlan0_ipv4=True
+[  315.237761] wlan0: associated
+372.96 s wifi_ipv4_default_route=True
+3 packets transmitted, 3 received, 0% packet loss
+https://www.baidu.com/ http=200 curl_exit=0
+https://connect.rom.miui.com/generate_204 http=204 curl_exit=0
+wifi_validated=False wifi_partial=True
+
+415.51 s Wi-Fi disabled
+415.58 s Wi-Fi enable issued
+[  461.665854] wlan0: associated
+461.98 s Android association and IPv4 restored, IPv4 default route not observed in immediate check
+489.46 s associated=True ipv4_default_route=True
+3 packets transmitted, 3 received, 0% packet loss
+https_status=204 curl_exit=0
+
+571.75 s same authenticated boot before explicit return to bootloader
+[  589.366685] TB371FC_DIAG DIAG_STOP up=589.26 ticks=112
+2026-12-03T06:52:02.8218395+08:00 fastboot confirmed <DEVICE-SERIAL> after authenticated ADB reboot bootloader
+closed CDC SHA-256 8a40c316f447ae55a8debea3d07463ab0d2678d6d457a76ad4388d32f875c4a5
+closed USB events SHA-256 0613a94e157b60e1080ee04b99d547c27c19632fa64359216c1c8c7d07e745c7

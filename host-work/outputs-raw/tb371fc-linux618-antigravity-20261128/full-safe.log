@@ -1,0 +1,40 @@
+Stage-1 serial escape
+=== Part 2a: Testing Stage-1 TB371FC-FASTBOOT escape ===
+Saw 6.18 handoff ready -> sending TB371FC-FASTBOOT...
+PART 2A PASS: Stage-1 TB371FC-FASTBOOT returned cleanly to Fastboot!
+Saw 6.18 handoff ready -> sending TB371FC-LINUX618...
+
+full-safe host results
+EVIDENCE: [    2.417475] TB371FC-LINUX618-DIAG: hardware watchdog armed
+EVIDENCE: [    2.417475] TB371FC-LINUX618-DIAG: hardware watchdog armed
+EVIDENCE: TB371FC BLOCK_READ boot_a offset=0 bytes=4096 sha256=8a63217d92ba20cc94649e8ab1ef4d13e2f44185a7f8fdbc977e4e3aad53f7db
+EVIDENCE: TB371FC BLOCK_READ boot_a offset=0 bytes=4096 sha256=8a63217d92ba20cc94649e8ab1ef4d13e2f44185a7f8fdbc977e4e3aad53f7db
+DMESG: [    2.417475] TB371FC-LINUX618-DIAG: hardware watchdog armed
+IOMEM System RAM lines:
+  80600000-806fffff : System RAM
+  80894000-808fffff : System RAM
+  85e00000-861fffff : System RAM
+  8681c000-868fffff : System RAM
+  90500000-9bffffff : System RAM
+  9e400000-a27fffff : System RAM
+  a2e00000-aed43fff : System RAM
+  aee32000-aef44fff : System RAM
+  affff000-afffffff : System RAM
+  b0080000-bbafefff : System RAM
+  c0000000-e9ffffff : System RAM
+  ffc20000-1f8bfffff : System RAM
+  1f9a00000-1f9beffff : System RAM
+  1ffa00000-1ffa25fff : System RAM
+  1ffbef000-1ffbf0fff : System RAM
+  200000000-27fffffff : System RAM
+PART 2B PASS: full-safe verified and returned to Fastboot!
+
+full-safe CDC results
+[    1.357410] sd 0:0:0:3: [sdd] Attached SCSI disk
+[    1.364177] sd 0:0:0:4: [sde] Attached SCSI disk
+[    1.368746] sd 0:0:0:2: [sdc] Attached SCSI disk
+[    1.368798] sd 0:0:0:1: [sdb] Attached SCSI disk
+[    1.369810] sd 0:0:0:0: [sda] Attached SCSI disk
+[    1.370099] sd 0:0:0:5: [sdf] Attached SCSI disk
+TB371FC BLOCK_READ boot_a offset=0 bytes=4096 sha256=8a63217d92ba20cc94649e8ab1ef4d13e2f44185a7f8fdbc977e4e3aad53f7db
+TB371FC BLOCK_READ boot_a offset=0 bytes=4096 sha256=8a63217d92ba20cc94649e8ab1ef4d13e2f44185a7f8fdbc977e4e3aad53f7db

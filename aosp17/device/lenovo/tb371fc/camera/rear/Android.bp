@@ -1,0 +1,37 @@
+// SPDX-License-Identifier: Apache-2.0
+cc_library_static {
+    name: "libtb371fc_camss_rear",
+    vendor: true,
+    srcs: [
+        "Mapper.cpp",
+        "Preview.cpp",
+        "Rear.cpp",
+    ],
+    shared_libs: [
+        "libbase",
+        "libcutils",
+        "libnativewindow",
+        "libui",
+        "libutils",
+    ],
+    export_include_dirs: ["."],
+    cflags: ["-Wall", "-Wextra", "-Werror", "-O3"],
+}
+
+// Compile on demand. Never install diagnostic producers on the vendor partition.
+cc_binary {
+    name: "tb371fc_camss_reader_test",
+    vendor: true,
+    installable: false,
+    srcs: ["ReaderTest.cpp"],
+    static_libs: ["libtb371fc_camss_rear"],
+    shared_libs: [
+        "libbase",
+        "libcutils",
+        "libmediandk",
+        "libnativewindow",
+        "libui",
+        "libutils",
+    ],
+    cflags: ["-Wall", "-Wextra", "-Werror", "-O3"],
+}

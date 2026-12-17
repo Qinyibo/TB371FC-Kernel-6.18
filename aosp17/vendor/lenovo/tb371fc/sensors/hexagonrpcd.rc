@@ -1,0 +1,15 @@
+# The board mounts persist read-only during fs. SDSP writes only to tmpfs.
+on post-fs
+    mkdir /dev/sns_reg_rw 0770 system system
+    exec u:r:vendor_tb_sns_seed:s0 system system -- /vendor/bin/toybox_vendor cp -RP /mnt/vendor/persist/sensors/registry/. /dev/sns_reg_rw/
+    start vendor.hexagonrpcd-sdsp
+
+service vendor.hexagonrpcd-sdsp /vendor/bin/hexagonrpcd -f /dev/fastrpc-sdsp -d sdsp -s -R /vendor/etc/hexagonrpcd-root
+    user system
+    group system
+    disabled
+
+service vendor.sensors.qti /vendor/bin/sensors.qti
+    class core
+    user system
+    group system

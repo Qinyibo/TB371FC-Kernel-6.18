@@ -1,0 +1,5 @@
+# APEX init owns vendor.audio-hal-aidl. Load only the two board modules here.
+# The dependency stack and QS firmware must be available before post-fs.
+on post-fs
+    insmod /vendor/lib/modules/snd-soc-tfa98xx.ko fw_name=tfa98xx_QS.cnt tb371fc_probe_only=0 qs_group=1
+    insmod /vendor/lib/modules/tb371fc_firstcard_listen.ko qs_group=1 permit_test_pcm=1 android_media=1

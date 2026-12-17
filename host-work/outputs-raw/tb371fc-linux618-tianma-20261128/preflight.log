@@ -1,0 +1,5 @@
+ADB preflight <DEVICE-SERIAL> OPD2413_16.0.0.210(CN01) slot _a, ['104857600', '2fb51812b4625573a6ee654b093731a56720fde5a68fa9552acda6a8bd464fd7  /dev/block/by-name/recovery_a']
+{'product': 'spinel', 'serialno': '<DEVICE-SERIAL>', 'current-slot': 'a', 'is-userspace': 'no', 'unlocked': 'yes', 'recovery_a_size': 104857600}
+Sending 'recovery_a' (73432 KB)                    OKAY [  1.892s]
+Writing 'recovery_a'                               OKAY [  0.205s]
+Rebooting into recovery                            OKAY [  0.002s]

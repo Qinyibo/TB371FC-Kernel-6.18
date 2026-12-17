@@ -1,0 +1,27 @@
+﻿=== allocator.minigbm.rc ===
+service vendor.graphics.allocator /vendor/bin/hw/android.hardware.graphics.allocator-service.minigbm
+    class hal animation
+    interface aidl android.hardware.graphics.allocator.IAllocator/default
+    user system
+    group graphics drmrpc
+    capabilities SYS_NICE
+    setenv LD_LIBRARY_PATH /vendor/lib64/tb371fc-graphics
+    disabled
+    oneshot
+    task_profiles ServiceCapacityLow
+=== init 日志里 allocator ===
+01-01 00:15:00.255  1023  1023 W ServiceManagerCppClient: Waited one second for android.hardware.graphics.allocator.IAllocator/default (is service started? Number of threads started in the threadpool: 1. Are binder threads started and available?)
+01-01 00:15:00.262     0     0 I servicemanager: Caller(pid=1023,uid=1000,sid=u:r:hal_graphics_composer_default:s0) Since 'android.hardware.graphics.allocator.IAllocator/default' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+01-01 00:15:00.263     0     0 I init    : starting service 'vendor.graphics.allocator'...
+01-01 00:15:00.291     0     0 I init    : ... started service 'vendor.graphics.allocator' has pid 20482
+01-01 00:15:00.291     0     0 I init    : Control message: Processed ctl.interface_start for 'aidl/android.hardware.graphics.allocator.IAllocator/default' from pid: 368 (/system/bin/servicemanager)
+01-01 00:15:00.317 20482 20482 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.graphics.allocator-service.minigbm": cannot locate symbol "thread_store_get" referenced by "/apex/com.android.vndk.v30/lib64/libbinder.so"...
+01-01 00:15:00.324     0     0 I init    : Service 'vendor.graphics.allocator' (pid 20482) exited with status 1 oneshot service took 0.059000 seconds in background
+01-01 00:15:00.324     0     0 I init    : Sending signal 9 to service 'vendor.graphics.allocator' (pid 20482) process group...
+=== dmesg 里 minigbm/allocator ===
+[  900.262042] servicemanager: Caller(pid=1023,uid=1000,sid=u:r:hal_graphics_composer_default:s0) Since 'android.hardware.graphics.allocator.IAllocator/default' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[  900.263013] init: starting service 'vendor.graphics.allocator'...
+[  900.291046] init: ... started service 'vendor.graphics.allocator' has pid 20482
+[  900.291097] init: Control message: Processed ctl.interface_start for 'aidl/android.hardware.graphics.allocator.IAllocator/default' from pid: 368 (/system/bin/servicemanager)
+[  900.324678] init: Service 'vendor.graphics.allocator' (pid 20482) exited with status 1 oneshot service took 0.059000 seconds in background
+[  900.324715] init: Sending signal 9 to service 'vendor.graphics.allocator' (pid 20482) process group...

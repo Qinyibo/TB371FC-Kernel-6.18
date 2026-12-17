@@ -1,0 +1,32 @@
+TB371FC: normal boot R108 staging diagnostic, 2026-12-03 Asia/Shanghai.
+<DEVICE-SERIAL> / spinel / A, same installed system_a/vendor_a as 192.
+
+201: 80211968 B, d1f59992f95da4d4896a056d7267b51a1051cb896a9b5d98cf3ee1c35e39c98c.
+Only boot_a flashed. Original normal stock DTB with known R108 4.19
+first stage. Onboard ACK second stage includes read-only diagnostics;
+before mounting, it requires the system and vendor EROFS prefix hashes
+from the installed 186 images. USB sends a single handoff trigger if
+R108 reports CPU 0 only and readiness. No runtime image transfer.
+Normal boot opened CDC at host monotonic 21.641 s from runner start
+and reported Linux 4.19.325-perf+-recovery-kexec and CPU 0.
+Runtime cmdline includes androidboot.dtbo_idx=2 and androidboot.dtb_idx=0.
+CNSS probe and regulator binds are logged. R108 reports
+  [    3.375178] TB371FC R108 source handoff: Stage-1 CNSS disable could not be confirmed
+No kexec trigger sent, no second-stage UFS mount observed.
+No automatic Fastboot during 160 s monitoring. At 21:15:56 only the
+R108 CDC COM3 interface was present, all ADB lists and Fastboot empty.
+Raw CDC SHA-256 6b4d09ececf82f11c149e3a91a688f6ecdd849d00a4be581d5dc62dccc9b9f78.
+Raw path: D:/capture/test-201-ufs-erofs-boot-a-probe/device-r1/.
+
+202 offline only: D:/capture/test-202-ufs-erofs-correct-cnss/test-202.img
+80211968 B, aa309bb342d7ab90aa72ecb0c9a1f23c60dae2de16ba62f825848506596500fa.
+Only the first-stage DTB CNSS status property changed using the existing
+R108 packaging helper. Unpacked kernel, ramdisk and cmdline matched 201.
+Board table ordering and trailer kept. Applying real dtbo_a entry 2 to base
+DTB index 0 offline preserves status=disabled. Hardware validation pending.
+Original recovery_a and dtbo_a remain verified from 198.
+
+Independent DeepSeek review 1c47f72a4751d472bd522468484454ad had pre-198
+inputs. It correctly notes that no CDC alone does not prove ABL rejection.
+Its 196 interpretation omitted the neutral-image run; use raw 195–196
+evidence for that contrast.

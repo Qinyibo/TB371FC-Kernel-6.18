@@ -1,0 +1,13 @@
+﻿total 0
+lrwxrwxrwx 1 root root    0 1970-01-01 00:01 card0 -> ../../devices/platform/soc@0/ae00000.display-subsystem/ae01000.display-controller/drm/card0
+lrwxrwxrwx 1 root root    0 1970-01-01 00:01 card0-DSI-1 -> ../../devices/platform/soc@0/ae00000.display-subsystem/ae01000.display-controller/drm/card0/card0-DSI-1
+lrwxrwxrwx 1 root root    0 1970-01-01 00:01 card0-Writeback-1 -> ../../devices/platform/soc@0/ae00000.display-subsystem/ae01000.display-controller/drm/card0/card0-Writeback-1
+lrwxrwxrwx 1 root root    0 1970-01-01 00:01 renderD128 -> ../../devices/platform/soc@0/ae00000.display-subsystem/ae01000.display-controller/drm/renderD128
+-r--r--r-- 1 root root 4096 1970-01-01 00:01 version
+DRIVER=msm_dpu
+OF_NAME=display-controller
+OF_FULLNAME=/soc@0/display-subsystem@ae00000/display-controller@ae01000
+OF_COMPATIBLE_0=qcom,sm8250-dpu
+OF_COMPATIBLE_N=1
+MODALIAS=of:Ndisplay-controllerT(null)Cqcom,sm8250-dpu
+

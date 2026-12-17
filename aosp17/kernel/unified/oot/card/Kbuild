@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: GPL-2.0-only
+obj-m := tb371fc_firstcard_listen.o
+ccflags-y += -I$(srctree)/sound/soc/qcom -I$(srctree)/sound/soc/qcom/qdsp6

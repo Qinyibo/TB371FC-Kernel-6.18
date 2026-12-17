@@ -1,0 +1,16 @@
+01-01 00:01:32.998  1004  1004 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.graphics.allocator-service.minigbm": cannot locate symbol "thread_store_get" referenced by "/apex/com.android.vndk.v30/lib64/libbinder.so"...
+01-01 00:01:35.514  1075  1075 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.graphics.allocator-service.minigbm": cannot locate symbol "thread_store_get" referenced by "/apex/com.android.vndk.v30/lib64/libbinder.so"...
+01-01 00:01:36.473  1113  1113 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.graphics.allocator-service.minigbm": cannot locate symbol "thread_store_get" referenced by "/apex/com.android.vndk.v30/lib64/libbinder.so"...
+01-01 00:01:37.467  1141  1141 F linker  : CANNOT LINK EXECUTABLE "/vendor/bin/hw/android.hardware.graphics.allocator-service.minigbm": cannot locate symbol "thread_store_get" referenced by "/apex/com.android.vndk.v30/lib64/libbinder.so"...
+01-01 00:08:56.905 15090 15090 E Gralloc5: Failed to query interface version
+01-01 00:08:56.925 14313 14314 E android.hardware.graphics.allocator-service.minigbm: Failed to allocate. Failed to decode buffer descriptor: -22.
+01-01 00:08:56.925 14313 14314 E android.hardware.graphics.allocator-service.minigbm: Failed to allocate. Failed to decode buffer descriptor: -22.
+01-01 00:12:34.449 22479 22479 E vndksupport: Could not load mapper.minigbm.so from sphal namespace: dlopen failed: cannot locate symbol "_ZN7android8String16aSEOS0_" referenced by "/vendor/lib64/tb371fc-graphics/libhidlbase.so"....
+01-01 00:13:33.264 24524 24524 F DEBUG   : Abort message: 'Failed to create a valid texture. [0xb400ed3d54e0d970]:[128,128] isProtected:0 isWriteable:1 format:1'
+01-01 00:13:38.274 24707 24707 F DEBUG   : Abort message: 'Failed to create a valid texture. [0xb400fc61bb007ad0]:[128,128] isProtected:0 isWriteable:1 format:1'
+01-01 00:13:43.054 24812 24817 D skia    : Could not create EGL image, err = (0x3002)
+01-01 00:13:43.212 24877 24877 F DEBUG   : Abort message: 'Failed to create a valid texture. [0xb400e2ff3a00bcf0]:[128,128] isProtected:0 isWriteable:1 format:1'
+01-01 00:15:13.625 28006 28006 F DEBUG   :       #02 pc 000000000000ec0c  /system/lib64/libbootanimation.so (android::BootAnimation::configureDisplayAndLayerStack(android::BootAnimation::Display const&, android::ui::LayerStack)+128) (BuildId: 197699bb0e2312f58a8e53fd04f985a9)
+01-01 00:15:14.157 28013 28013 F DEBUG   : Abort message: 'JNI FatalError called: (system_server) Not allowlisted (9): /dev/ttyGS0 (deleted)'
+01-01 00:15:19.155 28149 28149 F DEBUG   : Abort message: 'JNI FatalError called: (system_server) Not allowlisted (9): /dev/ttyGS0 (deleted)'
+01-01 00:15:23.976 28296 28296 F DEBUG   : Abort message: 'JNI FatalError called: (system_server) Not allowlisted (9): /dev/ttyGS0 (deleted)'

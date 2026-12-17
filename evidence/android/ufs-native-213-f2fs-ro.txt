@@ -1,0 +1,44 @@
+TB371FC 213 direct ACK F2FS read-only contrast, 2026-12-04 Asia/Shanghai.
+
+213 image 57110528 bytes, SHA-256:
+5ca16497e530dc8a350b166a1464e0fecb5888b88947d8f06da1313a67d40171
+Path D:/capture/test-213-ack-f2fs-ro/test-213.img.
+Compared with 212: same boot v2 header, cmdline, DTB and ramdisk byte
+for byte. Only Image was substituted, with the prebuilt 184 FBE Image
+(49399816 bytes, sha256 539da87e9cf099c811ae2b224475c2ab0313296aa51b72e434f1d4e2ef675816).
+It enables F2FS_FS_SECURITY and includes the inline-crypt/default-key
+options. This is an Image-level contrast rather than a config-bit-only
+comparison. The UFS block read-only guard and deadline were retained.
+
+Same tablet, same A slot. Only recovery_a flashed. CDC raw excerpts
+with relative kernel time and raw log line:
+  3.992498 /dev/block/by-name/metadata mounted ext4 (568)
+  3.998990 dm-2 mounted as /system erofs (609)
+  4.000916 dm-4 mounted as /vendor erofs (613)
+  10.624574 F2FS write access unavailable, skipping recovery (1838)
+  10.624724 /dev/block/by-name/userdata mounted at /data, f2fs,
+            Success (1840); libfs_mgr first mounted it read-only.
+  10.630662 umount(/data) succeeded, followed by encryptFstab (1843).
+  10.656684 vold: Failed to create /metadata/vold/tb371fc:
+            Read-only file system (1853)
+  10.656738 vold: read_key failed in mountFstab (1854)
+  10.658251 vdc exited 25 (1856).
+  11.041722 reboot: Restarting system with command 'bootloader' (2391).
+Host confirmed <DEVICE-SERIAL> in bootloader Fastboot, A slot, 3778 mV,
+tries 7, unbootable no. The guarded runs confirmed the first read-only
+F2FS mount. They did not leave /data mounted or test writable FBE.
+
+Restored exact original TWRP recovery_a and verified it after reboot:
+  2fb51812b4625573a6ee654b093731a56720fde5a68fa9552acda6a8bd464fd7.
+The current boot_a hash remained identical to the start of takeover:
+  123f86d1650656ad2581687d59d5bc587b3948d6852ed8e667415dc501833626.
+TWRP ADB was root and online, kernel 4.19.157-perf+.
+In TWRP, mount /metadata explicitly at /tmp/tb371fc-metadata-213 with
+ro,noload printed ro,norecovery; /metadata/vold exists but the native
+candidate's /metadata/vold/tb371fc does not. No key content read.
+TWRP independently exposes /data as rw with inlinecrypt. The ACK runs
+used guard RO, and the inspection explicitly mounted metadata RO only.
+
+Raw CDC, build, checksums, restore and layout inspection under
+D:/capture/test-213-ack-f2fs-ro/. Remaining: a backed-up writable FBE
+plan and distinct evidence for the ordinary boot_a path.

@@ -1,0 +1,24 @@
+Probe automation result
+RuntimeError: Failed to return [test tablet] to Fastboot!
+
+Follow-up device check
+Created At: 2026-11-28T08:45:07+08:00
+Completed At: 2026-11-28T08:45:19+08:00
+Command exited with code 0.
+
+Command output:
+Found CDC: COM4
+Reply: TB371FC OK keepalive
+TB371FC REPLY END
+DMESG: [    0.813235] calling  qcom_watchdog_driver_init+0x0/0x28 @ 1
+DMESG: [    0.814005] probe of 17c10000.watchdog returned 0 after 234 usecs
+DMESG: [    0.814472] initcall qcom_watchdog_driver_init+0x0/0x28 returned 0 after 796 usecs
+DMESG: [    0.952314] watchdog: NMI not fully supported
+DMESG: [    0.952769] watchdog: Hard watchdog permanently disabled
+DMESG: [    1.109487] probe of f100000.pinctrl returned 0 after 1802 usecs
+DMESG: [    1.116837] sm8250-pinctrl f100000.pinctrl: error -EINVAL: pin-117 (988000.serial)
+DMESG: [    1.117331] sm8250-pinctrl f100000.pinctrl: error -EINVAL: could not request pin 117 (GPIO_117) from group gpio117 on device f100000.pinctrl
+DMESG: [    1.416999] TB371FC-LINUX618-DIAG: entered initramfs
+DMESG: [    2.424855] TB371FC-LINUX618-DIAG: hardware watchdog armed
+Now in fastboot: [test tablet]	 fastboot
+Final fastboot: [test tablet]	 fastboot

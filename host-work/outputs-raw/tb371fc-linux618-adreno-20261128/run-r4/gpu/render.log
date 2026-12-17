@@ -1,0 +1,8 @@
+DRM driver=msm node=/dev/dri/renderD128 major=226 minor=128
+GL_RENDERER=FD650
+left expected=255,0,0,255 actual=255,0,0,255
+right expected=0,255,0,255 actual=0,255,0,255
+PASS Adreno 650 GLES red/green pixel readback
+GLES process exit=0
+TB371FC OK gpu
+TB371FC REPLY END

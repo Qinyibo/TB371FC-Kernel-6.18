@@ -1,0 +1,40 @@
+Source: local-test-033-device/stage2-cdc.log (line numbers)
+
+33: [    0.000000] Kernel command line: console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=10 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive androidboot.tb371fc_usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 nohz=off csdlock_debug=1 trace_event=ipi:ipi_raise,ipi:ipi_entry,csd:csd_queue_cpu,csd:csd_function_entry,csd:csd_function_exit trace_buf_size=32K ftrace_dump_on_oops sysctl.kernel.panic_on_rcu_stall=1
+45: [    0.000000] rcu: Preemptible hierarchical RCU implementation.
+46: [    0.000000] rcu: 	RCU event tracing is enabled.
+47: [    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=512 to nr_cpu_ids=8.
+50: [    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+51: [    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=8
+54: [    2.671441] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+58: TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+62: TB371FC_NATIVE_CPUFREQ before-transfer [    0.000000] Kernel command line: console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=10 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive androidboot.tb371fc_usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 nohz=off csdlock_debug=1 trace_event=ipi:ipi_raise,ipi:ipi_entry,csd:csd_queue_cpu,csd:csd_function_entry,csd:csd_function_exit trace_buf_size=32K ftrace_dump_on_oops sysctl.kernel.panic_on_rcu_stall=1
+64: [    2.678950] TB371FC_NATIVE_CPUFREQ before-transfer [    0.000000] Kernel command line: console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=10 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive androidboot.tb371fc_usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 nohz=off csdlock_debug=1 trace_event=ipi:ipi_raise,ipi:ipi_entry,csd:csd_queue_cpu,csd:csd_function_entry,csd:csd_function_exit trace_buf_size=32K ftrace_dump_on_oops sysctl.kernel.panic_on_rcu_stall=1
+66: [    2.679328] TB371FC_NATIVE_CPUFREQ before-transfer [    2.671441] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+70: TB371FC_NATIVE_CPUFREQ before-transfer [    2.671441] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+74: [    2.690903] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+75: TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+76: [    2.692495] TB371FC_ANDROID_IMAGE_READY system 1334271980
+77: TB371FC_ANDROID_IMAGE_READY system 1334271980
+78: [    2.711000] TB371FC_ANDROID_IMAGE_ACCEPT system 1334271980
+79: TB371FC_ANDROID_IMAGE_ACCEPT system 1334271980
+89: [   10.723398] qnoc-sm8250 9100000.interconnect: sync_state() pending due to 90b6400.pmu
+90: [   10.723408] gcc-sm8250 100000.clock-controller: sync_state() pending due to 18591000.cpufreq
+91: [  696.060530] /tb371fc-images/system.raw: OK
+92: [  696.061005] TB371FC_ANDROID_IMAGE_OK system
+93: [  696.061224] TB371FC_ANDROID_IMAGE_READY vendor 388797253
+94: TB371FC_ANDROID_IMAGE_OK system
+95: TB371FC_ANDROID_IMAGE_READY vendor 388797253
+96: [  696.085238] TB371FC_ANDROID_IMAGE_ACCEPT vendor 388797253
+97: TB371FC_ANDROID_IMAGE_ACCEPT vendor 388797253
+98: [  696.192957] TB371FC_ANDROID_TRANSFER_FIRST bytes=4095
+99: TB371FC_ANDROID_TRANSFER_FIRST bytes=4095
+100: [  894.813335] /tb371fc-images/vendor.raw: OK
+101: [  894.813758] TB371FC_ANDROID_IMAGE_OK vendor
+102: [  894.813961] TB371FC_ANDROID_IMAGE_READY data 9375921
+103: TB371FC_ANDROID_IMAGE_OK vendor
+104: TB371FC_ANDROID_IMAGE_READY data 9375921
+105: [  894.913374] TB371FC_ANDROID_IMAGE_ACCEPT data 9375921
+106: TB371FC_ANDROID_IMAGE_ACCEPT data 9375921
+107: [  895.021169] TB371FC_ANDROID_TRANSFER_FIRST bytes=4095
+108: TB371FC_ANDROID_TRANSFER_FIRST bytes=4095

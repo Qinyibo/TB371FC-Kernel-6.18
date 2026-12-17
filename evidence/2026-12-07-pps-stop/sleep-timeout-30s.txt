@@ -1,0 +1,56 @@
+2026-12-07 CST, device-01, ACK 6.18.65 #15, super e7477909c0ff
+initial_sleep_timeout=-1
+
+[before]
+947.81 7310.30
+screen_off_timeout=60000
+sleep_timeout=30000
+stay_on_while_plugged_in=0
+mem_sleep=[s2idle]
+success=0
+fail=0
+failed_suspend=0
+failed_resume=0
+227:       5619          0          0          0          0          0          0          0  msmgpio  68 Edge      NVT-ts-spi
+  mWakefulness=Dozing
+  mLastWakeTime=783851 (164280 ms ago)
+  mLastSleepTime=800969 (147162 ms ago)
+  mHoldingWakeLockSuspendBlocker=true
+  mHoldingDisplaySuspendBlocker=false
+  mScreenOffTimeoutSetting=60000
+  mSleepTimeoutSetting=30000
+last_suspend_time=0.000000000 0.000000000
+suspend attempts: 0
+failed suspends: 0
+total suspend time: 0 ms
+
+[transport]
+host_usb_disconnected=2026-12-07 17:45:03 CST
+host_adb_reconnected=2026-12-07 17:47:21 CST
+same_boot=yes
+
+[after]
+1130.52 8713.42
+screen_off_timeout=60000
+sleep_timeout=30000
+stay_on_while_plugged_in=0
+mem_sleep=[s2idle]
+success=0
+fail=0
+failed_suspend=0
+failed_resume=0
+227:       6095          0          0          0          0          0          0          0  msmgpio  68 Edge      NVT-ts-spi
+  mWakefulness=Awake
+  mLastWakeTime=1125884 (5019 ms ago)
+  mLastSleepTime=1010673 (120230 ms ago)
+  mHoldingWakeLockSuspendBlocker=false
+  mHoldingDisplaySuspendBlocker=true
+  mScreenOffTimeoutSetting=60000
+  mSleepTimeoutSetting=30000
+last_suspend_time=0.000000000 0.000000000
+suspend attempts: 0
+failed suspends: 0
+total suspend time: 0 ms
+
+[restored]
+restored_sleep_timeout=-1

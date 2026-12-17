@@ -1,0 +1,61 @@
+Subject: [PATCH] arm64: time the TB371FC checkpoint before start_kernel
+
+Apply to the unmodified ACK 6.18.65 head.S. Select a zero- or four-second
+bound at compile time to measure entry after the primary MMU switch and
+EL2 finalisation. The loop uses only the architected physical counter.
+
+--- a/arch/arm64/kernel/head.S
++++ b/arch/arm64/kernel/head.S
+@@ -246,6 +246,52 @@
+ 	mov	x0, x20
+ 	bl	finalise_el2			// Prefer VHE if possible
+ 	ldp	x29, x30, [sp], #16
++#ifdef TB371FC_ENTRY_DELAY_SECONDS
++#if TB371FC_ENTRY_DELAY_SECONDS != 0 && TB371FC_ENTRY_DELAY_SECONDS != 4
++#error "TB371FC_ENTRY_DELAY_SECONDS must be 0 or 4"
++#endif
++	/*
++	 * TB371FC isolation experiment: bounded pre-start_kernel delay.
++	 *
++	 * x9-x14 are scratch; x0-x3, x4-x8, x15-x30 and sp are untouched.
++	 * Only CNTFRQ_EL0 and CNTPCT_EL0 are read; no system register,
++	 * memory or stack is written and no function is called.
++	 */
++	mrs	x9, cntfrq_el0
++	isb
++	movz	w10, #0xf800
++	movk	w10, #0x124, lsl #16		// w10 = 19200000
++	cmp	x9, x10
++	b.ne	.Ltb371fc_delay_done
++
++	isb
++	mrs	x11, cntpct_el0
++	movz	w12, #TB371FC_ENTRY_DELAY_SECONDS
++	mul	x12, x9, x12			// delay in counter ticks
++	movz	x14, #0x2000, lsl #16		// total poll limit
++	mov	x13, xzr
++	mov	x9, #4096			// unchanged counter poll limit
++
++.Ltb371fc_delay_loop:
++	isb
++	mrs	x10, cntpct_el0
++	sub	x10, x10, x11			// unsigned now - start
++	cmp	x10, x12
++	b.hs	.Ltb371fc_delay_done
++	cmp	x10, x13
++	b.ne	.Ltb371fc_counter_advanced
++	subs	x9, x9, #1
++	b.eq	.Ltb371fc_delay_done
++	b	.Ltb371fc_delay_poll
++.Ltb371fc_counter_advanced:
++	mov	x13, x10
++	mov	x9, #4096
++.Ltb371fc_delay_poll:
++	subs	x14, x14, #1
++	b.ne	.Ltb371fc_delay_loop
++
++.Ltb371fc_delay_done:
++#endif
+ 	bl	start_kernel
+ 	ASM_BUG()
+ SYM_FUNC_END(__primary_switched)

@@ -1,0 +1,47 @@
+TB371FC 209 read-only handoff cross-review, 2026-12-03 Asia/Shanghai.
+Device <DEVICE-SERIAL> / TWRP 3.7.1_12-0 / _a / root on ADB 5037.
+Read-only commands only. No reboot, partition writes, slot activation or formatting.
+Original recovery_a digest 2fb51812b4625573a6ee654b093731a56720fde5a68fa9552acda6a8bd464fd7.
+Original dtbo_a digest d82c51b5b85c8a9c7d8a163d4fc24e61f7abbd93f5728a7235dcfb809e3b8b17.
+
+F2FS evidence, test-207-boot-a-direct-206/device-r1/cdc.log:
+1769 checkpoint mounted internally, 1770 SELinux no security xattr handler,
+1771 userspace mount failed with Android EOPNOTSUPP; 1828-1831 repeat.
+The 207 build has F2FS_FS_XATTR=y and F2FS_FS_SECURITY unset.
+The existing FBE kernel build has F2FS_FS_SECURITY=y and DM_DEFAULT_KEY=y.
+Locked ACK source fs/f2fs/xattr.c:206-214 gates the handler, and
+security/selinux/hooks.c:513-572 emits the exact warning during the mount.
+vdc exit 25 is a separate process status. F2FS mount with xattrs enabled
+and writable encrypted data have yet to pass on the device.
+Live /sys/class/block/sda11/uevent: DEVNAME=sda11, PARTNAME=metadata.
+Live /sys/class/block/sda15/uevent: DEVNAME=sda15, PARTNAME=userdata.
+AOSP 16 matches PARTNAME for named partitions and then creates nodes/links.
+
+misc exactly 1048576 B from exec-out cat. SHA-256
+8da2a417164d16dc15e3d41de1e769b8cf652c65254f784055d3c82a25c56a06.
+Same first 1048576 B as archived misc_full.bin; archive has 84 extra bytes.
+First 4096 B all zero. v/magic bytes and decoded payload:
+0x8000 02 b0 0a 74 56  AOSP Virtual A/B, merge status=0, source slot=0
+0x8040 all zero        no initialized memtag record
+0x8080 01 0c 11 b5 6a  AOSP kcmdline flags=0
+0x80c0 01 72 6f 6d 73  AOSP misc control flags=0
+All other bytes zero. These records do not encode slot retries.
+Source: AOSP android16-qpr2-release bootloader_message.h.
+
+Read both GPT headers and entry tables from /dev/block/sde via exact
+4096-byte sectors. Header and entry CRCs match, full entry arrays identical.
+boot_a index 11 attr=0x0037000000000000 active=1 priority=3 retries=6 successful=0 unbootable=0
+boot_b index 34 attr=0x003a000000000000 active=0 priority=2 retries=7 successful=0 unbootable=0
+dtbo_a index 17 attr=0x007f000000000000
+No pre-207 GPT dump available for direct comparison.
+
+Live full boot_a size 100663296 B, SHA-256
+c9237697cf21604622211142d1e796768018462655bb6132be18959a53f7480b.
+Matches archived boot_a_full.bin after limiting to the device size
+(archive includes 83 extra bytes). Every byte matched these source ranges:
+         0 ..  57110528 exclusive: test-206.img
+  57110528 ..  80211968 exclusive: test-202.img
+  80211968 ..  81498112 exclusive: test-199 control.img
+  81498112 .. 100663296 exclusive: original 4.19 boot zero padding
+Endpoint lacks AVB footer magic. Cause of intermittent normal boot not proven.
+Prior binaries and archived reads under D:/capture. Original TWRP remains up.

@@ -1,0 +1,55 @@
+TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+TB371FC_NATIVE_CPUFREQ before-transfer policy0 unavailable
+TB371FC_NATIVE_CPUFREQ before-transfer policy4 unavailable
+TB371FC_NATIVE_CPUFREQ before-transfer policy7 unavailable
+[    2.663132] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+[    2.663182] TB371FC_NATIVE_CPUFREQ before-transfer policy0 unavailable
+[    2.663211] TB371FC_NATIVE_CPUFREQ before-transfer policy4 unavailable
+[    2.663237] TB371FC_NATIVE_CPUFREQ before-transfer policy7 unavailable
+[    2.673105] TB371FC_NATIVE_CPUFREQ before-transfer [    0.000000] Kernel command line: console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=10 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=480 androidboot.selinux=permissive androidboot.tb371fc_usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 nohz=off csdlock_debug=1 trace_event=ipi:ipi_raise,ipi:ipi_entry,csd:csd_queue_cpu,csd:csd_function_entry,csd:csd_function_exit trace_buf_size=32K ftrace_dump_on_oops sysctl.kernel.panic_on_rcu_stall=1
+[    2.673305] TB371FC_NATIVE_CPUFREQ before-transfer [    0.263643] qcom-cpufreq-hw 18591000.cpufreq: CPUFreq HW driver failed to register
+[    2.673451] TB371FC_NATIVE_CPUFREQ before-transfer [    2.663132] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+[    2.673611] TB371FC_NATIVE_CPUFREQ before-transfer [    2.663182] TB371FC_NATIVE_CPUFREQ before-transfer policy0 unavailable
+[    2.673769] TB371FC_NATIVE_CPUFREQ before-transfer [    2.663211] TB371FC_NATIVE_CPUFREQ before-transfer policy4 unavailable
+[    2.673928] TB371FC_NATIVE_CPUFREQ before-transfer [    2.663237] TB371FC_NATIVE_CPUFREQ before-transfer policy7 unavailable
+TB371FC_NATIVE_CPUFREQ before-transfer [    0.000000] Kernel command line: console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=10 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=480 androidboot.selinux=permissive androidboot.tb371fc_usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 nohz=off csdlock_debug=1 trace_event=ipi:ipi_raise,ipi:ipi_entry,csd:csd_queue_cpu,csd:csd_function_entry,csd:csd_function_exit trace_buf_size=32K ftrace_dump_on_oops sysctl.kernel.panic_on_rcu_stall=1
+TB371FC_NATIVE_CPUFREQ before-transfer [    0.263643] qcom-cpufreq-hw 18591000.cpufreq: CPUFreq HW driver failed to register
+TB371FC_NATIVE_CPUFREQ before-transfer [    2.663132] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+TB371FC_NATIVE_CPUFREQ before-transfer [    2.663182] TB371FC_NATIVE_CPUFREQ before-transfer policy0 unavailable
+TB371FC_NATIVE_CPUFREQ before-transfer [    2.663211] TB371FC_NATIVE_CPUFREQ before-transfer policy4 unavailable
+TB371FC_NATIVE_CPUFREQ before-transfer [    2.663237] TB371FC_NATIVE_CPUFREQ before-transfer policy7 unavailable
+[    2.684806] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+[    2.685036] TB371FC-LINUX618-DIAG: CDC-only probe, no runtime image transfer
+TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+TB371FC-LINUX618-DIAG: CDC-only probe, no runtime image transfer
+[    3.287278] loop0: detected capacity change from 0 to 65536
+[    3.289762] EXT4-fs (loop0): mounted filesystem 760d42cd-96a0-4e0e-b08a-425746a76365 ro without journal. Quota mode: none.
+[    3.290947] /dev/loop0 /mnt/bdev-probe ext4 ro,nosuid,nodev,noexec,noatime,norecovery 0 0
+EXT4-fs (loop0): mounted filesystem 760d42cd-96a0-4e0e-b08a-425746a76365 ro without journal. Quota mode: none.
+[    3.423530] TB371FC_NATIVE_BDEV iteration=1 umount begin
+TB371FC_NATIVE_BDEV iteration=1 umount begin
+[    3.443150] EXT4-fs (loop0): unmounting filesystem 760d42cd-96a0-4e0e-b08a-425746a76365.
+EXT4-fs (loop0): unmounting filesystem 760d42cd-96a0-4e0e-b08a-425746a76365.
+[    3.444245] TB371FC_NATIVE_BDEV iteration=1 umount returned
+TB371FC_NATIVE_BDEV iteration=1 umount returned
+EXT4-fs (loop0): mounted filesystem 760d42cd-96a0-4e0e-b08a-425746a76365 ro without journal. Quota mode: none.
+[    3.447802] EXT4-fs (loop0): mounted filesystem 760d42cd-96a0-4e0e-b08a-425746a76365 ro without journal. Quota mode: none.
+[    3.448870] /dev/loop0 /mnt/bdev-probe ext4 ro,nosuid,nodev,noexec,noatime,norecovery 0 0
+[    3.579500] TB371FC_NATIVE_BDEV iteration=2 umount begin
+TB371FC_NATIVE_BDEV iteration=2 umount begin
+[    3.599130] EXT4-fs (loop0): unmounting filesystem 760d42cd-96a0-4e0e-b08a-425746a76365.
+EXT4-fs (loop0): unmounting filesystem 760d42cd-96a0-4e0e-b08a-425746a76365.
+[    3.600262] TB371FC_NATIVE_BDEV iteration=2 umount returned
+TB371FC_NATIVE_BDEV iteration=2 umount returned
+[    3.603817] EXT4-fs (loop0): mounted filesystem 760d42cd-96a0-4e0e-b08a-425746a76365 ro without journal. Quota mode: none.
+[    3.604904] /dev/loop0 /mnt/bdev-probe ext4 ro,nosuid,nodev,noexec,noatime,norecovery 0 0
+EXT4-fs (loop0): mounted filesystem 760d42cd-96a0-4e0e-b08a-425746a76365 ro without journal. Quota mode: none.
+[    3.751561] TB371FC_NATIVE_BDEV iteration=3 umount begin
+TB371FC_NATIVE_BDEV iteration=3 umount begin
+[    3.771312] EXT4-fs (loop0): unmounting filesystem 760d42cd-96a0-4e0e-b08a-425746a76365.
+[    3.772427] TB371FC_NATIVE_BDEV iteration=3 umount returned
+EXT4-fs (loop0): unmounting filesystem 760d42cd-96a0-4e0e-b08a-425746a76365.
+TB371FC_NATIVE_BDEV iteration=3 umount returned
+[    4.368710] /tb371fc-bdev-fixture.raw: OK
+[    4.369223] TB371FC_NATIVE_BDEV finished with read-only loop
+[    4.369625] TB371FC-LINUX618-DIAG: RAM block probe complete

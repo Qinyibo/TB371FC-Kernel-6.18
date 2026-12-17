@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.tb371fc.camerastability">
+<uses-sdk android:minSdkVersion="28" android:targetSdkVersion="35"/>
+<uses-permission android:name="android.permission.CAMERA"/>
+<application android:label="TB371FC Camera2 Stability" android:allowBackup="false" android:debuggable="true">
+<activity android:name=".Stable" android:exported="true"/>
+<activity android:name=".Stable$Pause" android:exported="false"/>
+</application>
+</manifest>

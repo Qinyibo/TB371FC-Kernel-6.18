@@ -1,0 +1,33 @@
+Subject: [PATCH] usb: typec: qcom: resync TCPM after CC debounce window
+
+The TB371FC Type-C port is sink-only. During TCPM's startup port reset
+the driver restarts the PMIC CC state machine through start_toggling().
+The PMIC re-attaches after tCCDebounce, but the 2ms software debounce
+only clears debouncing_cc and never makes TCPM re-read the CC state; if
+the attach edge is masked during that window TCPM stays in TOGGLING and
+leaves SMB5 USBIN suspended. Use mod_delayed_work() so the latest CC
+request owns a 250ms window (above the 200ms tCCDebounce maximum) and
+call tcpm_cc_change() when the window expires.
+
+--- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
++++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
+@@ -231,6 +231,8 @@
+ 	spin_unlock_irqrestore(&pmic_typec_port->lock, flags);
+ 
+ 	dev_dbg(pmic_typec_port->dev, "Debounce cc complete\n");
++	if (pmic_typec_port->tcpm_port)
++		tcpm_cc_change(pmic_typec_port->tcpm_port);
+ }
+ 
+ static irqreturn_t pmic_typec_port_isr(int irq, void *dev_id)
+@@ -547,8 +549,8 @@
+ static void qcom_pmic_set_cc_debounce(struct pmic_typec_port *pmic_typec_port)
+ {
+ 	pmic_typec_port->debouncing_cc = true;
+-	schedule_delayed_work(&pmic_typec_port->cc_debounce_dwork,
+-			      msecs_to_jiffies(2));
++	mod_delayed_work(system_wq, &pmic_typec_port->cc_debounce_dwork,
++			      msecs_to_jiffies(250));
+ }
+ 
+ static int qcom_pmic_typec_port_set_cc(struct tcpc_dev *tcpc,

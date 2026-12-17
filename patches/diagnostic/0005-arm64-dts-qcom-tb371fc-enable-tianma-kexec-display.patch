@@ -1,0 +1,32 @@
+Subject: [PATCH] arm64: dts: qcom: enable Tianma display in the TB371FC M2 kexec profile
+
+Reuse the board's dual DSI and paired KTZ8866 backlight wiring with the
+full-RAM USB/UFS diagnostic profile. Keep touchscreen and GPU enablement
+outside this first display probe. Disable the inherited simple framebuffer
+so native DRM owns the visible output.
+
+diff --git a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-kexec-source.dts b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-kexec-source.dts
+--- a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-kexec-source.dts
++++ b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-kexec-source.dts
+@@ -21,3 +21,21 @@
+ 	gpio-reserved-ranges = <28 4>;
+ };
+ #include "sm8250-lenovo-tb371fc-kexec-memory.dtsi"
++
++#include "sm8250-lenovo-tb371fc-native-display.dtsi"
++
++&dispcc {
++	status = "okay";
++};
++
++&display_backlight {
++	lenovo,backlight-config = <0xdb>;
++};
++
++&display_panel {
++	compatible = "lenovo,tb371fc-tianma-nt36532", "novatek,nt36523";
++};
++
++&{/chosen/framebuffer@9c000000} {
++	status = "disabled";
++};

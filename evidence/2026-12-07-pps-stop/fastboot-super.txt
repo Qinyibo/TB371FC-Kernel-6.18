@@ -1,0 +1,22 @@
+product: spinel
+Finished. Total time: 0.002s
+current-slot: a
+Finished. Total time: 0.002s
+unlocked: yes
+Finished. Total time: 0.001s
+Fetching super (offset=0, size=100000)             FAILED (fetch:super:0x00000000:0x00100000 request failed: remote: 'unknown command')
+Failed to fetch first 1048576 bytes of super partition
+Warning: skip copying super image avb footer due to sparse image.
+Sending sparse 'super' 1/5 (721920 KB)             OKAY [  1.698s]
+Writing 'super'                                    OKAY [  0.000s]
+Sending sparse 'super' 2/5 (720896 KB)             OKAY [ 10.871s]
+Writing 'super'                                    OKAY [  0.000s]
+Sending sparse 'super' 3/5 (720896 KB)             OKAY [ 10.041s]
+Writing 'super'                                    OKAY [  0.000s]
+Sending sparse 'super' 4/5 (721668 KB)             OKAY [ 10.281s]
+Writing 'super'                                    OKAY [  0.000s]
+Sending sparse 'super' 5/5 (232496 KB)             OKAY [ 10.461s]
+Writing 'super'                                    OKAY [  0.000s]
+Finished. Total time: 43.386s
+Rebooting                                          OKAY [  3.729s]
+Finished. Total time: 3.732s

@@ -1,0 +1,2 @@
+obj-m += tb371fc-tdm-diag.o
+ccflags-y += -I$(srctree)/sound/soc/qcom

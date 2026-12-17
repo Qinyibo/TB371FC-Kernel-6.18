@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: GPL-2.0-only
+obj-m := tb371fc_goodix_fp.o
+tb371fc_goodix_fp-y := gf_spi.o platform.o netlink.o

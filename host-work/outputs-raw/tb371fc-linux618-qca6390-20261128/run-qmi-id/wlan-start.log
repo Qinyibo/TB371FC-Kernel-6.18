@@ -1,0 +1,25 @@
+QCA6390 PCIe device 0000:01:00.0: 0x17cb:0x1101 subsystem 0x17cb:0x0108
+lib/firmware/ath11k/QCA6390/hw2.0/amss.bin: OK
+lib/firmware/ath11k/QCA6390/hw2.0/m3.bin: OK
+lib/firmware/regulatory.db: OK
+lib/firmware/regulatory.db.p7s: OK
+test/wlan/iw: OK
+test/wlan/kernel.release: OK
+test/wlan/lib/ld-linux-aarch64.so.1: OK
+test/wlan/lib/libc.so.6: OK
+test/wlan/lib/libm.so.6: OK
+test/wlan/lib/libnl-3.so.200: OK
+test/wlan/lib/libnl-genl-3.so.200: OK
+test/wlan/modules.load: OK
+test/wlan/modules/ath11k.ko: OK
+test/wlan/modules/ath11k_pci.ko: OK
+test/wlan/modules/cfg80211.ko: OK
+test/wlan/modules/libarc4.ko: OK
+test/wlan/modules/mac80211.ko: OK
+test/wlan/modules/mhi.ko: OK
+test/wlan/modules/qmi_helpers.ko: OK
+test/wlan/modules/qrtr-mhi.ko: OK
+test/wlan/modules/qrtr.ko: OK
+test/wlan/modules/rfkill.ko: OK
+TB371FC OK wlan
+TB371FC REPLY END

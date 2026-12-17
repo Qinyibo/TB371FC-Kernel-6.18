@@ -1,0 +1,53 @@
+TB371FC 214/215 native UFS diagnostics, 2026-12-04 Asia/Shanghai.
+
+214 ordinary A-slot boot, with verified original TWRP independently in
+recovery_a. The full 96 MiB image is the exact 213 payload followed by
+zeros through the end of boot_a. No stale bytes from earlier candidates.
+  test-214-full.img  SHA-256 256aa23b0225a96e43dcdb6d265586feda934b546a3fb3796ca3283cd83fcdef
+  boot-a-before.img  SHA-256 123f86d1650656ad2581687d59d5bc587b3948d6852ed8e667415dc501833626
+Normal fastboot reboot accepted at host monotonic 3.735 s. Same-device
+bootloader Fastboot first seen at 14.297 s (~10.56 s after reboot).
+CDC zero bytes, ADB not observed, A retry 7 -> 6, unbootable no.
+TWRP whole-partition readback confirmed the candidate's hash. Only boot_a
+was then restored, with exact 96 MiB readback. Original TWRP sha256 was
+unchanged at 2fb51812b4625573a6ee654b093731a56720fde5a68fa9552acda6a8bd464fd7.
+No usable reset reason from the three attempted Fastboot getvar names.
+Conclusion: clearing retained boot bytes alone alongside the known-good
+recovery payload does not produce a successful normal boot. No direct
+evidence distinguishes ABL failure from the kernel failing before CDC.
+Raw logs, preparation and restore: D:/capture/test-214-ack-normal-boot-full/.
+
+215 recovery_a startup, 213 kernel and command line retained. Attach a
+fresh 16 MiB ext4 image in initramfs to loop7, which supplies writable
+/metadata for this diagnostic. The guard still marks all six UFS disks
+and all 97 matched physical block nodes RO. Use existing physical /data
+only as guarded input. Tight return deadline is 13 s. Image 57126912 B,
+SHA-256 417b13d58c2a9702187281fc39ad7a3180c88effc0acd6ff95c756392d0bbebe.
+Device-relative CDC in raw cdc.log:
+  3.949101 UFS guard reports disks=6 block_nodes=97 (528)
+  3.951959 scratch loop7 backing verified RW
+  4.017999 /dev/block/loop7 mounts as ext4 /metadata
+  4.026423 UFS /system EROFS mounts
+  4.028388 UFS /vendor EROFS mounts
+  10.564347 physical userdata temporarily mounts RO as f2fs
+  10.570335 init calls encryptFstab for /data
+  10.616779 keystore2 generateKey reports -67 (1823)
+  10.616832 vold falls back from rollback-resistant key (1824)
+  11.047480 kernel rejects a write to RO sda15 (1828)
+  12.299755 service manager has no AIDL BootControl/default VINTF (1849)
+  13.104507 guard requests bootloader (1850)
+Same tablet confirmed in bootloader Fastboot, A slot, 3777 mV, retry 7.
+vold progresses past the 213 metadata-directory failure to access
+userdata. Neither successful encrypted remount nor user-0 is proven
+and the exact purpose of the rejected sda15 write was not captured.
+
+Original TWRP restored and verified. metadata exact 16 MiB raw backups
+held locally only. Before and after hashes differ; TWRP after restore
+had sda11 /metadata mounted RW. Host ext4 difference: 19 blocks,
+10693 bytes, updated last mount/write times and /vold timestamps;
+counts of free blocks/inodes equal and /vold/tb371fc absent in both
+images. ACK mounted its scratch loop, and the full physical UFS guard
+was confirmed from CDC. Do not attribute the hash difference to an ACK
+write; the recovery's own RW mount is observed. This is not a test of
+the persistent production FBE path or a rehearsal of metadata restore.
+Raw files and scripts: D:/capture/test-215-ack-scratch-metadata-fbe/.

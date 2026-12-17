@@ -1,0 +1,601 @@
+
+TB371FC-R108-STAGE1
+kernel: 4.19.325-perf+-recovery-kexec
+online CPUs: 0
+partitions:
+major minor  #blocks  name
+
+   1        0       8192 ram0
+   1        1       8192 ram1
+   1        2       8192 ram2
+   1        3       8192 ram3
+   1        4       8192 ram4
+   1        5       8192 ram5
+   1        6       8192 ram6
+   1        7       8192 ram7
+   1        8       8192 ram8
+   1        9       8192 ram9
+   1       10       8192 ram10
+   1       11       8192 ram11
+   1       12       8192 ram12
+   1       13       8192 ram13
+   1       14       8192 ram14
+   1       15       8192 ram15
+   8       80      32768 sdf
+   8       81        104 sdf1
+   8       82       2048 sdf2
+   8       83       2048 sdf3
+   8       84       2048 sdf4
+   8       85        128 sdf5
+   8       86       2048 sdf6
+   8       87       2048 sdf7
+   8       88       2048 sdf8
+   8       89          4 sdf9
+   8       48      32768 sdd
+   8       49        104 sdd1
+   8       50        128 sdd2
+   8       51       2048 sdd3
+   8       52       1024 sdd4
+   8        0  122773504 sda
+   8        1          8 sda1
+   8        2      32768 sda2
+   8        3       1024 sda3
+   8        4        512 sda4
+   8        5        512 sda5
+   8        6   12582912 sda6
+   8        7     102400 sda7
+   8        8     102400 sda8
+   8        9         64 sda9
+   8       10         64 sda10
+   8       11      16384 sda11
+   8       12     131072 sda12
+   8       13     131072 sda13
+   8       14     131072 sda14
+   8       15  109541196 sda15
+   8       64    2097152 sde
+   8       65        512 sde1
+   8       66       4096 sde2
+   8       67       8192 sde3
+   8       68     404480 sde4
+   8       69       1024 sde5
+   8       70       4096 sde6
+   8       71      32768 sde7
+   8       72       1024 sde8
+   8       73      65536 sde9
+   8       74        512 sde10
+   8       75      98304 sde11
+   8       76        512 sde12
+   8       77        512 sde13
+   8       78        128 sde14
+   8       79         80 sde15
+ 259        0         64 sde16
+ 259        1      24576 sde17
+ 259        2       2048 sde18
+ 259        3         32 sde19
+ 259        4         32 sde20
+ 259        5      32768 sde21
+ 259        6        128 sde22
+ 259        7       2048 sde23
+ 259        8        512 sde24
+ 259        9       4096 sde25
+ 259       10       8192 sde26
+ 259       11     404480 sde27
+ 259       12       1024 sde28
+ 259       13       4096 sde29
+ 259       14      32768 sde30
+ 259       15       1024 sde31
+ 259       16      65536 sde32
+ 259       17        512 sde33
+ 259       18      98304 sde34
+ 259       19        512 sde35
+ 259       20        512 sde36
+ 259       21        128 sde37
+ 259       22         80 sde38
+ 259       23         64 sde39
+ 259       24      24576 sde40
+ 259       25       2048 sde41
+ 259       26         32 sde42
+ 259       27         32 sde43
+ 259       28      32768 sde44
+ 259       29        128 sde45
+ 259       30       2048 sde46
+ 259       31          4 sde47
+ 259       32       1024 sde48
+ 259       33        256 sde49
+ 259       34        256 sde50
+ 259       35          4 sde51
+ 259       36          4 sde52
+ 259       37       8192 sde53
+ 259       38      65536 sde54
+ 259       39        128 sde55
+ 259       40        512 sde56
+ 259       41         28 sde57
+ 259       42        128 sde58
+ 259       43       4096 sde59
+   8       32       8192 sdc
+   8       33       3584 sdc1
+   8       34        128 sdc2
+   8       16       8192 sdb
+   8       17       3584 sdb1
+   8       18        128 sdb2
+R108 boot ID: 3b0962ce-e7c6-4a71-ba06-d02164e47396
+R108 PMIC boot and reset reasons:
+[    0.511795] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0 Power-on reason: Triggered from Hard Reset and 'cold' boot
+[    0.511823] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0: Power-off reason: Triggered from PS_HOLD (PS_HOLD/MSM Controlled Shutdown)
+[    0.512511] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150b@2:qcom,power-on@800: PMIC@SID2 Power-on reason: Triggered from CBL (External Power Supply) and 'cold' boot
+[    0.512538] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150b@2:qcom,power-on@800: PMIC@SID2: Power-off reason: Triggered from SOFT (Software)
+[    0.512763] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4 Power-on reason: Triggered from PON1 (Secondary PMIC) and 'cold' boot
+[    0.512789] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4: Power-off reason: Triggered from SOFT (Software)
+USB and UFS log tail:
+[    1.712318] ufshcd-qcom 1d84000.ufshc: ufshcd_wb_config: Write Booster Configured
+[    2.294977] msm-dwc3 a600000.ssusb: Linked as a consumer to regulator.55
+[    2.295572] dwc3 a600000.dwc3: Failed to get clk 'ref': -2
+[    2.295649] dwc3 a600000.dwc3: changing max_speed on rev 00000000
+[    2.296455] msm-dwc3 a600000.ssusb: unable to get ssphy device
+[    2.297231] msm-dwc3 a600000.ssusb: Dropping the link to regulator.55
+[    2.342609] msm-dwc3 a600000.ssusb: Linked as a consumer to regulator.55
+[    2.343189] dwc3 a600000.dwc3: Failed to get clk 'ref': -2
+[    2.343264] dwc3 a600000.dwc3: changing max_speed on rev 00000000
+[    2.343990] msm-dwc3 a600000.ssusb: unable to get ssphy device
+[    2.344857] msm-dwc3 a600000.ssusb: Dropping the link to regulator.55
+[    2.348585] msm-dwc3 a600000.ssusb: Linked as a consumer to regulator.55
+[    2.349254] dwc3 a600000.dwc3: Failed to get clk 'ref': -2
+[    2.349316] dwc3 a600000.dwc3: changing max_speed on rev 00000000
+[    2.351102] msm-dwc3 a600000.ssusb: Linked as a consumer to regulator.78
+[    2.500726] TB371FC-R108-STAGE1: CDC ACM bound to a600000.dwc3
+[    3.592190] msm-dwc3 a600000.ssusb: DWC3 exited from low power mode
+[    3.711664] msm-dwc3 a600000.ssusb: Avail curr from USB = 100
+[    4.290236] msm-dwc3 a600000.ssusb: Avail curr from USB = 900
+[    5.605795] TB371FC USB gadget report: 6.18 diagnostic kexec_loaded=1
+TB371FC-R108-STAGE1 END
+
+TB371FC-R108-STAGE1
+kernel: 4.19.325-perf+-recovery-kexec
+online CPUs: 0
+partitions:
+major minor  #blocks  name
+
+   1        0       8192 ram0
+   1        1       8192 ram1
+   1        2       8192 ram2
+   1        3       8192 ram3
+   1        4       8192 ram4
+   1        5       8192 ram5
+   1        6       8192 ram6
+   1        7       8192 ram7
+   1        8       8192 ram8
+   1        9       8192 ram9
+   1       10       8192 ram10
+   1       11       8192 ram11
+   1       12       8192 ram12
+   1       13       8192 ram13
+   1       14       8192 ram14
+   1       15       8192 ram15
+   8       80      32768 sdf
+   8       81        104 sdf1
+   8       82       2048 sdf2
+   8       83       2048 sdf3
+   8       84       2048 sdf4
+   8       85        128 sdf5
+   8       86       2048 sdf6
+   8       87       2048 sdf7
+   8       88       2048 sdf8
+   8       89          4 sdf9
+   8       48      32768 sdd
+   8       49        104 sdd1
+   8       50        128 sdd2
+   8       51       2048 sdd3
+   8       52       1024 sdd4
+   8        0  122773504 sda
+   8        1          8 sda1
+   8        2      32768 sda2
+   8        3       1024 sda3
+   8        4        512 sda4
+   8        5        512 sda5
+   8        6   12582912 sda6
+   8        7     102400 sda7
+   8        8     102400 sda8
+   8        9         64 sda9
+   8       10         64 sda10
+   8       11      16384 sda11
+   8       12     131072 sda12
+   8       13     131072 sda13
+   8       14     131072 sda14
+   8       15  109541196 sda15
+   8       64    2097152 sde
+   8       65        512 sde1
+   8       66       4096 sde2
+   8       67       8192 sde3
+   8       68     404480 sde4
+   8       69       1024 sde5
+   8       70       4096 sde6
+   8       71      32768 sde7
+   8       72       1024 sde8
+   8       73      65536 sde9
+   8       74        512 sde10
+   8       75      98304 sde11
+   8       76        512 sde12
+   8       77        512 sde13
+   8       78        128 sde14
+   8       79         80 sde15
+ 259        0         64 sde16
+ 259        1      24576 sde17
+ 259        2       2048 sde18
+ 259        3         32 sde19
+ 259        4         32 sde20
+ 259        5      32768 sde21
+ 259        6        128 sde22
+ 259        7       2048 sde23
+ 259        8        512 sde24
+ 259        9       4096 sde25
+ 259       10       8192 sde26
+ 259       11     404480 sde27
+ 259       12       1024 sde28
+ 259       13       4096 sde29
+ 259       14      32768 sde30
+ 259       15       1024 sde31
+ 259       16      65536 sde32
+ 259       17        512 sde33
+ 259       18      98304 sde34
+ 259       19        512 sde35
+ 259       20        512 sde36
+ 259       21        128 sde37
+ 259       22         80 sde38
+ 259       23         64 sde39
+ 259       24      24576 sde40
+ 259       25       2048 sde41
+ 259       26         32 sde42
+ 259       27         32 sde43
+ 259       28      32768 sde44
+ 259       29        128 sde45
+ 259       30       2048 sde46
+ 259       31          4 sde47
+ 259       32       1024 sde48
+ 259       33        256 sde49
+ 259       34        256 sde50
+ 259       35          4 sde51
+ 259       36          4 sde52
+ 259       37       8192 sde53
+ 259       38      65536 sde54
+ 259       39        128 sde55
+ 259       40        512 sde56
+ 259       41         28 sde57
+ 259       42        128 sde58
+ 259       43       4096 sde59
+   8       32       8192 sdc
+   8       33       3584 sdc1
+   8       34        128 sdc2
+   8       16       8192 sdb
+   8       17       3584 sdb1
+   8       18        128 sdb2
+R108 boot ID: 3b0962ce-e7c6-4a71-ba06-d02164e47396
+R108 PMIC boot and reset reasons:
+[    0.511795] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0 Power-on reason: Triggered from Hard Reset and 'cold' boot
+[    0.511823] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0: Power-off reason: Triggered from PS_HOLD (PS_HOLD/MSM Controlled Shutdown)
+[    0.512511] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150b@2:qcom,power-on@800: PMIC@SID2 Power-on reason: Triggered from CBL (External Power Supply) and 'cold' boot
+[    0.512538] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150b@2:qcom,power-on@800: PMIC@SID2: Power-off reason: Triggered from SOFT (Software)
+[    0.512763] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4 Power-on reason: Triggered from PON1 (Secondary PMIC) and 'cold' boot
+[    0.512789] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4: Power-off reason: Triggered from SOFT (Software)
+USB and UFS log tail:
+[    2.294977] msm-dwc3 a600000.ssusb: Linked as a consumer to regulator.55
+[    2.295572] dwc3 a600000.dwc3: Failed to get clk 'ref': -2
+[    2.295649] dwc3 a600000.dwc3: changing max_speed on rev 00000000
+[    2.296455] msm-dwc3 a600000.ssusb: unable to get ssphy device
+[    2.297231] msm-dwc3 a600000.ssusb: Dropping the link to regulator.55
+[    2.342609] msm-dwc3 a600000.ssusb: Linked as a consumer to regulator.55
+[    2.343189] dwc3 a600000.dwc3: Failed to get clk 'ref': -2
+[    2.343264] dwc3 a600000.dwc3: changing max_speed on rev 00000000
+[    2.343990] msm-dwc3 a600000.ssusb: unable to get ssphy device
+[    2.344857] msm-dwc3 a600000.ssusb: Dropping the link to regulator.55
+[    2.348585] msm-dwc3 a600000.ssusb: Linked as a consumer to regulator.55
+[    2.349254] dwc3 a600000.dwc3: Failed to get clk 'ref': -2
+[    2.349316] dwc3 a600000.dwc3: changing max_speed on rev 00000000
+[    2.351102] msm-dwc3 a600000.ssusb: Linked as a consumer to regulator.78
+[    2.500726] TB371FC-R108-STAGE1: CDC ACM bound to a600000.dwc3
+[    3.592190] msm-dwc3 a600000.ssusb: DWC3 exited from low power mode
+[    3.711664] msm-dwc3 a600000.ssusb: Avail curr from USB = 100
+[    4.290236] msm-dwc3 a600000.ssusb: Avail curr from USB = 900
+[    5.605795] TB371FC USB gadget report: 6.18 diagnostic kexec_loaded=1
+[    7.611124] TB371FC USB gadget report: 6.18 handoff ready: waiting for one host trigger
+TB371FC-R108-STAGE1 END
+TB371FC-LINUX618
+
+TB371FC-R108-STAGE1
+kernel: 4.19.325-perf+-recovery-kexec
+online CPUs: 0
+partitions:
+major minor  #blocks  name
+
+   1        0       8192 ram0
+   1        1       8192 ram1
+   1        2       8192 ram2
+   1        3       8192 ram3
+   1        4       8192 ram4
+   1        5       8192 ram5
+   1        6       8192 ram6
+   1        7       8192 ram7
+   1        8       8192 ram8
+   1        9       8192 ram9
+   1       10       8192 ram10
+   1       11       8192 ram11
+   1       12       8192 ram12
+   1       13       8192 ram13
+   1       14       8192 ram14
+   1       15       8192 ram15
+   8       80      32768 sdf
+   8       81        104 sdf1
+   8       82       2048 sdf2
+   8       83       2048 sdf3
+   8       84       2048 sdf4
+   8       85        128 sdf5
+   8       86       2048 sdf6
+   8       87       2048 sdf7
+   8       88       2048 sdf8
+   8       89          4 sdf9
+   8       48      32768 sdd
+   8       49        104 sdd1
+   8       50        128 sdd2
+   8       51       2048 sdd3
+   8       52       1024 sdd4
+   8        0  122773504 sda
+   8        1          8 sda1
+   8        2      32768 sda2
+   8        3       1024 sda3
+   8        4        512 sda4
+   8        5        512 sda5
+   8        6   12582912 sda6
+   8        7     102400 sda7
+   8        8     102400 sda8
+   8        9         64 sda9
+   8       10         64 sda10
+   8       11      16384 sda11
+   8       12     131072 sda12
+   8       13     131072 sda13
+   8       14     131072 sda14
+   8       15  109541196 sda15
+   8       64    2097152 sde
+   8       65        512 sde1
+   8       66       4096 sde2
+   8       67       8192 sde3
+   8       68     404480 sde4
+   8       69       1024 sde5
+   8       70       4096 sde6
+   8       71      32768 sde7
+   8       72       1024 sde8
+   8       73      65536 sde9
+   8       74        512 sde10
+   8       75      98304 sde11
+   8       76        512 sde12
+   8       77        512 sde13
+   8       78        128 sde14
+   8       79         80 sde15
+ 259        0         64 sde16
+ 259        1      24576 sde17
+ 259        2       2048 sde18
+ 259        3         32 sde19
+ 259        4         32 sde20
+ 259        5      32768 sde21
+ 259        6        128 sde22
+ 259        7       2048 sde23
+ 259        8        512 sde24
+ 259        9       4096 sde25
+ 259       10       8192 sde26
+ 259       11     404480 sde27
+ 259       12       1024 sde28
+ 259       13       4096 sde29
+ 259       14      32768 sde30
+ 259       15       1024 sde31
+ 259       16      65536 sde32
+ 259       17        512 sde33
+ 259       18      98304 sde34
+ 259       19        512 sde35
+ 259       20        512 sde36
+ 259       21        128 sde37
+ 259       22         80 sde38
+ 259       23         64 sde39
+ 259       24      24576 sde40
+ 259       25       2048 sde41
+ 259       26         32 sde42
+ 259       27         32 sde43
+ 259       28      32768 sde44
+ 259       29        128 sde45
+ 259       30       2048 sde46
+ 259       31          4 sde47
+ 259       32       1024 sde48
+ 259       33        256 sde49
+ 259       34        256 sde50
+ 259       35          4 sde51
+ 259       36          4 sde52
+ 259       37       8192 sde53
+ 259       38      65536 sde54
+ 259       39        128 sde55
+ 259       40        512 sde56
+ 259       41         28 sde57
+ 259       42        128 sde58
+ 259       43       4096 sde59
+   8       32       8192 sdc
+   8       33       3584 sdc1
+   8       34        128 sdc2
+   8       16       8192 sdb
+   8       17       3584 sdb1
+   8       18        128 sdb2
+R108 boot ID: 3b0962ce-e7c6-4a71-ba06-d02164e47396
+R108 PMIC boot and reset reasons:
+[    0.511795] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0 Power-on reason: Triggered from Hard Reset and 'cold' boot
+[    0.511823] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0: Power-off reason: Triggered from PS_HOLD (PS_HOLD/MSM Controlled Shutdown)
+[    0.512511] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150b@2:qcom,power-on@800: PMIC@SID2 Power-on reason: Triggered from CBL (External Power Supply) and 'cold' boot
+[    0.512538] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150b@2:qcom,power-on@800: PMIC@SID2: Power-off reason: Triggered from SOFT (Software)
+[    0.512763] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4 Power-on reason: Triggered from PON1 (Secondary PMIC) and 'cold' boot
+[    0.512789] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4: Power-off reason: Triggered from SOFT (Software)
+USB and UFS log tail:
+[    2.297231] msm-dwc3 a600000.ssusb: Dropping the link to regulator.55
+[    2.342609] msm-dwc3 a600000.ssusb: Linked as a consumer to regulator.55
+[    2.343189] dwc3 a600000.dwc3: Failed to get clk 'ref': -2
+[    2.343264] dwc3 a600000.dwc3: changing max_speed on rev 00000000
+[    2.343990] msm-dwc3 a600000.ssusb: unable to get ssphy device
+[    2.344857] msm-dwc3 a600000.ssusb: Dropping the link to regulator.55
+[    2.348585] msm-dwc3 a600000.ssusb: Linked as a consumer to regulator.55
+[    2.349254] dwc3 a600000.dwc3: Failed to get clk 'ref': -2
+[    2.349316] dwc3 a600000.dwc3: changing max_speed on rev 00000000
+[    2.351102] msm-dwc3 a600000.ssusb: Linked as a consumer to regulator.78
+[    2.500726] TB371FC-R108-STAGE1: CDC ACM bound to a600000.dwc3
+[    3.592190] msm-dwc3 a600000.ssusb: DWC3 exited from low power mode
+[    3.711664] msm-dwc3 a600000.ssusb: Avail curr from USB = 100
+[    4.290236] msm-dwc3 a600000.ssusb: Avail curr from USB = 900
+[    5.605795] TB371FC USB gadget report: 6.18 diagnostic kexec_loaded=1
+[    7.611124] TB371FC USB gadget report: 6.18 handoff ready: waiting for one host trigger
+[   13.565223] TB371FC USB gadget report: 6.18 handoff trigger accepted
+[   13.566513] TB371FC USB gadget report: R108 stage-1 CNSS disabled in runtime device tree
+[   13.567545] TB371FC USB gadget report: 6.18 handoff: MSM apps watchdog not started (watchdog_v2.enable=0)
+[   13.567588] TB371FC USB gadget report: 6.18 handoff armed: kernel shutdown without explicit UDC unbind
+TB371FC-R108-STAGE1 END
+
+TB371FC-R108-STAGE1
+kernel: 4.19.325-perf+-recovery-kexec
+online CPUs: 0
+partitions:
+major minor  #blocks  name
+
+   1        0       8192 ram0
+   1        1       8192 ram1
+   1        2       8192 ram2
+   1        3       8192 ram3
+   1        4       8192 ram4
+   1        5       8192 ram5
+   1        6       8192 ram6
+   1        7       8192 ram7
+   1        8       8192 ram8
+   1        9       8192 ram9
+   1       10       8192 ram10
+   1       11       8192 ram11
+   1       12       8192 ram12
+   1       13       8192 ram13
+   1       14       8192 ram14
+   1       15       8192 ram15
+   8       80      32768 sdf
+   8       81        104 sdf1
+   8       82       2048 sdf2
+   8       83       2048 sdf3
+   8       84       2048 sdf4
+   8       85        128 sdf5
+   8       86       2048 sdf6
+   8       87       2048 sdf7
+   8       88       2048 sdf8
+   8       89          4 sdf9
+   8       48      32768 sdd
+   8       49        104 sdd1
+   8       50        128 sdd2
+   8       51       2048 sdd3
+   8       52       1024 sdd4
+   8        0  122773504 sda
+   8        1          8 sda1
+   8        2      32768 sda2
+   8        3       1024 sda3
+   8        4        512 sda4
+   8        5        512 sda5
+   8        6   12582912 sda6
+   8        7     102400 sda7
+   8        8     102400 sda8
+   8        9         64 sda9
+   8       10         64 sda10
+   8       11      16384 sda11
+   8       12     131072 sda12
+   8       13     131072 sda13
+   8       14     131072 sda14
+   8       15  109541196 sda15
+   8       64    2097152 sde
+   8       65        512 sde1
+   8       66       4096 sde2
+   8       67       8192 sde3
+   8       68     404480 sde4
+   8       69       1024 sde5
+   8       70       4096 sde6
+   8       71      32768 sde7
+   8       72       1024 sde8
+   8       73      65536 sde9
+   8       74        512 sde10
+   8       75      98304 sde11
+   8       76        512 sde12
+   8       77        512 sde13
+   8       78        128 sde14
+   8       79         80 sde15
+ 259        0         64 sde16
+ 259        1      24576 sde17
+ 259        2       2048 sde18
+ 259        3         32 sde19
+ 259        4         32 sde20
+ 259        5      32768 sde21
+ 259        6        128 sde22
+ 259        7       2048 sde23
+ 259        8        512 sde24
+ 259        9       4096 sde25
+ 259       10       8192 sde26
+ 259       11     404480 sde27
+ 259       12       1024 sde28
+ 259       13       4096 sde29
+ 259       14      32768 sde30
+ 259       15       1024 sde31
+ 259       16      65536 sde32
+ 259       17        512 sde33
+ 259       18      98304 sde34
+ 259       19        512 sde35
+ 259       20        512 sde36
+ 259       21        128 sde37
+ 259       22         80 sde38
+ 259       23         64 sde39
+ 259       24      24576 sde40
+ 259       25       2048 sde41
+ 259       26         32 sde42
+ 259       27         32 sde43
+ 259       28      32768 sde44
+ 259       29        128 sde45
+ 259       30       2048 sde46
+ 259       31          4 sde47
+ 259       32       1024 sde48
+ 259       33        256 sde49
+ 259       34        256 sde50
+ 259       35          4 sde51
+ 259       36          4 sde52
+ 259       37       8192 sde53
+ 259       38      65536 sde54
+ 259       39        128 sde55
+ 259       40        512 sde56
+ 259       41         28 sde57
+ 259       42        128 sde58
+ 259       43       4096 sde59
+   8       32       8192 sdc
+   8       33       3584 sdc1
+   8       34        128 sdc2
+   8       16       8192 sdb
+   8       17       3584 sdb1
+   8       18        128 sdb2
+R108 boot ID: 3b0962ce-e7c6-4a71-ba06-d02164e47396
+R108 PMIC boot and reset reasons:
+[    0.511795] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0 Power-on reason: Triggered from Hard Reset and 'cold' boot
+[    0.511823] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0: Power-off reason: Triggered from PS_HOLD (PS_HOLD/MSM Controlled Shutdown)
+[    0.512511] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150b@2:qcom,power-on@800: PMIC@SID2 Power-on reason: Triggered from CBL (External Power Supply) and 'cold' boot
+[    0.512538] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150b@2:qcom,power-on@800: PMIC@SID2: Power-off reason: Triggered from SOFT (Software)
+[    0.512763] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4 Power-on reason: Triggered from PON1 (Secondary PMIC) and 'cold' boot
+[    0.512789] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4: Power-off reason: Triggered from SOFT (Software)
+USB and UFS log tail:
+[    2.297231] msm-dwc3 a600000.ssusb: Dropping the link to regulator.55
+[    2.342609] msm-dwc3 a600000.ssusb: Linked as a consumer to regulator.55
+[    2.343189] dwc3 a600000.dwc3: Failed to get clk 'ref': -2
+[    2.343264] dwc3 a600000.dwc3: changing max_speed on rev 00000000
+[    2.343990] msm-dwc3 a600000.ssusb: unable to get ssphy device
+[    2.344857] msm-dwc3 a600000.ssusb: Dropping the link to regulator.55
+[    2.348585] msm-dwc3 a600000.ssusb: Linked as a consumer to regulator.55
+[    2.349254] dwc3 a600000.dwc3: Failed to get clk 'ref': -2
+[    2.349316] dwc3 a600000.dwc3: changing max_speed on rev 00000000
+[    2.351102] msm-dwc3 a600000.ssusb: Linked as a consumer to regulator.78
+[    2.500726] TB371FC-R108-STAGE1: CDC ACM bound to a600000.dwc3
+[    3.592190] msm-dwc3 a600000.ssusb: DWC3 exited from low power mode
+[    3.711664] msm-dwc3 a600000.ssusb: Avail curr from USB = 100
+[    4.290236] msm-dwc3 a600000.ssusb: Avail curr from USB = 900
+[    5.605795] TB371FC USB gadget report: 6.18 diagnostic kexec_loaded=1
+[    7.611124] TB371FC USB gadget report: 6.18 handoff ready: waiting for one host trigger
+[   13.565223] TB371FC USB gadget report: 6.18 handoff trigger accepted
+[   13.566513] TB371FC USB gadget report: R108 stage-1 CNSS disabled in runtime device tree
+[   13.567545] TB371FC USB gadget report: 6.18 handoff: MSM apps watchdog not started (watchdog_v2.enable=0)
+[   13.567588] TB371FC USB gadget report: 6.18 handoff armed: kernel shutdown without explicit UDC unbind
+TB371FC-R108-STAGE1 END

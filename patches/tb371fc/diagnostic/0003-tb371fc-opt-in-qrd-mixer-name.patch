@@ -1,0 +1,38 @@
+TB371FC: opt into the stock HAL mixer name on the diagnostic card
+
+The original Kona64 HAL enumerates mixer card names, validates them in
+hw_info_init, and waits one second between failed attempts. Add an
+explicit boot flag to test the QRD mixer name without changing the
+physical codec nodes or the default-off PCM gate. This is a diagnostic,
+not a production speaker configuration.
+
+Built with matching Clang and all 16735 built-in CRCs unchanged. The
+same tablet read back the opted-in kona-qrd-snd-card name and flag Y.
+
+--- a/sound/soc/qcom/tb371fc-tdm-diag.c
++++ b/sound/soc/qcom/tb371fc-tdm-diag.c
+@@ -19,6 +19,10 @@
+ static bool allow_pcm;
+ module_param(allow_pcm, bool, 0400);
+ MODULE_PARM_DESC(allow_pcm, "Allow explicit dummy-codec PCM test (defaults to false)");
++static bool stock_card_name;
++module_param(stock_card_name, bool, 0400);
++MODULE_PARM_DESC(stock_card_name, "Use Lenovo vendor HAL's legacy name for the dummy-card test");
++
+ 
+ static const unsigned int tb_slot_offsets[] = { 0, 4, 8, 12 };
+ 
+@@ -92,6 +96,13 @@
+ 	if (ret)
+ 		return ret;
+ 
++	/*
++	 * Only for the vendor HAL's mixer-name qualification. This does
++	 * not enable PCM and cannot bind the physical speaker amplifiers.
++	 */
++	if (stock_card_name)
++		card->name = "kona-qrd-snd-card";
++
+ 	for_each_card_prelinks(card, i, link) {
+ 		if (!link->no_pcm) {
+ 			frontends++;

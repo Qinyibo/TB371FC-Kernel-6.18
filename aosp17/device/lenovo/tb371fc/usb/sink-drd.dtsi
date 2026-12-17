@@ -1,0 +1,13 @@
+// SPDX-License-Identifier: GPL-2.0-only
+// Powered dock: allow a data-role swap without offering VBUS.
+// SS03 sink PDO 1 gains PDO_FIXED_DATA_SWAP only. Keep the other PDOs.
+&{/soc@0/spmi@c440000/pmic@2/typec@1500/connector} {
+	data-role = "dual";
+	sink-pdos = <0x0601912c 0x0002d12c 0x0003c0fa 0xc0dc213c>;
+};
+
+&{/soc@0/usb@a6f8800/usb@a600000} {
+	dr_mode = "otg";
+	usb-role-switch;
+	role-switch-default-mode = "peripheral";
+};

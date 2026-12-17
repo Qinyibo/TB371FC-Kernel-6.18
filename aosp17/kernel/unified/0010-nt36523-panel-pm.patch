@@ -1,0 +1,29 @@
+Subject: [PATCH] input: nt36523: restore touch only if system suspend stopped it
+
+The panel follower may already have suspended touch before system
+suspend. A background wake does not enable the panel in that case.
+Leave the firmware reload to panel_enabled instead of talking to an
+unpowered controller. Retain the IRQ completion handshake on every
+resume, including suspend aborts.
+
+---
+diff --git a/touch/nt36xxx.h b/touch/nt36xxx.h
+--- a/touch/nt36xxx.h
++++ b/touch/nt36xxx.h
+@@ -172,0 +173 @@
++	bool pm_restore_touch;
+diff --git a/touch/nt36xxx.c b/touch/nt36xxx.c
+--- a/touch/nt36xxx.c
++++ b/touch/nt36xxx.c
+@@ -1886 +1886,2 @@ static int nvt_panel_disabling(struct drm_panel_follower *follower)
+-	return nvt_ts_suspend(&data->client->dev);
++	data->pm_restore_touch = false;
++	return nvt_ts_suspend(&data->client->dev);
+@@ -1894 +1895,3 @@ static int nvt_pm_suspend(struct device *dev)
+-	ret = nvt_ts_suspend(dev);
++	/* The panel may already have suspended touch before system sleep. */
++	ts->pm_restore_touch = bTouchIsAwake;
++	ret = nvt_ts_suspend(dev);
+@@ -1909 +1912 @@ static int nvt_pm_resume(struct device *dev)
+-	return nvt_ts_resume(dev);
++	return ts->pm_restore_touch ? nvt_ts_resume(dev) : 0;

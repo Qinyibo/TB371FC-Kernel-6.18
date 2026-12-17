@@ -1,0 +1,55 @@
+Source: local-test-050-device/stage2-cdc.log (line numbers)
+
+1: TB371FC_PSTORE_BEGIN status=mounted
+2: TB371FC_PSTORE_DRIVER_LOG_BEGIN
+3: [    0.000000] OF: reserved mem: 0x000000009e400000..0x000000009e4fffff (1024 KiB) map non-reusable ramoops@9e400000
+4: [    0.041635] pstore: Using crash dump compression: deflate
+5: [    0.041640] printk: legacy console [ramoops-1] enabled
+6: [    0.041985] pstore: Registered ramoops as persistent store backend
+7: [    0.041990] ramoops: using 0x100000@0x9e400000, ecc: 0
+8: TB371FC_PSTORE_DRIVER_LOG_END
+9: TB371FC_PSTORE_END
+10: [    2.684698] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+14: TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+18: TB371FC_NATIVE_CPUFREQ before-transfer [    0.000000] Kernel command line: console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=10 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive androidboot.tb371fc_usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 nohz=off csdlock_debug=1 trace_event=ipi:ipi_raise,ipi:ipi_entry,csd:csd_queue_cpu,csd:csd_function_entry,csd:csd_function_exit trace_buf_size=32K ftrace_dump_on_oops sysctl.kernel.panic_on_rcu_stall=1
+20: TB371FC_NATIVE_CPUFREQ before-transfer [    2.684698] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+21: [    2.695626] TB371FC_NATIVE_CPUFREQ before-transfer [    0.000000] Kernel command line: console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=10 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive androidboot.tb371fc_usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 nohz=off csdlock_debug=1 trace_event=ipi:ipi_raise,ipi:ipi_entry,csd:csd_queue_cpu,csd:csd_function_entry,csd:csd_function_exit trace_buf_size=32K ftrace_dump_on_oops sysctl.kernel.panic_on_rcu_stall=1
+23: [    2.695976] TB371FC_NATIVE_CPUFREQ before-transfer [    2.684698] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+30: [    2.703468] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+31: TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+38: [    2.715172] TB371FC_ANDROID_IMAGE_READY data 158011760
+39: TB371FC_ANDROID_IMAGE_READY data 158011760
+42: [    2.742300] TB371FC_ANDROID_IMAGE_ACCEPT data 158011760
+43: TB371FC_ANDROID_IMAGE_ACCEPT data 158011760
+108: [   82.827396] TB371FC_ANDROID_IMAGE_OK data
+109: TB371FC_ANDROID_IMAGE_OK data
+116: [   82.837444] TB371FC_ANDROID_IMAGE_READY system 1334271980
+117: TB371FC_ANDROID_IMAGE_READY system 1334271980
+118: [   84.719428] TB371FC_ANDROID_IMAGE_ACCEPT system 1334271980
+119: TB371FC_ANDROID_IMAGE_ACCEPT system 1334271980
+373: [  312.156265] TB371FC_ANDROID_IMAGE_OK system
+375: TB371FC_ANDROID_IMAGE_OK system
+381: [  312.165202] TB371FC_ANDROID_IMAGE_READY vendor 388797253
+382: TB371FC_ANDROID_IMAGE_READY vendor 388797253
+383: [  312.228187] TB371FC_ANDROID_IMAGE_ACCEPT vendor 388797253
+384: TB371FC_ANDROID_IMAGE_ACCEPT vendor 388797253
+411: [  333.045043] TB371FC_NATIVE_NCM_OBSERVE phase=periodic MemTotal:7254272kB MemFree:3990856kB MemAvailable:3907116kB Cached:3117996kB Dirty:0kB Shmem:3117996kB Slab:37336kB ctxt=986128 ncm_tcp_state=01 ncm_tcp_queue=00000000:00000000 rx_bytes=1687926710 rx_errors=0 rx_dropped=4
+412: TB371FC_NATIVE_NCM_OBSERVE phase=periodic MemTotal:7254272kB MemFree:3990856kB MemAvailable:3907116kB Cached:3117996kB Dirty:0kB Shmem:3117996kB Slab:37336kB ctxt=986128 ncm_tcp_state=01 ncm_tcp_queue=00000000:00000000 rx_bytes=1687926710 rx_errors=0 rx_dropped=4
+413: [  333.109212] TB371FC_ANDROID_TRANSFER_PROGRESS bytes=150994944 expected=388797253
+414: TB371FC_ANDROID_TRANSFER_PROGRESS bytes=150994944 expected=388797253
+415: [  335.334965] TB371FC_ANDROID_TRANSFER_PROGRESS bytes=167772160 expected=388797253
+416: TB371FC_ANDROID_TRANSFER_PROGRESS bytes=167772160 expected=388797253
+417: [  337.570527] TB371FC_ANDROID_TRANSFER_PROGRESS bytes=184549376 expected=388797253
+418: TB371FC_ANDROID_TRANSFER_PROGRESS bytes=184549376 expected=388797253
+419: [  338.050522] TB371FC_NATIVE_NCM_OBSERVE phase=periodic MemTotal:7254272kB MemFree:3930688kB MemAvailable:3847004kB Cached:3168756kB Dirty:0kB Shmem:3168756kB Slab:37460kB ctxt=1004357 ncm_tcp_state=01 ncm_tcp_queue=00000000:00000000 rx_bytes=1726577574 rx_errors=0 rx_dropped=4
+420: TB371FC_NATIVE_NCM_OBSERVE phase=periodic MemTotal:7254272kB MemFree:3930688kB MemAvailable:3847004kB Cached:3168756kB Dirty:0kB Shmem:3168756kB Slab:37460kB ctxt=1004357 ncm_tcp_state=01 ncm_tcp_queue=00000000:00000000 rx_bytes=1726577574 rx_errors=0 rx_dropped=4
+421: [  339.830542] TB371FC_ANDROID_TRANSFER_PROGRESS bytes=201326592 expected=388797253
+422: TB371FC_ANDROID_TRANSFER_PROGRESS bytes=201326592 expected=388797253
+423: [  342.076016] TB371FC_ANDROID_TRANSFER_PROGRESS bytes=218103808 expected=388797253
+424: TB371FC_ANDROID_TRANSFER_PROGRESS bytes=218103808 expected=388797253
+425: [  343.055657] TB371FC_NATIVE_NCM_OBSERVE phase=periodic MemTotal:7254272kB MemFree:3876760kB MemAvailable:3793124kB Cached:3211316kB Dirty:0kB Shmem:3211316kB Slab:37684kB ctxt=1022084 ncm_tcp_state=01 ncm_tcp_queue=00000000:00000000 rx_bytes=1764959094 rx_errors=0 rx_dropped=4
+426: TB371FC_NATIVE_NCM_OBSERVE phase=periodic MemTotal:7254272kB MemFree:3876760kB MemAvailable:3793124kB Cached:3211316kB Dirty:0kB Shmem:3211316kB Slab:37684kB ctxt=1022084 ncm_tcp_state=01 ncm_tcp_queue=00000000:00000000 rx_bytes=1764959094 rx_errors=0 rx_dropped=4
+427: [  344.314805] TB371FC_ANDROID_TRANSFER_PROGRESS bytes=234881024 expected=388797253
+428: TB371FC_ANDROID_TRANSFER_PROGRESS bytes=234881024 expected=388797253
+429: [  348.060838] TB371FC_NATIVE_NCM_OBSERVE phase=periodic MemTotal:7254272kB MemFree:3858732kB MemAvailable:3775120kB Cached:3233852kB Dirty:0kB Shmem:3233852kB Slab:37732kB ctxt=1030497 ncm_tcp_state=01 ncm_tcp_queue=00000000:001477E0 rx_bytes=1783315109 rx_errors=0 rx_dropped=4
+430: TB371FC_NATIVE_NCM_OBSERVE phase=periodic MemTotal:7254272kB MemFree:3858732kB MemAvailable:3775120kB Cached:3233852kB Dirty:0kB Shmem:3233852kB Slab:37732kB ctxt=1030497 ncm_tcp_state=01 ncm_tcp_queue=00000000:001477E0 rx_bytes=1783315109 rx_errors=0 rx_dropped=4

@@ -1,0 +1,37 @@
+TB371FC 187 independent recovery preflight, 2026-12-03 Asia/Shanghai
+Device <DEVICE-SERIAL> / spinel / A / unlocked. Raw logs in D:/capture/test-187-ufs-rollback-preflight.
+No partition write command was issued.
+
+Host rollback export
+DeepSeek job a5d2efb96a8285da30fab66fa5af196f succeeded; code audited then verified against the real archive.
+system_a 9932111872 bytes 257a138b48afb87e3cd46c19052d3e74901c85de0a1b086655d02ad86af522e7
+Checked in verify-only mode using live extent metadata. No 9.93 GB raw copy.
+product_a 16777216 bytes 81ac53e21ba52c106e5b487267bba97ebd68357138cd6de181ecef7f57930d39
+Published product_a-v192.raw; independent re-read matched. Refused bad prefix and existing output.
+
+Original TWRP fastbootd
+17:28:27 accepted reboot fastboot; Windows fastboot then timed out waiting for rediscovery.
+17:29:36 userspace mode responded yes. Product TB371FC and slot a confirmed.
+Before command queries, passive PnP saw intermittent absence after userspace enumeration.
+Read-only partition-size:system_a hit USB error 31; vendor_a size 0x35A0F000 obtained.
+17:29:40 reboot bootloader accepted; same serial and product spinel rechecked.
+
+Original TWRP ordinary recovery
+17:31:45 ADB state recovery; confirmed TWRP 3.7.1_12-0, _a, uid=0.
+Initial polling needed correction to accept the returned TWRP build suffix; no manual action was used.
+Full recovery_a SHA-256 2fb51812b4625573a6ee654b093731a56720fde5a68fa9552acda6a8bd464fd7.
+super first 2 MiB SHA-256 e997550814fc5ecca347a97930d953152a8fa97d8b050411166044008c66c4df.
+Same boot ID on repeated ADB reads. Successfully returned to bootloader using adb reboot bootloader.
+17:33:10 second independent TWRP boot showed dm-2 and dm-4 for system_a and vendor_a.
+Read 9,932,111,872 bytes on-device from the checked system_a extent of physical super.
+17:34:07 SHA-256 257a138b48afb87e3cd46c19052d3e74901c85de0a1b086655d02ad86af522e7.
+Boot ID unchanged before and after reading. The system_a and vendor_a mappings were not mounted.
+TWRP automatically mounted an existing TF card at /external_sd; the probe neither accessed nor needed it.
+17:34:12 back in bootloader Fastboot; battery-voltage=3683 mV.
+No data write or restoration through TWRP ADB was attempted.
+
+186 policy follow-through
+GSI skip_mount.cfg contains /product, /system_ext and their subpaths.
+Matching precompiled policy markers for platform, product and system_ext.
+Vendor precompiled_sepolicy SHA-256 b5104c3b84aa86725ee51edf3a00ad32b2652c653e9958b4ed2c1e1d98b297f9.
+Previous 179 USB session was permissive. Native enforcing behavior remains to be measured.

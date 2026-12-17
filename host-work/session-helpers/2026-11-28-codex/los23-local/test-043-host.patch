@@ -1,0 +1,216 @@
+diff --git a/scripts/los23/host/test-native-los.py b/scripts/los23/host/test-native-los.py
+index 9257cce..184920b 100644
+--- a/scripts/los23/host/test-native-los.py
++++ b/scripts/los23/host/test-native-los.py
+@@ -10,4 +10,5 @@ import sys
+ import time
+
++from concurrent.futures import ThreadPoolExecutor
+ import serial
+ from serial.tools import list_ports
+@@ -27,34 +28,56 @@ STAGE2 = 'TB371FC-LINUX618-DIAG'
+ READY = re.compile(rb'TB371FC_ANDROID_IMAGE_READY (system|vendor|data) (\d+)')
+ ACCEPT = re.compile(rb'TB371FC_ANDROID_IMAGE_ACCEPT (system|vendor|data) (\d+)')
++KEYMINT_VINTF = re.compile(rb'Caller\(pid=(\d+),[^)]*\) Found '
++                          rb'android[.]hardware[.]security[.]keymint[.]IKeyMintDevice/default')
+ CDC_WRITE_SIZE = 8 * 1024
+ NCM_HOST = '<LAN-IP>'
+ NCM_TABLET = ('<LAN-IP>', 3716)
++NCM_PACED_BYTES_PER_SECOND = 8 * 1024 * 1024
++KEYMINT_LINKER = (
++    b"echo KEYMINT_LINKER_LIST; "
++    b"timeout 5 env LD_LIBRARY_PATH=/vendor/lib64/tb371fc-soft-security /system/bin/linker64 --list "
++    b"/vendor/bin/hw/android.hardware.security.keymint-service 2>&1; echo \"KEYMINT_LINKER_RC=$?\"; "
++)
+ CONSOLE_PROBE = (
+-    b"echo TB371FC_ANDROID_CONSOLE_BEGIN; id; uname -r; "
+-    b"for p in ro.build.version.sdk ro.boot.slot_suffix sys.boot_completed "
+-    b"init.svc.watchdogd-gsi init.svc.servicemanager init.svc.adbd init.svc.zygote apexd.status "
+-    b"sys.usb.config sys.usb.state sys.usb.ffs.ready sys.usb.controller; do "
+-    b'echo "$p=$(getprop "$p")"; done; '
+-    b"grep -E '/dev/block/loop| /dev/binderfs ' /proc/self/mountinfo; "
+-    b"ls -ld /dev/usb-ffs/adb /config/usb_gadget/g1 /dev/qseecom; "
++    b"echo TB371FC_ANDROID_CONSOLE_BEGIN; id; "
++    b'echo sys.boot_completed=$(getprop sys.boot_completed); '
+     b"echo TB371FC_ANDROID_CONSOLE_END\n"
+ )
+ SECURITY_PROBE = (
+     b"echo TB371FC_ANDROID_CONSOLE_BEGIN; id; uname -r; getenforce; "
++    b"echo CPUS; cat /sys/devices/system/cpu/online; "
++    b"echo WATCHDOG; cat /sys/class/watchdog/watchdog0/state /sys/class/watchdog/watchdog0/timeout; "
+     b"for p in ro.build.version.sdk ro.boot.slot_suffix sys.boot_completed apexd.status init.svc.apexd "
+     b"init.svc.vendor.keymint-default init.svc.vendor.gatekeeper_nonsecure "
+-    b"init.svc.keystore2 init.svc.vold init.svc.zygote init.svc.adbd sys.usb.config "
+-    b"sys.usb.state sys.usb.ffs.ready; do "
++    b"init.svc.keystore2 init.svc.vold init.svc.zygote init.svc.adbd "
++    b"init.svc.watchdogd-gsi init.svc.watchdogd init.svc.surfaceflinger "
++    b"sys.usb.config sys.usb.state sys.usb.ffs.ready sys.usb.controller; do "
+     b'echo "$p=$(getprop "$p")"; done; '
++    b'for pid in $(pidof android.hardware.security.keymint-service); do '
++    b'echo "KEYMINT_MAPS pid=$pid"; '
++    b'grep -E "(libc[+][+]|libcrypto)[.]so$" "/proc/$pid/maps"; done; '
++    + KEYMINT_LINKER
++    + b"timeout 5 logcat -b all -d | grep -Ei 'keymint|keystore2|gatekeeper|linker|adbd|earlyBootEnded' | tail -n 65; "
+     b"for s in android.hardware.security.keymint.IKeyMintDevice/default "
++    b"android.hardware.security.keymint.IRemotelyProvisionedComponent/default "
++    b"android.hardware.security.secureclock.ISecureClock/default "
++    b"android.hardware.security.sharedsecret.ISharedSecret/default "
++    b"android.hardware.security.sharedsecret.ISharedSecret/gatekeeper "
+     b"android.hardware.gatekeeper.IGatekeeper/default android.security.maintenance; "
+     b'do timeout 5 service check "$s"; done; '
+     b"ls -ld /dev/usb-ffs/adb /apex/com.android.adbd/bin/adbd; "
+-    b"timeout 5 logcat -d -s apexd adbd keystore2 vold | tail -n 45; "
++    b"ls /sys/class/udc /config/usb_gadget/tb371fc-diag/functions; "
++    b"ps -A | grep -E 'watchdogd|system_server|surfaceflinger'; "
++    b"if timeout 5 service check android.hardware.security.keymint.IKeyMintDevice/default | grep -q ': found$'; then "
++    b'for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do '
++    b'complete=$(getprop sys.boot_completed); '
++    b'echo "TB371FC_ANDROID_FRAMEWORK complete=$complete adbd=$(getprop init.svc.adbd) '
++    b'zygote=$(getprop init.svc.zygote) surfaceflinger=$(getprop init.svc.surfaceflinger)"; '
++    b'[ "$complete" = 1 ] && break; sleep 5; done; fi; '
+     b"echo TB371FC_ANDROID_CONSOLE_END\n"
+ )
+
+
+-def send_over_ncm(path):
++def send_over_ncm(path, pace):
+     until = time.monotonic() + 45
+     while True:
+@@ -68,11 +91,18 @@ def send_over_ncm(path):
+     with peer, path.open('rb') as source:
+         peer.settimeout(30)
+-        with peer.makefile('wb') as output:
+-            shutil.copyfileobj(source, output, 256 * 1024)
++        if pace:
++            while chunk := source.read(64 * 1024):
++                started = time.monotonic()
++                peer.sendall(chunk)
++                interval = len(chunk) / NCM_PACED_BYTES_PER_SECOND
++                time.sleep(max(0, interval - (time.monotonic() - started)))
++        else:
++            with peer.makefile('wb') as output:
++                shutil.copyfileobj(source, output, 256 * 1024)
+         peer.shutdown(socket.SHUT_WR)
+         print(f'Host sent {path.stat().st_size:,} bytes over USB NCM for {path.name}', flush=True)
+
+
+-def send(port, name, size, stage_log, pace=False, ncm=False):
++def send(port, name, size, stage_log, pending, pace=False, ncm=False):
+     path = TRANSPORT / f'{name}.gz'
+     if path.stat().st_size != size:
+@@ -80,5 +110,15 @@ def send(port, name, size, stage_log, pace=False, ncm=False):
+     print(f'Sending {name}, {size:,} bytes', flush=True)
+     if ncm:
+-        send_over_ncm(path)
++        with ThreadPoolExecutor(max_workers=1) as pool:
++            transfer = pool.submit(send_over_ncm, path, pace)
++            while not transfer.done():
++                try:
++                    chunk = port.read(8192)
++                except (serial.SerialException, OSError):
++                    break
++                if chunk:
++                    stage_log.write(chunk)
++                    pending.extend(chunk)
++            transfer.result()
+         return
+     sent = 0
+@@ -120,4 +160,7 @@ def capture(output, resume=False, console_probe=None, pace=False, ncm=False):
+     probe_after = None
+     probes_sent = 0
++    probe_started = False
++    early_linker_sent = False
++    transport_failure = None
+     try:
+         with (output / 'stage1-cdc.log').open('ab', buffering=0) as first, (output / 'stage2-cdc.log').open('ab', buffering=0) as second:
+@@ -125,5 +168,5 @@ def capture(output, resume=False, console_probe=None, pace=False, ncm=False):
+                 endpoints = [item for item in list_ports.comports()
+                              if item.device and item.vid == 0x1d6b
+-                             and item.pid in ({0x0104, 0x0105} if ncm else {0x0104})
++                             and item.pid in ({0x0104, 0x0105, 0x0106} if ncm else {0x0104})
+                              and item.serial_number in {STAGE1, STAGE2, None, ''}]
+                 if len(endpoints) > 1:
+@@ -145,5 +188,10 @@ def capture(output, resume=False, console_probe=None, pace=False, ncm=False):
+                     if port:
+                         port.close()
+-                    port = serial.Serial(entry.device, 115200, timeout=0.1, write_timeout=10, xonxoff=False)
++                    try:
++                        port = serial.Serial(entry.device, 115200, timeout=0.1, write_timeout=10, xonxoff=False)
++                    except (serial.SerialException, OSError):
++                        port = None
++                        time.sleep(0.2)
++                        continue
+                     print(f'Opened {entry.serial_number} {entry.device}', flush=True)
+                     if not first_stage and not saw_stage2:
+@@ -177,6 +225,7 @@ def capture(output, resume=False, console_probe=None, pace=False, ncm=False):
+                     continue
+                 second.write(chunk)
+-                if console_probe and probe_after is not None and probes_sent < 3 and time.monotonic() >= probe_after:
+-                    port.write(b'\nstty -echo\n' + console_probe)
++                if (console_probe and not probe_started and probe_after is not None
++                        and probes_sent < 3 and time.monotonic() >= probe_after):
++                    port.write(b'\n' + console_probe)
+                     port.flush()
+                     probes_sent += 1
+@@ -187,12 +236,27 @@ def capture(output, resume=False, console_probe=None, pace=False, ncm=False):
+                     if b'TB371FC_ANDROID_' in raw or b'TB371FC_NATIVE_' in raw or b'TB371FC-LINUX618-DIAG:' in raw:
+                         print(raw.decode(errors='replace'), flush=True)
++                    if b'TB371FC_ANDROID_REBOOT_BOOTLOADER' in raw:
++                        return False
++                    if transport_failure is not None:
++                        continue
+                     if console_probe and probe_after is None and any(mark in raw for mark in (
+                         b'TB371FC_NATIVE_WATCHDOG_RELEASED', b'TB371FC_NATIVE_WATCHDOG_RETAINED',
++                        b'TB371FC_NATIVE_WATCHDOG_KERNEL',
+                     )):
+                         probe_after = time.monotonic() + (55 if console_probe == SECURITY_PROBE else 25)
++                    if probes_sent and raw.strip().endswith(b'TB371FC_ANDROID_CONSOLE_BEGIN'):
++                        probe_started = True
+                     if probes_sent and raw.strip() == b'TB371FC_ANDROID_CONSOLE_END':
+                         port.write(b'reboot bootloader\n')
+                         port.flush()
+                         return True
++                    if console_probe == SECURITY_PROBE and not early_linker_sent:
++                        if keymint := KEYMINT_VINTF.search(raw):
++                            pid = keymint[1]
++                            port.write(b'\necho TB371FC_ANDROID_EARLY_KEYMINT; '
++                                       b'grep -E "(libc[+][+]|libcrypto)[.]so$" /proc/' + pid
++                                       + b'/maps; ' + KEYMINT_LINKER + b'\n')
++                            port.flush()
++                            early_linker_sent = True
+                     if match := READY.search(raw):
+                         name, advertised_size = match[1].decode(), int(match[2])
+@@ -214,8 +278,16 @@ def capture(output, resume=False, console_probe=None, pace=False, ncm=False):
+                         if name in sent:
+                             continue
+-                        send(port, name, size, second, pace, ncm)
++                        try:
++                            send(port, name, size, second, pending, pace, ncm)
++                        except (TimeoutError, ConnectionError) as exc:
++                            if not ncm:
++                                raise
++                            transport_failure = f'{name}: {type(exc).__name__}: {exc}'
++                            (output / 'transport-error.txt').write_text(transport_failure + '\n')
++                            print(f'NCM transfer failed. Capturing CDC until recovery: {transport_failure}',
++                                  flush=True)
++                            probe_after = None
++                            continue
+                         sent.add(name)
+-                    if b'TB371FC_ANDROID_REBOOT_BOOTLOADER' in raw:
+-                        return
+     finally:
+         if port:
+@@ -259,4 +331,6 @@ def main():
+         result = await_value(75, fastboot_ready)
+         (output / 'returned-fastboot.json').write_text(json.dumps(result, indent=2) + '\n')
++        if (output / 'transport-error.txt').is_file():
++            raise RuntimeError((output / 'transport-error.txt').read_text().strip())
+         if console_probe and not console_complete:
+             raise RuntimeError('Returned to Fastboot without completing the Android console probe')
+@@ -283,4 +357,6 @@ def main():
+     result = await_value(75, fastboot_ready)
+     (output / 'returned-fastboot.json').write_text(json.dumps(result, indent=2) + '\n')
++    if (output / 'transport-error.txt').is_file():
++        raise RuntimeError((output / 'transport-error.txt').read_text().strip())
+     if console_probe and not console_complete:
+         raise RuntimeError('Returned to Fastboot without completing the Android console probe')

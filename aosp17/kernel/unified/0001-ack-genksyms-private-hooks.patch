@@ -1,0 +1,26 @@
+--- a/drivers/cpufreq/freq_table.c
++++ b/drivers/cpufreq/freq_table.c
+@@ -9,7 +9,10 @@
+
+ #include <linux/cpufreq.h>
+ #include <linux/module.h>
++/* genksyms skips tracepoint.h and cannot parse the private hooks. */
++#ifndef __GENKSYMS__
+ #include <trace/hooks/cpufreq.h>
++#endif
+
+ /*********************************************************************
+  *                     FREQUENCY TABLE HELPERS                       *
+--- a/net/ipv4/inet_connection_sock.c
++++ b/net/ipv4/inet_connection_sock.c
+@@ -24,7 +24,10 @@
+ #include <net/mptcp.h>
+ #include <net/sock_reuseport.h>
+ #include <net/addrconf.h>
++/* genksyms skips tracepoint.h and cannot parse the private hooks. */
++#ifndef __GENKSYMS__
+ #include <trace/hooks/net.h>
++#endif
+
+ #if IS_ENABLED(CONFIG_IPV6)
+ /* match_sk*_wildcard == true:  IPV6_ADDR_ANY equals to any IPv6 addresses

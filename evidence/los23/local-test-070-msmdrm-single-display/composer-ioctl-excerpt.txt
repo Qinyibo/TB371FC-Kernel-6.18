@@ -1,0 +1,11 @@
+3454  00:03:06.876107 openat(AT_FDCWD, "/dev/dri/card0", O_RDWR|O_CLOEXEC) = 6</dev/dri/card0<char 226:0>>
+3454  00:03:06.876292 ioctl(6</dev/dri/card0<char 226:0>>, DRM_IOCTL_VERSION, 0xb400f6d6faa11690) = 0
+3454  00:03:06.876386 ioctl(6</dev/dri/card0<char 226:0>>, DRM_IOCTL_VERSION, 0xb400f6d6faa11690) = 0
+3454  00:03:06.877063 ioctl(6</dev/dri/card0<char 226:0>>, DRM_IOCTL_MODE_GETCONNECTOR, 0xfffff05f6a00) = 0
+3454  00:03:06.877203 ioctl(6</dev/dri/card0<char 226:0>>, DRM_IOCTL_MODE_GETCONNECTOR, 0xfffff05f6a00) = 0
+3454  00:03:06.881512 ioctl(6</dev/dri/card0<char 226:0>>, DRM_IOCTL_MODE_GETPLANERESOURCES, 0xfffff05f6aa8) = 0
+3454  00:03:06.881603 ioctl(6</dev/dri/card0<char 226:0>>, DRM_IOCTL_MODE_GETPLANERESOURCES, 0xfffff05f6aa8) = 0
+3454  00:03:06.881697 ioctl(6</dev/dri/card0<char 226:0>>, DRM_IOCTL_MODE_GETPLANE, 0xfffff05f6a90) = 0
+3454  00:03:06.881787 ioctl(6</dev/dri/card0<char 226:0>>, DRM_IOCTL_MODE_GETPLANE, 0xfffff05f6a90) = 0
+3454  00:03:06.885423 --- SIGSEGV {si_signo=SIGSEGV, si_code=SEGV_MAPERR, si_addr=0x28} ---
+3454  00:03:07.048362 --- SIGSEGV {si_signo=SIGSEGV, si_code=SEGV_MAPERR, si_addr=0x28} ---

@@ -1,0 +1,50 @@
+TB371FC 226 pre-init panel and return observation, 2026-12-04 Asia/Shanghai.
+
+Base is 225 with identical Image, DTB and kernel modules. The test sets the
+DSI diagnostic delay to 8000 ms, loads the existing same-build KTZ8866 and
+NT36523 panel modules before Android, and sets the return deadline to 65 s.
+It keeps the same read-only physical UFS guard, scratch encrypted metadata
+and data, and the verified temporary vendor. Only recovery_a was flashed
+as a boot partition; the test vendor was installed in its original scope.
+Boot v2 image test-226.img, 56905728 bytes, SHA-256:
+de8e0626d439254f2d6d1dbbc86967bee3de2bdceb020d24534c01603e10694d
+Raw: D:/capture/test-226-ack-fbe-panel/.
+
+device-r1/cdc.log:
+  2.863074  Guard armed at 65 s (509).
+  3.881156  Storage guard verified 6 drives and 97 block nodes RO (529).
+  3.911438  Same-build panel and backlight modules loaded (546).
+  8.935944  DPU bound ae94000 and ae96000 DSI components (556-557).
+  9.919188  card0-DSI-1 connected at 2944x1840 (753).
+  9.919281  Android first-stage handoff (754).
+ 16.844899  Scratch encrypted F2FS mounted on dm-49 (2118).
+ 24.636183  vdc cryptfs init_user0 exited 0, pid 566 (2672).
+ 30...74    SurfaceFlinger pid 870 and boot animation recorded; Zygote and
+            system_server change PID. No boot_completed or visual result.
+ 65...      Return helper announcement (5168), then further live beacons.
+ 75.425451  CDC-configured UDC, adbd running, no FFS endpoints (5285).
+return-followup.log confirmed Android activity beyond 151 s, watchdog active
+and successful pings, no direct evidence placing the return failure at
+fexecve, the reboot syscall, or a kernel shutdown stage.
+
+The host ADB observer saw no device. The plain CDC port has no command
+handler in the direct first-stage payload. Same-device Fastboot was absent
+when the automated restore was due. Device remained in 226 with the
+temporary vendor; no restore was attempted without Fastboot identity.
+Restore from same-device bootloader using the verified recovery/temporary
+vendor write reversal, then verify full hashes and physical misc before a
+new run. Next diagnostic should log the helper's exec and syscall status
+and establish a working return channel with the display active before it is
+used for longer unattended boots. 226 offers no evidence on normal boot_a
+or persistent internal userdata.
+
+Follow-up after same-device bootloader Fastboot was available again:
+original TWRP and the full 899739648-byte previous vendor were restored
+and verified from original TWRP on slot A. Full SHA-256 readback:
+  vendor_a   b08b1c213f00078be587f28bfeed298f2db80f1e36f463d266d28f38d25cd016
+  recovery_a 2fb51812b4625573a6ee654b093731a56720fde5a68fa9552acda6a8bd464fd7
+  boot_a     123f86d1650656ad2581687d59d5bc587b3948d6852ed8e667415dc501833626
+  misc       8da2a417164d16dc15e3d41de1e769b8cf652c65254f784055d3c82a25c56a06
+Raw: vendor-restore.log and restore-readback.txt in the 226 directory.
+The recorded return fault is still open. The later host enumeration does
+not provide evidence that it was the expired guard that returned it.

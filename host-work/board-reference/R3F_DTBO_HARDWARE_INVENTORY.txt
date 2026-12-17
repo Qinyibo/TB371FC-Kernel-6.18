@@ -1,0 +1,179 @@
+/usr/bin/dtc
+
+===== 1. decompile every DTBO blob we carved from the device =====
+  ok port-dtbo.0 (6944 lines)
+  ok port-dtbo.1 (10373 lines)
+  ok port-dtbo.10 (11036 lines)
+  ok port-dtbo.11 (11294 lines)
+  ok port-dtbo.12 (12752 lines)
+  ok port-dtbo.13 (10439 lines)
+  ok port-dtbo.2 (10654 lines)
+  ok port-dtbo.3 (10448 lines)
+  ok port-dtbo.4 (12761 lines)
+  ok port-dtbo.5 (13515 lines)
+  ok port-dtbo.6 (13237 lines)
+  ok port-dtbo.7 (10868 lines)
+  ok port-dtbo.8 (13458 lines)
+  ok port-dtbo.9 (12762 lines)
+  blobs: 14
+
+===== 2. board-id / panel selection: which overlay targets this unit =====
+	qcom,board-id = <0x1000f 0x00>;
+	qcom,board-id = <0x10001 0x00>;
+	qcom,board-id = <0x1010008 0x00>;
+	qcom,board-id = <0x1050008 0x00>;
+	qcom,board-id = <0x10008 0x00>;
+	qcom,board-id = <0x10101 0x00>;
+	qcom,board-id = <0x0b 0x00>;
+	qcom,board-id = <0x1020001 0x00>;
+	qcom,board-id = <0x2010008 0x00>;
+	qcom,board-id = <0x1030008 0x00>;
+	qcom,board-id = <0x1040008 0x00>;
+	qcom,board-id = <0x1001f 0x01>;
+	qcom,board-id = <0x1020008 0x00>;
+	qcom,board-id = <0x3010008 0x00>;
+  --- port-dtbo.0.dts: model = "Qualcomm Technologies, Inc. kona RUMI" 
+  --- port-dtbo.1.dts: model = "Qualcomm Technologies, Inc. kona CDP" 
+  --- port-dtbo.10.dts: model = "Qualcomm Technologies, Inc. XR kona Standalone" 
+  --- port-dtbo.11.dts: model = "Qualcomm Technologies, Inc. kona XR APQ SKU4" 
+  --- port-dtbo.12.dts: model = "Qualcomm Technologies, Inc. kona MTP" 
+  --- port-dtbo.13.dts: model = "Qualcomm Technologies, Inc. kona CDP (LCD)" 
+  --- port-dtbo.2.dts: model = "Qualcomm Technologies, Inc. kona QRD" 
+  --- port-dtbo.3.dts: model = "Qualcomm Technologies, Inc. kona CDP (LCD) tron" 
+  --- port-dtbo.4.dts: model = "Qualcomm Technologies, Inc. kona standalone MTP" 
+  --- port-dtbo.5.dts: model = "Qualcomm Technologies, Inc. kona XR 5G UltraSound" 
+  --- port-dtbo.6.dts: model = "Qualcomm Technologies, Inc. kona AR Glass" 
+  --- port-dtbo.7.dts: model = "Qualcomm Technologies, Inc. kona HDK" 
+  --- port-dtbo.8.dts: model = "Qualcomm Technologies, Inc. kona XR 5G Fusion" 
+  --- port-dtbo.9.dts: model = "Qualcomm Technologies, Inc. kona MTP (WS)" 
+
+===== 3. driver-relevant compatible strings actually present in the device tree =====
+  total distinct compatibles: 121
+  --- the ones tied to our 15 missing symbols ---
+        10 qcom,smb1390-charger-psy
+         6 onnn,redriver
+         2 nxp,ctn730
+         2 mitsumi,mm8013c06
+         2 ktz,ktz8866b
+         2 ktz,ktz8866a
+         2 isentek,OCH8801-0
+         2 hq_redriver,ps5169
+         2 goodix,fingerprint
+
+  --- every lenovo/mitsumi/ktz/novatek-looking node with its parent path ---
+     port-dtbo.11.dts: 				compatible = "onnn,redriver";
+     port-dtbo.2.dts: 				compatible = "goodix,fingerprint";
+     port-dtbo.2.dts: 				compatible = "hq_redriver,ps5169";
+     port-dtbo.2.dts: 				compatible = "isentek,OCH8801-0";
+     port-dtbo.2.dts: 				compatible = "ktz,ktz8866a";
+     port-dtbo.2.dts: 				compatible = "ktz,ktz8866b";
+     port-dtbo.2.dts: 				compatible = "mitsumi,mm8013c06";
+     port-dtbo.2.dts: 				compatible = "nxp,ctn730";
+     port-dtbo.2.dts: 				compatible = "onnn,redriver";
+     port-dtbo.5.dts: 				compatible = "onnn,redriver";
+     port-dtbo.6.dts: 				compatible = "onnn,redriver";
+     port-dtbo.7.dts: 				compatible = "goodix,fingerprint";
+     port-dtbo.7.dts: 				compatible = "hq_redriver,ps5169";
+     port-dtbo.7.dts: 				compatible = "isentek,OCH8801-0";
+     port-dtbo.7.dts: 				compatible = "ktz,ktz8866a";
+     port-dtbo.7.dts: 				compatible = "ktz,ktz8866b";
+     port-dtbo.7.dts: 				compatible = "mitsumi,mm8013c06";
+     port-dtbo.7.dts: 				compatible = "nxp,ctn730";
+     port-dtbo.7.dts: 				compatible = "onnn,redriver";
+     port-dtbo.8.dts: 				compatible = "onnn,redriver";
+
+===== 4. touch panel: BOE or TIANMA (the DT decides, not the defconfig) =====
+				qcom,mdss-dsi-panel-name = "nt36532 boe 3k video mode dsi panel";
+			qcom,mdss_dsi_nt36672e_fhd_plus_60_video {
+				qcom,mdss-dsi-panel-name = "nt36672e 60 Hz fhd plus video mode panel without DSC";
+			qcom,mdss_dsi_panel_spinel_boe_nt36532_dsc_3k_video {
+				qcom,mdss-dsi-panel-name = "nt36532 boe 3k video mode dsi panel";
+			qcom,mdss_dsi_panel_spinel_tianma_nt36532_dsc_3k_video {
+				qcom,mdss-dsi-panel-name = "nt36532 tianma 3k video mode dsi panel";
+		dsi_nt36672e_fhd_plus_60_video = "/fragment@36/__overlay__/qcom,mdss_dsi_nt36672e_fhd_plus_60_video";
+		dsi_panel_spinel_boe_nt36532_dsc_3k_video = "/fragment@39/__overlay__/qcom,mdss_dsi_panel_spinel_boe_nt36532_dsc_3k_video";
+		dsi_panel_spinel_tianma_nt36532_dsc_3k_video = "/fragment@40/__overlay__/qcom,mdss_dsi_panel_spinel_tianma_nt36532_dsc_3k_video";
+				qcom,mdss-dsi-panel-name = "nt36532 boe 3k video mode dsi panel";
+			qcom,mdss_dsi_nt36672e_fhd_plus_60_video {
+				qcom,mdss-dsi-panel-name = "nt36672e 60 Hz fhd plus video mode panel without DSC";
+			qcom,mdss_dsi_panel_spinel_boe_nt36532_dsc_3k_video {
+				qcom,mdss-dsi-panel-name = "nt36532 boe 3k video mode dsi panel";
+			qcom,mdss_dsi_panel_spinel_tianma_nt36532_dsc_3k_video {
+				qcom,mdss-dsi-panel-name = "nt36532 tianma 3k video mode dsi panel";
+		dsi_nt36672e_fhd_plus_60_video = "/fragment@36/__overlay__/qcom,mdss_dsi_nt36672e_fhd_plus_60_video";
+		dsi_panel_spinel_boe_nt36532_dsc_3k_video = "/fragment@39/__overlay__/qcom,mdss_dsi_panel_spinel_boe_nt36532_dsc_3k_video";
+		dsi_panel_spinel_tianma_nt36532_dsc_3k_video = "/fragment@40/__overlay__/qcom,mdss_dsi_panel_spinel_tianma_nt36532_dsc_3k_video";
+  stock Image panel-match strings:
+     3[%s] %s %d: match nt36532_dsi_vdo_boe_drv
+     3[%s] %s %d: match nt36532_dsi_vdo_tm_drv
+     [Vendor]:BOE, [TP-IC]:NT36532, [fw]:0x%02X
+     [Vendor]:TIANMA, [TP-IC]:NT36532, [fw]:0x%02X
+
+===== 5. backlight chain =====
+					compatible = "qcom,pm8150l-spmi-wled";
+					label = "backlight";
+					compatible = "qcom,pm8150l-spmi-wled";
+					label = "backlight";
+					compatible = "qcom,pm8150l-spmi-wled";
+					label = "backlight";
+					compatible = "qcom,pm8150l-spmi-wled";
+					label = "backlight";
+					compatible = "qcom,pm8150l-spmi-wled";
+					label = "backlight";
+					compatible = "qcom,pm8150l-spmi-wled";
+					label = "backlight";
+					compatible = "qcom,pm8150l-spmi-wled";
+					label = "backlight";
+					compatible = "qcom,pm8150l-spmi-wled";
+					label = "backlight";
+					compatible = "qcom,pm8150l-spmi-wled";
+					label = "backlight";
+					compatible = "qcom,pm8150l-spmi-wled";
+					label = "backlight";
+  /sys class name the driver registers (from stock Image strings):
+     ktz8866a
+     ktz8866b
+     ktz8866a
+     ktz8866b
+
+===== 6. hall / fingerprint / simtray / nfc presence on this unit =====
+   compatible containing 'hall': 0
+   compatible containing 'fingerprint': 1
+   compatible containing 'simtray': 0
+   compatible containing 'nfc': 0
+   compatible containing 'uwb': 0
+   compatible containing 'pen': 0
+   /tmp/s5f_dtbo/port-dtbo.1.dts:				compatible = "gpio-keys";
+   /tmp/s5f_dtbo/port-dtbo.1.dts:				label = "gpio-keys";
+   /tmp/s5f_dtbo/port-dtbo.10.dts:				compatible = "gpio-keys";
+   /tmp/s5f_dtbo/port-dtbo.10.dts:				label = "gpio-keys";
+   /tmp/s5f_dtbo/port-dtbo.11.dts:				compatible = "gpio-keys";
+   /tmp/s5f_dtbo/port-dtbo.11.dts:				label = "gpio-keys";
+   /tmp/s5f_dtbo/port-dtbo.12.dts:				compatible = "gpio-keys";
+   /tmp/s5f_dtbo/port-dtbo.12.dts:				label = "gpio-keys";
+   /tmp/s5f_dtbo/port-dtbo.13.dts:				compatible = "gpio-keys";
+   /tmp/s5f_dtbo/port-dtbo.13.dts:				label = "gpio-keys";
+   /tmp/s5f_dtbo/port-dtbo.2.dts:				compatible = "goodix,fingerprint";
+   /tmp/s5f_dtbo/port-dtbo.2.dts:				compatible = "gpio-keys";
+   /tmp/s5f_dtbo/port-dtbo.2.dts:				label = "gpio-keys";
+   /tmp/s5f_dtbo/port-dtbo.3.dts:				compatible = "gpio-keys";
+   /tmp/s5f_dtbo/port-dtbo.3.dts:				label = "gpio-keys";
+   /tmp/s5f_dtbo/port-dtbo.4.dts:				compatible = "gpio-keys";
+   /tmp/s5f_dtbo/port-dtbo.4.dts:				label = "gpio-keys";
+   /tmp/s5f_dtbo/port-dtbo.5.dts:				compatible = "gpio-keys";
+   /tmp/s5f_dtbo/port-dtbo.5.dts:				label = "gpio-keys";
+   /tmp/s5f_dtbo/port-dtbo.7.dts:				compatible = "goodix,fingerprint";
+
+===== 7. what the community tree covers of the above =====
+   ktz8866          ref=4    tem423=5    official-commit=0
+   mm8013           ref=4    tem423=8    official-commit=0
+   nt36532          ref=3    tem423=3    official-commit=1
+   hardware_info    ref=29   tem423=34   official-commit=30
+   hqsysfs          ref=1    tem423=8    official-commit=0
+   ps5169           ref=0    tem423=0    official-commit=0
+   simtray          ref=0    tem423=0    official-commit=0
+   och8801          ref=0    tem423=0    official-commit=0
+   ctn730           ref=10   tem423=10   official-commit=10
+   fingerprint      ref=16   tem423=17   official-commit=14
+   spinel           ref=0    tem423=0    official-commit=0
+done

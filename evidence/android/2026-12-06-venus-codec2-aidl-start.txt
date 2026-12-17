@@ -1,0 +1,15 @@
+2026-12-06 CST | TB371FC device-01
+boot_a SHA-256 ccd60bcbd68749da59552f2a776b2c93dc6d1cdee76599cfbd2088e967147483
+Reference OTA: lineage-23.2-20260520-UNOFFICIAL-KonstaKANG-rpi4-atv-ota.zip
+OTA SHA-256: 9e9f2d7ca8d8cd92e8142f8cc1ded9b7bb007d5567fbae8f0fa75b6438a9b785
+APEX SHA-256: b401a3699e33d60ac51e96c9963a8118ccfce712f6a49b00172af25cb714a624
+Service executable SHA-256: e72bce1effcb64108331dbdb59bff842148e5c0516ea99472ae39ad8834d6b30
+
+Extracted service launched from /data/local/tmp:
+CANNOT LINK EXECUTABLE: cannot locate symbol "_ZN7android12MetaDataBase13writeToParcelERNS_6ParcelE" referenced by "/system/lib64/libmedia.so"
+
+Using the target system's libstagefright_foundation.so and the original APEX seccomp files in a temporary mount namespace:
+[FATAL:service.cpp(55)] Check failed: status == STATUS_OK.
+servicemanager: Could not find android.hardware.media.c2.IComponentStore/v4l2 in the VINTF manifest. No alternative instances declared in VINTF.
+Service android.hardware.media.c2.IComponentStore/v4l2: not found
+Post-test sys.boot_completed=1. No APEX installation or partition writes.

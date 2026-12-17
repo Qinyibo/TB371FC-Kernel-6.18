@@ -1,0 +1,87 @@
+TB371FC device01 / spinel / A slot. 2026-11-28 (+08:00).
+Candidate SHA-256 8e2d88a05b34568f2994fc7145223d5501b01539df60ae807bdfbfacc6a5db31
+
+[run-integrated]
+Sending 'recovery_a' (85028 KB)                    OKAY [  2.236s]
+Writing 'recovery_a'                               OKAY [  0.244s]
+Rebooting into recovery                            OKAY [  0.002s]
+Baseline PASS, 8 cores, 6 LUNs, watchdog and boot_a head 8a63217d92ba20cc94649e8ab1ef4d13e2f44185a7f8fdbc977e4e3aad53f7db
+Live RAM map matches Tianma R5 (7702966272 bytes)
+mode: "2944x1840": 120 858540 2944 3346 3370 3490 1840 1866 1868 2050 0x48 0x0
+MSM fb0 pattern sha256=66e37912d7fb0fdbb90acf5d372376920919b43375b8ed5409e0cc35ec9ccec3 readback sha256=66e37912d7fb0fdbb90acf5d372376920919b43375b8ed5409e0cc35ec9ccec3
+Wrote and read back 2944x1840 XRGB8888 color bars on MSM fb0
+KTZ8866 5-0011 before=128 requested=511 actual=511 bl_power=0
+KTZ8866 secondary 11-0011 register readback:
+04: 07
+05: 3f
+KTZ8866 primary 5-0011 register readback:
+04: 07
+05: 3f
+KTZ8866 5-0011 before=511 requested=1535 actual=1535 bl_power=0
+KTZ8866 secondary 11-0011 register readback:
+04: 07
+05: bf
+KTZ8866 primary 5-0011 register readback:
+04: 07
+05: bf
+KTZ8866 5-0011 before=1535 requested=128 actual=128 bl_power=0
+KTZ8866 secondary 11-0011 register readback:
+04: 00
+05: 10
+KTZ8866 primary 5-0011 register readback:
+04: 00
+05: 10
+QCA6390 PCIe device 0000:01:00.0: 0x17cb:0x1101 subsystem 0x17cb:0x0108
+lib/firmware/ath11k/QCA6390/hw2.0/board-2.bin: OK
+wiphy=phy0
+BSS=28 band_2g=22 band_5g_or_higher=6
+WLAN scan exit=0
+DRM driver=msm node=/dev/dri/renderD128 major=226 minor=128
+GL_RENDERER=FD650
+left expected=255,0,0,255 actual=255,0,0,255
+right expected=0,255,0,255 actual=0,255,0,255
+PASS Adreno 650 GLES red/green pixel readback
+GLES process exit=0
+WLAN trial returned to Fastboot: {'product': 'spinel', 'serialno': 'device01', 'current-slot': 'a', 'is-userspace': 'no', 'unlocked': 'yes', 'recovery_a_size': 104857600}
+
+[run-integrated-repeat]
+Booting the candidate already written to recovery_a
+Rebooting into recovery                            OKAY [  0.013s]
+Baseline PASS, 8 cores, 6 LUNs, watchdog and boot_a head 8a63217d92ba20cc94649e8ab1ef4d13e2f44185a7f8fdbc977e4e3aad53f7db
+Live RAM map matches Tianma R5 (7702966272 bytes)
+mode: "2944x1840": 120 858540 2944 3346 3370 3490 1840 1866 1868 2050 0x48 0x0
+MSM fb0 pattern sha256=66e37912d7fb0fdbb90acf5d372376920919b43375b8ed5409e0cc35ec9ccec3 readback sha256=66e37912d7fb0fdbb90acf5d372376920919b43375b8ed5409e0cc35ec9ccec3
+Wrote and read back 2944x1840 XRGB8888 color bars on MSM fb0
+KTZ8866 5-0011 before=128 requested=511 actual=511 bl_power=0
+KTZ8866 secondary 11-0011 register readback:
+04: 07
+05: 3f
+KTZ8866 primary 5-0011 register readback:
+04: 07
+05: 3f
+KTZ8866 5-0011 before=511 requested=1535 actual=1535 bl_power=0
+KTZ8866 secondary 11-0011 register readback:
+04: 07
+05: bf
+KTZ8866 primary 5-0011 register readback:
+04: 07
+05: bf
+KTZ8866 5-0011 before=1535 requested=128 actual=128 bl_power=0
+KTZ8866 secondary 11-0011 register readback:
+04: 00
+05: 10
+KTZ8866 primary 5-0011 register readback:
+04: 00
+05: 10
+QCA6390 PCIe device 0000:01:00.0: 0x17cb:0x1101 subsystem 0x17cb:0x0108
+lib/firmware/ath11k/QCA6390/hw2.0/board-2.bin: OK
+wiphy=phy0
+BSS=29 band_2g=20 band_5g_or_higher=9
+WLAN scan exit=0
+DRM driver=msm node=/dev/dri/renderD128 major=226 minor=128
+GL_RENDERER=FD650
+left expected=255,0,0,255 actual=255,0,0,255
+right expected=0,255,0,255 actual=0,255,0,255
+PASS Adreno 650 GLES red/green pixel readback
+GLES process exit=0
+WLAN trial returned to Fastboot: {'product': 'spinel', 'serialno': 'device01', 'current-slot': 'a', 'is-userspace': 'no', 'unlocked': 'yes', 'recovery_a_size': 104857600}

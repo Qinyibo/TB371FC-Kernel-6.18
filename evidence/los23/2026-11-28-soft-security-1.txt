@@ -1,0 +1,41 @@
+[soft-security-1 candidate hashes]
+recovery 1c82ce517afffd9000fb0877f749bc67e6a4550a6fb029b8b4112a29520be56d  tb371fc-android16-firststage.img
+vendor.raw 4b8b923f54fb99959100fd47c29c14f13edc798552133563cb67d0eb6f30f007
+system.raw 72dd2282a06fc1423fb71c5f576465398b953b04a480dc20bc509c1d4288dec6
+data.raw fc6d5931c51bd28d0073ee0b07d87a04352e0ac73161893fab39335d966ac148
+system.gz c8a29a10796ad15304714221a84c0c907a8a5cf86a86769a8b755b1217940dc6
+vendor.gz 362cdfffff90d0ee827bb62acb82231bb54067a156b9398408f41c8bf3058eef
+data.gz 8222ac5f965e2a32dc0eaf572a62ae421c48f0059d9de17cf1171042685b73c6
+Image 12b00501c3d3484ca91c20b1c2e2154f83f1cc8f67729831234f3e2f7caa0db3
+board.dtb 9ba8cf9dd03b04b862e5c2966f0540091da0da1369ba4ed8ee714a4c1d50d504
+initramfs.cpio.gz 9851b522414745a0a4d8070c6b5bf3ec55b71db262be1f1b505746427247a740
+cmdline 499db73820481bcabecf903011610b15a0c38b90db23781e2c32449132cc652d
+
+[device preflight and return]
+product=spinel serialno=<DEVICE-SERIAL> current-slot=a is-userspace=no unlocked=yes
+recovery_a_size=104857600
+candidate_sha256=1c82ce517afffd9000fb0877f749bc67e6a4550a6fb029b8b4112a29520be56d
+flash: Sending 'recovery_a' (78200 KB) OKAY [  2.034s]; Writing 'recovery_a' OKAY [  0.161s]
+Returned to bootloader Fastboot with the same slot and product values.
+Host times (Asia/Shanghai): flash and reboot-recovery 20:46:34; stage-2 log 20:51:42; returned-fastboot.json 20:52:36.
+
+[stage-2 excerpt]
+[    3.657183] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+[  150.660415] TB371FC_ANDROID_IMAGE_OK system
+[  186.572727] TB371FC_ANDROID_IMAGE_OK vendor
+[  247.717072] TB371FC_ANDROID_IMAGE_OK data
+[  247.722087] TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=1
+[  247.723242] watchdog: watchdog0: watchdog did not stop!
+[  247.723432] TB371FC_NATIVE_WATCHDOG_RELEASED
+init: init first stage started!
+init: [libfs_mgr] __mount(source=/dev/block/loop0,target=/system,type=ext4)=0: Success
+init: Switching root to '/system'
+init: [libfs_mgr] __mount(source=/dev/block/loop1,target=/vendor,type=erofs)=0: Success
+init: Opening SELinux policy
+init: No precompiled sepolicy at /vendor/etc/selinux/precompiled_sepolicy: No such file or directory
+init: Compiling SELinux policy
+init: Missing /system/etc/selinux/plat_sepolicy_genfs_202404.cil; skipping
+[  263.725155] watchdog0: pretimeout event
+
+The host tool then reported: Returned to Fastboot without completing the Android console probe.
+The Codex thread recorded this result at 20:53 (Asia/Shanghai) and stopped at 20:56 after hitting a usage limit. The planned next step was to reuse the same vendor and keep early processes feeding the watchdog.

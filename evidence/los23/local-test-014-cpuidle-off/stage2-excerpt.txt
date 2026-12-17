@@ -1,0 +1,136 @@
+[    2.586731] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+[  157.492891] TB371FC_ANDROID_IMAGE_OK system
+[  193.484886] TB371FC_ANDROID_IMAGE_OK vendor
+[  254.609917] TB371FC_ANDROID_IMAGE_OK data
+[  254.614279] TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=1
+[  254.614397] TB371FC_NATIVE_WATCHDOG_KERNEL
+[  254.719189] init: Compiling SELinux policy
+[  254.720128] init: Missing /system/etc/selinux/plat_sepolicy_genfs_202404.cil; skipping
+
+[  276.547387] rcu: INFO: rcu_preempt detected stalls on CPUs/tasks:
+[  276.547419] rcu: 	7-...0: (7 ticks this GP) idle=c5a4/1/0x4000000000000000 softirq=223/226 fqs=25
+[  276.547431] rcu: 	(detected by 1, t=5254 jiffies, g=-663, q=1 ncpus=8)
+[  276.547441] Sending NMI from CPU 1 to CPUs 7:
+[  286.548867] rcu: rcu_preempt kthread starved for 1486 jiffies! g-663 f0x0 RCU_GP_DOING_FQS(6) ->state=0x0 ->cpu=6
+[  286.548876] rcu: 	Unless rcu_preempt kthread gets sufficient CPU time, OOM is now expected behavior.
+[  286.548881] rcu: RCU grace-period kthread stack dump:
+[  286.548886] task:rcu_preempt     state:R  running task     stack:0     pid:15    tgid:15    ppid:2      task_flags:0x208040 flags:0x00000010
+[  286.548904] Call trace:
+[  286.548911]  __switch_to+0x194/0x298 (T)
+[  286.548930]  __schedule+0x5e4/0xb18
+[  286.548938]  schedule+0x54/0xcc
+[  286.548948]  schedule_timeout+0x88/0x108
+[  286.548956]  rcu_gp_fqs_loop+0x338/0x87c
+[  286.548969]  rcu_gp_kthread+0x60/0x214
+[  286.548978]  kthread+0x1b4/0x214
+[  286.548989]  ret_from_fork+0x10/0x20
+[  286.549002] rcu: Stack dump where RCU GP kthread last ran:
+[  286.549006] Sending NMI from CPU 1 to CPUs 6:
+[  286.549016] NMI backtrace for cpu 6
+[  286.549023] CPU: 6 UID: 0 PID: 0 Comm: swapper/6 Not tainted 6.18.64-tb371fc-android16-firststage #1 PREEMPT
+[  286.549030] Hardware name: Lenovo Xiaoxin Pad Pro 12.7 (TB371FC) (DT)
+[  286.549033] pstate: 60400005 (nZCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[  286.549039] pc : arch_local_irq_enable+0x4/0x8
+[  286.549053] lr : default_idle_call+0x44/0x54
+[  286.549064] sp : ffff8000830b3dc0
+[  286.549066] x29: ffff8000830b3dc0 x28: ffff80008272b000 x27: ffff80008272bc68
+[  286.549075] x26: 0000000000000040 x25: 0000000000000000 x24: ffff8000826dc7f0
+[  286.549082] x23: ffff00008028a400 x22: ffff80008272b000 x21: 0000000000000000
+[  286.549088] x20: 0000000000000000 x19: ffff00008028a400 x18: 00000000000007f2
+[  286.549094] x17: 0000000000000001 x16: 00000000000001f8 x15: 0000000000000000
+[  286.549100] x14: ffff80008272fd08 x13: 0000000000000020 x12: 0000000000000000
+[  286.549106] x11: 0000000000000004 x10: 0000000000000000 x9 : ffff8000826deec0
+[  286.549113] x8 : 4000000000000000 x7 : 0000000000007000 x6 : 0000000000000064
+[  286.549118] x5 : 0000000000000001 x4 : 00000042b7a52645 x3 : 0000000000006e44
+[  286.549124] x2 : 0000000000000001 x1 : 0000000000000006 x0 : 00000000ffffffff
+[  286.549131] Call trace:
+[  286.549133]  arch_local_irq_enable+0x4/0x8 (P)
+[  286.549143]  do_idle+0x1a8/0x300
+[  286.549152]  cpu_startup_entry+0x34/0x38
+[  286.549160]  secondary_start_kernel+0x19c/0x1bc
+[  286.549171]  __secondary_switched+0xc0/0xc4
+[  349.571383] rcu: INFO: rcu_preempt detected stalls on CPUs/tasks:
+[  349.571396] rcu: 	7-...0: (7 ticks this GP) idle=c5a4/1/0x4000000000000000 softirq=223/226 fqs=1692
+[  349.571409] rcu: 	(detected by 4, t=23511 jiffies, g=-663, q=47 ncpus=8)
+[  349.571417] Sending NMI from CPU 4 to CPUs 7:
+[  359.574329] rcu: rcu_preempt kthread starved for 2495 jiffies! g-663 f0x0 RCU_GP_DOING_FQS(6) ->state=0x0 ->cpu=6
+[  359.574339] rcu: 	Unless rcu_preempt kthread gets sufficient CPU time, OOM is now expected behavior.
+[  359.574343] rcu: RCU grace-period kthread stack dump:
+[  359.574347] task:rcu_preempt     state:R stack:0     pid:15    tgid:15    ppid:2      task_flags:0x208040 flags:0x00000010
+[  359.574359] Call trace:
+[  359.574363]  __switch_to+0x194/0x298 (T)
+[  359.574378]  __schedule+0x5e4/0xb18
+[  359.574388]  schedule+0x54/0xcc
+[  359.574399]  schedule_timeout+0x88/0x108
+[  359.574406]  rcu_gp_fqs_loop+0x338/0x87c
+[  359.574416]  rcu_gp_kthread+0x60/0x214
+[  359.574426]  kthread+0x1b4/0x214
+[  359.574437]  ret_from_fork+0x10/0x20
+[  359.574446] rcu: Stack dump where RCU GP kthread last ran:
+[  359.574450] Sending NMI from CPU 4 to CPUs 6:
+[  359.574458] NMI backtrace for cpu 6
+[  359.574463] CPU: 6 UID: 0 PID: 0 Comm: swapper/6 Not tainted 6.18.64-tb371fc-android16-firststage #1 PREEMPT
+[  359.574469] Hardware name: Lenovo Xiaoxin Pad Pro 12.7 (TB371FC) (DT)
+[  359.574471] pstate: 60400005 (nZCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[  359.574476] pc : arch_local_irq_enable+0x4/0x8
+[  359.574486] lr : default_idle_call+0x44/0x54
+[  359.574494] sp : ffff8000830b3dc0
+[  359.574496] x29: ffff8000830b3dc0 x28: ffff80008272b000 x27: ffff80008272bc68
+[  359.574503] x26: 0000000000000040 x25: 0000000000000000 x24: ffff8000826dc7f0
+[  359.574509] x23: ffff00008028a400 x22: ffff80008272b000 x21: 0000000000000000
+[  359.574514] x20: 0000000000000000 x19: ffff00008028a400 x18: 0000000000000002
+[  359.574519] x17: 0000000000000001 x16: 0000000000000146 x15: 0000000000000000
+[  359.574524] x14: ffff80008272fd08 x13: 0000000000000020 x12: 0000000000000000
+[  359.574529] x11: 0000000000000004 x10: 0000000000000000 x9 : ffff8000826deec0
+[  359.574534] x8 : 4000000000000000 x7 : 0000000000007000 x6 : 0000000000000064
+[  359.574539] x5 : 0000000000000000 x4 : 00000053b84d3f48 x3 : 00000000000171f4
+[  359.574544] x2 : 0000000000000001 x1 : 0000000000000006 x0 : 00000000ffffffff
+[  359.574549] Call trace:
+[  359.574551]  arch_local_irq_enable+0x4/0x8 (P)
+[  359.574559]  do_idle+0x1a8/0x300
+[  359.574566]  cpu_startup_entry+0x34/0x38
+[  359.574574]  secondary_start_kernel+0x19c/0x1bc
+[  359.574583]  __secondary_switched+0xc0/0xc4
+[  422.591383] rcu: INFO: rcu_preempt detected stalls on CPUs/tasks:
+[  422.591398] rcu: 	7-...0: (7 ticks this GP) idle=c5a4/1/0x4000000000000000 softirq=223/226 fqs=4845
+[  422.591410] rcu: 	(detected by 5, t=41766 jiffies, g=-663, q=47 ncpus=8)
+[  422.591418] Sending NMI from CPU 5 to CPUs 7:
+[  432.593610] rcu: rcu_preempt kthread starved for 2495 jiffies! g-663 f0x0 RCU_GP_DOING_FQS(6) ->state=0x0 ->cpu=6
+[  432.593620] rcu: 	Unless rcu_preempt kthread gets sufficient CPU time, OOM is now expected behavior.
+[  432.593624] rcu: RCU grace-period kthread stack dump:
+[  432.593627] task:rcu_preempt     state:R stack:0     pid:15    tgid:15    ppid:2      task_flags:0x208040 flags:0x00000010
+[  432.593640] Call trace:
+[  432.593643]  __switch_to+0x194/0x298 (T)
+[  432.593657]  __schedule+0x5e4/0xb18
+[  432.593667]  schedule+0x54/0xcc
+[  432.593677]  schedule_timeout+0x88/0x108
+[  432.593684]  rcu_gp_fqs_loop+0x338/0x87c
+[  432.593693]  rcu_gp_kthread+0x60/0x214
+[  432.593702]  kthread+0x1b4/0x214
+[  432.593711]  ret_from_fork+0x10/0x20
+[  432.593719] rcu: Stack dump where RCU GP kthread last ran:
+[  432.593723] Sending NMI from CPU 5 to CPUs 6:
+[  432.593730] NMI backtrace for cpu 6
+[  432.593734] CPU: 6 UID: 0 PID: 0 Comm: swapper/6 Not tainted 6.18.64-tb371fc-android16-firststage #1 PREEMPT
+[  432.593740] Hardware name: Lenovo Xiaoxin Pad Pro 12.7 (TB371FC) (DT)
+[  432.593742] pstate: 60400005 (nZCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+[  432.593747] pc : arch_local_irq_enable+0x4/0x8
+[  432.593755] lr : default_idle_call+0x44/0x54
+[  432.593764] sp : ffff8000830b3dc0
+[  432.593765] x29: ffff8000830b3dc0 x28: ffff80008272b000 x27: ffff80008272bc68
+[  432.593771] x26: 0000000000000040 x25: 0000000000000000 x24: ffff8000826dc7f0
+[  432.593777] x23: ffff00008028a400 x22: ffff80008272b000 x21: 0000000000000000
+[  432.593782] x20: 0000000000000000 x19: ffff00008028a400 x18: 00000000000007f2
+[  432.593787] x17: 0000000000000000 x16: 000000000000034e x15: 0000000000000000
+[  432.593792] x14: ffff80008272fd08 x13: 0000000000000020 x12: 0000000000000000
+[  432.593798] x11: 0000000000000004 x10: 0000000000000000 x9 : ffff8000826deec0
+[  432.593803] x8 : 4000000000000000 x7 : 0000000000007000 x6 : 0000000000000064
+[  432.593808] x5 : 0000000000000000 x4 : 00000064b897089e x3 : 0000000000035ee4
+[  432.593814] x2 : 0000000000000001 x1 : 0000000000000006 x0 : 00000000ffffffff
+[  432.593819] Call trace:
+[  432.593821]  arch_local_irq_enable+0x4/0x8 (P)
+[  432.593829]  do_idle+0x1a8/0x300
+[  432.593836]  cpu_startup_entry+0x34/0x38
+[  432.593844]  secondary_start_kernel+0x19c/0x1bc
+[  432.593853]  __secondary_switched+0xc0/0xc4
+[  479.223085] watchdog0: pretimeout event

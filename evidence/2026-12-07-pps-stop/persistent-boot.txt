@@ -1,0 +1,9 @@
+boot_completed=1
+6.18.65-tb371fc-android16-firststage+
+_a
+e4c022c816700878d61149c32951a97333c6b1ddbcd71d81e4329c43f7fbe9fa  /vendor/lib/modules/tb371fc_smb1396_pps.ko
+eff225ee88b105b41b2fb7438fb95cc19572d18eac942cf890cd17698455058a  /dev/block/mapper/vendor_a
+tb371fc_smb1396_pps 20480 0 - Live 0x0000000000000000 (O)
+0
+[   20.876525] tb371fc_smb1396_pps 16-0034: Detected SMB1396: revid=0x51/0x35 perph0_sub=0x79
+[   20.883577] tb371fc_smb1396_pps 16-0034: SMB1396 35W PPS charge-pump driver ready (target_ibat=5800mA max_iin=3600mA)

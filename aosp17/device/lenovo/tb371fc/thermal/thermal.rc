@@ -1,0 +1,5 @@
+service vendor.thermal-tb371fc /vendor/bin/hw/android.hardware.thermal-service.tb371fc
+    class hal
+    user system
+    group system
+    interface aidl android.hardware.thermal.IThermal/default

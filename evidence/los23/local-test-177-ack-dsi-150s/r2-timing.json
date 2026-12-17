@@ -1,0 +1,38 @@
+{
+  "host_seconds_after_reboot": {
+    "r108_ready": 27.29,
+    "r108_trigger": 37.25,
+    "authenticated_adb": 223.86,
+    "boot_completed": 245.21,
+    "fastboot_return": 261.68
+  },
+  "boot_completed_uptime": 189.79,
+  "kernel_uptime_markers": {
+    "usb_system_start": 10.062168,
+    "usb_system_disconnect": 63.041946,
+    "usb_system_stream_verified": 63.04493,
+    "usb_system_verified": 63.048696,
+    "vendor_sample": 64.055865,
+    "vendor_disconnect": 80.308111,
+    "vendor_verified": 89.900273,
+    "usb_data_start": 90.915701,
+    "usb_data_disconnect": 95.573741,
+    "usb_data_transfer_verified": 98.317485,
+    "cdc_restored": 140.595043,
+    "dsi_probe_release": 152.544657,
+    "dsi_ready_before_android": 153.309464,
+    "android_exec": 153.314354,
+    "first_panel_off": 166.05133,
+    "data_verified": 138.47851,
+    "usb_data_ready": 138.482823
+  },
+  "stage_seconds": {
+    "usb_system_transfer": 52.98,
+    "usb_system_hash_after_disconnect": 0.01,
+    "usb_data_transfer": 4.66,
+    "usb_data_expand_and_verify": 40.17,
+    "vendor_transfer_after_sample": 16.25,
+    "vendor_hash_after_disconnect": 9.59
+  },
+  "last_usb_observation": "usb_present"
+}

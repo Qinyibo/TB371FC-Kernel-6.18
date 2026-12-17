@@ -1,0 +1,31 @@
+ADB preflight <DEVICE-SERIAL> OPD2413_16.0.0.210(CN01) slot _a, ['104857600', '2fb51812b4625573a6ee654b093731a56720fde5a68fa9552acda6a8bd464fd7  /dev/block/by-name/recovery_a']
+{'product': 'spinel', 'serialno': '<DEVICE-SERIAL>', 'current-slot': 'a', 'is-userspace': 'no', 'unlocked': 'yes', 'recovery_a_size': 104857600}
+Sending 'recovery_a' (73432 KB)                    OKAY [  1.892s]
+Writing 'recovery_a'                               OKAY [  0.205s]
+Finished. Total time: 2.163s
+
+Rebooting into recovery                            OKAY [  0.002s]
+Finished. Total time: 0.002s
+
+CDC COM3 USB VID:PID=1D6B:0104 SER= LOCATION=1-1
+R108 accepted host trigger for Linux 6.18
+CDC COM4 USB VID:PID=1D6B:0104 SER= LOCATION=1-1
+CDC > shell iomem
+CDC > read-head boot_a
+CDC > read-head boot_a
+py : Traceback (most recent call last):
+所在位置 行:7 字符: 1
++ py -3 -u work/tianma-device.py baseline $baseline --image $image --sh ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "<HOST-HOME>\Documents\Codex\2026-11-28\new-chat-4\work\tianma-device.py", line 277, in <module>
+    main()
+  File "<HOST-HOME>\Documents\Codex\2026-11-28\new-chat-4\work\tianma-device.py", line 262, in main
+    verify_baseline(port, report, args.output)
+  File "<HOST-HOME>\Documents\Codex\2026-11-28\new-chat-4\work\tianma-device.py", line 176, in verify_baseli
+ne
+    digests = [runner.BLOCK_RESULT.search(reply) for reply in reads]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'bytes' object has no attribute 'search'

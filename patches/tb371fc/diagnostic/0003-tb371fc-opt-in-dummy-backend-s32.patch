@@ -1,0 +1,91 @@
+--- a/sound/soc/qcom/qdsp6/q6routing.c
++++ b/sound/soc/qcom/qdsp6/q6routing.c
+@@ -1083,7 +1083,14 @@
+ 			session->bits_per_sample = 16;
+ 		break;
+ 	case SNDRV_PCM_FORMAT_S24_LE:
+-			session->bits_per_sample = 24;
++		session->bits_per_sample = 24;
++		break;
++	case SNDRV_PCM_FORMAT_S32_LE:
++		/* TB371FC explicitly opts in via its primary dummy TDM BE. */
++		if (be_id == PRIMARY_TDM_RX_0 && path_type == ADM_PATH_PLAYBACK &&
++		    (of_machine_is_compatible("lenovo,tb371fc") ||
++		     of_machine_is_compatible("lenovo,spinel")))
++			session->bits_per_sample = 32;
+ 		break;
+ 	default:
+ 		break;
+--- a/sound/soc/qcom/tb371fc-tdm-diag.c
++++ b/sound/soc/qcom/tb371fc-tdm-diag.c
+@@ -20,6 +20,36 @@
+ module_param(allow_pcm, bool, 0400);
+ MODULE_PARM_DESC(allow_pcm, "Allow explicit dummy-codec PCM test (defaults to false)");
+ 
++static bool test_be_s32;
++module_param(test_be_s32, bool, 0400);
++MODULE_PARM_DESC(test_be_s32, "Opt in to a 32-bit dummy backend (ASM frontend unchanged)");
++
++static bool tb_amps_disabled(void)
++{
++	static const char * const nodes[] = {
++		"/soc@0/geniqup@8c0000/i2c@884000/tfa98xx@34",
++		"/soc@0/geniqup@8c0000/i2c@884000/tfa98xx@35",
++		"/soc@0/geniqup@8c0000/i2c@884000/tfa98xx@36",
++		"/soc@0/geniqup@8c0000/i2c@884000/tfa98xx@37",
++	};
++	unsigned int i;
++
++	for (i = 0; i < ARRAY_SIZE(nodes); i++) {
++		struct device_node *node = of_find_node_by_path(nodes[i]);
++		bool disabled = node && !of_device_is_available(node);
++
++		of_node_put(node);
++		if (!disabled)
++			return false;
++	}
++	return true;
++}
++
++static snd_pcm_format_t tb_be_format(void)
++{
++	return test_be_s32 ? SNDRV_PCM_FORMAT_S32_LE : SNDRV_PCM_FORMAT_S16_LE;
++}
++
+ static const unsigned int tb_slot_offsets[] = { 0, 4, 8, 12 };
+ 
+ static int tb_fixup(struct snd_soc_pcm_runtime *rtd,
+@@ -31,9 +61,8 @@
+ 
+ 	rate->min = rate->max = TB_SAMPLE_RATE;
+ 	ch->min = ch->max = TB_SLOT_COUNT;
+-	/* ACK q6routing's ADM path does not handle S32_LE; this is a dummy-codec test. */
+ 	snd_mask_none(fmt);
+-	snd_mask_set_format(fmt, SNDRV_PCM_FORMAT_S16_LE);
++	snd_mask_set_format(fmt, tb_be_format());
+ 	return 0;
+ }
+ 
+@@ -42,11 +71,11 @@
+ 	struct snd_soc_dai *cpu = snd_soc_rtd_to_cpu(snd_soc_substream_to_rtd(substream), 0);
+ 	int ret;
+ 
+-	if (!allow_pcm)
++	if (!allow_pcm || (test_be_s32 && !tb_amps_disabled()))
+ 		return -EPERM;
+ 	if (cpu->id != PRIMARY_TDM_RX_0 || substream->stream != SNDRV_PCM_STREAM_PLAYBACK ||
+ 	    params_rate(p) != TB_SAMPLE_RATE || params_channels(p) != TB_SLOT_COUNT ||
+-	    params_format(p) != SNDRV_PCM_FORMAT_S16_LE)
++	    params_format(p) != tb_be_format())
+ 		return -EINVAL;
+ 
+ 	ret = snd_soc_dai_set_tdm_slot(cpu, 0, GENMASK(TB_SLOT_COUNT - 1, 0),
+@@ -107,6 +136,8 @@
+ 	}
+ 	if (backends != 1 || frontends != 1)
+ 		return dev_err_probe(dev, -EINVAL, "expected one diagnostic FE and BE\n");
++	if (test_be_s32 && !tb_amps_disabled())
++		return dev_err_probe(dev, -EPERM, "S32 diagnostic requires all physical amps disabled\n");
+ 	/*
+ 	 * ASoC visits equal-priority components in link order. The routing
+ 	 * backend requires the DAPM widgets supplied by the ASM frontend,

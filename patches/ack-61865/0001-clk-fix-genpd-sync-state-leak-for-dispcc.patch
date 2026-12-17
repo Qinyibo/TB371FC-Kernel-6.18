@@ -1,0 +1,48 @@
+Subject: [PATCH] clk: check clk_sync_state instead of dev_has_sync_state for genpd-mixed devices (test-119)
+
+--- a/drivers/clk/clk.c
++++ b/drivers/clk/clk.c
+@@ -1445,6 +1445,16 @@
+ 	clk_core_unprepare_lock(core);
+ }
+ 
++static bool clk_dev_has_clk_sync_state(struct device *dev)
++{
++	struct device_driver *drv;
++
++	if (!dev)
++		return false;
++	drv = READ_ONCE(dev->driver);
++	return drv && drv->sync_state == clk_sync_state;
++}
++
+ static void __init clk_unprepare_unused_subtree(struct clk_core *core)
+ {
+ 	struct clk_core *child;
+@@ -1454,7 +1464,7 @@
+ 	hlist_for_each_entry(child, &core->children, child_node)
+ 		clk_unprepare_unused_subtree(child);
+ 
+-	if (dev_has_sync_state(core->dev) &&
++	if (clk_dev_has_clk_sync_state(core->dev) &&
+ 	    !(core->flags & CLK_DONT_HOLD_STATE))
+ 		return;
+ 
+@@ -1484,7 +1494,7 @@
+ 	hlist_for_each_entry(child, &core->children, child_node)
+ 		clk_disable_unused_subtree(child);
+ 
+-	if (dev_has_sync_state(core->dev) &&
++	if (clk_dev_has_clk_sync_state(core->dev) &&
+ 	    !(core->flags & CLK_DONT_HOLD_STATE))
+ 		return;
+ 
+@@ -2127,7 +2137,7 @@
+ 	if (core->need_sync || !core->boot_enabled)
+ 		return;
+ 
+-	if (core->orphan || !dev_has_sync_state(core->dev))
++	if (core->orphan || !clk_dev_has_clk_sync_state(core->dev))
+ 		return;
+ 
+ 	if (core->flags & CLK_DONT_HOLD_STATE)

@@ -1,0 +1,2 @@
+#!/vendor/bin/sh
+exec /vendor/bin/toybox_vendor cp -a /mnt/vendor/persist/sensors/registry/. /dev/sns_reg_rw/

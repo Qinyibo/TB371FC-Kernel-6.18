@@ -1,0 +1,5 @@
+boot v2 SHA1 ID verified
+DTB, cmdline, initramfs identical to v34
+Image differs only at byte 0x19a0e94, mov w2,#7 -> mov w2,#3
+GPIOD_OUT_HIGH -> GPIOD_OUT_LOW in ufs_qcom_init
+SHA256 e22c614aabd6a949bb88f2c012b0db3a118c115498df68a2afe4f889535f9ff1

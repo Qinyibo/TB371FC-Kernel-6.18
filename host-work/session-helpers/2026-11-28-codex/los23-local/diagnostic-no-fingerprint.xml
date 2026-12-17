@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Runtime-only Phase 550 diagnosis on the isolated recovery guest. -->
+<permissions>
+    <unavailable-feature name="android.hardware.fingerprint" />
+</permissions>

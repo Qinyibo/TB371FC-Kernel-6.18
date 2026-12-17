@@ -1,0 +1,39 @@
+TB371FC: register the ASM frontend before Q6 routing for the dummy-codec card
+
+On boot_a b19f974, ADSP and APR core/AFE/ASM/ADM are bound, but there
+is no sound card. A guarded explicit probe (all four TFA devices
+verified disabled and allow_pcm=N) reproduces missing MM_DL1 and other
+widgets followed by card instantiation -ENODEV. The merged DTB orders
+primary-tdm-rx before mm1; ASoC visits equal-priority components in
+link order, so routing attempts to create its routes before the ASM
+widgets exist. Normalize the order in the board-specific diagnostic
+card, after validating one FE and one dummy-codec BE; do not globally
+suppress route failures or change other Qualcomm boards.
+
+Validated with git apply --check against the exact candidate source.
+Not a production sound fix; patched image and physical audio untested.
+
+--- a/sound/soc/qcom/tb371fc-tdm-diag.c
++++ b/sound/soc/qcom/tb371fc-tdm-diag.c
+@@ -1,6 +1,7 @@
+ // SPDX-License-Identifier: GPL-2.0-only
+ /* TB371FC isolated TDM transport diagnostic. Never bind a physical codec. */
+ #include <dt-bindings/sound/qcom,q6afe.h>
++#include <linux/minmax.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
+@@ -106,6 +107,14 @@
+ 	}
+ 	if (backends != 1 || frontends != 1)
+ 		return dev_err_probe(dev, -EINVAL, "expected one diagnostic FE and BE\n");
++	/*
++	 * ASoC visits equal-priority components in link order. The routing
++	 * backend requires the DAPM widgets supplied by the ASM frontend,
++	 * so do not rely on child order after applying a board DT overlay.
++	 */
++	if (card->dai_link[0].no_pcm)
++		swap(card->dai_link[0], card->dai_link[1]);
++
+ 	return devm_snd_soc_register_card(dev, card);
+ }

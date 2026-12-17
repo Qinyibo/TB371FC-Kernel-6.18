@@ -1,0 +1,15 @@
+--- a/msm.c
++++ b/msm.c
+@@ -269,10 +269,9 @@
+ 	/* Android CTS tests require this. */
+ 	drv_add_combination(drv, DRM_FORMAT_BGR888, &LINEAR_METADATA, BO_USE_SW_MASK);
+ 
+-#ifdef SC_7280
+ 	drv_modify_combination(drv, DRM_FORMAT_P010, &LINEAR_METADATA,
+-			       BO_USE_SCANOUT | BO_USE_HW_VIDEO_ENCODER);
+-#endif
++			       BO_USE_SCANOUT | BO_USE_HW_VIDEO_DECODER | BO_USE_TEXTURE |
++				   BO_USE_HW_VIDEO_ENCODER);
+ 
+ 	drv_modify_linear_combinations(drv);
+ 

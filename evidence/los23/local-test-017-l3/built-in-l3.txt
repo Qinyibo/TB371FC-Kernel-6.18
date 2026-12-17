@@ -1,0 +1,5 @@
+CONFIG_INTERCONNECT=y
+CONFIG_INTERCONNECT_QCOM=y
+CONFIG_INTERCONNECT_QCOM_OSM_L3=y
+config diff: INTERCONNECT_QCOM_OSM_L3 m -> y
+modules.builtin: kernel/drivers/interconnect/qcom/icc-osm-l3.ko

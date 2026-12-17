@@ -1,0 +1,19 @@
+2026-12-06 CST | TB371FC device-01
+boot_a SHA-256 ccd60bcbd68749da59552f2a776b2c93dc6d1cdee76599cfbd2088e967147483
+Reference APEX SHA-256 b401a3699e33d60ac51e96c9963a8118ccfce712f6a49b00172af25cb714a624
+
+Temporary VINTF and original APEX seccomp files:
+Service android.hardware.media.c2.IComponentStore/v4l2: found
+AIDL listComponents (transaction 7): c2.v4l2.avc.encoder, c2.v4l2.avc.decoder
+
+Temporary AVC codec XML and media.c2.hal.selection=aidl, init media service restarted:
+Venus IRQ before: 384
+AVC c2.v4l2.avc.decoder hardware=true software=false
+Creating c2.v4l2.avc.decoder
+android.media.MediaCodec$CodecException:
+    at android.media.MediaCodec.native_start(Native Method)
+Venus IRQ after: 386
+qcom-venus aa00000.video-codec: HW can't support this load
+
+No decoded-frame or EOS result. Temporary mounts and HAL selection restored.
+init.svc.media=running. No partition writes.

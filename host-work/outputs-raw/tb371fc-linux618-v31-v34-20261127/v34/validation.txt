@@ -1,0 +1,12 @@
+boot v2 SHA1 ID verified
+Image, cmdline, initramfs identical to v33
+DTB differs from v33 only in UFS host/PHY status: disabled -> okay
+SHA256 9cc5e8c7dbd01c196dbd744c433f21bcf18f955f29823febec11a3f1456f1428
+vcc-supply -> /soc@0/rsc@18200000/regulators-0/ldo17 vreg_l17a
+vccq-supply -> /soc@0/rsc@18200000/regulators-0/ldo6 vreg_l6a
+vccq2-supply -> /soc@0/rsc@18200000/regulators-0/smps4 vreg_s4a
+vdda-phy-supply -> /soc@0/rsc@18200000/regulators-0/ldo5 vreg_l5a
+vdda-pll-supply -> /soc@0/rsc@18200000/regulators-0/ldo9 vreg_l9a
+/soc@0/ufshc@1d84000 clocks=core_clk,bus_aggr_clk,iface_clk,core_clk_unipro,ref_clk,tx_lane0_sync_clk,rx_lane0_sync_clk,rx_lane1_sync_clk,
+/soc@0/phy@1d87000 clocks=ref,ref_aux,qref,
+reset-gpios -> TLMM GPIO180 active-low; reserved GPIO0-179

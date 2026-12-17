@@ -1,0 +1,100 @@
+diff --git a/app/src/main/java/org/lineageos/jelly/webview/WebClient.kt b/app/src/main/java/org/lineageos/jelly/webview/WebClient.kt
+index d39d9bc..373a2b4 100644
+--- a/app/src/main/java/org/lineageos/jelly/webview/WebClient.kt
++++ b/app/src/main/java/org/lineageos/jelly/webview/WebClient.kt
+@@ -80,15 +80,28 @@ internal class WebClient(
+     }
+ 
+     override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
++        val webViewExt = view as WebViewExt
++        val url = request.url.toString()
++
++        if (!isWebViewScheme(url)) {
++            if (!request.isForMainFrame || !request.hasGesture()) {
++                return true
++            }
++            if (webViewExt.isIncognito) {
++                showNoActivitySnackbar(view)
++                return true
++            }
++            handleExternalSchemeUrl(webViewExt, url)
++            return true
++        }
++
+         if (request.isForMainFrame) {
+-            val webViewExt = view as WebViewExt
+-            val url = request.url.toString()
+             val needsLookup = (request.hasGesture()
+                     || !TextUtils.equals(url, webViewExt.lastLoadedUrl))
+             if (!webViewExt.isIncognito
++                && !request.isRedirect
+                 && needsLookup
+                 && startActivityForUrl(view, url)
+-                && !request.isRedirect
+             ) {
+                 return true
+             } else if (webViewExt.requestHeaders.isNotEmpty()) {
+@@ -99,6 +112,63 @@ internal class WebClient(
+         return false
+     }
+ 
++    private fun isWebViewScheme(url: String): Boolean {
++        val scheme = Uri.parse(url).scheme?.lowercase() ?: return false
++        return scheme == "blob" || UrlUtils.ACCEPTED_URI_SCHEMA.matcher(url).matches()
++    }
++
++    private fun isValidHttpFallback(url: String?): Boolean {
++        if (url.isNullOrBlank()) {
++            return false
++        }
++        val scheme = Uri.parse(url).scheme?.lowercase()
++        return scheme == "http" || scheme == "https"
++    }
++
++    private fun showNoActivitySnackbar(view: WebView) {
++        Snackbar.make(
++            view, view.context.getString(R.string.error_no_activity_found),
++            Snackbar.LENGTH_LONG
++        ).show()
++    }
++
++    private fun handleExternalSchemeUrl(view: WebViewExt, url: String) {
++        val context = view.context
++        val intent = try {
++            Intent.parseUri(url, Intent.URI_INTENT_SCHEME)
++        } catch (ex: URISyntaxException) {
++            showNoActivitySnackbar(view)
++            return
++        }
++        val fallbackUrl = if (url.startsWith("intent:", ignoreCase = true)) {
++            intent.getStringExtra("browser_fallback_url")
++        } else {
++            null
++        }
++        intent.removeExtra("browser_fallback_url")
++        intent.addCategory(Intent.CATEGORY_BROWSABLE)
++        intent.component = null
++        intent.selector = null
++
++        try {
++            context.startActivity(intent)
++            return
++        } catch (_: ActivityNotFoundException) {
++            // Fall through to validated fallback or user prompt
++        } catch (_: SecurityException) {
++            // Fall through to validated fallback or user prompt
++        }
++        if (isValidHttpFallback(fallbackUrl)) {
++            if (view.requestHeaders.isNotEmpty()) {
++                view.followUrl(fallbackUrl!!)
++            } else {
++                view.loadUrl(fallbackUrl!!)
++            }
++            return
++        }
++        showNoActivitySnackbar(view)
++    }
++
+     override fun onReceivedHttpAuthRequest(
+         view: WebView,
+         handler: HttpAuthHandler, host: String, realm: String

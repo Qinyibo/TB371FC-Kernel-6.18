@@ -1,0 +1,202 @@
+Source: local-test-041-device/stage2-cdc.log (line numbers)
+
+1: TB371FC_PSTORE_BEGIN status=mounted
+2: TB371FC_PSTORE_END
+3: TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+7: [    2.662942] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+11: TB371FC_NATIVE_CPUFREQ before-transfer [    0.000000] Kernel command line: console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=10 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive androidboot.tb371fc_usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 nohz=off csdlock_debug=1 trace_event=ipi:ipi_raise,ipi:ipi_entry,csd:csd_queue_cpu,csd:csd_function_entry,csd:csd_function_exit trace_buf_size=32K ftrace_dump_on_oops sysctl.kernel.panic_on_rcu_stall=1
+12: [    2.671200] TB371FC_NATIVE_CPUFREQ before-transfer [    0.000000] Kernel command line: console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=10 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive androidboot.tb371fcTB371FC_NATIVE_CPUFREQ before-transfer [    0.246085] qcom-cpufreq-hw 18591000.cpufreq: CPUFreq HW driver failed to register
+13: TB371FC_NATIVE_CPUFREQ before-transfer [    2.662942] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+17: _usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 nohz=off csdlock_debug=1 trace_event=ipi:ipi_raise,ipi:ipi_entry,csd:csd_queue_cpu,csd:csd_function_entry,csd:csd_function_exit trace_buf_size=32K ftrace_dump_on_oops sysctl.kernel.panic_on_rcu_stall=1
+19: [    2.671490] TB371FC_NATIVE_CPUFREQ before-transfer [    2.662942] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+23: [    2.682981] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+24: TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+25: [    2.684440] TB371FC_ANDROID_IMAGE_READY system 1334271980
+26: TB371FC_ANDROID_IMAGE_READY system 1334271980
+27: [    2.701490] TB371FC_ANDROID_IMAGE_ACCEPT system 1334271980
+28: TB371FC_ANDROID_IMAGE_ACCEPT system 1334271980
+41: [  212.659590] TB371FC_ANDROID_IMAGE_OK system
+42: [  212.659807] TB371FC_ANDROID_IMAGE_READY vendor 388797253
+43: TB371FC_ANDROID_IMAGE_OK system
+44: TB371FC_ANDROID_IMAGE_READY vendor 388797253
+45: [  212.713014] TB371FC_ANDROID_IMAGE_ACCEPT vendor 388797253
+46: TB371FC_ANDROID_IMAGE_ACCEPT vendor 388797253
+50: [  270.866654] TB371FC_ANDROID_IMAGE_OK vendor
+51: [  270.866857] TB371FC_ANDROID_IMAGE_READY data 9375921
+52: TB371FC_ANDROID_IMAGE_OK vendor
+53: TB371FC_ANDROID_IMAGE_READY data 9375921
+54: [  270.918689] TB371FC_ANDROID_IMAGE_ACCEPT data 9375921
+55: TB371FC_ANDROID_IMAGE_ACCEPT data 9375921
+58: [  334.277359] TB371FC_NATIVE_NCM_OFF CDC ACM re-enumerated
+61: TB371FC_NATIVE_NCM_OFF CDC ACM re-enumerated
+90: [  334.349671] init: Opening SELinux policy
+92: init: Opening SELinux policy
+93: [  334.353593] init: Loading SELinux policy
+94: init: Loading SELinux policy
+138: [  334.473273] init: init second stage started!
+139: init: init second stage started!
+216: [  334.557812] init: Added '/system/etc/init/hw/init.zygote64_32.rc' to import list
+217: [  334.558650] init: Added '/system/etc/init/hw/init.boringssl.zygote64_32.rc' to import list
+226: init: Added '/system/etc/init/hw/init.zygote64_32.rc' to import list
+227: init: Added '/system/etc/init/hw/init.boringssl.zygote64_32.rc' to import list
+235: [  334.561380] init: Parsing file /system/etc/init/hw/init.zygote64_32.rc...
+236: [  334.561470] init: Added '/system/etc/init/hw/init.zygote64.rc' to import list
+237: [  334.561564] init: Parsing file /system/etc/init/hw/init.zygote64.rc...
+238: [  334.561746] init: Parsing file /system/etc/init/hw/init.boringssl.zygote64_32.rc...
+241: [  334.562271] init: Parsing file /system/etc/init/adbd.rc...
+242: [  334.562410] init: No user specified for service 'adbd_system', so it is root.
+257: init: Parsing file /system/etc/init/hw/init.zygote64_32.rc...
+258: init: Added '/system/etc/init/hw/init.zygote64.rc' to import list
+259: init: Parsing file /system/etc/init/hw/init.zygote64.rc...
+260: init: Parsing file /system/etc/init/hw/init.boringssl.zygote64_32.rc...
+263: init: Parsing file /system/etc/init/adbd.rc...
+264: init: No user specified for service 'adbd_system', so it is root.
+289: [  334.566341] init: Added '/system/etc/init/hw/drmserver.zygote64_32.rc' to import list
+290: [  334.566407] init: Parsing file /system/etc/init/hw/drmserver.zygote64_32.rc...
+319: init: Added '/system/etc/init/hw/drmserver.zygote64_32.rc' to import list
+320: init: Parsing file /system/etc/init/hw/drmserver.zygote64_32.rc...
+337: [  334.568337] init: Parsing file /system/etc/init/installd.rc...
+349: [  334.570310] init: Added '/system/etc/init/hw/mediaserver.zygote64_32.rc' to import list
+350: [  334.570355] init: Parsing file /system/etc/init/hw/mediaserver.zygote64_32.rc...
+361: init: Parsing file /system/etc/init/installd.rc...
+373: init: Added '/system/etc/init/hw/mediaserver.zygote64_32.rc' to import list
+375: init: Parsing file /system/etc/init/hw/mediaserver.zygote64_32.rc...
+754: [  334.647775] apexd-bootstrap: Scanning /odm/apex for pre-installed ApexFiles
+756: [  334.647826] apexd-bootstrap: Scanning /vendor/apex for pre-installed ApexFiles
+757: [  334.647952] apexd-bootstrap: Found pre-installed APEX /vendor/apex/com.android.hardware.gatekeeper.nonsecure.apex
+758: [  334.648018] apexd-bootstrap: Scanning /product/apex for pre-installed ApexFiles
+760: [  334.648075] apexd-bootstrap: Scanning /system_ext/apex for pre-installed ApexFiles
+761: [  334.648246] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.vndk.v33.apex
+762: [  334.648281] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.compos.apex
+763: [  334.648292] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.vndk.v34.apex
+764: [  334.648302] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.vndk.v28.apex
+765: [  334.648313] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.vndk.v30.apex
+766: [  334.648323] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.vndk.v32.apex
+767: [  334.648333] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.vndk.v29.apex
+768: [  334.648342] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.vndk.v31.apex
+769: [  334.648397] apexd-bootstrap: Scanning /system/apex for pre-installed ApexFiles
+770: [  334.648706] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.runtime.apex
+771: [  334.648742] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.virt.apex
+772: [  334.648756] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.apex.cts.shim.apex
+773: [  334.648770] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.adbd.capex
+774: [  334.648782] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.mediaprovider.capex
+775: [  334.648794] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.adservices.capex
+776: [  334.648807] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.media.swcodec.capex
+777: [  334.648819] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.media.capex
+778: [  334.648831] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.os.statsd.apex
+779: [  334.648841] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.wifi.capex
+780: [  334.648850] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.bt.apex
+781: [  334.648860] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.scheduling.capex
+782: [  334.648869] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.tethering.capex
+783: [  334.648879] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.appsearch.capex
+784: [  334.648888] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.extservices.capex
+785: [  334.648898] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.uwb.capex
+786: [  334.648907] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.i18n.apex
+787: [  334.648916] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.conscrypt.capex
+788: [  334.648925] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.crashrecovery.capex
+789: [  334.648934] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.ondevicepersonalization.capex
+790: [  334.648944] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.resolv.capex
+791: [  334.648953] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.permission.capex
+792: [  334.648963] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.healthfitness.apex
+793: [  334.648972] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.nfcservices.capex
+794: [  334.649010] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.neuralnetworks.capex
+795: [  334.649020] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.uprobestats.capex
+796: [  334.649030] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.profiling.capex
+797: [  334.649039] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.sdkext.apex
+798: [  334.649048] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.rkpd.apex
+799: [  334.649057] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.ipsec.capex
+800: [  334.649066] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.art.capex
+801: [  334.649076] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.devicelock.apex
+802: [  334.649085] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.cellbroadcast.capex
+803: [  334.649095] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.configinfrastructure.capex
+804: [  334.649105] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.tzdata.apex
+846: [  335.136095] apexd-bootstrap: Activated 6 packages.
+1006: [  335.427874] init: processing action (ro.product.cpu.abilist32=* && init) from (/system/etc/init/hw/init.boringssl.zygote64_32.rc:1)
+1009: init: processing action (ro.product.cpu.abilist32=* && init) from (/system/etc/init/hw/init.boringssl.zygote64_32.rc:1)
+1048: [  335.447285] logd: Ignored bug_map definition in /system/etc/selinux/bug_map: 'system_server overlayfs_file file b/142390309', (scontext, tcontext, tclass) denial combination is already tagged with bug metadata 'b/142390309'
+1049: [  335.447307] logd: Ignored bug_map definition in /system/etc/selinux/bug_map: 'system_server sdcardfs file b/77856826', (scontext, tcontext, tclass) denial combination is already tagged with bug metadata 'b/77856826'
+1050: [  335.447333] logd: Ignored bug_map definition in /system/etc/selinux/bug_map: 'system_server zygote process b/77856826', (scontext, tcontext, tclass) denial combination is already tagged with bug metadata 'b/77856826'
+1053: [  335.447403] logd: Ignored bug_map definition in /system/etc/selinux/bug_map: 'zygote untrusted_app_25 process b/77925912', (scontext, tcontext, tclass) denial combination is already tagged with bug metadata 'b/77925912'
+1058: [  335.450745] init: processing action (ro.product.cpu.abilist64=* && init) from (/system/etc/init/hw/init.boringssl.zygote64_32.rc:3)
+1062: init: processing action (ro.product.cpu.abilist64=* && init) from (/system/etc/init/hw/init.boringssl.zygote64_32.rc:3)
+1171: [  335.548366] init: Command 'mkdir /metadata/staged-install 0770 root system' action=post-fs (/system/etc/init/hw/init.rc:664) took 0ms and failed: mkdir() failed on /metadata/staged-install: Read-only file system
+1175: init: Command 'mkdir /metadata/staged-install 0770 root system' action=post-fs (/system/etc/init/hw/init.rc:664) took 0ms and failed: mkdir() failed on /metadata/staged-install: Read-only file system
+1260: [  335.861753] watchdogd: watchdogd started (interval 10, margin 20)!
+1288: [  340.898134] init: starting service 'vendor.boot-hal-1-1'...
+1290: init: starting service 'vendor.boot-hal-1-1'...
+1292: init: ... started service 'vendor.boot-hal-1-1' has pid 390
+1297: [  340.901833] init: ... started service 'vendor.boot-hal-1-1' has pid 390
+1338: [  340.944529] init: Service 'vendor.boot-hal-1-1' (pid 390) exited with status 1
+1339: [  340.944587] init: Sending signal 9 to service 'vendor.boot-hal-1-1' (pid 390) process group...
+1343: init: Service 'vendor.boot-hal-1-1' (pid 390) exited with status 1
+1344: init: Sending signal 9 to service 'vendor.boot-hal-1-1' (pid 390) process group...
+1394: [  340.988529] init: starting service 'exec 8 (/system/bin/vdc keymaster earlyBootEnded)'...
+1396: init: starting service 'exec 8 (/system/bin/vdc keymaster earlyBootEnded)'...
+1397: [  340.992068] init: ... started service 'exec 8 (/system/bin/vdc keymaster earlyBootEnded)' has pid 409
+1398: [  340.992140] init: SVC_EXEC service 'exec 8 (/system/bin/vdc keymaster earlyBootEnded)' pid 409 (uid 1000 gid 1000+0 context default) started; waiting...
+1399: init: ... started service 'exec 8 (/system/bin/vdc keymaster earlyBootEnded)' has pid 409
+1400: init: SVC_EXEC service 'exec 8 (/system/bin/vdc keymaster earlyBootEnded)' pid 409 (uid 1000 gid 1000+0 context default) started; waiting...
+1406: [  341.011598] servicemanager: Caller(pid=349,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+1415: [  342.012055] servicemanager: Caller(pid=349,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+1419: [  343.012441] servicemanager: Caller(pid=349,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+1424: [  344.012913] servicemanager: Caller(pid=349,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+1429: [  345.013571] servicemanager: Caller(pid=349,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+1431: init: starting service 'vendor.boot-hal-1-1'...
+1432: [  345.901532] init: starting service 'vendor.boot-hal-1-1'...
+1433: init: ... started service 'vendor.boot-hal-1-1' has pid 415
+1434: [  345.905959] init: ... started service 'vendor.boot-hal-1-1' has pid 415
+1440: [  345.933203] init: Service 'vendor.boot-hal-1-1' (pid 415) exited with status 1
+1441: [  345.933243] init: Sending signal 9 to service 'vendor.boot-hal-1-1' (pid 415) process group...
+1443: init: Service 'vendor.boot-hal-1-1' (pid 415) exited with status 1
+1444: init: Sending signal 9 to service 'vendor.boot-hal-1-1' (pid 415) process group...
+1448: [  346.014293] servicemanager: Caller(pid=349,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+1453: [  347.014768] servicemanager: Caller(pid=349,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+1458: [  348.015240] servicemanager: Caller(pid=349,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+1463: [  349.015698] servicemanager: Caller(pid=349,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+1468: [  350.016254] servicemanager: Caller(pid=349,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+1470: [  350.905262] init: starting service 'vendor.boot-hal-1-1'...
+1471: init: starting service 'vendor.boot-hal-1-1'...
+1472: [  350.909395] init: ... started service 'vendor.boot-hal-1-1' has pid 421
+1473: init: ... started service 'vendor.boot-hal-1-1' has pid 421
+1474: [  350.931032] init: Service 'vendor.boot-hal-1-1' (pid 421) exited with status 1
+1475: [  350.931099] init: Sending signal 9 to service 'vendor.boot-hal-1-1' (pid 421) process group...
+1477: init: Service 'vendor.boot-hal-1-1' (pid 421) exited with status 1
+1478: init: Sending signal 9 to service 'vendor.boot-hal-1-1' (pid 421) process group...
+1482: [  351.016890] servicemanager: Caller(pid=349,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+1487: [  352.017294] servicemanager: Caller(pid=349,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+1492: [  353.017750] servicemanager: Caller(pid=349,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+1497: [  354.018203] servicemanager: Caller(pid=349,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+1502: [  355.018678] servicemanager: Caller(pid=349,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+1504: [  355.908183] init: starting service 'vendor.boot-hal-1-1'...
+1505: init: starting service 'vendor.boot-hal-1-1'...
+1506: [  355.912385] init: ... started service 'vendor.boot-hal-1-1' has pid 427
+1507: init: ... started service 'vendor.boot-hal-1-1' has pid 427
+1508: [  355.938686] init: Service 'vendor.boot-hal-1-1' (pid 427) exited with status 1
+1509: [  355.938733] init: Sending signal 9 to service 'vendor.boot-hal-1-1' (pid 427) process group...
+1511: init: Service 'vendor.boot-hal-1-1' (pid 427) exited with status 1
+1512: init: Sending signal 9 to service 'vendor.boot-hal-1-1' (pid 427) process group...
+1516: [  356.019477] servicemanager: Caller(pid=349,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+1522: [  357.019934] servicemanager: Caller(pid=349,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+1526: [  358.020439] servicemanager: Caller(pid=349,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+1531: [  359.020906] servicemanager: Caller(pid=349,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+1536: [  360.021366] servicemanager: Caller(pid=349,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+1538: init: starting service 'vendor.boot-hal-1-1'...
+1539: [  360.911343] init: starting service 'vendor.boot-hal-1-1'...
+1540: [  360.915395] init: ... started service 'vendor.boot-hal-1-1' has pid 433
+1541: init: ... started service 'vendor.boot-hal-1-1' has pid 433
+1542: [  360.934156] init: Service 'vendor.boot-hal-1-1' (pid 433) exited with status 1
+1543: [  360.934203] init: Sending signal 9 to service 'vendor.boot-hal-1-1' (pid 433) process group...
+1544: [  360.934504] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_433
+1545: init: Service 'vendor.boot-hal-1-1' (pid 433) exited with status 1
+1546: init: Sending signal 9 to service 'vendor.boot-hal-1-1' (pid 433) process group...
+1547: [  361.021113] ServiceManagerCppClient: Waited one second for android.security.maintenance (is service started? Number of threads started in the threadpool: 17. Are binder threads started and available?)
+1548: [  361.021365] servicemanager: Caller(pid=349,uid=0,sid=u:r:vold:s0) Since 'android.security.maintenance' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+1549: [  361.021912] init: Control message: Could not find 'aidl/android.security.maintenance' for ctl.interface_start from pid: 333 (/system/bin/servicemanager)
+1550: [  361.022052] servicemanager: Caller(pid=349,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+1551: init: Control message: Could not find 'aidl/android.security.maintenance' for ctl.interface_start from pid: 333 (/system/bin/servicemanager)
+1552: init: starting service 'vendor.boot-hal-1-1'...
+1553: init: ... started service 'vendor.boot-hal-1-1' has pid 435
+1554: init: Service 'vendor.boot-hal-1-1' (pid 435) exited with status 1
+1555: init: Sending signal 9 to service 'vendor.boot-hal-1-1' (pid 435) process group...
+1556: init: starting service 'vendor.boot-hal-1-1'...
+1557: init: ... started service 'vendor.boot-hal-1-1' has pid 436

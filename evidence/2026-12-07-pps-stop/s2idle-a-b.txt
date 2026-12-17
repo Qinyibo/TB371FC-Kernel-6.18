@@ -1,0 +1,124 @@
+2026-12-07 CST, device-01, ACK 6.18.65 #15, super e7477909c0ff
+
+[before]
+288.74 2159.40
+mem_sleep=[s2idle]
+fail=0
+failed_freeze=0
+failed_prepare=0
+failed_resume=0
+failed_resume_early=0
+failed_resume_noirq=0
+failed_suspend=0
+failed_suspend_late=0
+failed_suspend_noirq=0
+success=0
+wlan0_operstate=down
+227:       5421          0          0          0          0          0          0          0  msmgpio  68 Edge      NVT-ts-spi
+  mWakefulness=Dozing
+last_suspend_time
+0.000000000 0.000000000
+
+[after]
+456.95 3478.91
+mem_sleep=[s2idle]
+fail=0
+failed_freeze=0
+failed_prepare=0
+failed_resume=0
+failed_resume_early=0
+failed_resume_noirq=0
+failed_suspend=0
+failed_suspend_late=0
+failed_suspend_noirq=0
+success=0
+wlan0_operstate=down
+227:       5590          0          0          0          0          0          0          0  msmgpio  68 Edge      NVT-ts-spi
+  mWakefulness=Awake
+last_suspend_time
+0.000000000 0.000000000
+
+[disabled-before]
+617.24 4721.28
+mem_sleep=[s2idle]
+fail=0
+failed_freeze=0
+failed_prepare=0
+failed_resume=0
+failed_resume_early=0
+failed_resume_noirq=0
+failed_suspend=0
+failed_suspend_late=0
+failed_suspend_noirq=0
+success=0
+wlan0_operstate=down
+227:       5590          0          0          0          0          0          0          0  msmgpio  68 Edge      NVT-ts-spi
+  mWakefulness=Dozing
+  mHoldingWakeLockSuspendBlocker=false
+last_suspend_time
+0.000000000 0.000000000
+suspend attempts: 0
+total suspend time: 0 ms
+
+[disabled-after]
+791.70 6101.21
+mem_sleep=[s2idle]
+fail=0
+failed_freeze=0
+failed_prepare=0
+failed_resume=0
+failed_resume_early=0
+failed_resume_noirq=0
+failed_suspend=0
+failed_suspend_late=0
+failed_suspend_noirq=0
+success=0
+wlan0_operstate=down
+227:       5619          0          0          0          0          0          0          0  msmgpio  68 Edge      NVT-ts-spi
+  mWakefulness=Awake
+  mHoldingWakeLockSuspendBlocker=false
+last_suspend_time
+0.000000000 0.000000000
+suspend attempts: 0
+total suspend time: 0 ms
+
+[USB transport with app running]
+host_usb_disconnected=2026-12-07 17:33:48 CST
+host_adb_reconnected=2026-12-07 17:36:08 CST
+same_boot=yes
+
+[USB transport with app disabled]
+host_usb_disconnected=2026-12-07 17:39:21 CST
+host_adb_reconnected=2026-12-07 17:41:42 CST
+same_boot=yes
+
+[App and blocker]
+package:com.tencent.android.qqdownloader uid:10207
+suspend attempts: 0
+total suspend time: 0 ms
+  mHoldingWakeLockSuspendBlocker=true
+  PARTIAL_WAKE_LOCK                 'xc' ACQ=-2s82ms (uid=<app> pid=<app>)
+  02-10 07:16:59.962 025 -wake_lock=<app>:"xc"
+  02-10 07:17:01.949 025 +wake_lock=<app>:"xc"
+  02-10 07:17:04.967 025 -wake_lock=<app>:"xc"
+  02-10 07:17:06.957 025 +wake_lock=<app>:"xc"
+  02-10 07:17:09.977 025 -wake_lock=<app>:"xc"
+  02-10 07:17:11.969 025 +wake_lock=<app>:"xc"
+  02-10 07:17:14.988 025 -wake_lock=<app>:"xc"
+  02-10 07:17:16.977 025 +wake_lock=<app>:"xc"
+  02-10 07:17:19.997 025 -wake_lock=<app>:"xc"
+  02-10 07:17:21.984 025 +wake_lock=<app>:"xc"
+  02-10 07:17:25.000 025 -wake_lock=<app>:"xc"
+  02-10 07:17:26.993 025 +wake_lock=<app>:"xc"
+  02-10 07:17:30.010 025 -wake_lock=<app>:"xc"
+  02-10 07:17:31.999 025 +wake_lock=<app>:"xc"
+  02-10 07:17:35.017 025 -wake_lock=<app>:"xc"
+  02-10 07:17:37.010 025 +wake_lock=<app>:"xc"
+ActivityManager recorded force-stop, followed by auto-start of DeafaultLauncherService and the app daemon CoreService in under 0.4 s.
+Package com.tencent.android.qqdownloader new state: disabled-user
+APP_DISABLED_AND_NOT_RUNNING
+  mWakefulness=Dozing
+  mHalAutoSuspendModeEnabled=true
+  mHoldingWakeLockSuspendBlocker=false
+Package com.tencent.android.qqdownloader new state: default
+APP_DEFAULT_STATE_RESTORED

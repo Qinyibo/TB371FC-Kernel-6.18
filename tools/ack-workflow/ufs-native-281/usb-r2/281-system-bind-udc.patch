@@ -1,0 +1,10 @@
+diff --git a/system/etc/init/init.tb371fc-test-adb.rc b/system/etc/init/init.tb371fc-test-adb.rc
+--- a/system/etc/init/init.tb371fc-test-adb.rc
++++ b/system/etc/init/init.tb371fc-test-adb.rc
+@@ -16,5 +16,5 @@ on property:sys.usb.ffs.ready=1 && property:ro.boot.tb371fc_usb_adb=1
+     symlink /config/usb_gadget/tb371fc-diag/configs/c.1 /config/usb_gadget/tb371fc-diag/os_desc/c.1
+     write /config/usb_gadget/tb371fc-diag/os_desc/use 1
+     symlink /config/usb_gadget/tb371fc-diag/functions/ffs.adb /config/usb_gadget/tb371fc-diag/configs/c.1/ffs.adb
+-    write /config/usb_gadget/tb371fc-diag/UDC ${sys.usb.controller}
++    write /config/usb_gadget/tb371fc-diag/UDC a600000.usb
+     setprop sys.usb.state adb

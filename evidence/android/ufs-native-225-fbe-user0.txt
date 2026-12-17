@@ -1,0 +1,30 @@
+TB371FC 225 scratch FBE user 0, 2026-12-04 Asia/Shanghai.
+
+Base is 222, same Image, modules, command line and scratch FBE vendor.
+Unpacked readback differs by the guard compiled for 30 instead of 14 s
+and a diagnostic-only DT boot reason mapping (mode-recovery 1 -> 2 at
+/soc@0/spmi@c440000/pmic@0/pon@800, equal to existing mode-bootloader).
+The mapping protects recovery flash tests from automatic reboot to the
+candidate on an init error. This successful user-0 run exercised the
+ordinary 30-second guard, so it did not exercise the failure mapping.
+Boot image 56905728 bytes SHA-256:
+f22ae133dc871c07c16d7c0a98bb710fb7f77195987b0452bd712fc2e50de656
+Raw: D:/capture/test-225-ack-fbe-user0/.
+
+device-r1/cdc.log:
+   2.960484  guard armed, 30 seconds (604).
+  10.897252  scratch encrypted F2FS dm-49 mounted (1985).
+  18.624012  init started vdc --wait cryptfs init_user0 (2540).
+  18.739285  same process, pid 523, exited with status 0 (2555).
+  22-29      Started Zygote and adbd; SurfaceFlinger received signal 6
+             twice (3152, 3553), followed by Zygote termination.
+  29.877284  watchdog active with successful ping trace (3684).
+  end        guard reports TB371FC_ANDROID_REBOOT_BOOTLOADER (3685).
+Same-device Fastboot returned on A, retries 7 and unbootable no, 3770 mV.
+The physical UFS guard and temporary metadata/data topology were held from
+222. User 0 initialization on fresh encrypted scratch storage passed.
+This boot has no verified authenticated ADB or sys.boot_completed=1. The
+150-second display deferral remained in effect when the framework started.
+Physical userdata, credential-protected persistence and normal boot_a are
+still open. Full restore readback values match 222 for recovery_a, vendor_a
+and physical misc, and the device ended in original TWRP.

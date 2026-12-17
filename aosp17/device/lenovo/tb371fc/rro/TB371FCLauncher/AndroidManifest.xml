@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.lenovo.tb371fc.launcher.overlay">
+    <application android:hasCode="false" />
+    <overlay android:targetPackage="com.android.launcher3"
+        android:isStatic="true" android:priority="10" />
+</manifest>

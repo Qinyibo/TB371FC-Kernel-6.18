@@ -1,0 +1,65 @@
+# Device: device01 (Lenovo TB371FC / SM8250, slot A, unlocked: yes)
+# Date: 2026-12-05 18:17-18:19 CST (UTC+8)
+# Kernel: 6.18.65-tb371fc-android16-firststage+ #7 SMP PREEMPT Sat Dec  5 11:07:46 CST 2026 aarch64
+# boot_a.img SHA-256: c08a135e22b5ed76d67dc9b323d1f78ee8e776a9d080639fb121b61501e15866 (58,056,704 B)
+# vendor-ufs.raw SHA-256: fef871f26615c391daa00d6604d3748cb4cf31a22c84ae8bef2df2f9d7b47a0b (501,952,512 B)
+# dtbo_a.img SHA-256: 45fc5e3255adb44d9c3979bb6af9b87508da1508a9230585c38c976be45274c8 (4,299,963 B)
+
+=== HOST WIRED USB ENUMERATION (t+22s after fastboot reboot) ===
+List of devices attached
+<DEVICE01_SERIAL>      device usb:1614807040X product:lineage_arm64_bvN4 model:TrebleDroid device:tdgsi_arm64_ab transport_id:2
+"USB Product Name" = "TB371FC"
+"idVendor" = 6353 (0x18d1)
+"idProduct" = 20199 (0x4ee7)
+
+=== USB CONFIGFS & PROPERTIES ===
+sys.boot_completed=1
+sys.usb.controller=a600000.usb
+sys.usb.config=adb
+sys.usb.state=adb
+/config/usb_gadget/g1/UDC=a600000.usb
+
+=== REMOTEPROC ADSP PAS ===
+/sys/class/remoteproc/remoteproc0
+name=adsp
+state=running
+firmware=qcom/sm8250/adsp.mdt
+
+=== DMESG ADSP PAS COLD BOOT ===
+[    1.902939] TB371FC-UFS-INIT: starting ordinary UFS native boot
+[    3.110318] remoteproc remoteproc0: adsp is available
+[    3.110460] remoteproc remoteproc0: powering up adsp
+[    3.110467] remoteproc remoteproc0: Booting fw image qcom/sm8250/adsp.mdt, size 8220
+[    3.238282] remoteproc remoteproc0: remote processor adsp is now up
+[    4.172434] TB371FC-UFS-INIT: QCA6390 phy0 ready
+[    4.175114] TB371FC-UFS-INIT: remoteproc remoteproc0 name=adsp state=running
+[    4.175154] TB371FC-UFS-INIT: unmounting temporary /sys /proc /dev and handing off to Android /first_stage_init
+
+=== RPMSG GLINK-EDGE CHANNELS ===
+17300000.remoteproc:glink-edge.IPCRTR.-1.-1
+17300000.remoteproc:glink-edge.LOOPBACK_CTL_LPASS.-1.-1
+17300000.remoteproc:glink-edge.apr_audio_svc.-1.-1 (driver -> qcom,apr)
+17300000.remoteproc:glink-edge.fastrpcglink-apps-dsp.-1.-1
+17300000.remoteproc:glink-edge.mhi_sat.-1.-1
+17300000.remoteproc:glink-edge.pcie_drv.-1.-1
+17300000.remoteproc:glink-edge.rpmsg_ctrl.0.0
+
+=== QRTR LOOKUP AFTER pd-mapper + insmod qrtr-smd.ko ===
+  Service Version Instance Node  Port
+       64       1        1    1 16408 Service registry locator service
+       15       1       32    5     1 Test service
+       43       2       20    5     2 Subsystem control service
+       66       1       74    5     3 Service registry notification service
+       51       1        5    5     6 CoreSight remote tracing service
+       24       1        1    5     7 Thermal mitigation device service
+       15       1       33    5     9 Test service
+      769       1        0    5    11 SLIMbus control service
+       69       1        1    7     1 ATH10k WLAN firmware service
+
+=== APRBUS QDSP6 SUBSYSTEM DEVICES ===
+/sys/bus/aprbus/devices/aprsvc:service:4:3 -> qcom-q6core
+/sys/bus/aprbus/devices/aprsvc:service:4:4 -> qcom-q6afe
+  - 17300000.remoteproc:glink-edge:apr:service@4:clock-controller
+  - 17300000.remoteproc:glink-edge:apr:service@4:dais
+/sys/bus/aprbus/devices/aprsvc:service:4:7 -> qcom-q6asm
+/sys/bus/aprbus/devices/aprsvc:service:4:8 -> qcom-q6adm

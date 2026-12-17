@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: Apache-2.0
+# Only the FastRPC server needs the SDSP transport.
+type vendor_tb_hexagonrpcd, domain;
+type vendor_tb_hexagonrpcd_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(vendor_tb_hexagonrpcd)
+type vendor_tb_ssc, domain;
+type vendor_tb_ssc_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(vendor_tb_ssc)
+
+type vendor_tb_sdsp_device, dev_type;
+type vendor_tb_sns_registry, file_type;
+allow vendor_tb_hexagonrpcd vendor_tb_sdsp_device:chr_file rw_file_perms;
+allow vendor_tb_hexagonrpcd vendor_tb_sns_registry:dir create_dir_perms;
+allow vendor_tb_hexagonrpcd vendor_tb_sns_registry:file create_file_perms;
+r_dir_file(vendor_tb_hexagonrpcd, vendor_tb_sensor_config)
+r_dir_file(vendor_tb_ssc, vendor_tb_sensor_config)
+allow vendor_init vendor_tb_sns_registry:dir create_dir_perms;
+
+# The factory calibration partition retains its original ext4 labels.
+# A dedicated init exec copies calibration into tmpfs as its owning UID.
+type vendor_persist_sensors_file, file_type;
+type vendor_tb_sns_seed, domain;
+domain_trans(init, vendor_toolbox_exec, vendor_tb_sns_seed)
+allow vendor_tb_sns_seed mnt_vendor_file:dir search;
+r_dir_file(vendor_tb_sns_seed, vendor_persist_sensors_file)
+allow vendor_tb_sns_seed vendor_tb_sns_registry:dir create_dir_perms;
+allow vendor_tb_sns_seed vendor_tb_sns_registry:file create_file_perms;

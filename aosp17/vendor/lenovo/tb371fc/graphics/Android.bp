@@ -1,0 +1,58 @@
+// SPDX-License-Identifier: Apache-2.0
+// Vendored build inputs are the installed arm64 outputs of Mesa's Meson build.
+// Soong still checks SONAME, ELF class, dynamic dependencies and symbols.
+package {
+    default_applicable_licenses: ["tb371fc_mesa_license"],
+}
+
+license {
+    name: "tb371fc_mesa_license",
+    license_kinds: ["SPDX-license-identifier-MIT"],
+}
+
+cc_defaults {
+    name: "tb371fc_mesa",
+    vendor: true,
+    compile_multilib: "64",
+    stl: "none",
+    strip: {
+        none: true,
+    },
+}
+
+cc_prebuilt_library_shared {
+    name: "libgallium_dri",
+    defaults: ["tb371fc_mesa"],
+    srcs: ["mesa/libgallium_dri.so"],
+    shared_libs: [
+        "libcutils",
+        "libdrm",
+        "liblog",
+        "libsync",
+        "libz",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "libEGL_mesa",
+    defaults: ["tb371fc_mesa"],
+    relative_install_path: "egl",
+    srcs: ["mesa/libEGL_mesa.so"],
+    shared_libs: [
+        "libcutils",
+        "libdrm",
+        "libgallium_dri",
+        "libhardware",
+        "liblog",
+        "libnativewindow",
+        "libsync",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "libGLESv2_mesa",
+    defaults: ["tb371fc_mesa"],
+    relative_install_path: "egl",
+    srcs: ["mesa/libGLESv2_mesa.so"],
+    shared_libs: ["libgallium_dri"],
+}

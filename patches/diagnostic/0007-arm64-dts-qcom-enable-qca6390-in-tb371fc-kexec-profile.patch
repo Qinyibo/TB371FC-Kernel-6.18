@@ -1,0 +1,15 @@
+Subject: [PATCH] arm64: dts: qcom: add QCA6390 to the TB371FC recovery diagnostic
+
+Enable only the previously audited WLAN PCIe wiring on the full-RAM
+diagnostic board.
+
+diff --git a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-kexec-source.dts b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-kexec-source.dts
+--- a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-kexec-source.dts
++++ b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-kexec-source.dts
+@@ -21,3 +21,6 @@
+ 	gpio-reserved-ranges = <28 4>;
+ };
++
++#include "sm8250-lenovo-tb371fc-s5a.dtsi"
++#include "sm8250-lenovo-tb371fc-qca6390.dtsi"
+ #include "sm8250-lenovo-tb371fc-kexec-memory.dtsi"

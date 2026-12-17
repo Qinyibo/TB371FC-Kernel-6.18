@@ -1,0 +1,30 @@
+--- a/techpack/display/msm/sde/sde_hw_sspp.c
++++ b/techpack/display/msm/sde/sde_hw_sspp.c
+@@ -784,14 +784,25 @@
+ u32 sde_hw_sspp_get_source_addr(struct sde_hw_pipe *ctx, bool is_virtual)
+ {
+ 	u32 idx;
+-	u32 offset = 0;
++	u32 offset;
++	u32 address;
+ 
+ 	if (!ctx || _sspp_subblk_offset(ctx, SDE_SSPP_SRC, &idx))
+ 		return 0;
+ 
+ 	offset =  is_virtual ? (SSPP_SRC1_ADDR + idx) : (SSPP_SRC0_ADDR + idx);
+ 
+-	return SDE_REG_READ(&ctx->hw, offset);
++	address = SDE_REG_READ(&ctx->hw, offset);
++	pr_info("TB371FC_STOCK_SPLASH sspp=%u multirect1=%u addr=%#010x src_size=%#010x src_xy=%#010x stride0=%#010x stride1=%#010x format=%#010x unpack=%#010x opmode=%#010x\n",
++		ctx->idx, is_virtual, address,
++		SDE_REG_READ(&ctx->hw, idx + (is_virtual ? SSPP_SRC_SIZE_REC1 : SSPP_SRC_SIZE)),
++		SDE_REG_READ(&ctx->hw, idx + (is_virtual ? SSPP_SRC_XY_REC1 : SSPP_SRC_XY)),
++		SDE_REG_READ(&ctx->hw, idx + SSPP_SRC_YSTRIDE0),
++		SDE_REG_READ(&ctx->hw, idx + SSPP_SRC_YSTRIDE1),
++		SDE_REG_READ(&ctx->hw, idx + (is_virtual ? SSPP_SRC_FORMAT_REC1 : SSPP_SRC_FORMAT)),
++		SDE_REG_READ(&ctx->hw, idx + (is_virtual ? SSPP_SRC_UNPACK_PATTERN_REC1 : SSPP_SRC_UNPACK_PATTERN)),
++		SDE_REG_READ(&ctx->hw, idx + (is_virtual ? SSPP_SRC_OP_MODE_REC1 : SSPP_SRC_OP_MODE)));
++	return address;
+ }
+ 
+ static void sde_hw_sspp_setup_csc(struct sde_hw_pipe *ctx,

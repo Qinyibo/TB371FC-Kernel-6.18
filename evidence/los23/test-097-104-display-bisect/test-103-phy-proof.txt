@@ -1,0 +1,22 @@
+﻿test-103 (PHY bound, DSI hosts deliberately not bound) — live readback
+
+Captured over ADB at 13:00:07, uptime 468.34 s (previous rounds reset at ~8.6 s):
+
+  $ adb shell cat /proc/uptime
+  468.34 2877.62
+
+  $ adb shell ls -l /sys/bus/platform/devices/ae94400.phy/driver
+  lrwxrwxrwx 1 root root 0 1970-01-01 00:07
+    /sys/bus/platform/devices/ae94400.phy/driver -> ../../../.. /bus/platform/drivers/msm_dsi_phy
+
+  => the DSI PHY really did complete its probe while the device stayed up.
+     The two DSI controller nodes carried a dummy compatible, so the DSI host
+     never probed and the MDSS component master never completed:
+
+  $ adb shell ls /sys/class/drm
+  version
+
+  (no card0, as expected for this isolation)
+
+The preceding round, test-102, disabled only the DPU node and still reset at
+8.58 s, so neither the DPU nor the PHY probe is the trigger.

@@ -1,0 +1,14 @@
+Permissive
+/dev/dma_heap:
+total 0
+drwxr-xr-x  2 root   root   u:object_r:dmabuf_heap_device:s0               60 1970-01-01 00:01 .
+drwxr-xr-x 20 root   root   u:object_r:device:s0                         3500 1970-01-01 00:01 ..
+cr--r--r--  1 system system u:object_r:dmabuf_system_heap_device:s0  250,   0 1970-01-01 00:01 system
+
+/dev/dri:
+total 0
+drwxr-xr-x  2 root root     u:object_r:device:s0                 80 1970-01-01 00:01 .
+drwxr-xr-x 20 root root     u:object_r:device:s0               3500 1970-01-01 00:01 ..
+crw-rw-rw-  1 root graphics u:object_r:graphics_device:s0  226,   0 1970-01-01 00:01 card0
+crw-rw-rw-  1 root graphics u:object_r:graphics_device:s0  226, 128 1970-01-01 00:01 renderD128
+0-7

@@ -1,0 +1,14 @@
+﻿=== libc 里有没有 thread_store_get ===
+0
+=== libbinder 的 NEEDED ===
+ 0x0000000000000001 (NEEDED)             Shared library: [liblog.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcutils.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libutils.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc++.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libdl.so]
+=== 全盘搜 thread_store_get（限关键目录，10s 超时）===
+/apex/com.android.vndk.v30/lib64/libbinder.so
+/apex/com.android.vndk.v30/lib64/libcutils.so
+/apex/com.android.vndk.v30/lib64/libhidlbase.so

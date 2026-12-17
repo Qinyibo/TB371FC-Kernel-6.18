@@ -1,0 +1,5 @@
+01-09 07:55:48.525  1542  1542 D SystemServerTiming: StartAudioService
+01-09 07:56:00.032  1221  1221 E audio_hw_utils: audio_extn_utils_open_snd_mixer: Unable to find correct sound card, aborting.
+01-09 07:56:01.110  1221  1226 E audio_hw_utils: audio_extn_utils_open_snd_mixer: Unable to find correct sound card, aborting.
+01-09 07:56:01.110  1243  1243 E AudioFlinger: loadHwModule() error -19 loading module primary
+01-09 07:56:01.110  1243  1243 W APM_AudioPolicyManager: could not load HW module primary

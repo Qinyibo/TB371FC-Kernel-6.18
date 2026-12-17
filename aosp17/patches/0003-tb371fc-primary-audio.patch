@@ -1,0 +1,360 @@
+diff --git a/audio/aidl/default/Android.bp b/audio/aidl/default/Android.bp
+index da1e0b076ec83224188a5f3289e87ec8f4825f0e..a860b3735dadd97e0d1250bbbcc56efab78fc355 100644
+--- a/audio/aidl/default/Android.bp
++++ b/audio/aidl/default/Android.bp
+@@ -45,0 +46,19 @@ cc_defaults {
++soong_config_module_type {
++    name: "tb371fc_audio_defaults_type",
++    module_type: "cc_defaults",
++    config_namespace: "tb371fc_audio",
++    bool_variables: ["board_routes"],
++    properties: ["cflags", "shared_libs", "srcs"],
++}
++
++tb371fc_audio_defaults_type {
++    name: "tb371fc_audio_route_defaults",
++    soong_config_variables: {
++        board_routes: {
++            cflags: ["-DTB371FC_PRIMARY_ROUTES"],
++            shared_libs: ["libaudioroutev2"],
++            srcs: ["primary/PrimaryRoute.cpp"],
++        },
++    },
++}
++
+@@ -48,0 +68 @@ cc_library {
++        "tb371fc_audio_route_defaults",
+@@ -208,0 +229,18 @@ cc_library {
++soong_config_module_type {
++    name: "tb371fc_audio_service_defaults_type",
++    module_type: "cc_defaults",
++    config_namespace: "tb371fc_audio",
++    bool_variables: ["board_routes"],
++    properties: ["stem", "shared_libs"],
++}
++
++tb371fc_audio_service_defaults_type {
++    name: "tb371fc_audio_service_defaults",
++    soong_config_variables: {
++        board_routes: {
++            stem: "android.hardware.audio.service-aidl.tb371fc",
++            shared_libs: ["libaudioroutev2"],
++        },
++    },
++}
++
+@@ -212,0 +251 @@ cc_binary {
++        "tb371fc_audio_service_defaults",
+@@ -470,0 +510,9 @@ cc_library_static {
++tb371fc_audio_service_defaults_type {
++    name: "tb371fc_audio_effect_defaults",
++    soong_config_variables: {
++        board_routes: {
++            stem: "android.hardware.audio.effect.service-aidl.tb371fc",
++        },
++    },
++}
++
+@@ -474 +522 @@ cc_binary {
+-    defaults: ["aidlaudioeffectservice_defaults"],
++    defaults: ["aidlaudioeffectservice_defaults", "tb371fc_audio_effect_defaults"],
+@@ -498,0 +547,6 @@ prebuilt_etc {
++prebuilt_etc {
++    name: "android.hardware.audio.service-aidl.tb371fc.rc",
++    src: "android.hardware.audio.service-aidl.tb371fc.rc",
++    installable: false,
++}
++
+diff --git a/audio/aidl/default/alsa/StreamAlsaNonBlock.cpp b/audio/aidl/default/alsa/StreamAlsaNonBlock.cpp
+index d727dae327b1e38fdb4003c34636bb82bafb3779..6190bf6d7b93f4cf3979943a3eca3044acf76806 100644
+--- a/audio/aidl/default/alsa/StreamAlsaNonBlock.cpp
++++ b/audio/aidl/default/alsa/StreamAlsaNonBlock.cpp
+@@ -40 +40,2 @@ std::optional<struct pcm_config> StreamAlsaNonBlock::generatePcmConfig(StreamCon
+-                                                                       const Metadata& metadata) {
++                                                                       const Metadata& metadata,
++                                                                       bool mirrorStereoToTdm) {
+@@ -44,2 +45,13 @@ std::optional<struct pcm_config> StreamAlsaNonBlock::generatePcmConfig(StreamCon
+-    config->period_size = context->getBufferSizeInFrames();
+-    config->period_count = 2;
++    if (mirrorStereoToTdm) {
++        if (kIsInput || config->channels != 2 || config->rate != 48000 ||
++            config->format != PCM_FORMAT_S16_LE) {
++            LOG(ERROR) << "TB371FC TDM requires 48 kHz stereo S16 input frames";
++            return std::nullopt;
++        }
++        config->channels = 4;
++        config->period_size = 1440;
++        config->period_count = 4;
++    } else {
++        config->period_size = context->getBufferSizeInFrames();
++        config->period_count = 2;
++    }
+@@ -63,2 +75,5 @@ StreamAlsaNonBlock::StreamAlsaNonBlock(StreamContext* context, const Metadata& m
+-                                       int readWriteRetries)
+-    : StreamAlsaBase(context, metadata, readWriteRetries, generatePcmConfig(context, metadata)),
++                                       int readWriteRetries, bool mirrorStereoToTdm)
++    : StreamAlsaBase(context, metadata, readWriteRetries,
++                     generatePcmConfig(context, metadata, mirrorStereoToTdm)),
++      mMirrorStereoToTdm(mirrorStereoToTdm),
++      mTdmBuffer(mirrorStereoToTdm ? kTdmChunkFrames * 4 : 0),
+@@ -153 +168 @@ int64_t StreamAlsaNonBlock::getPipelineLatencyFrames() const {
+-                        mConfig->channels);
++                        mMirrorStereoToTdm ? 2 : mConfig->channels);
+@@ -192,0 +208,10 @@ int64_t StreamAlsaNonBlock::getPipelineLatencyFrames() const {
++        } else if (mMirrorStereoToTdm) {
++            // The four TFA9894 playback slots receive left, right, left, right.
++            framesRemaining = std::min(framesRemaining, kTdmChunkFrames);
++            for (size_t frame = 0; frame < framesRemaining; ++frame) {
++                auto* tdmFrame = mTdmBuffer.data() + frame * 4;
++                const auto* stereoFrame = bufferPtr + frame * 2 * sizeof(int16_t);
++                memcpy(tdmFrame, stereoFrame, 2 * sizeof(int16_t));
++                memcpy(tdmFrame + 2, stereoFrame, 2 * sizeof(int16_t));
++            }
++            framesOrError = ::pcm_writei(pcm, mTdmBuffer.data(), framesRemaining);
+diff --git a/audio/aidl/default/android.hardware.audio.service-aidl.tb371fc.rc b/audio/aidl/default/android.hardware.audio.service-aidl.tb371fc.rc
+new file mode 100644
+index 0000000000000000000000000000000000000000..188c00d44d43a5a0faebb084a2caf6d60b463d56
+--- /dev/null
++++ b/audio/aidl/default/android.hardware.audio.service-aidl.tb371fc.rc
+@@ -0,0 +1,24 @@
++
++service vendor.audio-hal-aidl /apex/com.android.hardware.audio/bin/hw/android.hardware.audio.service-aidl.tb371fc
++    class hal
++    user audioserver
++    # media gid needed for /dev/fm (radio) and for /data/misc/media (tee)
++    group audio camera drmrpc inet media mediadrm net_bt net_bt_admin net_bw_acct wakelock context_hub
++    capabilities BLOCK_SUSPEND SYS_NICE
++    # setting RLIMIT_RTPRIO allows binder RT priority inheritance
++    rlimit rtprio 10 10
++    ioprio rt 4
++    task_profiles ProcessCapacityHigh HighPerformance
++    onrestart restart audioserver
++
++service vendor.audio-effect-hal-aidl /apex/com.android.hardware.audio/bin/hw/android.hardware.audio.effect.service-aidl.tb371fc
++    class hal
++    user audioserver
++    # media gid needed for /dev/fm (radio) and for /data/misc/media (tee)
++    group audio media
++    capabilities BLOCK_SUSPEND
++    # setting RLIMIT_RTPRIO allows binder RT priority inheritance
++    rlimit rtprio 10 10
++    ioprio rt 4
++    task_profiles ProcessCapacityHigh HighPerformance
++    onrestart restart audioserver
+diff --git a/audio/aidl/default/apex/com.android.hardware.audio/Android.bp b/audio/aidl/default/apex/com.android.hardware.audio/Android.bp
+index 510fee5f849703de64acccd55500618e7a1ae9c4..d47bde638c35a35bd8346f76b51d687851d7e87c 100644
+--- a/audio/aidl/default/apex/com.android.hardware.audio/Android.bp
++++ b/audio/aidl/default/apex/com.android.hardware.audio/Android.bp
+@@ -48 +47,0 @@ apex {
+-        "android.hardware.audio.service-aidl.example.rc",
+@@ -53 +52,4 @@ apex {
+-    ],
++    ] + select(soong_config_variable("tb371fc_audio", "board_routes"), {
++        "true": ["android.hardware.audio.service-aidl.tb371fc.rc"],
++        default: ["android.hardware.audio.service-aidl.example.rc"],
++    }),
+diff --git a/audio/aidl/default/apex/com.android.hardware.audio/file_contexts b/audio/aidl/default/apex/com.android.hardware.audio/file_contexts
+index 41a6ada761d250fed9294c2329730051707c7a1e..2d0677445e6129de43859970f28b64dfa4301c29 100644
+--- a/audio/aidl/default/apex/com.android.hardware.audio/file_contexts
++++ b/audio/aidl/default/apex/com.android.hardware.audio/file_contexts
+@@ -4 +4,3 @@
+-/bin/hw/android\.hardware\.audio\.effect\.service-aidl\.example     u:object_r:hal_audio_default_exec:s0
+\ No newline at end of file
++/bin/hw/android\.hardware\.audio\.effect\.service-aidl\.example     u:object_r:hal_audio_default_exec:s0
++/bin/hw/android\.hardware\.audio\.service-aidl\.tb371fc             u:object_r:hal_audio_default_exec:s0
++/bin/hw/android\.hardware\.audio\.effect\.service-aidl\.tb371fc     u:object_r:hal_audio_default_exec:s0
+diff --git a/audio/aidl/default/include/core-impl/StreamAlsaNonBlock.h b/audio/aidl/default/include/core-impl/StreamAlsaNonBlock.h
+index 656252540d4e341d4bca379ee1c40343dcbeacbe..63079824656f997ef43f7bf2b33ff52e3ed49727 100644
+--- a/audio/aidl/default/include/core-impl/StreamAlsaNonBlock.h
++++ b/audio/aidl/default/include/core-impl/StreamAlsaNonBlock.h
+@@ -35 +35,2 @@ class StreamAlsaNonBlock : public StreamAlsaBase {
+-    StreamAlsaNonBlock(StreamContext* context, const Metadata& metadata, int readWriteRetries);
++    StreamAlsaNonBlock(StreamContext* context, const Metadata& metadata, int readWriteRetries,
++                       bool mirrorStereoToTdm = false);
+@@ -54 +55,5 @@ class StreamAlsaNonBlock : public StreamAlsaBase {
+-                                                              const Metadata& metadata);
++                                                              const Metadata& metadata,
++                                                              bool mirrorStereoToTdm);
++    static constexpr size_t kTdmChunkFrames = 480;
++    const bool mMirrorStereoToTdm;
++    std::vector<int16_t> mTdmBuffer;
+diff --git a/audio/aidl/default/include/core-impl/StreamPrimary.h b/audio/aidl/default/include/core-impl/StreamPrimary.h
+index cc20b441c7c81b8ec7d07a7c77227570dbd540f0..4bc997961a65b9c34762a6312e4524846474489b 100644
+--- a/audio/aidl/default/include/core-impl/StreamPrimary.h
++++ b/audio/aidl/default/include/core-impl/StreamPrimary.h
+@@ -26,0 +27,3 @@
++#ifdef TB371FC_PRIMARY_ROUTES
++#include "../../primary/PrimaryRoute.h"
++#endif
+@@ -67,0 +71,3 @@ class StreamPrimary : public StreamAlsaNonBlock {
++#ifdef TB371FC_PRIMARY_ROUTES
++    ::tb371fc::audio::PrimaryRoute mBoardRoute{mIsInput};
++#endif
+diff --git a/audio/aidl/default/primary/PrimaryRoute.cpp b/audio/aidl/default/primary/PrimaryRoute.cpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..5207d32039cc2b61f6e80325e338d16914403573
+--- /dev/null
++++ b/audio/aidl/default/primary/PrimaryRoute.cpp
+@@ -0,0 +1,82 @@
++// SPDX-License-Identifier: Apache-2.0
++#define LOG_TAG "TB371FCPrimaryRoute"
++
++#include "PrimaryRoute.h"
++
++#include <audio_route/audio_route.h>
++#include <log/log.h>
++
++#include <array>
++#include <cerrno>
++#include <memory>
++#include <mutex>
++
++namespace tb371fc::audio {
++namespace {
++
++constexpr int kCard = 0;
++constexpr char kMixerPaths[] = "/vendor/etc/mixer_paths_tb371fc.xml";
++
++struct Routes {
++    std::mutex lock;
++    std::unique_ptr<audio_route, decltype(&audio_route_free)> mixer{nullptr, audio_route_free};
++    std::array<unsigned, 2> users{};
++};
++
++Routes& getRoutes() {
++    static Routes routes;
++    return routes;
++}
++
++}  // namespace
++
++PrimaryRoute::~PrimaryRoute() {
++    stop();
++}
++
++int PrimaryRoute::start(int card, int device) {
++    if (card != kCard || device != (input_ ? 2 : 0)) {
++        ALOGE("Unexpected board PCM C%dD%d (%s)", card, device, input_ ? "capture" : "playback");
++        return -ENODEV;
++    }
++    if (active_) return 0;
++
++    auto& routes = getRoutes();
++    std::lock_guard guard(routes.lock);
++    if (!routes.mixer) {
++        routes.mixer.reset(audio_route_init(kCard, kMixerPaths));
++        if (!routes.mixer) {
++            ALOGE("Could not load mixer paths from %s", kMixerPaths);
++            return -ENODEV;
++        }
++    }
++
++    unsigned& users = routes.users[input_];
++    if (users == 0) {
++        const char* path = input_ ? "builtin-mic" : "speaker";
++        int error = audio_route_apply_and_update_path(routes.mixer.get(), path);
++        if (error != 0) {
++            ALOGE("Failed to apply mixer path %s: %d", path, error);
++            return error;
++        }
++    }
++    ++users;
++    active_ = true;
++    return 0;
++}
++
++int PrimaryRoute::stop() {
++    if (!active_) return 0;
++
++    auto& routes = getRoutes();
++    std::lock_guard guard(routes.lock);
++    active_ = false;
++    if (--routes.users[input_] != 0) return 0;
++
++    const char* path = input_ ? "builtin-mic" : "speaker";
++    int error = audio_route_reset_and_update_path(routes.mixer.get(), path);
++    if (error != 0) ALOGE("Failed to reset mixer path %s: %d", path, error);
++    return error;
++}
++
++}  // namespace tb371fc::audio
+diff --git a/audio/aidl/default/primary/PrimaryRoute.h b/audio/aidl/default/primary/PrimaryRoute.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..a0eaf67ddd33d9cfabebe16b6e5313787e987d95
+--- /dev/null
++++ b/audio/aidl/default/primary/PrimaryRoute.h
+@@ -0,0 +1,23 @@
++// SPDX-License-Identifier: Apache-2.0
++#pragma once
++
++namespace tb371fc::audio {
++
++// Owned by one primary PCM stream and used by its worker thread.
++class PrimaryRoute {
++  public:
++    explicit PrimaryRoute(bool input) : input_(input) {}
++    ~PrimaryRoute();
++
++    PrimaryRoute(const PrimaryRoute&) = delete;
++    PrimaryRoute& operator=(const PrimaryRoute&) = delete;
++
++    int start(int card, int device);
++    int stop();
++
++  private:
++    const bool input_;
++    bool active_ = false;
++};
++
++}  // namespace tb371fc::audio
+diff --git a/audio/aidl/default/primary/StreamPrimary.cpp b/audio/aidl/default/primary/StreamPrimary.cpp
+index cbcefde7531eac4d24d18dc1fc08d528faf6c08b..972a8477069c47bb051fddf51318218e15c220fc 100644
+--- a/audio/aidl/default/primary/StreamPrimary.cpp
++++ b/audio/aidl/default/primary/StreamPrimary.cpp
+@@ -43 +43,5 @@ StreamPrimary::StreamPrimary(StreamContext* context, const Metadata& metadata)
+-    : StreamAlsaNonBlock(context, metadata, 0 /*readWriteRetries*/), mStubDriver(getContext()) {
++    : StreamAlsaNonBlock(context, metadata, 0 /*readWriteRetries*/
++#ifdef TB371FC_PRIMARY_ROUTES
++                         , !isInput(metadata) /*mirrorStereoToTdm*/
++#endif
++                         ), mStubDriver(getContext()) {
+@@ -68 +72,7 @@ StreamPrimary::StreamPrimary(StreamContext* context, const Metadata& metadata)
+-    return isStubStreamOnWorker() ? mStubDriver.standby() : StreamAlsaNonBlock::standby();
++    if (isStubStreamOnWorker()) return mStubDriver.standby();
++    const auto status = StreamAlsaNonBlock::standby();
++#ifdef TB371FC_PRIMARY_ROUTES
++    const auto routeStatus = mBoardRoute.stop();
++    if (status == ::android::OK) return routeStatus;
++#endif
++    return status;
+@@ -81,0 +92,3 @@ StreamPrimary::StreamPrimary(StreamContext* context, const Metadata& metadata)
++#ifdef TB371FC_PRIMARY_ROUTES
++        RETURN_STATUS_IF_ERROR(mBoardRoute.stop());
++#endif
+@@ -86,2 +99,11 @@ StreamPrimary::StreamPrimary(StreamContext* context, const Metadata& metadata)
+-    RETURN_STATUS_IF_ERROR(StreamAlsaNonBlock::start());
+-    return ::android::OK;
++#ifdef TB371FC_PRIMARY_ROUTES
++    RETURN_STATUS_IF_ERROR(mBoardRoute.start(mCurrAlsaDeviceId.first, mCurrAlsaDeviceId.second));
++    const auto status = StreamAlsaNonBlock::start();
++    if (status != ::android::OK) {
++        StreamAlsaNonBlock::shutdown();
++        mBoardRoute.stop();  // Logs errors with the path name.
++    }
++    return status;
++#else
++    return StreamAlsaNonBlock::start();
++#endif
+@@ -101,0 +124,6 @@ StreamPrimary::StreamPrimary(StreamContext* context, const Metadata& metadata)
++#ifdef TB371FC_PRIMARY_ROUTES
++    // The DSP can accept PCM before its first valid presentation timestamp.
++    // Report an unknown position for that reply. A position query must not
++    // latch the nonblocking driver's I/O failure state and discard future PCM.
++    return StreamAlsaBase::refinePosition(position);
++#else
+@@ -102,0 +131 @@ StreamPrimary::StreamPrimary(StreamContext* context, const Metadata& metadata)
++#endif
+@@ -106,0 +136,3 @@ void StreamPrimary::shutdown() {
++#ifdef TB371FC_PRIMARY_ROUTES
++    mBoardRoute.stop();  // Logs errors with the path name.
++#endif

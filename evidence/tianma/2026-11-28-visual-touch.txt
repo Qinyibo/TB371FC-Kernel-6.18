@@ -1,0 +1,48 @@
+TB371FC device01 / spinel / A slot. 2026-11-28 (+08:00).
+Candidate SHA-256 c794db0e234a5f87872cc8cb5c96f45bf9060f682a3fd59168b4f4cbb38b8fdf
+Observed color bars on the physical panel. The screen was a static test pattern during touch sampling.
+
+[visual-touch]
+Sending 'recovery_a' (85132 KB)                    OKAY [  2.206s]
+Writing 'recovery_a'                               OKAY [  0.216s]
+Baseline PASS, 8 cores, 6 LUNs, watchdog and boot_a head 8a63217d92ba20cc94649e8ab1ef4d13e2f44185a7f8fdbc977e4e3aad53f7db
+Live RAM map matches Tianma R5 (7702966272 bytes)
+Novatek input ready: event0 bus=SPI dev=13:64
+Captured 96 evdev events with 3 contacts and X/Y coordinates
+BSS=28 band_2g=19 band_5g_or_higher=9
+WLAN scan exit=0
+GL_RENDERER=FD650
+PASS Adreno 650 GLES red/green pixel readback
+WLAN trial returned to Fastboot: {'product': 'spinel', 'serialno': 'device01', 'current-slot': 'a', 'is-userspace': 'no', 'unlocked': 'yes', 'recovery_a_size': 104857600}
+mode: "2944x1840": 120 858540 2944 3346 3370 3490 1840 1866 1868 2050 0x48 0x0
+MSM fb0 pattern sha256=66e37912d7fb0fdbb90acf5d372376920919b43375b8ed5409e0cc35ec9ccec3 readback sha256=66e37912d7fb0fdbb90acf5d372376920919b43375b8ed5409e0cc35ec9ccec3
+Wrote and read back 2944x1840 XRGB8888 color bars on MSM fb0
+Physical tap/swipe capture: 96 ARM64 input events, tracking IDs 0,1,2 and two release events. Raw X=9189..9989, Y=1469..26970.
+KTZ8866 5-0011 before=128 requested=511 actual=511 bl_power=0
+KTZ8866 secondary 11-0011 register readback:
+04: 07
+05: 3f
+KTZ8866 primary 5-0011 register readback:
+04: 07
+05: 3f
+KTZ8866 5-0011 before=511 requested=1535 actual=1535 bl_power=0
+KTZ8866 secondary 11-0011 register readback:
+04: 07
+05: bf
+KTZ8866 primary 5-0011 register readback:
+04: 07
+05: bf
+KTZ8866 5-0011 before=1535 requested=128 actual=128 bl_power=0
+KTZ8866 secondary 11-0011 register readback:
+04: 00
+05: 10
+KTZ8866 primary 5-0011 register readback:
+04: 00
+05: 10
+
+[fixed-brightness reboot, no flash]
+Observer: landscape with camera on top, small dark spot in the top-left corner, otherwise complete bars across both halves. No brightness fluctuation in the fixed-level window.
+At approximately 0 seconds, actual_brightness=511.
+At approximately 25 seconds, actual_brightness=511.
+At approximately 50 seconds, actual_brightness=511.
+Restored the original brightness, then confirmed device01 A-slot bootloader Fastboot.

@@ -1,0 +1,89 @@
+diff --git a/audio/aidl/default/Module.cpp b/audio/aidl/default/Module.cpp
+index f60bb631713098b5fb7f3ae73ca18ac25f74deb0..73b568c233a22cc44fc9f39995afd58b009133c7 100644
+--- a/audio/aidl/default/Module.cpp
++++ b/audio/aidl/default/Module.cpp
+@@ -28,0 +29,3 @@
++#ifdef TB371FC_PRIMARY_ROUTES
++#include "primary/SpeakerLayout.h"
++#endif
+@@ -1589,0 +1593,13 @@ ndk::ScopedAStatus Module::updateScreenRotation(ScreenRotation in_rotation) {
++#ifdef TB371FC_PRIMARY_ROUTES
++    if (mType == Type::DEFAULT) {
++        const auto index = static_cast<size_t>(in_rotation);
++        if (index >= std::size(tb371fc::kLayouts)) {
++            return ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_ARGUMENT);
++        }
++        const auto& layout = tb371fc::kLayouts[index];
++        tb371fc::speakerLayout.store(&layout, std::memory_order_relaxed);
++        LOG(INFO) << "TB371FC speaker rotation " << toString(in_rotation) << " slots "
++                  << "LR"[layout.source[0]] << "LR"[layout.source[1]]
++                  << "LR"[layout.source[2]] << "LR"[layout.source[3]];
++    }
++#endif
+diff --git a/audio/aidl/default/alsa/StreamAlsaNonBlock.cpp b/audio/aidl/default/alsa/StreamAlsaNonBlock.cpp
+index 6190bf6d7b93f4cf3979943a3eca3044acf76806..6297cf7468f314432d1fc1380439c3afa6cfc2f2 100644
+--- a/audio/aidl/default/alsa/StreamAlsaNonBlock.cpp
++++ b/audio/aidl/default/alsa/StreamAlsaNonBlock.cpp
+@@ -27,0 +28,3 @@
++#ifdef TB371FC_PRIMARY_ROUTES
++#include "../primary/SpeakerLayout.h"
++#endif
+@@ -207,0 +211 @@ int64_t StreamAlsaNonBlock::getPipelineLatencyFrames() const {
++#ifdef TB371FC_PRIMARY_ROUTES
+@@ -209 +212,0 @@ int64_t StreamAlsaNonBlock::getPipelineLatencyFrames() const {
+-            // The four TFA9894 playback slots receive left, right, left, right.
+@@ -211,6 +214,2 @@ int64_t StreamAlsaNonBlock::getPipelineLatencyFrames() const {
+-            for (size_t frame = 0; frame < framesRemaining; ++frame) {
+-                auto* tdmFrame = mTdmBuffer.data() + frame * 4;
+-                const auto* stereoFrame = bufferPtr + frame * 2 * sizeof(int16_t);
+-                memcpy(tdmFrame, stereoFrame, 2 * sizeof(int16_t));
+-                memcpy(tdmFrame + 2, stereoFrame, 2 * sizeof(int16_t));
+-            }
++            const auto* layout = tb371fc::speakerLayout.load(std::memory_order_relaxed);
++            layout->expand(bufferPtr, mTdmBuffer.data(), framesRemaining);
+@@ -217,0 +217 @@ int64_t StreamAlsaNonBlock::getPipelineLatencyFrames() const {
++#endif
+diff --git a/audio/aidl/default/primary/SpeakerLayout.h b/audio/aidl/default/primary/SpeakerLayout.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..a42127589cdc71ad045f8f405c0e4ab3f075e0f8
+--- /dev/null
++++ b/audio/aidl/default/primary/SpeakerLayout.h
+@@ -0,0 +1,38 @@
++// SPDX-License-Identifier: Apache-2.0
++#pragma once
++
++#include <atomic>
++#include <cstddef>
++#include <cstdint>
++#include <cstring>
++
++namespace tb371fc {
++
++// At DEG_90 (camera above the screen), TDM slots are TL, TR, BL, BR.
++// Each row gives the stereo source index for the four physical slots.
++struct SpeakerLayout {
++    uint8_t source[4];
++
++    void expand(const char* input, int16_t* output, size_t frames) const {
++        for (size_t i = 0; i < frames; ++i) {
++            int16_t stereo[2];
++            std::memcpy(stereo, input + i * sizeof(stereo), sizeof(stereo));
++            for (size_t slot = 0; slot < 4; ++slot) {
++                output[i * 4 + slot] = stereo[source[slot]];
++            }
++        }
++    }
++};
++
++inline constexpr SpeakerLayout kLayouts[] = {
++        {{1, 1, 0, 0}},  // DEG_0
++        {{0, 1, 0, 1}},  // DEG_90
++        {{0, 0, 1, 1}},  // DEG_180
++        {{1, 0, 1, 0}},  // DEG_270
++};
++
++// Binder publishes a single immutable row. The PCM worker snapshots it once per chunk.
++inline std::atomic<const SpeakerLayout*> speakerLayout{&kLayouts[0]};
++static_assert(decltype(speakerLayout)::is_always_lock_free);
++
++}  // namespace tb371fc

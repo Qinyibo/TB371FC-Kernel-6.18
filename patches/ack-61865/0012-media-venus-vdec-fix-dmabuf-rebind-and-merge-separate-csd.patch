@@ -1,0 +1,254 @@
+--- a/drivers/media/platform/qcom/venus/vdec.c
++++ b/drivers/media/platform/qcom/venus/vdec.c
+@@ -9,6 +9,8 @@
+ #include <linux/platform_device.h>
+ #include <linux/pm_runtime.h>
+ #include <linux/slab.h>
++#include <linux/dma-buf.h>
++#include <linux/iosys-map.h>
+ #include <media/v4l2-ioctl.h>
+ #include <media/v4l2-event.h>
+ #include <media/v4l2-ctrls.h>
+@@ -1278,6 +1280,8 @@
+ 	return ret;
+ }
+ 
++static void vdec_csd_clear(struct venus_inst *inst, bool free_slot);
++
+ static void vdec_stop_streaming(struct vb2_queue *q)
+ {
+ 	struct venus_inst *inst = vb2_get_drv_priv(q);
+@@ -1299,8 +1303,10 @@
+ 	if (ret)
+ 		goto unlock;
+ 
+-	if (q->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE)
++	if (q->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
+ 		inst->streamon_out = 0;
++		vdec_csd_clear(inst, false);
++	}
+ 	else
+ 		inst->streamon_cap = 0;
+ 
+@@ -1366,10 +1372,194 @@
+ 	mutex_unlock(&inst->lock);
+ 
+ 	inst->buf_count--;
+-	if (!inst->buf_count)
++	if (!inst->buf_count && !inst->streamon_out && !inst->streamon_cap)
+ 		vdec_session_release(inst);
+ }
+ 
++
++#define VENUS_MAX_CSD_SIZE 8192
++#define VENUS_MAX_CSD_SLOTS 16
++
++struct vdec_csd_slot {
++	struct venus_inst *inst;
++	u8 *buf;
++	size_t len;
++};
++
++static DEFINE_MUTEX(vdec_csd_lock);
++static struct vdec_csd_slot vdec_csd_slots[VENUS_MAX_CSD_SLOTS];
++
++static struct vdec_csd_slot *vdec_csd_get(struct venus_inst *inst, bool create)
++{
++	struct vdec_csd_slot *empty = NULL;
++	int i;
++
++	for (i = 0; i < VENUS_MAX_CSD_SLOTS; i++) {
++		if (vdec_csd_slots[i].inst == inst)
++			return &vdec_csd_slots[i];
++		if (!vdec_csd_slots[i].inst && !empty)
++			empty = &vdec_csd_slots[i];
++	}
++	if (create && empty) {
++		empty->inst = inst;
++		empty->buf = kmalloc(VENUS_MAX_CSD_SIZE, GFP_KERNEL);
++		empty->len = 0;
++		if (!empty->buf) {
++			empty->inst = NULL;
++			return NULL;
++		}
++		return empty;
++	}
++	return NULL;
++}
++
++static void vdec_csd_clear(struct venus_inst *inst, bool free_slot)
++{
++	int i;
++
++	mutex_lock(&vdec_csd_lock);
++	for (i = 0; i < VENUS_MAX_CSD_SLOTS; i++) {
++		if (vdec_csd_slots[i].inst == inst) {
++			vdec_csd_slots[i].len = 0;
++			if (free_slot) {
++				kfree(vdec_csd_slots[i].buf);
++				vdec_csd_slots[i].buf = NULL;
++				vdec_csd_slots[i].inst = NULL;
++			}
++			break;
++		}
++	}
++	mutex_unlock(&vdec_csd_lock);
++}
++
++static bool venus_annexb_has_vcl(const u8 *data, size_t len, u32 pixfmt)
++{
++	size_t i = 0;
++
++	while (i + 3 < len) {
++		size_t sc = 0;
++		u8 nal_hdr;
++
++		if (data[i] == 0x00 && data[i + 1] == 0x00) {
++			if (data[i + 2] == 0x01) {
++				sc = 3;
++			} else if (i + 4 < len && data[i + 2] == 0x00 && data[i + 3] == 0x01) {
++				sc = 4;
++			}
++		}
++		if (!sc) {
++			i++;
++			continue;
++		}
++		i += sc;
++		if (i >= len)
++			break;
++		nal_hdr = data[i];
++		if (pixfmt == V4L2_PIX_FMT_H264) {
++			u8 nal_type = nal_hdr & 0x1f;
++			if (nal_type >= 1 && nal_type <= 5)
++				return true;
++		} else if (pixfmt == V4L2_PIX_FMT_HEVC) {
++			u8 nal_type = (nal_hdr >> 1) & 0x3f;
++			if (nal_type <= 31)
++				return true;
++		}
++		i++;
++	}
++	return false;
++}
++
++static bool vdec_handle_separate_csd(struct venus_inst *inst, struct vb2_buffer *vb)
++{
++	u32 pixfmt = inst->fmt_out ? inst->fmt_out->pixfmt : 0;
++	struct dma_buf *dbuf = NULL;
++	struct iosys_map map;
++	u8 *base = NULL, *ptr;
++	size_t offset, total_used, payload, plane_len;
++	bool mapped_dmabuf = false;
++	bool consumed = false;
++	bool has_vcl;
++	struct vdec_csd_slot *slot;
++
++	if (!V4L2_TYPE_IS_OUTPUT(vb->vb2_queue->type))
++		return false;
++	if (pixfmt != V4L2_PIX_FMT_H264 && pixfmt != V4L2_PIX_FMT_HEVC)
++		return false;
++
++	mutex_lock(&vdec_csd_lock);
++	slot = vdec_csd_get(inst, false);
++	if (inst->codec_state != VENUS_DEC_STATE_INIT && (!slot || slot->len == 0)) {
++		mutex_unlock(&vdec_csd_lock);
++		return false;
++	}
++	mutex_unlock(&vdec_csd_lock);
++
++	offset = vb->planes[0].data_offset;
++	total_used = vb2_get_plane_payload(vb, 0);
++	plane_len = vb->planes[0].length;
++	if (total_used <= offset)
++		return false;
++	payload = total_used - offset;
++
++	if (vb->vb2_queue->memory == VB2_MEMORY_DMABUF) {
++		dbuf = vb->planes[0].dbuf;
++		if (!dbuf)
++			return false;
++		if (dma_buf_begin_cpu_access(dbuf, DMA_BIDIRECTIONAL))
++			return false;
++		if (dma_buf_vmap_unlocked(dbuf, &map)) {
++			dma_buf_end_cpu_access(dbuf, DMA_BIDIRECTIONAL);
++			return false;
++		}
++		if (map.is_iomem || !map.vaddr) {
++			dma_buf_vunmap_unlocked(dbuf, &map);
++			dma_buf_end_cpu_access(dbuf, DMA_BIDIRECTIONAL);
++			return false;
++		}
++		base = map.vaddr;
++		mapped_dmabuf = true;
++	} else {
++		base = vb2_plane_vaddr(vb, 0);
++		if (!base)
++			return false;
++	}
++
++	ptr = base + offset;
++	has_vcl = venus_annexb_has_vcl(ptr, payload, pixfmt);
++
++	mutex_lock(&vdec_csd_lock);
++	if (!has_vcl) {
++		slot = vdec_csd_get(inst, true);
++		if (slot && slot->len + payload <= VENUS_MAX_CSD_SIZE) {
++			memcpy(slot->buf + slot->len, ptr, payload);
++			slot->len += payload;
++			consumed = true;
++		}
++	} else {
++		slot = vdec_csd_get(inst, false);
++		if (slot && slot->len > 0) {
++			if (offset + slot->len + payload <= plane_len) {
++				memmove(ptr + slot->len, ptr, payload);
++				memcpy(ptr, slot->buf, slot->len);
++				vb2_set_plane_payload(vb, 0, offset + slot->len + payload);
++			}
++			slot->len = 0;
++		}
++	}
++	mutex_unlock(&vdec_csd_lock);
++
++	if (mapped_dmabuf) {
++		dma_buf_vunmap_unlocked(dbuf, &map);
++		dma_buf_end_cpu_access(dbuf, DMA_BIDIRECTIONAL);
++	}
++
++	if (consumed) {
++		vb2_buffer_done(vb, VB2_BUF_STATE_DONE);
++		return true;
++	}
++	return false;
++}
++
+ static void vdec_vb2_buf_queue(struct vb2_buffer *vb)
+ {
+ 	struct venus_inst *inst = vb2_get_drv_priv(vb->vb2_queue);
+@@ -1393,6 +1583,11 @@
+ 		return;
+ 	}
+ 
++	if (vdec_handle_separate_csd(inst, vb)) {
++		mutex_unlock(&inst->lock);
++		return;
++	}
++
+ 	venus_helper_vb2_buf_queue(vb);
+ 	mutex_unlock(&inst->lock);
+ }
+@@ -1761,6 +1956,7 @@
+ 	vdec_pm_get(inst);
+ 	cancel_work_sync(&inst->delayed_process_work);
+ 	venus_close_common(inst, file);
++	vdec_csd_clear(inst, true);
+ 	ida_destroy(&inst->dpb_ids);
+ 	vdec_pm_put(inst, false);
+ 
+@@ -1890,4 +2086,5 @@
+ 
+ MODULE_ALIAS("platform:qcom-venus-decoder");
+ MODULE_DESCRIPTION("Qualcomm Venus video decoder driver");
++MODULE_IMPORT_NS("DMA_BUF");
+ MODULE_LICENSE("GPL v2");

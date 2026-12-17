@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.tb371fc.diag.screencycle">
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <application android:label="TB371FC screen cycle probe" />
+    <instrumentation android:name=".WakeLockInstrumentation"
+        android:targetPackage="com.tb371fc.diag.screencycle" />
+</manifest>

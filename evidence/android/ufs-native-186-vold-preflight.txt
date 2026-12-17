@@ -1,0 +1,46 @@
+TB371FC 186 normal-boot /data handoff preflight, 2026-12-03 Asia/Shanghai
+Host build and raw logs: D:/capture/test-186-ufs-recovery-audit.
+Base source: test-182 system.img and vendor.img verified by original SHA-256.
+Boot reused without a copy: D:/capture/test-185-ack-ufs-data-preflight/native-boot/boot.img
+SHA-256 f219047f141406d9e7742b558aab0bdc7e7c6901d1aefa0efb4a561442fbabec
+
+Old GSI second-stage explicit mount: /system/etc/init/init.tb371fc-native.rc
+  mount_all /fstab.tb371fc --late
+Old root fstab: /dev/block/loop2 /data ext4 noatime,nosuid,nodev latemount,wait
+New second-stage explicit mount: mount_all /vendor/etc/fstab.tb371fc --late
+New fstab.tb371fc is the same inode as vendor/etc/fstab.qcom.
+The old root fstab no longer exists in the rebuilt system image.
+Only /data carries latemount. Keydirectory is /metadata/vold/tb371fc/metadata_encryption.
+The real base GSI plat_file_contexts line 693 covers /metadata/vold(/.*)? as vold_metadata_file.
+The vold source reads metadata_key_dir from the selected fstab entry.
+The old ColorOS key directory was never read or modified by this host build.
+
+Readback, actual rebuilt EROFS:
+  system 8722 entries, 7810 unchanged regular files match by SHA-256.
+  vendor 2792 entries, 2605 unchanged regular files match by SHA-256.
+  File modes, IDs, xattrs and symlink targets match on retained entries.
+  The changed init RC and canonical fstab match the overlays.
+
+Device-matching v1.9.2 vbmeta audit:
+  root flags=3 (verification disabled and hashtree disabled).
+  vbmeta_system rollback index location=2 in the root chain, child index=1730764800.
+  Device still in A-slot bootloader Fastboot; no device writes.
+Passive Windows PnP baseline: 12/12 samples present in 8 seconds in bootloader mode.
+This does not qualify TWRP fastbootd. First direct ACK diagnostic still awaits power.
+
+Native system, vendor and reused 185 boot passed the offline development AVB chain.
+The new vbmeta_system uses the measured rollback index location 2 and value 1730764800.
+New file sizes are 1735544832 B system.img and 541409280 B vendor.img.
+688c8152d360d0895142d538e83107a4445abfefacc57ef1df8eff0ecddfa4c9  system.img
+f0aa7f96c915b6d01731d05f4722cba157a06dbbb1970550b9fb24b7b1886c76  vendor.img
+518f654a3ae511dc82b4d38a8388d157196a0b23bd5e03670c3c43916f8aab7a  ufs-vold-check.img
+15f8da4536a7cb334e0d31a823d6b76fe8fe7710742b51182aa6dab5ee677a7b  vbmeta_system.img
+585e7652ca5fb9013d8ca3863e503971444bb2d86540a9306ff2b504079cbb1d  native-fstab.qcom
+6a10c75913ec1b6df9e7c1df495a92632ba9dbf07629707648a930af15709ff3  init.tb371fc-native.rc
+
+vbmeta: Successfully verified SHA256_RSA4096 vbmeta struct in ufs-vold-check.img
+vbmeta_system: Successfully verified chain partition descriptor matches expected data
+vbmeta: Successfully verified SHA256_RSA4096 vbmeta struct in vbmeta_system.img
+system: Successfully verified sha256 hashtree of system.img for image of 1721978880 bytes
+boot: Successfully verified sha256 hash of boot.img for image of 51593216 bytes
+vendor: Successfully verified sha256 hashtree of vendor.img for image of 537169920 bytes

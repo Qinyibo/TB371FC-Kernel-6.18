@@ -1,0 +1,31 @@
+diff --git a/audio/aidl/default/primary/PrimaryRoute.cpp b/audio/aidl/default/primary/PrimaryRoute.cpp
+index 5207d32039cc2b61f6e80325e338d16914403573..620ffe073896cc9e7165ce573bcd67074cf20309 100644
+--- a/audio/aidl/default/primary/PrimaryRoute.cpp
++++ b/audio/aidl/default/primary/PrimaryRoute.cpp
+@@ -17 +16,0 @@ namespace {
+-constexpr int kCard = 0;
+@@ -38 +37 @@ int PrimaryRoute::start(int card, int device) {
+-    if (card != kCard || device != (input_ ? 2 : 0)) {
++    if (card != kCard || device != (input_ ? kCapturePcm : 0)) {
+diff --git a/audio/aidl/default/primary/PrimaryRoute.h b/audio/aidl/default/primary/PrimaryRoute.h
+index a0eaf67ddd33d9cfabebe16b6e5313787e987d95..74722213e4f0ba02c5b859a6c7bcec929efda450 100644
+--- a/audio/aidl/default/primary/PrimaryRoute.h
++++ b/audio/aidl/default/primary/PrimaryRoute.h
+@@ -8,0 +9,3 @@ class PrimaryRoute {
++    static constexpr int kCard = 0;
++    static constexpr int kCapturePcm = 2;
++
+diff --git a/audio/aidl/default/primary/StreamPrimary.cpp b/audio/aidl/default/primary/StreamPrimary.cpp
+index 972a8477069c47bb051fddf51318218e15c220fc..3102459a118ab1ab83f71a3637eb8f3c534572f9 100644
+--- a/audio/aidl/default/primary/StreamPrimary.cpp
++++ b/audio/aidl/default/primary/StreamPrimary.cpp
+@@ -182,0 +183,9 @@ StreamPrimary::AlsaDeviceId StreamPrimary::getCardAndDeviceId(
++#ifdef TB371FC_PRIMARY_ROUTES
++    // XsdcConversion publishes the built-in microphone as "bottom", even
++    // when the policy specifies an ALSA address. MultiMedia2 is capture-only.
++    if (devices[0].type.type == AudioDeviceType::IN_MICROPHONE &&
++        devices[0].type.connection.empty() && deviceAddress == "bottom") {
++        using tb371fc::audio::PrimaryRoute;
++        return {PrimaryRoute::kCard, PrimaryRoute::kCapturePcm};
++    }
++#endif

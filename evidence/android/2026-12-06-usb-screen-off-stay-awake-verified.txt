@@ -1,0 +1,49 @@
+# TB371FC ACK 6.18.65 息屏 USB 丢失修复实机验收证据（脱敏）
+
+- 验证状态：DEVICE_VERIFIED
+- 测试时间：2026-12-06 14:46–14:47 CST
+- 设备标识：device-01（Lenovo TB371FC / SM8250, product: spinel, current-slot: a, unlocked: yes）
+- 基线分支：collab/ack618-usb-bugfix
+- 内核版本：Linux localhost 6.18.65-tb371fc-android16-firststage+ #10 SMP PREEMPT Sun Dec  6 14:41:41 CST 2026 aarch64
+- 刷写镜像与哈希（仅刷写已授权分区 boot_a，未触碰 recovery_a、dtbo_a、super）：
+  - boot_a.img SHA-256: e035606a1278ddbfcf03714a941cea0fd3d983c6a6a7d95dbba0945a123402dc
+  - dtbo_a.img SHA-256: 45fc5e3255adb44d9c3979bb6af9b87508da1508a9230585c38c976be45274c8
+  - super.img SHA-256: defc973f6384e7d912f58734a08c40dbf597e371b81d7062254c183fab08c8a5
+- 对应内核补丁：patches/ack-61865/0013-usb-dwc3-keep-awake-while-gadget-connected.patch
+
+## 1. 修复前复现对比（#9 内核，14:34–14:38 CST）
+
+- 息屏后 t=2s 主机侧 adb 立即断开（error: no devices/emulators found）。
+- 板端记录显示息屏后立即进入 s2idle（suspend_stats/success: 0 -> 1 -> 4），首次进入时：
+  [  893.145831] PM: suspend entry (s2idle)
+  [  893.226497] dwc3-qcom-legacy a6f8800.usb: port-1 HS-PHY not in L2
+- udc 状态由 configured 跌落至 not attached，需重新插拔 USB 线才恢复。
+
+## 2. 修复后实机 30 秒息屏验收（#10 内核，14:46 CST）
+
+$ uname -a
+Linux localhost 6.18.65-tb371fc-android16-firststage+ #10 SMP PREEMPT Sun Dec  6 14:41:41 CST 2026 aarch64 Toybox
+
+（执行 svc power stayon false; settings put system screen_off_timeout 60000; input keyevent KEYCODE_SLEEP 后连续 30 秒每 3 秒实测交互）
+
+t=3s: udc=configured speed=high-speed susp=0 fail=0 wake=mWakefulness=Dozing
+t=6s: udc=configured speed=high-speed susp=0 fail=0 wake=mWakefulness=Dozing
+t=9s: udc=configured speed=high-speed susp=0 fail=0 wake=mWakefulness=Dozing
+t=12s: udc=configured speed=high-speed susp=0 fail=0 wake=mWakefulness=Dozing
+t=15s: udc=configured speed=high-speed susp=0 fail=0 wake=mWakefulness=Dozing
+t=18s: udc=configured speed=high-speed susp=0 fail=0 wake=mWakefulness=Dozing
+t=21s: udc=configured speed=high-speed susp=0 fail=0 wake=mWakefulness=Dozing
+t=24s: udc=configured speed=high-speed susp=0 fail=0 wake=mWakefulness=Dozing
+t=27s: udc=configured speed=high-speed susp=0 fail=0 wake=mWakefulness=Dozing
+t=30s: udc=configured speed=high-speed susp=0 fail=0 wake=mWakefulness=Dozing
+
+## 3. 唤醒与无回归检查
+
+$ input keyevent KEYCODE_WAKEUP && dumpsys power | grep mWakefulness= | head -n 1
+  mWakefulness=Awake
+
+$ dmesg | grep -iE 'PM: suspend|HS-PHY not in L2|dwc3.*not queued'
+(no output)
+
+$ service check android.hardware.media.c2.IComponentStore/v4l2
+Service android.hardware.media.c2.IComponentStore/v4l2: found

@@ -1,0 +1,19 @@
+﻿
+01:22:13 dest=T:\TB371FC-LOS23 transport=<HOST-HOME>\Documents\Codex\2026-11-28\new-chat-4\outputs\tb371fc-linux618-android16\local-test-082-diag-vendor
+01:22:13 saving current vendor -> vendor-graphics-v2-081r2.raw
+01:23:19 rollback copy sha=3c51c02dfe12adeef339173f2b76138c5fd0a76966b5dbb09908fd60b8ad1bc5
+01:23:19 decompressing <HOST-HOME>\Documents\Codex\2026-11-28\new-chat-4\outputs\tb371fc-linux618-android16\local-test-082-diag-vendor\vendor.gz (385,564,830 B)
+01:24:02 decompressed bytes=537,067,520
+01:24:02 new raw sha=de0f47362d69bb4ebf9daae97984a10b491091d20f66754357f1da0694eed110
+01:24:02 want       =de0f47362d69bb4ebf9daae97984a10b491091d20f66754357f1da0694eed110
+01:24:03 REPLACED vendor-graphics-v2.raw
+01:24:03 image-list copied
+01:24:03 CARD vendor-graphics-v2.raw          537,067,520 de0f47362d69bb4ebf9daae97984a10b491091d20f66754357f1da0694eed110
+01:26:37 CARD system.raw                    2,685,145,088 6bcc3cc42f832a844d00f5204535e09346fd314635df784a42f8d7d227ef7567
+01:26:46 CARD data.gz                         158,011,760 0a0628d04a8c8a2eae763f712c47835eafc5941925fb3d4a4fa3cfa50c678d2f
+01:26:46 --- expected from image-list ---
+01:26:46 data 158011760 67bb43eeee88ce85f06e042accc80486666cc74f7973325c6794da5bf4235707
+01:26:46 system 1334271980 6bcc3cc42f832a844d00f5204535e09346fd314635df784a42f8d7d227ef7567
+01:26:46 vendor 385564830 de0f47362d69bb4ebf9daae97984a10b491091d20f66754357f1da0694eed110
+01:26:46 T: free=2.87 GB
+01:26:46 DONE

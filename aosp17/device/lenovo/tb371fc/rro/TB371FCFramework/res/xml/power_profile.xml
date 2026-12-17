@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-License-Identifier: Apache-2.0
+    TB371FC / spinel. Estimates for Android battery attribution, not power limits.
+    QCA6390, display, audio and CPU coefficients: ZUI_16.0.474_241129_PRC
+    FrameworksResTarget.apk (SHA-256 a55988519fcfdec3deba969112c87827608f3c74253521bf805d580604365625).
+    Design capacity: MM8013 charge_full_design (10000000 uAh) on the test unit.
+    CPU entries follow CpuScalingPolicyReader ordering, including boost steps.
+-->
+<device name="Android">
+    <item name="battery.capacity">10000</item>
+    <item name="screen.on.display0">431.83</item>
+    <item name="screen.full.display0">1506.08</item>
+    <item name="cpu.active">7.6</item>
+    <item name="cpu.idle">34.15</item>
+    <item name="cpu.suspend">0</item>
+    <!-- CPUs 0, 1, 2, 3. Each value in mA, keyed by the frequency step. -->
+    <array name="cpu.scaling_step_power.policy0">
+        <value>3.31</value> <!-- 300000 kHz -->
+        <value>7.64</value> <!-- 403200 kHz -->
+        <value>10.24</value> <!-- 518400 kHz -->
+        <value>10.16</value> <!-- 614400 kHz -->
+        <value>16.54</value> <!-- 691200 kHz -->
+        <value>16.47</value> <!-- 787200 kHz -->
+        <value>20.54</value> <!-- 883200 kHz -->
+        <value>29.33</value> <!-- 979200 kHz -->
+        <value>35.85</value> <!-- 1075200 kHz -->
+        <value>33.54</value> <!-- 1171200 kHz -->
+        <value>45.16</value> <!-- 1248000 kHz -->
+        <value>52.46</value> <!-- 1344000 kHz -->
+        <value>54.56</value> <!-- 1420800 kHz -->
+        <value>62.35</value> <!-- 1516800 kHz -->
+        <value>66.56</value> <!-- 1612800 kHz -->
+        <value>75.15</value> <!-- 1708800 kHz -->
+        <value>91.65</value> <!-- 1804800 kHz -->
+    </array>
+    <!-- CPUs 4, 5, 6. Each value in mA, keyed by the frequency step. -->
+    <array name="cpu.scaling_step_power.policy4">
+        <value>19.64</value> <!-- 710400 kHz -->
+        <value>24.54</value> <!-- 825600 kHz -->
+        <value>36.44</value> <!-- 940800 kHz -->
+        <value>48.16</value> <!-- 1056000 kHz -->
+        <value>54.38</value> <!-- 1171200 kHz -->
+        <value>84.19</value> <!-- 1286400 kHz -->
+        <value>75.55</value> <!-- 1382400 kHz -->
+        <value>84.25</value> <!-- 1478400 kHz -->
+        <value>100.65</value> <!-- 1574400 kHz -->
+        <value>106.85</value> <!-- 1670400 kHz -->
+        <value>118.65</value> <!-- 1766400 kHz -->
+        <value>122.65</value> <!-- 1862400 kHz -->
+        <value>126.78</value> <!-- 1958400 kHz -->
+        <value>148.46</value> <!-- 2054400 kHz -->
+        <value>154.75</value> <!-- 2150400 kHz -->
+        <value>175.33</value> <!-- 2246400 kHz -->
+        <value>192.16</value> <!-- 2342400 kHz -->
+        <value>201.86</value> <!-- 2419200 kHz -->
+    </array>
+    <!-- CPUs 7. Each value in mA, keyed by the frequency step. -->
+    <array name="cpu.scaling_step_power.policy7">
+        <value>62</value> <!-- 844800 kHz -->
+        <value>71</value> <!-- 960000 kHz -->
+        <value>81</value> <!-- 1075200 kHz -->
+        <value>92</value> <!-- 1190400 kHz -->
+        <value>101</value> <!-- 1305600 kHz -->
+        <value>118</value> <!-- 1401600 kHz -->
+        <value>134</value> <!-- 1516800 kHz -->
+        <value>146</value> <!-- 1632000 kHz -->
+        <value>164</value> <!-- 1747200 kHz -->
+        <value>180</value> <!-- 1862400 kHz -->
+        <value>194</value> <!-- 1977600 kHz -->
+        <value>206</value> <!-- 2073600 kHz -->
+        <value>218</value> <!-- 2169600 kHz -->
+        <value>243</value> <!-- 2265600 kHz -->
+        <value>257</value> <!-- 2361600 kHz -->
+        <value>287</value> <!-- 2457600 kHz -->
+        <value>314</value> <!-- 2553600 kHz -->
+        <value>362</value> <!-- 2649600 kHz -->
+        <value>404</value> <!-- 2745600 kHz -->
+        <value>450</value> <!-- 2841600 kHz -->
+    </array>
+    <item name="wifi.on">0.69</item>
+    <item name="wifi.active">230.49</item>
+    <item name="wifi.scan">90.28</item>
+    <item name="wifi.controller.idle">1</item>
+    <item name="wifi.controller.rx">152</item>
+    <item name="wifi.controller.tx">190</item>
+    <item name="wifi.controller.voltage">3700</item>
+    <item name="bluetooth.on">0.58</item>
+    <item name="bluetooth.active">46.18</item>
+    <item name="bluetooth.controller.voltage">3700</item>
+    <item name="audio">20.41</item>
+    <item name="video">57.53</item>
+    <item name="camera.avg">346.15</item>
+    <item name="camera.flashlight">300.95</item>
+    <item name="bluetooth.controller.idle">6</item>
+    <item name="bluetooth.controller.rx">28</item>
+    <item name="bluetooth.controller.tx">36</item>
+    <array name="wifi.batchedscan">
+        <value>0.0001</value>
+        <value>0.001</value>
+        <value>0.01</value>
+        <value>0.1</value>
+        <value>1</value>
+    </array>
+    <array name="memory.bandwidths">
+        <value>17</value>
+    </array>
+</device>

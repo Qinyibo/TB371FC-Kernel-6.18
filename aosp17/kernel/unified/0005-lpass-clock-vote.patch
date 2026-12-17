@@ -1,0 +1,44 @@
+--- a/sound/soc/qcom/qdsp6/q6afe.c
++++ b/sound/soc/qcom/qdsp6/q6afe.c
+@@ -977 +977,3 @@
++		if (data->payload_size < sizeof(*res))
++			return -EINVAL;
+-		res = data->payload;
++		res = data->payload;
+@@ -983 +985,10 @@
++		case AFE_CMD_REMOTE_LPASS_CORE_HW_VOTE_REQUEST:
++			/* A rejected vote returns a basic error, not a handle.
++			 * An ACK without a handle cannot complete a successful vote.
++			 */
++			if (res->status) {
++				afe->result = *res;
++				wake_up(&afe->wait);
++			}
++			break;
+-		case AFE_PORT_CMD_SET_PARAM_V2:
++		case AFE_PORT_CMD_SET_PARAM_V2:
+@@ -1059 +1070,5 @@
+-	ret = wait_event_timeout(*wait, (result->opcode == rsp_opcode),
++	ret = wait_event_timeout(*wait,
++				 result->opcode == rsp_opcode ||
++				 (pkt->hdr.opcode == AFE_CMD_REMOTE_LPASS_CORE_HW_VOTE_REQUEST &&
++				  result->opcode == pkt->hdr.opcode &&
++				  result->status),
+@@ -1063 +1078,9 @@
++	} else if (pkt->hdr.opcode == AFE_CMD_REMOTE_LPASS_CORE_HW_VOTE_REQUEST &&
++		   pkt->hdr.token == Q6AFE_LPASS_CORE_HW_MACRO_BLOCK &&
++		   result->status == 0x16) {
++		/* TB371FC firmware rejects the first macro vote during ADSP
++		 * startup with 0x16. The same clock accepts it after startup.
++		 * Preserve the failure for runtime consumers.
++		 */
++		ret = -EAGAIN;
+-	} else if (result->status > 0) {
++	} else if (result->status > 0) {
+--- a/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
++++ b/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
+@@ -502 +502,3 @@
+-	ret = clk_bulk_prepare_enable(MAX_LPI_NUM_CLKS, pctrl->clks);
++	ret = clk_bulk_prepare_enable(MAX_LPI_NUM_CLKS, pctrl->clks);
++	if (ret == -EAGAIN)
++		return dev_err_probe(dev, -EPROBE_DEFER, "LPASS clocks not ready\n");

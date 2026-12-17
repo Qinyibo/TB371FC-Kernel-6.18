@@ -1,0 +1,18 @@
+# TB371FC test-081 · 启动配置固化
+#
+# Runs at post-fs-data: this trigger fires BEFORE "zygote-start" in
+# /system/etc/init/hw/init.rc's late-init chain, and `exec` blocks the init
+# command queue until the script returns, so Zygote cannot start early.
+#
+# post-fs-data also guarantees: /data mounted, property service live.
+# SurfaceFlinger (class core) only starts later in "on boot", so the graphics
+# properties baked into this same vendor image (ro.hardware.egl=mesa,
+# vendor.minigbm.debug=nocompression) are already in effect.
+
+on post-fs-data
+    exec -- /system/bin/sh /vendor/bin/tb371fc-autoconfig.sh apply
+
+# Verification pass only (no writes): runs after on boot has queued its work.
+# A drift here means something reset a property or unmounted an overlay.
+on boot
+    exec -- /system/bin/sh /vendor/bin/tb371fc-autoconfig.sh verify

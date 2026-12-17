@@ -1,0 +1,25 @@
+2026-12-07 CST, device-01, workspace base eee074b.
+Reviewed temporary copies of installed vendor program files on the host only.
+libgf_hal.so SHA-256: 28f75af7a91ee8031cb1166a17b0529ffb521bf68c6351bc17a5c25a7ad2a5d8
+libgf_ca.so SHA-256: 8bfe6cc8c714d6ae01dc7a8340ba8366c23840a95b106814442af1e8f94c0461
+
+Static review: gf_hal_common_enumerate_with_callback initializes an output structure,
+invokes its lower-layer table entry, checks the returned status, then reads the
+enumeration count out of that structure before any HIDL framework callback.
+The return and count sampling points in unlocked-enumeration-repeat.txt correspond
+to those operations. Live rc=0/count=0 therefore exists before framework marshalling.
+A zero-initialized output does not prove the trusted app wrote an intentional zero.
+The check did not observe trusted-app memory, fingerprints, or biometric IDs.
+
+Existing logcat, filtered to current Goodix HAL process, bounded tail, aggregate only:
+scanned_log_lines=420
+ca_success_lines=19
+ca_error_lines=4
+modified_transport_error_lines=0
+no_match_lines=10
+enumerate_error_lines=0
+CA error lines by status:
+errno=1006 x2
+errno=1064 x2
+These lines are not isolated to a single enum call. Missing error log lines do not
+prove that the corresponding transport path executed or that the response was valid.

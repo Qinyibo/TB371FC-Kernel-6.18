@@ -1,0 +1,43 @@
+[    2.578694] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+[  191.535124] TB371FC_ANDROID_IMAGE_OK system
+[  244.650977] TB371FC_ANDROID_IMAGE_OK vendor
+[  260.628706] TB371FC_ANDROID_IMAGE_OK data
+[  260.633694] TB371FC_NATIVE_CPUFREQ after-transfer policy0 driver=qcom-cpufreq-hw related=0 1 2 3
+[  260.634047] TB371FC_NATIVE_CPUFREQ after-transfer policy4 driver=qcom-cpufreq-hw related=4 5 6
+[  260.634382] TB371FC_NATIVE_CPUFREQ after-transfer policy7 driver=qcom-cpufreq-hw related=7
+[  260.728248] init: Compiling SELinux policy
+[  261.541499] init: Loading SELinux policy
+[  261.650531] init: init second stage started!
+[  261.742260] init: Permissive SELinux boot, forcing sys.init.perf_lsm_hooks to 1.
+[  262.006032] apexd-bootstrap: Successfully mounted package /vendor/apex/com.android.hardware.gatekeeper.nonsecure.apex on /apex/com.android.hardware.gatekeeper@1 duration=58
+[  262.841606] watchdogd: watchdogd started (interval 10, margin 20)!
+[  267.950853] init: Service 'vendor.keymint-default' (pid 394) exited with status 1
+TB371FC_ANDROID_CONSOLE_BEGIN
+uid=2000(shell) gid=2000(shell) groups=2000(shell),1007(log),3009(readproc) context=u:r:shell:s0
+6.18.64-tb371fc-android16-firststage
+Permissive
+CPUS
+0-7
+WATCHDOG
+active
+30
+ro.build.version.sdk=36
+sys.boot_completed=
+apexd.status=
+init.svc.apexd=
+init.svc.vendor.keymint-default=restarting
+init.svc.vendor.gatekeeper_nonsecure=running
+init.svc.keystore2=running
+init.svc.vold=running
+init.svc.zygote=
+init.svc.adbd=
+init.svc.watchdogd-gsi=running
+init.svc.watchdogd=
+init.svc.surfaceflinger=
+Service android.hardware.security.keymint.IKeyMintDevice/default: not found
+Service android.hardware.security.secureclock.ISecureClock/default: not found
+Service android.hardware.security.sharedsecret.ISharedSecret/default: not found
+Service android.hardware.security.sharedsecret.ISharedSecret/gatekeeper: found
+Service android.hardware.gatekeeper.IGatekeeper/default: found
+Service android.security.maintenance: not found
+TB371FC_ANDROID_CONSOLE_END

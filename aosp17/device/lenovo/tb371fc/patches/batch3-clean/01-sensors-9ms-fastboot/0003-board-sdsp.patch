@@ -1,0 +1,27 @@
+--- a/etc/init/init.tb371fc.adsp.rc
++++ b/etc/init/init.tb371fc.adsp.rc
+@@ -5,14 +5,10 @@
+     mount ext4 /dev/block/platform/soc@0/1d84000.ufshc/by-name/persist /mnt/vendor/persist ro noatime nosuid nodev
+     mkdir /dev/sns_reg_rw 0775 root system
+     mkdir /dev/sns_reg_rw/registry 0775 root system
+-    exec u:r:su:s0 root root -- /vendor/bin/toybox_vendor cp -a /mnt/vendor/persist/sensors/registry/. /dev/sns_reg_rw/
++    exec -- /vendor/bin/toybox_vendor cp -a /mnt/vendor/persist/sensors/registry/. /dev/sns_reg_rw/
+     start vendor.tb371fc_pd_mapper
+     wait /dev/fastrpc-sdsp 5
+     start vendor.tb371fc_hexagonrpcd_sdsp
+-
+-on post-fs-data
+-    copy /vendor/bin/tb371fc-hall-lid /data/misc/tb371fc-hall-lid
+-    chmod 0755 /data/misc/tb371fc-hall-lid
+ 
+ on boot
+     start vendor.sensors.qti
+@@ -31,7 +27,7 @@
+     group root system
+     disabled
+ 
+-service vendor.tb371fc_hall_lid /data/misc/tb371fc-hall-lid
++service vendor.tb371fc_hall_lid /vendor/bin/tb371fc-hall-lid
+     class main
+     user root
+     group root system input

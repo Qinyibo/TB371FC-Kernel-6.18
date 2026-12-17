@@ -1,0 +1,22 @@
+Linux source fd7cfd39c88596fec816639ad83cbf3e9d316372
+6.18.64-dirty
+  LD      vmlinux.unstripped
+  NM      System.map
+  SORTTAB vmlinux.unstripped
+  OBJCOPY vmlinux
+  GEN     modules.builtin.modinfo
+  GEN     modules.builtin
+  OBJCOPY arch/arm64/boot/Image
+  GZIP    arch/arm64/boot/Image.gz
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Machine:                           AArch64
+ffff80008078400c t tb371fc_backlight_probe
+ffff800080aeee2c T msm_dsi_host_power_on
+ffff800080b05b48 t nt36523_probe
+ffff800081887178 D dsi_phy_7nm_tb371fc_cfgs
+boe DTB matches from the independent build
+tianma DTB matches from the independent build
+Forward and reverse patches checked
+PASS: board bias, mirrored four-sink brightness, second-chip failure, partial GPIO and register cleanup
+State: BUILD_ONLY

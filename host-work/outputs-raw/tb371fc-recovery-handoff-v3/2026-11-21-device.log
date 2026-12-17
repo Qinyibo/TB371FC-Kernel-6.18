@@ -1,0 +1,32 @@
+﻿[01:15:35 +0.4s] precheck OPD2413_16.0.0.210(CN01) _a
+[01:15:46 +11s] current-slot: a | is-userspace: no | partition-size:recovery_a:  0x6400000 | unlocked: yes
+[01:15:48 +13.2s] Sending 'recovery_a' (83436 KB)                    OKAY [  2.089s]
+[01:15:48 +13.6s] Writing 'recovery_a'                               OKAY [  0.414s]
+[01:15:48 +13.6s] Finished. Total time: 2.554s
+[01:15:48 +13.6s] Rebooting into recovery                            OKAY [  0.002s]
+[01:15:48 +13.6s] Finished. Total time: 0.002s
+[01:15:48 +0s] waiting for stage 1
+[01:16:07 +18.3s] stage 1 on COM3
+[01:16:09 +21.3s] S1: kernel: 4.19.325-perf+-recovery-kexec
+[01:16:09 +21.3s] S1: online CPUs: 0-7
+[01:16:09 +21.3s] S1: [    1.704744] TB371FC-R108-STAGE1: CDC ACM bound to a600000.dwc3
+[01:16:09 +21.3s] S1: [    3.287830] TB371FC USB gadget report: 6.18 diagnostic kexec_loaded=1
+[01:16:09 +21.3s] S1: [    3.289792] TB371FC USB gadget report: 6.18 handoff: MSM apps watchdog not started (watchdog_v2.enable=0)
+[01:16:09 +21.3s] S1: [    3.289836] TB371FC USB gadget report: 6.18 handoff armed: disconnecting USB and executing kexec in 12 seconds
+[01:16:09 +21.3s] S1: TB371FC-R108-STAGE1 END
+[01:16:09 +21.3s] watching for disconnect / stage 2 / reboot (150s)
+[01:16:18 +30.1s] stage 1 USB gone
+[01:18:40 +171.8s] OBSERVATION DONE - waiting for Fastboot to roll back (900s)
+[01:20:14 +265.4s] Restoring TWRP recovery_a
+[01:20:16 +268.1s] Sending 'recovery_a' (102400 KB)                   OKAY [  2.608s]
+[01:20:17 +268.4s] Writing 'recovery_a'                               OKAY [  0.300s]
+[01:20:17 +268.4s] Finished. Total time: 2.926s
+[01:20:17 +268.4s] Rebooting                                          OKAY [  0.000s]
+[01:20:17 +268.4s] Finished. Total time: 0.000s
+[01:20:41 +293.1s] command is: 'reboot' and there is no value
+[01:20:41 +293.1s] Done processing script file
+[01:21:08 +319.5s] R5: OPD2413_16.0.0.210(CN01) _a 4.19.325-perf+
+[01:21:08 +320.1s] recovery_a match=True
+[01:21:08 +320.1s] vbmeta_a match=True
+[01:21:08 +320.1s] dtbo_a match=True
+[01:21:08 +320.1s] Matched 3/3

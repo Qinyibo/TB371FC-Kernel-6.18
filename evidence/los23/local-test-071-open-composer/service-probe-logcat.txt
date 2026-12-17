@@ -1,0 +1,4 @@
+01-01 00:01:34.090  1079  1079 I drmhwc  : hwc3-drm starting up
+01-01 00:01:34.090  1079  1079 I drmhwc  : HWC3 service name android.hardware.graphics.composer3.IComposer/default
+01-01 00:01:34.091  1079  1079 E drmhwc  : Failed to register service. Error -3
+01-01 00:01:34.096     0     0 I servicemanager: Caller(pid=1079,uid=0,sid=u:r:su:s0) Could not find android.hardware.graphics.composer3.IComposer/default in the VINTF manifest. No alternative instances declared in VINTF.

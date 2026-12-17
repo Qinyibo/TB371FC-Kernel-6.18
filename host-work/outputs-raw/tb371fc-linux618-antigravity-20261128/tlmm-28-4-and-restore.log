@@ -1,0 +1,90 @@
+GPIO isolation
+[SubProbe 1] expose [22, 33) reserved=[(0, 22), (33, 147)] -> FAIL (Stage-2 reset back to Stage-1, 82.3s)
+[SubProbe 2] expose [33, 45) reserved=[(0, 33), (45, 135)] -> PASS (Stage-2 keepalive OK, 55.8s)
+[SubProbe 3] expose [22, 27) reserved=[(0, 22), (27, 153)] -> PASS (Stage-2 keepalive OK, 57.0s)
+[SubProbe 4] expose [27, 30) reserved=[(0, 27), (30, 150)] -> FAIL (Stage-2 reset back to Stage-1, 82.0s)
+[SubProbe 5] expose [30, 33) reserved=[(0, 30), (33, 147)] -> FAIL (Stage-2 reset back to Stage-1, 82.3s)
+[SubProbe 6] expose [27, 28) reserved=[(0, 27), (28, 152)] -> PASS (Stage-2 keepalive OK, 55.6s)
+[SubProbe 7] expose [28, 29) reserved=[(0, 28), (29, 151)] -> FAIL (Stage-2 reset back to Stage-1, 82.1s)
+[SubProbe 8] expose [29, 30) reserved=[(0, 29), (30, 150)] -> FAIL (Stage-2 reset back to Stage-1, 82.2s)
+[SubProbe 9] expose [30, 31) reserved=[(0, 30), (31, 149)] -> FAIL (Stage-2 reset back to Stage-1, 82.7s)
+[SubProbe 10] expose [31, 33) reserved=[(0, 31), (33, 147)] -> FAIL (Stage-2 reset back to Stage-1, 82.3s)
+AssertionError: Exceeded MAX_PROBES
+FOUND BAD GPIO BLOCKS: [(28, 29), (29, 30), (30, 31), (31, 33)]
+
+Minimum reservation on-device result
+KEEPALIVE: TB371FC OK keepalive
+TB371FC REPLY END
+CPU: 0-7
+TB371FC REPLY END
+BOOT_A_1: TB371FC BLOCK_READ boot_a offset=0 bytes=4096 sha256=8a63217d92ba20cc94649e8ab1ef4d13e2f44185a7f8fdbc977e4e3aad53f7db
+TB371FC REPLY END
+BOOT_A_2: TB371FC BLOCK_READ boot_a offset=0 bytes=4096 sha256=8a63217d92ba20cc94649e8ab1ef4d13e2f44185a7f8fdbc977e4e3aad53f7db
+TB371FC REPLY END
+DMESG: [    1.086834] probe of f100000.pinctrl returned 0 after 1724 usecs
+DMESG: [    1.304223] sd 0:0:0:0: [sda] 30693376 4096-byte logical blocks: (126 GB/117 GiB)
+DMESG: [    1.304290] sd 0:0:0:0: [sda] Write Protect is off
+DMESG: [    1.304295] sd 0:0:0:0: [sda] Mode Sense: 00 32 00 10
+DMESG: [    1.304417] sd 0:0:0:0: [sda] Write cache: enabled, read cache: enabled, supports DPO and FUA
+DMESG: [    1.304477] sd 0:0:0:0: [sda] Preferred minimum I/O size 524288 bytes
+DMESG: [    1.304482] sd 0:0:0:0: [sda] Optimal transfer size 524288 bytes
+DMESG: [    1.306588] sd 0:0:0:1: [sdb] 2048 4096-byte logical blocks: (8.39 MB/8.00 MiB)
+DMESG: [    1.306639] sd 0:0:0:1: [sdb] Write Protect is off
+DMESG: [    1.306643] sd 0:0:0:1: [sdb] Mode Sense: 00 32 00 10
+DMESG: [    1.306731] sd 0:0:0:1: [sdb] Write cache: enabled, read cache: enabled, supports DPO and FUA
+DMESG: [    1.306774] sd 0:0:0:1: [sdb] Preferred minimum I/O size 524288 bytes
+DMESG: [    1.306785] sd 0:0:0:1: [sdb] Optimal transfer size 524288 bytes
+DMESG: [    1.309043] sd 0:0:0:2: [sdc] 2048 4096-byte logical blocks: (8.39 MB/8.00 MiB)
+DMESG: [    1.309106] sd 0:0:0:2: [sdc] Write Protect is off
+DMESG: [    1.309111] sd 0:0:0:2: [sdc] Mode Sense: 00 32 00 10
+DMESG: [    1.309219] sd 0:0:0:2: [sdc] Write cache: enabled, read cache: enabled, supports DPO and FUA
+DMESG: [    1.309272] sd 0:0:0:2: [sdc] Preferred minimum I/O size 524288 bytes
+DMESG: [    1.309277] sd 0:0:0:2: [sdc] Optimal transfer size 524288 bytes
+DMESG: [    1.311610] sd 0:0:0:3: [sdd] 8192 4096-byte logical blocks: (33.6 MB/32.0 MiB)
+DMESG: [    1.312461] sd 0:0:0:3: [sdd] Write Protect is off
+DMESG: [    1.312850] sd 0:0:0:4: [sde] 524288 4096-byte logical blocks: (2.15 GB/2.00 GiB)
+DMESG: [    1.312914] sd 0:0:0:4: [sde] Write Protect is off
+DMESG: [    1.312919] sd 0:0:0:4: [sde] Mode Sense: 00 32 00 10
+DMESG: [    1.313031] sd 0:0:0:4: [sde] Write cache: enabled, read cache: enabled, supports DPO and FUA
+DMESG: [    1.313099] sd 0:0:0:4: [sde] Preferred minimum I/O size 524288 bytes
+DMESG: [    1.313104] sd 0:0:0:4: [sde] Optimal transfer size 524288 bytes
+DMESG: [    1.313502] sd 0:0:0:3: [sdd] Mode Sense: 00 32 00 10
+DMESG: [    1.314224] sd 0:0:0:5: [sdf] 8192 4096-byte logical blocks: (33.6 MB/32.0 MiB)
+DMESG: [    1.314283] sd 0:0:0:5: [sdf] Write Protect is off
+DMESG: [    1.314288] sd 0:0:0:5: [sdf] Mode Sense: 00 32 00 10
+DMESG: [    1.314388] sd 0:0:0:5: [sdf] Write cache: enabled, read cache: enabled, supports DPO and FUA
+DMESG: [    1.314436] sd 0:0:0:5: [sdf] Preferred minimum I/O size 524288 bytes
+DMESG: [    1.314441] sd 0:0:0:5: [sdf] Optimal transfer size 524288 bytes
+DMESG: [    1.314717] sd 0:0:0:3: [sdd] Write cache: enabled, read cache: enabled, supports DPO and FUA
+DMESG: [    1.315780] sd 0:0:0:3: [sdd] Preferred minimum I/O size 524288 bytes
+DMESG: [    1.316840] sd 0:0:0:3: [sdd] Optimal transfer size 524288 bytes
+DMESG: [    1.361215]  sda: sda1 sda2 sda3 sda4 sda5 sda6 sda7 sda8 sda9 sda10 sda11 sda12 sda13 sda14 sda15
+DMESG: [    1.363106] sd 0:0:0:3: [sdd] Attached SCSI disk
+DMESG: [    1.363405] sd 0:0:0:0: [sda] Attached SCSI disk
+DMESG: [    1.376921] sd 0:0:0:2: [sdc] Attached SCSI disk
+DMESG: [    1.377250] sd 0:0:0:1: [sdb] Attached SCSI disk
+DMESG: [    1.379647]  sdf: sdf1 sdf2 sdf3 sdf4 sdf5 sdf6 sdf7 sdf8 sdf9
+DMESG: [    1.380943] sd 0:0:0:5: [sdf] Attached SCSI disk
+DMESG: [    1.385622] sd 0:0:0:4: [sde] Attached SCSI disk
+DMESG: [    2.428296] TB371FC-LINUX618-DIAG: hardware watchdog armed
+TEST <28 4> (hex <0x1c 0x4>) + wakeup-parent -> PASS
+RESULT: {'28_4': True, '28_5': None}
+
+Source DTB verification
+21:	gpio-reserved-ranges = <28 4>;
+Verified ARM64 Image header, full RAM audit, TLMM, SPMI and UFS wiring.
+
+Recovery restoration
+Initial adb: List of devices attached
+
+[test tablet]	recovery
+adb reboot from TWRP (0): 
+COLOROS_READY! slot=_a build=OPD2413_16.0.0.210(CN01)
+recovery_a readback (0): 2fb51812b4625573a6ee654b093731a56720fde5a68fa9552acda6a8bd464fd7  -
+RESTORE VERIFIED 100%!
+
+Independent readback of the diagnostic image
+Image SHA-256 db27b419abc8278dac8361ecce19e1c134d268f90e2bc16f4113a651820c6594
+Stage-2 DTB SHA-256 43a1b71b8313d1ad4d0ab27a20255d6eb95fc423d0cdea94077aab4a08576585
+Stage-2 RAM 7702966272 bytes
+GPIO reserve start=28 count=4; wakeup-parent resolves to PDC; UFS host and PHY enabled.

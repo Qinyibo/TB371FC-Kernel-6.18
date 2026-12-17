@@ -1,0 +1,23 @@
+TB371FC 197 normal first-stage diagnostic via recovery
+2026-12-03 Asia/Shanghai, <DEVICE-SERIAL> / spinel / A / unlocked
+
+196 restored the exact original dtbo_a, and original TWRP was then
+observed with recovery_a hash 2fb51812b4625573a6ee654b093731a56720fde5a68fa9552acda6a8bd464fd7.
+197 temporarily wrote only recovery_a with the exact 193 image
+eecbb6f08a424c5453fea4f6026307f678fde932e7445c9c6373b3f6bb394b61 (52932608 B).
+Same locked test inputs as 193, with bootloader reboot recovery targeting
+recovery_a instead of normal reboot targeting boot_a.
+
+The capture finished after its 160-second observation and found no CDC bytes
+or automatic Fastboot return. At 19:45:27, three existing ADB servers were
+empty, Fastboot listed no device, and PnP showed no matching interface.
+No subsequent partition write occurred. No conclusion about the exact
+kernel or Android startup stage can be made from this observation.
+
+Last verified flash state:
+recovery_a 193 diagnostic image; original TWRP restoration pending.
+boot_a 190 diagnostic image from the 194 contrast.
+dtbo_a restored original, SHA-256 d82c51b5b85c8a9c7d8a163d4fc24e61f7abbd93f5728a7235dcfb809e3b8b17.
+system_a and vendor_a retain the 192 LineageOS EROFS install.
+Bootloader, B-slot payloads, vbmeta and userdata were not intentionally written.
+Raw logs: D:/capture/test-197-native-first-stage-via-recovery/.

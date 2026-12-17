@@ -1,0 +1,35 @@
+178 reused the installed 177 recovery CD5ACB26E2155C33AFFDFDAC597602B1230B582FD1272708EB116539D0A89BA0; no write.
+Host collector SHA-256 69cae333ca7b3dbd4ee82cf362088fbac6ae161e857b80dbfca60a02cfcD3322
+Only host delay default changed from 6.0 to 1.0. Ready to sent 4.78s.
+Same-device return to A-slot bootloader Fastboot at 2026-12-03T05:57:02.242Z. 3708 mV; battery-soc-ok=yes.
+
+aa2683dc-ad2c-4cb5-91e8-04793fda0d2a
+191.73 1172.13
+zygote=852 4125
+system_server=1400
+surfaceflinger=1014
+bootanim=stopped
+boot_completed=1
+/sys/class/drm/card0-DSI-1/status: connected
+/sys/class/drm/card0-DSI-1/modes: 2944x1840
+/sys/class/backlight/panel0-backlight/actual_brightness: 102
+[   64.087216] block nbd0: NBD_DISCONNECT
+[   81.373184] block nbd1: NBD_DISCONNECT
+[   96.641730] block nbd2: NBD_DISCONNECT
+[  139.574345] TB371FC-LINUX618-DIAG: USB RAM phase=data-ready uptime=139.56 available_kib=1845680 tmpfs_free_kib=2278724
+[  152.544670] TB371FC: releasing delayed DSI probe
+--------- beginning of events
+[use event payload milliseconds] 852   852 I boot_progress_start: 165264
+[use event payload milliseconds] 1400  1400 I boot_progress_system_run: 168662
+[use event payload milliseconds] 1400  1400 I boot_progress_pms_start: 170740
+[use event payload milliseconds] 1400  1400 I boot_progress_pms_ready: 174287
+   180.475  1400  1400 I boot_progress_ams_ready: 180475
+   183.712  1400  1474 I boot_progress_enable_screen: 183712
+   189.620  1400  1474 I wm_boot_animation_done: 189620
+[use event payload milliseconds] 1400  1400 D SystemServerTiming: StartDisplayManager
+[use event payload milliseconds] 1400  1400 V SystemServerTiming: StartDisplayManager took to complete: 12ms
+[use event payload milliseconds] 1400  1400 D SystemServerTiming: WaitForDisplay
+[use event payload milliseconds] 1400  1400 V SystemServerTiming: WaitForDisplay took to complete: 1539ms
+   178.753  1400  1400 D SystemServerTiming: StartPersistentDataBlock
+   178.753  1400  1400 V SystemServerTiming: StartPersistentDataBlock took to complete: 0ms
+      topResumedActivity=ActivityRecord{54420828 u0 org.lineageos.setupwizard/.WelcomeActivity t6}

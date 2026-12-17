@@ -1,0 +1,39 @@
+--- a/drivers/usb/typec/mux/ps5169.c
++++ b/drivers/usb/typec/mux/ps5169.c
+@@ -438,7 +438,7 @@
+ 	if (IS_ERR(ps5169->vcc))
+ 		return dev_err_probe(dev, PTR_ERR(ps5169->vcc), "Failed to get vcc-supply\n");
+ 
+-	ps5169->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_LOW);
++	ps5169->reset_gpio = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_LOW);
+ 	if (IS_ERR(ps5169->reset_gpio))
+ 		return dev_err_probe(dev, PTR_ERR(ps5169->reset_gpio),
+ 				     "Failed to get reset-gpios\n");
+@@ -464,11 +464,13 @@
+ 		goto mux_put;
+ 	}
+ 
+-	/* Reset the retimer */
+-	gpiod_set_value(ps5169->reset_gpio, 1);
+-	usleep_range(1000, 1500);
+-	gpiod_set_value(ps5169->reset_gpio, 0);
+-	usleep_range(10000, 11000);
++	/* Reset the retimer if reset-gpios is provided */
++	if (ps5169->reset_gpio) {
++		gpiod_set_value(ps5169->reset_gpio, 1);
++		usleep_range(1000, 1500);
++		gpiod_set_value(ps5169->reset_gpio, 0);
++		usleep_range(10000, 11000);
++	}
+ 
+ 	ret = regmap_raw_read(ps5169->regmap, PS5169_CHIP_ID_REG, &chip_id, sizeof(chip_id));
+ 	if (ret) {
+@@ -490,7 +492,7 @@
+ 		dev_err(dev, "Failed to read chip revision\n");
+ 		goto vcc_disable;
+ 	}
+-	dev_dbg(dev, "Found PS5169 with chip revision 0x%04x\n", chip_revision);
++	dev_info(dev, "Found PS5169 with chip revision 0x%04x\n", chip_revision);
+ 
+ 	/* DP equalization */
+ 	ret = ps5169_eq_from_dt(dev, &ps5169_dp_eq_data, &(ps5169->dp_eq_level));

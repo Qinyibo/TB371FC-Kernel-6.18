@@ -1,0 +1,20 @@
+/dts-v1/;
+/plugin/;
+/ {
+ fragment@0 {
+  target-path = "/soc@0/remoteproc@17300000/glink-edge/apr/service@4/dais";
+  __overlay__ {
+   #address-cells = <1>;
+   #size-cells = <0>;
+   dai@18 {
+    reg = <24>;
+    qcom,tdm-sync-mode = <0>;
+    qcom,tdm-sync-src = <1>;
+    qcom,tdm-data-out = <0>;
+    qcom,tdm-invert-sync = <1>;
+    qcom,tdm-data-delay = <1>;
+    qcom,tdm-data-align = <0>;
+   };
+  };
+ };
+};

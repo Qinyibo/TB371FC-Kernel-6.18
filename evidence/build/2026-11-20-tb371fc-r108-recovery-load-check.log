@@ -1,0 +1,23 @@
+Ubuntu clang version 21.1.8 (++20251221032922+2078da43e25a-1~exp1~20251221153059.70)
+GNU ld (GNU Binutils for Ubuntu) 2.42
+4.19.325-perf+-recovery-kexec
+CONFIG_KEXEC=y
+CONFIG_USB_CONFIGFS_ACM=y
+6ed87e9e98feb3d77eeb62ae16ebefd33642d748a2e61820dfcee45328d8efce  arch/arm64/boot/Image
+98c33e64259229f9608a373887ab1c9185041643d5a741084eb82bf4a434aa10  .config
+ffffff80100a500c T machine_kexec
+ffffff80100a5500 T arm64_relocate_new_kernel
+ffffff801018e3bc T __arm64_sys_kexec_load
+ffffff8010ab4a14 t acm_alloc_instance
+ffffff8011893390 T __cpu_soft_restart
+PASS load-unload
+PASS bad-checksum
+PASS occupied
+PASS load-fails
+PASS two identical recovery packages
+PASS independent unpack, embedded 6.18 hashes and retained recovery DT
+c647ace7538fc420201501cf17a8868961ac3e420e940c2c803f98f83b858424  kexec-tools_1%3a2.0.28-0ubuntu3_arm64.deb
+2578bc27d4e077f5e93c283d2502bc693c516d9590a20a27840b548a4d436820  libc6_2.39-0ubuntu8.12_arm64.deb
+5b191f79ad985a9a653dbba45214619f729f9178a9bdf92f7c68db06c50d070b  libgcc-s1_14.2.0-4ubuntu2~24.04.1_arm64.deb
+84536bcf440cf0f988899b24b6c7df32cb9ff9f0dfa97d5e7efcc2dc088d15dc  zlib1g_1%3a1.3.dfsg-3.1ubuntu2.3_arm64.deb
+R5 on A slot, Magisk-assisted live recovery/vbmeta/DTBO hash attempt: Permission denied

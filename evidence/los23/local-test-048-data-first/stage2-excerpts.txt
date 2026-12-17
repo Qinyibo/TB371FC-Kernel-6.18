@@ -1,0 +1,43 @@
+Source: local-test-048-device/stage2-cdc.log (line numbers)
+
+1: TB371FC_PSTORE_BEGIN status=mounted
+2: TB371FC_PSTORE_DRIVER_LOG_BEGIN
+3: [    0.000000] OF: reserved mem: 0x000000009e400000..0x000000009e4fffff (1024 KiB) map non-reusable ramoops@9e400000
+4: [    0.041599] pstore: Using crash dump compression: deflate
+5: [    0.041604] printk: legacy console [ramoops-1] enabled
+6: [    0.041949] pstore: Registered ramoops as persistent store backend
+7: [    0.041954] ramoops: using 0x100000@0x9e400000, ecc: 0
+8: TB371FC_PSTORE_DRIVER_LOG_END
+9: TB371FC_PSTORE_END
+10: [    2.698977] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+14: TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+18: [    2.709041] TB371FC_NATIVE_CPUFREQ before-transfer [    0.000000] Kernel command line: console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=10 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive androidboot.tb371fc_usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 nohz=off csdlock_debug=1 trace_event=ipi:ipi_raise,ipi:ipi_entry,csd:csd_queue_cpu,csd:csd_function_entry,csd:csd_function_exit trace_buf_size=32K ftrace_dump_on_oops sysctl.kernel.panic_on_rcu_stall=1
+20: [    2.709400] TB371FC_NATIVE_CPUFREQ before-transfer [    2.698977] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+24: TB371FC_NATIVE_CPUFREQ before-transfer [    0.000000] Kernel command line: console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=10 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.selinux=permissive androidboot.tb371fc_usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 nohz=off csdlock_debug=1 trace_event=ipi:ipi_raise,ipi:ipi_entry,csd:csd_queue_cpu,csd:csd_function_entry,csd:csd_function_exit trace_buf_size=32K ftrace_dump_on_oops sysctl.kernel.panic_on_rcu_stall=1
+26: TB371FC_NATIVE_CPUFREQ before-transfer [    2.698977] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+30: [    2.721014] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+31: [    2.722499] TB371FC_ANDROID_IMAGE_READY data 158011760
+32: TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+33: TB371FC_ANDROID_IMAGE_READY data 158011760
+34: [    2.947381] TB371FC_ANDROID_IMAGE_ACCEPT data 158011760
+35: TB371FC_ANDROID_IMAGE_ACCEPT data 158011760
+45: [   10.723905] gcc-sm8250 100000.clock-controller: sync_state() pending due to 18591000.cpufreq
+46: [   22.027771] random: crng init done
+47: [   80.518349] /tb371fc-images/data.raw: OK
+48: [   80.518702] TB371FC_ANDROID_IMAGE_OK data
+49: [   80.518878] TB371FC_ANDROID_IMAGE_READY system 1334271980
+50: TB371FC_ANDROID_IMAGE_OK data
+51: TB371FC_ANDROID_IMAGE_READY system 1334271980
+52: [   82.373477] TB371FC_ANDROID_IMAGE_ACCEPT system 1334271980
+53: TB371FC_ANDROID_IMAGE_ACCEPT system 1334271980
+54: [   82.522645] TB371FC_ANDROID_TRANSFER_FIRST bytes=14600
+55: TB371FC_ANDROID_TRANSFER_FIRST bytes=14600
+56: [  308.985119] /tb371fc-images/system.raw: OK
+57: [  308.985509] TB371FC_ANDROID_IMAGE_OK system
+58: [  308.985689] TB371FC_ANDROID_IMAGE_READY vendor 388797253
+59: TB371FC_ANDROID_IMAGE_OK system
+60: TB371FC_ANDROID_IMAGE_READY vendor 388797253
+61: [  311.001674] TB371FC_ANDROID_IMAGE_ACCEPT vendor 388797253
+62: TB371FC_ANDROID_IMAGE_ACCEPT vendor 388797253
+63: [  311.163876] TB371FC_ANDROID_TRANSFER_FIRST bytes=14600
+64: TB371FC_ANDROID_TRANSFER_FIRST bytes=14600

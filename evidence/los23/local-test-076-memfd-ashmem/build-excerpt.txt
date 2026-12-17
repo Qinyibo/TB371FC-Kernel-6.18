@@ -1,0 +1,8 @@
+  CC      mm/memfd.o
+  CC      mm/memfd-ashmem-shim.o
+  CC      mm/shmem.o
+  OBJCOPY arch/arm64/boot/Image
+  LD [M]  drivers/mmc/host/sdhci-msm.ko
+  LD [M]  drivers/video/backlight/tb371fc-ktz8866.ko
+  LD [M]  drivers/gpu/drm/panel/panel-novatek-nt36523.ko
+ffff80008040ca60 T memfd_ashmem_shim_ioctl

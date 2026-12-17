@@ -1,0 +1,116 @@
+--- pc-tcpm.txt ---
+[10541.931802] state change INVALID_STATE -> SNK_UNATTACHED [rev1 NONE_AMS]
+[10541.931974] CC1: 0 -> 0, CC2: 0 -> 3 [state SNK_UNATTACHED, polarity 0, connected]
+[10541.931980] state change SNK_UNATTACHED -> SNK_ATTACH_WAIT [rev1 NONE_AMS]
+[10541.931983] state change SNK_ATTACH_WAIT -> PORT_RESET [rev1 NONE_AMS]
+[10541.932248] state change PORT_RESET -> PORT_RESET_WAIT_OFF [delayed 100 ms]
+[10542.852959] state change PORT_RESET_WAIT_OFF -> SNK_UNATTACHED [delayed 920 ms]
+[10542.853019] state change SNK_UNATTACHED -> TOGGLING [rev1 NONE_AMS]
+[10542.980679] CC1: 0 -> 0, CC2: 3 -> 3 [state TOGGLING, polarity 0, connected]
+[10542.980687] state change TOGGLING -> SNK_ATTACH_WAIT [rev1 NONE_AMS]
+[10543.180842] state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED [delayed 200 ms]
+[10543.180850] state change SNK_DEBOUNCED -> SNK_ATTACHED [rev1 NONE_AMS]
+[10543.180972] state change SNK_ATTACHED -> SNK_STARTUP [rev1 NONE_AMS]
+[10543.180978] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[10543.181125] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[10543.491384] state change SNK_WAIT_CAPABILITIES -> SNK_SOFT_RESET [delayed 310 ms]
+[10543.491405] state change SNK_SOFT_RESET -> AMS_START [rev3 SOFT_RESET_AMS]
+[10543.491414] state change AMS_START -> SOFT_RESET_SEND [rev3 SOFT_RESET_AMS]
+[10543.491424] PD TX, header: 0x8d
+[10543.496937] PD TX complete, status: 2
+[10543.497145] state change SOFT_RESET_SEND -> HARD_RESET_SEND [rev3 SOFT_RESET_AMS]
+[10543.497212] PD TX, type: 0x5
+[10543.499332] PD TX complete, status: 0
+[10543.499346] state change HARD_RESET_SEND -> HARD_RESET_START [rev3 HARD_RESET]
+[10543.499364] state change HARD_RESET_START -> SNK_HARD_RESET_SINK_OFF [rev3 HARD_RESET]
+[10544.149750] state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON [delayed 650 ms]
+[10544.149780] state change SNK_HARD_RESET_SINK_ON -> SNK_STARTUP [rev3 NONE_AMS]
+[10544.149791] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[10544.149913] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[10544.459956] state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT [delayed 310 ms]
+[10544.459967] PD TX, header: 0x87
+[10544.464663] PD TX complete, status: 2
+[10544.464696] state change SNK_WAIT_CAPABILITIES_TIMEOUT -> HARD_RESET_SEND [rev3 NONE_AMS]
+[10544.464739] PD TX, type: 0x5
+[10544.465100] PD TX complete, status: 0
+[10544.465110] state change HARD_RESET_SEND -> HARD_RESET_START [rev3 HARD_RESET]
+[10544.465129] state change HARD_RESET_START -> SNK_HARD_RESET_SINK_OFF [rev3 HARD_RESET]
+[10545.115360] state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON [delayed 650 ms]
+[10545.115398] state change SNK_HARD_RESET_SINK_ON -> SNK_STARTUP [rev3 NONE_AMS]
+[10545.115404] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[10545.115501] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[10545.425592] state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT [delayed 310 ms]
+[10545.425607] PD TX, header: 0x87
+[10545.430999] PD TX complete, status: 2
+[10545.431226] state change SNK_WAIT_CAPABILITIES_TIMEOUT -> SNK_READY [rev3 NONE_AMS]
+--- sample01/tcpm.log ---
+[11271.330067] CC1: 0 -> 0, CC2: 3 -> 0 [state SNK_READY, polarity 1, disconnected]
+[11271.330074] state change SNK_READY -> SNK_UNATTACHED [rev3 NONE_AMS]
+[11271.332137] VBUS off
+[11271.332146] VBUS VSAFE0V
+[11276.988421] VBUS on
+[11277.112976] CC1: 0 -> 0, CC2: 0 -> 3 [state TOGGLING, polarity 0, connected]
+[11277.112984] state change TOGGLING -> SNK_ATTACH_WAIT [rev3 NONE_AMS]
+[11277.313350] state change SNK_ATTACH_WAIT -> SNK_DEBOUNCED [delayed 200 ms]
+[11277.313370] state change SNK_DEBOUNCED -> SNK_ATTACHED [rev3 NONE_AMS]
+[11277.313568] state change SNK_ATTACHED -> SNK_STARTUP [rev3 NONE_AMS]
+[11277.313572] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[11277.313738] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[11277.623794] state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT [delayed 310 ms]
+[11277.623803] PD TX, header: 0x87
+[11277.628794] PD TX complete, status: 2
+[11277.628821] state change SNK_WAIT_CAPABILITIES_TIMEOUT -> HARD_RESET_SEND [rev3 NONE_AMS]
+[11277.628896] PD TX, type: 0x5
+[11277.629691] PD TX complete, status: 0
+[11277.629718] state change HARD_RESET_SEND -> HARD_RESET_START [rev3 HARD_RESET]
+[11277.629742] state change HARD_RESET_START -> SNK_HARD_RESET_SINK_OFF [rev3 HARD_RESET]
+[11278.280061] state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON [delayed 650 ms]
+[11278.280092] state change SNK_HARD_RESET_SINK_ON -> SNK_STARTUP [rev3 NONE_AMS]
+[11278.280098] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[11278.280209] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[11278.590249] state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT [delayed 310 ms]
+[11278.590256] PD TX, header: 0x87
+[11278.594957] PD TX complete, status: 2
+[11278.595064] state change SNK_WAIT_CAPABILITIES_TIMEOUT -> HARD_RESET_SEND [rev3 NONE_AMS]
+[11278.595108] PD TX, type: 0x5
+[11278.595470] PD TX complete, status: 0
+[11278.595481] state change HARD_RESET_SEND -> HARD_RESET_START [rev3 HARD_RESET]
+[11278.595502] state change HARD_RESET_START -> SNK_HARD_RESET_SINK_OFF [rev3 HARD_RESET]
+[11279.245760] state change SNK_HARD_RESET_SINK_OFF -> SNK_HARD_RESET_SINK_ON [delayed 650 ms]
+[11279.245805] state change SNK_HARD_RESET_SINK_ON -> SNK_STARTUP [rev3 NONE_AMS]
+[11279.245813] state change SNK_STARTUP -> SNK_DISCOVERY [rev3 NONE_AMS]
+[11279.245955] state change SNK_DISCOVERY -> SNK_WAIT_CAPABILITIES [rev3 NONE_AMS]
+[11279.556161] state change SNK_WAIT_CAPABILITIES -> SNK_WAIT_CAPABILITIES_TIMEOUT [delayed 310 ms]
+[11279.556173] PD TX, header: 0x87
+[11279.561524] PD TX complete, status: 2
+[11279.561710] state change SNK_WAIT_CAPABILITIES_TIMEOUT -> SNK_READY [rev3 NONE_AMS]
+--- wall-evidence.txt ---
+1550: 07
+mLevel=28
+mCharging=true
+[11271.330386] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=500mA target=500mA cfg=500mA aicl=0mA
+[11271.330520] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=0mA
+[11271.343770] healthd: battery l=27 v=3814 t=17.2 h=2 st=2 c=-340000 fc=9012000 cc=137 chg=
+[11271.389250] healthd: battery l=27 v=3814 t=17.2 h=2 st=2 c=-340000 fc=9012000 cc=137 chg=
+[11272.405298] healthd: battery l=27 v=3768 t=17.2 h=2 st=3 c=0 fc=9012000 cc=137 chg=
+[11275.947345] healthd: battery l=27 v=3775 t=17.2 h=2 st=3 c=172000 fc=9012000 cc=137 chg=
+[11277.313662] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=0mA
+[11277.326799] healthd: battery l=27 v=3743 t=17.2 h=2 st=3 c=716000 fc=9012000 cc=137 chg=u
+[11277.628840] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: Initiating hard-reset, which might result in machine power-loss.
+[11278.280187] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=500mA
+[11278.292169] healthd: battery l=27 v=3700 t=17.2 h=2 st=3 c=980000 fc=9012000 cc=137 chg=u
+[11278.452641] healthd: battery l=27 v=3722 t=17.2 h=2 st=3 c=997000 fc=9012000 cc=137 chg=u
+[11278.595076] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: Initiating hard-reset, which might result in machine power-loss.
+[11279.245929] qcom,pmic-typec c440000.spmi:pmic@2:typec@1500: tb371fc smb5 icl req=0mA target=500mA cfg=500mA aicl=500mA
+[11279.261229] healthd: battery l=27 v=3722 t=17.2 h=2 st=3 c=997000 fc=9012000 cc=137 chg=u
+[11279.575161] healthd: battery l=27 v=3722 t=17.2 h=2 st=3 c=949000 fc=9012000 cc=137 chg=u
+[11280.133579] healthd: battery l=27 v=3722 t=17.2 h=2 st=3 c=949000 fc=9012000 cc=137 chg=u
+[11282.483818] healthd: battery l=27 v=3798 t=17.2 h=2 st=2 c=0 fc=9012000 cc=137 chg=u
+[11290.375282] healthd: battery l=27 v=3811 t=17.2 h=2 st=2 c=-330000 fc=9012000 cc=137 chg=u
+[11582.866294] healthd: battery l=27 v=3808 t=17.1 h=2 st=3 c=-130000 fc=9012000 cc=137 chg=u
+[11584.881623] healthd: battery l=27 v=3816 t=17.1 h=2 st=2 c=-291000 fc=9012000 cc=137 chg=u
+[11592.944716] healthd: battery l=27 v=3810 t=17.1 h=2 st=3 c=-50000 fc=9012000 cc=137 chg=u
+[11594.962976] healthd: battery l=27 v=3816 t=17.1 h=2 st=2 c=-280000 fc=9012000 cc=137 chg=u
+[11597.573003] healthd: battery l=27 v=3812 t=17.1 h=2 st=3 c=-93000 fc=9012000 cc=137 chg=u
+[11607.811126] healthd: battery l=27 v=3815 t=17.1 h=2 st=2 c=-189000 fc=9012000 cc=137 chg=u
+[11648.782447] healthd: battery l=28 v=3812 t=17.1 h=2 st=2 c=-308000 fc=9012000 cc=137 chg=u

@@ -1,0 +1,110 @@
+Subject: [PATCH] usb: typec: qcom: enable SMB5 high-current mode for TB371FC PD
+
+The PM8150B/SMB5 input path boots in USB51 mode with ICL override off.
+Writing only USBIN_CURRENT_LIMIT_CFG was not sufficient to enforce the
+PD input current limit: a 65W source still dropped VBUS about 0.5s after
+charging started at 12V, even with AICL off and a lower software ICL.
+AICL disabling, delaying charging, and a 1.5A software ICL did not give
+a reliable 12V contract.
+
+The vendor charger driver switches the SMB5 to high-current USBIN mode
+and enables ICL override when using the ICL configuration register.
+Do the same for high-voltage PD: write the requested ICL, clear
+USB51_MODE and set USBIN_MODE_CHG, then enable ICL override. Restore
+the power-on USB51 mode and drop ICL override for 5V/non-PD sources and
+when sink charging stops. With the input limit actually enforced, raise
+the high-voltage PD input cap from 18W to 24W (2A at 12V).
+
+Verified on the 65W PD source: 12V/2A contract, 0x1366=0x01,
+0x1342=0x01, 0x1370=0x1108=0x28 (2000mA), 0x1380=0xc0, 0x1344=0x04,
+0x1006=0x03, VBUS 11.55V, battery charging -4.1A, 24.6C, and no VBUS
+drop over a sustained interval with the screen awake.
+
+--- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
++++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
+@@ -356,7 +356,16 @@
+ #define TB371FC_SMB5_ICL_STEP_MA	50U
+ #define TB371FC_SMB5_SAFE_ICL_MA	500U
+ #define TB371FC_SMB5_MAX_ICL_MA		3000U
+-#define TB371FC_SMB5_PD_MAX_POWER_UW		18000000U
++#define TB371FC_SMB5_PD_MAX_POWER_UW		24000000U
++#define TB371FC_SMB5_CMD_ICL_OVERRIDE_REG	0x1342
++#define TB371FC_SMB5_ICL_OVERRIDE_BIT		BIT(0)
++#define TB371FC_SMB5_USBIN_ICL_OPTIONS_REG	0x1366
++#define TB371FC_SMB5_USBIN_MODE_CHG_BIT		BIT(0)
++#define TB371FC_SMB5_USB51_MODE_BIT		BIT(1)
++#define TB371FC_SMB5_CFG_USB3P0_SEL_BIT		BIT(2)
++#define TB371FC_SMB5_USBIN_ICL_OPTIONS_MASK	GENMASK(2, 0)
++#define TB371FC_SMB5_USBIN_ICL_OPTIONS_DEFAULT	TB371FC_SMB5_USB51_MODE_BIT
++#define TB371FC_SMB5_USBIN_ICL_OPTIONS_HC	TB371FC_SMB5_USBIN_MODE_CHG_BIT
+ #define TB371FC_SMB5_APSD_STATUS		0x1307
+ #define TB371FC_SMB5_APSD_RESULT		0x1308
+ #define TB371FC_SMB5_APSD_RESULT_MASK		GENMASK(6, 0)
+@@ -522,6 +531,17 @@
+ 		if (ret)
+ 			return ret;
+ 		tb371fc_smb5_set_icl_ma(port, tcpc, TB371FC_SMB5_SAFE_ICL_MA);
++		ret = regmap_update_bits(port->regmap,
++					 TB371FC_SMB5_CMD_ICL_OVERRIDE_REG,
++					 TB371FC_SMB5_ICL_OVERRIDE_BIT, 0);
++		if (ret)
++			return ret;
++		ret = regmap_update_bits(port->regmap,
++					 TB371FC_SMB5_USBIN_ICL_OPTIONS_REG,
++					 TB371FC_SMB5_USBIN_ICL_OPTIONS_MASK,
++					 TB371FC_SMB5_USBIN_ICL_OPTIONS_DEFAULT);
++		if (ret)
++			return ret;
+ 	} else {
+ 		port->sink_enabled = true;
+ 		port->apsd_tcpc = tcpc;
+@@ -585,10 +605,10 @@
+ 	int ret;
+ 
+ 	/*
+-	 * The PM8150B AICL/ICL path can otherwise pull the source above its
+-	 * 12V PDO current and trip the charger's protection. Keep high-voltage
+-	 * PD input at or below 18W; this was the highest stable setting observed
+-	 * on the test PD source.
++	 * Keep high-voltage PD input within the source's advertised PDO and
++	 * cap it at 24W (2A at 12V). The SMB5 boot input mode does not honor
++	 * the software ICL reliably at high voltage, so the mode/override
++	 * programming below makes this limit effective.
+ 	 */
+ 	if (mv > 5000)
+ 		limit_ma = min(limit_ma, TB371FC_SMB5_PD_MAX_POWER_UW / mv);
+@@ -597,6 +617,34 @@
+ 	port->requested_icl_ma = limit_ma;
+ 	tb371fc_smb5_set_adapter_allowance(port, mv);
+ 	ret = tb371fc_smb5_set_icl_ma(port, tcpc, limit_ma);
++	if (!ret && mv > 5000) {
++		/*
++		 * SMB5 powers up in USB51 mode (0x02) with ICL override off.
++		 * Switch to the high-current charging input mode and enable
++		 * ICL override only after the requested ICL has been written;
++		 * otherwise the input current limit is not enforced and a PD
++		 * source can trip at high voltage.
++		 */
++		ret = regmap_update_bits(port->regmap,
++					 TB371FC_SMB5_USBIN_ICL_OPTIONS_REG,
++					 TB371FC_SMB5_USBIN_ICL_OPTIONS_MASK,
++					 TB371FC_SMB5_USBIN_ICL_OPTIONS_HC);
++		if (!ret)
++			ret = regmap_update_bits(port->regmap,
++						 TB371FC_SMB5_CMD_ICL_OVERRIDE_REG,
++						 TB371FC_SMB5_ICL_OVERRIDE_BIT,
++						 TB371FC_SMB5_ICL_OVERRIDE_BIT);
++	} else if (!ret) {
++		/* Drop ICL override and restore the power-on USB51 mode. */
++		ret = regmap_update_bits(port->regmap,
++					 TB371FC_SMB5_CMD_ICL_OVERRIDE_REG,
++					 TB371FC_SMB5_ICL_OVERRIDE_BIT, 0);
++		if (!ret)
++			ret = regmap_update_bits(port->regmap,
++						 TB371FC_SMB5_USBIN_ICL_OPTIONS_REG,
++						 TB371FC_SMB5_USBIN_ICL_OPTIONS_MASK,
++						 TB371FC_SMB5_USBIN_ICL_OPTIONS_DEFAULT);
++	}
+ 	mutex_unlock(&port->vbus_lock);
+ 	return ret;
+ }

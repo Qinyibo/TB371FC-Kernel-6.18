@@ -1,0 +1,16 @@
+6.18.65-tb371fc-android16-firststage+
+device=/dev/video14 driver=qcom-venus card=Qualcomm Venus video decoder
+TRY_DECODER_CMD(STOP)=ok
+SOURCE_CHANGE subscription=ok
+S_FMT request=1920x1080
+S_FMT negotiated=1920x1080 sizeimage=1568768
+DMABUF input slots=16
+MIN_BUFFERS_FOR_CAPTURE before streaming=18
+device=/dev/video14 driver=qcom-venus card=Qualcomm Venus video decoder
+TRY_DECODER_CMD(STOP)=ok
+SOURCE_CHANGE subscription=ok
+S_FMT request=3840x2160
+S_FMT negotiated=3840x2160 sizeimage=6266880
+DMABUF input slots=16
+MIN_BUFFERS_FOR_CAPTURE before streaming=18
+same_boot=yes

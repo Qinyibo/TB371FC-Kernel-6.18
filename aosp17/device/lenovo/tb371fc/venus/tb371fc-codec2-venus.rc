@@ -1,0 +1,6 @@
+service vendor.tb371fc_codec2 /vendor/bin/hw/android.hardware.media.c2-default-service
+    class hal
+    user mediacodec
+    group camera mediadrm drmrpc
+    interface aidl android.hardware.media.c2.IComponentStore/default
+    task_profiles ProcessCapacityHigh

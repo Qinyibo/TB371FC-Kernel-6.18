@@ -1,0 +1,8 @@
+38,198263,252718195,-;type=1400 audit(1767945355.387:185302): avc:  denied  { map } for  comm="HwBinder:863_1" path=2F6D656D66643A4D6573736167655175657565202864656C6574656429 dev="tmpfs" ino=2214 scontext=u:r:mediaswcodec:s0 tcontext=u:object_r:tmpfs:s0 tclass=file permissive=1
+38,198264,252718255,-;type=1400 audit(1767945355.387:185303): avc:  denied  { read } for  comm="HwBinder:863_1" path=2F6D656D66643A4D6573736167655175657565202864656C6574656429 dev="tmpfs" ino=2214 scontext=u:r:mediaswcodec:s0 tcontext=u:object_r:tmpfs:s0 tclass=file permissive=1
+11,198265,252751603,-;servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: media_quality
+11,198266,252751683,-;servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: media_quality
+11,198267,252802406,-;servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: media_quality
+14,198268,253165348,-;servicemanager: Caller(pid=6311,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.gnss.IGnss/default in the VINTF manifest. No alternative instances declared in VINTF.
+6,198269,253311843,-;binder: 6311:6752 BC_REQUEST_DEATH_NOTIFICATION death notification already set
+14,198270,253773375,-;init: starting service 'display-color-hal-1-0'...

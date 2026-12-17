@@ -1,0 +1,93 @@
+TB371FC 219–221 scratch-volume FBE, 2026-12-04 Asia/Shanghai.
+
+219/220 keep the 213 6.18.65 ACK Image and physical UFS all-RO guard.
+Both mount system/vendor directly from UFS and use writable scratch RAM
+for metadata (loop7) and intended FBE data (loop6). No TF card, no
+per-boot USB image payload. One scoped vendor_a installation for both
+trials and one complete restore.
+
+Current vendor before test: 899739648 bytes whole-partition SHA-256
+b08b1c213f00078be587f28bfeed298f2db80f1e36f463d266d28f38d25cd016.
+Reconstructed local backup from checked 186 vendor prefix and exact
+191 stock remainder; full local digest equalled the previously read
+device digest. Original TWRP independently verified. Test changed
+only fstab.qcom and fstab.tb371fc (readback verified they share inode;
+2792 file and directory entries checked for content, owners, modes,
+and xattrs). Diagnostic /data changes source to loop6 and adds
+formattable. Existing FBE/key directory options retained.
+  vendor-219.img 537169920 bytes
+  SHA-256 8afa95f5afaa3590a79ba98cc16c0b0b863a926198c4906ab33e7f7079274d18.
+After installation, full mapper and physical extents matched
+8c1b770c73f9533abde0a5e43b10523ee15605584295d2f73da0e9a93cdd29be.
+Physical super metadata prefix digest continued to match the vetted
+layout. The TWRP write was restricted to the vendor_a logical range.
+
+219 recovery_a 57126912 bytes, SHA-256
+8ecd20a025f64fd6964c2a8827be1c10556938d3dbfa61e9213c8fe0579c2366.
+Physical UFS guard confirmed six disks and 97 block nodes locked.
+Scratch metadata attached, but BusyBox dd-based data allocation
+returned a failure before Android handoff. This initramfs family
+does not guarantee /dev/zero exists (also observed in 061).
+The bounded guard returned to same Fastboot. No FBE assertion.
+
+220 recovery_a 57393152 bytes, SHA-256
+cfc9103663b3ed5d37c0d2e43a90f62c8a7fe7f215fd49d0c87dde9196461c56.
+Same vendor/kernel/DTB/cmdline; replaced the dd operation with a
+static open/ftruncate/fstat helper (no reliance on /dev/zero).
+CDC log in D:/capture/test-220-ack-fbe-scratch-data/device-r1/:
+  3.962465 loop6 verified writable, fresh 1 GiB RAM image (534)
+  4.017418 loop7 mounted at /metadata (548), system/vendor mounted
+  10.524360 vdc encryptFstab loop6 /data true (1795)
+  10.615924 rollback-resistant key unavailable; falls back (1828)
+  10.642212 make_f2fs targeting /dev/block/mapper/userdata (1847)
+  10.676402 make_f2fs: Info: format successful (1875)
+  10.679709 AIDL BootControl/default missing in VINTF (1876)
+  From 11.68 s waiting for HIDL 1.0 IBootControl/default (1877 onward)
+  14.084569 guard return, same serial in bootloader Fastboot.
+Vendor HIDL 1.1 service process launched (1768–1773), no registration
+shown in the window. vold's pinned MetadataCrypt.cpp first prepares the
+metadata key and dm-default-key, then formats before calling
+mount_via_fs_mgr and evaluating cp_needsCheckpoint. The logs support
+successful formatting on the mapped temporary userdata and a Boot
+Control block before confirmed final /data mount and init_user0.
+Absence of rollback-resistant hardware keys did not block this run.
+
+Exact original TWRP recovery_a was restored and re-entered. TWRP's
+scoped vendor writer restored the full pre-test vendor image and
+verified both mapper and physical extents plus the super metadata.
+No boot_a flash in 219/220. Userdata, metadata and misc were not
+flashed by the tooling. TWRP can mount its original filesystems RW
+during its own normal startup.
+Raw files, scripts, and SHA logs: D:/capture/test-219-ack-fbe-scratch-data/
+and D:/capture/test-220-ack-fbe-scratch-data/.
+
+
+221 same test vendor and 220 payload, plus only RAM-backed misc routing:
+loop3 backed by a 64 KiB zero image; DT emmc row cloned from the
+verified earlier loop3 DT format. Physical UFS guard still in place.
+test-221.img 57393152 bytes, SHA-256
+ee63c60eb2156d1a17be23f0472606327603c38876d0a8820832a344e20939a8.
+Raw CDC: D:/capture/test-221-ack-fbe-scratch-misc/device-r1/cdc.log.
+  3.881700 scratch misc loop3 verified. No physical misc access added.
+  10.863615 make_f2fs format successful (1894).
+  10.865862 AIDL BootControl absent from VINTF (1895), but no HIDL wait
+            remained in the path to the next lines.
+  10.871846 F2FS-fs (dm-49): Mounted with checkpoint version (1899).
+  10.876836 init: vendor mount_all --late succeeded (1912).
+  10.908533 checkpoint prepareCheckpoint returned 0 (1920).
+  14.023493 bounded return marker (2209); returned to same Fastboot.
+This proves writable encrypted scratch data mount and transition to
+post-fs-data on the device. The run ends before user-0 verification.
+RAM misc unblocks this diagnostic; production Boot Control continues
+to require an implementation reading the device's real A/B state.
+
+F2FS reported quota type 0 error -3 before mounting (1896-1897).
+Pinned ACK c22205f source: fs/f2fs/super.c:3488 requests QFMT_VFS_V1.
+fs/quota/dquot.c:2442-2444 returns -ESRCH when the quota format is absent.
+fs/quota/quota_v2.c:436 registers that format; fs/quota/Kconfig:58-61
+requires CONFIG_QFMT_V2 for it. The 184 build has QUOTA=y but QFMT_V2
+unset. Enable QFMT_V2 in the maintained FBE fragment, with QUOTA_TREE
+selected by Kconfig, and retain this workload as the hardware gate.
+
+Restored original TWRP and both verified vendor_a extents after 221.
+Recovery and vendor hashes matched pre-test. boot_a was not written.

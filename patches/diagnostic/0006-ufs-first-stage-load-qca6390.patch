@@ -1,0 +1,31 @@
+--- a/init
++++ b/init
+@@ -216,6 +216,28 @@
+ log "TB371FC_NATIVE_SCRATCH_MISC dev=loop3 backing=$misc_backing ro=$misc_ro sectors=$misc_sectors"
+ 
+ 
++# Keep firmware requests in the initramfs namespace until QCA6390 probes.
++wlan_loaded=1
++while read -r wlan_module; do
++    if ! "$bb" timeout -s KILL 6 "$bb" insmod "/bin/tb371fc-wlan/$wlan_module" 2>/dev/kmsg; then
++        log "WARN: QCA6390 module failed: $wlan_module"
++        wlan_loaded=0
++        break
++    fi
++done < /bin/tb371fc-wlan/modules.load
++if [ "$wlan_loaded" = 1 ]; then
++    wlan_remaining=12
++    while [ ! -d /sys/class/ieee80211/phy0 ] && [ "$wlan_remaining" -gt 0 ]; do
++        "$bb" sleep 1
++        wlan_remaining=$((wlan_remaining - 1))
++    done
++    if [ -d /sys/class/ieee80211/phy0 ]; then
++        log 'QCA6390 mac80211 phy0 ready before Android handoff'
++    else
++        log 'WARN: QCA6390 phy0 absent at Android handoff'
++    fi
++fi
++
+ log "native first-stage device=$("$bb" readlink -f /sys/class/block/sda)"
+ if "$bb" timeout -s KILL 4 "$bb" insmod /bin/tb371fc-ktz8866.ko &&
+     "$bb" timeout -s KILL 4 "$bb" insmod /bin/panel-novatek-nt36523.ko; then

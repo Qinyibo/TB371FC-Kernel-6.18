@@ -1,0 +1,25 @@
+[    0.846787] probe of qca6390-pmu returned -517 after 9 usecs
+[    1.173638] probe of qca6390-pmu returned 0 after 561 usecs
+[   12.478004] calling  init_module+0x0/0xfdc [mhi] @ 1455
+[   12.478635] initcall init_module+0x0/0xfdc [mhi] returned 0 after 47 usecs
+[   12.487653] calling  init_module+0x0/0xfdc [qrtr_mhi] @ 1461
+[   12.488226] initcall init_module+0x0/0xfdc [qrtr_mhi] returned 0 after 33 usecs
+[   12.532872] calling  init_module+0x0/0x60 [ath11k_pci] @ 1486
+[   12.533770] ath11k_pci 0000:01:00.0: BAR 0 [mem 0x60400000-0x604fffff 64bit]: assigned
+[   12.534466] ath11k_pci 0000:01:00.0: enabling device (0000 -> 0002)
+[   12.535989] ath11k_pci 0000:01:00.0: MSI vectors: 32
+[   12.536611] ath11k_pci 0000:01:00.0: qca6390 hw2.0
+[   12.694834] mhi mhi0: Requested to power ON
+[   12.695344] mhi mhi0: Power on setup success
+[   13.002746] mhi mhi0: Wait for device to enter SBL or Mission mode
+[   13.088902] initcall init_module+0x0/0x60 [ath11k_pci] returned 0 after 555428 usecs
+[   13.089433] probe of mhi0_IPCR returned 0 after 1505 usecs
+[   13.113597] ath11k_pci 0000:01:00.0: chip_id 0x0 chip_family 0xb board_id 0xff soc_id 0xffffffff
+[   13.114183] ath11k_pci 0000:01:00.0: fw_version 0x10121492 fw_build_timestamp 2021-11-04 11:23 fw_build_id 
+[   13.114866] ath11k_pci 0000:01:00.0: failed to fetch board data for bus=pci,qmi-chip-id=0,qmi-board-id=255 from ath11k/QCA6390/hw2.0/board-2.bin
+[   13.115466] ath11k_pci 0000:01:00.0: failed to fetch board data for bus=pci,qmi-chip-id=0,qmi-board-id=255 from ath11k/QCA6390/hw2.0/board-2.bin
+[   13.116048] ath11k_pci 0000:01:00.0: failed to fetch board.bin from QCA6390/hw2.0
+[   13.116621] ath11k_pci 0000:01:00.0: qmi failed to fetch board file: -2
+[   13.117184] ath11k_pci 0000:01:00.0: failed to load board data file: -2
+TB371FC OK wlan
+TB371FC REPLY END

@@ -1,0 +1,191 @@
+wsl : wsl: �hKm0R localhost �NtM�n�FO*g\��P0R WSL0NAT !j_N�v WSL 
+所在位置 行:2 字符: 1
++ wsl -d Ubuntu-24.04 -u ubuntu -- bash -c 'ws=/mnt/c/Users/<HOSTUSER> ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (wsl: �hKm0..._N�v WSL :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+N/ec localhost �Nt0
+
+1ed70f9e7c86e89e2d490e237536ad60ca30d02a7b898239c744be1b900f4bcc  /var/tmp/tb371fc-adreno-20261128-ubuntu/wlan-qmi-id.tar.gz
+/var/tmp/tb371fc-adreno-20261128-ubuntu/m2-adreno/out/.config: OK
+/var/tmp/tb371fc-adreno-20261128-ubuntu/m2-qca6390/out/arch/arm64/boot/Image: OK
+/var/tmp/tb371fc-adreno-20261128-ubuntu/m2-qca6390/out/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-kexec-source.dtb: OK
+/var/tmp/tb371fc-adreno-20261128-ubuntu/m2-qca6390/memory-audit.json: OK
+/var/tmp/tb371fc-adreno-20261128-ubuntu/m2-qca6390/tb371fc-reboot: OK
+/var/tmp/tb371fc-adreno-20261128-ubuntu/m2-adreno/out/Module.symvers: OK
+/var/tmp/tb371fc-adreno-20261128-ubuntu/m2-adreno/out/include/config/kernel.release: OK
+/var/tmp/tb371fc-adreno-20261128-ubuntu/m2-qca6390/modules.sha256: OK
+/var/tmp/tb371fc-overnight-20261128/r108-v37/out/arch/arm64/boot/Image: OK
+Verified ARM64 Image, RAM, TLMM, SPMI, UFS and USB2. Display: none. Adreno: False. WLAN: True.
+/var/tmp/tb371fc-overnight-20261128/probe-base/s1/bin/busybox: OK
+[
+  {
+    "file": "boot.img",
+    "file_size": 46510080,
+    "header_version": 2,
+    "page_size": 4096,
+    "os_version": "11.0.0",
+    "sha256": "4395f05f72367dd519b3fd939f1e25d99bbfd77062d885888f2e2b325e59a2ad",
+    "kernel_size": 41478152,
+    "kernel_sha256": "95f9f4b96828de103f603ecffe7dc330055f9b6c269d20d1b01bae06770ff219",
+    "ramdisk_size": 4910012,
+    "ramdisk_sha256": "809e05c330835306a3679c3b9862fcdfab35811855f7c92a4bd775adbc071cc7",
+    "dtb_size": 112787,
+    "dtb_sha256": "420cb9bb6f2e461b0b1919adcb9fff524f8140ec1cac3e8896944e78eb5f36a8"
+  }
+]
+4395f05f72367dd519b3fd939f1e25d99bbfd77062d885888f2e2b325e59a2ad  /var/tmp/tb371fc-adreno-20261128-ubuntu/recovery-qca6390-qmi-id/bootstrap/diagnostic.img
+boot magic: ANDROID!
+kernel_size: 41478152
+kernel load address: 0x00008000
+ramdisk size: 4910012
+ramdisk load address: 0x01000000
+second bootloader size: 0
+second bootloader load address: 0x00000000
+kernel tags load address: 0x00000100
+page size: 4096
+os version: 11.0.0
+os patch level: 2024-02
+boot image header version: 2
+product name: 
+command line args: console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect efi=noruntime
+additional command line args: 
+recovery dtbo size: 0
+recovery dtbo offset: 0x0000000000000000
+boot header size: 1660
+dtb size: 112787
+dtb address: 0x0000000001f00000
+/mnt/c/Users/<HOSTUSER>/Documents/Codex/2026-11-20/new-chat-6/outputs/tb371fc-overnight-20261128/run-a-001/recovery-original.img: OK
+/var/tmp/tb371fc-overnight-20261128/probe-base/s1/bin/busybox: OK
+/var/tmp/tb371fc-r108-kexec-recovery/arm64-kexec-tools/sysroot/sbin/kexec: OK
+/var/tmp/tb371fc-r108-kexec-recovery/arm64-kexec-tools/sysroot/usr/lib/ld-linux-aarch64.so.1: OK
+/var/tmp/tb371fc-r108-kexec-recovery/arm64-kexec-tools/sysroot/usr/lib/aarch64-linux-gnu/libc.so.6: OK
+/var/tmp/tb371fc-r108-kexec-recovery/arm64-kexec-tools/sysroot/usr/lib/aarch64-linux-gnu/libz.so.1: OK
+/var/tmp/tb371fc-r108-kexec-recovery/arm64-kexec-tools/sysroot/usr/lib/aarch64-linux-gnu/libgcc_s.so.1: OK
+boot magic: ANDROID!
+kernel_size: 37445648
+kernel load address: 0x00008000
+ramdisk size: 28987228
+ramdisk load address: 0x01000000
+second bootloader size: 0
+second bootloader load address: 0x00000000
+kernel tags load address: 0x00000100
+page size: 4096
+os version: 99.87.36
+os patch level: 2099-12
+boot image header version: 2
+product name: 
+command line args: console=ttyMSM0,115200n8 earlycon=msm_geni_serial,0xa90000 androidboot.hardware=qcom androidboot.console=ttyMSM0 androidboot.memcg=1 lpm_levels.sleep_disabled=1 video=vfb:640x400,bpp=32,memsize=3072000 msm_rtb.filter=0x237 service_locator.enable=1 androidboot.usbcontroller=a600000.dwc3 swiotlb=2048 loop.max_part=7 cgroup.memory=nokmem,nosocket reboot=panic_warm buildvariant=user
+additional command line args: 
+recovery dtbo size: 4299963
+recovery dtbo offset: 0x0000000003f5d000
+boot header size: 1660
+dtb size: 1609107
+dtb address: 0x0000000001f00000
+stock/dtb: OK
+stock/recovery_dtbo: OK
+Verified ARM64 Image, RAM, TLMM, SPMI, UFS and USB2. Display: none. Adreno: False. WLAN: False.
+Image: OK
+board.dtb: OK
+initramfs.cpio.gz: OK
+cmdline: OK
+[
+  {
+    "file": "recovery.img",
+    "file_size": 79093760,
+    "header_version": 2,
+    "page_size": 4096,
+    "os_version": "99.87.36",
+    "sha256": "e0ab9003b813385aa17012bc485e1e807c77ba059d5a6052296af7b703d3eaa4",
+    "kernel_size": 50894864,
+    "kernel_sha256": "fc5f3832cf4e0f6aa421c3503e036fa7a00be0b05fa0a850a7b977bf66c30569",
+    "ramdisk_size": 22278684,
+    "ramdisk_sha256": "d9fd12305435e786e098fa4755a6d85ec2c9cffc9734e4bddad9a655ce265d7d",
+    "dtb_size": 1609179,
+    "dtb_sha256": "a2d8321e85e46cea0feb5007bf780ad00253eb168e07a7325e09c44c12dfdd5f",
+    "recovery_dtbo_size": 4299963,
+    "recovery_dtbo_sha256": "fddb6b6a128341c83679e5154520c0ba73cfd3728399acb8c92108c6d211bdf6"
+  }
+]
+e0ab9003b813385aa17012bc485e1e807c77ba059d5a6052296af7b703d3eaa4  /var/tmp/tb371fc-adreno-20261128-ubuntu/recovery-qca6390-qmi-id/tb371fc-source-recovery.img
+/mnt/c/Users/<HOSTUSER>/Documents/Codex/2026-11-20/new-chat-6/outputs/tb371fc-overnight-20261128/run-a-001/recovery-original.img: OK
+/var/tmp/tb371fc-overnight-20261128/probe-base/s1/bin/busybox: OK
+/var/tmp/tb371fc-r108-kexec-recovery/arm64-kexec-tools/sysroot/sbin/kexec: OK
+/var/tmp/tb371fc-r108-kexec-recovery/arm64-kexec-tools/sysroot/usr/lib/ld-linux-aarch64.so.1: OK
+/var/tmp/tb371fc-r108-kexec-recovery/arm64-kexec-tools/sysroot/usr/lib/aarch64-linux-gnu/libc.so.6: OK
+/var/tmp/tb371fc-r108-kexec-recovery/arm64-kexec-tools/sysroot/usr/lib/aarch64-linux-gnu/libz.so.1: OK
+/var/tmp/tb371fc-r108-kexec-recovery/arm64-kexec-tools/sysroot/usr/lib/aarch64-linux-gnu/libgcc_s.so.1: OK
+boot magic: ANDROID!
+kernel_size: 37445648
+kernel load address: 0x00008000
+ramdisk size: 28987228
+ramdisk load address: 0x01000000
+second bootloader size: 0
+second bootloader load address: 0x00000000
+kernel tags load address: 0x00000100
+page size: 4096
+os version: 99.87.36
+os patch level: 2099-12
+boot image header version: 2
+product name: 
+command line args: console=ttyMSM0,115200n8 earlycon=msm_geni_serial,0xa90000 androidboot.hardware=qcom androidboot.console=ttyMSM0 androidboot.memcg=1 lpm_levels.sleep_disabled=1 video=vfb:640x400,bpp=32,memsize=3072000 msm_rtb.filter=0x237 service_locator.enable=1 androidboot.usbcontroller=a600000.dwc3 swiotlb=2048 loop.max_part=7 cgroup.memory=nokmem,nosocket reboot=panic_warm buildvariant=user
+additional command line args: 
+recovery dtbo size: 4299963
+recovery dtbo offset: 0x0000000003f5d000
+boot header size: 1660
+dtb size: 1609107
+dtb address: 0x0000000001f00000
+stock/dtb: OK
+stock/recovery_dtbo: OK
+Verified ARM64 Image, RAM, TLMM, SPMI, UFS and USB2. Display: none. Adreno: False. WLAN: False.
+Image: OK
+board.dtb: OK
+initramfs.cpio.gz: OK
+cmdline: OK
+[
+  {
+    "file": "recovery.img",
+    "file_size": 79093760,
+    "header_version": 2,
+    "page_size": 4096,
+    "os_version": "99.87.36",
+    "sha256": "e0ab9003b813385aa17012bc485e1e807c77ba059d5a6052296af7b703d3eaa4",
+    "kernel_size": 50894864,
+    "kernel_sha256": "fc5f3832cf4e0f6aa421c3503e036fa7a00be0b05fa0a850a7b977bf66c30569",
+    "ramdisk_size": 22278684,
+    "ramdisk_sha256": "d9fd12305435e786e098fa4755a6d85ec2c9cffc9734e4bddad9a655ce265d7d",
+    "dtb_size": 1609179,
+    "dtb_sha256": "a2d8321e85e46cea0feb5007bf780ad00253eb168e07a7325e09c44c12dfdd5f",
+    "recovery_dtbo_size": 4299963,
+    "recovery_dtbo_sha256": "fddb6b6a128341c83679e5154520c0ba73cfd3728399acb8c92108c6d211bdf6"
+  }
+]
+e0ab9003b813385aa17012bc485e1e807c77ba059d5a6052296af7b703d3eaa4  /var/tmp/tb371fc-adreno-20261128-ubuntu/recovery-qca6390-qmi-id/repeat.img
+boot magic: ANDROID!
+kernel_size: 50894864
+kernel load address: 0x00008000
+ramdisk size: 22278684
+ramdisk load address: 0x01000000
+second bootloader size: 0
+second bootloader load address: 0x00000000
+kernel tags load address: 0x00000100
+page size: 4096
+os version: 99.87.36
+os patch level: 2099-12
+boot image header version: 2
+product name: 
+command line args: console=ttyMSM0,115200n8 androidboot.hardware=qcom androidboot.usbcontroller=a600000.dwc3 rdinit=/init loglevel=7 panic=0 raid=noautodetect efi=noruntime watchdog_v2.enable=0 maxcpus=1 tb371fc.capture-ram=1
+additional command line args: 
+recovery dtbo size: 4299963
+recovery dtbo offset: 0x00000000045cb000
+boot header size: 1660
+dtb size: 1609179
+dtb address: 0x0000000001f00000
+11439 blocks
+Verified boot v2 ID, Stage-1 bootargs and recovery capacity.
+BUILD_ONLY: /var/tmp/tb371fc-adreno-20261128-ubuntu/recovery-qca6390-qmi-id/tb371fc-source-recovery.img
+da8034f6de61fb893b09d88d3f52e6b08724a7ee8521d086683a2dc4224d21e0  tb371fc-m2-qca6390-pcie.img
+e0ab9003b813385aa17012bc485e1e807c77ba059d5a6052296af7b703d3eaa4  tb371fc-m2-qca6390-qmi-id.img
+420cb9bb6f2e461b0b1919adcb9fff524f8140ec1cac3e8896944e78eb5f36a8  board.dtb
+df576fa0523bfd4d32b46900d7ae034e1abddcd276b6fff7aeefb6a6f5dabc3b  pci-pwrctrl-pwrseq.ko

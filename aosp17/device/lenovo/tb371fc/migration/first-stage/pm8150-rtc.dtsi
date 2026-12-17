@@ -1,0 +1,13 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Copyright (c) 2017-2019, The Linux Foundation. All rights reserved.
+// Copyright (c) 2019, Linaro Limited
+// PM8150, SPMI SID 0. Same resources as qcom/pm8150.dtsi.
+// Do not grant the AP write access to the shared time counter.
+&{/soc@0/spmi@c440000/pmic@0} {
+    rtc@6000 {
+        compatible = "qcom,pm8941-rtc";
+        reg = <0x6000>, <0x6100>;
+        reg-names = "rtc", "alarm";
+        interrupts = <0 0x61 1 0>;
+    };
+};

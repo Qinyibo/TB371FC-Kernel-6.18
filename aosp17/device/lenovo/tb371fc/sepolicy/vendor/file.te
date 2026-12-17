@@ -1,0 +1,18 @@
+type vendor_tb_brightness, fs_type, sysfs_type;
+type vendor_tb_cpu_floor, fs_type, sysfs_type;
+type vendor_tb_gpu_floor, fs_type, sysfs_type;
+type vendor_tb_audio_lib, file_type, vendor_file_type;
+type vendor_tb_sensor_lib, file_type, vendor_file_type;
+type vendor_tb_audio_config, file_type, vendor_file_type;
+type vendor_tb_sensor_config, file_type, vendor_file_type;
+type vendor_tb_power_config, file_type, vendor_file_type;
+type vendor_tb_goodix_device, dev_type;
+type vendor_firmware_file, file_type, vendor_file_type;
+type vendor_tb_ath11k_firmware, file_type, vendor_file_type;
+type vendor_tb_tfa_firmware, file_type, vendor_file_type;
+type vendor_tb_modem_fw, file_type, vendor_file_type, contextmount_type;
+type vendor_tb_bt_fw, file_type, vendor_file_type, contextmount_type;
+type vendor_tb_qseecomd, domain;
+type vendor_tb_qseecomd_exec, exec_type, vendor_file_type, file_type;
+type vendor_tb_sg_device, dev_type;
+type vendor_tb_ssd_device, dev_type;

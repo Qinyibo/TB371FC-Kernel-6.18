@@ -1,0 +1,8 @@
+/* SPDX-License-Identifier: GPL-2.0-only */
+/* Exclude the high-memory window identified in the TB371FC kexec tests. */
+&{/reserved-memory} {
+	high-memory-guard@1d3000000 {
+		reg = <0x1 0xd3000000 0x0 0x05000000>;
+		no-map;
+	};
+};

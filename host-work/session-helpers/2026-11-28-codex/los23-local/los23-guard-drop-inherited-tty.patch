@@ -1,0 +1,20 @@
+diff --git a/guard.c b/guard.c
+--- a/guard.c
++++ b/guard.c
+@@ -164,16 +164,6 @@ static int handoff(void)
+         umount2("/sys", MNT_DETACH) ||
+         umount2("/proc", MNT_DETACH))
+         return -1;
+-    /* This descriptor survives Android init's /dev replacement and switch_root. */
+-    int tty = open("/dev/ttyGS0", O_WRONLY | O_NOCTTY | O_NONBLOCK);
+-    if (tty < 0)
+-        return -1;
+-    if (tty != 9) {
+-        int result = dup2(tty, 9);
+-        close(tty);
+-        if (result < 0)
+-            return -1;
+-    }
+     execl("/android-init", "init", (char *)NULL);
+     return -1;
+ }

@@ -1,0 +1,59 @@
+// SPDX-License-Identifier: Apache-2.0
+package {
+    default_applicable_licenses: ["tb371fc_hexagonrpc_license"],
+}
+
+license {
+    name: "tb371fc_hexagonrpc_license",
+    license_kinds: ["SPDX-license-identifier-GPL-3.0-or-later"],
+    license_text: ["hexagonrpc/COPYING"],
+}
+
+// linux-msm/hexagonrpc uses generated interface sources in interface/.
+// Build one arm64 daemon with the platform FastRPC UAPI from bionic.
+cc_binary {
+    name: "hexagonrpcd",
+    vendor: true,
+    compile_multilib: "64",
+    srcs: [
+        "hexagonrpc/libhexagonrpc/*.c",
+        "hexagonrpc/libhexagonrpc/interface/*.c",
+        "hexagonrpc/hexagonrpcd/*.c",
+        "hexagonrpc/hexagonrpcd/interface/*.c",
+    ],
+    local_include_dirs: ["hexagonrpc/include"],
+    cflags: [
+        "-DVERSION=\"3702396\"",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-unused-parameter",
+    ],
+    init_rc: ["hexagonrpcd.rc"],
+    required: [
+        "tb371fc.sensors.registry",
+        "tb371fc.sensors.config",
+        "tb371fc.sensors.reg_conf",
+    ],
+}
+
+install_symlink {
+    name: "tb371fc.sensors.registry",
+    vendor: true,
+    installed_location: "etc/hexagonrpcd-root/sensors/registry",
+    symlink_target: "/dev/sns_reg_rw",
+}
+
+install_symlink {
+    name: "tb371fc.sensors.config",
+    vendor: true,
+    installed_location: "etc/hexagonrpcd-root/sensors/config",
+    symlink_target: "/vendor/etc/sensors/config",
+}
+
+install_symlink {
+    name: "tb371fc.sensors.reg_conf",
+    vendor: true,
+    installed_location: "etc/hexagonrpcd-root/sensors/sns_reg.conf",
+    symlink_target: "/vendor/etc/sensors/sns_reg_config",
+}

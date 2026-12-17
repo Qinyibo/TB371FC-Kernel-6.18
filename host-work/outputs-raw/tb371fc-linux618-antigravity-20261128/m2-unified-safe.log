@@ -1,0 +1,42 @@
+=== push mm8013.ko rc=0 ===
+Loaded mm8013.ko for 6.18.64-tb371fc-diag-m2-dirty. SHA-256 745bbf90cd62cc52beaea3aec7bd1d8f64f593f058c6df5436129fb0b2801d4f
+
+=== push tb371fc-ktz8866.ko rc=0 ===
+Loaded tb371fc-ktz8866.ko for 6.18.64-tb371fc-diag-m2-dirty. SHA-256 302c1b571af9c274bae1595346e2d912d850e6dd00454975009e1bd5f6413f79
+
+=== push panel-novatek-nt36523.ko rc=0 ===
+Loaded panel-novatek-nt36523.ko for 6.18.64-tb371fc-diag-m2-dirty. SHA-256 5789c066884bde392437f406047fb33017e80f1833dc3a188b262bb2198431c4
+
+=== push nt36523_ts.ko rc=0 ===
+Loaded nt36523_ts.ko for 6.18.64-tb371fc-diag-m2-dirty. SHA-256 18ff296c7f5891009a8de4f6548e457e9dbf15d1e29eb4ce1f4efa5f64bdf93f
+
+=== uname ===
+Linux (none) 6.18.64-tb371fc-diag-m2-dirty #1 SMP PREEMPT Tue, 17 Nov 2026 11:11:40 +0100 aarch64 GNU/Linux
+TB371FC REPLY END
+
+=== lsmod ===
+nt36523_ts 40960 0 - Live 0xffff80007a86b000
+panel_novatek_nt36523 114688 0 - Live 0xffff80007a84c000
+tb371fc_ktz8866 12288 0 - Live 0xffff80007a846000
+mm8013 12288 0 - Live 0xffff80007a840000
+TB371FC REPLY END
+
+=== dmesg filtered ===
+[    1.353810] TB371FC-LINUX618-DIAG: entered initramfs
+[    2.362652] TB371FC-LINUX618-DIAG: hardware watchdog armed
+[    2.427678] TB371FC-LINUX618-DIAG: CDC ACM bound to a600000.usb
+[   20.117907] TB371FC-LINUX618-DIAG: insmod mm8013.ko sha256=745bbf90cd62cc52beaea3aec7bd1d8f64f593f058c6df5436129fb0b2801d4f
+[   20.122598] calling  init_module+0x0/0xfdc [mm8013] @ 1545
+[   20.123037] initcall init_module+0x0/0xfdc [mm8013] returned 0 after 35 usecs
+[   32.486657] TB371FC-LINUX618-DIAG: insmod tb371fc-ktz8866.ko sha256=302c1b571af9c274bae1595346e2d912d850e6dd00454975009e1bd5f6413f79
+[   32.491711] calling  init_module+0x0/0xfdc [tb371fc_ktz8866] @ 2908
+[   32.492342] initcall init_module+0x0/0xfdc [tb371fc_ktz8866] returned 0 after 53 usecs
+[   61.606390] TB371FC-LINUX618-DIAG: insmod panel-novatek-nt36523.ko sha256=5789c066884bde392437f406047fb33017e80f1833dc3a188b262bb2198431c4
+[   61.613268] calling  init_module+0x0/0xfdc [panel_novatek_nt36523] @ 6138
+[   61.613943] initcall init_module+0x0/0xfdc [panel_novatek_nt36523] returned 0 after 38 usecs
+[   82.449323] TB371FC-LINUX618-DIAG: insmod nt36523_ts.ko sha256=18ff296c7f5891009a8de4f6548e457e9dbf15d1e29eb4ce1f4efa5f64bdf93f
+[   82.455135] calling  init_module+0x0/0xfdc [nt36523_ts] @ 8421
+[   82.455811] initcall init_module+0x0/0xfdc [nt36523_ts] returned 0 after 42 usecs
+
+Sending reboot bootloader...
+STEP 3 PASS: M2 modules loaded & verified on [test tablet], returned to Fastboot!

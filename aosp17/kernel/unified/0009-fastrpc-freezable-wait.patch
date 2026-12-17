@@ -1,0 +1,16 @@
+Subject: [PATCH] misc: fastrpc: freeze userspace invokes in the completion wait
+
+Once rpmsg has accepted an invoke, restarting the ioctl after the
+suspend freezer interrupts it can submit a second DSP request. Let
+the freezer save the sleeping task in place. Keep normal signal
+handling and the kernel-initiated timeout unchanged.
+
+---
+diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
+--- a/drivers/misc/fastrpc.c
++++ b/drivers/misc/fastrpc.c
+@@ -1254 +1254,3 @@ static int fastrpc_internal_invoke(struct fastrpc_user *fl,  u32 kernel,
+-		err = wait_for_completion_interruptible(&ctx->work);
++		/* Freeze in place so suspend does not restart an in-flight RPC. */
++		err = wait_for_completion_state(&ctx->work,
++						TASK_INTERRUPTIBLE | TASK_FREEZABLE);

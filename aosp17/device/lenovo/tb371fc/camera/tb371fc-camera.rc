@@ -1,0 +1,10 @@
+# The boot kernel provides media controller, V4L2 and vb2 core.
+# Bind rear/front sensors and rear AF through CCI before CAMSS registers the media graph.
+on init
+    insmod /vendor/lib/modules/camcc-sm8250.ko
+    insmod /vendor/lib/modules/i2c-qcom-cci.ko
+    insmod /vendor/lib/modules/s5k4h7.ko
+    insmod /vendor/lib/modules/hi1339_raw.ko
+    insmod /vendor/lib/modules/tb371fc_gt9772.ko
+    insmod /vendor/lib/modules/videobuf2-dma-sg.ko
+    insmod /vendor/lib/modules/qcom-camss.ko

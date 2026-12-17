@@ -1,0 +1,98 @@
+--- a/etc/init/hw/init.target.rc
++++ b/etc/init/hw/init.target.rc
+@@ -209,17 +209,4 @@
+ #     group system
+ # 
+-#Peripheral manager
+-service vendor.per_mgr /vendor/bin/pm-service
+-    class core
+-    user system
+-    group system
+-    ioprio rt 4
+-
+-service vendor.per_proxy /vendor/bin/pm-proxy
+-    class core
+-    user system
+-    group system
+-    disabled
+-
+ service vendor.mdm_helper /vendor/bin/mdm_helper
+     class core
+@@ -230,10 +217,4 @@
+     class core
+     oneshot
+-
+-on property:init.svc.vendor.per_mgr=running
+-    start vendor.per_proxy
+-
+-on property:sys.shutdown.requested=*
+-    stop vendor.per_proxy
+ 
+ on property:vold.decrypt=trigger_restart_framework
+--- a/etc/vintf/manifest.xml
++++ b/etc/vintf/manifest.xml
+@@ -300,14 +300,4 @@
+     </hal>
+     <hal format="hidl">
+-        <name>vendor.qti.hardware.perf</name>
+-        <transport>hwbinder</transport>
+-        <version>2.2</version>
+-        <interface>
+-            <name>IPerf</name>
+-            <instance>default</instance>
+-        </interface>
+-        <fqname>@2.2::IPerf/default</fqname>
+-    </hal>
+-    <hal format="hidl">
+         <name>vendor.qti.hardware.qccvndhal</name>
+         <transport>hwbinder</transport>
+@@ -320,19 +310,4 @@
+     </hal>
+     <hal format="hidl">
+-        <name>vendor.qti.hardware.qteeconnector</name>
+-        <transport>hwbinder</transport>
+-        <version>1.0</version>
+-        <interface>
+-            <name>IAppConnector</name>
+-            <instance>default</instance>
+-        </interface>
+-        <interface>
+-            <name>IGPAppConnector</name>
+-            <instance>default</instance>
+-        </interface>
+-        <fqname>@1.0::IAppConnector/default</fqname>
+-        <fqname>@1.0::IGPAppConnector/default</fqname>
+-    </hal>
+-    <hal format="hidl">
+         <name>vendor.qti.hardware.sensorscalibrate</name>
+         <transport>hwbinder</transport>
+@@ -383,29 +358,4 @@
+         </interface>
+         <fqname>@1.0::IWifiStats/wifiStats</fqname>
+-    </hal>
+-    <hal format="hidl">
+-        <name>vendor.qti.hardware.wifidisplaysession</name>
+-        <transport>hwbinder</transport>
+-        <version>1.0</version>
+-        <interface>
+-            <name>IWifiDisplaySession</name>
+-            <instance>wifidisplaysession</instance>
+-        </interface>
+-        <interface>
+-            <name>IWifiDisplaySessionAudioTrack</name>
+-            <instance>wifidisplaysessionaudiotrack</instance>
+-        </interface>
+-        <interface>
+-            <name>IWifiDisplaySessionImageTrack</name>
+-            <instance>wifidisplaysessionimagetrack</instance>
+-        </interface>
+-        <interface>
+-            <name>IWifiDisplaySessionVideoTrack</name>
+-            <instance>wifidisplaysessionvideotrack</instance>
+-        </interface>
+-        <fqname>@1.0::IWifiDisplaySession/wifidisplaysession</fqname>
+-        <fqname>@1.0::IWifiDisplaySessionAudioTrack/wifidisplaysessionaudiotrack</fqname>
+-        <fqname>@1.0::IWifiDisplaySessionImageTrack/wifidisplaysessionimagetrack</fqname>
+-        <fqname>@1.0::IWifiDisplaySessionVideoTrack/wifidisplaysessionvideotrack</fqname>
+     </hal>
+     <hal format="hidl">

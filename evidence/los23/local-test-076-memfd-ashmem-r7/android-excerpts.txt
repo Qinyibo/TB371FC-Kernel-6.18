@@ -1,0 +1,11 @@
+01-09 07:55:47.059  1472  1472 D SystemServerTiming: StartWindowManagerService
+01-09 07:55:47.093  1472  1472 V SystemServerTiming: StartWindowManagerService took to complete: 34ms
+01-09 07:55:47.439  1472  1472 D SystemServerTiming: UpdatePackagesIfNeeded
+01-09 07:55:48.041  1472  1472 V SystemServerTiming: UpdatePackagesIfNeeded took to complete: 602ms
+01-09 07:55:48.413  1472  1472 D SystemServerTiming: StartAudioService
+01-09 07:55:48.413  1472  1472 I SystemServiceManager: Starting com.android.server.audio.AudioService$Lifecycle
+01-09 07:55:59.683   438   438 E sscrpcd : vendor/qcom/proprietary/adsprpc/src/fastrpc_apps_user.c:2875: Error 0x200: apps_dev_init failed for domain 0, errno No such file or directory
+01-09 07:55:59.683   438   438 E sscrpcd : vendor/qcom/proprietary/adsprpc/src/fastrpc_apps_user.c:2973: Error 0x200: open_dev (-1) failed for domain 0 (errno No such file or directory)
+01-09 07:55:59.683   438   438 E sscrpcd : vendor/qcom/proprietary/adsprpc/src/fastrpc_apps_user.c:1348: Error 0x200: remote_handle_open failed for adsp_default_listener (errno No such file or directory)
+01-09 07:55:59.683   438   438 E sscrpcd : vendor/qcom/proprietary/sensors-see/sscrpcd/src/sscrpcd.cpp:98:listener exits
+01-09 07:55:59.684   438   438 I sscrpcd : vendor/qcom/proprietary/adsprpc/src/fastrpc_apps_user.c:3024: fastrpc_apps_user_deinit done

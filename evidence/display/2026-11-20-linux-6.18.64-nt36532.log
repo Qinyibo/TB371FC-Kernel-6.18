@@ -1,0 +1,29 @@
+Kernel base fd7cfd39c88596fec816639ad83cbf3e9d316372
+Ubuntu clang version 21.1.8 (++20251221032922+2078da43e25a-1~exp1~20251221153059.70)
+Ubuntu LLD 21.1.8 (compatible with GNU linkers)
+
+Patch 0001-dt-bindings-display-add-tb371fc-panel-and-phy.patch
+Forward and reverse application checks passed
+checkpatch passed
+
+Patch 0002-drm-panel-nt36523-add-tb371fc-variants.patch
+Forward and reverse application checks passed
+checkpatch passed
+
+Patch 0003-drm-msm-dsi-add-tb371fc-phy.patch
+Forward and reverse application checks passed
+checkpatch passed
+
+SHA256 comparison of independent output directories
+Identical
+
+Panel module ELF and OF aliases
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Machine:                           AArch64
+alias=of:N*T*Clenovo,tb371fc-boe-nt36532
+alias=of:N*T*Clenovo,tb371fc-boe-nt36532C*
+alias=of:N*T*Clenovo,tb371fc-tianma-nt36532
+alias=of:N*T*Clenovo,tb371fc-tianma-nt36532C*
+
+Build state: BUILD_ONLY

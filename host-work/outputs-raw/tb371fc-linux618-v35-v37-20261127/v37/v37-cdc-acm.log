@@ -1,0 +1,2604 @@
+
+TB371FC-R108-STAGE1
+kernel: 4.19.325-perf+-recovery-kexec
+online CPUs: 0
+partitions:
+major minor  #blocks  name
+
+   1        0       8192 ram0
+   1        1       8192 ram1
+   1        2       8192 ram2
+   1        3       8192 ram3
+   1        4       8192 ram4
+   1        5       8192 ram5
+   1        6       8192 ram6
+   1        7       8192 ram7
+   1        8       8192 ram8
+   1        9       8192 ram9
+   1       10       8192 ram10
+   1       11       8192 ram11
+   1       12       8192 ram12
+   1       13       8192 ram13
+   1       14       8192 ram14
+   1       15       8192 ram15
+   8       80      32768 sdf
+   8       81        104 sdf1
+   8       82       2048 sdf2
+   8       83       2048 sdf3
+   8       84       2048 sdf4
+   8       85        128 sdf5
+   8       86       2048 sdf6
+   8       87       2048 sdf7
+   8       88       2048 sdf8
+   8       89          4 sdf9
+   8       64    2097152 sde
+   8       65        512 sde1
+   8       66       4096 sde2
+   8       67       8192 sde3
+   8       68     404480 sde4
+   8       69       1024 sde5
+   8       70       4096 sde6
+   8       71      32768 sde7
+   8       72       1024 sde8
+   8       73      65536 sde9
+   8       74        512 sde10
+   8       75      98304 sde11
+   8       76        512 sde12
+   8       77        512 sde13
+   8       78        128 sde14
+   8       79         80 sde15
+ 259        0         64 sde16
+ 259        1      24576 sde17
+ 259        2       2048 sde18
+ 259        3         32 sde19
+ 259        4         32 sde20
+ 259        5      32768 sde21
+ 259        6        128 sde22
+ 259        7       2048 sde23
+ 259        8        512 sde24
+ 259        9       4096 sde25
+ 259       10       8192 sde26
+ 259       11     404480 sde27
+ 259       12       1024 sde28
+ 259       13       4096 sde29
+ 259       14      32768 sde30
+ 259       15       1024 sde31
+ 259       16      65536 sde32
+ 259       17        512 sde33
+ 259       18      98304 sde34
+ 259       19        512 sde35
+ 259       20        512 sde36
+ 259       21        128 sde37
+ 259       22         80 sde38
+ 259       23         64 sde39
+ 259       24      24576 sde40
+ 259       25       2048 sde41
+ 259       26         32 sde42
+ 259       27         32 sde43
+ 259       28      32768 sde44
+ 259       29        128 sde45
+ 259       30       2048 sde46
+ 259       31          4 sde47
+ 259       32       1024 sde48
+ 259       33        256 sde49
+ 259       34        256 sde50
+ 259       35          4 sde51
+ 259       36          4 sde52
+ 259       37       8192 sde53
+ 259       38      65536 sde54
+ 259       39        128 sde55
+ 259       40        512 sde56
+ 259       41         28 sde57
+ 259       42        128 sde58
+ 259       43       4096 sde59
+   8       48      32768 sdd
+   8       49        104 sdd1
+   8       50        128 sdd2
+   8       51       2048 sdd3
+   8       52       1024 sdd4
+   8        0  122773504 sda
+   8        1          8 sda1
+   8        2      32768 sda2
+   8        3       1024 sda3
+   8        4        512 sda4
+   8        5        512 sda5
+   8        6   12582912 sda6
+   8        7     102400 sda7
+   8        8     102400 sda8
+   8        9         64 sda9
+   8       10         64 sda10
+   8       11      16384 sda11
+   8       12     131072 sda12
+   8       13     131072 sda13
+   8       14     131072 sda14
+   8       15  109541196 sda15
+   8       32       8192 sdc
+   8       33       3584 sdc1
+   8       34        128 sdc2
+   8       16       8192 sdb
+   8       17       3584 sdb1
+   8       18        128 sdb2
+R108 boot ID: ab3ca85f-12bb-4e25-8e68-83c4228dca36
+R108 PMIC boot and reset reasons:
+[    0.513473] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0 Power-on reason: Triggered from Hard Reset and 'cold' boot
+[    0.513501] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0: Power-off reason: Triggered from PS_HOLD (PS_HOLD/MSM Controlled Shutdown)
+[    0.514174] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150b@2:qcom,power-on@800: PMIC@SID2 Power-on reason: Triggered from CBL (External Power Supply) and 'cold' boot
+[    0.514200] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150b@2:qcom,power-on@800: PMIC@SID2: Power-off reason: Triggered from SOFT (Software)
+[    0.514423] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4 Power-on reason: Triggered from PON1 (Secondary PMIC) and 'cold' boot
+[    0.514449] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4: Power-off reason: Triggered from SOFT (Software)
+USB and UFS log tail:
+[    1.708501] ufshcd-qcom 1d84000.ufshc: ufshcd_wb_config: Write Booster Configured
+[    2.294792] msm-dwc3 a600000.ssusb: Linked as a consumer to regulator.55
+[    2.295393] dwc3 a600000.dwc3: Failed to get clk 'ref': -2
+[    2.295469] dwc3 a600000.dwc3: changing max_speed on rev 00000000
+[    2.296269] msm-dwc3 a600000.ssusb: unable to get ssphy device
+[    2.297001] msm-dwc3 a600000.ssusb: Dropping the link to regulator.55
+[    2.342741] msm-dwc3 a600000.ssusb: Linked as a consumer to regulator.55
+[    2.343281] dwc3 a600000.dwc3: Failed to get clk 'ref': -2
+[    2.343351] dwc3 a600000.dwc3: changing max_speed on rev 00000000
+[    2.344101] msm-dwc3 a600000.ssusb: unable to get ssphy device
+[    2.344909] msm-dwc3 a600000.ssusb: Dropping the link to regulator.55
+[    2.348626] msm-dwc3 a600000.ssusb: Linked as a consumer to regulator.55
+[    2.349296] dwc3 a600000.dwc3: Failed to get clk 'ref': -2
+[    2.349356] dwc3 a600000.dwc3: changing max_speed on rev 00000000
+[    2.351152] msm-dwc3 a600000.ssusb: Linked as a consumer to regulator.78
+[    2.500216] TB371FC-R108-STAGE1: CDC ACM bound to a600000.dwc3
+[    3.592066] msm-dwc3 a600000.ssusb: DWC3 exited from low power mode
+[    3.711713] msm-dwc3 a600000.ssusb: Avail curr from USB = 100
+[    4.061984] msm-dwc3 a600000.ssusb: Avail curr from USB = 900
+[    5.605241] TB371FC USB gadget report: 6.18 diagnostic kexec_loaded=1
+TB371FC-R108-STAGE1 END
+
+TB371FC-R108-STAGE1
+kernel: 4.19.325-perf+-recovery-kexec
+online CPUs: 0
+partitions:
+major minor  #blocks  name
+
+   1        0       8192 ram0
+   1        1       8192 ram1
+   1        2       8192 ram2
+   1        3       8192 ram3
+   1        4       8192 ram4
+   1        5       8192 ram5
+   1        6       8192 ram6
+   1        7       8192 ram7
+   1        8       8192 ram8
+   1        9       8192 ram9
+   1       10       8192 ram10
+   1       11       8192 ram11
+   1       12       8192 ram12
+   1       13       8192 ram13
+   1       14       8192 ram14
+   1       15       8192 ram15
+   8       80      32768 sdf
+   8       81        104 sdf1
+   8       82       2048 sdf2
+   8       83       2048 sdf3
+   8       84       2048 sdf4
+   8       85        128 sdf5
+   8       86       2048 sdf6
+   8       87       2048 sdf7
+   8       88       2048 sdf8
+   8       89          4 sdf9
+   8       64    2097152 sde
+   8       65        512 sde1
+   8       66       4096 sde2
+   8       67       8192 sde3
+   8       68     404480 sde4
+   8       69       1024 sde5
+   8       70       4096 sde6
+   8       71      32768 sde7
+   8       72       1024 sde8
+   8       73      65536 sde9
+   8       74        512 sde10
+   8       75      98304 sde11
+   8       76        512 sde12
+   8       77        512 sde13
+   8       78        128 sde14
+   8       79         80 sde15
+ 259        0         64 sde16
+ 259        1      24576 sde17
+ 259        2       2048 sde18
+ 259        3         32 sde19
+ 259        4         32 sde20
+ 259        5      32768 sde21
+ 259        6        128 sde22
+ 259        7       2048 sde23
+ 259        8        512 sde24
+ 259        9       4096 sde25
+ 259       10       8192 sde26
+ 259       11     404480 sde27
+ 259       12       1024 sde28
+ 259       13       4096 sde29
+ 259       14      32768 sde30
+ 259       15       1024 sde31
+ 259       16      65536 sde32
+ 259       17        512 sde33
+ 259       18      98304 sde34
+ 259       19        512 sde35
+ 259       20        512 sde36
+ 259       21        128 sde37
+ 259       22         80 sde38
+ 259       23         64 sde39
+ 259       24      24576 sde40
+ 259       25       2048 sde41
+ 259       26         32 sde42
+ 259       27         32 sde43
+ 259       28      32768 sde44
+ 259       29        128 sde45
+ 259       30       2048 sde46
+ 259       31          4 sde47
+ 259       32       1024 sde48
+ 259       33        256 sde49
+ 259       34        256 sde50
+ 259       35          4 sde51
+ 259       36          4 sde52
+ 259       37       8192 sde53
+ 259       38      65536 sde54
+ 259       39        128 sde55
+ 259       40        512 sde56
+ 259       41         28 sde57
+ 259       42        128 sde58
+ 259       43       4096 sde59
+   8       48      32768 sdd
+   8       49        104 sdd1
+   8       50        128 sdd2
+   8       51       2048 sdd3
+   8       52       1024 sdd4
+   8        0  122773504 sda
+   8        1          8 sda1
+   8        2      32768 sda2
+   8        3       1024 sda3
+   8        4        512 sda4
+   8        5        512 sda5
+   8        6   12582912 sda6
+   8        7     102400 sda7
+   8        8     102400 sda8
+   8        9         64 sda9
+   8       10         64 sda10
+   8       11      16384 sda11
+   8       12     131072 sda12
+   8       13     131072 sda13
+   8       14     131072 sda14
+   8       15  109541196 sda15
+   8       32       8192 sdc
+   8       33       3584 sdc1
+   8       34        128 sdc2
+   8       16       8192 sdb
+   8       17       3584 sdb1
+   8       18        128 sdb2
+R108 boot ID: ab3ca85f-12bb-4e25-8e68-83c4228dca36
+R108 PMIC boot and reset reasons:
+[    0.513473] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0 Power-on reason: Triggered from Hard Reset and 'cold' boot
+[    0.513501] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0: Power-off reason: Triggered from PS_HOLD (PS_HOLD/MSM Controlled Shutdown)
+[    0.514174] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150b@2:qcom,power-on@800: PMIC@SID2 Power-on reason: Triggered from CBL (External Power Supply) and 'cold' boot
+[    0.514200] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150b@2:qcom,power-on@800: PMIC@SID2: Power-off reason: Triggered from SOFT (Software)
+[    0.514423] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4 Power-on reason: Triggered from PON1 (Secondary PMIC) and 'cold' boot
+[    0.514449] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4: Power-off reason: Triggered from SOFT (Software)
+USB and UFS log tail:
+[    2.294792] msm-dwc3 a600000.ssusb: Linked as a consumer to regulator.55
+[    2.295393] dwc3 a600000.dwc3: Failed to get clk 'ref': -2
+[    2.295469] dwc3 a600000.dwc3: changing max_speed on rev 00000000
+[    2.296269] msm-dwc3 a600000.ssusb: unable to get ssphy device
+[    2.297001] msm-dwc3 a600000.ssusb: Dropping the link to regulator.55
+[    2.342741] msm-dwc3 a600000.ssusb: Linked as a consumer to regulator.55
+[    2.343281] dwc3 a600000.dwc3: Failed to get clk 'ref': -2
+[    2.343351] dwc3 a600000.dwc3: changing max_speed on rev 00000000
+[    2.344101] msm-dwc3 a600000.ssusb: unable to get ssphy device
+[    2.344909] msm-dwc3 a600000.ssusb: Dropping the link to regulator.55
+[    2.348626] msm-dwc3 a600000.ssusb: Linked as a consumer to regulator.55
+[    2.349296] dwc3 a600000.dwc3: Failed to get clk 'ref': -2
+[    2.349356] dwc3 a600000.dwc3: changing max_speed on rev 00000000
+[    2.351152] msm-dwc3 a600000.ssusb: Linked as a consumer to regulator.78
+[    2.500216] TB371FC-R108-STAGE1: CDC ACM bound to a600000.dwc3
+[    3.592066] msm-dwc3 a600000.ssusb: DWC3 exited from low power mode
+[    3.711713] msm-dwc3 a600000.ssusb: Avail curr from USB = 100
+[    4.061984] msm-dwc3 a600000.ssusb: Avail curr from USB = 900
+[    5.605241] TB371FC USB gadget report: 6.18 diagnostic kexec_loaded=1
+[    7.610783] TB371FC USB gadget report: 6.18 handoff ready: waiting for one host trigger
+TB371FC-R108-STAGE1 END
+TB371FC-LINUX618
+
+TB371FC-R108-STAGE1
+kernel: 4.19.325-perf+-recovery-kexec
+online CPUs: 0
+partitions:
+major minor  #blocks  name
+
+   1        0       8192 ram0
+   1        1       8192 ram1
+   1        2       8192 ram2
+   1        3       8192 ram3
+   1        4       8192 ram4
+   1        5       8192 ram5
+   1        6       8192 ram6
+   1        7       8192 ram7
+   1        8       8192 ram8
+   1        9       8192 ram9
+   1       10       8192 ram10
+   1       11       8192 ram11
+   1       12       8192 ram12
+   1       13       8192 ram13
+   1       14       8192 ram14
+   1       15       8192 ram15
+   8       80      32768 sdf
+   8       81        104 sdf1
+   8       82       2048 sdf2
+   8       83       2048 sdf3
+   8       84       2048 sdf4
+   8       85        128 sdf5
+   8       86       2048 sdf6
+   8       87       2048 sdf7
+   8       88       2048 sdf8
+   8       89          4 sdf9
+   8       64    2097152 sde
+   8       65        512 sde1
+   8       66       4096 sde2
+   8       67       8192 sde3
+   8       68     404480 sde4
+   8       69       1024 sde5
+   8       70       4096 sde6
+   8       71      32768 sde7
+   8       72       1024 sde8
+   8       73      65536 sde9
+   8       74        512 sde10
+   8       75      98304 sde11
+   8       76        512 sde12
+   8       77        512 sde13
+   8       78        128 sde14
+   8       79         80 sde15
+ 259        0         64 sde16
+ 259        1      24576 sde17
+ 259        2       2048 sde18
+ 259        3         32 sde19
+ 259        4         32 sde20
+ 259        5      32768 sde21
+ 259        6        128 sde22
+ 259        7       2048 sde23
+ 259        8        512 sde24
+ 259        9       4096 sde25
+ 259       10       8192 sde26
+ 259       11     404480 sde27
+ 259       12       1024 sde28
+ 259       13       4096 sde29
+ 259       14      32768 sde30
+ 259       15       1024 sde31
+ 259       16      65536 sde32
+ 259       17        512 sde33
+ 259       18      98304 sde34
+ 259       19        512 sde35
+ 259       20        512 sde36
+ 259       21        128 sde37
+ 259       22         80 sde38
+ 259       23         64 sde39
+ 259       24      24576 sde40
+ 259       25       2048 sde41
+ 259       26         32 sde42
+ 259       27         32 sde43
+ 259       28      32768 sde44
+ 259       29        128 sde45
+ 259       30       2048 sde46
+ 259       31          4 sde47
+ 259       32       1024 sde48
+ 259       33        256 sde49
+ 259       34        256 sde50
+ 259       35          4 sde51
+ 259       36          4 sde52
+ 259       37       8192 sde53
+ 259       38      65536 sde54
+ 259       39        128 sde55
+ 259       40        512 sde56
+ 259       41         28 sde57
+ 259       42        128 sde58
+ 259       43       4096 sde59
+   8       48      32768 sdd
+   8       49        104 sdd1
+   8       50        128 sdd2
+   8       51       2048 sdd3
+   8       52       1024 sdd4
+   8        0  122773504 sda
+   8        1          8 sda1
+   8        2      32768 sda2
+   8        3       1024 sda3
+   8        4        512 sda4
+   8        5        512 sda5
+   8        6   12582912 sda6
+   8        7     102400 sda7
+   8        8     102400 sda8
+   8        9         64 sda9
+   8       10         64 sda10
+   8       11      16384 sda11
+   8       12     131072 sda12
+   8       13     131072 sda13
+   8       14     131072 sda14
+   8       15  109541196 sda15
+   8       32       8192 sdc
+   8       33       3584 sdc1
+   8       34        128 sdc2
+   8       16       8192 sdb
+   8       17       3584 sdb1
+   8       18        128 sdb2
+R108 boot ID: ab3ca85f-12bb-4e25-8e68-83c4228dca36
+R108 PMIC boot and reset reasons:
+[    0.513473] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0 Power-on reason: Triggered from Hard Reset and 'cold' boot
+[    0.513501] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0: Power-off reason: Triggered from PS_HOLD (PS_HOLD/MSM Controlled Shutdown)
+[    0.514174] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150b@2:qcom,power-on@800: PMIC@SID2 Power-on reason: Triggered from CBL (External Power Supply) and 'cold' boot
+[    0.514200] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150b@2:qcom,power-on@800: PMIC@SID2: Power-off reason: Triggered from SOFT (Software)
+[    0.514423] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4 Power-on reason: Triggered from PON1 (Secondary PMIC) and 'cold' boot
+[    0.514449] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4: Power-off reason: Triggered from SOFT (Software)
+USB and UFS log tail:
+[    2.297001] msm-dwc3 a600000.ssusb: Dropping the link to regulator.55
+[    2.342741] msm-dwc3 a600000.ssusb: Linked as a consumer to regulator.55
+[    2.343281] dwc3 a600000.dwc3: Failed to get clk 'ref': -2
+[    2.343351] dwc3 a600000.dwc3: changing max_speed on rev 00000000
+[    2.344101] msm-dwc3 a600000.ssusb: unable to get ssphy device
+[    2.344909] msm-dwc3 a600000.ssusb: Dropping the link to regulator.55
+[    2.348626] msm-dwc3 a600000.ssusb: Linked as a consumer to regulator.55
+[    2.349296] dwc3 a600000.dwc3: Failed to get clk 'ref': -2
+[    2.349356] dwc3 a600000.dwc3: changing max_speed on rev 00000000
+[    2.351152] msm-dwc3 a600000.ssusb: Linked as a consumer to regulator.78
+[    2.500216] TB371FC-R108-STAGE1: CDC ACM bound to a600000.dwc3
+[    3.592066] msm-dwc3 a600000.ssusb: DWC3 exited from low power mode
+[    3.711713] msm-dwc3 a600000.ssusb: Avail curr from USB = 100
+[    4.061984] msm-dwc3 a600000.ssusb: Avail curr from USB = 900
+[    5.605241] TB371FC USB gadget report: 6.18 diagnostic kexec_loaded=1
+[    7.610783] TB371FC USB gadget report: 6.18 handoff ready: waiting for one host trigger
+[   13.459712] TB371FC USB gadget report: 6.18 handoff trigger accepted
+[   13.461276] TB371FC USB gadget report: R108 stage-1 CNSS disabled in runtime device tree
+[   13.462305] TB371FC USB gadget report: 6.18 handoff: MSM apps watchdog not started (watchdog_v2.enable=0)
+[   13.462348] TB371FC USB gadget report: 6.18 handoff armed: kernel shutdown without explicit UDC unbind
+TB371FC-R108-STAGE1 END
+
+TB371FC-R108-STAGE1
+kernel: 4.19.325-perf+-recovery-kexec
+online CPUs: 0
+partitions:
+major minor  #blocks  name
+
+   1        0       8192 ram0
+   1        1       8192 ram1
+   1        2       8192 ram2
+   1        3       8192 ram3
+   1        4       8192 ram4
+   1        5       8192 ram5
+   1        6       8192 ram6
+   1        7       8192 ram7
+   1        8       8192 ram8
+   1        9       8192 ram9
+   1       10       8192 ram10
+   1       11       8192 ram11
+   1       12       8192 ram12
+   1       13       8192 ram13
+   1       14       8192 ram14
+   1       15       8192 ram15
+   8       80      32768 sdf
+   8       81        104 sdf1
+   8       82       2048 sdf2
+   8       83       2048 sdf3
+   8       84       2048 sdf4
+   8       85        128 sdf5
+   8       86       2048 sdf6
+   8       87       2048 sdf7
+   8       88       2048 sdf8
+   8       89          4 sdf9
+   8       64    2097152 sde
+   8       65        512 sde1
+   8       66       4096 sde2
+   8       67       8192 sde3
+   8       68     404480 sde4
+   8       69       1024 sde5
+   8       70       4096 sde6
+   8       71      32768 sde7
+   8       72       1024 sde8
+   8       73      65536 sde9
+   8       74        512 sde10
+   8       75      98304 sde11
+   8       76        512 sde12
+   8       77        512 sde13
+   8       78        128 sde14
+   8       79         80 sde15
+ 259        0         64 sde16
+ 259        1      24576 sde17
+ 259        2       2048 sde18
+ 259        3         32 sde19
+ 259        4         32 sde20
+ 259        5      32768 sde21
+ 259        6        128 sde22
+ 259        7       2048 sde23
+ 259        8        512 sde24
+ 259        9       4096 sde25
+ 259       10       8192 sde26
+ 259       11     404480 sde27
+ 259       12       1024 sde28
+ 259       13       4096 sde29
+ 259       14      32768 sde30
+ 259       15       1024 sde31
+ 259       16      65536 sde32
+ 259       17        512 sde33
+ 259       18      98304 sde34
+ 259       19        512 sde35
+ 259       20        512 sde36
+ 259       21        128 sde37
+ 259       22         80 sde38
+ 259       23         64 sde39
+ 259       24      24576 sde40
+ 259       25       2048 sde41
+ 259       26         32 sde42
+ 259       27         32 sde43
+ 259       28      32768 sde44
+ 259       29        128 sde45
+ 259       30       2048 sde46
+ 259       31          4 sde47
+ 259       32       1024 sde48
+ 259       33        256 sde49
+ 259       34        256 sde50
+ 259       35          4 sde51
+ 259       36          4 sde52
+ 259       37       8192 sde53
+ 259       38      65536 sde54
+ 259       39        128 sde55
+ 259       40        512 sde56
+ 259       41         28 sde57
+ 259       42        128 sde58
+ 259       43       4096 sde59
+   8       48      32768 sdd
+   8       49        104 sdd1
+   8       50        128 sdd2
+   8       51       2048 sdd3
+   8       52       1024 sdd4
+   8        0  122773504 sda
+   8        1          8 sda1
+   8        2      32768 sda2
+   8        3       1024 sda3
+   8        4        512 sda4
+   8        5        512 sda5
+   8        6   12582912 sda6
+   8        7     102400 sda7
+   8        8     102400 sda8
+   8        9         64 sda9
+   8       10         64 sda10
+   8       11      16384 sda11
+   8       12     131072 sda12
+   8       13     131072 sda13
+   8       14     131072 sda14
+   8       15  109541196 sda15
+   8       32       8192 sdc
+   8       33       3584 sdc1
+   8       34        128 sdc2
+   8       16       8192 sdb
+   8       17       3584 sdb1
+   8       18        128 sdb2
+R108 boot ID: ab3ca85f-12bb-4e25-8e68-83c4228dca36
+R108 PMIC boot and reset reasons:
+[    0.513473] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0 Power-on reason: Triggered from Hard Reset and 'cold' boot
+[    0.513501] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150@0:qcom,power-on@800: PMIC@SID0: Power-off reason: Triggered from PS_HOLD (PS_HOLD/MSM Controlled Shutdown)
+[    0.514174] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150b@2:qcom,power-on@800: PMIC@SID2 Power-on reason: Triggered from CBL (External Power Supply) and 'cold' boot
+[    0.514200] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150b@2:qcom,power-on@800: PMIC@SID2: Power-off reason: Triggered from SOFT (Software)
+[    0.514423] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4 Power-on reason: Triggered from PON1 (Secondary PMIC) and 'cold' boot
+[    0.514449] qcom,qpnp-power-on c440000.qcom,spmi:qcom,pm8150l@4:qcom,power-on@800: PMIC@SID4: Power-off reason: Triggered from SOFT (Software)
+USB and UFS log tail:
+[    2.297001] msm-dwc3 a600000.ssusb: Dropping the link to regulator.55
+[    2.342741] msm-dwc3 a600000.ssusb: Linked as a consumer to regulator.55
+[    2.343281] dwc3 a600000.dwc3: Failed to get clk 'ref': -2
+[    2.343351] dwc3 a600000.dwc3: changing max_speed on rev 00000000
+[    2.344101] msm-dwc3 a600000.ssusb: unable to get ssphy device
+[    2.344909] msm-dwc3 a600000.ssusb: Dropping the link to regulator.55
+[    2.348626] msm-dwc3 a600000.ssusb: Linked as a consumer to regulator.55
+[    2.349296] dwc3 a600000.dwc3: Failed to get clk 'ref': -2
+[    2.349356] dwc3 a600000.dwc3: changing max_speed on rev 00000000
+[    2.351152] msm-dwc3 a600000.ssusb: Linked as a consumer to regulator.78
+[    2.500216] TB371FC-R108-STAGE1: CDC ACM bound to a600000.dwc3
+[    3.592066] msm-dwc3 a600000.ssusb: DWC3 exited from low power mode
+[    3.711713] msm-dwc3 a600000.ssusb: Avail curr from USB = 100
+[    4.061984] msm-dwc3 a600000.ssusb: Avail curr from USB = 900
+[    5.605241] TB371FC USB gadget report: 6.18 diagnostic kexec_loaded=1
+[    7.610783] TB371FC USB gadget report: 6.18 handoff ready: waiting for one host trigger
+[   13.459712] TB371FC USB gadget report: 6.18 handoff trigger accepted
+[   13.461276] TB371FC USB gadget report: R108 stage-1 CNSS disabled in runtime device tree
+[   13.462305] TB371FC USB gadget report: 6.18 handoff: MSM apps watchdog not started (watchdog_v2.enable=0)
+[   13.462348] TB371FC USB gadget report: 6.18 handoff armed: kernel shutdown without explicit UDC unbind
+TB371FC-R108-STAGE1 END
+
+TB371FC-LINUX618-DIAG
+kernel: 6.18.64-tb371fc-diag
+online CPUs: 0-7
+boot ID: 861e9d05-9787-492b-9f41-fbf2af8c8017
+partitions:
+major minor  #blocks  name
+
+   8        0  122773504 sda
+   8        1          8 sda1
+   8        2      32768 sda2
+   8        3       1024 sda3
+   8        4        512 sda4
+   8        5        512 sda5
+   8        6   12582912 sda6
+   8        7     102400 sda7
+   8        8     102400 sda8
+   8        9         64 sda9
+   8       10         64 sda10
+   8       11      16384 sda11
+   8       12     131072 sda12
+   8       13     131072 sda13
+   8       14     131072 sda14
+   8       15  109541196 sda15
+   8       16       8192 sdb
+   8       17       3584 sdb1
+   8       18        128 sdb2
+   8       32       8192 sdc
+   8       33       3584 sdc1
+   8       34        128 sdc2
+   8       48      32768 sdd
+   8       49        104 sdd1
+   8       50        128 sdd2
+   8       51       2048 sdd3
+   8       52       1024 sdd4
+   8       64    2097152 sde
+   8       65        512 sde1
+   8       66       4096 sde2
+   8       67       8192 sde3
+   8       68     404480 sde4
+   8       69       1024 sde5
+   8       70       4096 sde6
+   8       71      32768 sde7
+   8       72       1024 sde8
+   8       73      65536 sde9
+   8       74        512 sde10
+   8       75      98304 sde11
+   8       76        512 sde12
+   8       77        512 sde13
+   8       78        128 sde14
+   8       79         80 sde15
+ 259        0         64 sde16
+ 259        1      24576 sde17
+ 259        2       2048 sde18
+ 259        3         32 sde19
+ 259        4         32 sde20
+ 259        5      32768 sde21
+ 259        6        128 sde22
+ 259        7       2048 sde23
+ 259        8        512 sde24
+ 259        9       4096 sde25
+ 259       10       8192 sde26
+ 259       11     404480 sde27
+ 259       12       1024 sde28
+ 259       13       4096 sde29
+ 259       14      32768 sde30
+ 259       15       1024 sde31
+ 259       16      65536 sde32
+ 259       17        512 sde33
+ 259       18      98304 sde34
+ 259       19        512 sde35
+ 259       20        512 sde36
+ 259       21        128 sde37
+ 259       22         80 sde38
+ 259       23         64 sde39
+ 259       24      24576 sde40
+ 259       25       2048 sde41
+ 259       26         32 sde42
+ 259       27         32 sde43
+ 259       28      32768 sde44
+ 259       29        128 sde45
+ 259       30       2048 sde46
+ 259       31          4 sde47
+ 259       32       1024 sde48
+ 259       33        256 sde49
+ 259       34        256 sde50
+ 259       35          4 sde51
+ 259       36          4 sde52
+ 259       37       8192 sde53
+ 259       38      65536 sde54
+ 259       39        128 sde55
+ 259       40        512 sde56
+ 259       41         28 sde57
+ 259       42        128 sde58
+ 259       43       4096 sde59
+   8       80      32768 sdf
+   8       81        104 sdf1
+   8       82       2048 sdf2
+   8       83       2048 sdf3
+   8       84       2048 sdf4
+   8       85        128 sdf5
+   8       86       2048 sdf6
+   8       87       2048 sdf7
+   8       88       2048 sdf8
+   8       89          4 sdf9
+interrupts:
+           CPU0       CPU1       CPU2       CPU3       CPU4       CPU5       CPU6       CPU7       
+ 11:       1807       2546       2239        982       1545       2917       2242       2880    GICv3  27 Level     arch_timer
+ 13:        108          0          0          0          0          0          0          0    GICv3 261 Level     ipcc_0
+ 15:        443          0          0          0          0          0          0          0    GICv3  37 Level     apps_rsc
+ 16:        109          0          0          0          0          0          0          0     ipcc   0 Edge      aoss-qmp
+ 17:          0          0          0          0          0          0          0          0     ipcc 196610 Edge      smp2p-adsp
+ 18:          0          0          0          0          0          0          0          0     ipcc 393218 Edge      smp2p-cdsp
+ 19:          0          0          0          0          0          0          0          0     ipcc 262146 Edge      smp2p-slpi
+ 20:          0          0          0          0          0          0          0          0    GICv3 704 Level     arm-smmu global fault
+ 21:          0          0          0          0          0          0          0          0    GICv3 705 Level     arm-smmu global fault
+ 30:          0          0          0          0          0          0          0          0    GICv3  96 Level     arm-smmu global fault
+ 31:          0          0          0          0          0          0          0          0    GICv3  97 Level     arm-smmu global fault
+ 32:          0          0          0          0          0          0          0          0    GICv3 129 Level     arm-smmu-context-fault
+ 33:          0          0          0          0          0          0          0          0    GICv3 130 Level     arm-smmu-context-fault
+ 34:          0          0          0          0          0          0          0          0    GICv3 131 Level     arm-smmu-context-fault
+ 35:          0          0          0          0          0          0          0          0    GICv3 132 Level     arm-smmu-context-fault
+129:          0          0          0          0          0          0          0          0    GICv3 538 Level     c263000.thermal-sensor
+130:          0          0          0          0          0          0          0          0    GICv3 540 Level     c263000.thermal-sensor
+131:          0          0          0          0          0          0          0          0    GICv3 539 Level     c265000.thermal-sensor
+132:          0          0          0          0          0          0          0          0    GICv3 541 Level     c265000.thermal-sensor
+133:          0          0          0          0          0          0          0          0    GICv3  32 Edge      wdt_bark
+135:         45        157        141         11          5          3          7          3    GICv3  38 Level     arch_mem_timer
+136:          0          0          0          0          0          0          0          0    GICv3  23 Level     arm-pmu
+137:          0          0          0          0          0          0          0          0    GICv3  62 Level     dcvsh-irq-0
+138:          0          0          0          0          0          0          0          0    GICv3  63 Level     dcvsh-irq-4
+139:          0          0          0          0          0          0          0          0    GICv3  51 Level     dcvsh-irq-7
+140:          0          0          0          0          0          0          0          0    GICv3 304 Level     bam_dma
+141:         12          0          0          0          0          0          0          0    GICv3 113 Level     9091000.pmu
+142:          7          0          0          0          0          0          0          0    GICv3 613 Level     90b6400.pmu
+143:          0          0          0          0          0          0          0          0      PDC  14 Edge      dp_hs_phy_irq
+144:          0          0          0          0          0          0          0          0      PDC  15 Edge      dm_hs_phy_irq
+145:          0          0          0          0          0          0          0          0      PDC  17 Level     ss_phy_irq
+146:        118          0          0          0          0          0          0          0    GICv3 165 Level     dwc3
+147:        382          0          0          0          0          0          0          0    GICv3 297 Level     ufshcd
+IPI0:        64         30         32         16         37         41         28         58       Rescheduling interrupts
+IPI1:       532        467        341        259        478        263        320        525       Function call interrupts
+IPI2:         0          0          0          0          0          0          0          0       CPU stop interrupts
+IPI3:         0          0          0          0          0          0          0          0       CPU stop NMIs
+IPI4:         9         15         27         13          3          3          6          8       Timer broadcast interrupts
+IPI5:        70         28         17         25         31         27          9         71       IRQ work interrupts
+IPI6:         0          0          0          0          0          0          0          0       CPU backtrace interrupts
+IPI7:         0          0          0          0          0          0          0          0       KGDB roundup interrupts
+Err:          0
+deferred devices:
+3370000.codec	va_macro: unable to get macro clock
+33c0000.pinctrl	qcom-sm8250-lpass-lpi-pinctrl: Failed to get clk 'core'
+dmesg (last 1048576 bytes):
+[   12.342840] initcall hantro_driver_init+0x0/0x28 returned 0 after 212 usecs
+[   12.344574] calling  uvc_init+0x0/0x54 @ 1
+[   12.346300] usbcore: registered new interface driver uvcvideo
+[   12.348016] initcall uvc_init+0x0/0x54 returned 0 after 1734 usecs
+[   12.349745] calling  ptp_dte_driver_init+0x0/0x28 @ 1
+[   12.351537] initcall ptp_dte_driver_init+0x0/0x28 returned 0 after 79 usecs
+[   12.353273] calling  ptp_kvm_init+0x0/0x88 @ 1
+[   12.354984] initcall ptp_kvm_init+0x0/0x88 returned -95 after 0 usecs
+[   12.356705] calling  vmclock_platform_driver_init+0x0/0x28 @ 1
+[   12.358489] initcall vmclock_platform_driver_init+0x0/0x28 returned 0 after 62 usecs
+[   12.360226] calling  ptp_qoriq_driver_init+0x0/0x28 @ 1
+[   12.362032] initcall ptp_qoriq_driver_init+0x0/0x28 returned 0 after 85 usecs
+[   12.363762] calling  msm_restart_driver_init+0x0/0x28 @ 1
+[   12.365565] initcall msm_restart_driver_init+0x0/0x28 returned 0 after 82 usecs
+[   12.367296] calling  qcom_pon_driver_init+0x0/0x28 @ 1
+[   12.369141] initcall qcom_pon_driver_init+0x0/0x28 returned 0 after 131 usecs
+[   12.370885] calling  tdx_ec_driver_init+0x0/0x28 @ 1
+[   12.372612] initcall tdx_ec_driver_init+0x0/0x28 returned 0 after 14 usecs
+[   12.374348] calling  xgene_reboot_driver_init+0x0/0x28 @ 1
+[   12.376142] initcall xgene_reboot_driver_init+0x0/0x28 returned 0 after 80 usecs
+[   12.377887] calling  syscon_reboot_driver_init+0x0/0x28 @ 1
+[   12.379700] initcall syscon_reboot_driver_init+0x0/0x28 returned 0 after 90 usecs
+[   12.381443] calling  syscon_poweroff_driver_init+0x0/0x28 @ 1
+[   12.383250] initcall syscon_poweroff_driver_init+0x0/0x28 returned 0 after 79 usecs
+[   12.384988] calling  syscon_reboot_mode_driver_init+0x0/0x28 @ 1
+[   12.386796] initcall syscon_reboot_mode_driver_init+0x0/0x28 returned 0 after 78 usecs
+[   12.388541] calling  nvmem_reboot_mode_driver_init+0x0/0x28 @ 1
+[   12.390342] initcall nvmem_reboot_mode_driver_init+0x0/0x28 returned 0 after 75 usecs
+[   12.392081] calling  pwrseq_qcom_wcn_driver_init+0x0/0x28 @ 1
+[   12.393922] initcall pwrseq_qcom_wcn_driver_init+0x0/0x28 returned 0 after 114 usecs
+[   12.395663] calling  sbs_battery_driver_init+0x0/0x28 @ 1
+[   12.397393] initcall sbs_battery_driver_init+0x0/0x28 returned 0 after 15 usecs
+[   12.399124] calling  bq27xxx_battery_i2c_driver_init+0x0/0x28 @ 1
+[   12.400856] initcall bq27xxx_battery_i2c_driver_init+0x0/0x28 returned 0 after 9 usecs
+[   12.402603] calling  max17042_init+0x0/0x60 @ 1
+[   12.404393] initcall max17042_init+0x0/0x60 returned 0 after 81 usecs
+[   12.406132] calling  mt6360_charger_driver_init+0x0/0x28 @ 1
+[   12.407934] initcall mt6360_charger_driver_init+0x0/0x28 returned 0 after 79 usecs
+[   12.409678] calling  bq25890_driver_init+0x0/0x28 @ 1
+[   12.411411] initcall bq25890_driver_init+0x0/0x28 returned 0 after 13 usecs
+[   12.413141] calling  bq25980_driver_init+0x0/0x28 @ 1
+[   12.414872] initcall bq25980_driver_init+0x0/0x28 returned 0 after 10 usecs
+[   12.416610] calling  rk817_charger_driver_init+0x0/0x28 @ 1
+[   12.418406] initcall rk817_charger_driver_init+0x0/0x28 returned 0 after 65 usecs
+[   12.420146] calling  cros_chctl_driver_init+0x0/0x28 @ 1
+[   12.421942] initcall cros_chctl_driver_init+0x0/0x28 returned 0 after 65 usecs
+[   12.423685] calling  cros_pchg_driver_init+0x0/0x28 @ 1
+[   12.425473] initcall cros_pchg_driver_init+0x0/0x28 returned 0 after 61 usecs
+[   12.427212] calling  scmi_hwmon_drv_init+0x0/0x30 @ 1
+[   12.428956] initcall scmi_hwmon_drv_init+0x0/0x30 returned 0 after 15 usecs
+[   12.430701] calling  scpi_hwmon_platdrv_init+0x0/0x28 @ 1
+[   12.432517] initcall scpi_hwmon_platdrv_init+0x0/0x28 returned 0 after 92 usecs
+[   12.434256] calling  cros_ec_hwmon_driver_init+0x0/0x28 @ 1
+[   12.436045] initcall cros_ec_hwmon_driver_init+0x0/0x28 returned 0 after 63 usecs
+[   12.437791] calling  gpio_fan_driver_init+0x0/0x28 @ 1
+[   12.439588] initcall gpio_fan_driver_init+0x0/0x28 returned 0 after 77 usecs
+[   12.441338] calling  ina2xx_driver_init+0x0/0x28 @ 1
+[   12.443069] initcall ina2xx_driver_init+0x0/0x28 returned 0 after 13 usecs
+[   12.444804] calling  ina3221_i2c_driver_init+0x0/0x28 @ 1
+[   12.446547] initcall ina3221_i2c_driver_init+0x0/0x28 returned 0 after 12 usecs
+[   12.448282] calling  jc42_driver_init+0x0/0x28 @ 1
+[   12.450016] initcall jc42_driver_init+0x0/0x28 returned 0 after 10 usecs
+[   12.451753] calling  lm75_i3c_driver_init+0x0/0x28 @ 1
+[   12.453483] initcall lm75_i3c_driver_init+0x0/0x28 returned 0 after 9 usecs
+[   12.455218] calling  lm90_driver_init+0x0/0x28 @ 1
+[   12.456950] initcall lm90_driver_init+0x0/0x28 returned 0 after 9 usecs
+[   12.458687] calling  pwm_fan_driver_init+0x0/0x28 @ 1
+[   12.460484] initcall pwm_fan_driver_init+0x0/0x28 returned 0 after 78 usecs
+[   12.462224] calling  rpi_hwmon_driver_init+0x0/0x28 @ 1
+[   12.464014] initcall rpi_hwmon_driver_init+0x0/0x28 returned 0 after 62 usecs
+[   12.465760] calling  sl28cpld_hwmon_driver_init+0x0/0x28 @ 1
+[   12.467562] initcall sl28cpld_hwmon_driver_init+0x0/0x28 returned 0 after 77 usecs
+[   12.469314] calling  tmp102_driver_init+0x0/0x28 @ 1
+[   12.471055] initcall tmp102_driver_init+0x0/0x28 returned 0 after 15 usecs
+[   12.472795] calling  k3_bandgap_sensor_driver_init+0x0/0x28 @ 1
+[   12.474608] initcall k3_bandgap_sensor_driver_init+0x0/0x28 returned 0 after 77 usecs
+[   12.476350] calling  k3_j72xx_bandgap_sensor_driver_init+0x0/0x28 @ 1
+[   12.478134] initcall k3_j72xx_bandgap_sensor_driver_init+0x0/0x28 returned 0 after 84 usecs
+[   12.479957] calling  bcm2711_thermal_driver_init+0x0/0x28 @ 1
+[   12.481839] initcall bcm2711_thermal_driver_init+0x0/0x28 returned 0 after 78 usecs
+[   12.483653] calling  bcm2835_thermal_driver_init+0x0/0x28 @ 1
+[   12.485561] initcall bcm2835_thermal_driver_init+0x0/0x28 returned 0 after 98 usecs
+[   12.487375] calling  brcmstb_thermal_driver_init+0x0/0x28 @ 1
+[   12.489274] initcall brcmstb_thermal_driver_init+0x0/0x28 returned 0 after 104 usecs
+[   12.491093] calling  ns_thermal_driver_init+0x0/0x28 @ 1
+[   12.492966] initcall ns_thermal_driver_init+0x0/0x28 returned 0 after 75 usecs
+[   12.494775] calling  sr_thermal_driver_init+0x0/0x28 @ 1
+[   12.496653] initcall sr_thermal_driver_init+0x0/0x28 returned 0 after 80 usecs
+[   12.498471] calling  ths_driver_init+0x0/0x28 @ 1
+[   12.500417] initcall ths_driver_init+0x0/0x28 returned 0 after 157 usecs
+[   12.502227] calling  rockchip_thermal_driver_init+0x0/0x28 @ 1
+[   12.504195] initcall rockchip_thermal_driver_init+0x0/0x28 returned 0 after 168 usecs
+[   12.506014] calling  rcar_gen3_thermal_driver_init+0x0/0x28 @ 1
+[   12.507989] initcall rcar_gen3_thermal_driver_init+0x0/0x28 returned 0 after 174 usecs
+[   12.509810] calling  rcar_thermal_driver_init+0x0/0x28 @ 1
+[   12.511736] initcall rcar_thermal_driver_init+0x0/0x28 returned 0 after 126 usecs
+[   12.513559] calling  rzg2l_thermal_driver_init+0x0/0x28 @ 1
+[   12.515439] initcall rzg2l_thermal_driver_init+0x0/0x28 returned 0 after 82 usecs
+[   12.517260] calling  exynos_tmu_driver_init+0x0/0x28 @ 1
+[   12.519201] initcall exynos_tmu_driver_init+0x0/0x28 returned 0 after 149 usecs
+[   12.521014] calling  armada_thermal_driver_init+0x0/0x28 @ 1
+[   12.522940] initcall armada_thermal_driver_init+0x0/0x28 returned 0 after 131 usecs
+[   12.524746] calling  imx_sc_thermal_driver_init+0x0/0x28 @ 1
+[   12.526626] initcall imx_sc_thermal_driver_init+0x0/0x28 returned 0 after 83 usecs
+[   12.528435] calling  imx8mm_tmu_init+0x0/0x28 @ 1
+[   12.530311] initcall imx8mm_tmu_init+0x0/0x28 returned 0 after 87 usecs
+[   12.532116] calling  qoriq_tmu_init+0x0/0x28 @ 1
+[   12.533989] initcall qoriq_tmu_init+0x0/0x28 returned 0 after 88 usecs
+[   12.535788] calling  tsens_driver_init+0x0/0x28 @ 1
+[   12.541344] probe of c263000.thermal-sensor returned 0 after 3566 usecs
+[   12.545298] probe of c265000.thermal-sensor returned 0 after 2148 usecs
+[   12.547170] initcall tsens_driver_init+0x0/0x28 returned 0 after 9589 usecs
+[   12.548967] calling  adc_tm5_driver_init+0x0/0x28 @ 1
+[   12.550882] initcall adc_tm5_driver_init+0x0/0x28 returned 0 after 124 usecs
+[   12.552692] calling  qpnp_tm_driver_init+0x0/0x28 @ 1
+[   12.554570] initcall qpnp_tm_driver_init+0x0/0x28 returned 0 after 84 usecs
+[   12.556375] calling  lmh_driver_init+0x0/0x28 @ 1
+[   12.558273] initcall lmh_driver_init+0x0/0x28 returned 0 after 111 usecs
+[   12.560072] calling  tegra_soctherm_driver_init+0x0/0x28 @ 1
+[   12.561966] initcall tegra_soctherm_driver_init+0x0/0x28 returned 0 after 92 usecs
+[   12.563776] calling  tegra_bpmp_thermal_driver_init+0x0/0x28 @ 1
+[   12.565583] initcall tegra_bpmp_thermal_driver_init+0x0/0x28 returned 0 after 80 usecs
+[   12.567324] calling  hisi_thermal_driver_init+0x0/0x28 @ 1
+[   12.569131] initcall hisi_thermal_driver_init+0x0/0x28 returned 0 after 88 usecs
+[   12.570869] calling  lvts_driver_init+0x0/0x28 @ 1
+[   12.572725] initcall lvts_driver_init+0x0/0x28 returned 0 after 145 usecs
+[   12.574462] calling  gadc_thermal_driver_init+0x0/0x28 @ 1
+[   12.576265] initcall gadc_thermal_driver_init+0x0/0x28 returned 0 after 84 usecs
+[   12.578002] calling  uniphier_tm_driver_init+0x0/0x28 @ 1
+[   12.579831] initcall uniphier_tm_driver_init+0x0/0x28 returned 0 after 110 usecs
+[   12.581571] calling  amlogic_thermal_driver_init+0x0/0x28 @ 1
+[   12.583394] initcall amlogic_thermal_driver_init+0x0/0x28 returned 0 after 100 usecs
+[   12.585135] calling  khadas_mcu_fan_driver_init+0x0/0x28 @ 1
+[   12.586924] initcall khadas_mcu_fan_driver_init+0x0/0x28 returned 0 after 63 usecs
+[   12.588655] calling  sp805_wdt_driver_init+0x0/0x28 @ 1
+[   12.590386] initcall sp805_wdt_driver_init+0x0/0x28 returned 0 after 15 usecs
+[   12.592119] calling  sbsa_gwdt_driver_init+0x0/0x28 @ 1
+[   12.593919] initcall sbsa_gwdt_driver_init+0x0/0x28 returned 0 after 84 usecs
+[   12.595651] calling  s3c2410wdt_driver_init+0x0/0x28 @ 1
+[   12.597532] initcall s3c2410wdt_driver_init+0x0/0x28 returned 0 after 160 usecs
+[   12.599270] calling  dw_wdt_driver_init+0x0/0x28 @ 1
+[   12.601066] initcall dw_wdt_driver_init+0x0/0x28 returned 0 after 83 usecs
+[   12.602804] calling  rti_wdt_driver_init+0x0/0x28 @ 1
+[   12.604601] initcall rti_wdt_driver_init+0x0/0x28 returned 0 after 82 usecs
+[   12.606338] calling  sunxi_wdt_driver_init+0x0/0x28 @ 1
+[   12.608171] initcall sunxi_wdt_driver_init+0x0/0x28 returned 0 after 113 usecs
+[   12.609913] calling  npcm_wdt_driver_init+0x0/0x28 @ 1
+[   12.611716] initcall npcm_wdt_driver_init+0x0/0x28 returned 0 after 89 usecs
+[   12.613457] calling  imx2_wdt_driver_init+0x0/0x30 @ 1
+[   12.615434] initcall imx2_wdt_driver_init+0x0/0x30 returned -19 after 262 usecs
+[   12.617164] calling  imx_sc_wdt_driver_init+0x0/0x28 @ 1
+[   12.618976] initcall imx_sc_wdt_driver_init+0x0/0x28 returned 0 after 85 usecs
+[   12.620708] calling  imx7ulp_wdt_driver_init+0x0/0x28 @ 1
+[   12.622541] initcall imx7ulp_wdt_driver_init+0x0/0x28 returned 0 after 107 usecs
+[   12.624277] calling  bcm2835_wdt_driver_init+0x0/0x28 @ 1
+[   12.626062] initcall bcm2835_wdt_driver_init+0x0/0x28 returned 0 after 64 usecs
+[   12.627796] calling  qcom_watchdog_driver_init+0x0/0x28 @ 1
+[   12.629852] probe of 17c10000.watchdog returned 0 after 218 usecs
+[   12.631596] initcall qcom_watchdog_driver_init+0x0/0x28 returned 0 after 2071 usecs
+[   12.633346] calling  meson_gxbb_wdt_driver_init+0x0/0x28 @ 1
+[   12.635166] initcall meson_gxbb_wdt_driver_init+0x0/0x28 returned 0 after 96 usecs
+[   12.636898] calling  meson_wdt_driver_init+0x0/0x28 @ 1
+[   12.638729] initcall meson_wdt_driver_init+0x0/0x28 returned 0 after 110 usecs
+[   12.640463] calling  mtk_wdt_driver_init+0x0/0x28 @ 1
+[   12.642352] initcall mtk_wdt_driver_init+0x0/0x28 returned 0 after 168 usecs
+[   12.644047] calling  bcm7038_wdt_driver_init+0x0/0x28 @ 1
+[   12.645827] initcall bcm7038_wdt_driver_init+0x0/0x28 returned 0 after 92 usecs
+[   12.647528] calling  rwdt_driver_init+0x0/0x28 @ 1
+[   12.649307] initcall rwdt_driver_init+0x0/0x28 returned 0 after 107 usecs
+[   12.650990] calling  rzg2l_wdt_driver_init+0x0/0x28 @ 1
+[   12.652767] initcall rzg2l_wdt_driver_init+0x0/0x28 returned 0 after 93 usecs
+[   12.654471] calling  rzv2h_wdt_driver_init+0x0/0x28 @ 1
+[   12.656245] initcall rzv2h_wdt_driver_init+0x0/0x28 returned 0 after 93 usecs
+[   12.657943] calling  stm32_iwdg_driver_init+0x0/0x28 @ 1
+[   12.659719] initcall stm32_iwdg_driver_init+0x0/0x28 returned 0 after 92 usecs
+[   12.661382] calling  uniphier_wdt_driver_init+0x0/0x28 @ 1
+[   12.663106] initcall uniphier_wdt_driver_init+0x0/0x28 returned 0 after 82 usecs
+[   12.664769] calling  rtd119x_wdt_driver_init+0x0/0x28 @ 1
+[   12.666498] initcall rtd119x_wdt_driver_init+0x0/0x28 returned 0 after 82 usecs
+[   12.668160] calling  pm8916_wdt_driver_init+0x0/0x28 @ 1
+[   12.669892] initcall pm8916_wdt_driver_init+0x0/0x28 returned 0 after 83 usecs
+[   12.671552] calling  smcwd_driver_init+0x0/0x28 @ 1
+[   12.673276] initcall smcwd_driver_init+0x0/0x28 returned 0 after 85 usecs
+[   12.674929] calling  gti_wdt_driver_init+0x0/0x28 @ 1
+[   12.676656] initcall gti_wdt_driver_init+0x0/0x28 returned 0 after 89 usecs
+[   12.678321] calling  sl28cpld_wdt_driver_init+0x0/0x28 @ 1
+[   12.680050] initcall sl28cpld_wdt_driver_init+0x0/0x28 returned 0 after 84 usecs
+[   12.681711] calling  dm_init+0x0/0x78 @ 1
+[   12.683441] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: <EMAIL>.dev
+[   12.685372] initcall dm_init+0x0/0x78 returned 0 after 2034 usecs
+[   12.687277] calling  dm_mirror_init+0x0/0x7c @ 1
+[   12.689161] initcall dm_mirror_init+0x0/0x7c returned 0 after 4 usecs
+[   12.691068] calling  dm_dirty_log_init+0x0/0x74 @ 1
+[   12.692959] initcall dm_dirty_log_init+0x0/0x74 returned 0 after 0 usecs
+[   12.694867] calling  dm_zero_init+0x0/0x24 @ 1
+[   12.696749] initcall dm_zero_init+0x0/0x24 returned 0 after 0 usecs
+[   12.698656] calling  hci_uart_init+0x0/0x74 @ 1
+[   12.700539] Bluetooth: HCI UART driver ver 2.3
+[   12.702427] Bluetooth: HCI UART protocol H4 registered
+[   12.704325] Bluetooth: HCI UART protocol LL registered
+[   12.706299] Bluetooth: HCI UART protocol Broadcom registered
+[   12.708198] Bluetooth: HCI UART protocol QCA registered
+[   12.710098] Bluetooth: HCI UART protocol Marvell registered
+[   12.711992] initcall hci_uart_init+0x0/0x74 returned 0 after 11453 usecs
+[   12.713896] calling  btusb_driver_init+0x0/0x30 @ 1
+[   12.715803] usbcore: registered new interface driver btusb
+[   12.717700] initcall btusb_driver_init+0x0/0x30 returned 0 after 1910 usecs
+[   12.719608] calling  btmrvl_sdio_init_module+0x0/0x48 @ 1
+[   12.721520] initcall btmrvl_sdio_init_module+0x0/0x48 returned 0 after 9 usecs
+[   12.723433] calling  btqcomsmd_driver_init+0x0/0x28 @ 1
+[   12.725416] initcall btqcomsmd_driver_init+0x0/0x28 returned 0 after 85 usecs
+[   12.727328] calling  nxp_serdev_driver_init+0x0/0x28 @ 1
+[   12.729237] initcall nxp_serdev_driver_init+0x0/0x28 returned 0 after 15 usecs
+[   12.731144] calling  rsi_91x_bt_module_init+0x0/0x8 @ 1
+[   12.733042] initcall rsi_91x_bt_module_init+0x0/0x8 returned 0 after 0 usecs
+[   12.734948] calling  fsl_ddr_mc_init+0x0/0x64 @ 1
+[   12.736930] initcall fsl_ddr_mc_init+0x0/0x64 returned 0 after 90 usecs
+[   12.738835] calling  ti_opp_supply_driver_init+0x0/0x28 @ 1
+[   12.740834] initcall ti_opp_supply_driver_init+0x0/0x28 returned 0 after 102 usecs
+[   12.742748] calling  dt_cpufreq_platdrv_init+0x0/0x28 @ 1
+[   12.744704] initcall dt_cpufreq_platdrv_init+0x0/0x28 returned 0 after 64 usecs
+[   12.746622] calling  airoha_cpufreq_init+0x0/0x110 @ 1
+[   12.748510] initcall airoha_cpufreq_init+0x0/0x110 returned -19 after 2 usecs
+[   12.750419] calling  imx_cpufreq_dt_driver_init+0x0/0x28 @ 1
+[   12.752383] initcall imx_cpufreq_dt_driver_init+0x0/0x28 returned 0 after 65 usecs
+[   12.754300] calling  mtk_cpufreq_driver_init+0x0/0x110 @ 1
+[   12.756200] initcall mtk_cpufreq_driver_init+0x0/0x110 returned -19 after 3 usecs
+[   12.758112] calling  mtk_cpufreq_hw_driver_init+0x0/0x28 @ 1
+[   12.760102] initcall mtk_cpufreq_hw_driver_init+0x0/0x28 returned 0 after 91 usecs
+[   12.762017] calling  qcom_cpufreq_init+0x0/0x120 @ 1
+[   12.763915] initcall qcom_cpufreq_init+0x0/0x120 returned -19 after 4 usecs
+[   12.765823] calling  raspberrypi_cpufreq_driver_init+0x0/0x28 @ 1
+[   12.767541] initcall raspberrypi_cpufreq_driver_init+0x0/0x28 returned 0 after 64 usecs
+[   12.769286] calling  scmi_cpufreq_drv_init+0x0/0x30 @ 1
+[   12.771013] initcall scmi_cpufreq_drv_init+0x0/0x30 returned 0 after 13 usecs
+[   12.772743] calling  scpi_cpufreq_platdrv_init+0x0/0x28 @ 1
+[   12.774532] initcall scpi_cpufreq_platdrv_init+0x0/0x28 returned 0 after 65 usecs
+[   12.776263] calling  sun50i_cpufreq_init+0x0/0x114 @ 1
+[   12.777980] initcall sun50i_cpufreq_init+0x0/0x114 returned -19 after 2 usecs
+[   12.779708] calling  tegra20_cpufreq_driver_init+0x0/0x28 @ 1
+[   12.781491] initcall tegra20_cpufreq_driver_init+0x0/0x28 returned 0 after 64 usecs
+[   12.783224] calling  tegra_cpufreq_init+0x0/0x114 @ 1
+[   12.784940] initcall tegra_cpufreq_init+0x0/0x114 returned -19 after 2 usecs
+[   12.786678] calling  tegra186_cpufreq_platform_driver_init+0x0/0x28 @ 1
+[   12.788492] initcall tegra186_cpufreq_platform_driver_init+0x0/0x28 returned 0 after 87 usecs
+[   12.790353] calling  tegra194_ccplex_driver_init+0x0/0x28 @ 1
+[   12.792280] initcall tegra194_ccplex_driver_init+0x0/0x28 returned 0 after 104 usecs
+[   12.794140] calling  ti_cpufreq_init+0x0/0xc0 @ 1
+[   12.795967] initcall ti_cpufreq_init+0x0/0xc0 returned 0 after 3 usecs
+[   12.797812] calling  ti_cpufreq_driver_init+0x0/0x28 @ 1
+[   12.799705] initcall ti_cpufreq_driver_init+0x0/0x28 returned 0 after 66 usecs
+[   12.801557] calling  qoriq_cpufreq_platform_driver_init+0x0/0x28 @ 1
+[   12.803457] initcall qoriq_cpufreq_platform_driver_init+0x0/0x28 returned 0 after 64 usecs
+[   12.805314] calling  psci_idle_init+0x0/0xbc @ 1
+[   12.808252] probe of psci-cpuidle returned 0 after 654 usecs
+[   12.810101] initcall psci_idle_init+0x0/0xbc returned 0 after 2967 usecs
+[   12.811940] calling  mmc_pwrseq_simple_driver_init+0x0/0x28 @ 1
+[   12.813874] initcall mmc_pwrseq_simple_driver_init+0x0/0x28 returned 0 after 93 usecs
+[   12.815729] calling  mmc_pwrseq_emmc_driver_init+0x0/0x28 @ 1
+[   12.817640] initcall mmc_pwrseq_emmc_driver_init+0x0/0x28 returned 0 after 83 usecs
+[   12.819495] calling  mmc_blk_init+0x0/0x13c @ 1
+[   12.821352] initcall mmc_blk_init+0x0/0x13c returned 0 after 30 usecs
+[   12.823187] calling  mmci_driver_init+0x0/0x28 @ 1
+[   12.825020] initcall mmci_driver_init+0x0/0x28 returned 0 after 14 usecs
+[   12.826860] calling  sdhci_drv_init+0x0/0x34 @ 1
+[   12.828674] sdhci: Secure Digital Host Controller Interface driver
+[   12.830503] sdhci: Copyright(c) Pierre Ossman
+[   12.832319] initcall sdhci_drv_init+0x0/0x34 returned 0 after 3645 usecs
+[   12.834154] calling  sdhci_acpi_driver_init+0x0/0x28 @ 1
+[   12.836053] initcall sdhci_acpi_driver_init+0x0/0x28 returned 0 after 70 usecs
+[   12.837901] calling  sdhci_f_sdh30_driver_init+0x0/0x28 @ 1
+[   12.839819] initcall sdhci_f_sdh30_driver_init+0x0/0x28 returned 0 after 92 usecs
+[   12.841663] calling  sdhci_am654_driver_init+0x0/0x28 @ 1
+[   12.843623] initcall sdhci_am654_driver_init+0x0/0x28 returned 0 after 130 usecs
+[   12.845476] calling  mt_msdc_driver_init+0x0/0x28 @ 1
+[   12.847496] initcall mt_msdc_driver_init+0x0/0x28 returned 0 after 187 usecs
+[   12.849348] calling  mmc_spi_driver_init+0x0/0x28 @ 1
+[   12.851175] initcall mmc_spi_driver_init+0x0/0x28 returned 0 after 10 usecs
+[   12.853013] calling  renesas_internal_dmac_sdhi_driver_init+0x0/0x28 @ 1
+[   12.855069] initcall renesas_internal_dmac_sdhi_driver_init+0x0/0x28 returned 0 after 210 usecs
+[   12.856959] calling  uniphier_sd_driver_init+0x0/0x28 @ 1
+[   12.858925] initcall uniphier_sd_driver_init+0x0/0x28 returned 0 after 103 usecs
+[   12.860806] calling  dw_mci_init+0x0/0x28 @ 1
+[   12.862662] Synopsys Designware Multimedia Card Interface Driver
+[   12.864519] initcall dw_mci_init+0x0/0x28 returned 0 after 1857 usecs
+[   12.866386] calling  dw_mci_pltfm_driver_init+0x0/0x28 @ 1
+[   12.868350] initcall dw_mci_pltfm_driver_init+0x0/0x28 returned 0 after 102 usecs
+[   12.870234] calling  dw_mci_exynos_pltfm_driver_init+0x0/0x28 @ 1
+[   12.872256] initcall dw_mci_exynos_pltfm_driver_init+0x0/0x28 returned 0 after 150 usecs
+[   12.874140] calling  dw_mci_hi3798cv200_driver_init+0x0/0x28 @ 1
+[   12.876086] initcall dw_mci_hi3798cv200_driver_init+0x0/0x28 returned 0 after 80 usecs
+[   12.877980] calling  dw_mci_k3_pltfm_driver_init+0x0/0x28 @ 1
+[   12.879937] initcall dw_mci_k3_pltfm_driver_init+0x0/0x28 returned 0 after 99 usecs
+[   12.881822] calling  dw_mci_rockchip_pltfm_driver_init+0x0/0x28 @ 1
+[   12.883786] initcall dw_mci_rockchip_pltfm_driver_init+0x0/0x28 returned 0 after 100 usecs
+[   12.885676] calling  meson_mmc_driver_init+0x0/0x28 @ 1
+[   12.887653] initcall meson_mmc_driver_init+0x0/0x28 returned 0 after 120 usecs
+[   12.889533] calling  sunxi_mmc_driver_init+0x0/0x28 @ 1
+[   12.891564] initcall sunxi_mmc_driver_init+0x0/0x28 returned 0 after 173 usecs
+[   12.893446] calling  bcm2835_driver_init+0x0/0x28 @ 1
+[   12.895387] initcall bcm2835_driver_init+0x0/0x28 returned 0 after 84 usecs
+[   12.897265] calling  owl_mmc_driver_init+0x0/0x28 @ 1
+[   12.899201] initcall owl_mmc_driver_init+0x0/0x28 returned 0 after 80 usecs
+[   12.901069] calling  sdhci_pltfm_drv_init+0x0/0x28 @ 1
+[   12.902937] sdhci-pltfm: SDHCI platform and OF driver helper
+[   12.904793] initcall sdhci_pltfm_drv_init+0x0/0x28 returned 0 after 1855 usecs
+[   12.906674] calling  sdhci_cdns_driver_init+0x0/0x28 @ 1
+[   12.908640] initcall sdhci_cdns_driver_init+0x0/0x28 returned 0 after 112 usecs
+[   12.910519] calling  sdhci_esdhc_imx_driver_init+0x0/0x28 @ 1
+[   12.912600] initcall sdhci_esdhc_imx_driver_init+0x0/0x28 returned 0 after 216 usecs
+[   12.914484] calling  sdhci_tegra_driver_init+0x0/0x28 @ 1
+[   12.916484] initcall sdhci_tegra_driver_init+0x0/0x28 returned 0 after 141 usecs
+[   12.918365] calling  sdhci_arasan_driver_init+0x0/0x28 @ 1
+[   12.920405] initcall sdhci_arasan_driver_init+0x0/0x28 returned 0 after 179 usecs
+[   12.922292] calling  sdhci_esdhc_driver_init+0x0/0x28 @ 1
+[   12.924298] initcall sdhci_esdhc_driver_init+0x0/0x28 returned 0 after 143 usecs
+[   12.926176] calling  sdhci_dwcmshc_driver_init+0x0/0x28 @ 1
+[   12.928185] initcall sdhci_dwcmshc_driver_init+0x0/0x28 returned 0 after 147 usecs
+[   12.930067] calling  sdhci_sparx5_driver_init+0x0/0x28 @ 1
+[   12.932009] initcall sdhci_sparx5_driver_init+0x0/0x28 returned 0 after 85 usecs
+[   12.933887] calling  sdhci_iproc_driver_init+0x0/0x28 @ 1
+[   12.935868] initcall sdhci_iproc_driver_init+0x0/0x28 returned 0 after 120 usecs
+[   12.937753] calling  sdhci_msm_driver_init+0x0/0x28 @ 1
+[   12.939687] initcall sdhci_msm_driver_init+0x0/0x28 returned 0 after 136 usecs
+[   12.941508] calling  sdhci_brcmstb_driver_init+0x0/0x28 @ 1
+[   12.943426] initcall sdhci_brcmstb_driver_init+0x0/0x28 returned 0 after 122 usecs
+[   12.945247] calling  sdhci_xenon_driver_init+0x0/0x28 @ 1
+[   12.947161] initcall sdhci_xenon_driver_init+0x0/0x28 returned 0 after 116 usecs
+[   12.948977] calling  ufshcd_core_init+0x0/0x44 @ 1
+[   12.950785] initcall ufshcd_core_init+0x0/0x44 returned 0 after 15 usecs
+[   12.952594] calling  cdns_ufs_pltfrm_driver_init+0x0/0x28 @ 1
+[   12.954504] initcall cdns_ufs_pltfrm_driver_init+0x0/0x28 returned 0 after 97 usecs
+[   12.956323] calling  ufs_qcom_pltform_init+0x0/0x28 @ 1
+[   12.958198] probe of 1d84000.ufshc returned -517 after 10 usecs
+[   12.960038] initcall ufs_qcom_pltform_init+0x0/0x28 returned 0 after 1920 usecs
+[   12.961856] calling  exynos_ufs_pltform_init+0x0/0x28 @ 1
+[   12.963768] initcall exynos_ufs_pltform_init+0x0/0x28 returned 0 after 119 usecs
+[   12.965588] calling  ufs_hisi_pltform_init+0x0/0x28 @ 1
+[   12.967349] initcall ufs_hisi_pltform_init+0x0/0x28 returned 0 after 87 usecs
+[   12.969049] calling  ufs_renesas_platform_init+0x0/0x28 @ 1
+[   12.970820] initcall ufs_renesas_platform_init+0x0/0x28 returned 0 after 80 usecs
+[   12.972519] calling  ufs_rockchip_pltform_init+0x0/0x28 @ 1
+[   12.974293] initcall ufs_rockchip_pltform_init+0x0/0x28 returned 0 after 81 usecs
+[   12.975988] calling  ti_j721e_ufs_driver_init+0x0/0x28 @ 1
+[   12.977760] initcall ti_j721e_ufs_driver_init+0x0/0x28 returned 0 after 82 usecs
+[   12.979461] calling  scpi_driver_init+0x0/0x28 @ 1
+[   12.981225] initcall scpi_driver_init+0x0/0x28 returned 0 after 90 usecs
+[   12.982926] calling  stratix10_rsu_driver_init+0x0/0x28 @ 1
+[   12.984686] initcall stratix10_rsu_driver_init+0x0/0x28 returned 0 after 70 usecs
+[   12.986393] calling  mtk_adsp_ipc_driver_init+0x0/0x28 @ 1
+[   12.988143] initcall mtk_adsp_ipc_driver_init+0x0/0x28 returned 0 after 68 usecs
+[   12.989851] calling  rpi_firmware_driver_init+0x0/0x28 @ 1
+[   12.991619] initcall rpi_firmware_driver_init+0x0/0x28 returned 0 after 84 usecs
+[   12.993285] calling  sysfb_init+0x0/0x1b0 @ 1
+[   12.995247] probe of efi-framebuffer.0 returned 19 after 14 usecs
+[   12.997104] initcall sysfb_init+0x0/0x1b0 returned 0 after 2176 usecs
+[   12.998774] calling  ti_sci_driver_init+0x0/0x28 @ 1
+[   13.000521] initcall ti_sci_driver_init+0x0/0x28 returned 0 after 101 usecs
+[   13.002188] calling  scmi_smc_driver_init+0x0/0x28 @ 1
+[   13.003950] initcall scmi_smc_driver_init+0x0/0x28 returned 0 after 117 usecs
+[   13.005624] calling  scmi_mailbox_driver_init+0x0/0x28 @ 1
+[   13.007361] initcall scmi_mailbox_driver_init+0x0/0x28 returned 0 after 88 usecs
+[   13.009027] calling  scmi_transport_optee_init+0x0/0x24 @ 1
+[   13.010693] initcall scmi_transport_optee_init+0x0/0x24 returned 0 after 13 usecs
+[   13.012361] calling  scmi_imx_bbm_init+0x0/0x24 @ 1
+[   13.014018] initcall scmi_imx_bbm_init+0x0/0x24 returned 0 after 6 usecs
+[   13.015673] calling  scmi_imx_cpu_init+0x0/0x24 @ 1
+[   13.017330] initcall scmi_imx_cpu_init+0x0/0x24 returned 0 after 10 usecs
+[   13.018984] calling  scmi_imx_lmm_init+0x0/0x24 @ 1
+[   13.020630] initcall scmi_imx_lmm_init+0x0/0x24 returned 0 after 3 usecs
+[   13.022294] calling  scmi_imx_misc_init+0x0/0x24 @ 1
+[   13.023943] initcall scmi_imx_misc_init+0x0/0x24 returned 0 after 2 usecs
+[   13.025606] calling  scmi_driver_init+0x0/0x74 @ 1
+[   13.027332] initcall scmi_driver_init+0x0/0x74 returned 0 after 80 usecs
+[   13.028985] calling  tee_bnxt_fw_mod_init+0x0/0x24 @ 1
+[   13.030613] initcall tee_bnxt_fw_mod_init+0x0/0x24 returned 0 after 12 usecs
+[   13.032238] calling  meson_sm_driver_init+0x0/0x30 @ 1
+[   13.033946] initcall meson_sm_driver_init+0x0/0x30 returned -19 after 100 usecs
+[   13.035573] calling  coreboot_table_driver_init+0x0/0x5c @ 1
+[   13.037300] initcall coreboot_table_driver_init+0x0/0x5c returned 0 after 116 usecs
+[   13.038966] calling  cbmem_entry_driver_init+0x0/0x28 @ 1
+[   13.040627] initcall cbmem_entry_driver_init+0x0/0x28 returned 0 after 15 usecs
+[   13.042292] calling  esrt_sysfs_init+0x0/0x178 @ 1
+[   13.043932] initcall esrt_sysfs_init+0x0/0x178 returned -38 after 0 usecs
+[   13.045594] calling  efi_capsule_loader_init+0x0/0x5c @ 1
+[   13.047238] initcall efi_capsule_loader_init+0x0/0x5c returned -19 after 0 usecs
+[   13.048898] calling  scmi_imx_cpu_driver_init+0x0/0x30 @ 1
+[   13.050561] initcall scmi_imx_cpu_driver_init+0x0/0x30 returned 0 after 12 usecs
+[   13.052226] calling  scmi_imx_misc_ctrl_driver_init+0x0/0x30 @ 1
+[   13.053889] initcall scmi_imx_misc_ctrl_driver_init+0x0/0x30 returned 0 after 10 usecs
+[   13.055624] calling  scmi_imx_lmm_driver_init+0x0/0x30 @ 1
+[   13.057353] initcall scmi_imx_lmm_driver_init+0x0/0x30 returned 0 after 10 usecs
+[   13.059086] calling  qcom_uefisecapp_driver_init+0x0/0x30 @ 1
+[   13.060818] initcall qcom_uefisecapp_driver_init+0x0/0x30 returned 0 after 9 usecs
+[   13.062563] calling  acpm_driver_init+0x0/0x28 @ 1
+[   13.064365] initcall acpm_driver_init+0x0/0x28 returned 0 after 86 usecs
+[   13.066110] calling  smccc_devices_init+0x0/0xb0 @ 1
+[   13.067821] initcall smccc_devices_init+0x0/0xb0 returned 0 after 0 usecs
+[   13.069554] calling  smccc_soc_init+0x0/0x180 @ 1
+[   13.071271] initcall smccc_soc_init+0x0/0x180 returned 0 after 0 usecs
+[   13.073000] calling  tegra_bpmp_driver_init+0x0/0x28 @ 1
+[   13.074813] initcall tegra_bpmp_driver_init+0x0/0x28 returned 0 after 92 usecs
+[   13.076549] calling  zynqmp_firmware_driver_init+0x0/0x28 @ 1
+[   13.078368] initcall zynqmp_firmware_driver_init+0x0/0x28 returned 0 after 89 usecs
+[   13.080102] calling  sun8i_ce_driver_init+0x0/0x28 @ 1
+[   13.081958] initcall sun8i_ce_driver_init+0x0/0x28 returned 0 after 142 usecs
+[   13.083689] calling  ccree_init+0x0/0x44 @ 1
+[   13.085528] initcall ccree_init+0x0/0x44 returned 0 after 123 usecs
+[   13.087256] calling  caam_driver_init+0x0/0x28 @ 1
+[   13.089057] initcall caam_driver_init+0x0/0x28 returned 0 after 90 usecs
+[   13.090793] calling  jr_driver_init+0x0/0x3c @ 1
+[   13.092594] initcall jr_driver_init+0x0/0x3c returned 0 after 94 usecs
+[   13.094334] calling  dpaa2_caam_driver_init+0x0/0x28 @ 1
+[   13.096064] initcall dpaa2_caam_driver_init+0x0/0x28 returned 0 after 10 usecs
+[   13.097806] calling  qce_crypto_driver_init+0x0/0x28 @ 1
+[   13.099610] probe of 1dfa000.crypto returned -517 after 3 usecs
+[   13.101380] initcall qce_crypto_driver_init+0x0/0x28 returned 0 after 1849 usecs
+[   13.103112] calling  qcom_rng_driver_init+0x0/0x28 @ 1
+[   13.104906] qcom_rng 793000.rng: TRNG support not detected
+[   13.106642] probe of 793000.rng returned 0 after 1750 usecs
+[   13.108406] initcall qcom_rng_driver_init+0x0/0x28 returned 0 after 3579 usecs
+[   13.110155] calling  sa_ul_driver_init+0x0/0x28 @ 1
+[   13.111992] initcall sa_ul_driver_init+0x0/0x28 returned 0 after 123 usecs
+[   13.113736] calling  tegra_se_module_init+0x0/0x3c @ 1
+[   13.115561] initcall tegra_se_module_init+0x0/0x3c returned 0 after 108 usecs
+[   13.117306] calling  bcm_spu_pdriver_init+0x0/0x28 @ 1
+[   13.119136] initcall bcm_spu_pdriver_init+0x0/0x28 returned 0 after 111 usecs
+[   13.120872] calling  hpre_init+0x0/0xa8 @ 1
+[   13.122608] initcall hpre_init+0x0/0xa8 returned 0 after 18 usecs
+[   13.124337] calling  sec_init+0x0/0xac @ 1
+[   13.126066] initcall sec_init+0x0/0xac returned 0 after 13 usecs
+[   13.127791] calling  hisi_zip_init+0x0/0xa8 @ 1
+[   13.129521] initcall hisi_zip_init+0x0/0xa8 returned 0 after 15 usecs
+[   13.131173] calling  hisi_trng_driver_init+0x0/0x28 @ 1
+[   13.132888] initcall hisi_trng_driver_init+0x0/0x28 returned 0 after 71 usecs
+[   13.134556] calling  meson_crypto_driver_init+0x0/0x28 @ 1
+[   13.136284] initcall meson_crypto_driver_init+0x0/0x28 returned 0 after 81 usecs
+[   13.137950] calling  ostm_device_driver_init+0x0/0x30 @ 1
+[   13.139692] initcall ostm_device_driver_init+0x0/0x30 returned -19 after 98 usecs
+[   13.141367] calling  omap_dm_timer_driver_init+0x0/0x28 @ 1
+[   13.143160] initcall omap_dm_timer_driver_init+0x0/0x28 returned 0 after 144 usecs
+[   13.144820] calling  tegra186_wdt_driver_init+0x0/0x28 @ 1
+[   13.146567] initcall tegra186_wdt_driver_init+0x0/0x28 returned 0 after 95 usecs
+[   13.148232] calling  stm32_clkevent_lp_driver_init+0x0/0x28 @ 1
+[   13.149975] initcall stm32_clkevent_lp_driver_init+0x0/0x28 returned 0 after 87 usecs
+[   13.151676] calling  arch_timer_mmio_drv_init+0x0/0x28 @ 1
+[   13.153582] clocksource: arch_mmio_counter: mask: 0xffffffffffffff max_cycles: 0x46d987e47, max_idle_ns: 440795202767 ns
+[   13.155958] arch-timer-mmio 17c20000.timer: mmio timer running at 19.20MHz (virt)
+[   13.158383] probe of 17c20000.timer returned 0 after 4947 usecs
+[   13.160742] initcall arch_timer_mmio_drv_init+0x0/0x28 returned 0 after 7380 usecs
+[   13.163092] calling  arch_timer_mmio_acpi_drv_init+0x0/0x28 @ 1
+[   13.165521] initcall arch_timer_mmio_acpi_drv_init+0x0/0x28 returned 0 after 72 usecs
+[   13.167866] calling  hid_init+0x0/0x4c @ 1
+[   13.170217] initcall hid_init+0x0/0x4c returned 0 after 19 usecs
+[   13.172551] calling  hid_generic_init+0x0/0x30 @ 1
+[   13.174902] initcall hid_generic_init+0x0/0x30 returned 0 after 15 usecs
+[   13.177256] calling  a4_driver_init+0x0/0x30 @ 1
+[   13.179588] initcall a4_driver_init+0x0/0x30 returned 0 after 13 usecs
+[   13.181933] calling  apple_driver_init+0x0/0x30 @ 1
+[   13.184270] initcall apple_driver_init+0x0/0x30 returned 0 after 13 usecs
+[   13.186619] calling  belkin_driver_init+0x0/0x30 @ 1
+[   13.188961] initcall belkin_driver_init+0x0/0x30 returned 0 after 12 usecs
+[   13.191293] calling  ch_driver_init+0x0/0x30 @ 1
+[   13.193633] initcall ch_driver_init+0x0/0x30 returned 0 after 13 usecs
+[   13.195975] calling  ch_driver_init+0x0/0x30 @ 1
+[   13.198322] initcall ch_driver_init+0x0/0x30 returned 0 after 16 usecs
+[   13.200655] calling  cp_driver_init+0x0/0x30 @ 1
+[   13.202993] initcall cp_driver_init+0x0/0x30 returned 0 after 13 usecs
+[   13.205332] calling  ez_driver_init+0x0/0x30 @ 1
+[   13.207673] initcall ez_driver_init+0x0/0x30 returned 0 after 13 usecs
+[   13.210020] calling  ite_driver_init+0x0/0x30 @ 1
+[   13.212353] initcall ite_driver_init+0x0/0x30 returned 0 after 13 usecs
+[   13.214700] calling  ks_driver_init+0x0/0x30 @ 1
+[   13.217034] initcall ks_driver_init+0x0/0x30 returned 0 after 13 usecs
+[   13.219377] calling  lg_driver_init+0x0/0x30 @ 1
+[   13.221723] initcall lg_driver_init+0x0/0x30 returned 0 after 13 usecs
+[   13.224060] calling  lg_g15_driver_init+0x0/0x30 @ 1
+[   13.226405] initcall lg_g15_driver_init+0x0/0x30 returned 0 after 15 usecs
+[   13.228744] calling  ms_driver_init+0x0/0x30 @ 1
+[   13.231082] initcall ms_driver_init+0x0/0x30 returned 0 after 15 usecs
+[   13.233427] calling  mr_driver_init+0x0/0x30 @ 1
+[   13.235765] initcall mr_driver_init+0x0/0x30 returned 0 after 14 usecs
+[   13.238107] calling  mt_driver_init+0x0/0x30 @ 1
+[   13.240442] initcall mt_driver_init+0x0/0x30 returned 0 after 14 usecs
+[   13.242788] calling  redragon_driver_init+0x0/0x30 @ 1
+[   13.245127] initcall redragon_driver_init+0x0/0x30 returned 0 after 14 usecs
+[   13.247480] calling  hid_init+0x0/0x78 @ 1
+[   13.249814] usbcore: registered new interface driver usbhid
+[   13.252144] usbhid: USB HID core driver
+[   13.254465] initcall hid_init+0x0/0x78 returned 0 after 4664 usecs
+[   13.256150] calling  i2c_hid_acpi_driver_init+0x0/0x28 @ 1
+[   13.257849] initcall i2c_hid_acpi_driver_init+0x0/0x28 returned 0 after 15 usecs
+[   13.259545] calling  i2c_hid_acpi_prp0001_driver_init+0x0/0x28 @ 1
+[   13.261249] initcall i2c_hid_acpi_prp0001_driver_init+0x0/0x28 returned 0 after 11 usecs
+[   13.263025] calling  i2c_hid_of_driver_init+0x0/0x28 @ 1
+[   13.264788] initcall i2c_hid_of_driver_init+0x0/0x28 returned 0 after 10 usecs
+[   13.266561] calling  elan_i2c_hid_ts_driver_init+0x0/0x28 @ 1
+[   13.268337] initcall elan_i2c_hid_ts_driver_init+0x0/0x28 returned 0 after 10 usecs
+[   13.270121] calling  gb_init+0x0/0xb8 @ 1
+[   13.271897] initcall gb_init+0x0/0xb8 returned 0 after 28 usecs
+[   13.273668] calling  gb_beagleplay_driver_init+0x0/0x28 @ 1
+[   13.275434] initcall gb_beagleplay_driver_init+0x0/0x28 returned 0 after 8 usecs
+[   13.277204] calling  max96712_i2c_driver_init+0x0/0x28 @ 1
+[   13.278981] initcall max96712_i2c_driver_init+0x0/0x28 returned 0 after 11 usecs
+[   13.280759] calling  meson_vdec_driver_init+0x0/0x28 @ 1
+[   13.282661] initcall meson_vdec_driver_init+0x0/0x28 returned 0 after 140 usecs
+[   13.284434] calling  vchiq_driver_init+0x0/0x84 @ 1
+[   13.286308] initcall vchiq_driver_init+0x0/0x84 returned 0 after 111 usecs
+[   13.288081] calling  bcm2835_alsa_driver_init+0x0/0x24 @ 1
+[   13.289852] initcall bcm2835_alsa_driver_init+0x0/0x24 returned 0 after 13 usecs
+[   13.291623] calling  chromeos_of_hw_prober_driver_init+0x0/0x164 @ 1
+[   13.293420] initcall chromeos_of_hw_prober_driver_init+0x0/0x164 returned -19 after 4 usecs
+[   13.295238] calling  cros_ec_driver_init+0x0/0x28 @ 1
+[   13.297042] initcall cros_ec_driver_init+0x0/0x28 returned 0 after 14 usecs
+[   13.298866] calling  cros_typec_switch_driver_init+0x0/0x28 @ 1
+[   13.300735] initcall cros_typec_switch_driver_init+0x0/0x28 returned 0 after 72 usecs
+[   13.302553] calling  cros_ec_driver_rpmsg_init+0x0/0x28 @ 1
+[   13.304359] initcall cros_ec_driver_rpmsg_init+0x0/0x28 returned 0 after 9 usecs
+[   13.306182] calling  cros_ec_driver_spi_init+0x0/0x28 @ 1
+[   13.307988] initcall cros_ec_driver_spi_init+0x0/0x28 returned 0 after 10 usecs
+[   13.309803] calling  cros_typec_driver_init+0x0/0x28 @ 1
+[   13.311688] initcall cros_typec_driver_init+0x0/0x28 returned 0 after 89 usecs
+[   13.313502] calling  keyboard_led_driver_init+0x0/0x28 @ 1
+[   13.315364] initcall keyboard_led_driver_init+0x0/0x28 returned 0 after 67 usecs
+[   13.317178] calling  cros_ec_chardev_driver_init+0x0/0x28 @ 1
+[   13.319044] initcall cros_ec_chardev_driver_init+0x0/0x28 returned 0 after 68 usecs
+[   13.320859] calling  cros_ec_lightbar_driver_init+0x0/0x28 @ 1
+[   13.322737] initcall cros_ec_lightbar_driver_init+0x0/0x28 returned 0 after 70 usecs
+[   13.324555] calling  cros_ec_vbc_driver_init+0x0/0x28 @ 1
+[   13.326418] initcall cros_ec_vbc_driver_init+0x0/0x28 returned 0 after 67 usecs
+[   13.328234] calling  cros_ec_debugfs_driver_init+0x0/0x28 @ 1
+[   13.330103] initcall cros_ec_debugfs_driver_init+0x0/0x28 returned 0 after 67 usecs
+[   13.331922] calling  cros_ec_sensorhub_driver_init+0x0/0x28 @ 1
+[   13.333789] initcall cros_ec_sensorhub_driver_init+0x0/0x28 returned 0 after 65 usecs
+[   13.335605] calling  cros_ec_sysfs_driver_init+0x0/0x28 @ 1
+[   13.337471] initcall cros_ec_sysfs_driver_init+0x0/0x28 returned 0 after 68 usecs
+[   13.339287] calling  cros_usbpd_notify_init+0x0/0x64 @ 1
+[   13.341211] initcall cros_usbpd_notify_init+0x0/0x64 returned 0 after 130 usecs
+[   13.343027] calling  arm_mhu_driver_init+0x0/0x28 @ 1
+[   13.344839] initcall arm_mhu_driver_init+0x0/0x28 returned 0 after 16 usecs
+[   13.346654] calling  arm_mhu_db_driver_init+0x0/0x28 @ 1
+[   13.348464] initcall arm_mhu_db_driver_init+0x0/0x28 returned 0 after 12 usecs
+[   13.350268] calling  exynos_mbox_driver_init+0x0/0x28 @ 1
+[   13.352146] initcall exynos_mbox_driver_init+0x0/0x28 returned 0 after 86 usecs
+[   13.353964] calling  imx_mu_driver_init+0x0/0x28 @ 1
+[   13.355915] initcall imx_mu_driver_init+0x0/0x28 returned 0 after 160 usecs
+[   13.357729] calling  platform_mhu_driver_init+0x0/0x28 @ 1
+[   13.359606] initcall platform_mhu_driver_init+0x0/0x28 returned 0 after 85 usecs
+[   13.361429] calling  omap_mbox_driver_init+0x0/0x28 @ 1
+[   13.363342] initcall omap_mbox_driver_init+0x0/0x28 returned 0 after 117 usecs
+[   13.365157] calling  bcm2835_mbox_driver_init+0x0/0x28 @ 1
+[   13.367034] initcall bcm2835_mbox_driver_init+0x0/0x28 returned 0 after 83 usecs
+[   13.368843] calling  ti_msgmgr_driver_init+0x0/0x28 @ 1
+[   13.370734] initcall ti_msgmgr_driver_init+0x0/0x28 returned 0 after 96 usecs
+[   13.372539] calling  flexrm_mbox_driver_init+0x0/0x28 @ 1
+[   13.374314] initcall flexrm_mbox_driver_init+0x0/0x28 returned 0 after 88 usecs
+[   13.376005] calling  mtk_adsp_mbox_driver_init+0x0/0x28 @ 1
+[   13.377788] initcall mtk_adsp_mbox_driver_init+0x0/0x28 returned 0 after 97 usecs
+[   13.379486] calling  sun6i_msgbox_driver_init+0x0/0x28 @ 1
+[   13.381261] initcall sun6i_msgbox_driver_init+0x0/0x28 returned 0 after 91 usecs
+[   13.382959] calling  bcm74110_mbox_driver_init+0x0/0x28 @ 1
+[   13.384712] initcall bcm74110_mbox_driver_init+0x0/0x28 returned 0 after 82 usecs
+[   13.386412] calling  rproc_virtio_driver_init+0x0/0x28 @ 1
+[   13.388163] initcall rproc_virtio_driver_init+0x0/0x28 returned 0 after 72 usecs
+[   13.389859] calling  imx_rproc_driver_init+0x0/0x28 @ 1
+[   13.391721] initcall imx_rproc_driver_init+0x0/0x28 returned 0 after 189 usecs
+[   13.393424] calling  mtk_scp_driver_init+0x0/0x28 @ 1
+[   13.395245] initcall mtk_scp_driver_init+0x0/0x28 returned 0 after 140 usecs
+[   13.396940] calling  pru_rproc_driver_init+0x0/0x28 @ 1
+[   13.398813] initcall pru_rproc_driver_init+0x0/0x28 returned 0 after 191 usecs
+[   13.400502] calling  adsp_pil_driver_init+0x0/0x28 @ 1
+[   13.402311] initcall adsp_pil_driver_init+0x0/0x28 returned 0 after 129 usecs
+[   13.404002] calling  q6v5_driver_init+0x0/0x28 @ 1
+[   13.405899] initcall q6v5_driver_init+0x0/0x28 returned 0 after 224 usecs
+[   13.407593] calling  qcom_pas_driver_init+0x0/0x28 @ 1
+[   13.410128] initcall qcom_pas_driver_init+0x0/0x28 returned 0 after 861 usecs
+[   13.411825] calling  sysmon_driver_init+0x0/0x28 @ 1
+[   13.413442] initcall sysmon_driver_init+0x0/0x28 returned 0 after 10 usecs
+[   13.415059] calling  wcnss_driver_init+0x0/0x28 @ 1
+[   13.416777] initcall wcnss_driver_init+0x0/0x28 returned 0 after 125 usecs
+[   13.418399] calling  k3_dsp_rproc_driver_init+0x0/0x28 @ 1
+[   13.420118] initcall k3_dsp_rproc_driver_init+0x0/0x28 returned 0 after 111 usecs
+[   13.421744] calling  k3_m4_rproc_driver_init+0x0/0x28 @ 1
+[   13.423428] initcall k3_m4_rproc_driver_init+0x0/0x28 returned 0 after 82 usecs
+[   13.425047] calling  k3_r5_rproc_driver_init+0x0/0x28 @ 1
+[   13.426779] initcall k3_r5_rproc_driver_init+0x0/0x28 returned 0 after 124 usecs
+[   13.428400] calling  qcom_glink_ssr_driver_init+0x0/0x28 @ 1
+[   13.430024] initcall qcom_glink_ssr_driver_init+0x0/0x28 returned 0 after 9 usecs
+[   13.431640] calling  qcom_swrm_driver_init+0x0/0x28 @ 1
+[   13.433381] initcall qcom_swrm_driver_init+0x0/0x28 returned 0 after 137 usecs
+[   13.434996] calling  imx_bus_platdrv_init+0x0/0x28 @ 1
+[   13.436726] initcall imx_bus_platdrv_init+0x0/0x28 returned 0 after 128 usecs
+[   13.438357] calling  imx8m_ddrc_platdrv_init+0x0/0x28 @ 1
+[   13.440053] initcall imx8m_ddrc_platdrv_init+0x0/0x28 returned 0 after 89 usecs
+[   13.441675] calling  mtk_ccifreq_platdrv_init+0x0/0x28 @ 1
+[   13.443379] initcall mtk_ccifreq_platdrv_init+0x0/0x28 returned 0 after 98 usecs
+[   13.445002] calling  rockchip_dfi_driver_init+0x0/0x28 @ 1
+[   13.446715] initcall rockchip_dfi_driver_init+0x0/0x28 returned 0 after 102 usecs
+[   13.448339] calling  extcon_class_init+0x0/0x54 @ 1
+[   13.449948] initcall extcon_class_init+0x0/0x54 returned 0 after 6 usecs
+[   13.451562] calling  ptn5150_i2c_driver_init+0x0/0x28 @ 1
+[   13.453179] initcall ptn5150_i2c_driver_init+0x0/0x28 returned 0 after 14 usecs
+[   13.454811] calling  usb_extcon_driver_init+0x0/0x28 @ 1
+[   13.456504] initcall usb_extcon_driver_init+0x0/0x28 returned 0 after 83 usecs
+[   13.458129] calling  extcon_cros_ec_driver_init+0x0/0x28 @ 1
+[   13.459817] initcall extcon_cros_ec_driver_init+0x0/0x28 returned 0 after 80 usecs
+[   13.461490] calling  brcmstb_dpfe_driver_init+0x0/0x28 @ 1
+[   13.463262] initcall brcmstb_dpfe_driver_init+0x0/0x28 returned 0 after 120 usecs
+[   13.464933] calling  brcmstb_memc_driver_init+0x0/0x28 @ 1
+[   13.466692] initcall brcmstb_memc_driver_init+0x0/0x28 returned 0 after 111 usecs
+[   13.468357] calling  mtk_smi_init+0x0/0x2c @ 1
+[   13.470399] initcall mtk_smi_init+0x0/0x2c returned 0 after 398 usecs
+[   13.472058] calling  rpcif_driver_init+0x0/0x28 @ 1
+[   13.473831] initcall rpcif_driver_init+0x0/0x28 returned 0 after 121 usecs
+[   13.475484] calling  stm32_omm_driver_init+0x0/0x28 @ 1
+[   13.477219] initcall stm32_omm_driver_init+0x0/0x28 returned 0 after 87 usecs
+[   13.478889] calling  tegra186_emc_driver_init+0x0/0x28 @ 1
+[   13.480655] initcall tegra186_emc_driver_init+0x0/0x28 returned 0 after 111 usecs
+[   13.482320] calling  exynos_adc_driver_init+0x0/0x28 @ 1
+[   13.484103] initcall exynos_adc_driver_init+0x0/0x28 returned 0 after 138 usecs
+[   13.485772] calling  imx8qxp_adc_driver_init+0x0/0x28 @ 1
+[   13.487504] initcall imx8qxp_adc_driver_init+0x0/0x28 returned 0 after 85 usecs
+[   13.489174] calling  imx93_adc_driver_init+0x0/0x28 @ 1
+[   13.490915] initcall imx93_adc_driver_init+0x0/0x28 returned 0 after 87 usecs
+[   13.492574] calling  max9611_driver_init+0x0/0x28 @ 1
+[   13.494238] initcall max9611_driver_init+0x0/0x28 returned 0 after 16 usecs
+[   13.495900] calling  mt6359_auxadc_driver_init+0x0/0x28 @ 1
+[   13.497678] initcall mt6359_auxadc_driver_init+0x0/0x28 returned 0 after 122 usecs
+[   13.499351] calling  mt6577_auxadc_driver_init+0x0/0x28 @ 1
+[   13.501122] initcall mt6577_auxadc_driver_init+0x0/0x28 returned 0 after 127 usecs
+[   13.502786] calling  meson_sar_adc_driver_init+0x0/0x28 @ 1
+[   13.504590] initcall meson_sar_adc_driver_init+0x0/0x28 returned 0 after 156 usecs
+[   13.506259] calling  adc5_driver_init+0x0/0x28 @ 1
+[   13.508023] initcall adc5_driver_init+0x0/0x28 returned 0 after 116 usecs
+[   13.509690] calling  vadc_driver_init+0x0/0x28 @ 1
+[   13.511431] initcall vadc_driver_init+0x0/0x28 returned 0 after 92 usecs
+[   13.513089] calling  rockchip_saradc_driver_init+0x0/0x28 @ 1
+[   13.514890] initcall rockchip_saradc_driver_init+0x0/0x28 returned 0 after 142 usecs
+[   13.516593] calling  rzg2l_adc_driver_init+0x0/0x28 @ 1
+[   13.518368] initcall rzg2l_adc_driver_init+0x0/0x28 returned 0 after 93 usecs
+[   13.520064] calling  cv1800b_adc_driver_init+0x0/0x28 @ 1
+[   13.521843] initcall cv1800b_adc_driver_init+0x0/0x28 returned 0 after 89 usecs
+[   13.523541] calling  ads1015_driver_init+0x0/0x28 @ 1
+[   13.525224] initcall ads1015_driver_init+0x0/0x28 returned 0 after 13 usecs
+[   13.526924] calling  tiadc_driver_init+0x0/0x28 @ 1
+[   13.528694] initcall tiadc_driver_init+0x0/0x28 returned 0 after 89 usecs
+[   13.530392] calling  cros_ec_sensors_platform_driver_init+0x0/0x28 @ 1
+[   13.532154] initcall cros_ec_sensors_platform_driver_init+0x0/0x28 returned 0 after 70 usecs
+[   13.534013] calling  st_lsm6dsx_driver_init+0x0/0x28 @ 1
+[   13.535856] initcall st_lsm6dsx_driver_init+0x0/0x28 returned 0 after 13 usecs
+[   13.537711] calling  st_lsm6dsx_driver_init+0x0/0x28 @ 1
+[   13.539567] initcall st_lsm6dsx_driver_init+0x0/0x28 returned 0 after 24 usecs
+[   13.541409] calling  cros_ec_light_prox_platform_driver_init+0x0/0x28 @ 1
+[   13.543321] initcall cros_ec_light_prox_platform_driver_init+0x0/0x28 returned 0 after 68 usecs
+[   13.545214] calling  isl29018_driver_init+0x0/0x28 @ 1
+[   13.547100] initcall isl29018_driver_init+0x0/0x28 returned 0 after 23 usecs
+[   13.548975] calling  vcnl4000_driver_init+0x0/0x28 @ 1
+[   13.550856] initcall vcnl4000_driver_init+0x0/0x28 returned 0 after 11 usecs
+[   13.552730] calling  st_magn_driver_init+0x0/0x28 @ 1
+[   13.554605] initcall st_magn_driver_init+0x0/0x28 returned 0 after 11 usecs
+[   13.556479] calling  st_magn_driver_init+0x0/0x28 @ 1
+[   13.558338] SPI driver st-magn-spi has no spi_device_id for st,lis3mdl-magn
+[   13.560210] SPI driver st-magn-spi has no spi_device_id for st,lsm303agr-magn
+[   13.562083] SPI driver st-magn-spi has no spi_device_id for st,lsm9ds1-magn
+[   13.563945] SPI driver st-magn-spi has no spi_device_id for st,lsm303c-magn
+[   13.565831] initcall st_magn_driver_init+0x0/0x28 returned 0 after 7493 usecs
+[   13.567699] calling  cros_ec_baro_platform_driver_init+0x0/0x28 @ 1
+[   13.569646] initcall cros_ec_baro_platform_driver_init+0x0/0x28 returned 0 after 73 usecs
+[   13.571531] calling  mpl3115_driver_init+0x0/0x28 @ 1
+[   13.573403] initcall mpl3115_driver_init+0x0/0x28 returned 0 after 14 usecs
+[   13.575277] calling  stm32_timer_trigger_driver_init+0x0/0x28 @ 1
+[   13.577258] initcall stm32_timer_trigger_driver_init+0x0/0x28 returned 0 after 112 usecs
+[   13.579142] calling  cci_pmu_driver_init+0x0/0x28 @ 1
+[   13.581107] initcall cci_pmu_driver_init+0x0/0x28 returned 0 after 117 usecs
+[   13.582985] calling  arm_ccn_init+0x0/0x9c @ 1
+[   13.584933] initcall arm_ccn_init+0x0/0x9c returned 0 after 101 usecs
+[   13.586809] calling  arm_cmn_init+0x0/0xa8 @ 1
+[   13.588790] initcall arm_cmn_init+0x0/0xa8 returned 0 after 130 usecs
+[   13.590662] calling  dsu_pmu_init+0x0/0x84 @ 1
+[   13.592600] initcall dsu_pmu_init+0x0/0x84 returned 0 after 89 usecs
+[   13.594467] calling  armv8_pmu_driver_init+0x0/0x44 @ 1
+[   13.602012] hw perfevents: enabled with armv8_pmuv3 PMU driver, 7 (0,8000003f) counters available
+[   13.603893] probe of pmu returned 0 after 7491 usecs
+[   13.606036] initcall armv8_pmu_driver_init+0x0/0x44 returned 0 after 9715 usecs
+[   13.607887] calling  arm_smmu_pmu_init+0x0/0x80 @ 1
+[   13.609817] initcall arm_smmu_pmu_init+0x0/0x80 returned 0 after 94 usecs
+[   13.611671] calling  imx_ddr_pmu_driver_init+0x0/0x28 @ 1
+[   13.613664] initcall imx_ddr_pmu_driver_init+0x0/0x28 returned 0 after 152 usecs
+[   13.615525] calling  hisi_l3c_pmu_module_init+0x0/0x8c @ 1
+[   13.617450] initcall hisi_l3c_pmu_module_init+0x0/0x8c returned 0 after 78 usecs
+[   13.619320] calling  hisi_hha_pmu_module_init+0x0/0x8c @ 1
+[   13.621241] initcall hisi_hha_pmu_module_init+0x0/0x8c returned 0 after 74 usecs
+[   13.623102] calling  hisi_ddrc_pmu_module_init+0x0/0x8c @ 1
+[   13.625011] initcall hisi_ddrc_pmu_module_init+0x0/0x8c returned 0 after 74 usecs
+[   13.626898] calling  hisi_sllc_pmu_module_init+0x0/0x8c @ 1
+[   13.628814] initcall hisi_sllc_pmu_module_init+0x0/0x8c returned 0 after 70 usecs
+[   13.630686] calling  hisi_pa_pmu_module_init+0x0/0x8c @ 1
+[   13.632602] initcall hisi_pa_pmu_module_init+0x0/0x8c returned 0 after 67 usecs
+[   13.634473] calling  hisi_cpa_pmu_module_init+0x0/0x8c @ 1
+[   13.636381] initcall hisi_cpa_pmu_module_init+0x0/0x8c returned 0 after 66 usecs
+[   13.638236] calling  hisi_uc_pmu_module_init+0x0/0x94 @ 1
+[   13.640151] initcall hisi_uc_pmu_module_init+0x0/0x94 returned 0 after 71 usecs
+[   13.642012] calling  hisi_noc_pmu_module_init+0x0/0x94 @ 1
+[   13.643917] initcall hisi_noc_pmu_module_init+0x0/0x94 returned 0 after 65 usecs
+[   13.645784] calling  hisi_mn_pmu_module_init+0x0/0x94 @ 1
+[   13.647693] initcall hisi_mn_pmu_module_init+0x0/0x94 returned 0 after 65 usecs
+[   13.649560] calling  register_l2_cache_pmu_driver+0x0/0x54 @ 1
+[   13.651484] initcall register_l2_cache_pmu_driver+0x0/0x54 returned 0 after 72 usecs
+[   13.653352] calling  register_qcom_l3_cache_pmu_driver+0x0/0x54 @ 1
+[   13.655274] initcall register_qcom_l3_cache_pmu_driver+0x0/0x54 returned 0 after 72 usecs
+[   13.657142] calling  tx2_uncore_driver_init+0x0/0x8c @ 1
+[   13.659069] initcall tx2_uncore_driver_init+0x0/0x8c returned 0 after 75 usecs
+[   13.660929] calling  arm_spe_pmu_init+0x0/0x80 @ 1
+[   13.662857] initcall arm_spe_pmu_init+0x0/0x80 returned 0 after 85 usecs
+[   13.664715] calling  dmc620_pmu_init+0x0/0x80 @ 1
+[   13.666618] initcall dmc620_pmu_init+0x0/0x80 returned 0 after 71 usecs
+[   13.668473] calling  arm_cspmu_init+0x0/0x60 @ 1
+[   13.670406] initcall arm_cspmu_init+0x0/0x60 returned 0 after 83 usecs
+[   13.672265] calling  nvidia_cspmu_init+0x0/0x4c @ 1
+[   13.674133] initcall nvidia_cspmu_init+0x0/0x4c returned 0 after 29 usecs
+[   13.675978] calling  g12_ddr_pmu_driver_init+0x0/0x28 @ 1
+[   13.677953] initcall g12_ddr_pmu_driver_init+0x0/0x28 returned 0 after 127 usecs
+[   13.679806] calling  coresight_init+0x0/0x98 @ 1
+[   13.681750]  cs_system_cfg: CoreSight Configuration manager initialised
+[   13.683611] initcall coresight_init+0x0/0x98 returned 0 after 1952 usecs
+[   13.685326] calling  tmc_init+0x0/0x38 @ 1
+[   13.689150] probe of 6048000.etr returned 0 after 2122 usecs
+[   13.691635] probe of 6b05000.etf returned 0 after 675 usecs
+[   13.693558] initcall tmc_init+0x0/0x38 returned 0 after 6538 usecs
+[   13.695336] calling  tpiu_init+0x0/0x38 @ 1
+[   13.697179] initcall tpiu_init+0x0/0x38 returned 0 after 101 usecs
+[   13.698955] calling  etb_driver_init+0x0/0x28 @ 1
+[   13.700717] initcall etb_driver_init+0x0/0x28 returned 0 after 14 usecs
+[   13.702489] calling  funnel_init+0x0/0x38 @ 1
+[   13.704658] probe of 6005000.funnel returned 0 after 417 usecs
+[   13.707009] probe of 6041000.funnel returned 0 after 568 usecs
+[   13.708959] probe of 6042000.funnel returned 0 after 191 usecs
+[   13.710945] probe of 6045000.funnel returned 0 after 182 usecs
+[   13.712897] probe of 6b04000.funnel returned 0 after 167 usecs
+[   13.714842] probe of 6c0b000.funnel returned 0 after 156 usecs
+[   13.716781] probe of 6c2d000.funnel returned 0 after 168 usecs
+[   13.718895] probe of 7800000.funnel returned 0 after 335 usecs
+[   13.720848] probe of 7810000.funnel returned 0 after 184 usecs
+[   13.722734] initcall funnel_init+0x0/0x38 returned 0 after 18500 usecs
+[   13.724502] calling  replicator_init+0x0/0x38 @ 1
+[   13.726458] probe of 6046000.replicator returned 0 after 186 usecs
+[   13.728438] probe of 6b06000.replicator returned 0 after 196 usecs
+[   13.730347] initcall replicator_init+0x0/0x38 returned 0 after 4084 usecs
+[   13.732133] calling  stm_init+0x0/0x38 @ 1
+[   13.733981] coresight-stm 6002000.stm: stm0 : stm_register_device failed, probing deferred
+[   13.735822] probe of 6002000.stm returned 517 after 1913 usecs
+[   13.737735] initcall stm_init+0x0/0x38 returned 0 after 3834 usecs
+[   13.739542] calling  debug_init+0x0/0x38 @ 1
+[   13.741431] initcall debug_init+0x0/0x38 returned 0 after 96 usecs
+[   13.743239] calling  catu_init+0x0/0x54 @ 1
+[   13.745113] initcall catu_init+0x0/0x54 returned 0 after 90 usecs
+[   13.746923] calling  cti_init+0x0/0x58 @ 1
+[   13.748729] initcall cti_init+0x0/0x58 returned 0 after 14 usecs
+[   13.750527] calling  stm_core_init+0x0/0xbc @ 1
+[   13.752342] initcall stm_core_init+0x0/0xbc returned 0 after 27 usecs
+[   13.754158] calling  fixed_layout_layout_init+0x0/0x28 @ 1
+[   13.755972] initcall fixed_layout_layout_init+0x0/0x28 returned 0 after 14 usecs
+[   13.757797] calling  sl28vpd_layout_init+0x0/0x28 @ 1
+[   13.759595] initcall sl28vpd_layout_init+0x0/0x28 returned 0 after 9 usecs
+[   13.761415] calling  bcm_otpc_driver_init+0x0/0x28 @ 1
+[   13.763325] initcall bcm_otpc_driver_init+0x0/0x28 returned 0 after 115 usecs
+[   13.765134] calling  imx_ocotp_driver_init+0x0/0x28 @ 1
+[   13.767115] initcall imx_ocotp_driver_init+0x0/0x28 returned 0 after 193 usecs
+[   13.768928] calling  imx_ele_ocotp_driver_init+0x0/0x28 @ 1
+[   13.770844] initcall imx_ele_ocotp_driver_init+0x0/0x28 returned 0 after 105 usecs
+[   13.772662] calling  imx_scu_ocotp_driver_init+0x0/0x28 @ 1
+[   13.774567] initcall imx_scu_ocotp_driver_init+0x0/0x28 returned 0 after 100 usecs
+[   13.776376] calling  layerscape_sfp_driver_init+0x0/0x28 @ 1
+[   13.778280] initcall layerscape_sfp_driver_init+0x0/0x28 returned 0 after 96 usecs
+[   13.780096] calling  max77759_nvmem_driver_init+0x0/0x28 @ 1
+[   13.781994] initcall max77759_nvmem_driver_init+0x0/0x28 returned 0 after 90 usecs
+[   13.783803] calling  meson_efuse_driver_init+0x0/0x28 @ 1
+[   13.785700] initcall meson_efuse_driver_init+0x0/0x28 returned 0 after 92 usecs
+[   13.787516] calling  qfprom_driver_init+0x0/0x28 @ 1
+[   13.789502] probe of 784000.efuse returned 0 after 111 usecs
+[   13.791356] initcall qfprom_driver_init+0x0/0x28 returned 0 after 2037 usecs
+[   13.793173] calling  qfprom_driver_init+0x0/0x28 @ 1
+[   13.795073] initcall qfprom_driver_init+0x0/0x28 returned 0 after 95 usecs
+[   13.796881] calling  rmem_driver_init+0x0/0x28 @ 1
+[   13.798778] initcall rmem_driver_init+0x0/0x28 returned 0 after 100 usecs
+[   13.800584] calling  rockchip_efuse_driver_init+0x0/0x28 @ 1
+[   13.802548] initcall rockchip_efuse_driver_init+0x0/0x28 returned 0 after 154 usecs
+[   13.804367] calling  rockchip_otp_driver_init+0x0/0x28 @ 1
+[   13.806285] initcall rockchip_otp_driver_init+0x0/0x28 returned 0 after 116 usecs
+[   13.808094] calling  snvs_lpgpr_driver_init+0x0/0x28 @ 1
+[   13.809999] initcall snvs_lpgpr_driver_init+0x0/0x28 returned 0 after 107 usecs
+[   13.811814] calling  sdam_driver_init+0x0/0x28 @ 1
+[   13.813710] initcall sdam_driver_init+0x0/0x28 returned 0 after 94 usecs
+[   13.815366] calling  sunxi_sid_driver_init+0x0/0x28 @ 1
+[   13.817157] initcall sunxi_sid_driver_init+0x0/0x28 returned 0 after 146 usecs
+[   13.818828] calling  uniphier_efuse_driver_init+0x0/0x28 @ 1
+[   13.820569] initcall uniphier_efuse_driver_init+0x0/0x28 returned 0 after 85 usecs
+[   13.822237] calling  altera_cvp_init+0x0/0x6c @ 1
+[   13.823897] initcall altera_cvp_init+0x0/0x6c returned 0 after 15 usecs
+[   13.825554] calling  s10_init+0x0/0xa8 @ 1
+[   13.827317] initcall s10_init+0x0/0xa8 returned -19 after 120 usecs
+[   13.828970] calling  altera_freeze_br_driver_init+0x0/0x28 @ 1
+[   13.830721] initcall altera_freeze_br_driver_init+0x0/0x28 returned 0 after 96 usecs
+[   13.832430] calling  optee_core_init+0x0/0x60 @ 1
+[   13.834202] initcall optee_core_init+0x0/0x60 returned 0 after 90 usecs
+[   13.835899] calling  mux_gpio_driver_init+0x0/0x28 @ 1
+[   13.837683] initcall mux_gpio_driver_init+0x0/0x28 returned 0 after 88 usecs
+[   13.839384] calling  mux_mmio_driver_init+0x0/0x28 @ 1
+[   13.841163] initcall mux_mmio_driver_init+0x0/0x28 returned 0 after 98 usecs
+[   13.842867] calling  gnss_module_init+0x0/0xd0 @ 1
+[   13.844556] gnss: GNSS driver registered with major 497
+[   13.846237] initcall gnss_module_init+0x0/0xd0 returned 0 after 1688 usecs
+[   13.847935] calling  mtk_driver_init+0x0/0x28 @ 1
+[   13.849628] initcall mtk_driver_init+0x0/0x28 returned 0 after 10 usecs
+[   13.851323] calling  icc_init+0x0/0xb4 @ 1
+[   13.853319] initcall icc_init+0x0/0xb4 returned 0 after 321 usecs
+[   13.855018] calling  imx8mm_icc_driver_init+0x0/0x28 @ 1
+[   13.856793] initcall imx8mm_icc_driver_init+0x0/0x28 returned 0 after 95 usecs
+[   13.858498] calling  imx8mq_icc_driver_init+0x0/0x28 @ 1
+[   13.860263] initcall imx8mq_icc_driver_init+0x0/0x28 returned 0 after 79 usecs
+[   13.861967] calling  imx8mn_icc_driver_init+0x0/0x28 @ 1
+[   13.863731] initcall imx8mn_icc_driver_init+0x0/0x28 returned 0 after 76 usecs
+[   13.865439] calling  imx8mp_icc_driver_init+0x0/0x28 @ 1
+[   13.867193] initcall imx8mp_icc_driver_init+0x0/0x28 returned 0 after 77 usecs
+[   13.868892] calling  qcom_icc_bcm_voter_driver_init+0x0/0x28 @ 1
+[   13.870711] probe of 18200000.rsc:bcm-voter returned 0 after 29 usecs
+[   13.872428] initcall qcom_icc_bcm_voter_driver_init+0x0/0x28 returned 0 after 1836 usecs
+[   13.874220] calling  msm8916_noc_driver_init+0x0/0x28 @ 1
+[   13.876090] initcall msm8916_noc_driver_init+0x0/0x28 returned 0 after 119 usecs
+[   13.877873] calling  osm_l3_driver_init+0x0/0x28 @ 1
+[   13.879866] probe of 18590000.interconnect returned 0 after 58 usecs
+[   13.881658] initcall osm_l3_driver_init+0x0/0x28 returned 0 after 2032 usecs
+[   13.883432] calling  qcm2290_noc_driver_init+0x0/0x28 @ 1
+[   13.885345] initcall qcm2290_noc_driver_init+0x0/0x28 returned 0 after 152 usecs
+[   13.887124] calling  qcs404_noc_driver_init+0x0/0x28 @ 1
+[   13.888992] initcall qcs404_noc_driver_init+0x0/0x28 returned 0 after 112 usecs
+[   13.890771] calling  qnoc_driver_init+0x0/0x28 @ 1
+[   13.892737] initcall qnoc_driver_init+0x0/0x28 returned 0 after 210 usecs
+[   13.894517] calling  qnoc_driver_init+0x0/0x28 @ 1
+[   13.896478] initcall qnoc_driver_init+0x0/0x28 returned 0 after 210 usecs
+[   13.898257] calling  qnoc_driver_init+0x0/0x28 @ 1
+[   13.900207] initcall qnoc_driver_init+0x0/0x28 returned 0 after 198 usecs
+[   13.901985] calling  qnoc_driver_init+0x0/0x28 @ 1
+[   13.903908] initcall qnoc_driver_init+0x0/0x28 returned 0 after 166 usecs
+[   13.905687] calling  qnoc_driver_init+0x0/0x28 @ 1
+[   13.907642] initcall qnoc_driver_init+0x0/0x28 returned 0 after 197 usecs
+[   13.909420] calling  qnoc_driver_init+0x0/0x28 @ 1
+[   13.912714] probe of interconnect-qup-virt returned 0 after 1475 usecs
+[   13.929494] probe of 1500000.interconnect returned 0 after 14959 usecs
+[   13.933934] probe of 1620000.interconnect returned 0 after 2713 usecs
+[   13.935845] probe of 163d000.interconnect returned 0 after 201 usecs
+[   13.937763] probe of 16e0000.interconnect returned 0 after 205 usecs
+[   13.939902] probe of 1700000.interconnect returned 0 after 430 usecs
+[   13.942014] probe of 1733000.interconnect returned 0 after 412 usecs
+[   13.945821] probe of 1740000.interconnect returned 0 after 2102 usecs
+[   13.947581] probe of 90c0000.interconnect returned 0 after 18 usecs
+[   13.950458] probe of 9100000.interconnect returned 0 after 1169 usecs
+[   13.952199] probe of 9990000.interconnect returned 0 after 27 usecs
+[   13.953966] initcall qnoc_driver_init+0x0/0x28 returned 0 after 42794 usecs
+[   13.955678] calling  qnoc_driver_init+0x0/0x28 @ 1
+[   13.957563] initcall qnoc_driver_init+0x0/0x28 returned 0 after 187 usecs
+[   13.959269] calling  qcom_interconnect_rpm_smd_driver_init+0x0/0x28 @ 1
+[   13.961039] initcall qcom_interconnect_rpm_smd_driver_init+0x0/0x28 returned 0 after 64 usecs
+[   13.962835] calling  rz_mtu3_cnt_driver_init+0x0/0x28 @ 1
+[   13.964666] initcall rz_mtu3_cnt_driver_init+0x0/0x28 returned 0 after 57 usecs
+[   13.966464] calling  stm32_timer_cnt_driver_init+0x0/0x28 @ 1
+[   13.968317] initcall stm32_timer_cnt_driver_init+0x0/0x28 returned 0 after 84 usecs
+[   13.970105] calling  ti_eqep_driver_init+0x0/0x28 @ 1
+[   13.971942] initcall ti_eqep_driver_init+0x0/0x28 returned 0 after 80 usecs
+[   13.973720] calling  tegra_hte_driver_init+0x0/0x28 @ 1
+[   13.975576] initcall tegra_hte_driver_init+0x0/0x28 returned 0 after 96 usecs
+[   13.977356] calling  tegra_hte_test_driver_init+0x0/0x28 @ 1
+[   13.979191] initcall tegra_hte_test_driver_init+0x0/0x28 returned 0 after 67 usecs
+[   13.980973] calling  alsa_timer_init+0x0/0x254 @ 1
+[   13.982987] initcall alsa_timer_init+0x0/0x254 returned 0 after 252 usecs
+[   13.984764] calling  alsa_pcm_init+0x0/0x88 @ 1
+[   13.986537] initcall alsa_pcm_init+0x0/0x88 returned 0 after 3 usecs
+[   13.988309] calling  alsa_card_loopback_init+0x0/0x110 @ 1
+[   13.991364] probe of snd_aloop.0 returned 0 after 852 usecs
+[   13.993127] initcall alsa_card_loopback_init+0x0/0x110 returned 0 after 3047 usecs
+[   13.994916] calling  snd_soc_init+0x0/0xb4 @ 1
+[   13.996711] probe of snd-soc-dummy returned 0 after 13 usecs
+[   13.998548] initcall snd_soc_init+0x0/0xb4 returned 0 after 1875 usecs
+[   14.000316] calling  adau7002_driver_init+0x0/0x28 @ 1
+[   14.002173] initcall adau7002_driver_init+0x0/0x28 returned 0 after 82 usecs
+[   14.003951] calling  ak4613_i2c_driver_init+0x0/0x28 @ 1
+[   14.005736] initcall ak4613_i2c_driver_init+0x0/0x28 returned 0 after 13 usecs
+[   14.007504] calling  ak4619_i2c_driver_init+0x0/0x28 @ 1
+[   14.009277] initcall ak4619_i2c_driver_init+0x0/0x28 returned 0 after 9 usecs
+[   14.011056] calling  bt_sco_driver_init+0x0/0x28 @ 1
+[   14.012898] initcall bt_sco_driver_init+0x0/0x28 returned 0 after 81 usecs
+[   14.014671] calling  cros_ec_codec_platform_driver_init+0x0/0x28 @ 1
+[   14.016514] initcall cros_ec_codec_platform_driver_init+0x0/0x28 returned 0 after 73 usecs
+[   14.018304] calling  da7213_i2c_driver_init+0x0/0x28 @ 1
+[   14.020090] initcall da7213_i2c_driver_init+0x0/0x28 returned 0 after 13 usecs
+[   14.021868] calling  da7219_i2c_driver_init+0x0/0x28 @ 1
+[   14.023640] initcall da7219_i2c_driver_init+0x0/0x28 returned 0 after 9 usecs
+[   14.025414] calling  dmic_driver_init+0x0/0x28 @ 1
+[   14.027241] initcall dmic_driver_init+0x0/0x28 returned 0 after 68 usecs
+[   14.029011] calling  es7134_driver_init+0x0/0x28 @ 1
+[   14.030863] initcall es7134_driver_init+0x0/0x28 returned 0 after 85 usecs
+[   14.032640] calling  es7241_driver_init+0x0/0x28 @ 1
+[   14.034468] initcall es7241_driver_init+0x0/0x28 returned 0 after 71 usecs
+[   14.036247] calling  es8316_i2c_driver_init+0x0/0x28 @ 1
+[   14.038025] initcall es8316_i2c_driver_init+0x0/0x28 returned 0 after 11 usecs
+[   14.039803] calling  es8326_i2c_driver_init+0x0/0x28 @ 1
+[   14.041546] initcall es8326_i2c_driver_init+0x0/0x28 returned 0 after 9 usecs
+[   14.043297] calling  es8328_i2c_driver_init+0x0/0x28 @ 1
+[   14.045050] initcall es8328_i2c_driver_init+0x0/0x28 returned 0 after 11 usecs
+[   14.046811] calling  gtm601_codec_driver_init+0x0/0x28 @ 1
+[   14.048632] initcall gtm601_codec_driver_init+0x0/0x28 returned 0 after 82 usecs
+[   14.050379] calling  max98357a_platform_driver_init+0x0/0x28 @ 1
+[   14.052203] initcall max98357a_platform_driver_init+0x0/0x28 returned 0 after 81 usecs
+[   14.053963] calling  max98927_i2c_driver_init+0x0/0x28 @ 1
+[   14.055712] initcall max98927_i2c_driver_init+0x0/0x28 returned 0 after 11 usecs
+[   14.057464] calling  max98390_i2c_driver_init+0x0/0x28 @ 1
+[   14.059206] initcall max98390_i2c_driver_init+0x0/0x28 returned 0 after 9 usecs
+[   14.060954] calling  pm8916_wcd_analog_spmi_driver_init+0x0/0x28 @ 1
+[   14.062779] initcall pm8916_wcd_analog_spmi_driver_init+0x0/0x28 returned 0 after 75 usecs
+[   14.064538] calling  msm8916_wcd_digital_driver_init+0x0/0x28 @ 1
+[   14.066361] initcall msm8916_wcd_digital_driver_init+0x0/0x28 returned 0 after 76 usecs
+[   14.068112] calling  mt6357_platform_driver_init+0x0/0x28 @ 1
+[   14.069913] initcall mt6357_platform_driver_init+0x0/0x28 returned 0 after 58 usecs
+[   14.071666] calling  mt6358_platform_driver_init+0x0/0x28 @ 1
+[   14.073498] initcall mt6358_platform_driver_init+0x0/0x28 returned 0 after 84 usecs
+[   14.075242] calling  mt6359_platform_driver_init+0x0/0x28 @ 1
+[   14.077036] initcall mt6359_platform_driver_init+0x0/0x28 returned 0 after 58 usecs
+[   14.078791] calling  nau8315_platform_driver_init+0x0/0x28 @ 1
+[   14.080603] initcall nau8315_platform_driver_init+0x0/0x28 returned 0 after 75 usecs
+[   14.082363] calling  nau8822_i2c_driver_init+0x0/0x28 @ 1
+[   14.084103] initcall nau8822_i2c_driver_init+0x0/0x28 returned 0 after 11 usecs
+[   14.085858] calling  nau8825_driver_init+0x0/0x28 @ 1
+[   14.087602] initcall nau8825_driver_init+0x0/0x28 returned 0 after 8 usecs
+[   14.089345] calling  hdmi_codec_driver_init+0x0/0x28 @ 1
+[   14.091138] initcall hdmi_codec_driver_init+0x0/0x28 returned 0 after 54 usecs
+[   14.092885] calling  pcm3168a_i2c_driver_init+0x0/0x28 @ 1
+[   14.094633] initcall pcm3168a_i2c_driver_init+0x0/0x28 returned 0 after 10 usecs
+[   14.096382] calling  rk3308_codec_driver_init+0x0/0x28 @ 1
+[   14.098190] initcall rk3308_codec_driver_init+0x0/0x28 returned 0 after 74 usecs
+[   14.099946] calling  rk817_codec_driver_init+0x0/0x28 @ 1
+[   14.101749] initcall rk817_codec_driver_init+0x0/0x28 returned 0 after 58 usecs
+[   14.103503] calling  rt1011_i2c_driver_init+0x0/0x28 @ 1
+[   14.105257] initcall rt1011_i2c_driver_init+0x0/0x28 returned 0 after 11 usecs
+[   14.107007] calling  rt1015_i2c_driver_init+0x0/0x28 @ 1
+[   14.108753] initcall rt1015_i2c_driver_init+0x0/0x28 returned 0 after 9 usecs
+[   14.110507] calling  rt1015p_platform_driver_init+0x0/0x28 @ 1
+[   14.112331] initcall rt1015p_platform_driver_init+0x0/0x28 returned 0 after 77 usecs
+[   14.114096] calling  rt5514_i2c_driver_init+0x0/0x28 @ 1
+[   14.115851] initcall rt5514_i2c_driver_init+0x0/0x28 returned 0 after 11 usecs
+[   14.117601] calling  rt5514_spi_driver_init+0x0/0x28 @ 1
+[   14.119351] initcall rt5514_spi_driver_init+0x0/0x28 returned 0 after 8 usecs
+[   14.121097] calling  rt5640_i2c_driver_init+0x0/0x28 @ 1
+[   14.122846] initcall rt5640_i2c_driver_init+0x0/0x28 returned 0 after 9 usecs
+[   14.124596] calling  rt5645_i2c_driver_init+0x0/0x28 @ 1
+[   14.126345] initcall rt5645_i2c_driver_init+0x0/0x28 returned 0 after 11 usecs
+[   14.128097] calling  rt5659_i2c_driver_init+0x0/0x28 @ 1
+[   14.129844] initcall rt5659_i2c_driver_init+0x0/0x28 returned 0 after 9 usecs
+[   14.131596] calling  rt5663_i2c_driver_init+0x0/0x28 @ 1
+[   14.133339] initcall rt5663_i2c_driver_init+0x0/0x28 returned 0 after 9 usecs
+[   14.135086] calling  rt5682_i2c_driver_init+0x0/0x28 @ 1
+[   14.136829] initcall rt5682_i2c_driver_init+0x0/0x28 returned 0 after 9 usecs
+[   14.138583] calling  rt5682s_i2c_driver_init+0x0/0x28 @ 1
+[   14.140254] initcall rt5682s_i2c_driver_init+0x0/0x28 returned 0 after 9 usecs
+[   14.141931] calling  sgtl5000_i2c_driver_init+0x0/0x28 @ 1
+[   14.143563] initcall sgtl5000_i2c_driver_init+0x0/0x28 returned 0 after 9 usecs
+[   14.145196] calling  spdif_dir_driver_init+0x0/0x28 @ 1
+[   14.146895] initcall spdif_dir_driver_init+0x0/0x28 returned 0 after 72 usecs
+[   14.148536] calling  spdif_dit_driver_init+0x0/0x28 @ 1
+[   14.150228] initcall spdif_dit_driver_init+0x0/0x28 returned 0 after 73 usecs
+[   14.151855] calling  tas2552_i2c_driver_init+0x0/0x28 @ 1
+[   14.153498] initcall tas2552_i2c_driver_init+0x0/0x28 returned 0 after 11 usecs
+[   14.155137] calling  tas571x_i2c_driver_init+0x0/0x28 @ 1
+[   14.156769] initcall tas571x_i2c_driver_init+0x0/0x28 returned 0 after 11 usecs
+[   14.158400] calling  aic31xx_i2c_driver_init+0x0/0x28 @ 1
+[   14.160033] initcall aic31xx_i2c_driver_init+0x0/0x28 returned 0 after 9 usecs
+[   14.161669] calling  aic32x4_i2c_driver_init+0x0/0x28 @ 1
+[   14.163301] initcall aic32x4_i2c_driver_init+0x0/0x28 returned 0 after 9 usecs
+[   14.164930] calling  aic3x_i2c_driver_init+0x0/0x28 @ 1
+[   14.166549] initcall aic3x_i2c_driver_init+0x0/0x28 returned 0 after 10 usecs
+[   14.168177] calling  ts3a227e_driver_init+0x0/0x28 @ 1
+[   14.169799] initcall ts3a227e_driver_init+0x0/0x28 returned 0 after 9 usecs
+[   14.171429] calling  mbhc_init+0x0/0x8 @ 1
+[   14.173039] initcall mbhc_init+0x0/0x8 returned 0 after 0 usecs
+[   14.174665] calling  wcd9335_slim_driver_init+0x0/0x28 @ 1
+[   14.176288] initcall wcd9335_slim_driver_init+0x0/0x28 returned 0 after 7 usecs
+[   14.177918] calling  wcd934x_codec_driver_init+0x0/0x28 @ 1
+[   14.179595] initcall wcd934x_codec_driver_init+0x0/0x28 returned 0 after 56 usecs
+[   14.181227] calling  wcd938x_codec_driver_init+0x0/0x28 @ 1
+[   14.182931] initcall wcd938x_codec_driver_init+0x0/0x28 returned 0 after 80 usecs
+[   14.184559] calling  wcd9380_codec_driver_init+0x0/0x28 @ 1
+[   14.186124] initcall wcd9380_codec_driver_init+0x0/0x28 returned 0 after 8 usecs
+[   14.187689] calling  wcd939x_codec_driver_init+0x0/0x28 @ 1
+[   14.189327] initcall wcd939x_codec_driver_init+0x0/0x28 returned 0 after 80 usecs
+[   14.190892] calling  wcd9390_codec_driver_init+0x0/0x28 @ 1
+[   14.192442] initcall wcd9390_codec_driver_init+0x0/0x28 returned 0 after 6 usecs
+[   14.194009] calling  wm8524_codec_driver_init+0x0/0x28 @ 1
+[   14.195621] initcall wm8524_codec_driver_init+0x0/0x28 returned 0 after 68 usecs
+[   14.197187] calling  wm8904_i2c_driver_init+0x0/0x28 @ 1
+[   14.198752] initcall wm8904_i2c_driver_init+0x0/0x28 returned 0 after 11 usecs
+[   14.200313] calling  wm8960_i2c_driver_init+0x0/0x28 @ 1
+[   14.201876] initcall wm8960_i2c_driver_init+0x0/0x28 returned 0 after 9 usecs
+[   14.203441] calling  wm8962_i2c_driver_init+0x0/0x28 @ 1
+[   14.204998] initcall wm8962_i2c_driver_init+0x0/0x28 returned 0 after 10 usecs
+[   14.206565] calling  wm8978_i2c_driver_init+0x0/0x28 @ 1
+[   14.208120] initcall wm8978_i2c_driver_init+0x0/0x28 returned 0 after 9 usecs
+[   14.209692] calling  wm8994_codec_driver_init+0x0/0x28 @ 1
+[   14.211298] initcall wm8994_codec_driver_init+0x0/0x28 returned 0 after 56 usecs
+[   14.212863] calling  wsa881x_codec_driver_init+0x0/0x28 @ 1
+[   14.214425] initcall wsa881x_codec_driver_init+0x0/0x28 returned 0 after 6 usecs
+[   14.215987] calling  wsa883x_codec_driver_init+0x0/0x28 @ 1
+[   14.217543] initcall wsa883x_codec_driver_init+0x0/0x28 returned 0 after 4 usecs
+[   14.219106] calling  wsa884x_codec_driver_init+0x0/0x28 @ 1
+[   14.220661] initcall wsa884x_codec_driver_init+0x0/0x28 returned 0 after 7 usecs
+[   14.222227] calling  simple_amp_driver_init+0x0/0x28 @ 1
+[   14.223860] initcall simple_amp_driver_init+0x0/0x28 returned 0 after 80 usecs
+[   14.225419] calling  wsa_macro_driver_init+0x0/0x28 @ 1
+[   14.227087] initcall wsa_macro_driver_init+0x0/0x28 returned 0 after 126 usecs
+[   14.228652] calling  va_macro_driver_init+0x0/0x28 @ 1
+[   14.230308] probe of 3370000.codec returned 517 after 22 usecs
+[   14.231913] initcall va_macro_driver_init+0x0/0x28 returned 0 after 1706 usecs
+[   14.233483] calling  rx_macro_driver_init+0x0/0x28 @ 1
+[   14.235155] initcall rx_macro_driver_init+0x0/0x28 returned 0 after 120 usecs
+[   14.236721] calling  tx_macro_driver_init+0x0/0x28 @ 1
+[   14.238410] initcall tx_macro_driver_init+0x0/0x28 returned 0 after 130 usecs
+[   14.239968] calling  simple_mux_driver_init+0x0/0x28 @ 1
+[   14.241595] initcall simple_mux_driver_init+0x0/0x28 returned 0 after 75 usecs
+[   14.243159] calling  simple_card_init+0x0/0x28 @ 1
+[   14.244780] initcall simple_card_init+0x0/0x28 returned 0 after 78 usecs
+[   14.246345] calling  graph_card_init+0x0/0x28 @ 1
+[   14.247969] initcall graph_card_init+0x0/0x28 returned 0 after 79 usecs
+[   14.249530] calling  graph_card_init+0x0/0x28 @ 1
+[   14.251142] initcall graph_card_init+0x0/0x28 returned 0 after 68 usecs
+[   14.252700] calling  bcm2835_i2s_driver_init+0x0/0x28 @ 1
+[   14.254322] initcall bcm2835_i2s_driver_init+0x0/0x28 returned 0 after 68 usecs
+[   14.255879] calling  fsl_audmix_driver_init+0x0/0x28 @ 1
+[   14.257504] initcall fsl_audmix_driver_init+0x0/0x28 returned 0 after 68 usecs
+[   14.259060] calling  fsl_asoc_card_driver_init+0x0/0x28 @ 1
+[   14.260795] initcall fsl_asoc_card_driver_init+0x0/0x28 returned 0 after 181 usecs
+[   14.262400] calling  fsl_asrc_driver_init+0x0/0x28 @ 1
+[   14.264076] initcall fsl_asrc_driver_init+0x0/0x28 returned 0 after 91 usecs
+[   14.265682] calling  fsl_sai_driver_init+0x0/0x28 @ 1
+[   14.267412] initcall fsl_sai_driver_init+0x0/0x28 returned 0 after 147 usecs
+[   14.269009] calling  fsl_ssi_driver_init+0x0/0x28 @ 1
+[   14.270692] initcall fsl_ssi_driver_init+0x0/0x28 returned 0 after 90 usecs
+[   14.272294] calling  fsl_spdif_driver_init+0x0/0x28 @ 1
+[   14.273987] initcall fsl_spdif_driver_init+0x0/0x28 returned 0 after 105 usecs
+[   14.275588] calling  fsl_esai_driver_init+0x0/0x28 @ 1
+[   14.277269] initcall fsl_esai_driver_init+0x0/0x28 returned 0 after 91 usecs
+[   14.278870] calling  fsl_micfil_driver_init+0x0/0x28 @ 1
+[   14.280548] initcall fsl_micfil_driver_init+0x0/0x28 returned 0 after 89 usecs
+[   14.282163] calling  fsl_easrc_driver_init+0x0/0x28 @ 1
+[   14.283813] initcall fsl_easrc_driver_init+0x0/0x28 returned 0 after 70 usecs
+[   14.285423] calling  imx_sgtl5000_driver_init+0x0/0x28 @ 1
+[   14.287092] initcall imx_sgtl5000_driver_init+0x0/0x28 returned 0 after 72 usecs
+[   14.288701] calling  imx_audmix_driver_init+0x0/0x28 @ 1
+[   14.290359] initcall imx_audmix_driver_init+0x0/0x28 returned 0 after 61 usecs
+[   14.291965] calling  mt8183_afe_pcm_driver_init+0x0/0x28 @ 1
+[   14.293637] initcall mt8183_afe_pcm_driver_init+0x0/0x28 returned 0 after 74 usecs
+[   14.295242] calling  mt8183_mt6358_ts3a227_max98357_driver_init+0x0/0x28 @ 1
+[   14.296937] initcall mt8183_mt6358_ts3a227_max98357_driver_init+0x0/0x28 returned 0 after 98 usecs
+[   14.298835] calling  mt8183_da7219_max98357_driver_init+0x0/0x28 @ 1
+[   14.300796] initcall mt8183_da7219_max98357_driver_init+0x0/0x28 returned 0 after 91 usecs
+[   14.302693] calling  mt8188_afe_pcm_driver_init+0x0/0x28 @ 1
+[   14.304640] initcall mt8188_afe_pcm_driver_init+0x0/0x28 returned 0 after 71 usecs
+[   14.306533] calling  mt8188_mt6359_driver_init+0x0/0x28 @ 1
+[   14.308499] initcall mt8188_mt6359_driver_init+0x0/0x28 returned 0 after 98 usecs
+[   14.310387] calling  mt8192_afe_pcm_driver_init+0x0/0x28 @ 1
+[   14.312335] initcall mt8192_afe_pcm_driver_init+0x0/0x28 returned 0 after 71 usecs
+[   14.314231] calling  mt8192_mt6359_driver_init+0x0/0x28 @ 1
+[   14.316197] initcall mt8192_mt6359_driver_init+0x0/0x28 returned 0 after 87 usecs
+[   14.318081] calling  mt8195_afe_pcm_driver_init+0x0/0x28 @ 1
+[   14.320020] initcall mt8195_afe_pcm_driver_init+0x0/0x28 returned 0 after 73 usecs
+[   14.321913] calling  mt8195_mt6359_driver_init+0x0/0x28 @ 1
+[   14.323882] initcall mt8195_mt6359_driver_init+0x0/0x28 returned 0 after 96 usecs
+[   14.325766] calling  mt8365_afe_pcm_driver_init+0x0/0x28 @ 1
+[   14.327715] initcall mt8365_afe_pcm_driver_init+0x0/0x28 returned 0 after 72 usecs
+[   14.329607] calling  mt8365_mt6357_driver_init+0x0/0x28 @ 1
+[   14.331558] initcall mt8365_mt6357_driver_init+0x0/0x28 returned 0 after 71 usecs
+[   14.333444] calling  aiu_pdrv_init+0x0/0x28 @ 1
+[   14.335409] initcall aiu_pdrv_init+0x0/0x28 returned 0 after 97 usecs
+[   14.337293] calling  axg_frddr_pdrv_init+0x0/0x28 @ 1
+[   14.339244] initcall axg_frddr_pdrv_init+0x0/0x28 returned 0 after 86 usecs
+[   14.341128] calling  axg_toddr_pdrv_init+0x0/0x28 @ 1
+[   14.343072] initcall axg_toddr_pdrv_init+0x0/0x28 returned 0 after 83 usecs
+[   14.344950] calling  axg_tdm_iface_pdrv_init+0x0/0x28 @ 1
+[   14.346900] initcall axg_tdm_iface_pdrv_init+0x0/0x28 returned 0 after 68 usecs
+[   14.348789] calling  axg_tdmin_pdrv_init+0x0/0x28 @ 1
+[   14.350739] initcall axg_tdmin_pdrv_init+0x0/0x28 returned 0 after 84 usecs
+[   14.352625] calling  axg_tdmout_pdrv_init+0x0/0x28 @ 1
+[   14.354582] initcall axg_tdmout_pdrv_init+0x0/0x28 returned 0 after 86 usecs
+[   14.356469] calling  axg_card_pdrv_init+0x0/0x28 @ 1
+[   14.358401] initcall axg_card_pdrv_init+0x0/0x28 returned 0 after 69 usecs
+[   14.360286] calling  axg_spdifin_pdrv_init+0x0/0x28 @ 1
+[   14.362224] initcall axg_spdifin_pdrv_init+0x0/0x28 returned 0 after 67 usecs
+[   14.364108] calling  axg_spdifout_pdrv_init+0x0/0x28 @ 1
+[   14.366052] initcall axg_spdifout_pdrv_init+0x0/0x28 returned 0 after 70 usecs
+[   14.367927] calling  axg_pdm_pdrv_init+0x0/0x28 @ 1
+[   14.369866] initcall axg_pdm_pdrv_init+0x0/0x28 returned 0 after 70 usecs
+[   14.371746] calling  gx_card_pdrv_init+0x0/0x28 @ 1
+[   14.373683] initcall gx_card_pdrv_init+0x0/0x28 returned 0 after 67 usecs
+[   14.375550] calling  g12a_toacodec_pdrv_init+0x0/0x28 @ 1
+[   14.377507] initcall g12a_toacodec_pdrv_init+0x0/0x28 returned 0 after 77 usecs
+[   14.379393] calling  g12a_tohdmitx_pdrv_init+0x0/0x28 @ 1
+[   14.381197] initcall g12a_tohdmitx_pdrv_init+0x0/0x28 returned 0 after 69 usecs
+[   14.382952] calling  t9015_driver_init+0x0/0x28 @ 1
+[   14.384608] initcall t9015_driver_init+0x0/0x28 returned 0 after 68 usecs
+[   14.386216] calling  apq8016_lpass_cpu_platform_driver_init+0x0/0x28 @ 1
+[   14.387901] initcall apq8016_lpass_cpu_platform_driver_init+0x0/0x28 returned 0 after 84 usecs
+[   14.389731] calling  sc7180_lpass_cpu_platform_driver_init+0x0/0x28 @ 1
+[   14.391615] initcall sc7180_lpass_cpu_platform_driver_init+0x0/0x28 returned 0 after 74 usecs
+[   14.393449] calling  sc7280_lpass_cpu_platform_driver_init+0x0/0x28 @ 1
+[   14.395336] initcall sc7280_lpass_cpu_platform_driver_init+0x0/0x28 returned 0 after 74 usecs
+[   14.397155] calling  apq8016_sbc_platform_driver_init+0x0/0x28 @ 1
+[   14.399057] initcall apq8016_sbc_platform_driver_init+0x0/0x28 returned 0 after 91 usecs
+[   14.400881] calling  msm_snd_apq8096_driver_init+0x0/0x28 @ 1
+[   14.402771] initcall msm_snd_apq8096_driver_init+0x0/0x28 returned 0 after 73 usecs
+[   14.404593] calling  sc7180_snd_driver_init+0x0/0x28 @ 1
+[   14.406496] initcall sc7180_snd_driver_init+0x0/0x28 returned 0 after 92 usecs
+[   14.408308] calling  sc7280_snd_driver_init+0x0/0x28 @ 1
+[   14.410188] initcall sc7280_snd_driver_init+0x0/0x28 returned 0 after 71 usecs
+[   14.412005] calling  snd_sc8280xp_driver_init+0x0/0x28 @ 1
+[   14.413989] initcall snd_sc8280xp_driver_init+0x0/0x28 returned 0 after 177 usecs
+[   14.415809] calling  sdm845_snd_driver_init+0x0/0x28 @ 1
+[   14.417705] initcall sdm845_snd_driver_init+0x0/0x28 returned 0 after 95 usecs
+[   14.419522] calling  snd_sm8250_driver_init+0x0/0x28 @ 1
+[   14.421446] initcall snd_sm8250_driver_init+0x0/0x28 returned 0 after 119 usecs
+[   14.423267] calling  snd_x1e80100_driver_init+0x0/0x28 @ 1
+[   14.425153] initcall snd_x1e80100_driver_init+0x0/0x28 returned 0 after 83 usecs
+[   14.426979] calling  qcom_q6core_driver_init+0x0/0x28 @ 1
+[   14.428791] initcall qcom_q6core_driver_init+0x0/0x28 returned 0 after 8 usecs
+[   14.430614] calling  qcom_q6afe_driver_init+0x0/0x28 @ 1
+[   14.432427] initcall qcom_q6afe_driver_init+0x0/0x28 returned 0 after 6 usecs
+[   14.434237] calling  q6afe_dai_platform_driver_init+0x0/0x28 @ 1
+[   14.436121] initcall q6afe_dai_platform_driver_init+0x0/0x28 returned 0 after 72 usecs
+[   14.437948] calling  q6afe_clock_platform_driver_init+0x0/0x28 @ 1
+[   14.439831] initcall q6afe_clock_platform_driver_init+0x0/0x28 returned 0 after 73 usecs
+[   14.441653] calling  qcom_q6adm_driver_init+0x0/0x28 @ 1
+[   14.443467] initcall qcom_q6adm_driver_init+0x0/0x28 returned 0 after 7 usecs
+[   14.445290] calling  q6pcm_routing_platform_driver_init+0x0/0x28 @ 1
+[   14.447177] initcall q6pcm_routing_platform_driver_init+0x0/0x28 returned 0 after 74 usecs
+[   14.449010] calling  qcom_q6asm_driver_init+0x0/0x28 @ 1
+[   14.450818] initcall qcom_q6asm_driver_init+0x0/0x28 returned 0 after 7 usecs
+[   14.452631] calling  q6asm_dai_platform_driver_init+0x0/0x28 @ 1
+[   14.454513] initcall q6asm_dai_platform_driver_init+0x0/0x28 returned 0 after 71 usecs
+[   14.456340] calling  apm_driver_init+0x0/0x28 @ 1
+[   14.458150] initcall apm_driver_init+0x0/0x28 returned 0 after 7 usecs
+[   14.459967] calling  q6apm_dai_platform_driver_init+0x0/0x28 @ 1
+[   14.461855] initcall q6apm_dai_platform_driver_init+0x0/0x28 returned 0 after 74 usecs
+[   14.463681] calling  q6apm_lpass_dai_platform_driver_init+0x0/0x28 @ 1
+[   14.465570] initcall q6apm_lpass_dai_platform_driver_init+0x0/0x28 returned 0 after 72 usecs
+[   14.467395] calling  prm_driver_init+0x0/0x28 @ 1
+[   14.469154] initcall prm_driver_init+0x0/0x28 returned 0 after 7 usecs
+[   14.470937] calling  q6prm_clock_platform_driver_init+0x0/0x28 @ 1
+[   14.472779] initcall q6prm_clock_platform_driver_init+0x0/0x28 returned 0 after 76 usecs
+[   14.474564] calling  rsnd_driver_init+0x0/0x28 @ 1
+[   14.476427] initcall rsnd_driver_init+0x0/0x28 returned 0 after 105 usecs
+[   14.478211] calling  msiof_driver_init+0x0/0x28 @ 1
+[   14.480058] initcall msiof_driver_init+0x0/0x28 returned 0 after 80 usecs
+[   14.481841] calling  rz_ssi_driver_init+0x0/0x28 @ 1
+[   14.483670] initcall rz_ssi_driver_init+0x0/0x28 returned 0 after 72 usecs
+[   14.485459] calling  rockchip_i2s_driver_init+0x0/0x28 @ 1
+[   14.487400] initcall rockchip_i2s_driver_init+0x0/0x28 returned 0 after 181 usecs
+[   14.489183] calling  rockchip_sai_driver_init+0x0/0x28 @ 1
+[   14.491029] initcall rockchip_sai_driver_init+0x0/0x28 returned 0 after 75 usecs
+[   14.492806] calling  rk_spdif_driver_init+0x0/0x28 @ 1
+[   14.494709] initcall rk_spdif_driver_init+0x0/0x28 returned 0 after 132 usecs
+[   14.496491] calling  rockchip_i2s_tdm_driver_init+0x0/0x28 @ 1
+[   14.498375] initcall rockchip_i2s_tdm_driver_init+0x0/0x28 returned 0 after 114 usecs
+[   14.500142] calling  snd_rk_mc_driver_init+0x0/0x28 @ 1
+[   14.501984] initcall snd_rk_mc_driver_init+0x0/0x28 returned 0 after 73 usecs
+[   14.503770] calling  rockchip_sound_driver_init+0x0/0x28 @ 1
+[   14.505611] initcall rockchip_sound_driver_init+0x0/0x28 returned 0 after 70 usecs
+[   14.507396] calling  snd_sof_of_mt8195_driver_init+0x0/0x28 @ 1
+[   14.509228] initcall snd_sof_of_mt8195_driver_init+0x0/0x28 returned 0 after 70 usecs
+[   14.511023] calling  snd_sof_of_mt8186_driver_init+0x0/0x28 @ 1
+[   14.512879] initcall snd_sof_of_mt8186_driver_init+0x0/0x28 returned 0 after 80 usecs
+[   14.514669] calling  sun4i_i2s_driver_init+0x0/0x28 @ 1
+[   14.516550] initcall sun4i_i2s_driver_init+0x0/0x28 returned 0 after 122 usecs
+[   14.518334] calling  sun4i_spdif_driver_init+0x0/0x28 @ 1
+[   14.520194] initcall sun4i_spdif_driver_init+0x0/0x28 returned 0 after 102 usecs
+[   14.521975] calling  sun8i_codec_analog_driver_init+0x0/0x28 @ 1
+[   14.523831] initcall sun8i_codec_analog_driver_init+0x0/0x28 returned 0 after 91 usecs
+[   14.525608] calling  sun50i_codec_analog_driver_init+0x0/0x28 @ 1
+[   14.527450] initcall sun50i_codec_analog_driver_init+0x0/0x28 returned 0 after 72 usecs
+[   14.529245] calling  sun8i_codec_driver_init+0x0/0x28 @ 1
+[   14.531089] initcall sun8i_codec_driver_init+0x0/0x28 returned 0 after 80 usecs
+[   14.532870] calling  tegra210_dmic_driver_init+0x0/0x28 @ 1
+[   14.534716] initcall tegra210_dmic_driver_init+0x0/0x28 returned 0 after 76 usecs
+[   14.536498] calling  tegra_ahub_driver_init+0x0/0x28 @ 1
+[   14.538364] initcall tegra_ahub_driver_init+0x0/0x28 returned 0 after 97 usecs
+[   14.540140] calling  tegra210_i2s_driver_init+0x0/0x28 @ 1
+[   14.541973] initcall tegra210_i2s_driver_init+0x0/0x28 returned 0 after 75 usecs
+[   14.543754] calling  tegra186_asrc_driver_init+0x0/0x28 @ 1
+[   14.545538] initcall tegra186_asrc_driver_init+0x0/0x28 returned 0 after 81 usecs
+[   14.547247] calling  tegra186_dspk_driver_init+0x0/0x28 @ 1
+[   14.549015] initcall tegra186_dspk_driver_init+0x0/0x28 returned 0 after 69 usecs
+[   14.550727] calling  tegra_admaif_driver_init+0x0/0x28 @ 1
+[   14.552468] initcall tegra_admaif_driver_init+0x0/0x28 returned 0 after 84 usecs
+[   14.554144] calling  tegra210_mvc_driver_init+0x0/0x28 @ 1
+[   14.555878] initcall tegra210_mvc_driver_init+0x0/0x28 returned 0 after 72 usecs
+[   14.557554] calling  tegra210_sfc_driver_init+0x0/0x28 @ 1
+[   14.559279] initcall tegra210_sfc_driver_init+0x0/0x28 returned 0 after 71 usecs
+[   14.560952] calling  tegra210_amx_driver_init+0x0/0x28 @ 1
+[   14.562709] initcall tegra210_amx_driver_init+0x0/0x28 returned 0 after 90 usecs
+[   14.564384] calling  tegra210_adx_driver_init+0x0/0x28 @ 1
+[   14.566130] initcall tegra210_adx_driver_init+0x0/0x28 returned 0 after 78 usecs
+[   14.567802] calling  tegra210_mixer_driver_init+0x0/0x28 @ 1
+[   14.569538] initcall tegra210_mixer_driver_init+0x0/0x28 returned 0 after 72 usecs
+[   14.571216] calling  tegra210_ope_driver_init+0x0/0x28 @ 1
+[   14.572940] initcall tegra210_ope_driver_init+0x0/0x28 returned 0 after 71 usecs
+[   14.574619] calling  tegra_audio_graph_card_init+0x0/0x28 @ 1
+[   14.576365] initcall tegra_audio_graph_card_init+0x0/0x28 returned 0 after 87 usecs
+[   14.578049] calling  davinci_mcasp_driver_init+0x0/0x28 @ 1
+[   14.579806] initcall davinci_mcasp_driver_init+0x0/0x28 returned 0 after 100 usecs
+[   14.581486] calling  j721e_soc_driver_init+0x0/0x28 @ 1
+[   14.583231] initcall j721e_soc_driver_init+0x0/0x28 returned 0 after 87 usecs
+[   14.584901] calling  generichdmi_driver_init+0x0/0x30 @ 1
+[   14.586587] initcall generichdmi_driver_init+0x0/0x30 returned 0 after 12 usecs
+[   14.588256] calling  simplehdmi_driver_init+0x0/0x30 @ 1
+[   14.589923] initcall simplehdmi_driver_init+0x0/0x30 returned 0 after 7 usecs
+[   14.591594] calling  intelhdmi_driver_init+0x0/0x30 @ 1
+[   14.593263] initcall intelhdmi_driver_init+0x0/0x30 returned 0 after 7 usecs
+[   14.594931] calling  atihdmi_driver_init+0x0/0x30 @ 1
+[   14.596599] initcall atihdmi_driver_init+0x0/0x30 returned 0 after 8 usecs
+[   14.598268] calling  nvhdmi_driver_init+0x0/0x30 @ 1
+[   14.599933] initcall nvhdmi_driver_init+0x0/0x30 returned 0 after 7 usecs
+[   14.601603] calling  nvhdmi_mcp_driver_init+0x0/0x30 @ 1
+[   14.603195] initcall nvhdmi_mcp_driver_init+0x0/0x30 returned 0 after 7 usecs
+[   14.604796] calling  tegrahdmi_driver_init+0x0/0x30 @ 1
+[   14.606390] initcall tegrahdmi_driver_init+0x0/0x30 returned 0 after 7 usecs
+[   14.607987] calling  tegra_platform_hda_init+0x0/0x28 @ 1
+[   14.609679] initcall tegra_platform_hda_init+0x0/0x28 returned 0 after 105 usecs
+[   14.611284] calling  sock_diag_init+0x0/0x48 @ 1
+[   14.612892] initcall sock_diag_init+0x0/0x48 returned 0 after 24 usecs
+[   14.614496] calling  failover_init+0x0/0x28 @ 1
+[   14.616081] initcall failover_init+0x0/0x28 returned 0 after 5 usecs
+[   14.617677] calling  llc_init+0x0/0x28 @ 1
+[   14.619260] initcall llc_init+0x0/0x28 returned 0 after 0 usecs
+[   14.620851] calling  snap_init+0x0/0x4c @ 1
+[   14.622433] initcall snap_init+0x0/0x4c returned 0 after 1 usecs
+[   14.624026] calling  blackhole_init+0x0/0x24 @ 1
+[   14.625610] initcall blackhole_init+0x0/0x24 returned 0 after 0 usecs
+[   14.627208] calling  gact_init_module+0x0/0x38 @ 1
+[   14.628796] GACT probability NOT on
+[   14.630370] initcall gact_init_module+0x0/0x38 returned 0 after 1574 usecs
+[   14.631969] calling  mirred_init_module+0x0/0x70 @ 1
+[   14.633551] Mirror/redirect action on
+[   14.635125] initcall mirred_init_module+0x0/0x70 returned 0 after 1575 usecs
+[   14.636727] calling  gate_init_module+0x0/0x2c @ 1
+[   14.638349] initcall gate_init_module+0x0/0x2c returned 0 after 27 usecs
+[   14.639975] calling  ingress_module_init+0x0/0x58 @ 1
+[   14.641563] initcall ingress_module_init+0x0/0x58 returned 0 after 0 usecs
+[   14.643160] calling  mqprio_module_init+0x0/0x24 @ 1
+[   14.644747] initcall mqprio_module_init+0x0/0x24 returned 0 after 0 usecs
+[   14.646346] calling  cbs_module_init+0x0/0x58 @ 1
+[   14.647931] initcall cbs_module_init+0x0/0x58 returned 0 after 1 usecs
+[   14.649544] calling  etf_module_init+0x0/0x24 @ 1
+[   14.651092] initcall etf_module_init+0x0/0x24 returned 0 after 0 usecs
+[   14.652650] calling  taprio_module_init+0x0/0x34 @ 1
+[   14.654207] initcall taprio_module_init+0x0/0x34 returned 0 after 1 usecs
+[   14.655769] calling  init_basic+0x0/0x24 @ 1
+[   14.657315] initcall init_basic+0x0/0x24 returned 0 after 0 usecs
+[   14.658868] calling  cls_fl_init+0x0/0x24 @ 1
+[   14.660417] initcall cls_fl_init+0x0/0x24 returned 0 after 0 usecs
+[   14.661977] calling  nf_conntrack_standalone_init+0x0/0xb0 @ 1
+[   14.663596] initcall nf_conntrack_standalone_init+0x0/0xb0 returned 0 after 57 usecs
+[   14.665236] calling  nf_log_syslog_init+0x0/0x114 @ 1
+[   14.666852] initcall nf_log_syslog_init+0x0/0x114 returned 0 after 1 usecs
+[   14.668485] calling  xt_init+0x0/0xdc @ 1
+[   14.670101] initcall xt_init+0x0/0xdc returned 0 after 2 usecs
+[   14.671722] calling  tcpudp_mt_init+0x0/0x28 @ 1
+[   14.673348] initcall tcpudp_mt_init+0x0/0x28 returned 0 after 0 usecs
+[   14.674971] calling  mark_mt_init+0x0/0x6c @ 1
+[   14.676588] initcall mark_mt_init+0x0/0x6c returned 0 after 0 usecs
+[   14.678225] calling  log_tg_init+0x0/0x28 @ 1
+[   14.679849] initcall log_tg_init+0x0/0x28 returned 0 after 0 usecs
+[   14.681484] calling  addrtype_mt_init+0x0/0x28 @ 1
+[   14.683095] initcall addrtype_mt_init+0x0/0x28 returned 0 after 0 usecs
+[   14.684723] calling  conntrack_mt_init+0x0/0x28 @ 1
+[   14.686349] initcall conntrack_mt_init+0x0/0x28 returned 0 after 0 usecs
+[   14.687981] calling  ipvs_mt_init+0x0/0x24 @ 1
+[   14.689598] initcall ipvs_mt_init+0x0/0x24 returned 0 after 0 usecs
+[   14.691229] calling  ip_vs_init+0x0/0xd8 @ 1
+[   14.692844] IPVS: Registered protocols ()
+[   14.694461] IPVS: Connection hash table configured (size=4096, memory=32Kbytes)
+[   14.696154] IPVS: ipvs loaded.
+[   14.697759] initcall ip_vs_init+0x0/0xd8 returned 0 after 4917 usecs
+[   14.699394] calling  gre_offload_init+0x0/0x64 @ 1
+[   14.701011] initcall gre_offload_init+0x0/0x64 returned 0 after 1 usecs
+[   14.702641] calling  sysctl_ipv4_init+0x0/0x64 @ 1
+[   14.704349] initcall sysctl_ipv4_init+0x0/0x64 returned 0 after 81 usecs
+[   14.705983] calling  tunnel4_init+0x0/0x6c @ 1
+[   14.707605] initcall tunnel4_init+0x0/0x6c returned 0 after 0 usecs
+[   14.709226] calling  nf_defrag_init+0x0/0x3c @ 1
+[   14.710842] initcall nf_defrag_init+0x0/0x3c returned 0 after 0 usecs
+[   14.712470] calling  inet_diag_init+0x0/0x98 @ 1
+[   14.714088] initcall inet_diag_init+0x0/0x98 returned 0 after 1 usecs
+[   14.715718] calling  tcp_diag_init+0x0/0x24 @ 1
+[   14.717329] initcall tcp_diag_init+0x0/0x24 returned 0 after 0 usecs
+[   14.718954] calling  cubictcp_register+0x0/0x9c @ 1
+[   14.720573] initcall cubictcp_register+0x0/0x9c returned 0 after 1 usecs
+[   14.722212] calling  inet6_init+0x0/0x358 @ 1
+[   14.723847] NET: Registered PF_INET6 protocol family
+[   14.726694] Segment Routing with IPv6
+[   14.728328] In-situ OAM (IOAM) with IPv6
+[   14.729970] initcall inet6_init+0x0/0x358 returned 0 after 6144 usecs
+[   14.731593] calling  nf_defrag_init+0x0/0x7c @ 1
+[   14.733214] initcall nf_defrag_init+0x0/0x7c returned 0 after 13 usecs
+[   14.734840] calling  sit_init+0x0/0xe8 @ 1
+[   14.736350] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[   14.738151] initcall sit_init+0x0/0xe8 returned 0 after 1800 usecs
+[   14.739682] calling  packet_init+0x0/0x9c @ 1
+[   14.741198] NET: Registered PF_PACKET protocol family
+[   14.742715] initcall packet_init+0x0/0x9c returned 0 after 1521 usecs
+[   14.744244] calling  br_init+0x0/0x110 @ 1
+[   14.745772] initcall br_init+0x0/0x110 returned 0 after 13 usecs
+[   14.747303] calling  br_netfilter_init+0x0/0x80 @ 1
+[   14.748825] Bridge firewalling registered
+[   14.750336] initcall br_netfilter_init+0x0/0x80 returned 0 after 1519 usecs
+[   14.751868] calling  dsa_init_module+0x0/0xa8 @ 1
+[   14.753841] initcall dsa_init_module+0x0/0xa8 returned 0 after 452 usecs
+[   14.755377] calling  dsa_tag_driver_module_init+0x0/0x30 @ 1
+[   14.756904] initcall dsa_tag_driver_module_init+0x0/0x30 returned 0 after 0 usecs
+[   14.758470] calling  dsa_tag_driver_module_init+0x0/0x30 @ 1
+[   14.760023] initcall dsa_tag_driver_module_init+0x0/0x30 returned 0 after 0 usecs
+[   14.761589] calling  dsa_tag_driver_module_init+0x0/0x30 @ 1
+[   14.763139] initcall dsa_tag_driver_module_init+0x0/0x30 returned 0 after 0 usecs
+[   14.764701] calling  dsa_tag_driver_module_init+0x0/0x30 @ 1
+[   14.766256] initcall dsa_tag_driver_module_init+0x0/0x30 returned 0 after 0 usecs
+[   14.767815] calling  can_init+0x0/0xf8 @ 1
+[   14.769353] can: controller area network core
+[   14.770906] NET: Registered PF_CAN protocol family
+[   14.772448] initcall can_init+0x0/0xf8 returned 0 after 3095 usecs
+[   14.774010] calling  raw_module_init+0x0/0x78 @ 1
+[   14.775551] can: raw protocol
+[   14.777083] initcall raw_module_init+0x0/0x78 returned 0 after 1531 usecs
+[   14.778648] calling  bcm_module_init+0x0/0xcc @ 1
+[   14.780203] can: broadcast manager protocol
+[   14.781746] initcall bcm_module_init+0x0/0xcc returned 0 after 1552 usecs
+[   14.783305] calling  cgw_module_init+0x0/0x120 @ 1
+[   14.784856] can: netlink gateway - max_hops=1
+[   14.786411] initcall cgw_module_init+0x0/0x120 returned 0 after 1554 usecs
+[   14.787970] calling  hidp_init+0x0/0x30 @ 1
+[   14.789513] Bluetooth: HIDP (Human Interface Emulation) ver 1.2
+[   14.791072] Bluetooth: HIDP socket layer initialized
+[   14.792612] initcall hidp_init+0x0/0x30 returned 0 after 3099 usecs
+[   14.794169] calling  init_rpcsec_gss+0x0/0x80 @ 1
+[   14.795729] initcall init_rpcsec_gss+0x0/0x80 returned 0 after 14 usecs
+[   14.797297] calling  init_kerberos_module+0x0/0xf4 @ 1
+[   14.798851] initcall init_kerberos_module+0x0/0xf4 returned 0 after 3 usecs
+[   14.800409] calling  vlan_proto_init+0x0/0xd0 @ 1
+[   14.801962] 8021q: 802.1Q VLAN Support v1.8
+[   14.803511] initcall vlan_proto_init+0x0/0xd0 returned 0 after 1549 usecs
+[   14.805080] calling  rfkill_gpio_driver_init+0x0/0x28 @ 1
+[   14.806730] initcall rfkill_gpio_driver_init+0x0/0x28 returned 0 after 98 usecs
+[   14.808294] calling  init_p9+0x0/0x44 @ 1
+[   14.809865] 9pnet: Installing 9P2000 support
+[   14.811407] initcall init_p9+0x0/0x44 returned 0 after 1569 usecs
+[   14.812965] calling  p9_trans_fd_init+0x0/0x40 @ 1
+[   14.814517] initcall p9_trans_fd_init+0x0/0x40 returned 0 after 0 usecs
+[   14.816075] calling  p9_virtio_init+0x0/0x64 @ 1
+[   14.817626] initcall p9_virtio_init+0x0/0x64 returned 0 after 8 usecs
+[   14.819189] calling  init_dns_resolver+0x0/0x158 @ 1
+[   14.820751] Key type dns_resolver registered
+[   14.822287] initcall init_dns_resolver+0x0/0x158 returned 0 after 1547 usecs
+[   14.823848] calling  hsr_init+0x0/0x54 @ 1
+[   14.825410] initcall hsr_init+0x0/0x54 returned 0 after 18 usecs
+[   14.826969] calling  qcom_smd_qrtr_driver_init+0x0/0x28 @ 1
+[   14.828530] initcall qcom_smd_qrtr_driver_init+0x0/0x28 returned 0 after 9 usecs
+[   14.830098] calling  qrtr_tun_init+0x0/0x48 @ 1
+[   14.831877] initcall qrtr_tun_init+0x0/0x48 returned 0 after 233 usecs
+[   14.833441] calling  qcom_mhi_qrtr_driver_init+0x0/0x28 @ 1
+[   14.835004] initcall qcom_mhi_qrtr_driver_init+0x0/0x28 returned 0 after 8 usecs
+[   14.836573] calling  handshake_init+0x0/0xa4 @ 1
+[   14.838143] initcall handshake_init+0x0/0xa4 returned 0 after 16 usecs
+[   14.839702] calling  check_mmu_enabled_at_boot+0x0/0x38 @ 1
+[   14.841263] initcall check_mmu_enabled_at_boot+0x0/0x38 returned 0 after 1 usecs
+[   14.842830] calling  finalize_pkvm+0x0/0x5c @ 1
+[   14.844375] initcall finalize_pkvm+0x0/0x5c returned 0 after 0 usecs
+[   14.846002] entering initcall level: late
+[   14.847543] calling  kernel_do_mounts_initrd_sysctls_init+0x0/0x3c @ 1
+[   14.849111] initcall kernel_do_mounts_initrd_sysctls_init+0x0/0x3c returned 0 after 4 usecs
+[   14.850863] calling  xen_late_init+0x0/0x124 @ 1
+[   14.852587] initcall xen_late_init+0x0/0x124 returned -19 after 0 usecs
+[   14.854332] calling  kernel_panic_sysctls_init+0x0/0x3c @ 1
+[   14.856073] initcall kernel_panic_sysctls_init+0x0/0x3c returned 0 after 8 usecs
+[   14.857816] calling  kernel_panic_sysfs_init+0x0/0x34 @ 1
+[   14.859544] initcall kernel_panic_sysfs_init+0x0/0x34 returned 0 after 2 usecs
+[   14.861287] calling  kernel_exit_sysctls_init+0x0/0x3c @ 1
+[   14.863018] initcall kernel_exit_sysctls_init+0x0/0x3c returned 0 after 1 usecs
+[   14.864767] calling  kernel_exit_sysfs_init+0x0/0x34 @ 1
+[   14.866502] initcall kernel_exit_sysfs_init+0x0/0x34 returned 0 after 1 usecs
+[   14.868249] calling  param_sysfs_builtin_init+0x0/0x38 @ 1
+[   14.878256] initcall param_sysfs_builtin_init+0x0/0x38 returned 0 after 8267 usecs
+[   14.880008] calling  reboot_ksysfs_init+0x0/0x88 @ 1
+[   14.881761] initcall reboot_ksysfs_init+0x0/0x88 returned 0 after 11 usecs
+[   14.883503] calling  sched_core_sysctl_init+0x0/0x3c @ 1
+[   14.885239] initcall sched_core_sysctl_init+0x0/0x3c returned 0 after 2 usecs
+[   14.886986] calling  sched_fair_sysctl_init+0x0/0x3c @ 1
+[   14.888717] initcall sched_fair_sysctl_init+0x0/0x3c returned 0 after 1 usecs
+[   14.890468] calling  sched_rt_sysctl_init+0x0/0x3c @ 1
+[   14.892203] initcall sched_rt_sysctl_init+0x0/0x3c returned 0 after 3 usecs
+[   14.893949] calling  sched_dl_sysctl_init+0x0/0x3c @ 1
+[   14.895674] initcall sched_dl_sysctl_init+0x0/0x3c returned 0 after 2 usecs
+[   14.897422] calling  sched_init_debug+0x0/0x338 @ 1
+[   14.899226] initcall sched_init_debug+0x0/0x338 returned 0 after 71 usecs
+[   14.900964] calling  sched_energy_aware_sysctl_init+0x0/0x3c @ 1
+[   14.902703] initcall sched_energy_aware_sysctl_init+0x0/0x3c returned 0 after 1 usecs
+[   14.904455] calling  cpu_latency_qos_init+0x0/0x58 @ 1
+[   14.906410] initcall cpu_latency_qos_init+0x0/0x58 returned 0 after 216 usecs
+[   14.908154] calling  pm_debugfs_init+0x0/0x40 @ 1
+[   14.910027] initcall pm_debugfs_init+0x0/0x40 returned 0 after 2 usecs
+[   14.911771] calling  printk_late_init+0x0/0x184 @ 1
+[   14.913522] initcall printk_late_init+0x0/0x184 returned 0 after 9 usecs
+[   14.915260] calling  kernel_rcu_stall_sysfs_init+0x0/0x34 @ 1
+[   14.916992] initcall kernel_rcu_stall_sysfs_init+0x0/0x34 returned 0 after 2 usecs
+[   14.918744] calling  swiotlb_create_default_debugfs+0x0/0xb0 @ 1
+[   14.920491] initcall swiotlb_create_default_debugfs+0x0/0xb0 returned 0 after 12 usecs
+[   14.922243] calling  tk_debug_sleep_time_init+0x0/0x40 @ 1
+[   14.923980] initcall tk_debug_sleep_time_init+0x0/0x40 returned 0 after 2 usecs
+[   14.925737] calling  bpf_ksym_iter_register+0x0/0x28 @ 1
+[   14.927467] initcall bpf_ksym_iter_register+0x0/0x28 returned 0 after 0 usecs
+[   14.929209] calling  kernel_acct_sysctls_init+0x0/0x3c @ 1
+[   14.931098] initcall kernel_acct_sysctls_init+0x0/0x3c returned 0 after 2 usecs
+[   14.932850] calling  kexec_core_sysctl_init+0x0/0x3c @ 1
+[   14.934518] initcall kexec_core_sysctl_init+0x0/0x3c returned 0 after 4 usecs
+[   14.936192] calling  bpf_rstat_kfunc_init+0x0/0x28 @ 1
+[   14.937859] initcall bpf_rstat_kfunc_init+0x0/0x28 returned 0 after 0 usecs
+[   14.939534] calling  taskstats_init+0x0/0x58 @ 1
+[   14.941197] registered taskstats version 1
+[   14.942877] initcall taskstats_init+0x0/0x58 returned 0 after 1687 usecs
+[   14.944551] calling  bpf_global_ma_init+0x0/0x3c @ 1
+[   14.946272] initcall bpf_global_ma_init+0x0/0x3c returned 0 after 57 usecs
+[   14.947944] calling  bpf_syscall_sysctl_init+0x0/0x3c @ 1
+[   14.949608] initcall bpf_syscall_sysctl_init+0x0/0x3c returned 0 after 3 usecs
+[   14.951280] calling  unbound_reg_init+0x0/0x58 @ 1
+[   14.952938] initcall unbound_reg_init+0x0/0x58 returned 0 after 0 usecs
+[   14.954606] calling  kfunc_init+0x0/0xe0 @ 1
+[   14.956262] initcall kfunc_init+0x0/0xe0 returned 0 after 0 usecs
+[   14.957933] calling  bpf_map_iter_init+0x0/0x40 @ 1
+[   14.959592] initcall bpf_map_iter_init+0x0/0x40 returned 0 after 0 usecs
+[   14.961267] calling  init_subsystem+0x0/0x28 @ 1
+[   14.962922] initcall init_subsystem+0x0/0x28 returned 0 after 0 usecs
+[   14.964586] calling  task_iter_init+0x0/0xe8 @ 1
+[   14.966255] initcall task_iter_init+0x0/0xe8 returned 0 after 1 usecs
+[   14.967925] calling  bpf_prog_iter_init+0x0/0x28 @ 1
+[   14.969587] initcall bpf_prog_iter_init+0x0/0x28 returned 0 after 0 usecs
+[   14.971262] calling  bpf_link_iter_init+0x0/0x28 @ 1
+[   14.972923] initcall bpf_link_iter_init+0x0/0x28 returned 0 after 0 usecs
+[   14.974598] calling  init_trampolines+0x0/0x30 @ 1
+[   14.976262] initcall init_trampolines+0x0/0x30 returned 0 after 1 usecs
+[   14.977933] calling  rqspinlock_register_kfuncs+0x0/0x28 @ 1
+[   14.979592] initcall rqspinlock_register_kfuncs+0x0/0x28 returned 0 after 0 usecs
+[   14.981271] calling  kfunc_init+0x0/0x28 @ 1
+[   14.982922] initcall kfunc_init+0x0/0x28 returned 0 after 0 usecs
+[   14.984585] calling  bpf_cgroup_iter_init+0x0/0x30 @ 1
+[   14.986253] initcall bpf_cgroup_iter_init+0x0/0x30 returned 0 after 0 usecs
+[   14.987937] calling  cpumask_kfunc_init+0x0/0xac @ 1
+[   14.989613] initcall cpumask_kfunc_init+0x0/0xac returned 0 after 7 usecs
+[   14.991283] calling  crypto_kfunc_init+0x0/0xa8 @ 1
+[   14.992944] initcall crypto_kfunc_init+0x0/0xa8 returned 0 after 0 usecs
+[   14.994513] calling  bpf_kmem_cache_iter_init+0x0/0x30 @ 1
+[   14.996070] initcall bpf_kmem_cache_iter_init+0x0/0x30 returned 0 after 0 usecs
+[   14.997639] calling  dmabuf_iter_init+0x0/0x28 @ 1
+[   14.999191] initcall dmabuf_iter_init+0x0/0x28 returned 0 after 0 usecs
+[   15.000749] calling  load_system_certificate_list+0x0/0x50 @ 1
+[   15.002308] Loading compiled-in X.509 certificates
+[   15.003850] initcall load_system_certificate_list+0x0/0x50 returned 0 after 1542 usecs
+[   15.005536] calling  vmstat_late_init+0x0/0x2c @ 1
+[   15.007205] initcall vmstat_late_init+0x0/0x2c returned 0 after 1 usecs
+[   15.008877] calling  fault_around_debugfs+0x0/0x3c @ 1
+[   15.010545] initcall fault_around_debugfs+0x0/0x3c returned 0 after 2 usecs
+[   15.012211] calling  slab_late_init+0x0/0x14c @ 1
+[   15.018063] initcall slab_late_init+0x0/0x14c returned 0 after 4193 usecs
+[   15.019735] calling  max_swapfiles_check+0x0/0x8 @ 1
+[   15.021393] initcall max_swapfiles_check+0x0/0x8 returned 0 after 0 usecs
+[   15.023062] calling  mempolicy_sysfs_init+0x0/0x68 @ 1
+[   15.024731] initcall mempolicy_sysfs_init+0x0/0x68 returned 0 after 8 usecs
+[   15.026411] calling  memory_tier_late_init+0x0/0xcc @ 1
+[   15.028545] Demotion targets for Node 0: null
+[   15.030292] initcall memory_tier_late_init+0x0/0xcc returned 0 after 2224 usecs
+[   15.032047] calling  split_huge_pages_debugfs+0x0/0x40 @ 1
+[   15.033795] initcall split_huge_pages_debugfs+0x0/0x40 returned 0 after 11 usecs
+[   15.035532] calling  check_early_ioremap_leak+0x0/0x6c @ 1
+[   15.037266] initcall check_early_ioremap_leak+0x0/0x6c returned 0 after 0 usecs
+[   15.039003] calling  mg_debugfs_init+0x0/0x40 @ 1
+[   15.040717] initcall mg_debugfs_init+0x0/0x40 returned 0 after 3 usecs
+[   15.042449] calling  ubifs_init+0x0/0x13c @ 1
+[   15.044314] initcall ubifs_init+0x0/0x13c returned 0 after 155 usecs
+[   15.046049] calling  init_btrfs_fs+0x0/0xc0 @ 1
+[   15.049212] Btrfs loaded, zoned=no, fsverity=no
+[   15.050950] initcall init_btrfs_fs+0x0/0xc0 returned 0 after 3187 usecs
+[   15.052693] calling  init_root_keyring+0x0/0x24 @ 1
+[   15.054477] initcall init_root_keyring+0x0/0x24 returned 0 after 54 usecs
+[   15.056213] calling  integrity_fs_init+0x0/0x70 @ 1
+[   15.057954] initcall integrity_fs_init+0x0/0x70 returned 0 after 8 usecs
+[   15.059688] calling  crypto_algapi_init+0x0/0x20 @ 1
+[   15.061414] initcall crypto_algapi_init+0x0/0x20 returned 0 after 4 usecs
+[   15.063151] calling  blk_timeout_init+0x0/0x14 @ 1
+[   15.064869] initcall blk_timeout_init+0x0/0x14 returned 0 after 0 usecs
+[   15.066611] calling  depot_debugfs_init+0x0/0x5c @ 1
+[   15.068342] initcall depot_debugfs_init+0x0/0x5c returned 0 after 6 usecs
+[   15.070082] calling  mst_irq_pm_init+0x0/0x28 @ 1
+[   15.071801] initcall mst_irq_pm_init+0x0/0x28 returned 0 after 1 usecs
+[   15.073542] calling  pci_resource_alignment_sysfs_init+0x0/0x2c @ 1
+[   15.075276] initcall pci_resource_alignment_sysfs_init+0x0/0x2c returned 0 after 7 usecs
+[   15.077056] calling  pci_sysfs_init+0x0/0x70 @ 1
+[   15.078813] initcall pci_sysfs_init+0x0/0x70 returned 0 after 2 usecs
+[   15.080575] calling  clk_debug_init+0x0/0x130 @ 1
+[   15.086623] initcall clk_debug_init+0x0/0x130 returned 0 after 4296 usecs
+[   15.088402] calling  qcom_stats_init+0x0/0x28 @ 1
+[   15.090463] probe of c3f0000.sram returned 0 after 113 usecs
+[   15.092259] initcall qcom_stats_init+0x0/0x28 returned 0 after 2095 usecs
+[   15.094038] calling  genpd_debug_init+0x0/0x84 @ 1
+[   15.096154] initcall genpd_debug_init+0x0/0x84 returned 0 after 367 usecs
+[   15.097931] calling  setup_vcpu_hotplug_event+0x0/0x3c @ 1
+[   15.099688] initcall setup_vcpu_hotplug_event+0x0/0x3c returned -19 after 0 usecs
+[   15.101467] calling  boot_wait_for_devices+0x0/0x30 @ 1
+[   15.103225] initcall boot_wait_for_devices+0x0/0x30 returned 0 after 0 usecs
+[   15.104999] calling  sync_state_resume_initcall+0x0/0x20 @ 1
+[   15.106765] initcall sync_state_resume_initcall+0x0/0x20 returned 0 after 0 usecs
+[   15.108537] calling  deferred_probe_initcall+0x0/0x1f0 @ 1
+[   15.110700] probe start: smem
+[   15.112805] probe start: qcom-socinfo
+[   15.114795] probe of qcom-socinfo returned 0 after 1990 usecs
+[   15.116568] probe of smem returned 0 after 5869 usecs
+[   15.118336] probe start: power-domain-cpu0
+[   15.120104] probe of power-domain-cpu0 returned 0 after 1768 usecs
+[   15.121872] probe start: power-domain-cpu1
+[   15.123628] probe of power-domain-cpu1 returned 0 after 1755 usecs
+[   15.125388] probe start: power-domain-cpu2
+[   15.127143] probe of power-domain-cpu2 returned 0 after 1755 usecs
+[   15.128911] probe start: power-domain-cpu3
+[   15.130671] probe of power-domain-cpu3 returned 0 after 1759 usecs
+[   15.132433] probe start: power-domain-cpu4
+[   15.134190] probe of power-domain-cpu4 returned 0 after 1756 usecs
+[   15.135955] probe start: power-domain-cpu5
+[   15.137713] probe of power-domain-cpu5 returned 0 after 1757 usecs
+[   15.139470] probe start: power-domain-cpu6
+[   15.141215] probe of power-domain-cpu6 returned 0 after 1745 usecs
+[   15.142981] probe start: power-domain-cpu7
+[   15.144732] probe of power-domain-cpu7 returned 0 after 1750 usecs
+[   15.146505] probe start: 6002000.stm
+[   15.148873] coresight stm0: STM32 initialized
+[   15.150688] probe of 6002000.stm returned 0 after 4182 usecs
+[   15.152662] probe start: 18591000.cpufreq
+[   15.156825] cpu cpu0: EM: created perf domain
+[   15.166049] cpu cpu4: EM: created perf domain
+[   15.170471] cpu cpu7: Voltage update failed freq=3187200
+[   15.171901] cpu cpu7: failed to update OPP for freq=3187200
+[   15.173340] cpu cpu7: Voltage update failed freq=3187200
+[   15.174752] cpu cpu7: failed to update OPP for freq=3187200
+[   15.178019] cpu cpu7: EM: created perf domain
+[   15.182102] probe of 18591000.cpufreq returned 0 after 29440 usecs
+[   15.183652] probe start: 1d87000.phy
+[   15.185079] probe of 1d87000.phy returned -517 after 1427 usecs
+[   15.186659] probe start: 88e3000.phy
+[   15.188426] probe of 88e3000.phy returned -517 after 1764 usecs
+[   15.190193] probe start: 33c0000.pinctrl
+[   15.191688] probe of 33c0000.pinctrl returned 517 after 1494 usecs
+[   15.193835] probe start: 1dc4000.dma-controller
+[   15.195423] probe of 1dc4000.dma-controller returned 0 after 1587 usecs
+[   15.197062] probe start: 9c0000.geniqup
+[   15.198833] probe start: 988000.serial
+[   15.200148] sm8250-pinctrl f100000.pinctrl: error -EINVAL: pin-117 (988000.serial)
+[   15.201668] sm8250-pinctrl f100000.pinctrl: error -EINVAL: could not request pin 117 (GPIO_117) from group gpio117 on device f100000.pinctrl
+[   15.204163] qcom_geni_serial 988000.serial: Error applying setting, reverse things back
+[   15.206640] probe of 988000.serial returned -22 after 7807 usecs
+[   15.209181] probe of 9c0000.geniqup returned 0 after 12118 usecs
+[   15.211836] probe start: smp2p-adsp
+[   15.215199] probe of smp2p-adsp returned 0 after 3363 usecs
+[   15.217811] probe start: smp2p-cdsp
+[   15.220679] probe of smp2p-cdsp returned 0 after 2868 usecs
+[   15.223331] probe start: smp2p-slpi
+[   15.226598] probe of smp2p-slpi returned 0 after 3267 usecs
+[   15.229323] probe start: 9091000.pmu
+[   15.232748] probe of 9091000.pmu returned 0 after 3425 usecs
+[   15.235441] probe start: 90b6400.pmu
+[   15.238744] probe of 90b6400.pmu returned 0 after 3302 usecs
+[   15.242536] probe start: 18200000.rsc:regulators-0
+[   15.242573] probe start: a6f8800.usb
+[   15.245319] vreg_s4a: Setting 1800000-1920000uV
+[   15.250865] vreg_s6a: Setting 952000-1128000uV
+[   15.251904] platform a600000.usb: Adding to iommu group 3
+[   15.254234] vreg_l5a: Setting 880000-880000uV
+[   15.256292] probe start: a600000.usb
+[   15.259306] vreg_l6a: Setting 1200000-1200000uV
+[   15.261193] probe of a600000.usb returned -517 after 4900 usecs
+[   15.264485] vreg_l9a: Setting 1200000-1200000uV
+[   15.270363] probe of a6f8800.usb returned 0 after 27789 usecs
+[   15.270378] vreg_l17a: Setting 2496000-3008000uV
+[   15.273335] probe start: 1d84000.ufshc
+[   15.276027] vreg_s5a: Setting 1824000-2040000uV
+[   15.278029] probe of 1d84000.ufshc returned -517 after 4695 usecs
+[   15.278488] probe start: 1dfa000.crypto
+[   15.281389] vreg_l2a: Setting 3072000-3072000uV
+[   15.283440] probe of 1dfa000.crypto returned 0 after 4952 usecs
+[   15.286489] vreg_l12a: Setting 1800000-1800000uV
+[   15.288677] probe start: 3370000.codec
+[   15.291459] probe of 18200000.rsc:regulators-0 returned 0 after 48922 usecs
+[   15.293517] probe of 3370000.codec returned 517 after 4839 usecs
+[   15.301254] probe start: 1d87000.phy
+[   15.303929] probe of 1d87000.phy returned 0 after 2675 usecs
+[   15.306512] probe start: 88e3000.phy
+[   15.309069] probe of 88e3000.phy returned 0 after 2556 usecs
+[   15.311646] probe start: 33c0000.pinctrl
+[   15.314143] probe of 33c0000.pinctrl returned 517 after 2496 usecs
+[   15.317121] probe start: a600000.usb
+[   15.378425] probe start: gadget.0
+[   15.380008] Mass Storage Function, version: 2009/09/11
+[   15.381389] LUN: removable file: (no medium)
+[   15.382757] no file given for LUN0
+[   15.384111] udc a600000.usb: failed to start g_mass_storage: -22
+[   15.385488] g_mass_storage gadget.0: probe with driver g_mass_storage failed with error -22
+[   15.387128] probe of gadget.0 returned 22 after 8703 usecs
+[   15.389674] probe of a600000.usb returned 0 after 72553 usecs
+[   15.391757] probe start: 1d84000.ufshc
+[   15.394086] ufshcd-qcom 1d84000.ufshc: freq-table-hz property not specified
+[   15.395741] ufshcd-qcom 1d84000.ufshc: ufshcd_populate_vreg: Unable to find vdd-hba-supply regulator, assuming enabled
+[   15.458353] scsi host0: ufshcd
+[   15.485055] probe of 1d84000.ufshc returned 0 after 93297 usecs
+[   15.486432] scsi 0:0:0:49488: Well-known LUN    SAMSUNG  KLUDG4UHGC-B0E1  1001 PQ: 0 ANSI: 6
+[   15.512045] probe start: 3370000.codec
+[   15.538875] probe of 3370000.codec returned 517 after 26831 usecs
+[   15.540134] probe start: 0:0:0:49488
+[   15.541081] probe start: 33c0000.pinctrl
+[   15.567362] probe of 0:0:0:49488 returned 0 after 27227 usecs
+[   15.569392] probe of 33c0000.pinctrl returned 517 after 28310 usecs
+[   15.596272] scsi 0:0:0:49476: Well-known LUN    SAMSUNG  KLUDG4UHGC-B0E1  1001 PQ: 0 ANSI: 6
+[   15.599144] probe start: 3370000.codec
+[   15.600593] probe start: 0:0:0:49476
+[   15.601805] probe of 3370000.codec returned 517 after 2660 usecs
+[   15.603917] probe of 0:0:0:49476 returned 19 after 3324 usecs
+[   15.606132] probe start: 33c0000.pinctrl
+[   15.608182] probe start: 0:0:0:49476
+[   15.608582] scsi 0:0:0:49456: Well-known LUN    SAMSUNG  KLUDG4UHGC-B0E1  1001 PQ: 0 ANSI: 6
+[   15.610269] probe of 33c0000.pinctrl returned 517 after 4136 usecs
+[   15.610825] probe start: 0:0:0:49456
+[   15.610831] probe of 0:0:0:49456 returned 19 after 6 usecs
+[   15.610865] probe start: 0:0:0:49456
+[   15.610901] probe of 0:0:0:49456 returned 19 after 37 usecs
+[   15.611209] scsi 0:0:0:0: Direct-Access     SAMSUNG  KLUDG4UHGC-B0E1  1001 PQ: 0 ANSI: 6
+[   15.611951] probe start: 0:0:0:0
+[   15.611955] probe of 0:0:0:0 returned 19 after 4 usecs
+[   15.611968] probe start: 0:0:0:0
+[   15.612185] scsi 0:0:0:1: Direct-Access     SAMSUNG  KLUDG4UHGC-B0E1  1001 PQ: 0 ANSI: 6
+[   15.612440] sd 0:0:0:0: [sda] 30693376 4096-byte logical blocks: (126 GB/117 GiB)
+[   15.612552] sd 0:0:0:0: [sda] Write Protect is off
+[   15.612563] sd 0:0:0:0: [sda] Mode Sense: 00 32 00 10
+[   15.612734] sd 0:0:0:0: [sda] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[   15.612812] sd 0:0:0:0: [sda] Preferred minimum I/O size 524288 bytes
+[   15.612824] sd 0:0:0:0: [sda] Optimal transfer size 524288 bytes
+[   15.613063] probe start: 0:0:0:1
+[   15.613071] probe of 0:0:0:1 returned 19 after 8 usecs
+[   15.613080] probe start: 0:0:0:1
+[   15.613283] sd 0:0:0:1: [sdb] 2048 4096-byte logical blocks: (8.39 MB/8.00 MiB)
+[   15.613319] scsi 0:0:0:2: Direct-Access     SAMSUNG  KLUDG4UHGC-B0E1  1001 PQ: 0 ANSI: 6
+[   15.613328] sd 0:0:0:1: [sdb] Write Protect is off
+[   15.613331] sd 0:0:0:1: [sdb] Mode Sense: 00 32 00 10
+[   15.613422] sd 0:0:0:1: [sdb] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[   15.613460] sd 0:0:0:1: [sdb] Preferred minimum I/O size 524288 bytes
+[   15.613462] sd 0:0:0:1: [sdb] Optimal transfer size 524288 bytes
+[   15.614096] probe start: 0:0:0:2
+[   15.614100] probe of 0:0:0:2 returned 19 after 3 usecs
+[   15.614105] probe start: 0:0:0:2
+[   15.614239] sd 0:0:0:2: [sdc] 2048 4096-byte logical blocks: (8.39 MB/8.00 MiB)
+[   15.614287] sd 0:0:0:2: [sdc] Write Protect is off
+[   15.614288] sd 0:0:0:2: [sdc] Mode Sense: 00 32 00 10
+[   15.614390] scsi 0:0:0:3: Direct-Access     SAMSUNG  KLUDG4UHGC-B0E1  1001 PQ: 0 ANSI: 6
+[   15.614409] sd 0:0:0:2: [sdc] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[   15.614685] sd 0:0:0:2: [sdc] Preferred minimum I/O size 524288 bytes
+[   15.614729] sd 0:0:0:2: [sdc] Optimal transfer size 524288 bytes
+[   15.615213] probe start: 0:0:0:3
+[   15.615218] probe of 0:0:0:3 returned 19 after 5 usecs
+[   15.615236] probe start: 0:0:0:3
+[   15.615432] scsi 0:0:0:4: Direct-Access     SAMSUNG  KLUDG4UHGC-B0E1  1001 PQ: 0 ANSI: 6
+[   15.615724] sd 0:0:0:3: [sdd] 8192 4096-byte logical blocks: (33.6 MB/32.0 MiB)
+[   15.615843] sd 0:0:0:3: [sdd] Write Protect is off
+[   15.615853] sd 0:0:0:3: [sdd] Mode Sense: 00 32 00 10
+[   15.616016] sd 0:0:0:3: [sdd] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[   15.616085] sd 0:0:0:3: [sdd] Preferred minimum I/O size 524288 bytes
+[   15.616093] sd 0:0:0:3: [sdd] Optimal transfer size 524288 bytes
+[   15.616218] probe start: 0:0:0:4
+[   15.616224] probe of 0:0:0:4 returned 19 after 6 usecs
+[   15.616229] probe start: 0:0:0:4
+[   15.616392] sd 0:0:0:4: [sde] 524288 4096-byte logical blocks: (2.15 GB/2.00 GiB)
+[   15.616433] sd 0:0:0:4: [sde] Write Protect is off
+[   15.616434] sd 0:0:0:4: [sde] Mode Sense: 00 32 00 10
+[   15.616508] sd 0:0:0:4: [sde] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[   15.616544] scsi 0:0:0:5: Direct-Access     SAMSUNG  KLUDG4UHGC-B0E1  1001 PQ: 0 ANSI: 6
+[   15.616550] sd 0:0:0:4: [sde] Preferred minimum I/O size 524288 bytes
+[   15.616551] sd 0:0:0:4: [sde] Optimal transfer size 524288 bytes
+[   15.617310] probe start: 0:0:0:5
+[   15.617316] probe of 0:0:0:5 returned 19 after 5 usecs
+[   15.617348] probe start: 0:0:0:5
+[   15.617651] sd 0:0:0:5: [sdf] 8192 4096-byte logical blocks: (33.6 MB/32.0 MiB)
+[   15.617690] sd 0:0:0:5: [sdf] Write Protect is off
+[   15.617691] sd 0:0:0:5: [sdf] Mode Sense: 00 32 00 10
+[   15.617764] sd 0:0:0:5: [sdf] Write cache: enabled, read cache: enabled, supports DPO and FUA
+[   15.617797] sd 0:0:0:5: [sdf] Preferred minimum I/O size 524288 bytes
+[   15.617798] sd 0:0:0:5: [sdf] Optimal transfer size 524288 bytes
+[   15.637193] probe of 0:0:0:49476 returned 19 after 29011 usecs
+[   15.640035] probe start: 3370000.codec
+[   15.788120] probe of 3370000.codec returned 517 after 148084 usecs
+[   15.808687] probe start: 33c0000.pinctrl
+[   15.810383] probe of 33c0000.pinctrl returned 517 after 1696 usecs
+[   15.812422] qnoc-sm8250 1500000.interconnect: sync_state() pending due to 988000.serial
+[   15.814066] qnoc-sm8250 9100000.interconnect: sync_state() pending due to 988000.serial
+[   15.815696] qnoc-sm8250 interconnect-qup-virt: sync_state() pending due to 988000.serial
+[   15.815875]  sdb: sdb1 sdb2
+[   15.815936]  sdc: sdc1 sdc2
+[   15.816230] sd 0:0:0:2: [sdc] Attached SCSI disk
+[   15.816442]  sdf: sdf1 sdf2 sdf3 sdf4 sdf5 sdf6 sdf7 sdf8 sdf9
+[   15.816862] sd 0:0:0:5: [sdf] Attached SCSI disk
+[   15.816932]  sda: sda1 sda2 sda3 sda4 sda5 sda6 sda7 sda8 sda9 sda10 sda11 sda12 sda13 sda14 sda15
+[   15.817030]  sdd: sdd1 sdd2 sdd3 sdd4
+[   15.817337] qcom-rpmhpd 18200000.rsc:power-controller: sync_state() pending due to 988000.serial
+[   15.817373] sd 0:0:0:3: [sdd] Attached SCSI disk
+[   15.817812]  sde: sde1 sde2 sde3 sde4 sde5 sde6 sde7 sde8 sde9 sde10 sde11 sde12 sde13 sde14 sde15 sde16 sde17 sde18 sde19 sde20 sde21 sde22 sde23 sde24 sde25 sde26 sde27 sde28 sde29 sde30 sde31 sde32 sde33 sde34 sde35 sde36 sde37 sde38 sde39 sde40 sde41 sde42 sde43 sde44 sde45 sde46 sde47 sde48 sde49 sde50 sde51 sde52 sde53 sde54 sde55 sde56 sde57 sde58 sde59
+[   15.818024] sd 0:0:0:0: [sda] Attached SCSI disk
+[   15.819017] sd 0:0:0:1: [sdb] Attached SCSI disk
+[   15.820622] gcc-sm8250 100000.clock-controller: sync_state() pending due to 988000.serial
+[   15.823739] sd 0:0:0:4: [sde] Attached SCSI disk
+[   15.823918] initcall deferred_probe_initcall+0x0/0x1f0 returned 0 after 713623 usecs
+[   15.823924] probe of 0:0:0:1 returned 0 after 210843 usecs
+[   15.823927] calling  ubi_init_attach+0x0/0xfc @ 1
+[   15.823931] initcall ubi_init_attach+0x0/0xfc returned 0 after 0 usecs
+[   15.823933] calling  gpio_keys_init+0x0/0x28 @ 1
+[   15.823952] probe of 0:0:0:5 returned 0 after 206604 usecs
+[   15.823968] probe of 0:0:0:2 returned 0 after 209860 usecs
+[   15.823978] probe of 0:0:0:3 returned 0 after 208743 usecs
+[   15.824037] probe of 0:0:0:0 returned 0 after 212068 usecs
+[   15.824075] initcall gpio_keys_init+0x0/0x28 returned 0 after 139 usecs
+[   15.824079] calling  armada37xx_cpufreq_driver_init+0x0/0x3b4 @ 1
+[   15.824171] initcall armada37xx_cpufreq_driver_init+0x0/0x3b4 returned -19 after 89 usecs
+[   15.824174] calling  cppc_cpufreq_init+0x0/0x1dc @ 1
+[   15.824176] initcall cppc_cpufreq_init+0x0/0x1dc returned -19 after 0 usecs
+[   15.824178] calling  register_update_efi_random_seed+0x0/0x3c @ 1
+[   15.824181] initcall register_update_efi_random_seed+0x0/0x3c returned 0 after 0 usecs
+[   15.824184] calling  efi_shutdown_init+0x0/0x60 @ 1
+[   15.824186] initcall efi_shutdown_init+0x0/0x60 returned -19 after 0 usecs
+[   15.824189] calling  efi_earlycon_unmap_fb+0x0/0x50 @ 1
+[   15.824191] initcall efi_earlycon_unmap_fb+0x0/0x50 returned 0 after 0 usecs
+[   15.824192] calling  psci_debugfs_init+0x0/0x64 @ 1
+[   15.824197] initcall psci_debugfs_init+0x0/0x64 returned 0 after 3 usecs
+[   15.824199] calling  of_fdt_raw_init+0x0/0x88 @ 1
+[   15.824217] initcall of_fdt_raw_init+0x0/0x88 returned 0 after 14 usecs
+[   15.824219] calling  bpf_kfunc_init+0x0/0x168 @ 1
+[   15.824226] initcall bpf_kfunc_init+0x0/0x168 returned 0 after 1 usecs
+[   15.824228] calling  init_subsystem+0x0/0x28 @ 1
+[   15.824232] initcall init_subsystem+0x0/0x28 returned 0 after 0 usecs
+[   15.824233] calling  xdp_metadata_init+0x0/0x28 @ 1
+[   15.824235] initcall xdp_metadata_init+0x0/0x28 returned 0 after 0 usecs
+[   15.824237] calling  bpf_sockmap_iter_init+0x0/0x34 @ 1
+[   15.824240] initcall bpf_sockmap_iter_init+0x0/0x34 returned 0 after 0 usecs
+[   15.824242] calling  bpf_sk_storage_map_iter_init+0x0/0x34 @ 1
+[   15.824244] initcall bpf_sk_storage_map_iter_init+0x0/0x34 returned 0 after 0 usecs
+[   15.824246] calling  bpf_prog_test_run_init+0x0/0xa4 @ 1
+[   15.824248] initcall bpf_prog_test_run_init+0x0/0xa4 returned 0 after 0 usecs
+[   15.824250] calling  bpf_dummy_struct_ops_init+0x0/0x24 @ 1
+[   15.824253] initcall bpf_dummy_struct_ops_init+0x0/0x24 returned 0 after 0 usecs
+[   15.824255] calling  tcp_congestion_default+0x0/0x2c @ 1
+[   15.824259] initcall tcp_congestion_default+0x0/0x2c returned 0 after 1 usecs
+[   15.824261] calling  inet_blackhole_dev_init+0x0/0x40 @ 1
+[   15.824267] initcall inet_blackhole_dev_init+0x0/0x40 returned 0 after 3 usecs
+[   15.824270] calling  ip_auto_config+0x0/0x404 @ 1
+[   15.824279] initcall ip_auto_config+0x0/0x404 returned 0 after 6 usecs
+[   15.824281] calling  tcp_bpf_v4_build_proto+0x0/0xc8 @ 1
+[   15.824283] initcall tcp_bpf_v4_build_proto+0x0/0xc8 returned 0 after 0 usecs
+[   15.824284] calling  udp_bpf_v4_build_proto+0x0/0x70 @ 1
+[   15.824285] initcall udp_bpf_v4_build_proto+0x0/0x70 returned 0 after 0 usecs
+[   15.824287] calling  bpf_tcp_ca_kfunc_init+0x0/0x38 @ 1
+[   15.824288] initcall bpf_tcp_ca_kfunc_init+0x0/0x38 returned 0 after 0 usecs
+[   15.824289] calling  regulatory_init_db+0x0/0xb8 @ 1
+[   15.824297] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[   15.824504] probe start: 3370000.codec
+[   15.824518] probe of 3370000.codec returned 517 after 14 usecs
+[   15.824615] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[   15.824655] probe start: 33c0000.pinctrl
+[   15.824671] probe of 33c0000.pinctrl returned 517 after 15 usecs
+[   15.824760] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[   15.824763] initcall regulatory_init_db+0x0/0xb8 returned 0 after 472 usecs
+[   15.824769] calling  software_resume_initcall+0x0/0x58 @ 1
+[   15.824776] initcall software_resume_initcall+0x0/0x58 returned -2 after 0 usecs
+[   15.824779] calling  acpi_gpio_handle_deferred_request_irqs+0x0/0x54 @ 1
+[   15.824784] initcall acpi_gpio_handle_deferred_request_irqs+0x0/0x54 returned 0 after 0 usecs
+[   15.824787] calling  fb_logo_late_init+0x0/0x14 @ 1
+[   15.824790] initcall fb_logo_late_init+0x0/0x14 returned 0 after 0 usecs
+[   15.824792] calling  amba_stub_drv_init+0x0/0x8 @ 1
+[   15.824794] initcall amba_stub_drv_init+0x0/0x8 returned 0 after 0 usecs
+[   15.824796] calling  clk_disable_unused+0x0/0x1f0 @ 1
+[   15.824798] clk: Disabling unused clocks
+[   15.824975] initcall clk_disable_unused+0x0/0x1f0 returned 0 after 177 usecs
+[   15.824978] calling  imx_clk_disable_uart+0x0/0x8c @ 1
+[   15.824982] initcall imx_clk_disable_uart+0x0/0x8c returned 0 after 0 usecs
+[   15.824984] calling  genpd_power_off_unused+0x0/0xa4 @ 1
+[   15.824987] PM: genpd: Disabling unused power domains
+[   15.824997] initcall genpd_power_off_unused+0x0/0xa4 returned 0 after 10 usecs
+[   15.825000] calling  balloon_wait_finish+0x0/0x134 @ 1
+[   15.825002] initcall balloon_wait_finish+0x0/0x134 returned -19 after 0 usecs
+[   15.825005] calling  regulator_init_complete+0x0/0x60 @ 1
+[   15.825009] initcall regulator_init_complete+0x0/0x60 returned 0 after 1 usecs
+[   15.825011] calling  of_platform_sync_state_init+0x0/0x20 @ 1
+[   15.825101] initcall of_platform_sync_state_init+0x0/0x20 returned 0 after 87 usecs
+[   15.825111] calling  alsa_sound_last_init+0x0/0x9c @ 1
+[   15.825131] ALSA device list:
+[   15.825141]   #0: Loopback 1
+[   15.825151] initcall alsa_sound_last_init+0x0/0x9c returned 0 after 21 usecs
+[   15.825808] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+[   15.825826] cfg80211: failed to load regulatory.db
+[   15.851259] probe of 0:0:0:4 returned 0 after 235025 usecs
+[   15.865131] probe start: 3370000.codec
+[   15.865515] probe of 3370000.codec returned 517 after 397 usecs
+[   15.870325] probe start: 33c0000.pinctrl
+[   15.870620] probe of 33c0000.pinctrl returned 517 after 295 usecs
+[   21.370765] Warning: unable to open an initial console.
+[   21.407279] Freeing unused kernel memory: 3264K
+[   21.429536] Run /init as init process
+[   21.448953]   with arguments:
+[   21.467531]     /init
+[   21.486133]   with environment:
+[   21.505207]     HOME=/
+[   21.523812]     TERM=linux
+[   21.547932] TB371FC-LINUX618-DIAG: entered initramfs
+[   21.592444] probe start: gadget.0
+[   21.668440] probe of gadget.0 returned 0 after 76005 usecs
+[   21.688230] probe start: 3370000.codec
+[   21.700492] TB371FC-LINUX618-DIAG: CDC ACM bound to a600000.usb
+[   21.720667] probe of 3370000.codec returned 517 after 32447 usecs
+[   21.764349] probe start: 33c0000.pinctrl
+[   21.784766] probe of 33c0000.pinctrl returned 517 after 20418 usecs
+
+TB371FC-LINUX618-DIAG END
+
+TB371FC-LINUX618-DIAG
+kernel: 6.18.64-tb371fc-diag
+online CPUs: 0-7
+boot ID: 861e9d05-9787-492b-9f41-fbf2af8c8017
+partitions:
+major minor  #blocks  name
+
+   8        0  122773504 sda
+   8        1          8 sda1
+   8        2      32768 sda2
+   8        3       1024 sda3
+   8        4        512 sda4
+   8        5        512 sda5
+   8        6   12582912 sda6
+   8        7     102400 sda7
+   8        8    

@@ -1,0 +1,12 @@
+142.93 904.57
+total 0
+drwxr-xr-x  2 root   root   u:object_r:dmabuf_heap_device:s0               60 1970-01-01 00:01 .
+drwxr-xr-x 20 root   root   u:object_r:device:s0                         3500 1970-01-01 00:01 ..
+cr--r--r--  1 system system u:object_r:dmabuf_system_heap_device:s0  250,   0 1970-01-01 00:01 system
+restarting
+running
+
+Service android.hardware.graphics.composer3.IComposer/default: found
+Service android.hardware.graphics.allocator.IAllocator/default: not found
+Service SurfaceFlinger: not found
+u:r:hal_graphics_composer_default:s0 system  1009     1   10985824   9808 binder_ioctl_write_read 0 S android.hardware.composer.hwc3-service.drm

@@ -1,0 +1,94 @@
+# The factory record lives on the read-only persist mount.
+allow hal_bluetooth_default mnt_vendor_file:dir search;
+allow hal_bluetooth_default mnt_vendor_file:file { getattr open read };
+allow hal_light_default vendor_tb_brightness:file { getattr open write };
+allow hal_power_default { vendor_tb_cpu_floor vendor_tb_gpu_floor }:file { getattr open read write };
+allow hal_power_default vendor_tb_power_config:file { getattr open read map };
+
+allow hal_audio_default vendor_tb_audio_lib:file { getattr open read map execute };
+allow hal_audio_default vendor_tb_audio_config:file { getattr open read map };
+allow hal_sensors_default vendor_tb_sensor_lib:file { getattr open read map execute };
+allow hal_sensors_default vendor_tb_sensor_config:file { getattr open read map };
+allow hal_fingerprint_default vendor_tb_goodix_device:chr_file { getattr open read write ioctl };
+# tb_ion_ioctl implements only ALLOC ('I',0) and HEAP_QUERY ('I',8).
+allow { hal_fingerprint_default hal_gatekeeper_default hal_sensors_default } ion_device:chr_file { getattr open read write ioctl };
+allowxperm { hal_fingerprint_default hal_gatekeeper_default hal_sensors_default } ion_device:chr_file ioctl { 0x4900 0x4908 };
+
+# Built-in firmware under the physical EROFS vendor. The Bluetooth
+# mountpoint is covered here only until the VFAT filesystem is mounted.
+r_dir_file(kernel, vendor_firmware_file)
+allow kernel vendor_firmware_file:system firmware_load;
+# Firmware cache and MHI restore read the same three pinned QCA6390 files.
+allow kernel vendor_tb_ath11k_firmware:file { getattr open read };
+allow kernel vendor_tb_ath11k_firmware:system firmware_load;
+allow init vendor_firmware_file:dir mounton;
+allow init mnt_vendor_file:dir mounton;
+allow init { vendor_tb_bt_fw vendor_tb_modem_fw }:filesystem { mount relabelfrom associate };
+# The QS amplifier requests this container in vendor_init context.
+allow vendor_init vendor_tb_tfa_firmware:system firmware_load;
+allow kernel vendor_tb_tfa_firmware:file { getattr open read };
+allow kernel vendor_tb_tfa_firmware:system firmware_load;
+allow vendor_init vendor_file:system module_load;
+allow vendor_init self:capability sys_module;
+
+# Files on the two read-only VFAT mounts are consumed by the firmware loader.
+r_dir_file(kernel, { vendor_tb_modem_fw vendor_tb_bt_fw })
+
+# QSEECom daemon + Goodix fingerprint AIDL V5 + Dual-Camera AIDL V4.
+init_daemon_domain(vendor_tb_qseecomd)
+allow vendor_tb_qseecomd self:capability { chown setgid setuid };
+allow vendor_tb_qseecomd tee_device:chr_file rw_file_perms;
+allow vendor_tb_qseecomd ion_device:chr_file rw_file_perms;
+allow vendor_tb_qseecomd vendor_tb_sg_device:chr_file { getattr ioctl open read setattr write };
+allow vendor_tb_qseecomd vendor_tb_ssd_device:blk_file { open read write };
+allow vendor_tb_qseecomd block_device:dir { getattr search };
+allow vendor_tb_qseecomd fingerprint_vendor_data_file:dir create_dir_perms;
+allow vendor_tb_qseecomd fingerprint_vendor_data_file:file create_file_perms;
+allow vendor_tb_qseecomd mnt_vendor_file:dir search;
+allow vendor_tb_qseecomd device:dir r_dir_perms;
+allow vendor_tb_qseecomd self:capability2 block_suspend;
+allow vendor_tb_qseecomd sysfs_wake_lock:file { append open };
+
+allow { hal_fingerprint_default hal_gatekeeper_default } tee_device:chr_file rw_file_perms;
+allow hal_fingerprint_default self:netlink_socket create_socket_perms_no_ioctl;
+allow hal_fingerprint_default uhid_device:chr_file { ioctl open write };
+
+allow hal_camera_default video_device:chr_file rw_file_perms;
+allow hal_camera_default sysfs:dir r_dir_perms;
+allow hal_camera_default sysfs:file r_file_perms;
+allow hal_camera_default sysfs_leds:dir search;
+allow hal_camera_default sysfs_leds:file rw_file_perms;
+hal_client_domain(hal_camera_default, hal_graphics_allocator)
+
+allow hal_sensors_default self:qipcrtr_socket create_socket_perms_no_ioctl;
+allow hal_sensors_default mnt_vendor_file:dir search;
+r_dir_file(hal_sensors_default, vendor_persist_sensors_file)
+allow vendor_tb_ssc self:qipcrtr_socket create_socket_perms_no_ioctl;
+allow vendor_tb_ssc vendor_data_file:dir create_dir_perms;
+allow vendor_tb_ssc vendor_data_file:fifo_file { open read };
+allow vendor_tb_ssc vendor_data_file:file { create_file_perms setattr watch };
+allow vendor_tb_hexagonrpcd sysfs:file r_file_perms;
+
+hal_client_domain(hal_graphics_composer_default, hal_graphics_allocator)
+allow hal_graphics_composer_default self:netlink_kobject_uevent_socket { bind create read };
+allow hal_graphics_composer_default sysfs:dir r_dir_perms;
+allow hal_graphics_composer_default sysfs:file r_file_perms;
+allow hal_thermal_default sysfs:dir r_dir_perms;
+allow hal_thermal_default sysfs:file r_file_perms;
+allow hal_wifi_default self:netlink_route_socket { bind create };
+binder_call(keystore, hal_gatekeeper_default)
+allow { hal_audio_default hal_camera_default hal_power_default } tmpfs:file { map read write };
+allow hal_sensors_default system_server_tmpfs:file { map read write };
+allow cameraserver tmpfs:file { map read write };
+allow mediacodec { appdomain_tmpfs tmpfs }:file { map read write };
+allow servicemanager hal_graphics_composer_default:binder call;
+
+# Early-boot FMQ memfd access for Enforcing cold boot.
+allow audioserver tmpfs:file { map read write };
+allow audioserver appdomain_tmpfs:file { map read write };
+allow system_server tmpfs:file { map read write };
+allow system_server audioserver_tmpfs:file { getattr map read write };
+allow system_server ion_device:chr_file getattr;
+allow surfaceflinger { appdomain_tmpfs tmpfs system_server_tmpfs }:file { map read write };
+allow mediaswcodec { appdomain_tmpfs tmpfs system_server_tmpfs }:file { map read write };
+allow mediaswcodec ion_device:chr_file getattr;

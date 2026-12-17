@@ -1,0 +1,20 @@
+Platform ae00000.display-subsystem driver=msm-mdss
+Platform ae01000.display-controller driver=msm_dpu
+Platform ae94000.dsi driver=msm_dsi
+Platform ae94400.phy driver=msm_dsi_phy
+Platform ae96000.dsi driver=msm_dsi
+Platform ae96400.phy driver=msm_dsi_phy
+MIPI DSI ae94000.dsi.0 driver=unbound
+Backlight 5-0011 driver=tb371fc-ktz8866
+  brightness:
+128
+  actual_brightness:
+128
+  max_brightness:
+2047
+  bl_power:
+4
+164:          0          0          0          0          0          0          0          0 msm_mdss   4 Edge      dsi_isr
+165:          0          0          0          0          0          0          0          0 msm_mdss   5 Edge      dsi_isr
+TB371FC OK display
+TB371FC REPLY END

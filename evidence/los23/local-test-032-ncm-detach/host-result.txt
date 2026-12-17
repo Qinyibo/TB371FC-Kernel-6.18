@@ -1,0 +1,6 @@
+Test 032 host result
+Captured 2026-11-29 CST for device <DEVICE-SERIAL>, product spinel, A slot, unlocked Fastboot.
+The host verified the same-device rollback image before writing only recovery_a. Candidate recovery SHA-256: 6b7ebbe62d60e0e8c1f4a6fad11b495dee61015e7a13296d42e755bb8cbdc113 (80,080,896 bytes; recovery_a capacity 104,857,600 bytes).
+All three RAM images were sent over NCM and their decompressed board-side SHA-256 checks passed. At kernel uptime 338.740642, NCM was removed and CDC ACM re-enumerated; Android first-stage init then started.
+Android reached post-fs-data. Software KeyMint and Gatekeeper registered their declared Binder services. At 345.392278, init started `vdc keymaster earlyBootEnded` and waited; no completion result was captured. The last Android startup message was a restart of the original vendor Boot HAL at 350.311490. USB ADB did not enumerate within the observation window. The device later reappeared as same-device bootloader Fastboot; no RCU stall or watchdog pretimeout appears in the captured Stage-2 log.
+Raw logs remain in local `outputs/tb371fc-linux618-android16/local-test-032-device/`.

@@ -1,0 +1,1 @@
+console=ttyMSM0,115200n8 rdinit=/init raid=noautodetect clk_ignore_unused panic=10 tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.boot_devices=soc@0/1d84000.ufshc qcom_wdt.arm_at_probe=1 watchdog.open_timeout=1120 androidboot.tb371fc_usb_adb=1 cpuidle.off=1 cpufreq.off=1

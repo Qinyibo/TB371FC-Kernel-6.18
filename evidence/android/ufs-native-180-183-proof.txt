@@ -1,0 +1,56 @@
+TB371FC UFS native boot, 2026-12-03 Asia/Shanghai
+Device <DEVICE-SERIAL>. A slot, bootloader product spinel, unlocked.
+180, 182, 183: host artifacts only. 181: read-only fastbootd observation after recovery restore.
+
+180 D:/capture/test-180-ack-ufs-readonly/tb371fc-android16-firststage.img 84508672 B
+f086f436e2e03071adfabecd4620f3652f7e03bcecf6a4e9f9a13f8d9fc8a814
+Boot v2; recovery contains R108 and unsigned local diagnostic payload.
+Embedded Image, DTB, cmdline and ramdisk matched their packaging input. AArch64 read-only loop helper compiled.
+
+181 D:/capture/test-181-fastbootd-readonly
+Only original TWRP restored to recovery_a.
+Recovery original SHA-256 2fb51812b4625573a6ee654b093731a56720fde5a68fa9552acda6a8bd464fd7
+fastbootd-getvar.txt: is-userspace=yes; product=TB371FC; current-slot=a; super-partition-name=super.
+is-logical=yes for system_a, vendor_a and system_ext_a. partition-size:system_a=0x250000000.
+Read-only queries intermittently lost the device: usb_read failed (31), including vendor_a partition-size.
+return.txt: bootloader restart succeeded at 14:25:41 +08:00. No logical partition writes.
+Last readback: product=spinel; slot=a; is-userspace=no; unlocked=yes; battery-voltage=3688 mV.
+
+182 D:/capture/test-182-ack-ufs-payloads
+cd5c0d43314ec3b027631885b5f61eb757e8974330dfdb4e8f376bbb40b4f8bc  system.img
+7e336e3079eee20cb3510c4c0bff0eee39a28c5c43b61ed6ac59f0881a3c072c  vendor.img
+3c1e3c05a925ffd4fd1a9aae5da1d1e672e9dee9f4ae25310945142274d07c96  system-descriptor.img
+4ae5865c63d79dd744ca66e1bef73c18c8dcea1a02ce612633a9f958d61f55b9  vendor-descriptor.img
+c062f9d846e49b61684f34f67d70186654cd4b4f504d11ecb8858cc70021c09a  ufs-payload-check.img
+
+06c8fbac2e0febbe888d761967d464fd74e6742ff05d2f9223dfd165591f8554  vbmeta_system.img
+3da3e0a704e3b4f297f9f354d32fc4f254c26fe6e836f3ec9ab5dddfc7e72854  ufs-chain-check.img
+a5ce3681e5851eb085006f3ab64d5e2a8aebf3f06a327396f3be6973f921c9b2  ufs-chain-public.bin
+
+vbmeta: Successfully verified SHA256_RSA4096 vbmeta struct in ufs-chain-check.img
+vbmeta_system: Successfully verified chain partition descriptor matches expected data
+vbmeta: Successfully verified SHA256_RSA4096 vbmeta struct in vbmeta_system.img
+system: Successfully verified sha256 hashtree of system.img for image of 1617625088 bytes
+vendor: Successfully verified sha256 hashtree of vendor.img for image of 537075712 bytes
+
+system/dev=system
+system/type=erofs
+system/mnt_flags=ro
+system/fsmgr_flags=wait,slotselect,logical,first_stage_mount,avb=vbmeta_system
+vendor/dev=vendor
+vendor/type=erofs
+vendor/mnt_flags=ro
+vendor/fsmgr_flags=wait,slotselect,logical,first_stage_mount,avb
+cc3f8ec7663e4fec17551b407aad06b8c7e8034660575f5f9ee8e617480100e4  board.dtb
+c8100d94c1ffb46b90c4c403970d8a3a032988aebf6f3629d4000afc295a9ca8  fstab.tb371fc
+
+CONFIG_BLK_INLINE_ENCRYPTION=y
+CONFIG_BLK_INLINE_ENCRYPTION_FALLBACK=y
+CONFIG_DM_DEFAULT_KEY=y
+CONFIG_F2FS_FS_SECURITY=y
+CONFIG_FS_ENCRYPTION_INLINE_CRYPT=y
+
+183 D:/capture/test-183-ack-direct-ufs-probe/tb371fc-direct-ufs-probe.img 57106432 B
+6851a0e8b0a2a3a2c2401b667560d921ff74a51e6712325d9aeef8f6fb669852
+Boot v2, 4096-byte page; unpacked kernel, board DTB and probe ramdisk matched the packaging inputs.
+Contains the diagnostic ACK kernel and read-only probe, with no R108 or kexec payload.

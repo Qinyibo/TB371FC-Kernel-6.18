@@ -1,0 +1,83 @@
+# test-156 evidence excerpt (touch panel follower)
+# recovery sha256: 056c54869d71da561412cfe613db8495902cd9dd1468df887c4b9f2cfb3ae9e2
+# extracted from console-cdc.txt / probe-156-touch.txt / android-logcat.txt
+
+## kernel: nvt probe and firmware reload
+[  185.778252] [NVT-ts-spi] nvt_ts_probe 1317: probe start (is_follower=1)
+[  185.778390] [NVT-ts-spi] nvt_ts_probe 1357: mode=0, max_speed_hz=9600000
+[  185.778404] [NVT-ts-spi] nvt_parse_dt 721: novatek,pen-support=0
+[  185.778415] [NVT-ts-spi] nvt_parse_dt 724: novatek,wgp-stylus=0
+[  185.778426] [NVT-ts-spi] nvt_parse_dt 729: novatek,stylus-resol-double=0
+[  185.778436] [NVT-ts-spi] nvt_parse_dt 738: novatek,super-resolution=10
+[  185.778446] [NVT-ts-spi] nvt_parse_dt 745: SWRST_N8_ADDR=0x1FB43E
+[  185.778457] [NVT-ts-spi] nvt_parse_dt 750: not support novatek,spi-rd-fast-addr
+[  185.778470] [NVT-ts-spi] nvt_parse_dt 773: spi-max-frequency: 9600000
+[  185.778561] [NVT-ts-spi] nvt_ts_probe 1438: Set default fw_ver=0, x_num=32, y_num=50, abs_x_max=1840, abs_y_max=2944, max_button_num=0!
+[  185.779089] [NVT-ts-spi] nvt_panel_prepared 1836: panel_prepared: initializing/reloading touch firmware after display prepare
+[  185.798325] [NVT-ts-spi] nvt_ts_check_chip_ver_trim 1207: trim=20 00 02 32 65 03
+[  185.798490] [NVT-ts-spi] nvt_ts_resume 1789: resume start
+[  185.798505] [NVT-ts-spi] update_firmware_request 330: filename is novatek_ts_tm_fw_6.bin
+[  185.798520] [NVT-ts-spi] nvt_get_fw_need_write_size 67: firmware payload size is 245760 bytes
+[  185.798532] [NVT-ts-spi] nvt_bin_header_parser 153: cascade_2nd_header_info = 1
+[  185.798542] [NVT-ts-spi] nvt_bin_header_parser 185: ovly_info = 0, ilm_dlm_num = 2, ovly_sec_num = 0, info_sec_num = 14, partition = 16
+[  185.804408] [NVT-ts-spi] nvt_tx_auto_copy_mode 324: tx auto copy mode 2 enabled
+[  185.986051] [NVT-ts-spi] nvt_update_firmware 849: Update firmware success! <187478 us>
+[  185.986265] [NVT-ts-spi] nvt_get_fw_info 683: fw_ver = 0x1A, fw_type = 0x01, x_num=60, y_num=40, abs_x=18400, abs_y=29440
+[  185.986505] [NVT-ts-spi] nvt_read_pid 619: PID=6068
+[  186.006907] [NVT-ts-spi] nvt_ts_resume 1826: end
+[  186.006935] [NVT-ts-spi] nvt_panel_prepared 1863: panel_prepared: touch ready fw_ver=0x1A pid=0x6068 abs=18400x29440
+[  186.006952] [NVT-ts-spi] nvt_ts_probe 1576: registered DRM panel follower successfully
+[  188.423181] [NVT-ts-spi] nvt_panel_unpreparing 1871: panel_unpreparing: suspending touch before display unprepare
+[  188.423233] [NVT-ts-spi] nvt_ts_suspend 1709: suspend start
+[  188.477051] [NVT-ts-spi] nvt_ts_suspend 1761: end
+[  188.865059] [NVT-ts-spi] nvt_panel_prepared 1836: panel_prepared: initializing/reloading touch firmware after display prepare
+[  188.865091] [NVT-ts-spi] nvt_ts_resume 1789: resume start
+[  188.865109] [NVT-ts-spi] update_firmware_request 330: filename is novatek_ts_tm_fw_6.bin
+[  188.865128] [NVT-ts-spi] nvt_get_fw_need_write_size 67: firmware payload size is 245760 bytes
+[  188.865142] [NVT-ts-spi] nvt_bin_header_parser 153: cascade_2nd_header_info = 1
+[  188.865156] [NVT-ts-spi] nvt_bin_header_parser 185: ovly_info = 0, ilm_dlm_num = 2, ovly_sec_num = 0, info_sec_num = 14, partition = 16
+[  188.871180] [NVT-ts-spi] nvt_tx_auto_copy_mode 324: tx auto copy mode 2 enabled
+[  189.052977] [NVT-ts-spi] nvt_update_firmware 849: Update firmware success! <187784 us>
+[  189.053183] [NVT-ts-spi] nvt_get_fw_info 683: fw_ver = 0x1A, fw_type = 0x01, x_num=60, y_num=40, abs_x=18400, abs_y=29440
+[  189.053442] [NVT-ts-spi] nvt_read_pid 619: PID=6068
+[  189.559104] [NVT-ts-spi] nvt_check_fw_reset_state 581: error, retry=51, buf[1]=0xA0, 0x05, 0x00, 0x32, 0x20
+[  189.559152] NVT-ts-spi spi14.0: error -EPERM: touch firmware did not resume
+[  189.559170] [NVT-ts-spi] nvt_panel_prepared 1860: panel_prepared: nvt_ts_resume failed (-1)
+
+## android: input device registration
+01-09 07:55:47.370  8184  9319 I EventHub: New device: id=1, fd=215, path='/dev/input/event0', name='NVTCapacitiveTouchScreen', classes=TOUCH | TOUCH_MT, configuration='', keyLayout='', keyCharacterMap='', builtinKeyboard=false, 
+01-09 07:55:47.380  8184  9319 I InputReader: Device added: id=-1, eventHubId=-1, name='Virtual', descriptor='a718a782d34bc767f4689c232d64d527998ea7fd',sources=KEYBOARD | DPAD
+01-09 07:55:47.381  8184  9319 I InputReader: Touch device 'NVTCapacitiveTouchScreen' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-09 07:55:47.382  8184  9319 I InputReader: Touch device 'NVTCapacitiveTouchScreen' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+01-09 07:55:47.382  8184  9319 I InputReader: Device added: id=2, eventHubId=1, name='NVTCapacitiveTouchScreen', descriptor='4d66f665abaf83d5d35852472ba90bd54ccd79ae',sources=TOUCHSCREEN
+01-09 07:55:47.430  8184  9319 I InputReader: Disabling NVTCapacitiveTouchScreen (device 2) because the associated viewport is not active
+01-09 07:55:47.430  8184  9319 I InputReader: Device reconfigured: id=2, name='NVTCapacitiveTouchScreen', size 18401x29441, orientation Rotation0, mode DISABLED, display id 0
+01-09 07:55:53.273  8184  9319 I InputReader: Device reconfigured: id=2, name='NVTCapacitiveTouchScreen', size 1840x2944, orientation Rotation0, mode DIRECT, display id 0
+01-09 07:58:24.202  8184  9319 I EventHub: New device: id=2, fd=399, path='/dev/input/event0', name='NVTCapacitiveTouchScreen', classes=TOUCH | TOUCH_MT, configuration='', keyLayout='', keyCharacterMap='', builtinKeyboard=false, 
+01-09 07:58:24.206  8184  9319 I InputReader: Device reconfigured: id=3, name='NVTCapacitiveTouchScreen', size 1840x2944, orientation Rotation0, mode DIRECT, display id 0
+01-09 07:58:24.206  8184  9319 I InputReader: Device added: id=3, eventHubId=2, name='NVTCapacitiveTouchScreen', descriptor='4d66f665abaf83d5d35852472ba90bd54ccd79ae',sources=TOUCHSCREEN
+
+## host: live rebind and interrupt count
+unbind_rc=0
+bind_rc=0
+=== DEV_INPUT ===
+total 0
+drwxr-xr-x  2 root root       60 2026-01-09 07:58 .
+drwxr-xr-x 21 root root     3520 1970-01-01 00:03 ..
+crw-rw----  1 root input 13,  64 2026-01-09 07:58 event0
+=== GETEVENT ===
+adb.exe : /system/bin/sh: name:: inaccessible or not found
+At line:20 char:8
++ $res = & $adb -P 5038 shell ($cmd -replace "`r`n", "`n") 2>&1
++        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (/system/bin/sh:...le or not found:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+/system/bin/sh: ABS_MT_POSITION: inaccessible or not found
+/system/bin/sh: BTN_TOUCH: inaccessible or not found
+grep: device: No such file or directory
+=== INTERRUPTS ===
+180:          1          0          0          0          0          0          0          0  msmgpio  68 Edge      NVT-ts-spi
+=== DMESG_TAIL ===
+/system/bin/sh: nt36523: inaccessible or not found
+/system/bin/sh: panel_prepared: inaccessible or not found

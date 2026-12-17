@@ -1,0 +1,111 @@
+
+===== 1. official Lenovo commit (7709a49f1): which compatible does it bind, by git grep =====
+   hq_redriver,ps5169           USB redriver (USB_REDRIVER_PS5169) -> NOT-IN-OFFICIAL-COMMIT
+   goodix,fingerprint           fingerprint (INPUT_FINGERPRINT)    -> HEAD:drivers/input/fingerprint/gf_spi.c 
+   onnn,redriver                USB redriver ONNN (10 DT nodes!)   -> HEAD:drivers/usb/misc/ssusb-redriver-nb7vpq904m.c 
+   ktz,KTZ8866b                 backlight B (stock sym BACKLIGHT_KTZ8866B) -> NOT-IN-OFFICIAL-COMMIT
+   Lenovo,simtray-status        SIM tray (SIMTRAY_STATUS)          -> NOT-IN-OFFICIAL-COMMIT
+   ktz,ktz8866a                 backlight A (stock sym BACKLIGHT_KTZ8866A) -> NOT-IN-OFFICIAL-COMMIT
+   mitsumi,mm8013c06            battery gauge (MM8013C06_BATTERY)  -> NOT-IN-OFFICIAL-COMMIT
+   qcom,smb1390-charger-psy     charger (SPINEL_CHARGER?)          -> HEAD:drivers/power/supply/qcom/smb1390-charger-psy.c 
+   nxp,ctn730                   NFC/pen (NFC_CTN730)               -> HEAD:drivers/misc/ctn730/CTN730_i2c.c HEAD:drivers/misc/ctn730/ctn730.c 
+   isentek,OCH8801-0            hall sensor (SENSOR_DHALL_OCH8801) -> NOT-IN-OFFICIAL-COMMIT
+
+===== 2. and which Kconfig symbol gates those files (official tree) =====
+   --- drivers/misc/ctn730 (official commit)
+      drivers/misc/ctn730/CTN730_i2c.c
+      drivers/misc/ctn730/CTN730_i2c.h
+      drivers/misc/ctn730/Kconfig
+      drivers/misc/ctn730/Makefile
+      drivers/misc/ctn730/crc32.c
+      drivers/misc/ctn730/crc32.h
+      drivers/misc/ctn730/ctn730.c
+      drivers/misc/ctn730/ctn730.h
+   --- drivers/input/fingerprint (official commit)
+      drivers/input/fingerprint/Kconfig
+      drivers/input/fingerprint/Makefile
+      drivers/input/fingerprint/gf_spi.c
+      drivers/input/fingerprint/gf_spi.h
+      drivers/input/fingerprint/netlink.c
+      drivers/input/fingerprint/platform.c
+   --- drivers/video/backlight (official commit)
+      drivers/video/backlight/88pm860x_bl.c
+      drivers/video/backlight/Kconfig
+      drivers/video/backlight/Makefile
+      drivers/video/backlight/aat2870_bl.c
+      drivers/video/backlight/adp5520_bl.c
+      drivers/video/backlight/adp8860_bl.c
+      drivers/video/backlight/adp8870_bl.c
+      drivers/video/backlight/ams369fg06.c
+   --- drivers/power/supply/qcom (official commit)
+      drivers/power/supply/qcom/Kconfig
+      drivers/power/supply/qcom/Makefile
+      drivers/power/supply/qcom/battery.c
+      drivers/power/supply/qcom/battery.h
+      drivers/power/supply/qcom/batterydata-interface.c
+      drivers/power/supply/qcom/batterydata-lib.c
+      drivers/power/supply/qcom/fg-alg.c
+      drivers/power/supply/qcom/fg-alg.h
+   --- drivers/input/touchscreen (official commit)
+      drivers/input/touchscreen/88pm860x-ts.c
+      drivers/input/touchscreen/Kconfig
+      drivers/input/touchscreen/Makefile
+      drivers/input/touchscreen/ad7877.c
+      drivers/input/touchscreen/ad7879-i2c.c
+      drivers/input/touchscreen/ad7879-spi.c
+      drivers/input/touchscreen/ad7879.c
+      drivers/input/touchscreen/ad7879.h
+   Kconfig symbols the official tree defines for these dirs:
+      GOODIX_FINGERPRINT
+      NFC_NXP_CTN730
+      QPNP_LINEAR_CHARGER
+      SMB1351_USB_CHARGER
+      SMB1355_SLAVE_CHARGER
+      SMB1360_CHARGER_FG
+      SMB138X_CHARGER
+      SMB1398_CHARGER
+
+===== 3. candidate tree (90d6eb97): same question =====
+   hq_redriver,ps5169           -> absent
+   goodix,fingerprint           -> HEAD:drivers/input/fingerprint/gf_spi.c 
+   onnn,redriver                -> HEAD:drivers/usb/misc/ssusb-redriver-nb7vpq904m.c 
+   ktz,KTZ8866b                 -> absent
+   Lenovo,simtray-status        -> absent
+   ktz,ktz8866a                 -> HEAD:drivers/video/backlight/ktz8866a.c 
+   mitsumi,mm8013c06            -> HEAD:drivers/power/supply/qcom/mm8013c06_battery.c 
+   qcom,smb1390-charger-psy     -> HEAD:drivers/power/supply/qcom/smb1390-charger-psy.c 
+   nxp,ctn730                   -> HEAD:drivers/misc/ctn730/CTN730_i2c.c HEAD:drivers/misc/ctn730/ctn730.c 
+   isentek,OCH8801-0            -> absent
+
+===== 4. what the device tree expects for the redriver: onnn,redriver vs hq_redriver,ps5169 =====
+
+===== 5. stock kernel's own identity for these (which driver names are actually in the shipping Image) =====
+        96 3ctn730
+         7 redriver
+         6 ctn730
+         5 ctn730_
+         4 ctn730_dev
+         3 redriver_set_
+         3 mm8013
+         3 ktz8866a
+         3 hallenge
+         3 challenged
+         2 simtray
+         2 redriver_wq
+         2 mm8013_set_chg_voltage
+         2 ktz8866b
+         2 fingerprint
+         2 ctn730_remove
+         2 ctn730_parse_message
+         2 ctn730_enable
+         2 ctn730_dev_hard_reset
+         2 bctn730
+         2 3mm8013_probe
+         1 tcp_challenge_ack_limit
+         1 ssusb_redriver_panic_notifier
+         1 spinelu_mp_user
+         1 spinel
+
+===== 6. verdict table: what must be ported vs what only needs enabling =====
+   (filled by hand after this run; the point of this file is the raw evidence above)
+done

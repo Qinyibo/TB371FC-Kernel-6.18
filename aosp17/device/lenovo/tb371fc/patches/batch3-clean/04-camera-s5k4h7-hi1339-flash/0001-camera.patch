@@ -1,0 +1,191 @@
+diff --git a/arch/arm64/boot/dts/qcom/sm8250-tb371fc-camera.dtsi b/arch/arm64/boot/dts/qcom/sm8250-tb371fc-camera.dtsi
+new file mode 100644
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/sm8250-tb371fc-camera.dtsi
+@@ -0,0 +1,186 @@
++// SPDX-License-Identifier: GPL-2.0-only
++&{/soc@0/rsc@18200000/regulators-0} {
++    tb_cam_rear_avdd: ldo13 {
++        regulator-name = "tb371fc_cam_rear_avdd";
++        regulator-min-microvolt = <2800000>;
++        regulator-max-microvolt = <2800000>;
++    };
++};
++
++&{/soc@0/rsc@18200000/regulators-1} {
++    vdd-l2-l3-supply = <&{/soc@0/rsc@18200000/regulators-1/smps8}>;
++    vdd-l7-l11-supply = <&{/soc@0/rsc@18200000/regulators-1/bob}>;
++    tb_front_dig: ldo2 {
++        regulator-name = "tb371fc_front_dig";
++        regulator-min-microvolt = <1104000>;
++        regulator-max-microvolt = <1104000>;
++    };
++    tb_cam_rear_dvdd: ldo3 {
++        regulator-name = "tb371fc_cam_rear_dvdd";
++        regulator-min-microvolt = <1200000>;
++        regulator-max-microvolt = <1200000>;
++    };
++    tb_front_ana: ldo4 {
++        regulator-name = "tb371fc_front_ana";
++        regulator-min-microvolt = <2800000>;
++        regulator-max-microvolt = <2800000>;
++    };
++    tb_cam_vio: ldo5 {
++        regulator-name = "tb371fc_cam_vio";
++        regulator-min-microvolt = <1800000>;
++        regulator-max-microvolt = <1800000>;
++    };
++    tb_rear_vaf: ldo7 {
++        regulator-name = "tb371fc_rear_vaf";
++        regulator-min-microvolt = <2800000>;
++        regulator-max-microvolt = <2800000>;
++    };
++};
++
++&{/soc@0/clock-controller@ad00000} { status = "okay"; };
++
++&{/soc@0/pinctrl@f100000} {
++    tb_rear_state: tb371fc-rear-id-state {
++        reset-pins {
++            pins = "gpio93";
++            function = "gpio";
++            drive-strength = <2>;
++            bias-pull-down;
++        };
++        mclk-pins {
++            pins = "gpio94";
++            function = "cam_mclk";
++            drive-strength = <16>;
++            bias-disable;
++        };
++    };
++};
++
++&{/soc@0/cci@ac4f000} {
++    status = "okay";
++    i2c-bus@0 {
++        tb_af: focus@c {
++            compatible = "lenovo,tb371fc-gt9772";
++            reg = <0x0c>;
++            vaf-supply = <&tb_rear_vaf>;
++        };
++        camera@10 {
++            compatible = "samsung,s5k4h7";
++            reg = <0x10>;
++            clocks = <&{/soc@0/clock-controller@ad00000} 73>;
++            assigned-clocks = <&{/soc@0/clock-controller@ad00000} 73>;
++            assigned-clock-rates = <24000000>;
++            reset-gpios = <&{/soc@0/pinctrl@f100000} 93 1>;
++            pinctrl-names = "default";
++            pinctrl-0 = <&tb_rear_state>;
++            vdda-supply = <&tb_cam_rear_avdd>;
++            vddd-supply = <&tb_cam_rear_dvdd>;
++            vddio-supply = <&tb_cam_vio>;
++            lens-focus = <&tb_af>;
++            port {
++                tb_rear_out: endpoint {
++                    clock-lanes = <0>;
++                    data-lanes = <1 2 3 4>;
++                    link-frequencies = /bits/ 64 <366000000>;
++                    remote-endpoint = <&tb_rear_in>;
++                };
++            };
++        };
++    };
++};
++
++&{/soc@0/camss@ac6a000/ports/port@0} {
++    tb_rear_in: endpoint {
++        clock-lanes = <7>;
++        data-lanes = <0 1 2 3>;
++        bus-type = <4>;
++        remote-endpoint = <&tb_rear_out>;
++    };
++};
++
++&{/soc@0/pinctrl@f100000} {
++    tb_front_state: tb371fc-front-id-state {
++        reset-pins {
++            pins = "gpio92";
++            function = "gpio";
++            drive-strength = <2>;
++            bias-pull-down;
++        };
++        mclk-pins {
++            pins = "gpio95";
++            function = "cam_mclk";
++            drive-strength = <16>;
++            bias-disable;
++        };
++    };
++};
++
++&{/soc@0/cci@ac50000} {
++    status = "okay";
++    i2c-bus@0 {
++        camera@20 {
++            compatible = "lenovo,tb371fc-hi1339-raw";
++            reg = <0x20>;
++            clocks = <&{/soc@0/clock-controller@ad00000} 75>;
++            assigned-clocks = <&{/soc@0/clock-controller@ad00000} 75>;
++            assigned-clock-rates = <24000000>;
++            reset-gpios = <&{/soc@0/pinctrl@f100000} 92 1>;
++            pinctrl-names = "default";
++            pinctrl-0 = <&tb_front_state>;
++            vdda-supply = <&tb_front_ana>;
++            vddd-supply = <&tb_front_dig>;
++            vddio-supply = <&tb_cam_vio>;
++            port {
++                tb_front_out: endpoint {
++                    clock-lanes = <0>;
++                    data-lanes = <1 2 3 4>;
++                    link-frequencies = /bits/ 64 <624000000>;
++                    remote-endpoint = <&tb_front_in>;
++                };
++            };
++        };
++    };
++};
++
++&{/soc@0/camss@ac6a000/ports/port@1} {
++    tb_front_in: endpoint {
++        clock-lanes = <7>;
++        data-lanes = <0 1 2 3>;
++        bus-type = <4>;
++        remote-endpoint = <&tb_front_out>;
++    };
++};
++
++&{/soc@0/camss@ac6a000} {
++    vdda-phy-supply = <&{/soc@0/rsc@18200000/regulators-0/ldo5}>;
++    vdda-pll-supply = <&{/soc@0/rsc@18200000/regulators-0/ldo9}>;
++    status = "okay";
++};
++
++&{/soc@0/spmi@c440000} {
++    pmic@4 {
++        compatible = "qcom,pm8150l", "qcom,spmi-pmic";
++        reg = <4 0>;
++        #address-cells = <1>;
++        #size-cells = <0>;
++    };
++    pmic@5 {
++        compatible = "qcom,pm8150l", "qcom,spmi-pmic";
++        reg = <5 0>;
++        #address-cells = <1>;
++        #size-cells = <0>;
++        led-controller@d300 {
++            compatible = "qcom,pm8150l-flash-led", "qcom,spmi-flash-led";
++            reg = <0xd300>;
++            status = "okay";
++            led-0 {
++                function = "flash";
++                color = <0>;
++                led-sources = <1>;
++                led-max-microamp = <300000>;
++                flash-max-microamp = <1000000>;
++                flash-max-timeout-us = <1280000>;
++            };
++        };
++    };
++};

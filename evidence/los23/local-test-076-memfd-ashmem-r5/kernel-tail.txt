@@ -1,0 +1,6 @@
+38,28463,127034028,-;type=1400 audit(1767945348.603:24138): avc:  denied  { open } for  comm="flags_health_ch" path="/dev/__properties__/u:object_r:xtra_control_prop:s0" dev="tmpfs" ino=466 scontext=u:r:flags_health_check:s0 tcontext=u:object_r:xtra_control_prop:s0 tclass=file permissive=1
+38,28464,127034079,-;type=1400 audit(1767945348.603:24139): avc:  denied  { open } for  comm="flags_health_ch" path="/dev/__properties__/u:object_r:zram_control_prop:s0" dev="tmpfs" ino=468 scontext=u:r:flags_health_check:s0 tcontext=u:object_r:zram_control_prop:s0 tclass=file permissive=1
+38,28465,127034137,-;type=1400 audit(1767945348.607:24140): avc:  denied  { write } for  comm="tb371fc-android" path=2F6465762F747479475330202864656C6574656429 dev="rootfs" ino=47 scontext=u:r:kernel:s0 tcontext=u:object_r:rootfs:s0 tclass=chr_file permissive=1
+38,28466,127034210,-;type=1400 audit(1767945348.611:24141): avc:  denied  { ioctl } for  comm="BootAnimation" path="/dev/dri/renderD128" dev="tmpfs" ino=1114 ioctlcmd=0x642e scontext=u:r:bootanim:s0 tcontext=u:object_r:graphics_device:s0 tclass=chr_file permissive=1
+11,28467,127954920,-;init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 378 (/system/system_ext/bin/hwservicemanager)
+14,28468,128218622,-;init: starting service 'display-color-hal-1-0'...

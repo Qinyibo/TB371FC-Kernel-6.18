@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
+// PM8150 RTC alarm confirmed in the same tablet's R108 runtime DTB.
+&{/soc@0/spmi@c440000/pmic@0} {
+	rtc@6000 {
+		compatible = "qcom,pm8941-rtc";
+		reg = <0x6000>, <0x6100>;
+		reg-names = "rtc", "alarm";
+		interrupts = <0x0 0x61 0x1 0x0>;
+	};
+};

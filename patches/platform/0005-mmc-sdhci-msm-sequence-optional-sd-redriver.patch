@@ -1,0 +1,89 @@
+Subject: [PATCH 2/3] mmc: sdhci-msm: Sequence optional SD redriver
+
+Apply the signal redriver state before changing the card supplies.
+Use the existing BUS_FAIL response if the GPIO setter or
+supply switch fails and deassert the GPIO on a failed power-on.
+Register devres cleanup after acquiring the optional descriptor.
+
+diff --git a/drivers/mmc/host/sdhci-msm.c b/drivers/mmc/host/sdhci-msm.c
+index 3b8523313..05ed7085d 100644
+--- a/drivers/mmc/host/sdhci-msm.c
++++ b/drivers/mmc/host/sdhci-msm.c
+@@ -7,6 +7,7 @@
+ 
+ #include <linux/module.h>
+ #include <linux/delay.h>
++#include <linux/gpio/consumer.h>
+ #include <linux/mmc/mmc.h>
+ #include <linux/pm_runtime.h>
+ #include <linux/pm_opp.h>
+@@ -270,6 +271,7 @@ struct sdhci_msm_host {
+ 	struct platform_device *pdev;
+ 	void __iomem *core_mem;	/* MSM SDCC mapped address */
+ 	int pwr_irq;		/* power irq */
++	struct gpio_desc *redriver_power_gpio;
+ 	struct clk *bus_clk;	/* SDHC bus voter clock */
+ 	struct clk *xo_clk;	/* TCXO clk needed for FLL feature of cm_dll*/
+ 	/* core, iface, cal and sleep clocks */
+@@ -1721,18 +1723,22 @@ static void sdhci_msm_handle_pwr_irq(struct sdhci_host *host, int irq)
+ 	}
+ 
+ 	if (pwr_state) {
+-		ret = sdhci_msm_set_vmmc(msm_host, mmc,
+-					 pwr_state & REQ_BUS_ON);
++		bool bus_on = pwr_state & REQ_BUS_ON;
++
++		ret = gpiod_set_value_cansleep(msm_host->redriver_power_gpio, bus_on);
+ 		if (!ret)
+-			ret = sdhci_msm_set_vqmmc(msm_host, mmc,
+-					pwr_state & REQ_BUS_ON);
++			ret = sdhci_msm_set_vmmc(msm_host, mmc, bus_on);
+ 		if (!ret)
+-			ret = sdhci_msm_set_pincfg(msm_host,
+-					pwr_state & REQ_BUS_ON);
++			ret = sdhci_msm_set_vqmmc(msm_host, mmc, bus_on);
+ 		if (!ret)
++			ret = sdhci_msm_set_pincfg(msm_host, bus_on);
++		if (!ret) {
+ 			irq_ack |= CORE_PWRCTL_BUS_SUCCESS;
+-		else
++		} else {
+ 			irq_ack |= CORE_PWRCTL_BUS_FAIL;
++			if (bus_on)
++				gpiod_set_value_cansleep(msm_host->redriver_power_gpio, 0);
++		}
+ 	}
+ 
+ 	/* Handle IO LOW/HIGH */
+@@ -2532,6 +2538,11 @@ static int sdhci_msm_gcc_reset(struct device *dev, struct sdhci_host *host)
+ 	return ret;
+ }
+ 
++static void sdhci_msm_redriver_power_off(void *data)
++{
++	gpiod_set_value_cansleep(data, 0);
++}
++
+ static int sdhci_msm_probe(struct platform_device *pdev)
+ {
+ 	struct sdhci_host *host;
+@@ -2556,6 +2567,19 @@ static int sdhci_msm_probe(struct platform_device *pdev)
+ 	msm_host->mmc = host->mmc;
+ 	msm_host->pdev = pdev;
+ 
++	msm_host->redriver_power_gpio = devm_gpiod_get_optional(&pdev->dev,
++							     "redriver-power",
++							     GPIOD_OUT_LOW);
++	if (IS_ERR(msm_host->redriver_power_gpio))
++		return dev_err_probe(&pdev->dev, PTR_ERR(msm_host->redriver_power_gpio),
++				     "failed to get redriver power GPIO\n");
++	if (msm_host->redriver_power_gpio) {
++		ret = devm_add_action_or_reset(&pdev->dev, sdhci_msm_redriver_power_off,
++					       msm_host->redriver_power_gpio);
++		if (ret)
++			return ret;
++	}
++
+ 	ret = mmc_of_parse(host->mmc);
+ 	if (ret)
+ 		return ret;

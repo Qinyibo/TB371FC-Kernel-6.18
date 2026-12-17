@@ -1,0 +1,195 @@
+TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+TB371FC_NATIVE_CPUFREQ before-transfer policy0 unavailable
+TB371FC_NATIVE_CPUFREQ before-transfer policy4 unavailable
+TB371FC_NATIVE_CPUFREQ before-transfer policy7 unavailable
+[    2.675494] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+[    2.675555] TB371FC_NATIVE_CPUFREQ before-transfer policy0 unavailable
+[    2.675591] TB371FC_NATIVE_CPUFREQ before-transfer policy4 unavailable
+[    2.675623] TB371FC_NATIVE_CPUFREQ before-transfer policy7 unavailable
+[    2.683620] TB371FC_NATIVE_CPUFREQ before-transfer [    0.000000] Kernel command line: console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=10 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=480 androidboot.selinux=permissive androidboot.tb371fc_usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 nohz=off csdlock_debug=1 trace_event=ipi:ipi_raise,ipi:ipi_entry,csd:csd_queue_cpu,csd:csd_function_entry,csd:csd_function_exit trace_buf_size=32K ftrace_dump_on_oops sysctl.kernel.panic_on_rcu_stall=1
+[    2.683787] TB371FC_NATIVE_CPUFREQ before-transfer [    0.252920] qcom-cpufreq-hw 18591000.cpufreq: CPUFreq HW driver failed to register
+[    2.683901] TB371FC_NATIVE_CPUFREQ before-transfer [    2.675494] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+[    2.684026] TB371FC_NATIVE_CPUFREQ before-transfer [    2.675555] TB371FC_NATIVE_CPUFREQ before-transfer policy0 unavailable
+[    2.684147] TB371FC_NATIVE_CPUFREQ before-transfer [    2.675591] TB371FC_NATIVE_CPUFREQ before-transfer policy4 unavailable
+[    2.684267] TB371FC_NATIVE_CPUFREQ before-transfer [    2.675623] TB371FC_NATIVE_CPUFREQ before-transfer policy7 unavailable
+TB371FC_NATIVE_CPUFREQ before-transfer [    0.000000] Kernel command line: console=ttyMSM0,115200n8 rdinit=/init loglevel=7 raid=noautodetect clk_ignore_unused panic=10 console=ttyGS0 androidboot.verifiedbootstate=orange lsm=landlock,lockdown,yama,loadpin,safesetid,selinux,ipe,bpf tb371fc.pon-bootloader=1 androidboot.hardware=tb371fc androidboot.fstab_suffix=tb371fc androidboot.slot_suffix=_a qcom_wdt.arm_at_probe=1 watchdog.open_timeout=480 androidboot.selinux=permissive androidboot.tb371fc_usb_adb=1 printk.devkmsg=on loglevel=8 cpuidle.off=1 cpufreq.off=1 nohz=off csdlock_debug=1 trace_event=ipi:ipi_raise,ipi:ipi_entry,csd:csd_queue_cpu,csd:csd_function_entry,csd:csd_function_exit trace_buf_size=32K ftrace_dump_on_oops sysctl.kernel.panic_on_rcu_stall=1
+TB371FC_NATIVE_CPUFREQ before-transfer [    0.252920] qcom-cpufreq-hw 18591000.cpufreq: CPUFreq HW driver failed to register
+TB371FC_NATIVE_CPUFREQ before-transfer [    2.675494] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+TB371FC_NATIVE_CPUFREQ before-transfer [    2.675555] TB371FC_NATIVE_CPUFREQ before-transfer policy0 unavailable
+TB371FC_NATIVE_CPUFREQ before-transfer [    2.675591] TB371FC_NATIVE_CPUFREQ before-transfer policy4 unavailable
+TB371FC_NATIVE_CPUFREQ before-transfer [    2.675623] TB371FC_NATIVE_CPUFREQ before-transfer policy7 unavailable
+[    2.690897] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+TB371FC-LINUX618-DIAG: CDC-only probe, no runtime image transfer
+[    2.691168] TB371FC-LINUX618-DIAG: CDC-only probe, no runtime image transfer
+[    3.213190] loop0: detected capacity change from 0 to 65536
+[    3.215633] EXT4-fs (loop0): mounted filesystem 760d42cd-96a0-4e0e-b08a-425746a76365 ro without journal. Quota mode: none.
+EXT4-fs (loop0): mounted filesystem 760d42cd-96a0-4e0e-b08a-425746a76365 ro without journal. Quota mode: none.
+[    3.216825] /dev/loop0 /mnt/bdev-probe ext4 ro,nosuid,nodev,noexec,noatime,norecovery 0 0
+[    3.359320] TB371FC_NATIVE_BDEV iteration=1 umount begin
+TB371FC_NATIVE_BDEV iteration=1 umount begin
+[    3.378855] EXT4-fs (loop0): unmounting filesystem 760d42cd-96a0-4e0e-b08a-425746a76365.
+EXT4-fs (loop0): unmounting filesystem 760d42cd-96a0-4e0e-b08a-425746a76365.
+[    3.380001] TB371FC_NATIVE_BDEV iteration=1 umount returned
+TB371FC_NATIVE_BDEV iteration=1 umount returned
+TB371FC_NATIVE_BDEV iteration=1          busybox-187     [000] ...1.     3.379010: csd_queue_cpu: cpu=1 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=1          busybox-187     [000] ...1.     3.379011: csd_queue_cpu: cpu=2 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=1          busybox-187     [000] ...1.     3.379012: csd_queue_cpu: cpu=3 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=1          busybox-187     [000] ...1.     3.379013: csd_queue_cpu: cpu=4 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+[    3.382279] TB371FC_NATIVE_BDEV iteration=1          busybox-187     [000] ...1.     3.379010: csd_queue_cpu: cpu=1 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+[    3.382576] TB371FC_NATIVE_BDEV iteration=1          busybox-187     [000] ...1.     3.379011: csd_queue_cpu: cpu=2 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+[    3.382858] TB371FC_NATIVE_BDEV iteration=1          busybox-187     [000] ...1.     3.379012: csd_quTB371FC_NATIVE_BDEV iteration=1          busybox-187     [000] ...1.     3.379014: csd_queue_cpu: cpu=5 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=1          busybox-187     [000] ...1.     3.379015: csd_queue_cpu: cpu=6 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=1          busybox-187     [000] ...1.     3.379017: csd_queue_cpu: cpu=7 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=1          busybox-187     [000] d..1.     3.379021: csd_function_entry: func=invalidate_bh_lru, csd=0000000000000000
+TB371FC_NATIVE_BDEV iteration=1  pool_workqueue_-3       [001] d.h..     3.379021: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=1           <idle>-0       [002] d.h1.     3.379023: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=1           <idle>-0       [004] d.h1.     3.379024: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=1           <idle>-0       [003] d.h1.     3.379024: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=1           <idle>-0       [005] d.h1.     3.379024: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=1           <idle>-0       [006] d.h1.     3.379024: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=1           <idle>-0       [007] d.h1.     3.379025: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=1          busybox-187     [000] d..1.     3.379025: csd_function_exit: func=invalidate_bh_lru, csd=0000000000000000
+TB371FC_NATIVE_BDEV iteration=1  pool_workqueue_-3       [001] d.h..     3.379025: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=1           <idle>-0       [004] d.h1.     3.379025: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=1           <idle>-0       [006] d.h1.     3.379026: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=1           <idle>-0       [007] d.h1.     3.379026: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=1           <idle>-0       [003] d.h1.     3.379027: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=1           <idle>-0       [005] d.h1.     3.379027: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+eue_cpu: cpu=3 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+[    3.383161] TB371FC_NATIVE_BDEV iteration=1          busybox-187     [000] ...1.     3.379013: csd_queue_cpu: cpu=4 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+[    3.383446] TB371FC_NATIVE_BDEV iteration=1          busybox-187     [000] ...1.     3.379014: csd_queue_cpu: cpu=5 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+[    3.383726] TB371FC_NATIVE_BDEV iteration=1          busybox-187     [000] ...1.     3.379015: csd_queue_cpu: cpu=6 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+[    3.384004] TB371FC_NATIVE_BDEV iteration=1          busybox-187     [000] ...1.     3.379017: csd_queue_cpu: cpu=7 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+[    3.384216] TB371FC_NATIVE_BDEV iteration=1          busybox-187     [000] d..1.     3.379021: csd_function_entry: func=invalidate_bh_lru, csd=0000000000000000
+[    3.384430] TB371FC_NATIVE_BDEV iteration=1  pool_workqueue_-3       [001] d.h..     3.379021: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.384642] TB371FC_NATIVE_BDEV iteration=1           <idle>-0       [002] d.h1.     3.379023: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.384854] TB371FC_NATIVE_BDEV iteration=1           <idle>-0       [004] d.h1.     3.379024: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.385064] TB371FC_NATIVE_BDEV iteration=1           <idle>-0       [003] d.h1.     3.379024: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.385275] TB371FC_NATIVE_BDEV iteration=1           <idle>-0       [005] d.h1.     3.379024: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.385485] TB371FC_NATIVE_BDEV iteration=1           <idle>-0       [006] d.h1.     3.379024: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.385695] TB371FC_NATIVE_BDEV iteration=1           <idle>-0       [007] d.h1.     3.379025: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.385905] TB371FC_NATIVE_BDEV iteration=1          busybox-187     [000] d..1.     3.379025: csd_function_exit: func=invalidate_bh_lru, csd=0000000000000000
+[    3.386115] TB371FC_NATIVE_BDEV iteration=1  pool_workqueue_-3       [001] d.h..     3.379025: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.386326] TB371FC_NATIVE_BDEV iteration=1           <idle>-0       [004] d.h1.     3.379025: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.386536] TB371FC_NATIVE_BDEV iteration=1           <idle>-0       [006] d.h1.     3.379026: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.386746] TB371FC_NATIVE_BDEV iteration=1           <idle>-0       [007] d.h1.     3.379026: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.386956] TB371FC_NATIVE_BDEV iteration=1           <idle>-0       [003] d.h1.     3.379027: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.387209] TB371FC_NATIVE_BDEV iteration=1           <idle>-0       [005] d.h1.     3.379027: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.387420] TB371FC_NATIVE_BDEV iteration=1           <idle>-0       [002] d.h1.     3.379027: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.389009] EXT4-fs (loop0): mounted filesystem 760d42cd-96a0-4e0e-b08a-425746a76365 ro without journal. Quota mode: none.
+[    3.390075] /dev/loop0 /mnt/bdev-probe ext4 ro,nosuid,nodev,noexec,noatime,norecovery 0 0
+TB371FC_NATIVE_BDEV iteration=1           <idle>-0       [002] d.h1.     3.379027: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+EXT4-fs (loop0): mounted filesystem 760d42cd-96a0-4e0e-b08a-425746a76365 ro without journal. Quota mode: none.
+[    3.531295] TB371FC_NATIVE_BDEV iteration=2 umount begin
+TB371FC_NATIVE_BDEV iteration=2 umount begin
+[    3.550813] EXT4-fs (loop0): unmounting filesystem 760d42cd-96a0-4e0e-b08a-425746a76365.
+EXT4-fs (loop0): unmounting filesystem 760d42cd-96a0-4e0e-b08a-425746a76365.
+[    3.551959] TB371FC_NATIVE_BDEV iteration=2 umount returned
+[    3.554207] TB371FC_NATIVE_BDEV iteration=2          busybox-208     [000] ...1.     3.550973: csd_queue_cpu: cpu=1 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+[    3.554516] TB371FC_NATIVE_BDEV iteration=2          busybox-208     [000] ...1.     3.550974: csd_queue_cpu: cpu=2 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+[    3.554815] TB371FC_NATIVE_BDEV iteration=2          busybox-208     [000] ...1.     3.550975: csd_queue_cpu: cpu=3 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+[    3.555107] TB371FC_NATIVE_BDEV iteration=2          busybox-208     [000] ...1.     3.550976: csd_queue_cpu: cpu=4 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=2 umount returned
+TB371FC_NATIVE_BDEV iteration=2          busybox-208     [000] ...1.     3.550973: csd_queue_cpu: cpu=1 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=2          busybox-208     [000] ...1.     3.550974: csd_queue_cpu: cpu=2 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=2          busybox-208     [000] ...1.     3.550975: csd_queue_cpu: cpu=3 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=2          busybox-208     [000] ...1.     3.550976: csd_queue_cpu: cpu=4 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+[    3.555410] TB371FC_NATIVE_BDEV iteration=2          busybox-208     [000] ...1.     3.550977: csd_queue_cpu: cpu=5 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+[    3.555703] TB371FC_NATIVE_BDEV iteration=2          busybox-208     [000] ...1.     3.550978: csd_queue_cpu: cpu=6 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+[    3.555992] TB371FC_NATIVE_BDEV iteration=2          busybox-208     [000] ...1.     3.550979: csd_queue_cpu: cpu=7 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+[    3.556217] TB371FC_NATIVE_BDEV iteration=2           <idle>-0       [001] d.h1.     3.550984: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.556441] TB371FC_NATIVE_BDEV iteration=2          busybox-208     [000] d..1.     3.550984: csd_function_entry: func=invalidate_bh_lru, csd=0000000000000000
+[    3.556665] TB371FC_NATIVE_BDEV iteration=2           <idle>-0       [002] d.h1.     3.550985: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.556888] TB371FC_NATIVE_BDEV iteration=2           <idle>-0       [004] d.h1.     3.550985: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.557111] TB371FC_NATIVE_BDEV iteration=2           <idle>-0       [006] d.h1.     3.550987: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.557332] TB371FC_NATIVE_BDEV iteration=2           <idle>-0       [004] d.h1.     3.550987: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.557555] TB371FC_NATIVE_BDEV iteration=2           <idle>-0       [007] d.h1.     3.550987: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.557778] TB371FC_NATIVE_BDEV iteration=2           <idle>-0       [005] d.h1.     3.550987: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.557999] TB371FC_NATIVE_BDEV iteration=2           <idle>-0       [003] d.h1.     3.550987: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.558222] TB371FC_NATIVE_BDEV iteration=2           <idle>-0       [002] d.h1.     3.550988: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.558442] TB371FC_NATIVE_BDEV iteration=2           <idle>-0       [001] d.h1.     3.550988: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.558662] TB371FC_NATIVE_BDEV iteration=2           <idle>-0       [006] d.h1.     3.550988: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.558883] TB371FC_NATIVE_BDEV iteration=2          busybox-208     [000] d..1.     3.550988: csd_function_exit: func=invalidate_bh_lru, csd=0000000000000000
+[    3.559103] TB371FC_NATIVE_BDEV iteration=2           <idle>-0       [007] d.h1.     3.550989: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=2          busybox-208     [000] ...1.     3.550977: csd_queue_cpu: cpu=5 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=2          busybox-208     [000] ...1.     3.550978: csd_queue_cpu: cpu=6 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=2          busybox-208     [000] ...1.     3.550979: csd_queue_cpu: cpu=7 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=2           <idle>-0       [001] d.h1.     3.550984: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=2          busybox-208     [000] d..1.     3.550984: csd_function_entry: func=invalidate_bh_lru, csd=0000000000000000
+TB371FC_NATIVE_BDEV iteration=2           <idle>-0       [002] d.h1.     3.550985: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=2           <idle>-0       [004] d.h1.     3.550985: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=2           <idle>-0       [006] d.h1.     3.550987: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=2           <idle>-0       [004] d.h1.     3.550987: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=2           <idle>-0       [007] d.h1.     3.550987: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=2           <idle>-0       [005] d.h1.     3.550987: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=2           <idle>-0       [003] d.h1.     3.550987: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=2           <idle>-0       [002] d.h1.     3.550988: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=2           <idle>-0       [001] d.h1.     3.550988: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=2           <idle>-0       [006] d.h1.     3.550988: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=2          busybox-208     [000] d..1.     3.550988: csd_function_exit: func=invalidate_bh_lru, csd=0000000000000000
+TB371FC_NATIVE_BDEV iteration=2           <idle>-0       [007] d.h1.     3.550989: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.559344] TB371FC_NATIVE_BDEV iteration=2           <idle>-0       [005] d.h1.     3.550991: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.559553] TB371FC_NATIVE_BDEV iteration=2           <idle>-0       [003] d.h1.     3.550991: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.561163] EXT4-fs (loop0): mounted filesystem 760d42cd-96a0-4e0e-b08a-425746a76365 ro without journal. Quota mode: none.
+[    3.562225] /dev/loop0 /mnt/bdev-probe ext4 ro,nosuid,nodev,noexec,noatime,norecovery 0 0
+TB371FC_NATIVE_BDEV iteration=2           <idle>-0       [005] d.h1.     3.550991: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=2           <idle>-0       [003] d.h1.     3.550991: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+EXT4-fs (loop0): mounted filesystem 760d42cd-96a0-4e0e-b08a-425746a76365 ro without journal. Quota mode: none.
+[    3.707292] TB371FC_NATIVE_BDEV iteration=3 umount begin
+TB371FC_NATIVE_BDEV iteration=3 umount begin
+[    3.727074] EXT4-fs (loop0): unmounting filesystem 760d42cd-96a0-4e0e-b08a-425746a76365.
+EXT4-fs (loop0): unmounting filesystem 760d42cd-96a0-4e0e-b08a-425746a76365.
+[    3.728197] TB371FC_NATIVE_BDEV iteration=3 umount returned
+[    3.730408] TB371FC_NATIVE_BDEV iteration=3          busybox-229     [000] ...1.     3.727245: csd_queue_cpu: cpu=1 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+[    3.730714] TB371FC_NATIVE_BDEV iteration=3          busybox-229     [000] ...1.     3.727246: csd_queue_cpu: cpu=2 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+[    3.731015] TB371FC_NATIVE_BDEV iteration=3          busybox-229     [000] ...1.     3.727248: csd_queue_cpu: cpu=3 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=3 umount returned
+TB371FC_NATIVE_BDEV iteration=3          busybox-229     [000] ...1.     3.727245: csd_queue_cpu: cpu=1 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=3          busybox-229     [000] ...1.     3.727246: csd_queue_cpu: cpu=2 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=3          busybox-229     [000] ...1.     3.727248: csd_queue_cpu: cpu=3 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+[    3.731326] TB371FC_NATIVE_BDEV iteration=3          busybox-229     [000] ...1.     3.727249: csd_queue_cpu: cpu=4 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+[    3.731624] TB371FC_NATIVE_BDEV iteration=3          busybox-229     [000] ...1.     3.727249: csd_queue_cpu: cpu=5 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+[    3.731917] TB371FC_NATIVE_BDEV iteration=3          busybox-229     [000] ...1.     3.727250: csd_queue_cpu: cpu=6 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+[    3.732209] TB371FC_NATIVE_BDEV iteration=3          busybox-229     [000] ...1.     3.727252: csd_queue_cpu: cpu=7 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+[    3.732433] TB371FC_NATIVE_BDEV iteration=3           <idle>-0       [001] d.h1.     3.727257: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.732656] TB371FC_NATIVE_BDEV iteration=3          busybox-229     [000] d..1.     3.727257: csd_function_entry: func=invalidate_bh_lru, csd=0000000000000000
+[    3.732879] TB371FC_NATIVE_BDEV iteration=3           <idle>-0       [002] d.h1.     3.727257: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.733100] TB371FC_NATIVE_BDEV iteration=3           <idle>-0       [004] d.h1.     3.727258: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.733323] TB371FC_NATIVE_BDEV iteration=3           <idle>-0       [007] d.h1.     3.727259: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.733544] TB371FC_NATIVE_BDEV iteration=3           <idle>-0       [004] d.h1.     3.727259: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.733767] TB371FC_NATIVE_BDEV iteration=3           <idle>-0       [003] d.h1.     3.727260: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.733987] TB371FC_NATIVE_BDEV iteration=3           <idle>-0       [006] d.h1.     3.727260: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.734209] TB371FC_NATIVE_BDEV iteration=3           <idle>-0       [005] d.h1.     3.727260: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.734429] TB371FC_NATIVE_BDEV iteration=3           <idle>-0       [001] d.h1.     3.727260: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.734654] TB371FC_NATIVE_BDEV iteration=3           <idle>-0       [007] d.h1.     3.727260: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.734874] TB371FC_NATIVE_BDEV iteration=3          busybox-229     [000] d..1.     3.727260: csd_function_exit: func=invalidate_bh_lru, csd=0000000000000000
+[    3.735095] TB371FC_NATIVE_BDEV iteration=3           <idle>-0       [002] d.h1.     3.727261: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=3          busybox-229     [000] ...1.     3.727249: csd_queue_cpu: cpu=4 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=3          busybox-229     [000] ...1.     3.727249: csd_queue_cpu: cpu=5 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=3          busybox-229     [000] ...1.     3.727250: csd_queue_cpu: cpu=6 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=3          busybox-229     [000] ...1.     3.727252: csd_queue_cpu: cpu=7 callsite=on_each_cpu_cond_mask+0x3c/0x6c func=invalidate_bh_lru csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=3           <idle>-0       [001] d.h1.     3.727257: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=3          busybox-229     [000] d..1.     3.727257: csd_function_entry: func=invalidate_bh_lru, csd=0000000000000000
+TB371FC_NATIVE_BDEV iteration=3           <idle>-0       [002] d.h1.     3.727257: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=3           <idle>-0       [004] d.h1.     3.727258: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=3           <idle>-0       [007] d.h1.     3.727259: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=3           <idle>-0       [004] d.h1.     3.727259: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=3           <idle>-0       [003] d.h1.     3.727260: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=3           <idle>-0       [006] d.h1.     3.727260: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=3           <idle>-0       [005] d.h1.     3.727260: csd_function_entry: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=3           <idle>-0       [001] d.h1.     3.727260: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=3           <idle>-0       [007] d.h1.     3.727260: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=3          busybox-229     [000] d..1.     3.727260: csd_function_exit: func=invalidate_bh_lru, csd=0000000000000000
+TB371FC_NATIVE_BDEV iteration=3           <idle>-0       [002] d.h1.     3.727261: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.735339] TB371FC_NATIVE_BDEV iteration=3           <idle>-0       [006] d.h1.     3.727261: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.735550] TB371FC_NATIVE_BDEV iteration=3           <idle>-0       [005] d.h1.     3.727262: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+[    3.735759] TB371FC_NATIVE_BDEV iteration=3           <idle>-0       [003] d.h1.     3.727263: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=3           <idle>-0       [006] d.h1.     3.727261: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=3           <idle>-0       [005] d.h1.     3.727262: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+TB371FC_NATIVE_BDEV iteration=3           <idle>-0       [003] d.h1.     3.727263: csd_function_exit: func=invalidate_bh_lru, csd=(____ptrval____)
+[    4.240365] /tb371fc-bdev-fixture.raw: OK
+[    4.240777] TB371FC_NATIVE_BDEV finished with read-only loop
+[    4.241174] TB371FC-LINUX618-DIAG: RAM block probe complete
+TB371FC_NATIVE_BDEV finished with read-only loop
+TB371FC-LINUX618-DIAG: RAM block probe complete

@@ -1,0 +1,7 @@
+# TB371FC S32 virtual Q6 backend validated on device
+
+Corrected boot_a SHA-256 `abd30bdfc5e11df2f872e1807448e590fa388b9bc1936c82f59a7a734a8e4241`; boot ID `ca70e794-cbe5-47a9-94c0-a6061ab48e6c`. Android `sys.boot_completed=1` by kernel uptime 32.67 s. Readback matched; ADSP running; ELF32 service and the known diagnostic module both mapped; `test_be_s32=Y`, existing `allow_pcm=Y`, and all four physical TFA9894 DT nodes `disabled`. Intact S32 command line tested, after moving the argument wholly into the v2 primary command-line field. Only `boot_a` was written. No vendor write or amplifier activation.
+
+Jelly low-volume loop remained enabled. HAL PID/TID 1424/4685 wrote real samples and Linux reported PCM owner 4685. Across the roughly two-second host sampling interval, playback remained RUNNING and PCM hardware pointer advanced 214560 → 312480; application pointer 220320 → 318240. The Android/ASM front end remains S16; S32 is the explicitly selected backend fixup and ADM/AFE routing mode. This is end-to-end digital acceptance of the S32-enabled virtual route, not a capture on the physical TDM wire or a claim that any speaker was audible. RTC corrected during the first sampling window; it was not used to calculate throughput.
+
+Rollback remains the earlier supported S16-backend diagnostic `087cf33decc26b403f7757a4fca7f630367b81264bdd5434aff0e602c2dc5fd7`. Physical activation is still gated by evidence for the actual unit's QS/YC container, protected enumeration and per-device playback. No unattended analog playback.

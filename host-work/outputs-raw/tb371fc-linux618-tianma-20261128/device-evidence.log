@@ -1,0 +1,595 @@
+ADB preflight <DEVICE-SERIAL> OPD2413_16.0.0.210(CN01) slot _a, ['104857600', '2fb51812b4625573a6ee654b093731a56720fde5a68fa9552acda6a8bd464fd7  /dev/block/by-name/recovery_a']
+{'product': 'spinel', 'serialno': '<DEVICE-SERIAL>', 'current-slot': 'a', 'is-userspace': 'no', 'unlocked': 'yes', 'recovery_a_size': 104857600}
+Sending 'recovery_a' (73432 KB)                    OKAY [  1.892s]
+Writing 'recovery_a'                               OKAY [  0.205s]
+Rebooting into recovery                            OKAY [  0.002s]
+
+
+TB371FC Tianma display test: display
+
+{'product': 'spinel', 'serialno': '<DEVICE-SERIAL>', 'current-slot': 'a', 'is-userspace': 'no', 'unlocked': 'yes', 'recovery_a_size': 104857600}
+Baseline PASS, 8 cores, 6 LUNs, watchdog and boot_a head 8a63217d92ba20cc94649e8ab1ef4d13e2f44185a7f8fdbc977e4e3aad53f7db
+Loading tb371fc-ktz8866.ko 334776 bytes, 6.18.64-tb371fc-diag-m2-dirty, SHA-256 9d9bdcdfdad8683741518b0c6f8075596556ddb078a6a3c103e4cd57d891e9a5
+Loading panel-novatek-nt36523.ko 806056 bytes, 6.18.64-tb371fc-diag-m2-dirty, SHA-256 049449b51bac8f68bdf5e26b7ae05e2cb26fdd22ba1a5c42d461d92727482653
+{'product': 'spinel', 'serialno': '<DEVICE-SERIAL>', 'current-slot': 'a', 'is-userspace': 'no', 'unlocked': 'yes', 'recovery_a_size': 104857600}
+Verified Linux 6.18 CDC command return to Fastboot
+online CPUs: 0-7
+[    0.524327] sd 0:0:0:1: [sdb] Attached SCSI disk
+[    0.526195] sd 0:0:0:0: [sda] Attached SCSI disk
+[    0.526836] sd 0:0:0:5: [sdf] Attached SCSI disk
+[    0.527275] sd 0:0:0:3: [sdd] Attached SCSI disk
+[    0.530386] sd 0:0:0:2: [sdc] Attached SCSI disk
+[    0.531516] sd 0:0:0:4: [sde] Attached SCSI disk
+[    1.562757] TB371FC-LINUX618-DIAG: hardware watchdog armed
+[    1.623992] TB371FC-LINUX618-DIAG: CDC ACM bound to a600000.usb
+Observed System RAM: 7702966272 bytes
+
+[   21.057332] TB371FC-LINUX618-DIAG: insmod tb371fc-ktz8866.ko sha256=9d9bdcdfdad8683741518b0c6f8075596556ddb078a6a3c103e4cd57d891e9a5
+[   54.543248] TB371FC-LINUX618-DIAG: insmod panel-novatek-nt36523.ko sha256=049449b51bac8f68bdf5e26b7ae05e2cb26fdd22ba1a5c42d461d92727482653
+[   54.550376] msm_dpu ae01000.display-controller: bound ae94000.dsi (ops dsi_ops)
+[   54.550402] msm_dpu ae01000.display-controller: bound ae96000.dsi (ops dsi_ops)
+[   54.939467] fb0: sys_imageblit: framebuffer is not in virtual address space.
+[   54.954469] msm_dpu ae01000.display-controller: [drm] fb0: msmdrmfb frame buffer device
+[   59.437806] TB371FC USB gadget report: MSM framebuffer unavailable
+
+Platform ae00000.display-subsystem driver=msm-mdss
+Platform ae01000.display-controller driver=msm_dpu
+Platform ae94000.dsi driver=msm_dsi
+Platform ae94400.phy driver=msm_dsi_phy
+Platform ae96000.dsi driver=msm_dsi
+Platform ae96400.phy driver=msm_dsi_phy
+MIPI DSI ae94000.dsi.0 driver=panel-novatek-nt36523
+MIPI DSI ae96000.dsi.0 driver=unbound
+DRM card0-DSI-1
+  status:
+connected
+  enabled:
+enabled
+  modes:
+2944x1840
+Framebuffer fb0
+  name:
+msmdrmfb
+  virtual_size:
+2944,1840
+  bits_per_pixel:
+32
+  stride:
+11776
+Backlight 5-0011 driver=tb371fc-ktz8866
+  brightness:
+128
+  actual_brightness:
+128
+  max_brightness:
+2047
+  bl_power:
+0
+	active=1
+	mode: "2944x1840": 120 858540 2944 3346 3370 3490 1840 1866 1868 2050 0x48 0x0
+connector[34]: DSI-1
+	pingpong=90 90 # # # # - - - - - - -
+	mixer=90 90 # # # # - -
+	dsc=90 90 # # - - - -
+164:         89          0          0          0          0          0          0          0 msm_mdss   4 Edge      dsi_isr
+165:         89          0          0          0          0          0          0          0 msm_mdss   5 Edge      dsi_isr
+
+CDC pattern
+TB371FC ERROR display command
+TB371FC REPLY END
+
+CDC brightness-low
+KTZ8866 5-0011 before=128 requested=511 actual=511 bl_power=0
+KTZ8866 secondary 11-0011 register readback:
+04: 07
+05: 3f
+08: 4f
+KTZ8866 primary 5-0011 register readback:
+04: 07
+05: 3f
+08: 4f
+TB371FC OK display
+TB371FC REPLY END
+
+CDC brightness-high
+KTZ8866 5-0011 before=511 requested=1535 actual=1535 bl_power=0
+KTZ8866 secondary 11-0011 register readback:
+04: 07
+05: bf
+08: 4f
+KTZ8866 primary 5-0011 register readback:
+04: 07
+05: bf
+08: 4f
+TB371FC OK display
+TB371FC REPLY END
+
+CDC brightness-restore
+KTZ8866 5-0011 before=1535 requested=128 actual=128 bl_power=0
+KTZ8866 secondary 11-0011 register readback:
+04: 00
+05: 10
+08: 4f
+KTZ8866 primary 5-0011 register readback:
+04: 00
+05: 10
+08: 4f
+TB371FC OK display
+TB371FC REPLY END
+
+
+TB371FC Tianma display test: display-r3
+
+{'product': 'spinel', 'serialno': '<DEVICE-SERIAL>', 'current-slot': 'a', 'is-userspace': 'no', 'unlocked': 'yes', 'recovery_a_size': 104857600}
+Sending 'recovery_a' (73436 KB)                    OKAY [  1.805s]
+Writing 'recovery_a'                               OKAY [  0.186s]
+Baseline PASS, 8 cores, 6 LUNs, watchdog and boot_a head 8a63217d92ba20cc94649e8ab1ef4d13e2f44185a7f8fdbc977e4e3aad53f7db
+Loading tb371fc-ktz8866.ko 334776 bytes, 6.18.64-tb371fc-diag-m2-dirty, SHA-256 9d9bdcdfdad8683741518b0c6f8075596556ddb078a6a3c103e4cd57d891e9a5
+Loading panel-novatek-nt36523.ko 806056 bytes, 6.18.64-tb371fc-diag-m2-dirty, SHA-256 049449b51bac8f68bdf5e26b7ae05e2cb26fdd22ba1a5c42d461d92727482653
+{'product': 'spinel', 'serialno': '<DEVICE-SERIAL>', 'current-slot': 'a', 'is-userspace': 'no', 'unlocked': 'yes', 'recovery_a_size': 104857600}
+Verified Linux 6.18 CDC command return to Fastboot
+online CPUs: 0-7
+[    0.494816] sd 0:0:0:0: [sda] Attached SCSI disk
+[    0.496171] sd 0:0:0:3: [sdd] Attached SCSI disk
+[    0.498386] sd 0:0:0:1: [sdb] Attached SCSI disk
+[    0.500933] sd 0:0:0:2: [sdc] Attached SCSI disk
+[    0.513546] sd 0:0:0:5: [sdf] Attached SCSI disk
+[    0.518288] sd 0:0:0:4: [sde] Attached SCSI disk
+[    1.540272] TB371FC-LINUX618-DIAG: hardware watchdog armed
+[    1.602939] TB371FC-LINUX618-DIAG: CDC ACM bound to a600000.usb
+Observed System RAM: 7702966272 bytes
+
+[   21.090633] TB371FC-LINUX618-DIAG: insmod tb371fc-ktz8866.ko sha256=9d9bdcdfdad8683741518b0c6f8075596556ddb078a6a3c103e4cd57d891e9a5
+[   54.600467] TB371FC-LINUX618-DIAG: insmod panel-novatek-nt36523.ko sha256=049449b51bac8f68bdf5e26b7ae05e2cb26fdd22ba1a5c42d461d92727482653
+[   54.606728] msm_dpu ae01000.display-controller: bound ae94000.dsi (ops dsi_ops)
+[   54.606753] msm_dpu ae01000.display-controller: bound ae96000.dsi (ops dsi_ops)
+[   54.997274] fb0: sys_imageblit: framebuffer is not in virtual address space.
+[   55.012382] msm_dpu ae01000.display-controller: [drm] fb0: msmdrmfb frame buffer device
+[   55.492377] fb0: Framebuffer is not in virtual address space.
+
+Platform ae00000.display-subsystem driver=msm-mdss
+Platform ae01000.display-controller driver=msm_dpu
+Platform ae94000.dsi driver=msm_dsi
+Platform ae94400.phy driver=msm_dsi_phy
+Platform ae96000.dsi driver=msm_dsi
+Platform ae96400.phy driver=msm_dsi_phy
+MIPI DSI ae94000.dsi.0 driver=panel-novatek-nt36523
+MIPI DSI ae96000.dsi.0 driver=unbound
+DRM card0-DSI-1
+  status:
+connected
+  enabled:
+enabled
+  modes:
+2944x1840
+Framebuffer fb0
+  name:
+msmdrmfb
+  virtual_size:
+2944,1840
+  bits_per_pixel:
+32
+  stride:
+11776
+Backlight 5-0011 driver=tb371fc-ktz8866
+  brightness:
+128
+  actual_brightness:
+128
+  max_brightness:
+2047
+  bl_power:
+0
+	active=1
+	mode: "2944x1840": 120 858540 2944 3346 3370 3490 1840 1866 1868 2050 0x48 0x0
+connector[34]: DSI-1
+	pingpong=90 90 # # # # - - - - - - -
+	mixer=90 90 # # # # - -
+	dsc=90 90 # # - - - -
+165:         89          0          0          0          0          0          0          0 msm_mdss   4 Edge      dsi_isr
+166:         89          0          0          0          0          0          0          0 msm_mdss   5 Edge      dsi_isr
+
+CDC pattern
+MSM fb0 pattern sha256=66e37912d7fb0fdbb90acf5d372376920919b43375b8ed5409e0cc35ec9ccec3 readback sha256=d68ff75bffbb97ab898c3bcecba348ba6d727ff8898c4afbb50e094a0c14fac3
+TB371FC ERROR display command
+TB371FC REPLY END
+
+CDC brightness-low
+KTZ8866 5-0011 before=128 requested=511 actual=511 bl_power=0
+KTZ8866 secondary 11-0011 register readback:
+04: 07
+05: 3f
+08: 4f
+KTZ8866 primary 5-0011 register readback:
+04: 07
+05: 3f
+08: 4f
+TB371FC OK display
+TB371FC REPLY END
+
+CDC brightness-high
+KTZ8866 5-0011 before=511 requested=1535 actual=1535 bl_power=0
+KTZ8866 secondary 11-0011 register readback:
+04: 07
+05: bf
+08: 4f
+KTZ8866 primary 5-0011 register readback:
+04: 07
+05: bf
+08: 4f
+TB371FC OK display
+TB371FC REPLY END
+
+CDC brightness-restore
+KTZ8866 5-0011 before=1535 requested=128 actual=128 bl_power=0
+KTZ8866 secondary 11-0011 register readback:
+04: 00
+05: 10
+08: 4f
+KTZ8866 primary 5-0011 register readback:
+04: 00
+05: 10
+08: 4f
+TB371FC OK display
+TB371FC REPLY END
+
+
+TB371FC Tianma display test: display-r3-repeat
+
+{'product': 'spinel', 'serialno': '<DEVICE-SERIAL>', 'current-slot': 'a', 'is-userspace': 'no', 'unlocked': 'yes', 'recovery_a_size': 104857600}
+Baseline PASS, 8 cores, 6 LUNs, watchdog and boot_a head 8a63217d92ba20cc94649e8ab1ef4d13e2f44185a7f8fdbc977e4e3aad53f7db
+Loading tb371fc-ktz8866.ko 334776 bytes, 6.18.64-tb371fc-diag-m2-dirty, SHA-256 9d9bdcdfdad8683741518b0c6f8075596556ddb078a6a3c103e4cd57d891e9a5
+Loading panel-novatek-nt36523.ko 806056 bytes, 6.18.64-tb371fc-diag-m2-dirty, SHA-256 049449b51bac8f68bdf5e26b7ae05e2cb26fdd22ba1a5c42d461d92727482653
+{'product': 'spinel', 'serialno': '<DEVICE-SERIAL>', 'current-slot': 'a', 'is-userspace': 'no', 'unlocked': 'yes', 'recovery_a_size': 104857600}
+Verified Linux 6.18 CDC command return to Fastboot
+online CPUs: 0-7
+[    0.523742] sd 0:0:0:2: [sdc] Attached SCSI disk
+[    0.524048] sd 0:0:0:5: [sdf] Attached SCSI disk
+[    0.526837] sd 0:0:0:1: [sdb] Attached SCSI disk
+[    0.529291] sd 0:0:0:0: [sda] Attached SCSI disk
+[    0.532060] sd 0:0:0:4: [sde] Attached SCSI disk
+[    0.534121] sd 0:0:0:3: [sdd] Attached SCSI disk
+[    1.553375] TB371FC-LINUX618-DIAG: hardware watchdog armed
+[    1.616103] TB371FC-LINUX618-DIAG: CDC ACM bound to a600000.usb
+Observed System RAM: 7702966272 bytes
+
+[   21.111987] TB371FC-LINUX618-DIAG: insmod tb371fc-ktz8866.ko sha256=9d9bdcdfdad8683741518b0c6f8075596556ddb078a6a3c103e4cd57d891e9a5
+[   54.659970] TB371FC-LINUX618-DIAG: insmod panel-novatek-nt36523.ko sha256=049449b51bac8f68bdf5e26b7ae05e2cb26fdd22ba1a5c42d461d92727482653
+[   54.666961] msm_dpu ae01000.display-controller: bound ae94000.dsi (ops dsi_ops)
+[   54.666987] msm_dpu ae01000.display-controller: bound ae96000.dsi (ops dsi_ops)
+[   55.053362] fb0: sys_imageblit: framebuffer is not in virtual address space.
+[   55.067238] msm_dpu ae01000.display-controller: [drm] fb0: msmdrmfb frame buffer device
+[   55.553396] fb0: Framebuffer is not in virtual address space.
+
+Platform ae00000.display-subsystem driver=msm-mdss
+Platform ae01000.display-controller driver=msm_dpu
+Platform ae94000.dsi driver=msm_dsi
+Platform ae94400.phy driver=msm_dsi_phy
+Platform ae96000.dsi driver=msm_dsi
+Platform ae96400.phy driver=msm_dsi_phy
+MIPI DSI ae94000.dsi.0 driver=panel-novatek-nt36523
+MIPI DSI ae96000.dsi.0 driver=unbound
+DRM card0-DSI-1
+  status:
+connected
+  enabled:
+enabled
+  modes:
+2944x1840
+Framebuffer fb0
+  name:
+msmdrmfb
+  virtual_size:
+2944,1840
+  bits_per_pixel:
+32
+  stride:
+11776
+Backlight 5-0011 driver=tb371fc-ktz8866
+  brightness:
+128
+  actual_brightness:
+128
+  max_brightness:
+2047
+  bl_power:
+0
+	active=1
+	mode: "2944x1840": 120 858540 2944 3346 3370 3490 1840 1866 1868 2050 0x48 0x0
+connector[34]: DSI-1
+	pingpong=90 90 # # # # - - - - - - -
+	mixer=90 90 # # # # - -
+	dsc=90 90 # # - - - -
+165:         89          0          0          0          0          0          0          0 msm_mdss   4 Edge      dsi_isr
+166:         89          0          0          0          0          0          0          0 msm_mdss   5 Edge      dsi_isr
+
+CDC pattern
+MSM fb0 pattern sha256=66e37912d7fb0fdbb90acf5d372376920919b43375b8ed5409e0cc35ec9ccec3 readback sha256=a84d0af948021f889592ecf83483477da08f03a4a4f07263e8722c414274ecf8
+TB371FC ERROR display command
+TB371FC REPLY END
+
+CDC pattern-retry
+MSM fb0 pattern sha256=66e37912d7fb0fdbb90acf5d372376920919b43375b8ed5409e0cc35ec9ccec3 readback sha256=a1fe80e0fb1524e5c1adfc3359b0c56774a1752cf60d7f6ec435e66bb3ebaf49
+TB371FC ERROR display command
+TB371FC REPLY END
+
+CDC brightness-low
+KTZ8866 5-0011 before=128 requested=511 actual=511 bl_power=0
+KTZ8866 secondary 11-0011 register readback:
+04: 07
+05: 3f
+08: 4f
+KTZ8866 primary 5-0011 register readback:
+04: 07
+05: 3f
+08: 4f
+TB371FC OK display
+TB371FC REPLY END
+
+CDC brightness-high
+KTZ8866 5-0011 before=511 requested=1535 actual=1535 bl_power=0
+KTZ8866 secondary 11-0011 register readback:
+04: 07
+05: bf
+08: 4f
+KTZ8866 primary 5-0011 register readback:
+04: 07
+05: bf
+08: 4f
+TB371FC OK display
+TB371FC REPLY END
+
+CDC brightness-restore
+KTZ8866 5-0011 before=1535 requested=128 actual=128 bl_power=0
+KTZ8866 secondary 11-0011 register readback:
+04: 00
+05: 10
+08: 4f
+KTZ8866 primary 5-0011 register readback:
+04: 00
+05: 10
+08: 4f
+TB371FC OK display
+TB371FC REPLY END
+
+
+TB371FC Tianma display test: display-r4
+
+{'product': 'spinel', 'serialno': '<DEVICE-SERIAL>', 'current-slot': 'a', 'is-userspace': 'no', 'unlocked': 'yes', 'recovery_a_size': 104857600}
+Sending 'recovery_a' (73436 KB)                    OKAY [  1.920s]
+Writing 'recovery_a'                               OKAY [  0.184s]
+Baseline PASS, 8 cores, 6 LUNs, watchdog and boot_a head 8a63217d92ba20cc94649e8ab1ef4d13e2f44185a7f8fdbc977e4e3aad53f7db
+Loading tb371fc-ktz8866.ko 334776 bytes, 6.18.64-tb371fc-diag-m2-dirty, SHA-256 9d9bdcdfdad8683741518b0c6f8075596556ddb078a6a3c103e4cd57d891e9a5
+Loading panel-novatek-nt36523.ko 806056 bytes, 6.18.64-tb371fc-diag-m2-dirty, SHA-256 049449b51bac8f68bdf5e26b7ae05e2cb26fdd22ba1a5c42d461d92727482653
+{'product': 'spinel', 'serialno': '<DEVICE-SERIAL>', 'current-slot': 'a', 'is-userspace': 'no', 'unlocked': 'yes', 'recovery_a_size': 104857600}
+Verified Linux 6.18 CDC command return to Fastboot
+online CPUs: 0-7
+[    0.511677] sd 0:0:0:5: [sdf] Attached SCSI disk
+[    0.515566] sd 0:0:0:2: [sdc] Attached SCSI disk
+[    0.515970] sd 0:0:0:1: [sdb] Attached SCSI disk
+[    0.516381] sd 0:0:0:3: [sdd] Attached SCSI disk
+[    0.519309] sd 0:0:0:0: [sda] Attached SCSI disk
+[    0.520623] sd 0:0:0:4: [sde] Attached SCSI disk
+[    1.563200] TB371FC-LINUX618-DIAG: hardware watchdog armed
+[    1.628224] TB371FC-LINUX618-DIAG: CDC ACM bound to a600000.usb
+Observed System RAM: 7702966272 bytes
+
+[   21.105402] TB371FC-LINUX618-DIAG: insmod tb371fc-ktz8866.ko sha256=9d9bdcdfdad8683741518b0c6f8075596556ddb078a6a3c103e4cd57d891e9a5
+[   54.648650] TB371FC-LINUX618-DIAG: insmod panel-novatek-nt36523.ko sha256=049449b51bac8f68bdf5e26b7ae05e2cb26fdd22ba1a5c42d461d92727482653
+[   54.654034] msm_dpu ae01000.display-controller: bound ae94000.dsi (ops dsi_ops)
+[   54.654049] msm_dpu ae01000.display-controller: bound ae96000.dsi (ops dsi_ops)
+[   55.039186] fb0: sys_imageblit: framebuffer is not in virtual address space.
+[   55.053297] msm_dpu ae01000.display-controller: [drm] fb0: msmdrmfb frame buffer device
+[   55.541185] fb0: Framebuffer is not in virtual address space.
+
+Platform ae00000.display-subsystem driver=msm-mdss
+Platform ae01000.display-controller driver=msm_dpu
+Platform ae94000.dsi driver=msm_dsi
+Platform ae94400.phy driver=msm_dsi_phy
+Platform ae96000.dsi driver=msm_dsi
+Platform ae96400.phy driver=msm_dsi_phy
+MIPI DSI ae94000.dsi.0 driver=panel-novatek-nt36523
+MIPI DSI ae96000.dsi.0 driver=unbound
+DRM card0-DSI-1
+  status:
+connected
+  enabled:
+enabled
+  modes:
+2944x1840
+Framebuffer fb0
+  name:
+msmdrmfb
+  virtual_size:
+2944,1840
+  bits_per_pixel:
+32
+  stride:
+11776
+Backlight 5-0011 driver=tb371fc-ktz8866
+  brightness:
+128
+  actual_brightness:
+128
+  max_brightness:
+2047
+  bl_power:
+0
+	active=1
+	mode: "2944x1840": 120 858540 2944 3346 3370 3490 1840 1866 1868 2050 0x48 0x0
+connector[34]: DSI-1
+	pingpong=90 90 # # # # - - - - - - -
+	mixer=90 90 # # # # - -
+	dsc=90 90 # # - - - -
+164:         89          0          0          0          0          0          0          0 msm_mdss   4 Edge      dsi_isr
+165:         89          0          0          0          0          0          0          0 msm_mdss   5 Edge      dsi_isr
+
+CDC pattern
+MSM fb0 pattern sha256=66e37912d7fb0fdbb90acf5d372376920919b43375b8ed5409e0cc35ec9ccec3 readback sha256=d1d4fe772c2db60dad618b1bf1c1627dc2420ef7ec5ededb50920404b719fd84
+TB371FC ERROR display command
+TB371FC REPLY END
+
+CDC pattern-retry
+MSM fb0 pattern sha256=66e37912d7fb0fdbb90acf5d372376920919b43375b8ed5409e0cc35ec9ccec3 readback sha256=573d864cc62d755da2c1de127fb375fcbb47fa61b3fd0e8d0daf08e4aca91872
+TB371FC ERROR display command
+TB371FC REPLY END
+
+CDC brightness-low
+KTZ8866 5-0011 before=128 requested=511 actual=511 bl_power=0
+KTZ8866 secondary 11-0011 register readback:
+04: 07
+05: 3f
+08: 4f
+KTZ8866 primary 5-0011 register readback:
+04: 07
+05: 3f
+08: 4f
+TB371FC OK display
+TB371FC REPLY END
+
+CDC brightness-high
+KTZ8866 5-0011 before=511 requested=1535 actual=1535 bl_power=0
+KTZ8866 secondary 11-0011 register readback:
+04: 07
+05: bf
+08: 4f
+KTZ8866 primary 5-0011 register readback:
+04: 07
+05: bf
+08: 4f
+TB371FC OK display
+TB371FC REPLY END
+
+CDC brightness-restore
+KTZ8866 5-0011 before=1535 requested=128 actual=128 bl_power=0
+KTZ8866 secondary 11-0011 register readback:
+04: 00
+05: 10
+08: 4f
+KTZ8866 primary 5-0011 register readback:
+04: 00
+05: 10
+08: 4f
+TB371FC OK display
+TB371FC REPLY END
+
+
+TB371FC Tianma display test: display-r5
+
+{'product': 'spinel', 'serialno': '<DEVICE-SERIAL>', 'current-slot': 'a', 'is-userspace': 'no', 'unlocked': 'yes', 'recovery_a_size': 104857600}
+Sending 'recovery_a' (73436 KB)                    OKAY [  1.901s]
+Writing 'recovery_a'                               OKAY [  0.146s]
+Baseline PASS, 8 cores, 6 LUNs, watchdog and boot_a head 8a63217d92ba20cc94649e8ab1ef4d13e2f44185a7f8fdbc977e4e3aad53f7db
+Loading tb371fc-ktz8866.ko 334776 bytes, 6.18.64-tb371fc-diag-m2-dirty, SHA-256 9d9bdcdfdad8683741518b0c6f8075596556ddb078a6a3c103e4cd57d891e9a5
+Loading panel-novatek-nt36523.ko 806056 bytes, 6.18.64-tb371fc-diag-m2-dirty, SHA-256 049449b51bac8f68bdf5e26b7ae05e2cb26fdd22ba1a5c42d461d92727482653
+{'product': 'spinel', 'serialno': '<DEVICE-SERIAL>', 'current-slot': 'a', 'is-userspace': 'no', 'unlocked': 'yes', 'recovery_a_size': 104857600}
+Verified Linux 6.18 CDC command return to Fastboot
+online CPUs: 0-7
+[    0.515370] sd 0:0:0:0: [sda] Attached SCSI disk
+[    0.528197] sd 0:0:0:1: [sdb] Attached SCSI disk
+[    0.528379] sd 0:0:0:3: [sdd] Attached SCSI disk
+[    0.531162] sd 0:0:0:2: [sdc] Attached SCSI disk
+[    0.532369] sd 0:0:0:5: [sdf] Attached SCSI disk
+[    0.532851] sd 0:0:0:4: [sde] Attached SCSI disk
+[    1.573593] TB371FC-LINUX618-DIAG: hardware watchdog armed
+[    1.635707] TB371FC-LINUX618-DIAG: CDC ACM bound to a600000.usb
+Observed System RAM: 7702966272 bytes
+
+[   10.682814] TB371FC-LINUX618-DIAG: insmod tb371fc-ktz8866.ko sha256=9d9bdcdfdad8683741518b0c6f8075596556ddb078a6a3c103e4cd57d891e9a5
+[   19.348997] TB371FC-LINUX618-DIAG: insmod panel-novatek-nt36523.ko sha256=049449b51bac8f68bdf5e26b7ae05e2cb26fdd22ba1a5c42d461d92727482653
+[   19.355041] msm_dpu ae01000.display-controller: bound ae94000.dsi (ops dsi_ops)
+[   19.355059] msm_dpu ae01000.display-controller: bound ae96000.dsi (ops dsi_ops)
+[   19.716839] fb0: sys_imageblit: framebuffer is not in virtual address space.
+[   19.732478] msm_dpu ae01000.display-controller: [drm] fb0: msmdrmfb frame buffer device
+[   20.180251] fb0: Framebuffer is not in virtual address space.
+[   20.199499] fb0: Framebuffer is not in virtual address space.
+
+Platform ae00000.display-subsystem driver=msm-mdss
+Platform ae01000.display-controller driver=msm_dpu
+Platform ae94000.dsi driver=msm_dsi
+Platform ae94400.phy driver=msm_dsi_phy
+Platform ae96000.dsi driver=msm_dsi
+Platform ae96400.phy driver=msm_dsi_phy
+MIPI DSI ae94000.dsi.0 driver=panel-novatek-nt36523
+MIPI DSI ae96000.dsi.0 driver=unbound
+DRM card0-DSI-1
+  status:
+connected
+  enabled:
+enabled
+  modes:
+2944x1840
+Framebuffer fb0
+  name:
+msmdrmfb
+  virtual_size:
+2944,1840
+  bits_per_pixel:
+32
+  stride:
+11776
+Backlight 5-0011 driver=tb371fc-ktz8866
+  brightness:
+128
+  actual_brightness:
+128
+  max_brightness:
+2047
+  bl_power:
+0
+	active=1
+	mode: "2944x1840": 120 858540 2944 3346 3370 3490 1840 1866 1868 2050 0x48 0x0
+connector[34]: DSI-1
+	pingpong=90 90 # # # # - - - - - - -
+	mixer=90 90 # # # # - -
+	dsc=90 90 # # - - - -
+164:         89          0          0          0          0          0          0          0 msm_mdss   4 Edge      dsi_isr
+165:         89          0          0          0          0          0          0          0 msm_mdss   5 Edge      dsi_isr
+
+CDC pattern
+1840+0 records in
+1840+0 records out
+MSM fb0 pattern sha256=66e37912d7fb0fdbb90acf5d372376920919b43375b8ed5409e0cc35ec9ccec3 readback sha256=66e37912d7fb0fdbb90acf5d372376920919b43375b8ed5409e0cc35ec9ccec3
+Wrote and read back 2944x1840 XRGB8888 color bars on MSM fb0
+TB371FC OK display
+TB371FC REPLY END
+
+CDC brightness-low
+KTZ8866 5-0011 before=128 requested=511 actual=511 bl_power=0
+KTZ8866 secondary 11-0011 register readback:
+04: 07
+05: 3f
+08: 4f
+KTZ8866 primary 5-0011 register readback:
+04: 07
+05: 3f
+08: 4f
+TB371FC OK display
+TB371FC REPLY END
+
+CDC brightness-high
+KTZ8866 5-0011 before=511 requested=1535 actual=1535 bl_power=0
+KTZ8866 secondary 11-0011 register readback:
+04: 07
+05: bf
+08: 4f
+KTZ8866 primary 5-0011 register readback:
+04: 07
+05: bf
+08: 4f
+TB371FC OK display
+TB371FC REPLY END
+
+CDC brightness-restore
+KTZ8866 5-0011 before=1535 requested=128 actual=128 bl_power=0
+KTZ8866 secondary 11-0011 register readback:
+04: 00
+05: 10
+08: 4f
+KTZ8866 primary 5-0011 register readback:
+04: 00
+05: 10
+08: 4f
+TB371FC OK display
+TB371FC REPLY END
+

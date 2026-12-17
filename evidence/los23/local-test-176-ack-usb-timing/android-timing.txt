@@ -1,0 +1,52 @@
+176 reused the installed 175b recovery; no write.
+Same authenticated boot returned to <DEVICE-SERIAL> Fastboot on an ADB request.
+
+ae978eee-18d2-4bab-a430-a96b946a14ab
+211.04 1259.83
+zygote=2744 6152
+system_server=2899
+surfaceflinger=3086
+bootanim=stopped
+boot_completed=1
+/sys/class/drm/card0-DSI-1/status: connected
+/sys/class/drm/card0-DSI-1/modes: 2944x1840
+/sys/class/backlight/panel0-backlight/actual_brightness: 102
+[   64.129076] block nbd0: NBD_DISCONNECT
+[   81.375043] block nbd1: NBD_DISCONNECT
+[   95.109507] block nbd2: NBD_DISCONNECT
+[  138.021150] TB371FC-LINUX618-DIAG: USB RAM phase=data-ready uptime=138.01 available_kib=1838492 tmpfs_free_kib=2278724
+[  185.311659] TB371FC: releasing delayed DSI probe
+--------- beginning of events
+[use event payload milliseconds] 827   827 I boot_progress_start: 165729
+[use event payload milliseconds] 1204  1204 I boot_progress_start: 167471
+[use event payload milliseconds] 1497  1497 I boot_progress_system_run: 170074
+[use event payload milliseconds] 1753  1753 I boot_progress_start: 172473
+[use event payload milliseconds] 1965  1965 I boot_progress_system_run: 174502
+[use event payload milliseconds] 2244  2244 I boot_progress_start: 177497
+[use event payload milliseconds] 2422  2422 I boot_progress_system_run: 179340
+[use event payload milliseconds] 2744  2744 I boot_progress_start: 182517
+[use event payload milliseconds] 2899  2899 I boot_progress_system_run: 184613
+[use event payload milliseconds] 2899  2899 I boot_progress_pms_start: 187977
+[use event payload milliseconds] 2899  2899 I boot_progress_pms_ready: 191255
+   197.493  2899  2899 I boot_progress_ams_ready: 197493
+   200.396  2899  2936 I boot_progress_enable_screen: 200396
+   207.504  2899  2936 I wm_boot_animation_done: 207504
+   195.576  2899  2899 D SystemServerTiming: StartPersistentDataBlock
+   195.577  2899  2899 V SystemServerTiming: StartPersistentDataBlock took to complete: 1ms
+      topResumedActivity=ActivityRecord{250395373 u0 org.lineageos.setupwizard/.WelcomeActivity t6}
+
+dmesg before display release:
+14,2716,166546073,-;init: Service 'surfaceflinger' (pid 976) received signal 6
+14,2722,166573527,-;init: Service 'zygote' (pid 827) received signal 9
+14,3207,171357137,-;init: Service 'surfaceflinger' (pid 1647) received signal 6
+14,3212,171375417,-;init: Service 'zygote' (pid 1204) received signal 9
+14,3460,176332729,-;init: Service 'surfaceflinger' (pid 2080) received signal 6
+14,3465,176353445,-;init: Service 'zygote' (pid 1753) received signal 9
+14,3717,181409552,-;init: Service 'surfaceflinger' (pid 2546) received signal 6
+14,3722,181426113,-;init: Service 'zygote' (pid 2244) received signal 9
+6,3909,185311659,-;TB371FC: releasing delayed DSI probe
+
+SurfaceFlinger tombstone reason:
+01-01 00:02:51.327  1685  1685 F DEBUG   : Abort message: 'no suitable EGLConfig found, giving up (format: 1, vendor: Android, version: 1.4 Android META-EGL, extensions: EGL_ANDROID_front_buffer_auto_refresh EGL_ANDROID_get_native_client_buffer EGL_ANDROID_presentation_time EGL_EXT_surface_CTA861_3_metadata EGL_EXT_surface_SMPTE2086_metadata EGL_KHR_get_all_proc_addresses EGL_KHR_swap_buffers_with_damage EGL_ANDROID_get_frame_timestamps , Client API: OpenGL_ES)'
+01-01 00:02:56.303  2116  2116 F DEBUG   : Abort message: 'no suitable EGLConfig found, giving up (format: 1, vendor: Android, version: 1.4 Android META-EGL, extensions: EGL_ANDROID_front_buffer_auto_refresh EGL_ANDROID_get_native_client_buffer EGL_ANDROID_presentation_time EGL_EXT_surface_CTA861_3_metadata EGL_EXT_surface_SMPTE2086_metadata EGL_KHR_get_all_proc_addresses EGL_KHR_swap_buffers_with_damage EGL_ANDROID_get_frame_timestamps , Client API: OpenGL_ES)'
+01-01 00:03:01.386  2634  2634 F DEBUG   : Abort message: 'no suitable EGLConfig found, giving up (format: 1, vendor: Android, version: 1.4 Android META-EGL, extensions: EGL_ANDROID_front_buffer_auto_refresh EGL_ANDROID_get_native_client_buffer EGL_ANDROID_presentation_time EGL_EXT_surface_CTA861_3_metadata EGL_EXT_surface_SMPTE2086_metadata EGL_KHR_get_all_proc_addresses EGL_KHR_swap_buffers_with_damage EGL_ANDROID_get_frame_timestamps , Client API: OpenGL_ES)'

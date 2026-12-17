@@ -1,0 +1,27 @@
+TB371FC <DEVICE-SERIAL> / spinel / A / unlocked, 2026-12-03 Asia/Shanghai.
+
+202 image: D:/capture/test-202-ufs-erofs-correct-cnss/test-202.img
+80211968 bytes, sha256 aa309bb342d7ab90aa72ecb0c9a1f23c60dae2de16ba62f825848506596500fa.
+User manually entered Fastboot before this run. Only boot_a flashed.
+R108 detected CPU 0 online. kexec_loaded=1, then the readiness marker.
+One host diagnostic trigger at monotonic 30.015 s since runner start.
+Second-stage ACK output:
+  [    4.014333] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+  [    4.219016] TB371FC_NATIVE_UFS installed system_a EROFS prefix verified
+  [    4.224903] TB371FC_NATIVE_UFS mounted system_a fs=erofs read_only=1 root_entries=39
+  [    4.257656] TB371FC_NATIVE_UFS installed vendor_a EROFS prefix verified
+  [    4.263131] TB371FC_NATIVE_UFS mounted vendor_a fs=erofs read_only=1 root_entries=16
+  [    4.267309] TB371FC_NATIVE_UFS PASS all five A-slot filesystems mounted and read from UFS
+Automatically returned to verified bootloader Fastboot at monotonic
+59.109 s since runner start. A slot bootable, retries 6, voltage 3783 mV.
+CDC sha256 0ae3192fab76e24d4b849432a81e090a46bb3128aef563b11ed1841c2f12520a.
+Raw D:/capture/test-202-ufs-erofs-correct-cnss/device-r1/.
+
+203 image: D:/capture/test-203-ack-direct-arm64-offset/test-203.img
+57110528 bytes, sha256 9cc342623615926078b1fc21e7d24172f1fc7cbdde8457d60d40000b0c2f7086.
+Compared with 200, only the arm64 Image text_offset word (0 -> 0x80000)
+and the computed boot image ID changed. The Linux Image instructions,
+DTB, ramdisk and command line were unchanged.
+Direct normal boot on boot_a again returned to same Fastboot in about 15 s.
+CDC 0 bytes. Actual ABL load address and Linux entry remain unobserved.
+Raw D:/capture/test-203-ack-direct-arm64-offset/device-r1/.

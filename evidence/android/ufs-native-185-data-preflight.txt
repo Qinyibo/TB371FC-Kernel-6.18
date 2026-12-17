@@ -1,0 +1,43 @@
+TB371FC 185 native Android data-path preflight, 2026-12-03 Asia/Shanghai
+Build directory: D:/capture/test-185-ack-ufs-data-preflight.
+The unchanged system payload is D:/capture/test-182-ack-ufs-payloads/images/system.img.
+DeepSeek durable job 4d5f7af13e14c2756f020fc13448c48b finished.
+Integrated the same transformation with exclusive atomic output publication.
+On the complete mounted vendor fstab, the result exactly matched DeepSeek's.
+Duplicate /data and existing output-path checks rejected the input with no overwrite.
+
+Mounted the 182 vendor read-only and installed only the rendered fstab using
+an ext4 overlay upper. Root attributes copied to the upper before mounting.
+An initial overlay build exposed a metadata difference at the root directory.
+The rebuilt vendor passed 2791 entries for mode, uid, gid and xattrs and 2605
+unchanged regular files by SHA-256. All symlink targets were checked.
+Native vendor fstab SHA-256 da4686a9bc1b6f11303a46348d7481358d4db6626b4b502053f896fcf0ec7e1e.
+
+/metadata is present in 185 DT and ramdisk first-stage fstab. A call without a
+native vendor fstab still reproduces the 182 DTB and its fstab byte for byte.
+The missing metadata row was rejected with no output.
+GPIO 28-31 (1c 4) and the PDC wakeup-parent were preserved.
+Boot-v2 readback verified both panel/backlight modules against the full 184 ACK build.
+
+A separate whole-device test is still required. No device write this turn.
+Exact independent recovery for logical partitions remains pending. Original
+/misc and /mnt/vendor/persist entries were retained in this lab vendor.
+181 fastbootd trace had 62 present and 61 absent USB samples across 62 seconds.
+The interval between present samples had median 0.822 seconds. The USB monitor
+alone cannot identify the cause. On the next recovery probe use passive PnP
+logging and serialized read-only queries to remove enumeration contention.
+
+Development AVB chain verified offline with the published local development public key.
+185 vendor image is 505880576 B; boot image is 51593216 B.
+4b23d89a7ec67cb3ae5fc82fefdac58c9a81e5cbc44b51e002986c0e9356db18  vendor.img
+f219047f141406d9e7742b558aab0bdc7e7c6901d1aefa0efb4a561442fbabec  native-boot/boot.img
+12c4ec688d63f976d074b2d6d550573672b94403baeb856bc63e8cd523cdb1c2  ufs-storage-check.img
+ef90833a01ebb5ca8d1c03d047a6f957f14e51ff4278bd06cd653dc29cf1960e  original.fstab.qcom
+da4686a9bc1b6f11303a46348d7481358d4db6626b4b502053f896fcf0ec7e1e  native.fstab.qcom
+
+vbmeta: Successfully verified SHA256_RSA4096 vbmeta struct in ufs-storage-check.img
+vbmeta_system: Successfully verified chain partition descriptor matches expected data
+vbmeta: Successfully verified SHA256_RSA4096 vbmeta struct in vbmeta_system.img
+system: Successfully verified sha256 hashtree of system.img for image of 1617625088 bytes
+boot: Successfully verified sha256 hash of boot.img for image of 51593216 bytes
+vendor: Successfully verified sha256 hashtree of vendor.img for image of 501919744 bytes

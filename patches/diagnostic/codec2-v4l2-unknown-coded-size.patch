@@ -1,0 +1,15 @@
+diff --git a/components/V4L2Decoder.cpp b/components/V4L2Decoder.cpp
+--- a/components/V4L2Decoder.cpp
++++ b/components/V4L2Decoder.cpp
+@@ -175,8 +175,9 @@ bool V4L2Decoder::setupInputFormat(const uint32_t inputPixelFormat, const size_t i
+         return false;
+     }
+ 
+-    // Setup the input format.
+-    auto format = mInputQueue->setFormat(inputPixelFormat, ui::Size(), inputBufferSize, 0);
++    // The coded size is unknown until the decoder parses the source.
++    // V4L2 expects zero dimensions here, not ui::Size's signed sentinel.
++    auto format = mInputQueue->setFormat(inputPixelFormat, ui::Size(0, 0), inputBufferSize, 0);
+     if (!format) {
+         ALOGE("Failed to call IOCTL to set input format.");
+         return false;

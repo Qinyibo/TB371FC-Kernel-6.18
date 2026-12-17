@@ -1,0 +1,10 @@
+# The boot UFS controller publishes the /dev/block/by-name links.
+/dev/block/by-name/frp 0660 system system
+/dev/goodix_fp         0660 system system
+/dev/qseecom           0660 system system
+/dev/ion               0660 system system
+/dev/fastrpc-sdsp      0600 system system
+/dev/rfkill            0660 bluetooth bluetooth
+/dev/video*            0660 system camera
+/dev/v4l-subdev*       0660 system camera
+/dev/media*            0660 system camera

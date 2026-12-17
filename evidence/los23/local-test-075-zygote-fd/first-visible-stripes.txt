@@ -1,0 +1,19 @@
+186.04 1140.74
+
+ 2734     1 surfaceflinger              surfaceflinger
+ 2780     1 bootanimation               bootanimation
+ 3865   735 sh                          sh -c cat /proc/uptime; getprop sys.boot_completed; ps -A -o PID,PPID,NAME,ARGS | grep -E "zygote|system_server|bootanimation|surfaceflinger"; timeout 7 dumpsys SurfaceFlinger --list; timeout 7 dumpsys SurfaceFlinger | grep -i -m 25 -E "GLES:|pixelFormat|activeMode|DSI-1|StackSpace|layerStack|Display.*HWC"
+ 3870  3865 grep                        grep -E zygote|system_server|bootanimation|surfaceflinger
+RequestedLayerState{BootAnimation#1 z=1073741824}
+RequestedLayerState{[BBQ] BootAnimation#1#2 parentId=1}
+Display 0 (HWC display 0): no display identification data
+    activeMode={id=0, hwcId=6, resolution=2944x1840, vsyncRate=120.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, supportedHdrTypes=SYSTEM}
+	mDisplayModePtr={id=0, hwcId=6, resolution=2944x1840, vsyncRate=120.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, supportedHdrTypes=SYSTEM}
+LayerStack=0
+LayerStack=0
+Display 0 (active) HWC layers:
+    activeMode={id=0, hwcId=6, resolution=2944x1840, vsyncRate=120.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, supportedHdrTypes=SYSTEM}
+   layerFilter={layerStack=0 toInternalDisplay=true }
+   layerStackSpace=ProjectionSpace{bounds=Rect(0, 0, 1840, 2944), content=Rect(0, 0, 1840, 2944), orientation=ROTATION_0}
+GLES: freedreno, FD650, OpenGL ES 3.2 Mesa 25.2.8
+reject_dupe_layerstacks: true

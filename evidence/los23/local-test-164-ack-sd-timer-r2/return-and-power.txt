@@ -1,0 +1,25 @@
+boot_id=48c6f1fe-52b9-423c-8f3c-b25d49cd156a
+1735.79 s Wi-Fi associated before issuing Android disable
+1735.88 s Android confirmed Wi-Fi disabled
+Re-enable was issued. Association plus IPv4 was not observed within 45 s.
+
+[ 2694.123468] watchdog0 last successful ping reported before USB departure
+[ 2700.880588] TB371FC_NATIVE_IO up=2700.82 loop0=30357,3117482,0,0,0 loop1=4941,225552,0,0,0 loop2=11734,624474,19894,501736,0 mmcblk0=25262,3207016,0,0,0 mmcblk0p1=25252,3206936,0,0,0 brightness=102 actual_brightness=102 bl_power=0
+[ 2702.230175] TB371FC_DIAG FRAME up=2700.33 boot_completed=1 phase=1 zygote=running bootanim=stopped
+[ 2702.276381] [NVT-ts-spi] nvt_panel_disabling 1885: panel_disabling: suspending touch before display disable
+2026-12-03T01:17:36.553+08:00 Android USB disappeared
+2026-12-03T01:17:40.537+08:00 <DEVICE-SERIAL> bootloader Fastboot appeared
+
+164/167b embedded native guard SHA-256 7b45d5aed7da3cd387947e230e03093d5a7c4d73dbcab521f3bdf34b746abb19
+Original WSL source: /var/tmp/tb371fc-los23-local-20261128/local-test-154-guard-build/guard.c
+Original source SHA-256 1e8a305be19c17f4b0015cdfa9ccc18196a640f6c112e26b2ad9622e46c5b9c2
+Rebuilt original with aarch64-linux-gnu-gcc -O2 -static -s -Wall -Wextra -Werror. Binary matches the embedded guard.
+164 shell timer: sleep 3300
+164 native relay: long deadline = seconds() + 2700;
+164 guard disassembly: 400f6c: 912a3017 add x23, x0, #0xa8c
+Raw dmesg SHA-256 7320e9219012d36465a600d92d65a34d27d35e8eea62aff631f61679030955c3
+Raw CDC SHA-256 b6161d2002af05d98f77395b6ca511df14cecc8c7340b389892de29c66464095
+
+2026-12-03T06:02:10+08:00 bootloader Fastboot battery-soc-ok=no battery-voltage=3224
+Normal boot reboot command returned OK. No partition was flashed.
+2026-12-03T06:40:06+08:00 after the owner charged the tablet: battery-soc-ok=yes battery-voltage=3699

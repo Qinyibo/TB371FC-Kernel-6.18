@@ -1,0 +1,11 @@
+{
+  "source": "artifacts/2026-11-27/qemu/input-v34-qtimer",
+  "simulation_only_changes": [
+    "init prints debugfs devices_deferred to /dev/kmsg"
+  ],
+  "sha256": {
+    "board.dtb": "963751b4fad0a821b4fa1fc86370334ff392dd61992cc06c6f60dedd832dd23a",
+    "Image": "bd5f07093a1f0374ff07e7273d6c265d7f626ec07ba46e3a99d918b4e7992cc8",
+    "initramfs.cpio.gz": "f4973429b168888a33528cbf9fba6ac9abe769ef4dc7ec05d978a94fb020d6ed"
+  }
+}

@@ -1,0 +1,61 @@
+--- /var/tmp/tb371fc-sync-full-build/src/drivers/gpu/drm/panel/panel-novatek-nt36523.c.orig_60_144	2026-12-06 15:34:25.430798158 +0800
++++ /var/tmp/tb371fc-sync-full-build/src/drivers/gpu/drm/panel/panel-novatek-nt36523.c	2026-12-07 11:23:13.460738341 +0800
+@@ -1175,21 +1175,23 @@
+ 
+ /* Each DSI host drives half the width of the 120 Hz stock mode. */
+ static const struct drm_display_mode tb371fc_modes[] = {
++	/* 144 Hz primary preferred mode (maximum smoothness for daily UI/apps) */
+ 	{
+-		.clock = 858540,
++		.clock = 1030248,
+ 		.hdisplay = 2944,
+ 		.hsync_start = 3346,
+ 		.hsync_end = 3370,
+ 		.htotal = 3490,
+ 		.vdisplay = 1840,
+-		.vsync_start = 3916,
+-		.vsync_end = 3918,
+-		.vtotal = 4100,
++		.vsync_start = 1866,
++		.vsync_end = 1868,
++		.vtotal = 2050,
+ 		.width_mm = 274,
+ 		.height_mm = 171,
+ 	},
++	/* 120 Hz compatibility tier (exact integer multiple for 30/60fps camera & 120/240Hz stylus) */
+ 	{
+-		.clock = 1030248,
++		.clock = 858540,
+ 		.hdisplay = 2944,
+ 		.hsync_start = 3346,
+ 		.hsync_end = 3370,
+@@ -1201,6 +1203,20 @@
+ 		.width_mm = 274,
+ 		.height_mm = 171,
+ 	},
++	/* 60 Hz idle / ultra-low refresh power-saving tier (same 858.54 MHz pixel clock as 120 Hz) */
++	{
++		.clock = 858540,
++		.hdisplay = 2944,
++		.hsync_start = 3346,
++		.hsync_end = 3370,
++		.htotal = 3490,
++		.vdisplay = 1840,
++		.vsync_start = 3916,
++		.vsync_end = 3918,
++		.vtotal = 4100,
++		.width_mm = 274,
++		.height_mm = 171,
++	},
+ };
+ 
+ static const struct drm_dsc_config tb371fc_dsc = {
+@@ -1227,7 +1243,7 @@
+ }
+ 
+ static const struct panel_desc tb371fc_boe_desc =
+-	TB371FC_DESC(tb371fc_boe_init_sequence, 2);
++	TB371FC_DESC(tb371fc_boe_init_sequence, ARRAY_SIZE(tb371fc_modes));
+ static const struct panel_desc tb371fc_tianma_desc =
+ 	TB371FC_DESC(tb371fc_tianma_init_sequence, ARRAY_SIZE(tb371fc_modes));
+ 

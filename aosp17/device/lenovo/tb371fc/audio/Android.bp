@@ -1,0 +1,7 @@
+prebuilt_etc {
+    name: "tb371fc.audio.usb.manifest",
+    vendor: true,
+    src: "tb371fc-audio-usb-vintf.xml",
+    filename_from_src: true,
+    sub_dir: "vintf/manifest",
+}

@@ -1,0 +1,9 @@
+2026-12-06 CST | TB371FC device-01 | SDK 36
+boot_a SHA-256 ccd60bcbd68749da59552f2a776b2c93dc6d1cdee76599cfbd2088e967147483
+adb shell /data/local/tmp/venus-codec2-v4l2-probe
+device=/dev/video0 driver=qcom-venus card=Qualcomm Venus video decoder
+TRY_DECODER_CMD(STOP)=ok
+SOURCE_CHANGE subscription=ok
+DMABUF input slots=16
+MIN_BUFFERS_FOR_CAPTURE before streaming=18
+Exit 0. This probe does not import DMA-BUFs or stream frames.

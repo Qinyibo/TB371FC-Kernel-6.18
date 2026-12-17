@@ -1,0 +1,78 @@
+TB371FC 229 runtime use of the scratch FBE and PDB paths, 2026-12-04.
+
+test-229.img retains 227 Image, DTB, and cmdline. The only boot image
+payload change is the diagnostic return deadline, 65 to 120 seconds.
+SHA-256 e0ea89c87790c9d6c17d8cb6a0cd5ab6dfcd1bff97c9a33345fd5b327fc88e58.
+Vendor is the verified 228 Lights candidate. Physical UFS stays read-only
+in Android. Raw R1: D:/capture/test-229-scratch-pdb-traverse/.
+
+R1 first boot: at 12.208452 s EROFS on dm-2 reports LZ4 decompression
+error -9, then read error -117 for nid 53568667. Apexd-bootstrap cannot
+read the runtime APEX AVB footer and requests reboot. A later boot from the
+same recovery and vendor passed earlyBootEnded and init_user0 on scratch FBE
+and reached authenticated ADB. The scratch PDB permissions test did not
+change permissions on this run: the guard expected precisely an initial
+backing path, but Android had unlinked the old rootfs name. The live loop
+reported /tb371fc-test-data.img (deleted). Framework PDB timeouts persisted.
+
+At the 120-second diagnostic deadline the reboot waiter reproduced the
+DRM stack from 227. The host validated boot ID, the exact stack and 97
+read-only UFS block nodes and signaled the known dispatcher task. It then
+observed same-device Fastboot and restored original TWRP and vendor.
+Recovery/vendor/misc readback matches prior values.
+
+Read-only integrity after R1: original TWRP read all 1735544832 bytes of
+the system_a image prefix through both its mapper and the confirmed
+33554432-byte offset of physical super. Both SHA-256 values match the
+verified host system.img:
+688c8152d360d0895142d538e83107a4445abfefacc57ef1df8eff0ecddfa4c9
+Dynamic partition metadata digest also matches. WSL fsck.erofs --extract
+validated all files in the same host EROFS image (exit 0, no extraction
+destination). This verifies the stored image at readback time. The
+intermittent runtime read/decompression failure remains unlocalized.
+
+R2 used the same 229 image and 228 vendor. On ACK 6.18.65 Android
+finished init_user0 at 24.606 s with status 0; DIAG_READY showed tf=off.
+The authenticated host probe matched boot ID
+db3abb4b-23d8-473f-8eb9-27228c6e8df7, verified that /data was on the
+encrypted RAM test volume, and applied 0710 root:system to the two
+private directory ancestors of the RAM-backed loop53 PDB fixture at
+kernel uptime 32.51 s. No physical FRP partition was accessed by the
+probe, and no physical security state was changed. Framework evidence
+shows the PDB service initialized its scratch fixture and system_server
+reached boot phase 1000. At the first authenticated positive boot sample
+(uptime 50.61 s), sys.boot_completed=1, SurfaceFlinger PID 837 and
+system_server PID 1282. Both PIDs were unchanged in the last successful
+ADB sample at uptime 110.63 s. The CDC beacon also showed bootanim stopped.
+This proves a completed framework boot from UFS system/vendor via
+recovery_a with scratch FBE. It does not verify physical screen contents
+at completion, normal boot_a, persistent FBE, or long-term stability.
+
+The last CDC line was at kernel 111.034918 s, after two DSI trigger lines.
+ADB stopped enumerating at the next host sample, at 12:49:15 CST.
+No panic, watchdog bark, planned diagnostic return, or same-device
+Fastboot appeared in the captured end of the run. The runner timed out
+at host elapsed 178.172 s, before restoration could run. The trigger of
+the loss and the device's present mode are unknown. The 229 recovery and
+228 vendor were the last validated writes. Restore is pending until a
+verified same-device recovery path is available.
+Raw R2: D:/capture/test-229-scratch-pdb-traverse-r2/.
+
+2026-12-04 17:36 CST follow-up: the user observed the boot animation
+again after charging. The host authenticated to the same device in a
+new boot, b2f9d339-d373-4a0c-a895-c0a39841980e. The ACK image and test
+vendor were still in use. ADB reboot bootloader returned <DEVICE-SERIAL>,
+spinel, A slot, bootloader Fastboot, battery-soc-ok yes and 4057 mV.
+The restoration preflight repeated the identity and voltage checks
+(4056 mV). Fastboot restored original TWRP to recovery_a, and TWRP
+restored all 899739648 bytes of the pre-test vendor_a. The readbacks were:
+vendor_a b08b1c213f00078be587f28bfeed298f2db80f1e36f463d266d28f38d25cd016
+recovery_a 2fb51812b4625573a6ee654b093731a56720fde5a68fa9552acda6a8bd464fd7
+boot_a 123f86d1650656ad2581687d59d5bc587b3948d6852ed8e667415dc501833626
+misc 8da2a417164d16dc15e3d41de1e769b8cf652c65254f784055d3c82a25c56a06
+TWRP boot ID 9e28af1b-fc96-4ff3-b3ce-b96f8e608e5f showed Charging,
+capacity 65%, and battery voltage 4031 mV. Kept the device in TWRP.
+This confirms the recovery path and charging operation in TWRP at
+readback time. The earlier loss of USB remains unattributed.
+Raw files: return-after-power.jsonl, vendor-restore.log,
+restore-readback.txt, and recovered-twrp-status.txt in the R2 directory.

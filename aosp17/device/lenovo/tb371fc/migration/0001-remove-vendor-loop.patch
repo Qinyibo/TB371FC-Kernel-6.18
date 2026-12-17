@@ -1,0 +1,29 @@
+--- a/init
++++ b/init
+@@ -155,19 +155,6 @@
+     remaining=$((remaining - 1))
+ done
+ /bin/tb371fc-android-guard prepare-persistent > /dev/kmsg 2>&1 || abort_transfer 'physical data guard refused the layout'
+-overlay_loop=/sys/class/block/loop5
+-[ ! -e "$overlay_loop/loop/backing_file" ] || abort_transfer 'vendor overlay loop already in use'
+-IFS=: read -r overlay_major overlay_minor < "$overlay_loop/dev" || abort_transfer 'vendor overlay loop missing'
+-[ "$overlay_major" = 7 ] || abort_transfer 'vendor overlay loop identity mismatch'
+-"$bb" mknod -m 0600 /dev/tb371fc-vendor-loop b "$overlay_major" "$overlay_minor" || abort_transfer 'vendor overlay mknod failed'
+-"$bb" losetup -r /dev/tb371fc-vendor-loop /bin/vendor-overlay.erofs || abort_transfer 'vendor overlay loop setup failed'
+-read -r overlay_ro < "$overlay_loop/ro" || abort_transfer 'vendor overlay cannot confirm read-only state'
+-[ "$overlay_ro" = 1 ] || abort_transfer 'vendor overlay loop is writable'
+-"$bb" mkdir -p /postinstall || abort_transfer 'vendor overlay mountpoint failed'
+-"$bb" mount -t erofs -o ro,nosuid,nodev,noexec /dev/tb371fc-vendor-loop /postinstall || abort_transfer 'vendor overlay staging mount failed'
+-"$bb" timeout -s KILL 4 "$bb" insmod /bin/overlay.ko || abort_transfer 'overlayfs module load failed'
+-log 'TB371FC_NATIVE_VENDOR_RAM_LAYER_MOUNTED'
+-
+ scratch_misc=/tb371fc-test-misc.img
+ misc_loop=/sys/class/block/loop3
+ [ -r "$misc_loop/dev" ] || stop 'scratch misc loop unavailable'
+--- a/fstab.tb371fc
++++ b/fstab.tb371fc
+@@ -2,4 +2,3 @@
+ /dev/block/by-name/metadata /metadata ext4 noatime,nosuid,nodev wait,first_stage_mount
+ vendor /vendor erofs ro wait,slotselect,logical,first_stage_mount,avb
+ system /system erofs ro wait,slotselect,logical,first_stage_mount,avb=vbmeta_system
+-tb371fc-vendor-ram /vendor overlay ro,lowerdir=/postinstall:/vendor first_stage_mount

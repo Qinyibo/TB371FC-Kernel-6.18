@@ -1,0 +1,14 @@
+--- a/init
++++ b/init
+@@ -220,6 +220,11 @@
+ if "$bb" timeout -s KILL 4 "$bb" insmod /bin/tb371fc-ktz8866.ko &&
+     "$bb" timeout -s KILL 4 "$bb" insmod /bin/panel-novatek-nt36523.ko; then
+     log 'TB371FC_NATIVE_PANEL_MODULES_LOADED'
++    if "$bb" timeout -s KILL 4 "$bb" insmod /bin/nt36523_ts.ko; then
++        log 'TB371FC_NATIVE_TOUCH_MODULE_LOADED'
++    else
++        log 'TB371FC_NATIVE_TOUCH_MODULE_FAILED'
++    fi
+     display_found=no
+     for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do
+         for connector in /sys/class/drm/card*-DSI-*/status; do

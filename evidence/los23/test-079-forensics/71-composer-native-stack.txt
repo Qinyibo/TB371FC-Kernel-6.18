@@ -1,0 +1,40 @@
+﻿
+
+----- pid 1023 at 1970-01-01 00:10:24.259862418+0000 -----
+Cmd line: /vendor/bin/hw/android.hardware.composer.hwc3-service.drm
+ABI: 'arm64'
+
+"android.hardwar" sysTid=1023
+    #00 pc 0000000000095fe0  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+32) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+    #01 pc 0000000000072fec  /apex/com.android.runtime/lib64/bionic/libc.so (__futex_wait_ex(void volatile*, bool, int, bool, timespec const*)+144) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+    #02 pc 00000000000805fc  /apex/com.android.runtime/lib64/bionic/libc.so (pthread_cond_clockwait+176) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+    #03 pc 00000000000828b0  /system/lib64/libbinder.so (android::CppBackendShim::waitForService(android::String16 const&)+636) (BuildId: f156f99f8a7ddb04d1211c25a2afd287)
+    #04 pc 0000000000016d94  /system/lib64/libbinder_ndk.so (AServiceManager_waitForService+92) (BuildId: 216402cfe4c9c83e2fb17dddadde2feb)
+    #05 pc 000000000002f254  /vendor/lib64/tb371fc-graphics/libui.so (android::waitForAllocator() (.__uniq.282129501360071516068243990103499330813)+108) (BuildId: fb025f2b89200f23035d041e1f03dab8)
+    #06 pc 0000000000033b28  /vendor/lib64/tb371fc-graphics/libui.so (android::getInstance() (.__uniq.282129501360071516068243990103499330813)+72) (BuildId: fb025f2b89200f23035d041e1f03dab8)
+    #07 pc 0000000000033ac4  /vendor/lib64/tb371fc-graphics/libui.so (android::Gralloc5Mapper::Gralloc5Mapper()+32) (BuildId: fb025f2b89200f23035d041e1f03dab8)
+    #08 pc 000000000002f470  /vendor/lib64/tb371fc-graphics/libui.so (android::GraphicBufferMapper::GraphicBufferMapper()+32) (BuildId: fb025f2b89200f23035d041e1f03dab8)
+    #09 pc 0000000000028f34  /vendor/bin/hw/android.hardware.composer.hwc3-service.drm (android::Singleton<android::GraphicBufferMapper>::getInstance()+52) (BuildId: a30d80001147eceb00e798c3a3dbe6acc7f538d5)
+    #10 pc 000000000004e548  /vendor/bin/hw/android.hardware.composer.hwc3-service.drm (android::BufferInfoMapperMetadata::CreateInstance()+8) (BuildId: a30d80001147eceb00e798c3a3dbe6acc7f538d5)
+    #11 pc 000000000004e1b8  /vendor/bin/hw/android.hardware.composer.hwc3-service.drm (android::BufferInfoGetter::GetInstance()+40) (BuildId: a30d80001147eceb00e798c3a3dbe6acc7f538d5)
+    #12 pc 000000000004aa50  /vendor/bin/hw/android.hardware.composer.hwc3-service.drm (android::ResourceManager::Init()+1296) (BuildId: a30d80001147eceb00e798c3a3dbe6acc7f538d5)
+    #13 pc 0000000000023918  /vendor/bin/hw/android.hardware.composer.hwc3-service.drm (aidl::android::hardware::graphics::composer3::impl::ComposerClient::registerCallback(std::__1::shared_ptr<aidl::android::hardware::graphics::composer3::IComposerCallback> const&)+88) (BuildId: a30d80001147eceb00e798c3a3dbe6acc7f538d5)
+    #14 pc 00000000000273bc  /vendor/lib64/tb371fc-graphics/android.hardware.graphics.composer3-V4-ndk.so (aidl::android::hardware::graphics::composer3::_aidl_android_hardware_graphics_composer3_IComposerClient_onTransact(AIBinder*, unsigned int, AParcel const*, AParcel*)+4784) (BuildId: 86c93cce4177327099d6bc47899387d1)
+    #15 pc 00000000000142b4  /system/lib64/libbinder_ndk.so (ABBinder::onTransact(unsigned int, android::Parcel const&, android::Parcel*, unsigned int)+172) (BuildId: 216402cfe4c9c83e2fb17dddadde2feb)
+    #16 pc 000000000004cad0  /system/lib64/libbinder.so (android::IPCThreadState::executeCommand(int)+752) (BuildId: f156f99f8a7ddb04d1211c25a2afd287)
+    #17 pc 0000000000055388  /system/lib64/libbinder.so (android::IPCThreadState::joinThreadPool(bool)+300) (BuildId: f156f99f8a7ddb04d1211c25a2afd287)
+    #18 pc 000000000002bb68  /vendor/bin/hw/android.hardware.composer.hwc3-service.drm (main+504) (BuildId: a30d80001147eceb00e798c3a3dbe6acc7f538d5)
+    #19 pc 0000000000069ec8  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+120) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+
+"android.hardwar" sysTid=1025
+    #00 pc 00000000000d5784  /apex/com.android.runtime/lib64/bionic/libc.so (__ppoll+4) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+    #01 pc 000000000007ed20  /apex/com.android.runtime/lib64/bionic/libc.so (poll+92) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+    #02 pc 000000000004cb3c  /vendor/bin/hw/android.hardware.composer.hwc3-service.drm (android::UEvent::WaitForData()+60) (BuildId: a30d80001147eceb00e798c3a3dbe6acc7f538d5)
+    #03 pc 000000000004c950  /vendor/bin/hw/android.hardware.composer.hwc3-service.drm (android::UEvent::ReadNext()+32) (BuildId: a30d80001147eceb00e798c3a3dbe6acc7f538d5)
+    #04 pc 000000000004c4cc  /vendor/bin/hw/android.hardware.composer.hwc3-service.drm (android::UEventListener::ThreadFn(std::__1::shared_ptr<android::UEventListener> const&)+140) (BuildId: a30d80001147eceb00e798c3a3dbe6acc7f538d5)
+    #05 pc 000000000004cd18  /vendor/bin/hw/android.hardware.composer.hwc3-service.drm (void* std::__1::__thread_proxy[abi:ne180000]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, void (android::UEventListener::*)(std::__1::shared_ptr<android::UEventListener> const&), android::UEventListener*, std::__1::shared_ptr<android::UEventListener>>>(void*)+72) (BuildId: a30d80001147eceb00e798c3a3dbe6acc7f538d5)
+    #06 pc 00000000000811ac  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+232) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+    #07 pc 000000000007418c  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: 85c4fa04ba48493e80bb087e8cce307c)
+
+----- end 1023 -----
+

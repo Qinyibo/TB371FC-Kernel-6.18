@@ -1,0 +1,11 @@
+01-09 07:55:47.068  1452  1452 D SystemServerTiming: StartWindowManagerService
+01-09 07:55:47.097  1452  1452 V SystemServerTiming: StartWindowManagerService took to complete: 28ms
+01-09 07:55:47.457  1452  1452 D SystemServerTiming: UpdatePackagesIfNeeded
+01-09 07:55:47.987  1452  1452 V SystemServerTiming: UpdatePackagesIfNeeded took to complete: 531ms
+01-09 07:55:48.348  1452  1452 D SystemServerTiming: StartAudioService
+01-09 07:55:48.348  1452  1452 I SystemServiceManager: Starting com.android.server.audio.AudioService$Lifecycle
+01-09 07:56:01.140   840   840 E ion     : open /dev/ion failed: No such file or directory
+01-09 07:56:01.140   840   840 E adsprpcd: vendor/qcom/proprietary/adsprpc/src/rpcmem_android.c:154:Error: rpcmem_init_internal: ion_open failed, errno No such file or directory (init count: 1) !
+01-09 07:56:01.140   840   840 E adsprpcd: vendor/qcom/proprietary/adsprpc/src/rpcmem_android.c:166:Error 0x2: rpcmem_init_internal failed
+01-09 07:56:01.140   840   840 I adsprpcd: vendor/qcom/proprietary/adsprpc/src/fastrpc_apps_user.c:3092: fastrpc_apps_user_init done with default domain:0 and &fastrpc_trace:0xf0e2f1b2efa0
+01-09 07:56:01.140   840   840 I adsprpcd: vendor/qcom/proprietary/adsprpc/src/fastrpc_apps_user.c:1345: remote_handle_open: Successfully opened handle 0x0 for '":;./\createstaticpd:audiopd on domain 0

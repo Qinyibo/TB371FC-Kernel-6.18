@@ -1,0 +1,80 @@
+{'product': 'spinel', 'serialno': '<DEVICE-SERIAL>', 'current-slot': 'a', 'is-userspace': 'no', 'unlocked': 'yes', 'recovery_a_size': 104857600}
+Backup: 104857600 bytes 2fb51812b4625573a6ee654b093731a56720fde5a68fa9552acda6a8bd464fd7
+Candidate: 79093760 bytes e0ab9003b813385aa17012bc485e1e807c77ba059d5a6052296af7b703d3eaa4
+Sending 'recovery_a' (77240 KB)                    OKAY [  2.010s]
+Writing 'recovery_a'                               OKAY [  0.171s]
+Finished. Total time: 2.229s
+
+Rebooting into recovery                            OKAY [  0.002s]
+Finished. Total time: 0.002s
+
+CDC COM3 USB VID:PID=1D6B:0104 SER= LOCATION=1-1
+R108 accepted host trigger for Linux 6.18
+CDC COM4 USB VID:PID=1D6B:0104 SER= LOCATION=1-1
+CDC > shell iomem
+CDC > read-head boot_a
+CDC > read-head boot_a
+Baseline PASS, 8 cores, 6 LUNs, watchdog and boot_a head 8a63217d92ba20cc94649e8ab1ef4d13e2f44185a7f8fdbc977e4e3aad53f7db
+Live RAM map matches Tianma R5 (7702966272 bytes)
+Loading pci-pwrctrl-pwrseq.ko 6.18.64-tb371fc-diag-m2-dirty SHA-256 df576fa0523bfd4d32b46900d7ae034e1abddcd276b6fff7aeefb6a6f5dabc3b
+CDC > pcie status
+QCA6390 PCIe device 0000:01:00.0: 0x17cb:0x1101 subsystem 0x17cb:0x0108
+TB371FC OK pcie
+TB371FC REPLY END
+
+CDC > wlan start
+QCA6390 PCIe device 0000:01:00.0: 0x17cb:0x1101 subsystem 0x17cb:0x0108
+lib/firmware/ath11k/QCA6390/hw2.0/amss.bin: OK
+lib/firmware/ath11k/QCA6390/hw2.0/m3.bin: OK
+lib/firmware/regulatory.db: OK
+lib/firmware/regulatory.db.p7s: OK
+test/wlan/iw: OK
+test/wlan/kernel.release: OK
+test/wlan/lib/ld-linux-aarch64.so.1: OK
+test/wlan/lib/libc.so.6: OK
+test/wlan/lib/libm.so.6: OK
+test/wlan/lib/libnl-3.so.200: OK
+test/wlan/lib/libnl-genl-3.so.200: OK
+test/wlan/modules.load: OK
+test/wlan/modules/ath11k.ko: OK
+test/wlan/modules/ath11k_pci.ko: OK
+test/wlan/modules/cfg80211.ko: OK
+test/wlan/modules/libarc4.ko: OK
+test/wlan/modules/mac80211.ko: OK
+test/wlan/modules/mhi.ko: OK
+test/wlan/modules/qmi_helpers.ko: OK
+test/wlan/modules/qrtr-mhi.ko: OK
+test/wlan/modules/qrtr.ko: OK
+test/wlan/modules/rfkill.ko: OK
+TB371FC OK wlan
+TB371FC REPLY END
+
+CDC > wlan status
+[    0.846787] probe of qca6390-pmu returned -517 after 9 usecs
+[    1.173638] probe of qca6390-pmu returned 0 after 561 usecs
+[   12.478004] calling  init_module+0x0/0xfdc [mhi] @ 1455
+[   12.478635] initcall init_module+0x0/0xfdc [mhi] returned 0 after 47 usecs
+[   12.487653] calling  init_module+0x0/0xfdc [qrtr_mhi] @ 1461
+[   12.488226] initcall init_module+0x0/0xfdc [qrtr_mhi] returned 0 after 33 usecs
+[   12.532872] calling  init_module+0x0/0x60 [ath11k_pci] @ 1486
+[   12.533770] ath11k_pci 0000:01:00.0: BAR 0 [mem 0x60400000-0x604fffff 64bit]: assigned
+[   12.534466] ath11k_pci 0000:01:00.0: enabling device (0000 -> 0002)
+[   12.535989] ath11k_pci 0000:01:00.0: MSI vectors: 32
+[   12.536611] ath11k_pci 0000:01:00.0: qca6390 hw2.0
+[   12.694834] mhi mhi0: Requested to power ON
+[   12.695344] mhi mhi0: Power on setup success
+[   13.002746] mhi mhi0: Wait for device to enter SBL or Mission mode
+[   13.088902] initcall init_module+0x0/0x60 [ath11k_pci] returned 0 after 555428 usecs
+[   13.089433] probe of mhi0_IPCR returned 0 after 1505 usecs
+[   13.113597] ath11k_pci 0000:01:00.0: chip_id 0x0 chip_family 0xb board_id 0xff soc_id 0xffffffff
+[   13.114183] ath11k_pci 0000:01:00.0: fw_version 0x10121492 fw_build_timestamp 2021-11-04 11:23 fw_build_id 
+[   13.114866] ath11k_pci 0000:01:00.0: failed to fetch board data for bus=pci,qmi-chip-id=0,qmi-board-id=255 from ath11k/QCA6390/hw2.0/board-2.bin
+[   13.115466] ath11k_pci 0000:01:00.0: failed to fetch board data for bus=pci,qmi-chip-id=0,qmi-board-id=255 from ath11k/QCA6390/hw2.0/board-2.bin
+[   13.116048] ath11k_pci 0000:01:00.0: failed to fetch board.bin from QCA6390/hw2.0
+[   13.116621] ath11k_pci 0000:01:00.0: qmi failed to fetch board file: -2
+[   13.117184] ath11k_pci 0000:01:00.0: failed to load board data file: -2
+TB371FC OK wlan
+TB371FC REPLY END
+
+CDC > shell dmesg
+WLAN trial returned to Fastboot: {'product': 'spinel', 'serialno': '<DEVICE-SERIAL>', 'current-slot': 'a', 'is-userspace': 'no', 'unlocked': 'yes', 'recovery_a_size': 104857600}

@@ -1,0 +1,66 @@
+--- a/android-guard.c
++++ b/android-guard.c
+@@ -61,12 +61,12 @@
+     return mknod(path, S_IFBLK | 0600, makedev(major_no, minor_no));
+ }
+
+-static int validate_data_partition(const char *name, const char *partname, int partno,
++static int validate_partition(const char *disk, const char *name, const char *partname, int partno,
+                                    uint64_t bytes)
+ {
+     static const char node[] = "/dev/tb371fc-ufs-guard";
+     char path[96], line[256], expected[64];
+-    snprintf(path, sizeof(path), "/sys/block/sda/%s/partition", name);
++    snprintf(path, sizeof(path), "/sys/block/%s/%s/partition", disk, name);
+     FILE *input = fopen(path, "r");
+     if (!input)
+         return -1;
+@@ -76,7 +76,7 @@
+     if (!match)
+         return -1;
+
+-    snprintf(path, sizeof(path), "/sys/block/sda/%s/uevent", name);
++    snprintf(path, sizeof(path), "/sys/block/%s/%s/uevent", disk, name);
+     input = fopen(path, "r");
+     if (!input)
+         return -1;
+@@ -102,8 +102,12 @@
+ {
+     static const char node[] = "/dev/tb371fc-ufs-guard";
+     if (persistent &&
+-        (validate_data_partition("sda11", "metadata", 11, 16777216) ||
+-         validate_data_partition("sda15", "userdata", 15, UINT64_C(112170184704)))) {
++        (validate_partition("sda", "sda11", "metadata", 11, 16777216) ||
++         validate_partition("sda", "sda15", "userdata", 15, UINT64_C(112170184704)) ||
++         validate_partition("sdb", "sdb1", "xbl_a", 1, 3670016) ||
++         validate_partition("sdb", "sdb2", "xbl_config_a", 2, 131072) ||
++         validate_partition("sde", "sde11", "boot_a", 11, 100663296) ||
++         validate_partition("sde", "sde34", "boot_b", 34, 100663296))) {
+         fprintf(stderr, "TB371FC_ANDROID_STORAGE_LAYOUT_MISMATCH\n");
+         return -1;
+     }
+@@ -122,8 +126,11 @@
+         unlink(node);
+         if (fd < 0)
+             goto done;
+-        /* A read-only parent also makes both data partitions read-only. */
+-        int allow_write = persistent && (!strcmp(entry->d_name, "sda") ||
++        /* QTI Boot Control commits both GPT copies via the parent LUN.
++         * Keep sdb and sde partition nodes read-only, including xbl_a. */
++        int allow_write = persistent && (!strcmp(entry->d_name, "sdb") ||
++                          !strcmp(entry->d_name, "sde") ||
++                          !strcmp(entry->d_name, "sda") ||
+                           !strcmp(entry->d_name, "sda11") || !strcmp(entry->d_name, "sda15"));
+         int read_only = 1;
+         int status = allow_write ? 0 : ioctl(fd, BLKROSET, &read_only);
+@@ -137,8 +144,8 @@
+         if (strlen(entry->d_name) == 3 && entry->d_name[2] >= 'a' && entry->d_name[2] <= 'f')
+             disks |= 1U << (entry->d_name[2] - 'a');
+     }
+-    if (disks == 0x3f && persistent && writable == 3) {
+-        printf("TB371FC_ANDROID_STORAGE_PERSISTENT disks=6 block_nodes=%u ro=%u metadata=sda11 userdata=sda15\n",
++    if (disks == 0x3f && persistent && writable == 5) {
++        printf("TB371FC_ANDROID_STORAGE_PERSISTENT disks=6 block_nodes=%u ro=%u metadata=sda11 userdata=sda15 gpt=sdb,sde\n",
+                count, count - writable);
+         rc = 0;
+     } else if (disks == 0x3f && !persistent) {

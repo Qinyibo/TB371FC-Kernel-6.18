@@ -1,0 +1,22 @@
+10:40:38.699 watch start port=5038
+10:43:15.151 ADB FIRST SIGHT: TB371FC-LINUX618-DIAG	device
+10:43:15.151 --- earliest readable watchdog state ---
+10:43:15.194 uptime=93.67 610.44
+10:43:15.484 identity=qcom_wdt state=active timeout=30 pretimeout=1 max=32 min=1
+10:43:15.590 pidof watchdogd=425 watchdogd-gsi=
+10:43:15.772 dmesg wdt=
+10:43:16.299 sample up=94.53 611.02 timeout=30 wdtgsi_pid= boot_completed= bootanim= last_pings=watchdog_ping: watchdog0 err=0|
+10:43:19.517 sample up=97.80 615.21 timeout=30 wdtgsi_pid= boot_completed= bootanim=running last_pings=watchdog_ping: watchdog0 err=0|watchdog_ping: watchdog0 err=0|
+10:43:22.729 sample up=100.99 622.86 timeout=30 wdtgsi_pid= boot_completed= bootanim=running last_pings=watchdog_ping: watchdog0 err=0|watchdog_ping: watchdog0 err=0|
+10:43:25.931 sample up=104.20 632.17 timeout=30 wdtgsi_pid= boot_completed= bootanim=running last_pings=watchdog_ping: watchdog0 err=0|watchdog_ping: watchdog0 err=0|
+10:43:29.102 sample up=107.39 647.30 timeout=30 wdtgsi_pid= boot_completed= bootanim=running last_pings=watchdog_ping: watchdog0 err=0|watchdog_ping: watchdog0 err=0|
+10:43:32.269 sample up=110.56 662.08 timeout=30 wdtgsi_pid= boot_completed= bootanim=running last_pings=watchdog_ping: watchdog0 err=0|watchdog_ping: watchdog0 err=0|
+10:43:35.488 sample up=113.76 672.35 timeout=30 wdtgsi_pid= boot_completed= bootanim=running last_pings=watchdog_ping: watchdog0 err=0|watchdog_ping: watchdog0 err=0|
+10:43:38.699 sample up=116.98 681.46 timeout=30 wdtgsi_pid= boot_completed= bootanim=running last_pings=watchdog_ping: watchdog0 err=0|watchdog_ping: watchdog0 err=0|
+10:43:41.927 sample up=120.20 694.83 timeout=30 wdtgsi_pid= boot_completed= bootanim=running last_pings=watchdog_ping: watchdog0 err=0|watchdog_ping: watchdog0 err=0|
+10:43:45.204 sample up=123.44 704.50 timeout=30 wdtgsi_pid= boot_completed= bootanim=running last_pings=watchdog_ping: watchdog0 err=0|watchdog_ping: watchdog0 err=0|
+10:43:48.454 sample up=126.71 712.87 timeout=30 wdtgsi_pid= boot_completed= bootanim=running last_pings=watchdog_ping: watchdog0 err=0|watchdog_ping: watchdog0 err=0|
+10:44:45.753 sample up=adb.exe: no devices/emulators found timeout=error: closed wdtgsi_pid=adb.exe: no devices/emulators found boot_completed=adb.exe: no devices/emulators found bootanim=adb.exe: no devices/emulators found last_pings=adb.exe: no devices/emulators found
+10:44:45.754 TIMEOUT CHANGED 30 -> error: closed at up=adb.exe: no devices/emulators found
+10:44:46.685 DEVICE GONE (about 91.5 s after ADB first sight)
+10:44:46.687 watch end seen=True

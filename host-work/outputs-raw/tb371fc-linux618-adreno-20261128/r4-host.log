@@ -1,0 +1,61 @@
+{'product': 'spinel', 'serialno': '<DEVICE-SERIAL>', 'current-slot': 'a', 'is-userspace': 'no', 'unlocked': 'yes', 'recovery_a_size': 104857600}
+Backup: 104857600 bytes 2fb51812b4625573a6ee654b093731a56720fde5a68fa9552acda6a8bd464fd7
+Candidate: 83161088 bytes 5f17f28610587ce9283b419ce85ce2f7e788f0e540c0fa018a3bd0173e536ecb
+
+Sending 'recovery_a' (81212 KB)                    OKAY [  2.109s]
+Writing 'recovery_a'                               OKAY [  0.186s]
+Finished. Total time: 2.342s
+
+Rebooting into recovery                            OKAY [  0.002s]
+Finished. Total time: 0.002s
+
+CDC COM3 USB VID:PID=1D6B:0104 SER= LOCATION=1-1
+R108 accepted host trigger for Linux 6.18
+CDC COM4 USB VID:PID=1D6B:0104 SER= LOCATION=1-1
+CDC > shell iomem
+CDC > read-head boot_a
+CDC > read-head boot_a
+Baseline PASS, 8 cores, 6 LUNs, watchdog and boot_a head 8a63217d92ba20cc94649e8ab1ef4d13e2f44185a7f8fdbc977e4e3aad53f7db
+Live RAM map matches Tianma R5 (7702966272 bytes)
+Baseline returned to Fastboot: {'product': 'spinel', 'serialno': '<DEVICE-SERIAL>', 'current-slot': 'a', 'is-userspace': 'no', 'unlocked': 'yes', 'recovery_a_size': 104857600}
+Rebooting into recovery                            OKAY [  0.014s]
+Finished. Total time: 0.015s
+
+CDC COM3 USB VID:PID=1D6B:0104 SER= LOCATION=1-1
+R108 accepted host trigger for Linux 6.18
+CDC COM4 USB VID:PID=1D6B:0104 SER= LOCATION=1-1
+CDC > shell iomem
+CDC > read-head boot_a
+CDC > read-head boot_a
+Baseline PASS, 8 cores, 6 LUNs, watchdog and boot_a head 8a63217d92ba20cc94649e8ab1ef4d13e2f44185a7f8fdbc977e4e3aad53f7db
+Live RAM map matches Tianma R5 (7702966272 bytes)
+Loading tb371fc-ktz8866.ko 6.18.64-tb371fc-diag-m2-dirty SHA-256 bb219da827947d7c47792db53879745309c62ba431d055ff5977b44f4f6746f7
+Loading panel-novatek-nt36523.ko 6.18.64-tb371fc-diag-m2-dirty SHA-256 1308b98fcd3b8c8ee4b92b9c61c4cec95fb081d68fb01fcd86e317454ca91ea4
+CDC > shell lsmod
+CDC > gpu probe
+3d00000.gpu driver=adreno
+3d6a000.gmu driver=unbound
+DRM render node=/dev/dri/renderD128 dev=226:128
+/sys/bus/platform/drivers/msm_dpu
+DRM render open passed
+[    0.180836] platform 3d6a000.gmu: Adding to iommu group 1
+[   18.979370] adreno 3d00000.gpu: supply vdd not found, using dummy regulator
+[   18.979460] adreno 3d00000.gpu: supply vddcx not found, using dummy regulator
+[   19.004525] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] loaded qcom/a650_sqe.fw from new location
+[   19.004625] msm_dpu ae01000.display-controller: [drm:adreno_request_fw] loaded qcom/a650_gmu.bin from new location
+[   19.005303] [drm] Loaded GMU firmware v2.1.8
+TB371FC OK gpu
+TB371FC REPLY END
+
+CDC > gpu render
+DRM driver=msm node=/dev/dri/renderD128 major=226 minor=128
+GL_RENDERER=FD650
+left expected=255,0,0,255 actual=255,0,0,255
+right expected=0,255,0,255 actual=0,255,0,255
+PASS Adreno 650 GLES red/green pixel readback
+GLES process exit=0
+TB371FC OK gpu
+TB371FC REPLY END
+
+CDC > shell dmesg
+GPU run returned to Fastboot: {'product': 'spinel', 'serialno': '<DEVICE-SERIAL>', 'current-slot': 'a', 'is-userspace': 'no', 'unlocked': 'yes', 'recovery_a_size': 104857600}

@@ -1,0 +1,51 @@
+[    2.657883] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+[    2.665452] TB371FC_NATIVE_CPUFREQ before-transfer [    2.657883] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+TB371FC_NATIVE_CPUFREQ before-transfer [    2.657883] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+[    2.676930] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+[  220.788176] TB371FC_ANDROID_IMAGE_OK system
+TB371FC_ANDROID_IMAGE_OK system
+[  279.051973] TB371FC_ANDROID_IMAGE_OK vendor
+TB371FC_ANDROID_IMAGE_OK vendor
+[  340.201143] TB371FC_ANDROID_IMAGE_OK data
+TB371FC_ANDROID_IMAGE_OK data
+[  340.205620] TB371FC_NATIVE_CPUFREQ after-transfer online=0-7
+TB371FC_NATIVE_CPUFREQ after-transfer online=0-7
+[  340.214569] TB371FC_NATIVE_CPUFREQ after-transfer [    2.657883] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+TB371FC_NATIVE_CPUFREQ after-transfer [    2.657883] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+[  340.216823] TB371FC_NATIVE_CPUFREQ after-transfer [    2.665452] TB371FC_NATIVE_CPUFREQ before-transfer [    2.657883] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+[  340.218045] TB371FC_NATIVE_CPUFREQ after-transfer [  340.205620] TB371FC_NATIVE_CPUFREQ after-transfer online=0-7
+TB371FC_NATIVE_CPUFREQ after-transfer [    2.665452] TB371FC_NATIVE_CPUFREQ before-transfer [    2.657883] TB371FC_NATIVE_CPUFREQ before-transfer online=0-7
+TB371FC_NATIVE_CPUFREQ after-transfer [  340.205620] TB371FC_NATIVE_CPUFREQ after-transfer online=0-7
+[  340.221473] init: init first stage started!
+init: init first stage started!
+[  342.693321] init: init second stage started!
+init: init second stage started!
+[  343.993099] watchdogd: watchdogd started (interval 10, margin 20)!
+[  349.076122] servicemanager: Caller(pid=377,uid=9999,sid=u:r:hal_keymaster_default:s0) Found android.hardware.security.keymint.IKeyMintDevice/default in device VINTF manifest.
+[  349.076610] servicemanager: Caller(pid=377,uid=9999,sid=u:r:hal_keymaster_default:s0) Found android.hardware.security.secureclock.ISecureClock/default in device VINTF manifest.
+[  349.077064] servicemanager: Caller(pid=377,uid=9999,sid=u:r:hal_keymaster_default:s0) Found android.hardware.security.sharedsecret.ISharedSecret/default in device VINTF manifest.
+[  349.077480] servicemanager: Caller(pid=377,uid=9999,sid=u:r:hal_keymaster_default:s0) Found android.hardware.security.keymint.IRemotelyProvisionedComponent/default in device VINTF manifest.
+[  349.078152] servicemanager: Caller(pid=381,uid=1000,sid=u:r:hal_gatekeeper_default:s0) Found android.hardware.security.sharedsecret.ISharedSecret/gatekeeper in device VINTF manifest.
+[  349.078668] servicemanager: Caller(pid=381,uid=1000,sid=u:r:hal_gatekeeper_default:s0) Found android.hardware.gatekeeper.IGatekeeper/default in device VINTF manifest.
+KEYMINT_LINKER_LIST
+[  349.186896] init: Service 'exec 8 (/system/bin/vdc keymaster earlyBootEnded)' (pid 397) exited with status 0 waiting took 0.077000 seconds
+init: Service 'exec 8 (/system/bin/vdc keymaster earlyBootEnded)' (pid 397) exited with status 0 waiting took 0.077000 seconds
+	libcrypto.so => /vendor/lib64/tb371fc-soft-security/libcrypto.so (0xecf91ea77000)
+	libc++.so => /vendor/lib64/tb371fc-soft-security/libc++.so (0xecf91e8ad000)
+	libc++.so => /system/lib64/libc++.so (0xecf91b848000)
+KEYMINT_LINKER_RC=0
+[  349.288482] apexd: Decompressing/system/apex/com.android.wifi.capex to /data/apex/decompressed/com.android.wifi@360499999.decompressed.apex
+[  370.447376] rcu: INFO: rcu_preempt detected stalls on CPUs/tasks:
+[  370.447391] rcu: 	3-...0: (1 GPs behind) idle=32a4/1/0x4000000000000000 softirq=1630/1631 fqs=2130
+[  370.447405] rcu: 	4-...0: (1 GPs behind) idle=c17c/1/0x4000000000000000 softirq=1122/1123 fqs=2130
+[  370.447416] rcu: 	(detected by 5, t=5252 jiffies, g=1297, q=31 ncpus=8)
+[  370.447425] Sending NMI from CPU 5 to CPUs 3:
+[  380.449616] Sending NMI from CPU 5 to CPUs 4:
+[  390.451843] rcu: rcu_preempt kthread starved for 2498 jiffies! g1297 f0x0 RCU_GP_DOING_FQS(6) ->state=0x0 ->cpu=7
+[  390.451854] rcu: 	Unless rcu_preempt kthread gets sufficient CPU time, OOM is now expected behavior.
+[  390.451859] rcu: RCU grace-period kthread stack dump:
+[  390.451970] rcu: Stack dump where RCU GP kthread last ran:
+[  390.451975] Sending NMI from CPU 5 to CPUs 7:
+[  390.451984] NMI backtrace for cpu 7

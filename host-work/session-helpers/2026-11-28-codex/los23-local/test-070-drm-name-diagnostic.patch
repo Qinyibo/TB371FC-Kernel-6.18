@@ -1,0 +1,6 @@
+diff --git a/drivers/gpu/drm/msm/msm_drv.c b/drivers/gpu/drm/msm/msm_drv.c
+--- a/drivers/gpu/drm/msm/msm_drv.c
++++ b/drivers/gpu/drm/msm/msm_drv.c
+@@ -856 +856 @@ static const struct drm_driver msm_driver = {
+-	.name               = "msm",
++	.name               = "msm_drm",

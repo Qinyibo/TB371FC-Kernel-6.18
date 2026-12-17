@@ -1,0 +1,30 @@
+Subject: [PATCH] mesa: feed Turnip drirc defaults into Android static config
+
+The driver option generator validates 00-turnip-defaults.conf, but
+the static XML configuration only packages common and Lavapipe rules.
+Include Mesa's own engine-specific policy, including the Android HWUI
+graphics queue rule. Do not change the queue default for other engines.
+
+--- a/src/freedreno/vulkan/Android.bp
++++ b/src/freedreno/vulkan/Android.bp
+@@ -17,2 +17,7 @@
++filegroup {
++    name: "mesa_turnip_drirc",
++    srcs: ["00-turnip-defaults.conf"],
++}
++
+ python_binary_host {
+     name: "tu_drirc_py_binary",
+--- a/src/util/Android.bp
++++ b/src/util/Android.bp
+@@ -85,4 +85,5 @@
+         "00-mesa-defaults.conf",
+         ":files_drirc",
++        ":mesa_turnip_drirc",
+     ],
+     tools: [
+@@ -95,3 +96,3 @@
+     cmd: "$(location driconf_static_py_binary) $(location 00-mesa-defaults.conf) " +
+-        "$(location :files_drirc) $(location src/util/driconf_static.h)",
++        "$(location :files_drirc) $(location :mesa_turnip_drirc) $(location src/util/driconf_static.h)",
+ }

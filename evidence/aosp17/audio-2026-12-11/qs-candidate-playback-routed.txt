@@ -1,0 +1,19 @@
+state: RUNNING
+owner_pid   : 2923
+trigger_time: 1796997507.420785167
+tstamp      : 1796997507.428284802
+delay       : 5760
+avail       : 0
+avail_max   : 1440
+-----
+hw_ptr      : 1440
+appl_ptr    : 7200
+access: RW_INTERLEAVED
+format: S16_LE
+subformat: STD
+channels: 4
+rate: 48000 (48000/1)
+period_size: 1440
+buffer_size: 5760
+Playing sample: 4 ch, 48000 hz, 16 bit 1152000 bytes
+Draining... Wait 120000 us

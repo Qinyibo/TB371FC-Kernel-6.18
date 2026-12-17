@@ -1,0 +1,63 @@
+TB371FC device-01, 2026-12-08 CST
+Restored Soong root: /hy-tmp/tb371fc-soong-23.0/matched
+The previous SSH endpoint closed before authentication. The replacement x86_64
+host had an empty 50 GiB /hy-tmp volume at first login.
+
+Manifest and source:
+  Repo stable 83eb32ef8758d5f89bdc7237b7513e40cadd1409
+  Lineage manifest ce1eaae520dadac5f7e53c6b64cc8bc71846fd0f
+  Treble manifest 07d2623a8596b3eb8f3fa8f61a43ef40bb6087b1
+  GSI release a27d4ee6c2b6c5051f27608e498b484563e2b328
+  Blueprint dcb14f2e146f40cf1f212efb220e9aa1f3cfc280
+  Codec2 source eb594b7f46997c7d5f3fe8bf36011b507b0746dc
+  V4L2Decoder.cpp patched SHA-256 6b3aff24f3c2a95d32a2147c404d7f1655bff5ad230bae4a3ac3b59e21bb8de6
+
+Toolchains on the replacement host:
+  Android Go 1.23.4, commit f88af64a3b03b7ea14489d60349913a48a584ea3
+  Android build-tools commit 8c01d80d728e5bf542e7d754064994d3f1107a7d
+  Android JDK 21.0.4, commit 9b7eccf2d3a4fa7ea1fec0fbdad592de208213e0
+  Full SDK commit 3b7daadc4e54d51439e5ae9b4dbd96cda8b6104e
+  SDK archive SHA-256 2870c282772ac87528297b500fee26e0f311b70ea2f5a459eadcdde199426522
+  Android Clang r547379 and LLD 20.0.0, commit 2d4dcbff7cb42f360f368bacf51cfe711fd1cb0f
+  Clang Linux compiler subtree archive SHA-256 3bed94fd6f7a42c74f06a791596ca96698dc25c52d8ad0c45f5394ea45d8d38f
+  Clang produced an ELF object with Machine: AArch64.
+  Android Rust 1.83.0-dev, commit 3807eb51342e3949938eabd9f34a4d3d526cc5c3
+  Rust Linux compiler subtree archive SHA-256 3ed6396965c886a6beae1a8334fc91c6edfbe97108664014598b3eef38f54a53
+  Rust installation includes the aarch64-linux-android standard library.
+
+Tsinghua AOSP and LineageOS Git mirrors supplied pinned checkouts. GitHub
+codeload supplied the remaining exact AOSP-tag archives in parallel. A
+temporary loopback proxy configured only for source downloads supplied the
+official Rust archive and several stalled AOSP-tag archives. The Clang
+compiler subtree was transferred from the workstation. Proxy credentials
+and binaries are excluded from the repository.
+
+The first build passed LineageOS product configuration and compiled the
+Soong host tools. A concurrent archive extraction exposed temporary
+Android.bp paths to the source finder and caused a stale-file error.
+Archive staging now occurs outside the Soong source tree.
+
+Product readback: Android 16, lineage_arm64_bvN4, arm64, BP2A.250805.005.
+The scoped invocation uses out/venus-diagnostic and the documented exclusions
+in diagnose-venus-soong.sh.
+
+10:14 CST: Soong generated its first complete product Ninja graph on the new
+host. Ninja rejected duplicate builds of the ART service dexpreopt outputs.
+The namespaced Codec2 target is
+external.v4l2_codec2-com.android.hardware.media.c2.v4l2 in SOONG_ONLY mode.
+A read-only query of that target listed 2,884 commands and reported missing
+modules such as server_configurable_flags, libion, and libsqlite. The next
+source batch is based on this target's dependency closure.
+
+10:37 CST: Android Clang compiled the patched V4L2Decoder.cpp for the
+android_vendor_arm64_armv8-a_static_apex10000 variant. The resulting LLVM IR
+bitcode object has SHA-256
+33dc18ca0d5685cdbadee7d8006048aed2bfbf1e0e2af9923f76b2cf2be664a6.
+The full APEX target still needs packaging. The regenerated graph lists
+6,973 commands without missing-module markers. Strict Ninja rejects a
+duplicate dexpreopt rule for prebuilt_apache-xml.jar. The target graph from
+Ninja -w dupbuild=warn -t graph excludes that JAR. A scoped build with the
+warning enabled then stopped on a missing host mkfs.erofs rule. Restored
+external/erofs-utils at Android 16 r1 commit
+17cf2a79ccf54b95ad0fdf93f79a6614e9e7fe79 and started graph regeneration.
+No installable candidate or physical playback test exists for this build.

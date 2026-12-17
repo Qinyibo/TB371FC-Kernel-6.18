@@ -1,0 +1,18 @@
+{"utc": "2026-11-30T06:22:37.585+00:00", "host_monotonic_ns": 21983281000000, "event": "capture_started", "output": "C:\\Users\\Administrator\\Documents\\Codex\\2026-11-28\\new-chat-4\\outputs\\tb371fc-linux618-android16\\local-test-076-watchdog-pretimeout-collector", "adb_ports": [5037, 5038, 5039]}
+{"utc": "2026-11-30T06:22:38.291+00:00", "host_monotonic_ns": 21983984000000, "event": "usb_changed", "matching_interfaces": ["USB\\VID_18D1&PID_D00D\\<DEVICE-SERIAL>"]}
+{"utc": "2026-11-30T06:22:38.292+00:00", "host_monotonic_ns": 21983984000000, "event": "transport_changed", "transport": "fastboot", "adb_port": null}
+{"utc": "2026-11-30T06:23:25.477+00:00", "host_monotonic_ns": 22031171000000, "event": "usb_changed", "matching_interfaces": []}
+{"utc": "2026-11-30T06:23:25.477+00:00", "host_monotonic_ns": 22031171000000, "event": "transport_changed", "transport": "not_ready", "adb_port": null}
+{"utc": "2026-11-30T06:23:44.624+00:00", "host_monotonic_ns": 22050328000000, "event": "usb_changed", "matching_interfaces": ["USB\\VID_1D6B&PID_0104\\TB371FC-R108-STAGE1"]}
+{"utc": "2026-11-30T06:24:11.502+00:00", "host_monotonic_ns": 22077203000000, "event": "usb_changed", "matching_interfaces": ["USB\\VID_1D6B&PID_0104\\TB371FC-LINUX618-DIAG"]}
+{"utc": "2026-11-30T06:25:33.031+00:00", "host_monotonic_ns": 22158734000000, "event": "transport_changed", "transport": "adb", "adb_port": 5037}
+{"utc": "2026-11-30T06:25:33.572+00:00", "host_monotonic_ns": 22159265000000, "event": "shell_reachable"}
+{"utc": "2026-11-30T06:28:27.866+00:00", "host_monotonic_ns": 22333562000000, "event": "shell_unresponsive"}
+{"utc": "2026-11-30T06:28:57.947+00:00", "host_monotonic_ns": 22363640000000, "event": "usb_changed", "matching_interfaces": []}
+{"utc": "2026-11-30T06:28:57.947+00:00", "host_monotonic_ns": 22363640000000, "event": "transport_changed", "transport": "not_ready", "adb_port": null}
+{"utc": "2026-11-30T06:29:15.593+00:00", "host_monotonic_ns": 22381296000000, "event": "usb_changed", "matching_interfaces": ["USB\\VID_1D6B&PID_0104\\TB371FC-R108-STAGE1"]}
+{"utc": "2026-11-30T06:29:24.452+00:00", "host_monotonic_ns": 22390156000000, "event": "usb_changed", "matching_interfaces": []}
+{"utc": "2026-11-30T06:29:29.020+00:00", "host_monotonic_ns": 22394718000000, "event": "usb_changed", "matching_interfaces": ["USB\\VID_18D1&PID_D00D\\<DEVICE-SERIAL>"]}
+{"utc": "2026-11-30T06:29:29.020+00:00", "host_monotonic_ns": 22394718000000, "event": "transport_changed", "transport": "fastboot", "adb_port": null}
+{"utc": "2026-11-30T06:29:29.022+00:00", "host_monotonic_ns": 22394718000000, "event": "tablet_returned_to_fastboot", "serial": "<DEVICE-SERIAL>"}
+{"utc": "2026-11-30T06:29:29.022+00:00", "host_monotonic_ns": 22394718000000, "event": "capture_finished", "transport": "fastboot", "boot_completed": false}

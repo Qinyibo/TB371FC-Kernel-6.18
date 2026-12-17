@@ -1,0 +1,84 @@
+--- a/tb371fc.dts
++++ b/tb371fc.dts
+@@ -1189,7 +1189,7 @@
+ 					reg = <0x37>;
+ 					sound-name-prefix = "Secondary Right";
+ 					#sound-dai-cells = <0x01>;
+-					status = "disabled";
++					status = "okay";
+ 					compatible = "nxp,tfa9894\0tfa,tfa98xx";
+ 				};
+ 
+@@ -1199,7 +1199,7 @@
+ 					reg = <0x36>;
+ 					sound-name-prefix = "Secondary Left";
+ 					#sound-dai-cells = <0x01>;
+-					status = "disabled";
++					status = "okay";
+ 					compatible = "nxp,tfa9894\0tfa,tfa98xx";
+ 				};
+ 
+@@ -1209,7 +1209,7 @@
+ 					reg = <0x35>;
+ 					sound-name-prefix = "Primary Right";
+ 					#sound-dai-cells = <0x01>;
+-					status = "disabled";
++					status = "okay";
+ 					compatible = "nxp,tfa9894\0tfa,tfa98xx";
+ 				};
+ 
+@@ -4688,34 +4688,36 @@
+ 			};
+ 
+ 			pri-mi2s-active-state {
++				phandle = <0x114>;
+ 
+ 				sclk-pins {
++					output-high;
++					bias-disable;
++					drive-strength = <0x08>;
+ 					pins = "gpio138";
+ 					function = "mi2s0_sck";
+-					drive-strength = <0x08>;
+-					bias-disable;
+ 				};
+ 
+ 				ws-pins {
++					output-high;
++					bias-disable;
++					drive-strength = <0x08>;
+ 					pins = "gpio141";
+ 					function = "mi2s0_ws";
+-					drive-strength = <0x08>;
+-					output-high;
+ 				};
+ 
+ 				data0-pins {
++					bias-disable;
++					drive-strength = <0x08>;
+ 					pins = "gpio139";
+ 					function = "mi2s0_data0";
+-					drive-strength = <0x08>;
+-					bias-disable;
+-					output-high;
+ 				};
+ 
+ 				data1-pins {
++					bias-disable;
++					drive-strength = <0x08>;
+ 					pins = "gpio140";
+ 					function = "mi2s0_data1";
+-					drive-strength = <0x08>;
+-					output-high;
+ 				};
+ 			};
+ 
+@@ -5431,6 +5433,8 @@
+ 						qcom,protection-domain = "avs/audio\0msm/adsp/audio_pd";
+ 
+ 						dais {
++							pinctrl-0 = <0x114>;
++							pinctrl-names = "default";
+ 							phandle = <0x110>;
+ 							compatible = "qcom,q6afe-dais";
+ 							#address-cells = <0x01>;

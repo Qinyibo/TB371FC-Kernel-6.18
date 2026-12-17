@@ -1,0 +1,48 @@
+# TB371FC 实机验收证据：USB OTG 双角色切换 + exFAT + Android vold 自动挂载 + 深度待机与蓝牙音频体检
+# Date (CST): 2026-12-06 18:10–18:55
+# Device: device-01 (Lenovo TB371FC / SM8250, product: spinel, current-slot: a, unlocked: yes)
+# Kernel: 6.18.65-tb371fc-android16-firststage+ (CONFIG_EXFAT_FS=y, CONFIG_SND_USB_AUDIO=m, CONFIG_USB_DWC3_DUAL_ROLE=y, CONFIG_USB_ROLE_SWITCH=y)
+# Images (not committed to git):
+#   boot_a.img     SHA-256: 699bd1a8565016c7b6bc8b85deba66772759ac6aa2fc33530650fbf13357364e
+#   dtbo_a.img     SHA-256: 45fc5e3255adb44d9c3979bb6af9b87508da1508a9230585c38c976be45274c8
+#   vendor-ufs.raw SHA-256: b17d0c68c69b75dea5a589f0a173457a147bed690dc350568c69b33e0f2e3484
+#   super.img      SHA-256: e76fd51f46c90eba947407961434518f582fb826eb12727abc5f1f55eceefbd9
+
+=== 1. USB ROLE SWITCH & TYPE-C DUAL ROLE ===
+/sys/class/usb_role/a600000.usb-role-switch -> ../../devices/platform/soc@0/a6f8800.usb/a600000.usb/usb_role/a600000.usb-role-switch
+/sys/class/typec/port0/data_role: host [device]
+/sys/class/typec/port0/power_role: source [sink]
+/sys/class/typec/port0/preferred_role: sink
+
+=== 2. TCPM & XHCI USB FLASH DRIVE HOTPLUG TRACE ===
+[  398.800686] state change SRC_ATTACH_WAIT -> SRC_ATTACHED [delayed 200 ms]
+[  398.800695] vbus:=1 charge=0
+[  399.050808] Requesting mux state 1, usb-role 1, orientation 1
+[  399.051022] VBUS on
+[  399.051043] state change SRC_STARTUP -> SRC_READY [rev3 NONE_AMS]
+[  399.161853] xhci-hcd xhci-hcd.1.auto: xHCI Host Controller
+[  399.416069] usb 1-1: new high-speed USB device number 2 using xhci-hcd
+[  399.562158] scsi host1: usb-storage 1-1:1.0
+[  400.583686] scsi 1:0:0:0: Direct-Access     VendorCo ProductCode      2.00 PQ: 0 ANSI: 4
+[  400.672164] sd 1:0:0:0: [sdg] Attached SCSI removable disk
+[  404.336390] usb 1-1: USB disconnect, device number 2
+[  404.362724] xhci-hcd xhci-hcd.1.auto: remove, state 4
+[  410.232359] Requesting mux state 1, usb-role 2, orientation 1
+[  410.232753] state change SNK_DISCOVERY -> SNK_READY [rev3 NONE_AMS]
+
+=== 3. ANDROID VOLD AUTO-MOUNT & EXFAT ===
+CONFIG_EXFAT_FS=y
+CONFIG_VFAT_FS=y
+/vendor/fstab0:
+  /devices/platform/soc@0/a6f8800.usb* auto auto defaults voldmanaged=usbotg:auto
+User physical USB flash drive test: PASS (Android notification + Files app mounted & browsable, ADB auto-restored on reconnect)
+
+=== 4. SCREEN-OFF USB & WAKEUP SOURCES AUDIT ===
+Screen-off 8s check: mWakefulness=Dozing, udc/state=configured (no disconnect)
+/sys/power/mem_sleep: [s2idle]
+Active wakeup sources (while USB connected to host): only a600000.usb (expected by 0013 keep-awake patch; released via pm_relax on unplug). No abnormal kernel wakeup sources.
+
+=== 5. BLUETOOTH AUDIO HAL STATUS ===
+audioserver  android.hardware.bluetooth.audio-service-system (running)
+bluetooth    android.hardware.bluetooth-service.btlinux (running)
+bluetooth    com.android.bluetooth (running)

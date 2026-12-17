@@ -1,0 +1,44 @@
+TB371FC R5 A-slot recovery kexec handoff test on 2026-11-21 (Asia/Shanghai)
+Image tb371fc-r108-kexec-handoff.img SHA256 746a459f0d34f243e7c70bf4146cca8aa35be7b34fc651273ab8fff9650aa4c7
+Before flash: R5 A slot, recovery_a/vbmeta_a/dtbo_a matched local archives 3/3.
+Fastboot: current-slot=a, is-userspace=no, partition-size:recovery_a=0x6400000, unlocked=yes
+Sending 'recovery_a' (83440 KB)                    OKAY [  2.108s]
+Writing 'recovery_a'                               OKAY [  0.226s]
+Rebooting into recovery                            OKAY [  0.002s]
+
+Stage 1 CDC ACM excerpt (USB 1d6b:0104, COM3)
+TB371FC-R108-STAGE1
+kernel: 4.19.325-perf+-recovery-kexec
+online CPUs: 0-7
+[    1.586314] TB371FC-R108-STAGE1: CDC ACM bound to a600000.dwc3
+[    3.171225] TB371FC USB gadget report: 6.18 diagnostic kexec_loaded=1
+[    3.171680] TB371FC USB gadget report: 6.18 handoff armed: disconnecting USB and executing kexec in 12 seconds
+TB371FC-R108-STAGE1 END
+
+Host timeline (seconds after the serial port appeared)
++0.62  stage 1 CDC ACM present on COM3
++5.57  stage 1 USB disconnected (handoff unbind)
++43.96 TB371FC-R108-STAGE1 present again, kernel time restarted at 1.58 s
+TB371FC-LINUX618-DIAG never enumerated. The tablet rebooted into recovery and repeated the handoff.
+
+Rollback after the user entered bootloader Fastboot
+[00:57:19] Waiting for <DEVICE-SERIAL> in Fastboot (up to 600s)...
+[00:57:53] fastboot: current-slot: a Finished. Total time: 0.012s | partition-size:recovery_a:  0x6400000 Finished. Total time: 0.003s
+[00:57:53] Restoring exact recovery_a archive (TWRP)
+[00:57:55] Sending 'recovery_a' (102400 KB)                   OKAY [  2.572s]
+[00:57:56] Writing 'recovery_a'                               OKAY [  0.205s]
+[00:57:56] Finished. Total time: 2.795s
+[00:57:56] Rebooting                                          OKAY [  0.000s]
+[00:57:56] Finished. Total time: 0.000s
+[00:57:56] Waiting for ADB (TWRP or R5)...
+[00:58:19] In TWRP, reading hashes then twrp reboot
+[00:58:20] TWRP: 2fb51812b4625573a6ee654b093731a56720fde5a68fa9552acda6a8bd464fd7  /dev/block/by-name/recovery_a
+[00:58:20] TWRP: 5faf802f3d821512505c42a9fa0dba5b969f135fd5ec3bf6686e8448e741a169  /dev/block/by-name/vbmeta_a
+[00:58:20] TWRP: d82c51b5b85c8a9c7d8a163d4fc24e61f7abbd93f5728a7235dcfb809e3b8b17  /dev/block/by-name/dtbo_a
+[00:58:20] command is: 'reboot' and there is no value
+[00:58:20] Done processing script file
+[00:58:50] sys.boot_completed=1 build=OPD2413_16.0.0.210(CN01) slot=_a kernel=4.19.325-perf+ #50 SMP PREEMPT Tue Nov 10 2026 21:00:00 +0800
+[00:58:51] recovery_a live=2fb51812b4625573a6ee654b093731a56720fde5a68fa9552acda6a8bd464fd7 match=True
+[00:58:51] vbmeta_a live=5faf802f3d821512505c42a9fa0dba5b969f135fd5ec3bf6686e8448e741a169 match=True
+[00:58:51] dtbo_a live=d82c51b5b85c8a9c7d8a163d4fc24e61f7abbd93f5728a7235dcfb809e3b8b17 match=True
+[00:58:51] Matched 3/3

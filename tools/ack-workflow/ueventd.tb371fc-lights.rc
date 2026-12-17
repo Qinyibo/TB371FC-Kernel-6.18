@@ -1,0 +1,2 @@
+# The paired KTZ8866 driver registers the internal panel backlight under this class name.
+/sys/class/backlight/panel0-backlight brightness 0664 root system

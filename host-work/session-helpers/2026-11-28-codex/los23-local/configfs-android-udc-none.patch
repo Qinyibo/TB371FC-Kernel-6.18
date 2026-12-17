@@ -1,0 +1,6 @@
+--- a/drivers/usb/gadget/configfs.c
++++ b/drivers/usb/gadget/configfs.c
+@@ -289 +289,2 @@
+-	if (!strlen(name)) {
++	/* Android init uses "none" as the UDC unbind token. */
++	if (!strlen(name) || strcmp(name, "none") == 0) {

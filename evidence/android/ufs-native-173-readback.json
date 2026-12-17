@@ -1,0 +1,25 @@
+{
+  "boot_id": "89c3b02c-0088-4763-a4ad-adeb2faab960",
+  "reads": [
+    {
+      "partition": "super",
+      "bytes": 2097152,
+      "sha256": "e997550814fc5ecca347a97930d953152a8fa97d8b050411166044008c66c4df"
+    },
+    {
+      "partition": "boot_a",
+      "bytes": 4096,
+      "sha256": "8a63217d92ba20cc94649e8ab1ef4d13e2f44185a7f8fdbc977e4e3aad53f7db"
+    },
+    {
+      "partition": "vbmeta_a",
+      "bytes": 65536,
+      "sha256": "5faf802f3d821512505c42a9fa0dba5b969f135fd5ec3bf6686e8448e741a169"
+    },
+    {
+      "partition": "vbmeta_system_a",
+      "bytes": 65536,
+      "sha256": "848f04a7cf01cbfc68640ece4895e1aa00c6ba5cbf385c81b395f51da0829fef"
+    }
+  ]
+}
