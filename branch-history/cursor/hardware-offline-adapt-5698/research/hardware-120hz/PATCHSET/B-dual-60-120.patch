@@ -1,0 +1,29 @@
+Subject: [PATCH] drm/panel: nt36523: keep 60Hz and add test-122 120Hz mode
+
+状态：静态检查通过 / 编译通过：否 / 真机待验收。
+60Hz 留在第一项。120Hz 用 vtotal 2050。不改背光和触控。
+
+--- a/drivers/gpu/drm/panel/panel-novatek-nt36523.c
++++ b/drivers/gpu/drm/panel/panel-novatek-nt36523.c
+@@ -9,6 +9,21 @@
+ 		.vsync_start = 3916,
+ 		.vsync_end = 3918,
+ 		.vtotal = 4100,
++		.type = DRM_MODE_TYPE_DRIVER | DRM_MODE_TYPE_PREFERRED,
++		.width_mm = 274,
++		.height_mm = 171,
++	},
++	{
++		.clock = 858540,
++		.hdisplay = 2944,
++		.hsync_start = 3346,
++		.hsync_end = 3370,
++		.htotal = 3490,
++		.vdisplay = 1840,
++		.vsync_start = 1916,
++		.vsync_end = 1918,
++		.vtotal = 2050,
++		.type = DRM_MODE_TYPE_DRIVER,
+ 		.width_mm = 274,
+ 		.height_mm = 171,
+ 	},

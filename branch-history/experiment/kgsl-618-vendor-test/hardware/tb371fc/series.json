@@ -1,0 +1,348 @@
+{
+  "upstream": "c22205f6c5bc5c483d45ffd8d39340a505976a2a",
+  "upstream_url": "https://android.googlesource.com/kernel/common",
+  "release_tree": "26fcec53b66ea85a00aaf7f2bf4ace516fe69cb6",
+  "patches": [
+    {
+      "id": "memory",
+      "function": "Android ashmem 与 memfd 兼容",
+      "file": "01-memory.patch",
+      "source_commits": [
+        "14bf1ea90aae157a0be3182d6cdbf23f262ca2c1",
+        "a75795364cfd16a9b9201669aa54932de712f7df"
+      ],
+      "source_branch": "release/6.18-preview-v1",
+      "depends_on": [],
+      "conflicts": [],
+      "default": true,
+      "build": "UNKNOWN",
+      "device": "UNKNOWN",
+      "known_issues": "发布源码对应的全功能候选仍需独立构建、打包与实机验证。",
+      "rollback": "从固定上游在新目录重新生成源码。板级配置依赖完整系列。",
+      "paths": [
+        "mm/Kconfig",
+        "mm/memfd-ashmem-shim-internal.h",
+        "mm/memfd-ashmem-shim.c",
+        "mm/memfd-ashmem-shim.h",
+        "mm/shmem.c"
+      ]
+    },
+    {
+      "id": "display",
+      "function": "Adreno 650 / DPU / 双 DSI、60/120/144 Hz 与 KTZ8866",
+      "file": "02-display.patch",
+      "source_commits": [
+        "14bf1ea90aae157a0be3182d6cdbf23f262ca2c1",
+        "a75795364cfd16a9b9201669aa54932de712f7df"
+      ],
+      "source_branch": "release/6.18-preview-v1",
+      "depends_on": [],
+      "conflicts": [],
+      "default": true,
+      "build": "UNKNOWN",
+      "device": "UNKNOWN",
+      "known_issues": "发布源码对应的全功能候选仍需独立构建、打包与实机验证。",
+      "rollback": "从固定上游在新目录重新生成源码。板级配置依赖完整系列。",
+      "paths": [
+        "Documentation/devicetree/bindings/display/msm/dsi-phy-7nm.yaml",
+        "Documentation/devicetree/bindings/display/panel/novatek,nt36523.yaml",
+        "Documentation/devicetree/bindings/leds/backlight/lenovo,tb371fc-ktz8866.yaml",
+        "drivers/clk/clk.c",
+        "drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_0_sm8250.h",
+        "drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c",
+        "drivers/gpu/drm/msm/dsi/dsi_manager.c",
+        "drivers/gpu/drm/msm/dsi/phy/dsi_phy.c",
+        "drivers/gpu/drm/msm/dsi/phy/dsi_phy.h",
+        "drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c",
+        "drivers/gpu/drm/panel/panel-novatek-nt36523.c",
+        "drivers/video/backlight/Kconfig",
+        "drivers/video/backlight/Makefile",
+        "drivers/video/backlight/tb371fc-ktz8866.c"
+      ]
+    },
+    {
+      "id": "input",
+      "function": "NT36523 触控、手写笔及 I²C HID",
+      "file": "03-input.patch",
+      "source_commits": [
+        "14bf1ea90aae157a0be3182d6cdbf23f262ca2c1",
+        "a75795364cfd16a9b9201669aa54932de712f7df"
+      ],
+      "source_branch": "release/6.18-preview-v1",
+      "depends_on": [],
+      "conflicts": [],
+      "default": true,
+      "build": "UNKNOWN",
+      "device": "UNKNOWN",
+      "known_issues": "发布源码对应的全功能候选仍需独立构建、打包与实机验证。",
+      "rollback": "从固定上游在新目录重新生成源码。板级配置依赖完整系列。",
+      "paths": [
+        "Documentation/devicetree/bindings/input/hid-over-i2c.yaml",
+        "drivers/hid/i2c-hid/i2c-hid-of.c",
+        "drivers/input/touchscreen/Kconfig",
+        "drivers/input/touchscreen/Makefile",
+        "drivers/input/touchscreen/nt36523/Kconfig",
+        "drivers/input/touchscreen/nt36523/Makefile",
+        "drivers/input/touchscreen/nt36523/nt36xxx.c",
+        "drivers/input/touchscreen/nt36523/nt36xxx.h",
+        "drivers/input/touchscreen/nt36523/nt36xxx_fw_update.c",
+        "drivers/input/touchscreen/nt36523/nt36xxx_mem_map.h"
+      ]
+    },
+    {
+      "id": "power",
+      "function": "PM8150B 充电、SMB1396 PPS、SPMI、电量计",
+      "file": "04-power.patch",
+      "source_commits": [
+        "14bf1ea90aae157a0be3182d6cdbf23f262ca2c1",
+        "a75795364cfd16a9b9201669aa54932de712f7df"
+      ],
+      "source_branch": "release/6.18-preview-v1",
+      "depends_on": [],
+      "conflicts": [],
+      "default": true,
+      "build": "UNKNOWN",
+      "device": "UNKNOWN",
+      "known_issues": "发布源码对应的全功能候选仍需独立构建、打包与实机验证。",
+      "rollback": "从固定上游在新目录重新生成源码。板级配置依赖完整系列。",
+      "paths": [
+        "drivers/power/supply/Kconfig",
+        "drivers/power/supply/Makefile",
+        "drivers/power/supply/mm8013.c",
+        "drivers/power/supply/qcom_pm8150b_charger.c",
+        "drivers/power/supply/tb371fc_smb1396_pps.c",
+        "drivers/spmi/spmi-pmic-arb.c"
+      ]
+    },
+    {
+      "id": "usb",
+      "function": "DWC3 gadget 休眠策略和 PS5169 Type-C mux",
+      "file": "05-usb.patch",
+      "source_commits": [
+        "14bf1ea90aae157a0be3182d6cdbf23f262ca2c1",
+        "a75795364cfd16a9b9201669aa54932de712f7df"
+      ],
+      "source_branch": "release/6.18-preview-v1",
+      "depends_on": [],
+      "conflicts": [],
+      "default": true,
+      "build": "UNKNOWN",
+      "device": "UNKNOWN",
+      "known_issues": "发布源码对应的全功能候选仍需独立构建、打包与实机验证。",
+      "rollback": "从固定上游在新目录重新生成源码。板级配置依赖完整系列。",
+      "paths": [
+        "drivers/usb/dwc3/core.c",
+        "drivers/usb/dwc3/gadget.c",
+        "drivers/usb/typec/mux/Kconfig",
+        "drivers/usb/typec/mux/Makefile",
+        "drivers/usb/typec/mux/ps5169.c"
+      ]
+    },
+    {
+      "id": "storage",
+      "function": "SDHCI MSM 与外置存储",
+      "file": "06-storage.patch",
+      "source_commits": [
+        "14bf1ea90aae157a0be3182d6cdbf23f262ca2c1",
+        "a75795364cfd16a9b9201669aa54932de712f7df"
+      ],
+      "source_branch": "release/6.18-preview-v1",
+      "depends_on": [],
+      "conflicts": [],
+      "default": true,
+      "build": "UNKNOWN",
+      "device": "UNKNOWN",
+      "known_issues": "发布源码对应的全功能候选仍需独立构建、打包与实机验证。",
+      "rollback": "从固定上游在新目录重新生成源码。板级配置依赖完整系列。",
+      "paths": [
+        "Documentation/devicetree/bindings/mmc/sdhci-msm.yaml",
+        "drivers/mmc/host/sdhci-msm.c"
+      ]
+    },
+    {
+      "id": "venus",
+      "function": "Venus 解码会话、DMA-BUF 生命周期与可见区",
+      "file": "07-venus.patch",
+      "source_commits": [
+        "14bf1ea90aae157a0be3182d6cdbf23f262ca2c1",
+        "a75795364cfd16a9b9201669aa54932de712f7df"
+      ],
+      "source_branch": "release/6.18-preview-v1",
+      "depends_on": [],
+      "conflicts": [],
+      "default": true,
+      "build": "UNKNOWN",
+      "device": "UNKNOWN",
+      "known_issues": "发布源码对应的全功能候选仍需独立构建、打包与实机验证。",
+      "rollback": "从固定上游在新目录重新生成源码。板级配置依赖完整系列。",
+      "paths": [
+        "drivers/media/platform/qcom/venus/hfi.c",
+        "drivers/media/platform/qcom/venus/vdec.c"
+      ]
+    },
+    {
+      "id": "camera",
+      "function": "S5K4H7、HI1339 和 GT9772",
+      "file": "08-camera.patch",
+      "source_commits": [
+        "14bf1ea90aae157a0be3182d6cdbf23f262ca2c1",
+        "a75795364cfd16a9b9201669aa54932de712f7df"
+      ],
+      "source_branch": "release/6.18-preview-v1",
+      "depends_on": [],
+      "conflicts": [],
+      "default": true,
+      "build": "UNKNOWN",
+      "device": "UNKNOWN",
+      "known_issues": "发布源码对应的全功能候选仍需独立构建、打包与实机验证。",
+      "rollback": "从固定上游在新目录重新生成源码。板级配置依赖完整系列。",
+      "paths": [
+        "drivers/media/i2c/Kconfig",
+        "drivers/media/i2c/Makefile",
+        "drivers/media/i2c/hi1339-raw.c",
+        "drivers/media/i2c/s5k4h7.c",
+        "drivers/media/i2c/tb371fc_gt9772.c"
+      ]
+    },
+    {
+      "id": "audio",
+      "function": "QS TFA98xx 功放驱动与 Kbuild",
+      "file": "09-audio.patch",
+      "source_commits": [
+        "14bf1ea90aae157a0be3182d6cdbf23f262ca2c1",
+        "a75795364cfd16a9b9201669aa54932de712f7df"
+      ],
+      "source_branch": "release/6.18-preview-v1",
+      "depends_on": [],
+      "conflicts": [],
+      "default": true,
+      "build": "UNKNOWN",
+      "device": "UNKNOWN",
+      "known_issues": "发布源码对应的全功能候选仍需独立构建、打包与实机验证。",
+      "rollback": "从固定上游在新目录重新生成源码。板级配置依赖完整系列。",
+      "paths": [
+        "sound/soc/codecs/Kconfig",
+        "sound/soc/codecs/Makefile",
+        "sound/soc/codecs/tfa98xx-downstream/config.h",
+        "sound/soc/codecs/tfa98xx-downstream/dbgprint.h",
+        "sound/soc/codecs/tfa98xx-downstream/tfa.h",
+        "sound/soc/codecs/tfa98xx-downstream/tfa2_tfafieldnames_N1C.h",
+        "sound/soc/codecs/tfa98xx-downstream/tfa9872_device_genregs_POR.h",
+        "sound/soc/codecs/tfa98xx-downstream/tfa9872_tfafieldnames.h",
+        "sound/soc/codecs/tfa98xx-downstream/tfa9873_tfafieldnames.h",
+        "sound/soc/codecs/tfa98xx-downstream/tfa9873_tfafieldnames_B0.h",
+        "sound/soc/codecs/tfa98xx-downstream/tfa9874_tfafieldnames.h",
+        "sound/soc/codecs/tfa98xx-downstream/tfa9875_tfafieldnames.h",
+        "sound/soc/codecs/tfa98xx-downstream/tfa9875_tfafieldnames_A1.h",
+        "sound/soc/codecs/tfa98xx-downstream/tfa9878_tfafieldnames.h",
+        "sound/soc/codecs/tfa98xx-downstream/tfa9887_tfafieldnames.h",
+        "sound/soc/codecs/tfa98xx-downstream/tfa9890_tfafieldnames.h",
+        "sound/soc/codecs/tfa98xx-downstream/tfa9891_genregs.h",
+        "sound/soc/codecs/tfa98xx-downstream/tfa9891_tfafieldnames.h",
+        "sound/soc/codecs/tfa98xx-downstream/tfa9894_tfafieldnames.h",
+        "sound/soc/codecs/tfa98xx-downstream/tfa9894_tfafieldnames_N2.h",
+        "sound/soc/codecs/tfa98xx-downstream/tfa9896_tfafieldnames.h",
+        "sound/soc/codecs/tfa98xx-downstream/tfa98xx.c",
+        "sound/soc/codecs/tfa98xx-downstream/tfa98xx.h",
+        "sound/soc/codecs/tfa98xx-downstream/tfa98xx_genregs_N1C.h",
+        "sound/soc/codecs/tfa98xx-downstream/tfa98xx_parameters.h",
+        "sound/soc/codecs/tfa98xx-downstream/tfa98xx_tfafieldnames.h",
+        "sound/soc/codecs/tfa98xx-downstream/tfa9912_device_genregs.h",
+        "sound/soc/codecs/tfa98xx-downstream/tfa9912_tfafieldnames.h",
+        "sound/soc/codecs/tfa98xx-downstream/tfa_container.c",
+        "sound/soc/codecs/tfa98xx-downstream/tfa_container.h",
+        "sound/soc/codecs/tfa98xx-downstream/tfa_device.h",
+        "sound/soc/codecs/tfa98xx-downstream/tfa_dsp.c",
+        "sound/soc/codecs/tfa98xx-downstream/tfa_dsp_fw.h",
+        "sound/soc/codecs/tfa98xx-downstream/tfa_ext.h",
+        "sound/soc/codecs/tfa98xx-downstream/tfa_init.c",
+        "sound/soc/codecs/tfa98xx-downstream/tfa_internal.h",
+        "sound/soc/codecs/tfa98xx-downstream/tfa_service.h"
+      ]
+    },
+    {
+      "id": "biometrics-stylus",
+      "function": "QSEECom、Goodix 指纹与 CTN730 笔充电",
+      "file": "10-biometrics-stylus.patch",
+      "source_commits": [
+        "14bf1ea90aae157a0be3182d6cdbf23f262ca2c1",
+        "a75795364cfd16a9b9201669aa54932de712f7df"
+      ],
+      "source_branch": "release/6.18-preview-v1",
+      "depends_on": [],
+      "conflicts": [],
+      "default": true,
+      "build": "UNKNOWN",
+      "device": "UNKNOWN",
+      "known_issues": "发布源码对应的全功能候选仍需独立构建、打包与实机验证。",
+      "rollback": "从固定上游在新目录重新生成源码。板级配置依赖完整系列。",
+      "paths": [
+        "drivers/firmware/qcom/qcom_scm.c",
+        "drivers/input/misc/Kconfig",
+        "drivers/input/misc/Makefile",
+        "drivers/input/misc/tb371fc_ctn730.c",
+        "drivers/input/misc/tb371fc_goodix_fp.c",
+        "drivers/tee/Kconfig",
+        "drivers/tee/Makefile",
+        "drivers/tee/tb371fc_qseecom_compat.c",
+        "include/linux/firmware/qcom/qcom_scm.h"
+      ]
+    },
+    {
+      "id": "bluetooth",
+      "function": "AF_BLUETOOTH namespace 兼容",
+      "file": "11-bluetooth.patch",
+      "source_commits": [
+        "14bf1ea90aae157a0be3182d6cdbf23f262ca2c1",
+        "a75795364cfd16a9b9201669aa54932de712f7df"
+      ],
+      "source_branch": "release/6.18-preview-v1",
+      "depends_on": [],
+      "conflicts": [],
+      "default": true,
+      "build": "UNKNOWN",
+      "device": "UNKNOWN",
+      "known_issues": "发布源码对应的全功能候选仍需独立构建、打包与实机验证。",
+      "rollback": "从固定上游在新目录重新生成源码。板级配置依赖完整系列。",
+      "paths": [
+        "net/bluetooth/af_bluetooth.c"
+      ]
+    },
+    {
+      "id": "board",
+      "function": "SM8250 TB371FC UFS DTS、普通启动 overlay 和 defconfig",
+      "file": "12-board.patch",
+      "source_commits": [
+        "14bf1ea90aae157a0be3182d6cdbf23f262ca2c1",
+        "a75795364cfd16a9b9201669aa54932de712f7df"
+      ],
+      "source_branch": "release/6.18-preview-v1",
+      "depends_on": [
+        "memory",
+        "display",
+        "input",
+        "power",
+        "usb",
+        "storage",
+        "venus",
+        "camera",
+        "audio",
+        "biometrics-stylus",
+        "bluetooth"
+      ],
+      "conflicts": [],
+      "default": true,
+      "build": "UNKNOWN",
+      "device": "UNKNOWN",
+      "known_issues": "发布源码对应的全功能候选仍需独立构建、打包与实机验证。",
+      "rollback": "从固定上游在新目录重新生成源码。板级配置依赖完整系列。",
+      "paths": [
+        "Documentation/devicetree/bindings/arm/qcom.yaml",
+        "arch/arm64/boot/dts/qcom/Makefile",
+        "arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-ordinary.dtso",
+        "arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-ufs.dts",
+        "arch/arm64/configs/tb371fc_defconfig"
+      ]
+    }
+  ]
+}

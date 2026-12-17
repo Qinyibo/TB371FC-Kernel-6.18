@@ -1,0 +1,17 @@
+CC [M]  drivers/video/backlight/tb371fc-ktz8866.mod.o
+  LD [M]  drivers/video/backlight/tb371fc-ktz8866.ko
+  GEN     Makefile
+  CALL    /var/tmp/tb371fc-los23-local-20261128/kernel-memfd-ashmem-r1/source/scripts/checksyscalls.sh
+  CC [M]  drivers/gpu/drm/panel/panel-novatek-nt36523.o
+  MODPOST Module.symvers
+  CC [M]  drivers/gpu/drm/panel/panel-novatek-nt36523.mod.o
+  LD [M]  drivers/gpu/drm/panel/panel-novatek-nt36523.ko
+make[1]: Leaving directory '/var/tmp/tb371fc-los23-local-20261128/kernel-memfd-ashmem-nmi-r1/out'
+make: Leaving directory '/var/tmp/tb371fc-los23-local-20261128/kernel-memfd-ashmem-r1/source'
+ffff800080411780 T memfd_ashmem_shim_ioctl
+f29e1778ea67760eac9c3f8e0fdfbd82f1b2e90332831abe6eec835434416cb5  .config
+1f6416f93b1fd733d92cb5ad3c11424abe33a04fafe63f1e795cec4811b04f08  arch/arm64/boot/Image
+ac4b8ab96bf9a68290154392b2592910ae0d5b0ad15e7079f54adc173c0f0e77  drivers/mmc/host/sdhci-msm.ko
+a889f78aef3b6344e075d0aefd165d3ba94d27c62d4411cdb395f8af5d50efd3  drivers/video/backlight/tb371fc-ktz8866.ko
+c252e49dfb4813949bb6cbd015eaf7d9bb21d508fd6058d0db06eddad1c408b9  drivers/gpu/drm/panel/panel-novatek-nt36523.ko
+6528567b7d1dc2eaad945d2db3cf33e0d28fe490a9c71db1c4e7e8b76252b397  Module.symvers

@@ -1,0 +1,62 @@
+2026-12-01T03:42:04.237258+08:00 authenticated guest
+exit=0
+0
+1
+6.18.64-tb371fc-android16-firststage
+
+2026-12-01T03:42:04.649278+08:00 apply runtime controls
+exit=0
+0-7
+211.32 1558.18
+235 47 7:2 /local/tmp/tb371fc-lights /sys/class/backlight rw,nosuid,nodev,noatime shared:30 - ext4 /dev/block/loop2 rw,seclabel
+123 43 7:2 / /data rw,nosuid,nodev,noatime shared:30 - ext4 /dev/block/loop2 rw,seclabel
+211.53 1558.33
+700 0 0 /sys/class/backlight
+700 0 0 /dev/block/bootdevice
+700 0 0 /dev/block/bootdevice/by-name
+755 0 0 /sys/class/backlight
+711 0 0 /dev/block/bootdevice
+711 0 0 /dev/block/bootdevice/by-name
+nobootanimation=1
+
+2026-12-01T03:42:08.805434+08:00 sample
+exit=0
+boot_completed=
+215.75 1562.81
+e26861c2-b1a1-41ef-ba06-63ec4d0deea0
+908
+Service persistent_data_block: not found
+stopped
+
+
+2026-12-01T03:42:13.003106+08:00 sample
+exit=0
+boot_completed=
+219.93 1574.26
+e26861c2-b1a1-41ef-ba06-63ec4d0deea0
+908
+Service persistent_data_block: not found
+stopped
+
+
+2026-12-01T03:42:17.180942+08:00 sample
+exit=0
+boot_completed=
+224.10 1592.51
+e26861c2-b1a1-41ef-ba06-63ec4d0deea0
+908
+Service persistent_data_block: not found
+stopped
+
+
+2026-12-01T03:42:21.371415+08:00 sample
+exit=0
+boot_completed=
+228.29 1613.68
+e26861c2-b1a1-41ef-ba06-63ec4d0deea0
+908 2451
+Service persistent_data_block: not found
+stopped
+
+
+2026-12-01T03:42:25.537992+08:00 sample

@@ -1,0 +1,31 @@
+/dts-v1/;
+/ {
+	#address-cells = <2>;
+	#size-cells = <2>;
+
+	vreg_s6a: vreg-s6a { regulator-name = "vreg_s6a"; };
+	vreg_s8c: vreg-s8c { regulator-name = "vreg_s8c"; };
+	vreg_s5a: vreg-s5a { regulator-name = "vreg_s5a"; };
+	vreg_s4a: vreg-s4a { regulator-name = "vreg_s4a"; };
+	vreg_l5a: vreg-l5a { regulator-name = "vreg_l5a"; };
+	vreg_l9a: vreg-l9a { regulator-name = "vreg_l9a"; };
+
+	tlmm: pinctrl {
+		#gpio-cells = <2>;
+	};
+
+	pcie0: pcie@1c00000 {
+		reg = <0x0 0x1c00000 0x0 0x1000>;
+		status = "disabled";
+	};
+
+	pcie0_phy: phy@1c06000 {
+		reg = <0x0 0x1c06000 0x0 0x1000>;
+		status = "disabled";
+	};
+
+	pcieport0: pcie-port {
+		#address-cells = <3>;
+		#size-cells = <2>;
+	};
+};

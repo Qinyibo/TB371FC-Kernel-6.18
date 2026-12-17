@@ -1,0 +1,54 @@
+Subject: [PATCH] drm/msm/dpu: arm the frame-done watchdog before kickoff
+
+dpu_crtc_commit_kickoff() and its clone-mode counterpart arm the
+frame-done watchdog after dpu_encoder_kickoff() has written CTL and
+started the interface.  In video mode the frame-done completion is
+delivered by the periodic vblank IRQ (dpu_encoder_phys_vid.c:363),
+so a vblank can arrive between the kickoff and the arm: the callback
+clears frame_done_timeout_ms and deletes the timer, and the commit
+thread then re-arms it with no frame outstanding.  The stale timer
+fires ~5 frames later while a later frame is in flight and reports
+'frame done timeout', which dpu_crtc_frame_event_work() treats as a
+completed frame (complete_all + release_bw) even though the hardware
+has not finished.  Arm the watchdog first so a completion can always
+clear it; a genuinely missing completion still times out.
+
+Signed-off-by: TB371FC offline analysis
+---
+--- /var/tmp/dpu_crtc.pretest090.c	2026-12-01 09:19:46.842561149 +0800
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
+@@ -1014,13 +1014,19 @@
+ 	 * Kickoff real time encoder last as it's the encoder that
+ 	 * will do the flush
+ 	 */
+-	dpu_encoder_kickoff(wb_encoder);
+-	dpu_encoder_kickoff(rt_encoder);
+-
+-	/* Don't start frame done timers until the kickoffs have finished */
++	/*
++	 * Arm the frame-done watchdogs before kicking off.  A frame can
++	 * complete as soon as CTL is started, and the completion callback
++	 * clears the pending flag; arming afterwards would leave the timer
++	 * running with no frame outstanding, so it would fire as a spurious
++	 * "frame done timeout" while a later frame is still in flight.
++	 */
+ 	dpu_encoder_start_frame_done_timer(wb_encoder);
+ 	dpu_encoder_start_frame_done_timer(rt_encoder);
+ 
++	dpu_encoder_kickoff(wb_encoder);
++	dpu_encoder_kickoff(rt_encoder);
++
+ 	return 0;
+ }
+ 
+@@ -1069,8 +1075,9 @@
+ 
+ 		drm_for_each_encoder_mask(encoder, crtc->dev,
+ 				crtc->state->encoder_mask) {
+-			dpu_encoder_kickoff(encoder);
++			/* arm first: see dpu_crtc_kickoff_clone_mode() */
+ 			dpu_encoder_start_frame_done_timer(encoder);
++			dpu_encoder_kickoff(encoder);
+ 		}
+ 	}
+ 

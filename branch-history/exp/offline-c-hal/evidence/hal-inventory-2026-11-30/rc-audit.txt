@@ -1,0 +1,29 @@
+== file counts ==
+rc files parsed      114
+define >=1 service   106
+define 0 services    8
+
+== files that define no service (they only carry on/property triggers) ==
+  etc/init/hw/init.qcom.usb.rc
+  etc/init/hw/init.target.wigig.rc
+  etc/init/init-qcril-data.rc
+  etc/init/init.qti.qcv.rc
+  etc/init/init.vendor.sensors.rc
+  etc/init/ipa_fws.rc
+  etc/init/ipacm.rc
+  etc/init/qmipriod.debug.rc
+
+== import statements and whether the target exists ==
+OK    /vendor/etc/init/hw/init.qcom.factory.rc
+MISS  /vendor/etc/init/hw/init.qcom.test.rc
+OK    /vendor/etc/init/hw/init.qcom.usb.rc
+MISS  /vendor/etc/init/hw/init.qti.ufs.rc
+OK    /vendor/etc/init/hw/init.target.rc
+
+== service declaration arithmetic ==
+declarations         206
+unique names         203
+duplicated names     3
+  dup: time_daemon
+  dup: vendor.audio-hal
+  dup: wpa_supplicant

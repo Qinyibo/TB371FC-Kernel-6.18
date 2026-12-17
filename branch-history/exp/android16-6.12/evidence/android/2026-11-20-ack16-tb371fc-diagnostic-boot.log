@@ -1,0 +1,18 @@
+Pinned AOSP mkbootimg 167f905b0c2bf311fedb039e8b30840176750ae8
+
+Shell syntax
+PASS
+
+Host fixture checks
+PASS: one primary UDC, device files and mounts mocked
+PASS: absent primary UDC, device files and mounts mocked
+PASS: ambiguous primary UDC, device files and mounts mocked
+
+Repack and unpack checks
+usb2: identical repack and verified unpacked contents
+usb2-ufs: identical repack and verified unpacked contents
+Shared initramfs digest: c7a0e100b870e55f012135f17e05282485b10a52bb76cad84422e02a0a47e531
+./tb371fc-ack16-usb2-diag.img: OK
+./tb371fc-ack16-usb2-ufs-diag.img: OK
+
+State: BUILD_ONLY. No physical device operation.

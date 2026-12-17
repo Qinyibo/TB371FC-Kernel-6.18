@@ -1,0 +1,11 @@
+## NT36523 module build
+
+- Date: 2026-12-11 20:13 CST
+- Source: `/hy-tmp/ack-61865-planA/src/kernel_common`
+- Output: `/hy-tmp/ack-61865-planA/out`
+- Command: `make -C ... O=... ARCH=arm64 LLVM=1 LLVM_IAS=1 drivers/input/touchscreen/nt36523/nt36523_ts.ko`
+- Result: `BUILD_RC=0`
+- Artifact size: `614408` bytes
+- Artifact SHA-256: `684a2025dd7528693287750e5318d2ee9cd54d8ce9db46db61881967ecc482a0`
+- vermagic: `6.18.65-tb371fc-android16-firststage+ SMP preempt mod_unload modversions aarch64`
+- Modpost emitted three existing export-prototype warnings for `cpufreq_frequency_table_verify`, `inet_rcv_saddr_equal`, `inet_sk_get_local_port_range`, and did not fail the build.

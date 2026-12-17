@@ -1,0 +1,261 @@
+[    2.600712] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+[    2.602278] TB371FC_ANDROID_IMAGE_READY system 1334270741
+TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+TB371FC_ANDROID_IMAGE_READY system 1334270741
+[    2.657695] TB371FC_ANDROID_IMAGE_ACCEPT system 1330782948
+TB371FC_ANDROID_IMAGE_ACCEPT system 1330782948
+[  153.827185] TB371FC_ANDROID_IMAGE_OK system
+[  153.827365] TB371FC_ANDROID_IMAGE_READY vendor 379963150
+TB371FC_ANDROID_IMAGE_OK system
+TB371FC_ANDROID_IMAGE_READY vendor 379963150
+[  153.884978] TB371FC_ANDROID_IMAGE_ACCEPT vendor 379367301
+TB371FC_ANDROID_IMAGE_ACCEPT vendor 379367301
+[  185.416733] TB371FC_ANDROID_IMAGE_OK vendor
+[  185.416925] TB371FC_ANDROID_IMAGE_READY data 9375959
+TB371FC_ANDROID_IMAGE_OK vendor
+TB371FC_ANDROID_IMAGE_READY data 9375959
+[  185.471663] TB371FC_ANDROID_IMAGE_ACCEPT data 9375959
+TB371FC_ANDROID_IMAGE_ACCEPT data 9375959
+[  246.631520] TB371FC_ANDROID_IMAGE_OK data
+TB371FC_ANDROID_IMAGE_OK data
+[  246.636468] TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=1
+[  246.636736] TB371FC_NATIVE_WATCHDOG_RETAINED
+TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=1
+TB371FC_NATIVE_WATCHDOG_RETAINED
+[  248.939634] audit: type=1400 audit(248.931:2): avc:  denied  { read } for  pid=144 comm="tb371fc-android" path=2F6465762F6B6D7367202864656C6574656429 dev="rootfs" ino=15 scontext=u:r:kernel:s0 tcontext=u:object_r:rootfs:s0 tclass=chr_file permissive=1
+[  249.047897] audit: type=1400 audit(249.039:5): avc:  denied  { read } for  pid=144 comm="tb371fc-android" path=2F6465762F6B6D7367202864656C6574656429 dev="rootfs" ino=15 scontext=u:r:kernel:s0 tcontext=u:object_r:rootfs:s0 tclass=chr_file permissive=0
+[  249.083438] audit: type=1400 audit(249.071:6): avc:  denied  { write } for  pid=1 comm="init" path=2F6465762F747479475330202864656C6574656429 dev="rootfs" ino=40 scontext=u:r:init:s0 tcontext=u:object_r:rootfs:s0 tclass=chr_file permissive=0
+[  249.096748] init: init second stage started!
+[  249.164262] audit: type=1107 audit(249.155:7): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=u:r:init:s0 msg='avc:  denied  { set } for property=ro.adb.secure pid=1 uid=0 gid=0 scontext=u:r:vendor_init:s0 tcontext=u:object_r:build_prop:s0 tclass=property_service permissive=0'
+[  249.164772] audit: type=1107 audit(249.155:8): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=u:r:init:s0 msg='avc:  denied  { set } for property=ro.secure pid=1 uid=0 gid=0 scontext=u:r:vendor_init:s0 tcontext=u:object_r:userdebug_or_eng_prop:s0 tclass=property_service permissive=0'
+[  249.164785] audit: type=1107 audit(249.155:9): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=u:r:init:s0 msg='avc:  denied  { set } for property=ro.debuggable pid=1 uid=0 gid=0 scontext=u:r:vendor_init:s0 tcontext=u:object_r:userdebug_or_eng_prop:s0 tclass=property_service permissive=0'
+[  249.164791] audit: type=1107 audit(249.155:10): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=u:r:init:s0 msg='avc:  denied  { set } for property=service.adb.root pid=1 uid=0 gid=0 scontext=u:r:vendor_init:s0 tcontext=u:object_r:shell_prop:s0 tclass=property_service permissive=0'
+[  249.166122] audit: type=1107 audit(249.155:11): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=u:r:init:s0 msg='avc:  denied  { set } for property=persist.backup.ntpServer pid=1 uid=0 gid=0 scontext=u:r:vendor_init:s0 tcontext=u:object_r:default_prop:s0 tclass=property_service permissive=0'
+[  249.199327] init: Parsing file /system/etc/init/gatekeeperd.rc...
+[  249.211065] init: Parsing file /vendor/etc/init/android.hardware.security.keymint-service.rc...
+[  249.269630] init: starting service 'apexd-bootstrap'...
+[  249.273011] init: ... started service 'apexd-bootstrap' has pid 179
+[  249.273068] init: SVC_EXEC service 'apexd-bootstrap' pid 179 (uid 0 gid 1000+0 context default) started; waiting...
+[  249.310181] apexd: Started. subcommand = --bootstrap
+[  249.310677] apexd-bootstrap: Scanning /odm/apex for pre-installed ApexFiles
+[  249.310736] apexd-bootstrap: /odm/apex does not exist. Skipping
+[  249.310751] apexd-bootstrap: Scanning /vendor/apex for pre-installed ApexFiles
+[  249.310950] apexd-bootstrap: Found pre-installed APEX /vendor/apex/com.android.hardware.gatekeeper.nonsecure.apex
+[  249.310967] apexd-bootstrap: Scanning /product/apex for pre-installed ApexFiles
+[  249.311020] apexd-bootstrap: /product/apex does not exist. Skipping
+[  249.311035] apexd-bootstrap: Scanning /system_ext/apex for pre-installed ApexFiles
+[  249.311297] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.vndk.v33.apex
+[  249.311333] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.compos.apex
+[  249.311409] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.vndk.v34.apex
+[  249.311471] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.vndk.v28.apex
+[  249.311530] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.vndk.v30.apex
+[  249.311587] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.vndk.v32.apex
+[  249.311644] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.vndk.v29.apex
+[  249.311701] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.vndk.v31.apex
+[  249.311798] apexd-bootstrap: Scanning /system/apex for pre-installed ApexFiles
+[  249.312195] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.runtime.apex
+[  249.312261] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.virt.apex
+[  249.312319] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.apex.cts.shim.apex
+[  249.312376] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.adbd.capex
+[  249.312432] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.mediaprovider.capex
+[  249.312465] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.adservices.capex
+[  249.312538] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.media.swcodec.capex
+[  249.312595] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.media.capex
+[  249.312653] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.os.statsd.apex
+[  249.312710] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.wifi.capex
+[  249.312767] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.bt.apex
+[  249.312825] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.scheduling.capex
+[  249.312881] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.tethering.capex
+[  249.312938] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.appsearch.capex
+[  249.312996] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.extservices.capex
+[  249.313052] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.uwb.capex
+[  249.313083] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.i18n.apex
+[  249.313154] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.conscrypt.capex
+[  249.313211] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.crashrecovery.capex
+[  249.313265] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.ondevicepersonalization.capex
+[  249.313280] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.resolv.capex
+[  249.313294] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.permission.capex
+[  249.313307] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.healthfitness.apex
+[  249.313320] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.nfcservices.capex
+[  249.313372] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.neuralnetworks.capex
+[  249.313388] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.uprobestats.capex
+[  249.313401] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.profiling.capex
+[  249.313414] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.sdkext.apex
+[  249.313427] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.rkpd.apex
+[  249.313440] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.ipsec.capex
+[  249.313452] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.art.capex
+[  249.313465] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.devicelock.apex
+[  249.313477] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.cellbroadcast.capex
+[  249.313489] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.configinfrastructure.capex
+[  249.313502] apexd-bootstrap: Found pre-installed APEX /system/apex/com.android.tzdata.apex
+[  249.326734] apexd-bootstrap: Found bootstrap APEX /system/apex/com.android.tzdata.apex
+[  249.326814] apexd-bootstrap: Found bootstrap APEX /system/apex/com.android.i18n.apex
+[  249.326834] apexd-bootstrap: Found bootstrap APEX /system/apex/com.android.runtime.apex
+[  249.326848] apexd-bootstrap: Found bootstrap APEX /system/system_ext/apex/com.android.vndk.v30.apex
+[  249.326861] apexd-bootstrap: Found bootstrap APEX /system/apex/com.android.virt.apex
+[  249.326875] apexd-bootstrap: Found bootstrap APEX /vendor/apex/com.android.hardware.gatekeeper.nonsecure.apex
+[  249.326897] apexd-bootstrap: Need to pre-allocate 50 loop devices
+[  249.445976] apexd-bootstrap: wait for '/dev/loop-control' took 119ms
+[  249.446100] apexd-bootstrap: Loop device 0 already in use
+[  249.446138] apexd-bootstrap: Loop device 1 already in use
+[  249.446170] apexd-bootstrap: Loop device 2 already in use
+[  249.468461] apexd-bootstrap: Found 5 idle loopback devices that were pre-allocated by kernel. Allocated 45 more.
+[  249.487790] apexd-bootstrap: Loopback device 8 not ready. Waiting 50ms...: No such file or directory
+[  249.529151] apexd-bootstrap: Successfully mounted package /system/apex/com.android.i18n.apex on /apex/com.android.i18n@1 duration=42
+[  249.529394] apexd-bootstrap: Successfully mounted package /system/apex/com.android.tzdata.apex on /apex/com.android.tzdata@360499999 duration=42
+[  249.529545] apexd-bootstrap: Successfully mounted package /system/apex/com.android.runtime.apex on /apex/com.android.runtime@1 duration=42
+[  249.537948] apexd-bootstrap: Loopback device 8 not ready. Waiting 50ms...: No such file or directory
+[  249.546792] apexd-bootstrap: Successfully mounted package /system/apex/com.android.virt.apex on /apex/com.android.virt@3 duration=59
+[  249.547390] apexd-bootstrap: Successfully mounted package /system/system_ext/apex/com.android.vndk.v30.apex on /apex/com.android.vndk.v30@1 duration=60
+[  249.588086] apexd-bootstrap: Loopback device 8 not ready. Waiting 50ms...: No such file or directory
+[  249.638386] apexd-bootstrap: Loopback device 8 not ready. Waiting 50ms...: No such file or directory
+[  249.688572] apexd-bootstrap: Fallback to buffered I/O for /vendor/apex/com.android.hardware.gatekeeper.nonsecure.apex
+[  249.765700] apexd-bootstrap: Successfully mounted package /vendor/apex/com.android.hardware.gatekeeper.nonsecure.apex on /apex/com.android.hardware.gatekeeper@1 duration=278
+[  249.767323] apexd-bootstrap: Activated 6 packages.
+[  249.777124] apexd-bootstrap: OnBootstrap done, duration=466
+[  249.780943] init: Service 'apexd-bootstrap' (pid 179) exited with status 0 waiting took 0.509000 seconds
+[  249.781005] init: Sending signal 9 to service 'apexd-bootstrap' (pid 179) process group...
+[  249.784734] init: Parsing file /apex/com.android.hardware.gatekeeper/etc/android.hardware.gatekeeper-service.nonsecure.rc...
+[  250.063434] type=1400 audit(250.043:125): avc:  denied  { use } for  comm="boringssl_self_" path="/null" dev="selinuxfs" ino=23 scontext=u:r:boringssl_self_test:s0 tcontext=u:r:kernel:s0 tclass=fd permissive=0
+[  250.081308] type=1400 audit(250.071:126): avc:  denied  { use } for  comm="vold" path="/null" dev="selinuxfs" ino=23 scontext=u:r:vold:s0 tcontext=u:r:kernel:s0 tclass=fd permissive=0
+[  250.085368] type=1400 audit(250.075:127): avc:  denied  { use } for  comm="vdc" path="/null" dev="selinuxfs" ino=23 scontext=u:r:vdc:s0 tcontext=u:r:kernel:s0 tclass=fd permissive=0
+[  250.113736] type=1400 audit(250.103:128): avc:  denied  { getattr } for  comm="vold" path="/data.raw" dev="tmpfs" ino=4 scontext=u:r:vold:s0 tcontext=u:object_r:tmpfs:s0 tclass=file permissive=0
+[  250.113797] type=1400 audit(250.103:129): avc:  denied  { getattr } for  comm="vold" path="/system.raw" dev="tmpfs" ino=2 scontext=u:r:vold:s0 tcontext=u:object_r:tmpfs:s0 tclass=file permissive=0
+[  250.113876] type=1400 audit(250.103:130): avc:  denied  { getattr } for  comm="vold" path="/vendor.raw" dev="tmpfs" ino=3 scontext=u:r:vold:s0 tcontext=u:object_r:tmpfs:s0 tclass=file permissive=0
+[  250.167901] type=1400 audit(250.159:131): avc:  denied  { use } for  comm="aconfigd-system" path="/null" dev="selinuxfs" ino=23 scontext=u:r:aconfigd:s0 tcontext=u:r:kernel:s0 tclass=fd permissive=0
+[  250.214097] type=1400 audit(250.203:132): avc:  denied  { use } for  comm="recovery-refres" path="/null" dev="selinuxfs" ino=23 scontext=u:r:recovery_refresh:s0 tcontext=u:r:kernel:s0 tclass=fd permissive=0
+[  250.216935] type=1400 audit(250.207:133): avc:  denied  { use } for  comm="vndk-detect" path="/null" dev="selinuxfs" ino=23 scontext=u:r:vndk_detect:s0 tcontext=u:r:kernel:s0 tclass=fd permissive=0
+[  250.342097] type=1400 audit(250.331:134): avc:  denied  { use } for  comm="vndk-detect" path="/null" dev="selinuxfs" ino=23 scontext=u:r:vndk_detect:s0 tcontext=u:r:kernel:s0 tclass=fd permissive=0
+[  250.459473] type=1400 audit(250.447:135): avc:  denied  { use } for  comm="watchdogd" path="/null" dev="selinuxfs" ino=23 scontext=u:r:watchdogd:s0 tcontext=u:r:kernel:s0 tclass=fd permissive=0
+[  252.606815] type=1400 audit(252.595:136): avc:  denied  { write } for  comm="busybox" path=2F6465762F7761746368646F6730202864656C6574656429 dev="rootfs" ino=39 scontext=u:r:kernel:s0 tcontext=u:object_r:rootfs:s0 tclass=chr_file permissive=0
+[  255.495384] type=1400 audit(255.483:137): avc:  denied  { use } for  comm="spdaemon" path="/null" dev="selinuxfs" ino=23 scontext=u:r:vendor_spdaemon:s0 tcontext=u:r:kernel:s0 tclass=fd permissive=0
+[  255.499314] type=1400 audit(255.487:138): avc:  denied  { use } for  comm="android.system." path="/null" dev="selinuxfs" ino=23 scontext=u:r:system_suspend:s0 tcontext=u:r:kernel:s0 tclass=fd permissive=0
+[  255.504457] type=1400 audit(255.495:139): avc:  denied  { use } for  comm="keystore2" path="/null" dev="selinuxfs" ino=23 scontext=u:r:keystore:s0 tcontext=u:r:kernel:s0 tclass=fd permissive=0
+[  255.508601] type=1400 audit(255.499:140): avc:  denied  { use } for  comm="android.hardwar" path="/null" dev="selinuxfs" ino=23 scontext=u:r:hal_atrace_default:s0 tcontext=u:r:kernel:s0 tclass=fd permissive=0
+[  255.509831] SELinux:  Context u:object_r:hal_keymint_default_exec:s0 is not valid (left unmapped).
+[  255.510070] init: Could not start service 'vendor.keymint-default' as part of class 'early_hal': File /vendor/bin/hw/android.hardware.security.keymint-service (labeled "u:object_r:unlabeled:s0") has incorrect label or no domain transition from u:r:init:s0 to another SELinux domain defined. Have you configured your service correctly? https://source.android.com/security/selinux/device-policy#label_new_services_and_address_denials
+[  255.511765] type=1400 audit(255.503:141): avc:  denied  { use } for  comm="android.hardwar" path="/null" dev="selinuxfs" ino=23 scontext=u:r:hal_bootctl_default:s0 tcontext=u:r:kernel:s0 tclass=fd permissive=0
+[  255.514716] init: starting service 'vendor.gatekeeper_nonsecure'...
+[  255.515621] type=1400 audit(255.507:142): avc:  denied  { use } for  comm="sscrpcd" path="/null" dev="selinuxfs" ino=23 scontext=u:r:vendor_sensors:s0 tcontext=u:r:kernel:s0 tclass=fd permissive=0
+[  255.519239] init: ... started service 'vendor.gatekeeper_nonsecure' has pid 366
+[  255.521301] type=1400 audit(255.511:143): avc:  denied  { use } for  comm="android.hardwar" path="/null" dev="selinuxfs" ino=23 scontext=u:r:hal_gatekeeper_default:s0 tcontext=u:r:kernel:s0 tclass=fd permissive=0
+[  255.528763] type=1400 audit(255.519:144): avc:  denied  { use } for  comm="tune2fs" path="/null" dev="selinuxfs" ino=23 scontext=u:r:fsck:s0 tcontext=u:r:kernel:s0 tclass=fd permissive=0
+[  255.531708] type=1400 audit(255.523:145): avc:  denied  { read } for  comm="android.hardwar" name="fstab.tb371fc" dev="loop0" ino=8730 scontext=u:r:hal_bootctl_default:s0 tcontext=u:object_r:rootfs:s0 tclass=file permissive=0
+[  255.542426] type=1400 audit(255.531:146): avc:  denied  { read write } for  comm="tune2fs" name="loop2" dev="tmpfs" ino=1324 scontext=u:r:fsck:s0 tcontext=u:object_r:loop_device:s0 tclass=blk_file permissive=0
+[  255.554682] SELinux: avc:  denied  { add } for pid=366 uid=1000 name=android.hardware.security.sharedsecret.ISharedSecret/gatekeeper scontext=u:r:hal_gatekeeper_default:s0 tcontext=u:object_r:default_android_service:s0 tclass=service_manager permissive=0
+[  255.555161] type=1400 audit(255.543:147): avc:  denied  { write } for  comm="android.hardwar" name="kmsg" dev="tmpfs" ino=5 scontext=u:r:hal_gatekeeper_default:s0 tcontext=u:object_r:kmsg_device:s0 tclass=chr_file permissive=0
+[  255.555844] SELinux: avc:  denied  { find } for pid=361 uid=1017 name=android.hardware.security.sharedsecret.ISharedSecret/default scontext=u:r:keystore:s0 tcontext=u:object_r:hal_sharedsecret_service:s0 tclass=service_manager permissive=0
+[  255.556033] SELinux: avc:  denied  { find } for pid=361 uid=1017 name=android.hardware.security.sharedsecret.ISharedSecret/gatekeeper scontext=u:r:keystore:s0 tcontext=u:object_r:default_android_service:s0 tclass=service_manager permissive=0
+[  255.557302] type=1400 audit(255.547:148): avc:  denied  { use } for  comm="vdc" path="/null" dev="selinuxfs" ino=23 scontext=u:r:vdc:s0 tcontext=u:r:kernel:s0 tclass=fd permissive=0
+[  255.591203] type=1400 audit(255.579:149): avc:  denied  { use } for  comm="vdc" path="/null" dev="selinuxfs" ino=23 scontext=u:r:vdc:s0 tcontext=u:r:kernel:s0 tclass=fd permissive=0
+[  255.600942] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Since 'android.security.maintenance' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[  255.601699] init: Control message: Could not find 'aidl/android.security.maintenance' for ctl.interface_start from pid: 308 (/system/bin/servicemanager)
+[  255.601945] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[  255.603248] init: Service 'vendor.gatekeeper_nonsecure' (pid 366) received signal 6
+[  255.603286] init: Sending signal 9 to service 'vendor.gatekeeper_nonsecure' (pid 366) process group...
+[  255.606804] type=1400 audit(255.595:150): avc:  denied  { write } for  comm="busybox" path=2F6465762F7761746368646F6730202864656C6574656429 dev="rootfs" ino=39 scontext=u:r:kernel:s0 tcontext=u:object_r:rootfs:s0 tclass=chr_file permissive=0
+[  256.601467] ServiceManagerCppClient: Waited one second for android.security.maintenance (is service started? Number of threads started in the threadpool: 17. Are binder threads started and available?)
+[  256.601893] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Since 'android.security.maintenance' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[  256.602702] init: Control message: Could not find 'aidl/android.security.maintenance' for ctl.interface_start from pid: 308 (/system/bin/servicemanager)
+[  256.603011] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[  257.603066] ServiceManagerCppClient: Waited one second for android.security.maintenance (is service started? Number of threads started in the threadpool: 17. Are binder threads started and available?)
+[  257.603482] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Since 'android.security.maintenance' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[  257.604789] init: Control message: Could not find 'aidl/android.security.maintenance' for ctl.interface_start from pid: 308 (/system/bin/servicemanager)
+[  257.605085] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[  258.604688] ServiceManagerCppClient: Waited one second for android.security.maintenance (is service started? Number of threads started in the threadpool: 17. Are binder threads started and available?)
+[  258.605097] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Since 'android.security.maintenance' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[  258.605766] init: Control message: Could not find 'aidl/android.security.maintenance' for ctl.interface_start from pid: 308 (/system/bin/servicemanager)
+[  258.606039] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[  258.607088] type=1400 audit(258.595:151): avc:  denied  { write } for  comm="busybox" path=2F6465762F7761746368646F6730202864656C6574656429 dev="rootfs" ino=39 scontext=u:r:kernel:s0 tcontext=u:object_r:rootfs:s0 tclass=chr_file permissive=0
+[  259.606129] ServiceManagerCppClient: Waited one second for android.security.maintenance (is service started? Number of threads started in the threadpool: 17. Are binder threads started and available?)
+[  259.606517] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Since 'android.security.maintenance' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[  259.607082] init: Control message: Could not find 'aidl/android.security.maintenance' for ctl.interface_start from pid: 308 (/system/bin/servicemanager)
+[  259.607373] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[  260.536719] init: Could not restart process 'vendor.gatekeeper_nonsecure': Cannot find '/apex/com.android.hardware.gatekeeper/bin/hw/android.hardware.gatekeeper-service.nonsecure': No such file or directory
+[  260.539226] type=1400 audit(260.527:152): avc:  denied  { use } for  comm="android.hardwar" path="/null" dev="selinuxfs" ino=23 scontext=u:r:hal_bootctl_default:s0 tcontext=u:r:kernel:s0 tclass=fd permissive=0
+[  260.562077] type=1400 audit(260.551:153): avc:  denied  { read } for  comm="android.hardwar" name="fstab.tb371fc" dev="loop0" ino=8730 scontext=u:r:hal_bootctl_default:s0 tcontext=u:object_r:rootfs:s0 tclass=file permissive=0
+[  260.607180] ServiceManagerCppClient: Waited one second for android.security.maintenance (is service started? Number of threads started in the threadpool: 17. Are binder threads started and available?)
+[  260.607401] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Since 'android.security.maintenance' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[  260.608048] init: Control message: Could not find 'aidl/android.security.maintenance' for ctl.interface_start from pid: 308 (/system/bin/servicemanager)
+[  260.608345] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[  261.607288] type=1400 audit(261.595:154): avc:  denied  { write } for  comm="busybox" path=2F6465762F7761746368646F6730202864656C6574656429 dev="rootfs" ino=39 scontext=u:r:kernel:s0 tcontext=u:object_r:rootfs:s0 tclass=chr_file permissive=0
+[  261.608384] ServiceManagerCppClient: Waited one second for android.security.maintenance (is service started? Number of threads started in the threadpool: 17. Are binder threads started and available?)
+[  261.608771] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Since 'android.security.maintenance' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[  261.609387] init: Control message: Could not find 'aidl/android.security.maintenance' for ctl.interface_start from pid: 308 (/system/bin/servicemanager)
+[  261.609657] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[  262.609806] ServiceManagerCppClient: Waited one second for android.security.maintenance (is service started? Number of threads started in the threadpool: 17. Are binder threads started and available?)
+[  262.610162] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Since 'android.security.maintenance' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[  262.610829] init: Control message: Could not find 'aidl/android.security.maintenance' for ctl.interface_start from pid: 308 (/system/bin/servicemanager)
+[  262.611169] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[  263.611213] ServiceManagerCppClient: Waited one second for android.security.maintenance (is service started? Number of threads started in the threadpool: 17. Are binder threads started and available?)
+[  263.611564] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Since 'android.security.maintenance' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[  263.612932] init: Control message: Could not find 'aidl/android.security.maintenance' for ctl.interface_start from pid: 308 (/system/bin/servicemanager)
+[  263.613259] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[  264.607584] type=1400 audit(264.595:155): avc:  denied  { write } for  comm="busybox" path=2F6465762F7761746368646F6730202864656C6574656429 dev="rootfs" ino=39 scontext=u:r:kernel:s0 tcontext=u:object_r:rootfs:s0 tclass=chr_file permissive=0
+[  264.612348] ServiceManagerCppClient: Waited one second for android.security.maintenance (is service started? Number of threads started in the threadpool: 17. Are binder threads started and available?)
+[  264.612587] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Since 'android.security.maintenance' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[  264.613485] init: Control message: Could not find 'aidl/android.security.maintenance' for ctl.interface_start from pid: 308 (/system/bin/servicemanager)
+[  264.613799] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[  265.543089] type=1400 audit(265.531:156): avc:  denied  { use } for  comm="android.hardwar" path="/null" dev="selinuxfs" ino=23 scontext=u:r:hal_bootctl_default:s0 tcontext=u:r:kernel:s0 tclass=fd permissive=0
+[  265.565184] type=1400 audit(265.555:157): avc:  denied  { read } for  comm="android.hardwar" name="fstab.tb371fc" dev="loop0" ino=8730 scontext=u:r:hal_bootctl_default:s0 tcontext=u:object_r:rootfs:s0 tclass=file permissive=0
+[  265.613285] ServiceManagerCppClient: Waited one second for android.security.maintenance (is service started? Number of threads started in the threadpool: 17. Are binder threads started and available?)
+[  265.613457] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Since 'android.security.maintenance' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[  265.614105] init: Control message: Could not find 'aidl/android.security.maintenance' for ctl.interface_start from pid: 308 (/system/bin/servicemanager)
+[  265.614384] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[  266.614468] ServiceManagerCppClient: Waited one second for android.security.maintenance (is service started? Number of threads started in the threadpool: 17. Are binder threads started and available?)
+[  266.614877] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Since 'android.security.maintenance' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[  266.615462] init: Control message: Could not find 'aidl/android.security.maintenance' for ctl.interface_start from pid: 308 (/system/bin/servicemanager)
+[  266.615628] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[  267.608579] type=1400 audit(267.599:158): avc:  denied  { write } for  comm="busybox" path=2F6465762F7761746368646F6730202864656C6574656429 dev="rootfs" ino=39 scontext=u:r:kernel:s0 tcontext=u:object_r:rootfs:s0 tclass=chr_file permissive=0
+[  267.615917] ServiceManagerCppClient: Waited one second for android.security.maintenance (is service started? Number of threads started in the threadpool: 17. Are binder threads started and available?)
+[  267.616300] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Since 'android.security.maintenance' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[  267.616936] init: Control message: Could not find 'aidl/android.security.maintenance' for ctl.interface_start from pid: 308 (/system/bin/servicemanager)
+[  267.617223] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[  268.617337] ServiceManagerCppClient: Waited one second for android.security.maintenance (is service started? Number of threads started in the threadpool: 17. Are binder threads started and available?)
+[  268.617751] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Since 'android.security.maintenance' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[  268.618304] init: Control message: Could not find 'aidl/android.security.maintenance' for ctl.interface_start from pid: 308 (/system/bin/servicemanager)
+[  268.618588] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[  269.618738] ServiceManagerCppClient: Waited one second for android.security.maintenance (is service started? Number of threads started in the threadpool: 17. Are binder threads started and available?)
+[  269.619124] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Since 'android.security.maintenance' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[  269.619932] init: Control message: Could not find 'aidl/android.security.maintenance' for ctl.interface_start from pid: 308 (/system/bin/servicemanager)
+[  269.620133] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[  270.543391] type=1400 audit(270.531:159): avc:  denied  { use } for  comm="android.hardwar" path="/null" dev="selinuxfs" ino=23 scontext=u:r:hal_bootctl_default:s0 tcontext=u:r:kernel:s0 tclass=fd permissive=0
+[  270.565434] type=1400 audit(270.555:160): avc:  denied  { read } for  comm="android.hardwar" name="fstab.tb371fc" dev="loop0" ino=8730 scontext=u:r:hal_bootctl_default:s0 tcontext=u:object_r:rootfs:s0 tclass=file permissive=0
+[  270.605929] watchdog0: pretimeout event
+[  270.608266] type=1400 audit(270.599:161): avc:  denied  { write } for  comm="busybox" path=2F6465762F7761746368646F6730202864656C6574656429 dev="rootfs" ino=39 scontext=u:r:kernel:s0 tcontext=u:object_r:rootfs:s0 tclass=chr_file permissive=0
+[  270.619762] ServiceManagerCppClient: Waited one second for android.security.maintenance (is service started? Number of threads started in the threadpool: 17. Are binder threads started and available?)
+[  270.619918] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Since 'android.security.maintenance' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[  270.620614] init: Control message: Could not find 'aidl/android.security.maintenance' for ctl.interface_start from pid: 308 (/system/bin/servicemanager)
+[  270.620802] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[  271.620951] ServiceManagerCppClient: Waited one second for android.security.maintenance (is service started? Number of threads started in the threadpool: 17. Are binder threads started and available?)
+[  271.621331] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Since 'android.security.maintenance' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[  271.621879] init: Control message: Could not find 'aidl/android.security.maintenance' for ctl.interface_start from pid: 308 (/system/bin/servicemanager)
+[  271.622130] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[  272.622348] ServiceManagerCppClient: Waited one second for android.security.maintenance (is service started? Number of threads started in the threadpool: 17. Are binder threads started and available?)
+[  272.622766] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Since 'android.security.maintenance' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[  272.623552] init: Control message: Could not find 'aidl/android.security.maintenance' for ctl.interface_start from pid: 308 (/system/bin/servicemanager)
+[  272.623854] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[  273.608855] type=1400 audit(273.599:162): avc:  denied  { write } for  comm="busybox" path=2F6465762F7761746368646F6730202864656C6574656429 dev="rootfs" ino=39 scontext=u:r:kernel:s0 tcontext=u:object_r:rootfs:s0 tclass=chr_file permissive=0
+[  273.623801] ServiceManagerCppClient: Waited one second for android.security.maintenance (is service started? Number of threads started in the threadpool: 17. Are binder threads started and available?)
+[  273.624153] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Since 'android.security.maintenance' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[  273.624747] init: Control message: Could not find 'aidl/android.security.maintenance' for ctl.interface_start from pid: 308 (/system/bin/servicemanager)
+[  273.624917] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[  274.625169] ServiceManagerCppClient: Waited one second for android.security.maintenance (is service started? Number of threads started in the threadpool: 17. Are binder threads started and available?)
+[  274.625533] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Since 'android.security.maintenance' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[  274.626100] init: Control message: Could not find 'aidl/android.security.maintenance' for ctl.interface_start from pid: 308 (/system/bin/servicemanager)
+[  274.626264] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[  275.626102] ServiceManagerCppClient: Waited one second for android.security.maintenance (is service started? Number of threads started in the threadpool: 17. Are binder threads started and available?)
+[  275.626267] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Since 'android.security.maintenance' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[  275.708448] init: Control message: Could not find 'aidl/android.security.maintenance' for ctl.interface_start from pid: 308 (/system/bin/servicemanager)
+[  275.708695] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[  275.710216] type=1400 audit(275.699:163): avc:  denied  { use } for  comm="android.hardwar" path="/null" dev="selinuxfs" ino=23 scontext=u:r:hal_bootctl_default:s0 tcontext=u:r:kernel:s0 tclass=fd permissive=0
+[  275.732391] type=1400 audit(275.703:164): avc:  denied  { read } for  comm="android.hardwar" name="fstab.tb371fc" dev="loop0" ino=8730 scontext=u:r:hal_bootctl_default:s0 tcontext=u:object_r:rootfs:s0 tclass=file permissive=0
+[  276.608474] type=1400 audit(276.599:165): avc:  denied  { write } for  comm="busybox" path=2F6465762F7761746368646F6730202864656C6574656429 dev="rootfs" ino=39 scontext=u:r:kernel:s0 tcontext=u:object_r:rootfs:s0 tclass=chr_file permissive=0
+[  276.626805] ServiceManagerCppClient: Waited one second for android.security.maintenance (is service started? Number of threads started in the threadpool: 17. Are binder threads started and available?)
+[  276.627170] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Since 'android.security.maintenance' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[  276.627795] init: Control message: Could not find 'aidl/android.security.maintenance' for ctl.interface_start from pid: 308 (/system/bin/servicemanager)
+[  276.628092] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[  277.627699] ServiceManagerCppClient: Waited one second for android.security.maintenance (is service started? Number of threads started in the threadpool: 17. Are binder threads started and available?)
+[  277.628065] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Since 'android.security.maintenance' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[  277.628585] init: Control message: Could not find 'aidl/android.security.maintenance' for ctl.interface_start from pid: 308 (/system/bin/servicemanager)
+[  277.628745] servicemanager: Caller(pid=324,uid=0,sid=u:r:vold:s0) Tried to start aidl service android.security.maintenance as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.

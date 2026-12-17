@@ -1,0 +1,3 @@
+{"utc": "2026-12-02T04:48:35.331+00:00", "host_monotonic_ns": 46354031000000, "event": "usb_class_changed", "usb_class": "android_usb", "present": false, "matching_interfaces": [], "previous": ["USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"]}
+{"utc": "2026-12-02T04:48:36.034+00:00", "host_monotonic_ns": 46354734000000, "event": "adb_lost", "cause": "device_absent", "lost_count": 1, "last_seen_utc": "2026-12-02T04:48:34.628+00:00", "detect_latency_s": 1.406, "note": "CDC and USB collectors keep running"}
+{"utc": "2026-12-02T04:48:39.081+00:00", "host_monotonic_ns": 46357781000000, "event": "usb_class_changed", "usb_class": "fastboot", "present": true, "matching_interfaces": ["USB\\VID_18D1&PID_D00D\\HA1W0JA3"], "previous": []}

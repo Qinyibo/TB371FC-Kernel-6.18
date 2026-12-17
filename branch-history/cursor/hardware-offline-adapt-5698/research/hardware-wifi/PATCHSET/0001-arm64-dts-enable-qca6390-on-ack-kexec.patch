@@ -1,0 +1,23 @@
+Subject: [PATCH] arm64: dts: qcom: include the scanned QCA6390 dtsi from the kexec profile
+
+状态：静态检查通过（夹具 dry-run + dtc）/ 编译通过：否 / 真机待验收。
+历史真机只证明 Linux 6.18.64 隔离镜像能扫描。ACK 6.18.65 桌面镜像未测。
+
+本补丁只增加 qca6390 dtsi。不重复包含 s5a，不改内存节点，不改触控，不改背光。
+夹具上下文是两行；ACK 原文件行号不同时，用 kexec-include.snippet，不要强行 fuzz。
+打入前把 sm8250-lenovo-tb371fc-qca6390.dtsi 放到同一目录，并确认
+vreg_s6a vreg_s8c vreg_s5a vreg_s4a vreg_l5a vreg_l9a pcie0 pcie0_phy pcieport0 tlmm
+都能解析。
+
+---
+ arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-kexec-source.dts | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-kexec-source.dts b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-kexec-source.dts
+--- a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-kexec-source.dts
++++ b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-kexec-source.dts
+@@ -2,2 +2,4 @@
+ 	gpio-reserved-ranges = <28 4>;
+ };
++
++#include "sm8250-lenovo-tb371fc-qca6390.dtsi"

@@ -1,0 +1,49 @@
+Subject: [PATCH] arm64: dts: qcom: add the TB371FC source-built kexec profile
+
+Keep the storage and USB2 diagnostic wiring together. Use the same-model
+TLMM reserved SPI range and retain the SoC wakeup parent. Carry the v37
+SPMI parent trigger only in this diagnostic profile while the PMIC IRQ
+source is under investigation. Include the RAM map generated from this
+device's archived runtime FDT and iomem.
+
+diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
+--- a/arch/arm64/boot/dts/qcom/Makefile
++++ b/arch/arm64/boot/dts/qcom/Makefile
+@@ -283,6 +283,9 @@
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-lenovo-tb371fc.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-lenovo-tb371fc-usb2.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-lenovo-tb371fc-usb2-ufs.dtb
++ifneq ($(wildcard $(src)/sm8250-lenovo-tb371fc-kexec-memory.dtsi),)
++dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-lenovo-tb371fc-kexec-source.dtb
++endif
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-mtp.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-samsung-r8q.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= sm8250-samsung-x1q.dtb
+diff --git a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-kexec-source.dts b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-kexec-source.dts
+new file mode 100644
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb371fc-kexec-source.dts
+@@ -0,0 +1,23 @@
++// SPDX-License-Identifier: BSD-3-Clause
++#include "sm8250-lenovo-tb371fc-usb2-ufs.dts"
++
++&videocc {
++	status = "disabled";
++};
++
++&camcc {
++	status = "disabled";
++};
++
++&dispcc {
++	status = "disabled";
++};
++
++&spmi_bus {
++	interrupts-extended = <&pdc 1 IRQ_TYPE_EDGE_RISING>;
++};
++
++&tlmm {
++	gpio-reserved-ranges = <28 4>;
++};
++#include "sm8250-lenovo-tb371fc-kexec-memory.dtsi"

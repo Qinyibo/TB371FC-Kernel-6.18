@@ -1,0 +1,494 @@
+===== etc/init/hw/init.qcom.rc
+on early-init
+    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules msm_11ad_proxy
+on init
+    setprop ro.boot.wificountrycode CN
+on post-fs
+on early-boot
+    exec u:r:vendor_qti_init_shell:s0 -- /vendor/bin/init.qcom.early_boot.sh
+    exec u:r:vendor_qti_init_shell:s0 -- /vendor/bin/init.qti.can.sh
+    setprop ro.sf.lcd_density ${vendor.display.lcd_density}
+on boot
+    setprop wifi.interface wlan0
+    setprop ro.telephony.call_ring.multiple false
+    setprop net.tcp.2g_init_rwnd 10
+on post-fs-data
+    setprop vold.post_fs_data_done 1
+  service nqnfcinfo
+  service iop
+  service qcomsysd
+on property:persist.vendor.qcomsysd.enabled=1
+    enable qcomsysd
+on property:persist.vendor.qcomsysd.enabled=0
+    stop qcomsysd
+  service vendor.ssr_setup
+  service vendor.ss_ramdump
+on property:ro.vendor.iocgrp.config=1
+on property:persist.sys.ssr.enable_debug=*
+on property:persist.sys.mba_boot_timeout=*
+on property:persist.sys.modem_auth_timeout=*
+on property:persist.sys.pil_proxy_timeout=*
+on property:persist.vendor.ssr.restart_level=*
+    start vendor.ssr_setup
+on property:persist.vendor.ssr.enable_ramdumps=1
+    start vendor.ss_ramdump
+on property:persist.vendor.ssr.enable_ramdumps=0
+on property:persist.vendor.sys.rawdump_copy=1
+on property:persist.vendor.sys.rawdump_copy=0
+on property:sys.boot_completed=1
+    setprop lmkd.reinit 1
+on property:persist.vendor.radio.atfwd.start=false
+    stop vendor.atfwd
+on property:vendor.radio.atfwd.start=false
+    stop vendor.atfwd
+on property:persist.debug.trace=1
+on property:vendor.media.target.version=*
+    setprop vendor.sys.media.target.version ${vendor.media.target.version}
+on property:vendor.netflix.bsp_rev=*
+    setprop ro.netflix.bsp_rev ${vendor.netflix.bsp_rev}
+on property:vendor.media.target_variant=*
+    setprop ro.media.xml_variant.codecs ${vendor.media.target_variant}
+    setprop ro.media.xml_variant.codecs_performance ${vendor.media.target_variant}
+  service qcom-c_core-sh
+  service qcom-c_main-sh
+on property:vold.decrypt=trigger_restart_framework
+    start qcom-c_main-sh
+    start wcnss-service
+  service vendor.qrtr-ns
+  service irsc_util
+  service qmiproxy
+  service wpa_supplicant
+  service vendor.wigig_supplicant
+  service vendor.move_wifi_data
+  service wigignpt
+on property:persist.vendor.wigig.npt.enable=1
+    start wigignpt
+  service vendor.sensingdaemon
+  service dhcpcd_wlan0
+  service dhcpcd_bond0
+  service dhcpcd_p2p
+  service dhcpcd_wigig0
+  service iprenew_wlan0
+  service iprenew_bond0
+  service iprenew_p2p
+  service iprenew_wigig0
+  service ptt_socket_app
+  service ptt_ffbm
+  service wifi_ftmd
+on property:vendor.wifi.ftmd.load=true
+  service cnss-daemon
+on property:sys.shutdown.requested=*
+    stop cnss-daemon
+  service dhcpcd_bt-pan
+  service iprenew_bt-pan
+  service ssgqmigd
+  service mlid
+  service loc_launcher
+  service qcom-sh
+  service qcom-post-boot
+  service wifi-sdio-on
+  service wifi-crda
+on property:sys.boot_completed=1
+    start qcom-post-boot
+on property:ro.vendor.ril.mbn_copy_completed=1
+  service qvop-daemon
+  service vendor.atfwd
+  service hostapd_fst
+  service battery_monitor
+  service vendor.ril-daemon2
+  service vendor.ril-daemon3
+  service profiler_daemon
+  service charger
+  service vendor.ssr_diag
+  service diag_mdlog_start
+  service diag_mdlog_stop
+  service qlogd
+on property:persist.sys.qlogd=1
+    start qlogd
+on property:persist.sys.qlogd=0
+    stop qlogd
+  service vm_bms
+  service vendor.msm_irqbalance
+  service vendor.msm_irqbal_lb
+  service vendor.msm_irqbl_sdm630
+  service vendor.LKCore-dbg
+  service vendor.LKCore-rel
+  service qseeproxydaemon
+  service esepmdaemon
+on charger
+    setprop persist.sys.usb.config mass_storage
+    start qcom-post-boot
+  service poweroffhandler
+  service time_daemon
+on property:vendor.rild.libpath=*
+    setprop rild.libpath ${vendor.rild.libpath}
+on property:ro.vendor.radio.noril=*
+    setprop ro.radio.noril ${ro.vendor.radio.noril}
+  service vendor.power_off_alarm
+  service vendor.hbtp
+  service chre
+on property:vendor.chre.enabled=0
+    stop chre
+  service bugreport
+on property:vendor.opengles.version=*
+    setprop ro.opengles.version ${vendor.opengles.version}
+on property:vendor.gpu.available_frequencies=*
+    setprop ro.vendor.gpu.available_frequencies ${vendor.gpu.available_frequencies}
+  service vendor.audio-hal
+===== etc/init/hw/init.target.rc
+on early-init
+    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules audio_q6_pdr audio_q6_notifier audio_snd_event audio_apr audio_adsp_loader audio_q6 audio_native audio_usf audio_pinctrl_wcd audio_pinctrl_lpi audio_swr audio_platform audio_hdmi audio_stub audio_wcd_core audio_wsa881x audio_bolero_cdc audio_wsa_macro audio_va_macro audio_rx_macro audio_tx_macro audio_wcd938x audio_wcd938x_slave audio_machine_kona audio_tfa98xx
+on init
+    start logd
+on early-fs
+    start vold
+on fs
+    start hwservicemanager
+on property:sys.boot_completed=1
+on post-fs
+on late-fs
+    exec_start wait_for_keymaster
+on post-fs-data
+on early-boot
+    start vendor.sensors
+on boot
+    setprop vendor.usb.rndis.func.name "rndis"
+    setprop vendor.usb.rmnet.func.name "rmnet"
+    setprop vendor.usb.rmnet.inst.name "rmnet"
+    setprop vendor.usb.dpl.inst.name "dpl"
+    setprop vendor.usb.qdss.inst.name "qdss"
+    setprop vendor.usb.controller a600000.dwc3
+    setprop persist.vendor.cp.support_qc3p5 0
+    setprop ro.vendor.bt.bdaddr_path /mnt/vendor/persist/bd_addr.bin
+on property:vendor.display.lcd_density=560
+    setprop dalvik.vm.heapgrowthlimit 256m
+on property:vendor.display.lcd_density=640
+    setprop dalvik.vm.heapgrowthlimit 512m
+on boot && property:persist.vendor.usb.controller.default=*
+    setprop vendor.usb.controller ${persist.vendor.usb.controller.default}
+on charger
+    start vendor.power_off_alarm
+    setprop sys.usb.controller a600000.dwc3
+    setprop sys.usb.configfs 1
+    setprop persist.vendor.cp.support_qc3p5 0
+  service vendor.lowi
+  service camera_lenovo_service
+on property:sys.boot_completed=1
+    start camera_lenovo_service
+  service vendor.pd_mapper
+  service vendor.per_mgr
+  service vendor.per_proxy
+  service vendor.mdm_helper
+  service vendor.mdm_launcher
+on property:init.svc.vendor.per_mgr=running
+    start vendor.per_proxy
+on property:sys.shutdown.requested=*
+    stop vendor.per_proxy
+on property:vold.decrypt=trigger_restart_framework
+    start vendor.cnss_diag
+  service vendor.cnss_diag
+  service dcvs-sh
+on property:vendor.dcvs.prop=1
+    start dcvs-sh
+===== etc/init/hw/init.qcom.usb.rc
+on charger
+    exec u:r:vendor_qti_init_shell:s0 -- /vendor/bin/init.qcom.usb.sh
+    setprop sys.usb.config mass_storage
+    setprop sys.usb.configfs 1
+on boot
+    setprop sys.usb.mtp.device_type 3
+    exec u:r:vendor_qti_init_shell:s0 -- /vendor/bin/init.qcom.usb.sh
+    setprop sys.usb.config ${persist.vendor.usb.config}
+on boot && property:vendor.usb.use_ffs_mtp=1
+on property:vendor.usb.controller=*
+    setprop sys.usb.controller ${vendor.usb.controller}
+    setprop sys.usb.configfs 1
+on property:persist.vendor.usb.config=*
+    setprop persist.sys.usb.config ${persist.vendor.usb.config}
+on boot && property:ro.boot.usbconfigfs=true
+    setprop sys.usb.configfs 1
+on property:sys.usb.config=none && property:sys.usb.configfs=1
+    stop adbd
+    setprop sys.usb.ffs.ready 0
+    setprop sys.usb.state none
+on property:sys.usb.config=mass_storage && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=mass_storage,adb && property:sys.usb.configfs=1
+    start adbd
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=mass_storage,adb && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=diag,adb && property:sys.usb.configfs=1
+    start adbd
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=diag,adb && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=diag && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=diag,serial_cdev,rmnet,adb && property:sys.usb.configfs=1
+    start adbd
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=diag,serial_cdev,rmnet,adb && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=diag,serial_cdev,rmnet && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=diag,serial_cdev,serial_cdev_nmea,adb && property:sys.usb.configfs=1
+    start adbd
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=diag,serial_cdev,serial_cdev_nmea,adb && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:vendor.usb.tethering=true
+on property:sys.usb.config=rndis
+    setprop sys.usb.config rndis,${persist.vendor.usb.config.extra}
+on property:sys.usb.config=rndis,none && property:sys.usb.configfs=1
+    setprop sys.usb.state rndis
+on property:sys.usb.config=rndis,sec && property:sys.usb.configfs=1
+    setprop sys.usb.state rndis
+on property:sys.usb.config=rndis,adb
+    setprop sys.usb.config rndis,${persist.vendor.usb.config.extra},adb
+on property:sys.usb.config=rndis,none,adb && property:sys.usb.configfs=1
+    start adbd
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=rndis,none,adb && property:sys.usb.configfs=1
+    setprop sys.usb.state rndis,adb
+on property:sys.usb.config=rndis,diag && property:sys.usb.configfs=1
+    setprop sys.usb.state rndis
+on property:sys.usb.config=rndis,diag,adb && property:sys.usb.configfs=1
+    start adbd
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=rndis,diag,adb && property:sys.usb.configfs=1
+    setprop sys.usb.state rndis,adb
+on property:sys.usb.config=rndis,serial_cdev && property:sys.usb.configfs=1
+    setprop sys.usb.state rndis
+on property:sys.usb.config=rndis,serial_cdev,adb && property:sys.usb.configfs=1
+    start adbd
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=rndis,serial_cdev,adb && property:sys.usb.configfs=1
+    setprop sys.usb.state rndis,adb
+on property:sys.usb.config=rndis,serial_cdev,diag && property:sys.usb.configfs=1
+    setprop sys.usb.state rndis
+on property:sys.usb.config=rndis,serial_cdev,diag,adb && property:sys.usb.configfs=1
+    start adbd
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=rndis,serial_cdev,diag,adb && property:sys.usb.configfs=1
+    setprop sys.usb.state rndis,adb
+on property:sys.usb.config=mtp,diag && property:vendor.usb.use_ffs_mtp=0 && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=mtp,diag && property:vendor.usb.use_ffs_mtp=1 && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=mtp,mass_storage && property:vendor.usb.use_ffs_mtp=1 && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=mtp,mass_storage,adb && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=mtp,diag,adb && property:sys.usb.configfs=1
+    start adbd
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=mtp,diag,adb && property:vendor.usb.use_ffs_mtp=0 && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=mtp,diag,adb && property:vendor.usb.use_ffs_mtp=1 && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=diag,qdss && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=diag,qdss,adb && property:sys.usb.configfs=1
+    start adbd
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=diag,qdss,adb && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=diag,qdss,rmnet && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=diag,qdss,rmnet,adb && property:sys.usb.configfs=1
+    start adbd
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=diag,qdss,rmnet,adb && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=rndis,diag,qdss && property:sys.usb.configfs=1
+    setprop sys.usb.state rndis
+on property:sys.usb.config=rndis,diag,qdss,adb && property:sys.usb.configfs=1
+    start adbd
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=rndis,diag,qdss,adb && property:sys.usb.configfs=1
+    setprop sys.usb.state rndis,adb
+on property:sys.usb.config=ncm && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=ncm,adb && property:sys.usb.configfs=1
+    start adbd
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=ncm,adb && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=diag,serial_cdev && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=diag,adb,serial_cdev && property:sys.usb.configfs=1
+    start adbd
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=diag,adb,serial_cdev && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=diag,serial_cdev,rmnet,dpl && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=diag,serial_cdev,rmnet,dpl,adb && property:sys.usb.configfs=1
+    start adbd
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=diag,serial_cdev,rmnet,dpl,adb && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=rndis,diag,dpl && property:sys.usb.configfs=1
+    setprop sys.usb.state rndis
+on property:sys.usb.config=rndis,diag,dpl,adb && property:sys.usb.configfs=1
+    start adbd
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=rndis,diag,dpl,adb && property:sys.usb.configfs=1
+    setprop sys.usb.state rndis,adb
+on property:sys.usb.config=ccid && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=ccid,adb && property:sys.usb.configfs=1
+    start adbd
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=ccid,adb && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=ccid,diag && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=ccid,diag,adb && property:sys.usb.configfs=1
+    start adbd
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=ccid,diag,adb && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=diag,serial_cdev,rmnet,ccid && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=diag,serial_cdev,rmnet,ccid,adb && property:sys.usb.configfs=1
+    start adbd
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=diag,serial_cdev,rmnet,ccid,adb && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=diag,diag_mdm,qdss,qdss_mdm,serial_cdev,serial_cdev_mdm,rmnet && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=diag,diag_mdm,qdss,qdss_mdm,serial_cdev,serial_cdev_mdm,rmnet,adb && property:sys.usb.configfs=1
+    start adbd
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=diag,diag_mdm,qdss,qdss_mdm,serial_cdev,serial_cdev_mdm,rmnet,adb && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=diag,diag_mdm,qdss,qdss_mdm,serial_cdev,serial_cdev_mdm,dpl,rmnet && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=diag,diag_mdm,qdss,qdss_mdm,serial_cdev,serial_cdev_mdm,dpl,rmnet,adb && property:sys.usb.configfs=1
+    start adbd
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=diag,diag_mdm,qdss,qdss_mdm,serial_cdev,serial_cdev_mdm,dpl,rmnet,adb && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=diag,serial_cdev,rmnet,dpl,qdss && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=diag,serial_cdev,rmnet,dpl,qdss,adb && property:sys.usb.configfs=1
+    start adbd
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=diag,serial_cdev,rmnet,dpl,qdss,adb && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=diag,uac2,adb && property:sys.usb.configfs=1
+    start adbd
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=diag,uac2,adb && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=diag,uac2 && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=diag,uvc,adb && property:sys.usb.configfs=1
+    start adbd
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=diag,uvc,adb && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=diag,uvc && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=diag,uac2,uvc,adb && property:sys.usb.configfs=1
+    start adbd
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=diag,uac2,uvc,adb && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=diag,uac2,uvc && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=diag,diag_mdm,qdss,qdss_mdm,serial_cdev,dpl,rmnet && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=diag,diag_mdm,qdss,qdss_mdm,serial_cdev,dpl,rmnet,adb && property:sys.usb.configfs=1
+    start adbd
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=diag,diag_mdm,qdss,qdss_mdm,serial_cdev,dpl,rmnet,adb && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=rndis,diag,diag_mdm,qdss,qdss_mdm,serial_cdev,dpl && property:sys.usb.configfs=1
+    setprop sys.usb.state rndis
+on property:sys.usb.config=rndis,diag,diag_mdm,qdss,qdss_mdm,serial_cdev,dpl,adb && property:sys.usb.configfs=1
+    start adbd
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=rndis,diag,diag_mdm,qdss,qdss_mdm,serial_cdev,dpl,adb && property:sys.usb.configfs=1
+    setprop sys.usb.state rndis,adb
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=rndis,diag,qdss,serial_cdev,dpl && property:sys.usb.configfs=1
+    setprop sys.usb.state rndis
+on property:sys.usb.config=rndis,diag,qdss,serial_cdev,dpl,adb && property:sys.usb.configfs=1
+    start adbd
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=rndis,diag,qdss,serial_cdev,dpl,adb && property:sys.usb.configfs=1
+    setprop sys.usb.state rndis,adb
+on property:sys.usb.config=diag,diag_mdm,adb && property:sys.usb.configfs=1
+    start adbd
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=diag,diag_mdm,adb && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=diag,diag_mdm,diag_mdm2,qdss,qdss_mdm,serial_cdev,dpl,rmnet && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=diag,diag_mdm,diag_mdm2,qdss,qdss_mdm,serial_cdev,dpl,rmnet,adb && property:sys.usb.configfs=1
+    start adbd
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=diag,diag_mdm,diag_mdm2,qdss,qdss_mdm,serial_cdev,dpl,rmnet,adb && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=rndis,diag,diag_mdm,diag_mdm2,qdss,qdss_mdm,serial_cdev,dpl && property:sys.usb.configfs=1
+    setprop sys.usb.state rndis
+on property:sys.usb.config=rndis,diag,diag_mdm,diag_mdm2,qdss,qdss_mdm,serial_cdev,dpl,adb && property:sys.usb.configfs=1
+    start adbd
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=rndis,diag,diag_mdm,diag_mdm2,qdss,qdss_mdm,serial_cdev,dpl,adb && property:sys.usb.configfs=1
+    setprop sys.usb.state rndis,adb
+on property:sys.usb.config=diag,diag_mdm,ccid && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=diag,diag_mdm,adb,ccid && property:sys.usb.configfs=1
+    start adbd
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=diag,diag_mdm,adb,ccid && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=diag,diag_cnss,serial_cdev,rmnet,dpl,qdss,adb && property:sys.usb.configfs=1
+    start adbd
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=diag,diag_cnss,serial_cdev,rmnet,dpl,qdss,adb && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=diag,diag_cnss,serial_cdev,rmnet,dpl,qdss && property:sys.usb.configfs=1
+    setprop sys.usb.state ${sys.usb.config}
+on property:sys.usb.config=adb && property:sys.usb.configfs=1
+on property:sys.usb.config=mtp && property:sys.usb.configfs=1
+on property:sys.usb.config=mtp && property:vendor.usb.use_ffs_mtp=1 && property:sys.usb.configfs=1
+on property:sys.usb.config=mtp,adb && property:sys.usb.configfs=1
+on property:sys.usb.config=mtp,adb && property:vendor.usb.use_ffs_mtp=1 && property:sys.usb.configfs=1
+on property:sys.usb.config=ptp && property:sys.usb.configfs=1
+on property:sys.usb.config=ptp && property:vendor.usb.use_ffs_mtp=1 && property:sys.usb.configfs=1
+on property:sys.usb.config=ptp,adb && property:sys.usb.configfs=1
+on property:sys.usb.config=ptp,adb && property:vendor.usb.use_ffs_mtp=1 && property:sys.usb.configfs=1
+on property:sys.usb.config=accessory && property:sys.usb.configfs=1
+on property:sys.usb.config=accessory,adb && property:sys.usb.configfs=1
+on property:sys.usb.config=audio_source && property:sys.usb.configfs=1
+on property:sys.usb.config=audio_source,adb && property:sys.usb.configfs=1
+on property:sys.usb.config=accessory,audio_source && property:sys.usb.configfs=1
+on property:sys.usb.config=accessory,audio_source,adb && property:sys.usb.configfs=1
+on property:sys.usb.config=midi && property:sys.usb.configfs=1
+on property:sys.usb.config=midi,adb && property:sys.usb.configfs=1
+on property:vendor.usb.eud=1
+on property:vendor.usb.eud=0
+on property:sys.usb.config=readyfor && property:sys.usb.configfs=1
+    setprop sys.usb.state readyfor
+on property:sys.usb.config=readyfor,adb && property:sys.usb.configfs=1
+    start adbd
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=readyfor,adb && property:sys.usb.configfs=1
+    setprop sys.usb.state readyfor,adb
+===== etc/init/hw/init.qcom.factory.rc
+  service fastmmi
+  service vendor.mmid
+  service mmi_diag
+on property:vendor.sys.boot_mode=ffbm
+on property:vendor.sys.boot_mode=qmmi
+on property:vendor.sys.boot_mode=normal
+on factory-fs && property:ro.bootmode=ffbm-00
+on factory-fs && property:ro.bootmode=ffbm-01
+on property:persist.vendor.usb.config=*
+    setprop persist.sys.usb.qmmi.func ${persist.vendor.usb.config}
+on mmi && property:ro.bootmode=ffbm-00
+    start fastmmi
+    start qcom-post-boot
+    start mmi_diag
+on mmi && property:ro.bootmode=ffbm-01
+    start fastmmi
+    start qcom-post-boot
+    start mmi_diag
+on property:persist.vendor.usb.config=* && property:ro.bootmode=ffbm-00
+    setprop sys.usb.config ${persist.vendor.usb.config}
+on property:persist.vendor.usb.config=* && property:ro.bootmode=ffbm-01
+    setprop sys.usb.config ${persist.vendor.usb.config}
+on property:persist.vendor.usb.config=* && property:ro.bootmode=ffbm-02
+    setprop sys.usb.config ${persist.vendor.usb.config}
+on property:persist.vendor.usb.config=* && property:ro.bootmode=qmmi
+    setprop sys.usb.config ${persist.vendor.usb.config}
+on ffbm
+  service vendor.audio_tc53
+  service vendor.audio_tc51
+  service vendor.audio_tc56
+  service vendor.audio_tc222
+  service vendor.audio_tc228
+  service vendor.audio_tc229
+  service vendor.audio_tc230
+  service vendor.audio_tc225
+  service vendor.audio_tc246
+  service vendor.audio_tc247
+  service vendor.audio_tc250
+  service vendor.audio_tc251
+  service vendor.audio_tc252
+  service vendor.audio_tc253
+  service vendor.audio_tc11
+  service vendor.audio_tc101
+  service vendor.audio_tc102
+  service vendor.audio_tc103
+  service vendor.audio_tc104

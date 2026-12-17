@@ -1,0 +1,34 @@
+rm /system/etc/selinux/mapping/30.0.cil
+write mapping-017.cil /system/etc/selinux/mapping/30.0.cil
+ea_set /system/etc/selinux/mapping/30.0.cil security.selinux -f system-label
+ea_set /system/etc/tb371fc-qemu/lib64/android.hardware.common-V2-ndk.so security.selinux -f graphics-label
+ea_set /system/etc/tb371fc-qemu/lib64/android.hardware.drm.common-V1-ndk.so security.selinux -f graphics-label
+ea_set /system/etc/tb371fc-qemu/lib64/android.hardware.graphics.allocator-V2-ndk.so security.selinux -f graphics-label
+ea_set /system/etc/tb371fc-qemu/lib64/android.hardware.graphics.common-V6-ndk.so security.selinux -f graphics-label
+ea_set /system/etc/tb371fc-qemu/lib64/android.hardware.graphics.common@1.0.so security.selinux -f graphics-label
+ea_set /system/etc/tb371fc-qemu/lib64/android.hardware.graphics.common@1.1.so security.selinux -f graphics-label
+ea_set /system/etc/tb371fc-qemu/lib64/android.hardware.graphics.common@1.2.so security.selinux -f graphics-label
+ea_set /system/etc/tb371fc-qemu/lib64/android.hardware.graphics.composer3-V4-ndk.so security.selinux -f graphics-label
+ea_set /system/lib64/android.hardware.graphics.composer@2.1-resources.so security.selinux -f graphics-label
+ea_set /system/etc/tb371fc-qemu/lib64/android.hardware.graphics.composer@2.1-resources.so security.selinux -f graphics-label
+ea_set /system/etc/tb371fc-qemu/lib64/android.hardware.graphics.composer@2.1.so security.selinux -f graphics-label
+ea_set /system/lib64/android.hardware.graphics.composer@2.2-resources.so security.selinux -f graphics-label
+ea_set /system/etc/tb371fc-qemu/lib64/android.hardware.graphics.composer@2.2-resources.so security.selinux -f graphics-label
+ea_set /system/etc/tb371fc-qemu/lib64/android.hardware.graphics.composer@2.2.so security.selinux -f graphics-label
+ea_set /system/etc/tb371fc-qemu/lib64/android.hardware.graphics.mapper@4.0.so security.selinux -f graphics-label
+ea_set /system/lib64/libGLESv1_enc.so security.selinux -f graphics-label
+ea_set /system/etc/tb371fc-qemu/lib64/libGLESv1_enc.so security.selinux -f graphics-label
+ea_set /system/lib64/libGLESv2_enc.so security.selinux -f graphics-label
+ea_set /system/etc/tb371fc-qemu/lib64/libGLESv2_enc.so security.selinux -f graphics-label
+ea_set /system/lib64/libOpenglCodecCommon.so security.selinux -f graphics-label
+ea_set /system/etc/tb371fc-qemu/lib64/libOpenglCodecCommon.so security.selinux -f graphics-label
+ea_set /system/lib64/libOpenglSystemCommon.so security.selinux -f graphics-label
+ea_set /system/etc/tb371fc-qemu/lib64/libOpenglSystemCommon.so security.selinux -f graphics-label
+ea_set /system/lib64/lib_renderControl_enc.so security.selinux -f graphics-label
+ea_set /system/etc/tb371fc-qemu/lib64/lib_renderControl_enc.so security.selinux -f graphics-label
+ea_set /system/etc/tb371fc-qemu/lib64/libdrm.so security.selinux -f graphics-label
+ea_set /system/etc/tb371fc-qemu/lib64/libgralloctypes.so security.selinux -f graphics-label
+ea_set /system/etc/tb371fc-qemu/lib64/libhardware.so security.selinux -f graphics-label
+ea_set /system/etc/tb371fc-qemu/lib64/libjsoncpp.so security.selinux -f graphics-label
+ea_set /system/lib64/libqemupipe.ranchu.so security.selinux -f graphics-label
+ea_set /system/etc/tb371fc-qemu/lib64/libqemupipe.ranchu.so security.selinux -f graphics-label

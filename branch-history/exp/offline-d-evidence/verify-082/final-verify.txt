@@ -1,0 +1,57 @@
+== expected ==
+vendor raw sha=ea088ba93f1425347368fd55592dfffb9f27313e989c75fbde92ad10f37868ea
+vendor raw actual: size=537067520 sha=ea088ba93f1425347368fd55592dfffb9f27313e989c75fbde92ad10f37868ea
+sha match=YES
+gz size=385561554 listed=385561554
+
+== erofs ==
+fsck_rc=0
+
+== beacon files ==
+PRESENT bin/los23-diag-beacon.sh
+cabb298e9d5849ac607bf9bf80bcafe9522ce7a9f743e687f2890c43254c03fa  /var/tmp/final-ex/bin/los23-diag-beacon.sh
+-rwxr-xr-x 1 root root 13616 Jan  1  1970 /var/tmp/final-ex/bin/los23-diag-beacon.sh
+PRESENT etc/init/tb371fc-diag-beacon.rc
+98028da859351d8a64fb45931ea46c626f54666f0aa944f6a7de4a61e5f861a1  /var/tmp/final-ex/etc/init/tb371fc-diag-beacon.rc
+-rw-r--r-- 1 root root 1667 Jan  1  1970 /var/tmp/final-ex/etc/init/tb371fc-diag-beacon.rc
+
+== five graphics components (must be unchanged) ==
+87ff17f358920db2a8389067b05a642dfff4783a1d86d48928b8ef105b3ff50e  /var/tmp/final-ex/bin/hw/android.hardware.graphics.allocator-service.minigbm
+7087d95fff0059afdaa1123b01832d7e3dc6451a54b9e84af1482bd065267cb0  /var/tmp/final-ex/lib64/hw/mapper.minigbm.so
+c5463cf7dd5b3177a84ff1747ef360532e7969017346152f5e52b8973835eefd  /var/tmp/final-ex/lib64/egl/libEGL_mesa.so
+789db2eee83306dcd78d376747dc791d5cdd4245d35dabbecfaeaf0524f5d348  /var/tmp/final-ex/lib64/egl/libGLESv2_mesa.so
+b820d0bdf4f8603a0950699c163cb01a76fbfcf2dcfc72eb286647d0ed257404  /var/tmp/final-ex/lib64/egl/libgallium_dri.so
+expect allocator 87ff17f358920db2a8389067b05a642dfff4783a1d86d48928b8ef105b3ff50e
+expect mapper    7087d95fff0059afdaa1123b01832d7e3dc6451a54b9e84af1482bd065267cb0
+expect EGL       c5463cf7dd5b3177a84ff1747ef360532e7969017346152f5e52b8973835eefd
+expect GLESv2    789db2eee83306dcd78d376747dc791d5cdd4245d35dabbecfaeaf0524f5d348
+expect gallium   b820d0bdf4f8603a0950699c163cb01a76fbfcf2dcfc72eb286647d0ed257404
+
+== beacon printk prefixes ==
+      2 <3>
+
+== TF path handling (mmcblk variants) ==
+10:#     and must be backed by mmcblk (Android vold uses /dev/block/mmcblk*, the
+11:#     initramfs uses /dev/mmcblk*; UFS is /dev/sd*, so mmcblk already excludes it)
+180:# True only for an mmcblk-backed device.  vold exposes the card through
+183:is_mmcblk_dev()
+190:        /dev/mmcblk*|/dev/block/mmcblk*) return 0 ;;
+194:                case ${slave##*/} in mmcblk*) return 0 ;; esac
+208:    trun awk '$1 ~ /^\/dev\/(block\/)?(vold\/|dm-|mmcblk)/ { print $1, $2 }' /proc/mounts |
+213:            is_mmcblk_dev "$dev" || continue
+225:    is_mmcblk_dev "$dev" || return 1
+385:    printf '<3>TB371FC_DIAG TF unavailable (no writable /dev/mmcblk mount)\n' \
+
+== watchdog ping parsing ==
+140:#   watchdogd-426 [002] ..... 249.238687: watchdog_ping: watchdog0 err=0
+150:    trun grep -o '[0-9][0-9]*\.[0-9]*: watchdog_ping: watchdog[0-9]* err=[-0-9]*' \
+
+== rc triggers ==
+25:on early-init
+31:on post-fs-data
+32:    start tb371fc-diag-beacon
+36:on property:sys.usb.ffs.ready=1
+37:    start tb371fc-diag-beacon
+40:on property:sys.boot_completed=1
+41:    start tb371fc-diag-beacon
+DONE

@@ -1,0 +1,49 @@
+# offline check: los23-diag-beacon.sh + los23-diag-verify.py
+
+## bash -n
+SYNTAX_OK
+
+## 6 ticks at the default 5 s cadence (WSL, no device)
+
+## verify
+beacon lines : 23
+uptime span  : 25.539999999999992 s
+bytes        : 1360
+byte rate    : 53.2 B/s of device uptime
+BEACON     count=6     first=156.89 last=182.4 max_gap=5.2
+           last: BEACON seq=6 up=182.40 boot=12a10616 link=ok
+WDT        count=6     first=156.89 last=182.4 max_gap=5.2
+           last: WDT up=182.40 state=? timeout=? pre=? left=? pings=0 delta=0
+PROC       count=3     first=162.05 last=182.4 max_gap=10.3
+           last: PROC up=182.40 zygote= zygote32= system_server= surfaceflinger=
+USB        count=3     first=162.05 last=182.4 max_gap=10.3
+           last: USB up=182.40 udc=? gadget_udc=none funcs=? ffs_ready=? usb_state=? adb_prop=?
+GFX        count=2     first=167.28 last=182.4 max_gap=15.1
+           last: GFX up=182.40 allocator=n/a composer=n/a sf=n/a drm=card0,renderD128,
+AUTOCONFIG count=1     first=None last=None max_gap=None
+           last: AUTOCONFIG unavailable (no result file)
+
+## raw capture
+DIAG_READY pid=583 up=156.88 boot=12a10616 console=/tmp/check.out heartbeat=5s
+BEACON seq=1 up=156.89 boot=12a10616 link=ok
+WDT up=156.89 state=? timeout=? pre=? left=? pings=0 delta=0
+AUTOCONFIG unavailable (no result file)
+BEACON seq=2 up=162.05 boot=12a10616 link=ok
+WDT up=162.05 state=? timeout=? pre=? left=? pings=0 delta=0
+PROC up=162.05 zygote= zygote32= system_server= surfaceflinger=
+USB up=162.05 udc=? gadget_udc=none funcs=? ffs_ready=? usb_state=? adb_prop=?
+BEACON seq=3 up=167.28 boot=12a10616 link=ok
+WDT up=167.28 state=? timeout=? pre=? left=? pings=0 delta=0
+GFX up=167.28 allocator=n/a composer=n/a sf=n/a drm=card0,renderD128,
+BEACON seq=4 up=172.38 boot=12a10616 link=ok
+WDT up=172.38 state=? timeout=? pre=? left=? pings=0 delta=0
+PROC up=172.38 zygote= zygote32= system_server= surfaceflinger=
+USB up=172.38 udc=? gadget_udc=none funcs=? ffs_ready=? usb_state=? adb_prop=?
+BEACON seq=5 up=177.39 boot=12a10616 link=ok
+WDT up=177.39 state=? timeout=? pre=? left=? pings=0 delta=0
+BEACON seq=6 up=182.40 boot=12a10616 link=ok
+WDT up=182.40 state=? timeout=? pre=? left=? pings=0 delta=0
+PROC up=182.40 zygote= zygote32= system_server= surfaceflinger=
+USB up=182.40 udc=? gadget_udc=none funcs=? ffs_ready=? usb_state=? adb_prop=?
+GFX up=182.40 allocator=n/a composer=n/a sf=n/a drm=card0,renderD128,
+DIAG_STOP pid=583 up=182.42 ticks=6

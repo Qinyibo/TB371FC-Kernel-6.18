@@ -1,0 +1,10 @@
+01-09 07:55:48.078  2400  2400 V SystemServerTiming: StartPersistentDataBlock took to complete: 1ms
+01-09 07:55:48.562  2400  2400 V SystemServerTiming: StartAudioService took to complete: 134ms
+01-01 00:03:59.693  3400  3400 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 3400 (sxrservice), pid 3400 (sxrservice)
+01-01 00:03:59.724  3399  3399 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 3399 (qvrservice), pid 3399 (qvrservice)
+01-09 07:55:51.185  3917  3917 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 3917 (qvrservice), pid 3917 (qvrservice)
+01-09 07:55:51.187  3922  3922 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 3922 (sxrservice), pid 3922 (sxrservice)
+01-09 07:55:51.161  1721  2028 E qdgralloc: Invalid gralloc handle (at 0xb400e7110da11420): ver(12/12) ints(34/23) fds(2/2)
+01-09 07:55:51.177  1721  2028 E qdgralloc: Invalid gralloc handle (at 0xb400e7110daf9a20): ver(12/12) ints(34/23) fds(2/2)
+01-09 07:55:51.194  1721  2028 E qdgralloc: Invalid gralloc handle (at 0xb400e7110daf9810): ver(12/12) ints(34/23) fds(2/2)
+01-09 07:55:51.211  1721  2028 E qdgralloc: Invalid gralloc handle (at 0xb400e7110daf8fd0): ver(12/12) ints(34/23) fds(2/2)

@@ -1,0 +1,197 @@
+c92d7d5f9962ebc2a93ff4ef4cd155aca254399687f6907593fbf6931c9991fe  los-input/extracted/LineageOS-23.0-20260109-VANILLA-EXT4-GSI.img
+2685145088 bytes
+
+/vendor
+debugfs 1.46.5 (30-Dec-2021)
+Inode: 8727   Type: directory    Mode:  0755   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User:     0   Group:  2000   Project:     0   Size: 4096
+File ACL: 0
+Links: 2   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x495c0780:00000000 -- Thu Jan  1 08:00:00 2009
+ atime: 0x495c0780:00000000 -- Thu Jan  1 08:00:00 2009
+ mtime: 0x495c0780:00000000 -- Thu Jan  1 08:00:00 2009
+crtime: 0x495c0780:00000000 -- Thu Jan  1 08:00:00 2009
+Size of extra inode fields: 32
+Extended attributes:
+  security.selinux (26) = "u:object_r:vendor_file:s0\000"
+EXTENTS:
+(0):636953
+
+/odm
+debugfs 1.46.5 (30-Dec-2021)
+Inode: 32   Type: directory    Mode:  0755   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User:     0   Group:     0   Project:     0   Size: 4096
+File ACL: 0
+Links: 2   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x495c0780:00000000 -- Thu Jan  1 08:00:00 2009
+ atime: 0x495c0780:00000000 -- Thu Jan  1 08:00:00 2009
+ mtime: 0x495c0780:00000000 -- Thu Jan  1 08:00:00 2009
+crtime: 0x495c0780:00000000 -- Thu Jan  1 08:00:00 2009
+Size of extra inode fields: 32
+Extended attributes:
+  security.selinux (26) = "u:object_r:vendor_file:s0\000"
+EXTENTS:
+(0):51
+
+/system/bin/init
+debugfs 1.46.5 (30-Dec-2021)
+Inode: 410   Type: regular    Mode:  0755   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User:     0   Group:  2000   Project:     0   Size: 3187216
+File ACL: 0
+Links: 1   Blockcount: 6176
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x495c0780:00000000 -- Thu Jan  1 08:00:00 2009
+ atime: 0x495c0780:00000000 -- Thu Jan  1 08:00:00 2009
+ mtime: 0x495c0780:00000000 -- Thu Jan  1 08:00:00 2009
+crtime: 0x495c0780:00000000 -- Thu Jan  1 08:00:00 2009
+Size of extra inode fields: 32
+Extended attributes:
+  security.selinux (24) = "u:object_r:init_exec:s0\000"
+EXTENTS:
+(0-212):94184-94396, (216-752):94397-94933, (756-762):94934-94940, (764-778):94941-94955
+
+/system/bin/linker64
+debugfs 1.46.5 (30-Dec-2021)
+Inode: 443   Type: symlink    Mode:  0755   Flags: 0x0
+Generation: 0    Version: 0x00000000:00000000
+User:     0   Group:  2000   Project:     0   Size: 38
+File ACL: 0
+Links: 1   Blockcount: 0
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x495c0780:00000000 -- Thu Jan  1 08:00:00 2009
+ atime: 0x495c0780:00000000 -- Thu Jan  1 08:00:00 2009
+ mtime: 0x495c0780:00000000 -- Thu Jan  1 08:00:00 2009
+crtime: 0x495c0780:00000000 -- Thu Jan  1 08:00:00 2009
+Size of extra inode fields: 32
+Extended attributes:
+  security.selinux (33) = "u:object_r:system_linker_exec:s0\000"
+Fast link dest: "/apex/com.android.runtime/bin/linker64"
+
+/system/etc/selinux
+debugfs 1.46.5 (30-Dec-2021)
+Inode: 1112   Type: directory    Mode:  0755   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User:     0   Group:     0   Project:     0   Size: 4096
+File ACL: 0
+Links: 3   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x495c0780:00000000 -- Thu Jan  1 08:00:00 2009
+ atime: 0x495c0780:00000000 -- Thu Jan  1 08:00:00 2009
+ mtime: 0x495c0780:00000000 -- Thu Jan  1 08:00:00 2009
+crtime: 0x495c0780:00000000 -- Thu Jan  1 08:00:00 2009
+Size of extra inode fields: 32
+Extended attributes:
+  security.selinux (26) = "u:object_r:system_file:s0\000"
+EXTENTS:
+(0):106695
+
+/system/etc/vintf
+debugfs 1.46.5 (30-Dec-2021)
+Inode: 1178   Type: directory    Mode:  0755   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User:     0   Group:     0   Project:     0   Size: 4096
+File ACL: 0
+Links: 3   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x495c0780:00000000 -- Thu Jan  1 08:00:00 2009
+ atime: 0x495c0780:00000000 -- Thu Jan  1 08:00:00 2009
+ mtime: 0x495c0780:00000000 -- Thu Jan  1 08:00:00 2009
+crtime: 0x495c0780:00000000 -- Thu Jan  1 08:00:00 2009
+Size of extra inode fields: 32
+Extended attributes:
+  security.selinux (26) = "u:object_r:system_file:s0\000"
+EXTENTS:
+(0):108056
+
+/system/apex
+debugfs 1.46.5 (30-Dec-2021)
+Inode: 58   Type: directory    Mode:  0755   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User:     0   Group:     0   Project:     0   Size: 4096
+File ACL: 0
+Links: 2   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x495c0780:00000000 -- Thu Jan  1 08:00:00 2009
+ atime: 0x495c0780:00000000 -- Thu Jan  1 08:00:00 2009
+ mtime: 0x495c0780:00000000 -- Thu Jan  1 08:00:00 2009
+crtime: 0x495c0780:00000000 -- Thu Jan  1 08:00:00 2009
+Size of extra inode fields: 32
+Extended attributes:
+  security.selinux (26) = "u:object_r:system_file:s0\000"
+EXTENTS:
+(0):64
+
+/system/etc/init
+debugfs 1.46.5 (30-Dec-2021)
+Inode: 788   Type: directory    Mode:  0755   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000000
+User:     0   Group:     0   Project:     0   Size: 4096
+File ACL: 0
+Links: 3   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x495c0780:00000000 -- Thu Jan  1 08:00:00 2009
+ atime: 0x495c0780:00000000 -- Thu Jan  1 08:00:00 2009
+ mtime: 0x495c0780:00000000 -- Thu Jan  1 08:00:00 2009
+crtime: 0x495c0780:00000000 -- Thu Jan  1 08:00:00 2009
+Size of extra inode fields: 32
+Extended attributes:
+  security.selinux (26) = "u:object_r:system_file:s0\000"
+EXTENTS:
+(0):105952
+
+System SELinux files
+debugfs 1.46.5 (30-Dec-2021)
+   1112   40755 (2)      0      0    4096  1-Jan-2009 08:00 .
+    729   40755 (2)      0      0    4096  1-Jan-2009 08:00 ..
+   1113  100644 (1)      0      0    1481  1-Jan-2009 08:00 bug_map
+   1114   40755 (2)      0      0    4096  1-Jan-2009 08:00 mapping
+   1132  100644 (1)      0      0   48790  1-Jan-2009 08:00 plat_file_contexts
+   1133  100644 (1)      0      0    8865  1-Jan-2009 08:00 plat_hwservice_contexts
+   1134  100644 (1)      0      0    2184  1-Jan-2009 08:00 plat_keystore2_key_contexts
+   1135  100644 (1)      0      0   13928  1-Jan-2009 08:00 plat_mac_permissions.xml
+   1136  100644 (1)      0      0   120898  1-Jan-2009 08:00 plat_property_contexts
+   1137  100644 (1)      0      0    4242  1-Jan-2009 08:00 plat_seapp_contexts
+   1138  100644 (1)      0      0   2434888  1-Jan-2009 08:00 plat_sepolicy.cil
+   1139  100644 (1)      0      0      65  1-Jan-2009 08:00 plat_sepolicy_and_mapping.sha256
+   1140  100644 (1)      0      0     142  1-Jan-2009 08:00 plat_sepolicy_genfs_202504.cil
+   1141  100644 (1)      0      0     142  1-Jan-2009 08:00 plat_sepolicy_genfs_202604.cil
+   1142  100644 (1)      0      0   42257  1-Jan-2009 08:00 plat_service_contexts
+   1143  100644 (1)      0      0    1469  1-Jan-2009 08:00 plat_tee_service_contexts
+
+
+System VINTF files
+debugfs 1.46.5 (30-Dec-2021)
+   1178   40755 (2)      0      0    4096  1-Jan-2009 08:00 .
+    729   40755 (2)      0      0    4096  1-Jan-2009 08:00 ..
+   1179  100644 (1)      0      0   98760  1-Jan-2009 08:00 compatibility_matrix.202404.xml
+   1180  100644 (1)      0      0   60855  1-Jan-2009 08:00 compatibility_matrix.202504.xml
+   1181  100644 (1)      0      0   35667  1-Jan-2009 08:00 compatibility_matrix.5.xml
+   1182  100644 (1)      0      0   168072  1-Jan-2009 08:00 compatibility_matrix.6.xml
+   1183  100644 (1)      0      0   103658  1-Jan-2009 08:00 compatibility_matrix.7.xml
+   1184  100644 (1)      0      0   100159  1-Jan-2009 08:00 compatibility_matrix.8.xml
+   1185  100644 (1)      0      0     793  1-Jan-2009 08:00 compatibility_matrix.device.xml
+   1186   40755 (2)      0      0    4096  1-Jan-2009 08:00 manifest
+   1199  100644 (1)      0      0    2050  1-Jan-2009 08:00 manifest.xml
+
+vendor
+   8727   40755 (2)      0   2000    4096  1-Jan-2009 08:00 .
+      2   40755 (2)      0      0    4096  1-Jan-2009 08:00 ..
+
+odm
+     32   40755 (2)      0      0    4096  1-Jan-2009 08:00 .
+      2   40755 (2)      0      0    4096  1-Jan-2009 08:00 ..
+     33  120644 (7)      0      0      15  1-Jan-2009 08:00 app
+     34  120644 (7)      0      0      15  1-Jan-2009 08:00 bin
+     35  120644 (7)      0      0      15  1-Jan-2009 08:00 etc
+     36  120644 (7)      0      0      20  1-Jan-2009 08:00 firmware
+     37  120644 (7)      0      0      21  1-Jan-2009 08:00 framework
+     38  120644 (7)      0      0      15  1-Jan-2009 08:00 lib
+     39  120644 (7)      0      0      17  1-Jan-2009 08:00 lib64
+     40  120644 (7)      0      0      19  1-Jan-2009 08:00 overlay
+     41  120644 (7)      0      0      20  1-Jan-2009 08:00 priv-app
+     42  120644 (7)      0      0      15  1-Jan-2009 08:00 usr

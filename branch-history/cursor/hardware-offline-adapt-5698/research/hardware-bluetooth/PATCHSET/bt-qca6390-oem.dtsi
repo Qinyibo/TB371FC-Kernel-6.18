@@ -1,0 +1,29 @@
+/dts-v1/;
+/*
+ * 状态：静态检查用。真机待验收。不要编进成功镜像。
+ * 原厂 DTBO port-dtbo.2.dts fragment@81 的事实摘录。
+ * 父节点在 DTBO 里是 vendor，不是 uart。全部 disabled。
+ * reset GPIO 21，sw-ctrl GPIO 124。
+ * 不要把未证实的 UART 绑定写进这个文件。
+ */
+/ {
+	tb371fc-bt-facts {
+		compatible = "tb371fc,bt-facts-disabled";
+		status = "disabled";
+
+		oem-compatible = "qca,qca6390";
+		reset-gpio-number = <21>;
+		sw-ctrl-gpio-number = <124>;
+		/* 微伏，摘自 qca,bt-vdd-*-voltage-level，未用表测量 */
+		vdd-aon-uv = <950000 950000>;
+		vdd-dig-uv = <950000 952000>;
+		vdd-rfa1-uv = <1900000 1900000>;
+		vdd-rfa2-uv = <1350000 1350000>;
+		vdd-asd-uv = <3020000 3300000>;
+		/* 供电符号名，phandle 在反编译里未解析到具体调节器节点实现 */
+		supply-aon-and-dig = "pm8150_s6";
+		supply-rfa1 = "pm8150_s5";
+		supply-rfa2 = "pm8150a_s8";
+		supply-asd = "pm8150_l16";
+	};
+};

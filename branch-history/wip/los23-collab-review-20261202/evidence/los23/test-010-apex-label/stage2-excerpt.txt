@@ -1,0 +1,24 @@
+[    2.650371] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+[  155.468509] TB371FC_ANDROID_IMAGE_OK system
+TB371FC_ANDROID_IMAGE_OK system
+[  189.697222] TB371FC_ANDROID_IMAGE_OK vendor
+TB371FC_ANDROID_IMAGE_OK vendor
+[  247.221295] TB371FC_ANDROID_IMAGE_OK data
+TB371FC_ANDROID_IMAGE_OK data
+[  247.227361] TB371FC_NATIVE_WATCHDOG_RELEASED
+TB371FC_NATIVE_WATCHDOG_RELEASED
+[  249.602703] audit: type=1404 audit(249.595:4): enforcing=1 old_enforcing=0 auid=4294967295 ses=4294967295 enabled=1 old-enabled=1 lsm=selinux res=1
+[  249.655661] init: init second stage started!
+[  249.858371] apexd: Started. subcommand = --bootstrap
+[  249.858774] apexd-bootstrap: Scanning /odm/apex for pre-installed ApexFiles
+[  249.858834] apexd-bootstrap: /odm/apex does not exist. Skipping
+[  249.858867] apexd-bootstrap: Scanning /vendor/apex for pre-installed ApexFiles
+[  249.859016] apexd-bootstrap: Found pre-installed APEX /vendor/apex/com.android.hardware.gatekeeper.nonsecure.apex
+[  249.859053] apexd-bootstrap: Scanning /product/apex for pre-installed ApexFiles
+[  249.859101] apexd-bootstrap: /product/apex does not exist. Skipping
+[  249.859132] apexd-bootstrap: Scanning /system_ext/apex for pre-installed ApexFiles
+[  249.859296] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.vndk.v33.apex
+[  249.859331] apexd-bootstrap: Found pre-installed APEX /system_ext/apex/com.android.compos.apex
+[  250.321948] printk: apexd: 72 output lines suppressed due to ratelimiting
+[  271.227000] watchdog0: pretimeout event

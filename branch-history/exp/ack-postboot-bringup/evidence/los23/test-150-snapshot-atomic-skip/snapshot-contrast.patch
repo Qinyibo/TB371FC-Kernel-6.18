@@ -1,0 +1,22 @@
+--- a/drivers/gpu/drm/msm/disp/msm_disp_snapshot_util.c
++++ b/drivers/gpu/drm/msm/disp/msm_disp_snapshot_util.c
+@@ -108,7 +108,7 @@
+ 		drm_atomic_print_new_state(state->atomic_state, p);
+ }
+ 
+-static void msm_disp_capture_atomic_state(struct msm_disp_state *disp_state)
++static void __maybe_unused msm_disp_capture_atomic_state(struct msm_disp_state *disp_state)
+ {
+ 	struct drm_device *ddev;
+ 	struct drm_modeset_acquire_ctx ctx;
+@@ -160,8 +160,8 @@
+ 		kms->funcs->snapshot(disp_state, kms);
+ 	}
+ 
+-	pr_err("TB371FC_SNAP step=atomic\n");
+-	msm_disp_capture_atomic_state(disp_state);
++	pr_err("TB371FC_SNAP step=atomic-skipped\n");
++	ktime_get_real_ts64(&disp_state->time);
+ 	pr_err("TB371FC_SNAP step=done\n");
+ }
+ 

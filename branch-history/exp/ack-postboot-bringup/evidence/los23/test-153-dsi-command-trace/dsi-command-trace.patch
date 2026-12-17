@@ -1,0 +1,15 @@
+--- a/drivers/gpu/drm/msm/dsi/dsi_host.c
++++ b/drivers/gpu/drm/msm/dsi/dsi_host.c
+@@ -1641,7 +1641,11 @@
+ 		return -EINVAL;
+ 	}
+ 
+-	/* TB371FC 121: silenced DMATX pre */
++	if (len == 4 && msg->tx_len && msg->tx_buf)
++		pr_err("TB371FC_DCS host=%d type=%#x opcode=%#x tx_len=%zu pid=%d comm=%s\n",
++		       msm_host->id, msg->type, ((const u8 *)msg->tx_buf)[0],
++		       msg->tx_len, current->pid, current->comm);
++
+ 
+ 	tb371fc_dsi_rates(msm_host);
+ 	tb371fc_dsi_dump(msm_host, "pre");

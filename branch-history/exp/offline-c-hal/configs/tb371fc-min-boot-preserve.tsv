@@ -1,0 +1,14 @@
+# Actions that MUST survive the min-boot overlay, per rc file.
+#
+# Format: <rc path or basename><TAB><on trigger><TAB><substring that must remain>
+# Lines starting with # and blank lines are ignored.
+#
+# This list is the machine-checked form of the round-3 review items 4 and 5.
+# If a candidate removes a service from one of these files, the surrounding
+# trigger blocks still have to be there afterwards.
+#
+# qvrd_vndr.rc
+qvrd_vndr.rc	post-fs-data	mkdir /data/vendor/qvr 0770 system system
+qvrd_vndr.rc	boot	chown system system /sys/module/drm/parameters/vblankoffdelay
+# sxrd.rc
+sxrd.rc	post-fs-data	mkdir /data/vendor/sxr 0770 system system

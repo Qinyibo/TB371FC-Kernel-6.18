@@ -1,0 +1,21 @@
+Subject: [PATCH] drm/panel: nt36523: restore test-122 120Hz timings on TB371FC
+
+状态：静态检查通过 / 编译通过：否 / 真机待验收。
+对照包。唯一模式变为 120Hz，不要替换成功基线。
+不改 clock、htotal、DSC、背光、触控。
+
+--- a/drivers/gpu/drm/panel/panel-novatek-nt36523.c
++++ b/drivers/gpu/drm/panel/panel-novatek-nt36523.c
+@@ -6,9 +6,9 @@
+ 		.hsync_end = 3370,
+ 		.htotal = 3490,
+ 		.vdisplay = 1840,
+-		.vsync_start = 3916,
+-		.vsync_end = 3918,
+-		.vtotal = 4100,
++		.vsync_start = 1916,
++		.vsync_end = 1918,
++		.vtotal = 2050,
+ 		.width_mm = 274,
+ 		.height_mm = 171,
+ 	},

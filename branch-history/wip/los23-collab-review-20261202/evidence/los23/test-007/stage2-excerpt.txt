@@ -1,0 +1,18 @@
+TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+TB371FC_ANDROID_IMAGE_READY system 1334270741
+TB371FC_ANDROID_IMAGE_ACCEPT system 1330782948
+TB371FC_ANDROID_IMAGE_OK system
+TB371FC_ANDROID_IMAGE_READY vendor 377399475
+TB371FC_ANDROID_IMAGE_ACCEPT vendor 376813776
+TB371FC_ANDROID_IMAGE_OK vendor
+TB371FC_ANDROID_IMAGE_READY data 9375959
+TB371FC_ANDROID_IMAGE_ACCEPT data 9375959
+TB371FC_ANDROID_IMAGE_OK data
+TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=1
+init: Switching root to '/system'
+init: [libfs_mgr] __mount(source=/dev/block/loop1,target=/vendor,type=erofs)=0: Success
+init: Opening SELinux policy
+init: Compiling SELinux policy
+init: /system/bin/secilc: linker: Warning: failed to find generated linker configuration from "/linkerconfig/ld.config.txt"
+init: /system/bin/secilc: WARNING: linker: Warning: failed to find generated linker configuration from "/linkerconfig/ld.config.txt"
+init: Loading SELinux policy

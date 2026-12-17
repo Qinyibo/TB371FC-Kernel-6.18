@@ -1,0 +1,5 @@
+fixture sha256: 3d13562c4b2654b7561b761e24284990cdf498c07a695148a86c15625c229e6c
+case1 (real 078): WDT up=183.84 trace=on pings_ok=[watchdog0@249.238687] fail=[]
+case2 (real 078 + one err=-110): WDT up=183.93 trace=on pings_ok=[watchdog0@249.238687] fail=[watchdog0 n=1 last=252.000000]
+RESULT: PASS (real 078 trace parses to watchdog0@249.238687; err!=0 kept apart)
+rc=0

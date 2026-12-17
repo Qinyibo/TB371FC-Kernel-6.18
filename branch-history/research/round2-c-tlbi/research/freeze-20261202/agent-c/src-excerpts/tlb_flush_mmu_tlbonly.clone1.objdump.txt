@@ -1,0 +1,302 @@
+wsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。
+
+/var/tmp/ack-61865-build/out/vmlinux:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+ffff80008037786c <tlb_flush_mmu_tlbonly>:
+ffff80008037786c:      	ldrh	w8, [x0, #0x20]
+ffff800080377870:      	mov	w9, #0x8f4      // =2292
+ffff800080377874:      	tst	w8, w9
+ffff800080377878:      	b.eq	0xffff800080377b74 <tlb_flush_mmu_tlbonly+0x308>
+ffff80008037787c:      	paciasp
+ffff800080377880:      	stp	x29, x30, [sp, #-0x20]!
+ffff800080377884:      	stp	x20, x19, [sp, #0x10]
+ffff800080377888:      	mov	x29, sp
+ffff80008037788c:      	tst	w8, #0x10
+ffff800080377890:      	mov	w9, #0xc        // =12
+ffff800080377894:      	mov	w10, #0x15      // =21
+ffff800080377898:      	csel	x11, x10, x9, eq
+ffff80008037789c:      	tst	w8, #0x80
+ffff8000803778a0:      	mov	w10, #0x27      // =39
+ffff8000803778a4:      	csel	x9, x9, x10, eq
+ffff8000803778a8:      	tst	w8, #0x40
+ffff8000803778ac:      	mov	w10, #0x1e      // =30
+ffff8000803778b0:      	ldr	x19, [x0]
+ffff8000803778b4:      	csel	x9, x9, x10, eq
+ffff8000803778b8:      	tst	w8, #0x30
+ffff8000803778bc:      	mov	w10, #0x804     // =2052
+ffff8000803778c0:      	csel	x9, x9, x11, eq
+ffff8000803778c4:      	tbnz	w8, #0x2, 0xffff8000803778ec <tlb_flush_mmu_tlbonly+0x80>
+ffff8000803778c8:      	and	w11, w8, #0xf0
+ffff8000803778cc:      	cmp	w11, #0x10
+ffff8000803778d0:      	b.eq	0xffff800080377aec <tlb_flush_mmu_tlbonly+0x280>
+ffff8000803778d4:      	cmp	w11, #0x20
+ffff8000803778d8:      	b.eq	0xffff800080377ae4 <tlb_flush_mmu_tlbonly+0x278>
+ffff8000803778dc:      	cmp	w11, #0x40
+ffff8000803778e0:      	b.ne	0xffff800080377af4 <tlb_flush_mmu_tlbonly+0x288>
+ffff8000803778e4:      	mov	w11, #0x1       // =1
+ffff8000803778e8:      	b	0xffff8000803778f0 <tlb_flush_mmu_tlbonly+0x84>
+ffff8000803778ec:      	mov	w11, #0x7fffffff // =2147483647
+ffff8000803778f0:      	and	w10, w8, w10
+ffff8000803778f4:      	tbnz	w8, #0x0, 0xffff800080377a60 <tlb_flush_mmu_tlbonly+0x1f4>
+ffff8000803778f8:      	mov	w8, #0x1        // =1
+ffff8000803778fc:      	ldp	x13, x12, [x0, #0x10]
+ffff800080377900:      	lsl	x8, x8, x9
+ffff800080377904:      	sub	x14, x8, #0x1
+ffff800080377908:      	sub	x12, x12, #0x1
+ffff80008037790c:      	neg	x15, x8
+ffff800080377910:      	orr	x12, x12, x14
+ffff800080377914:      	and	x1, x13, x15
+ffff800080377918:      	add	x2, x12, #0x1
+ffff80008037791c:      	mov	x12, #0xfff     // =4095
+ffff800080377920:      	movk	x12, #0x2, lsl #32
+ffff800080377924:      	sub	x13, x2, x1
+ffff800080377928:      	nop
+ffff80008037792c:      	mov	w14, #0x200     // =512
+ffff800080377930:      	lsl	x9, x14, x9
+ffff800080377934:      	cmp	x13, x9
+ffff800080377938:      	b.hs	0xffff800080377aa8 <tlb_flush_mmu_tlbonly+0x23c>
+ffff80008037793c:      	cmp	x13, x12
+ffff800080377940:      	b.hi	0xffff800080377aa8 <tlb_flush_mmu_tlbonly+0x23c>
+ffff800080377944:      	dsb	ishst
+ffff800080377948:      	lsr	x9, x13, #12
+ffff80008037794c:      	cmp	x13, #0x1, lsl #12 // =0x1000
+ffff800080377950:      	ldr	x12, [x19, #0x468]
+ffff800080377954:      	and	x12, x12, #0xffff
+ffff800080377958:      	cbz	w10, 0xffff800080377b04 <tlb_flush_mmu_tlbonly+0x298>
+ffff80008037795c:      	b.lo	0xffff800080377b08 <tlb_flush_mmu_tlbonly+0x29c>
+ffff800080377960:      	sub	w10, w11, #0x1
+ffff800080377964:      	orr	w13, w11, #0x4
+ffff800080377968:      	lsl	x12, x12, #48
+ffff80008037796c:      	cmp	w10, #0x3
+ffff800080377970:      	lsl	x14, x13, #44
+ffff800080377974:      	mov	x10, #0x400000000000 // =70368744177664
+ffff800080377978:      	csel	w13, w11, wzr, lo
+ffff80008037797c:      	cmp	w11, #0x4
+ffff800080377980:      	movk	x10, #0x1, lsl #48
+ffff800080377984:      	lsl	x11, x13, #37
+ffff800080377988:      	lsr	x13, x8, #12
+ffff80008037798c:      	csel	x14, x14, xzr, lo
+ffff800080377990:      	mov	w15, #0x3       // =3
+ffff800080377994:      	mov	w16, #0x20      // =32
+ffff800080377998:      	mov	x17, x1
+ffff80008037799c:      	nop
+ffff8000803779a0:      	ubfx	x18, x17, #12, #44
+ffff8000803779a4:      	orr	x18, x18, x12
+ffff8000803779a8:      	nop
+ffff8000803779ac:      	mov	x3, x18
+ffff8000803779b0:      	tlbi	vae1is, x3
+ffff8000803779b4:      	nop
+ffff8000803779b8:      	sub	x9, x9, x13
+ffff8000803779bc:      	add	x17, x17, x8
+ffff8000803779c0:      	cbnz	x9, 0xffff80008037799c <tlb_flush_mmu_tlbonly+0x130>
+ffff8000803779c4:      	b	0xffff800080377b08 <tlb_flush_mmu_tlbonly+0x29c>
+ffff8000803779c8:      	cmp	x9, #0x1
+ffff8000803779cc:      	b.eq	0xffff8000803779a0 <tlb_flush_mmu_tlbonly+0x134>
+ffff8000803779d0:      	add	w18, w15, w15, lsl #2
+ffff8000803779d4:      	add	w18, w18, #0x1
+ffff8000803779d8:      	lsl	x3, x16, x18
+ffff8000803779dc:      	cmp	x9, x3
+ffff8000803779e0:      	csel	x3, x9, x3, lo
+ffff8000803779e4:      	asr	w3, w3, w18
+ffff8000803779e8:      	subs	w4, w3, #0x1
+ffff8000803779ec:      	b.mi	0xffff800080377a28 <tlb_flush_mmu_tlbonly+0x1bc>
+ffff8000803779f0:      	ubfx	x5, x17, #12, #37
+ffff8000803779f4:      	ubfiz	x6, x15, #44, #2
+ffff8000803779f8:      	ubfiz	x4, x4, #39, #5
+ffff8000803779fc:      	orr	x5, x5, x11
+ffff800080377a00:      	add	x5, x5, x6
+ffff800080377a04:      	add	x4, x5, x4
+ffff800080377a08:      	orr	x4, x4, x12
+ffff800080377a0c:      	orr	x5, x4, #0x400000000000
+ffff800080377a10:      	tlbi	rvae1is, x5
+ffff800080377a14:      	nop
+ffff800080377a18:      	sxtw	x3, w3
+ffff800080377a1c:      	lsl	x18, x3, x18
+ffff800080377a20:      	add	x17, x17, x18, lsl #12
+ffff800080377a24:      	sub	x9, x9, x18
+ffff800080377a28:      	sub	w15, w15, #0x1
+ffff800080377a2c:      	cbnz	x9, 0xffff80008037799c <tlb_flush_mmu_tlbonly+0x130>
+ffff800080377a30:      	b	0xffff800080377b08 <tlb_flush_mmu_tlbonly+0x29c>
+ffff800080377a34:      	add	x3, x18, x14
+ffff800080377a38:      	b	0xffff8000803779b0 <tlb_flush_mmu_tlbonly+0x144>
+ffff800080377a3c:      	orr	x18, x18, #0x1000000000000
+ffff800080377a40:      	nop
+ffff800080377a44:      	tlbi	vae1is, x18
+ffff800080377a48:      	b	0xffff8000803779b8 <tlb_flush_mmu_tlbonly+0x14c>
+ffff800080377a4c:      	orr	x4, x4, x10
+ffff800080377a50:      	tlbi	rvae1is, x4
+ffff800080377a54:      	b	0xffff800080377a18 <tlb_flush_mmu_tlbonly+0x1ac>
+ffff800080377a58:      	add	x18, x18, x14
+ffff800080377a5c:      	b	0xffff800080377a44 <tlb_flush_mmu_tlbonly+0x1d8>
+ffff800080377a60:      	cbz	w10, 0xffff800080377b2c <tlb_flush_mmu_tlbonly+0x2c0>
+ffff800080377a64:      	dsb	ishst
+ffff800080377a68:      	ldr	x8, [x19, #0x468]
+ffff800080377a6c:      	lsl	x8, x8, #48
+ffff800080377a70:      	tlbi	aside1is, x8
+ffff800080377a74:      	nop
+ffff800080377a78:      	dsb	ish
+ffff800080377a7c:      	nop
+ffff800080377a80:      	nop
+ffff800080377a84:      	ldr	x8, [x19, #0x4c8]
+ffff800080377a88:      	cbz	x8, 0xffff800080377b2c <tlb_flush_mmu_tlbonly+0x2c0>
+ffff800080377a8c:      	mov	x20, x0
+ffff800080377a90:      	mov	x0, x19
+ffff800080377a94:      	mov	x1, xzr
+ffff800080377a98:      	mov	x2, #-0x1       // =-1
+ffff800080377a9c:      	bl	0xffff8000803e6b34 <__mmu_notifier_arch_invalidate_secondary_tlbs>
+ffff800080377aa0:      	mov	x0, x20
+ffff800080377aa4:      	b	0xffff800080377b2c <tlb_flush_mmu_tlbonly+0x2c0>
+ffff800080377aa8:      	dsb	ishst
+ffff800080377aac:      	ldr	x8, [x19, #0x468]
+ffff800080377ab0:      	lsl	x8, x8, #48
+ffff800080377ab4:      	tlbi	aside1is, x8
+ffff800080377ab8:      	nop
+ffff800080377abc:      	dsb	ish
+ffff800080377ac0:      	nop
+ffff800080377ac4:      	nop
+ffff800080377ac8:      	ldr	x8, [x19, #0x4c8]
+ffff800080377acc:      	cbz	x8, 0xffff800080377b20 <tlb_flush_mmu_tlbonly+0x2b4>
+ffff800080377ad0:      	mov	x20, x0
+ffff800080377ad4:      	mov	x0, x19
+ffff800080377ad8:      	mov	x1, xzr
+ffff800080377adc:      	mov	x2, #-0x1       // =-1
+ffff800080377ae0:      	b	0xffff800080377b18 <tlb_flush_mmu_tlbonly+0x2ac>
+ffff800080377ae4:      	mov	w11, #0x2       // =2
+ffff800080377ae8:      	b	0xffff8000803778f0 <tlb_flush_mmu_tlbonly+0x84>
+ffff800080377aec:      	mov	w11, #0x3       // =3
+ffff800080377af0:      	b	0xffff8000803778f0 <tlb_flush_mmu_tlbonly+0x84>
+ffff800080377af4:      	cmp	w11, #0x80
+ffff800080377af8:      	mov	w11, #0x7fffffff // =2147483647
+ffff800080377afc:      	csel	w11, wzr, w11, eq
+ffff800080377b00:      	b	0xffff8000803778f0 <tlb_flush_mmu_tlbonly+0x84>
+ffff800080377b04:      	b.hs	0xffff800080377b78 <tlb_flush_mmu_tlbonly+0x30c>
+ffff800080377b08:      	ldr	x8, [x19, #0x4c8]
+ffff800080377b0c:      	cbz	x8, 0xffff800080377b20 <tlb_flush_mmu_tlbonly+0x2b4>
+ffff800080377b10:      	mov	x20, x0
+ffff800080377b14:      	mov	x0, x19
+ffff800080377b18:      	bl	0xffff8000803e6b34 <__mmu_notifier_arch_invalidate_secondary_tlbs>
+ffff800080377b1c:      	mov	x0, x20
+ffff800080377b20:      	dsb	ish
+ffff800080377b24:      	nop
+ffff800080377b28:      	nop
+ffff800080377b2c:      	ldrh	w8, [x0, #0x20]
+ffff800080377b30:      	tbnz	w8, #0x0, 0xffff800080377b54 <tlb_flush_mmu_tlbonly+0x2e8>
+ffff800080377b34:      	mrs	x9, TPIDRRO_EL0
+ffff800080377b38:      	mov	w10, #-0x1000   // =-4096
+ffff800080377b3c:      	mov	x11, #0x1000000000000 // =281474976710656
+ffff800080377b40:      	ldr	x9, [x9]
+ffff800080377b44:      	tst	x9, #0x400000
+ffff800080377b48:      	csel	x9, x11, x10, eq
+ffff800080377b4c:      	stp	x9, xzr, [x0, #0x10]
+ffff800080377b50:      	b	0xffff800080377b5c <tlb_flush_mmu_tlbonly+0x2f0>
+ffff800080377b54:      	mov	x9, #-0x1       // =-1
+ffff800080377b58:      	stp	x9, x9, [x0, #0x10]
+ffff800080377b5c:      	ldp	x20, x19, [sp, #0x10]
+ffff800080377b60:      	mov	w9, #0xf70b     // =63243
+ffff800080377b64:      	and	w8, w8, w9
+ffff800080377b68:      	strh	w8, [x0, #0x20]
+ffff800080377b6c:      	ldp	x29, x30, [sp], #0x20
+ffff800080377b70:      	autiasp
+ffff800080377b74:      	ret
+ffff800080377b78:      	sub	w10, w11, #0x1
+ffff800080377b7c:      	orr	w13, w11, #0x4
+ffff800080377b80:      	lsl	x12, x12, #48
+ffff800080377b84:      	cmp	w10, #0x3
+ffff800080377b88:      	lsl	x14, x13, #44
+ffff800080377b8c:      	mov	x10, #0x400000000000 // =70368744177664
+ffff800080377b90:      	csel	w13, w11, wzr, lo
+ffff800080377b94:      	cmp	w11, #0x4
+ffff800080377b98:      	movk	x10, #0x1, lsl #48
+ffff800080377b9c:      	lsl	x11, x13, #37
+ffff800080377ba0:      	lsr	x13, x8, #12
+ffff800080377ba4:      	csel	x14, x14, xzr, lo
+ffff800080377ba8:      	mov	w15, #0x3       // =3
+ffff800080377bac:      	mov	w16, #0x20      // =32
+ffff800080377bb0:      	mov	x17, x1
+ffff800080377bb4:      	nop
+ffff800080377bb8:      	ubfx	x18, x17, #12, #44
+ffff800080377bbc:      	orr	x18, x18, x12
+ffff800080377bc0:      	nop
+ffff800080377bc4:      	mov	x3, x18
+ffff800080377bc8:      	tlbi	vale1is, x3
+ffff800080377bcc:      	nop
+ffff800080377bd0:      	sub	x9, x9, x13
+ffff800080377bd4:      	add	x17, x17, x8
+ffff800080377bd8:      	cbnz	x9, 0xffff800080377bb4 <tlb_flush_mmu_tlbonly+0x348>
+ffff800080377bdc:      	b	0xffff800080377b08 <tlb_flush_mmu_tlbonly+0x29c>
+ffff800080377be0:      	cmp	x9, #0x1
+ffff800080377be4:      	b.eq	0xffff800080377bb8 <tlb_flush_mmu_tlbonly+0x34c>
+ffff800080377be8:      	add	w18, w15, w15, lsl #2
+ffff800080377bec:      	add	w18, w18, #0x1
+ffff800080377bf0:      	lsl	x3, x16, x18
+ffff800080377bf4:      	cmp	x9, x3
+ffff800080377bf8:      	csel	x3, x9, x3, lo
+ffff800080377bfc:      	asr	w3, w3, w18
+ffff800080377c00:      	subs	w4, w3, #0x1
+ffff800080377c04:      	b.mi	0xffff800080377c40 <tlb_flush_mmu_tlbonly+0x3d4>
+ffff800080377c08:      	ubfx	x5, x17, #12, #37
+ffff800080377c0c:      	ubfiz	x6, x15, #44, #2
+ffff800080377c10:      	ubfiz	x4, x4, #39, #5
+ffff800080377c14:      	orr	x5, x5, x11
+ffff800080377c18:      	add	x5, x5, x6
+ffff800080377c1c:      	add	x4, x5, x4
+ffff800080377c20:      	orr	x4, x4, x12
+ffff800080377c24:      	orr	x5, x4, #0x400000000000
+ffff800080377c28:      	tlbi	rvale1is, x5
+ffff800080377c2c:      	nop
+ffff800080377c30:      	sxtw	x3, w3
+ffff800080377c34:      	lsl	x18, x3, x18
+ffff800080377c38:      	add	x17, x17, x18, lsl #12
+ffff800080377c3c:      	sub	x9, x9, x18
+ffff800080377c40:      	sub	w15, w15, #0x1
+ffff800080377c44:      	cbnz	x9, 0xffff800080377bb4 <tlb_flush_mmu_tlbonly+0x348>
+ffff800080377c48:      	b	0xffff800080377b08 <tlb_flush_mmu_tlbonly+0x29c>
+ffff800080377c4c:      	add	x3, x18, x14
+ffff800080377c50:      	b	0xffff800080377bc8 <tlb_flush_mmu_tlbonly+0x35c>
+ffff800080377c54:      	orr	x18, x18, #0x1000000000000
+ffff800080377c58:      	nop
+ffff800080377c5c:      	tlbi	vale1is, x18
+ffff800080377c60:      	b	0xffff800080377bd0 <tlb_flush_mmu_tlbonly+0x364>
+ffff800080377c64:      	orr	x4, x4, x10
+ffff800080377c68:      	tlbi	rvale1is, x4
+ffff800080377c6c:      	b	0xffff800080377c30 <tlb_flush_mmu_tlbonly+0x3c4>
+ffff800080377c70:      	add	x18, x18, x14
+ffff800080377c74:      	b	0xffff800080377c5c <tlb_flush_mmu_tlbonly+0x3f0>
+ffff800080377c78:      	mov	w8, wzr
+ffff800080377c7c:      	tlbi	vale1is, x8
+ffff800080377c80:      	dsb	ish
+ffff800080377c84:      	b	0xffff800080377b28 <tlb_flush_mmu_tlbonly+0x2bc>
+ffff800080377c88:      	mov	x20, x0
+ffff800080377c8c:      	add	x0, x19, #0x580
+ffff800080377c90:      	bl	0xffff80008003bc14 <sme_do_dvmsync>
+ffff800080377c94:      	b	0xffff800080377aa0 <tlb_flush_mmu_tlbonly+0x234>
+ffff800080377c98:      	orr	x8, x8, #0x1000000000000
+ffff800080377c9c:      	tlbi	aside1is, x8
+ffff800080377ca0:      	b	0xffff800080377a78 <tlb_flush_mmu_tlbonly+0x20c>
+ffff800080377ca4:      	mov	w8, wzr
+ffff800080377ca8:      	tlbi	vale1is, x8
+ffff800080377cac:      	dsb	ish
+ffff800080377cb0:      	b	0xffff800080377a80 <tlb_flush_mmu_tlbonly+0x214>
+ffff800080377cb4:      	mov	x20, x0
+ffff800080377cb8:      	add	x0, x19, #0x580
+ffff800080377cbc:      	bl	0xffff80008003bc14 <sme_do_dvmsync>
+ffff800080377cc0:      	mov	x0, x20
+ffff800080377cc4:      	ldr	x8, [x19, #0x4c8]
+ffff800080377cc8:      	cbnz	x8, 0xffff800080377a8c <tlb_flush_mmu_tlbonly+0x220>
+ffff800080377ccc:      	b	0xffff800080377b2c <tlb_flush_mmu_tlbonly+0x2c0>
+ffff800080377cd0:      	orr	x8, x8, #0x1000000000000
+ffff800080377cd4:      	tlbi	aside1is, x8
+ffff800080377cd8:      	b	0xffff800080377abc <tlb_flush_mmu_tlbonly+0x250>
+ffff800080377cdc:      	mov	w8, wzr
+ffff800080377ce0:      	tlbi	vale1is, x8
+ffff800080377ce4:      	dsb	ish
+ffff800080377ce8:      	b	0xffff800080377ac4 <tlb_flush_mmu_tlbonly+0x258>
+ffff800080377cec:      	mov	x20, x0
+ffff800080377cf0:      	add	x0, x19, #0x580
+ffff800080377cf4:      	bl	0xffff80008003bc14 <sme_do_dvmsync>
+ffff800080377cf8:      	mov	x0, x20
+ffff800080377cfc:      	ldr	x8, [x19, #0x4c8]
+ffff800080377d00:      	cbnz	x8, 0xffff800080377ad0 <tlb_flush_mmu_tlbonly+0x264>
+ffff800080377d04:      	b	0xffff800080377b20 <tlb_flush_mmu_tlbonly+0x2b4>

@@ -1,0 +1,81 @@
+
+Status       : OK
+Class        : USBDevice
+FriendlyName : ADB Interface
+InstanceId   : USB\VID_1D6B&PID_0106&MI_02\6&14EE87BF&0&0002
+
+Status       : OK
+Class        : Ports
+FriendlyName : USB 串行设备 (COM8)
+InstanceId   : USB\VID_1D6B&PID_0106&MI_00\6&14EE87BF&0&0000
+
+Status       : OK
+Class        : USB
+FriendlyName : USB Composite Device
+InstanceId   : USB\VID_1D6B&PID_0106\TB371FC-LINUX618-DIAG
+
+Microsoft PnP Utility
+
+Instance ID:                USB\VID_1D6B&PID_0106&MI_02\6&14ee87bf&0&0002
+Device Description:         ADB Interface
+Class Name:                 USBDevice
+Class GUID:                 {88bae032-5a81-49f0-bc3d-a4ff138216d6}
+Manufacturer Name:          WinUSB �豸
+Status:                     Started
+Driver Name:                winusb.inf
+Hardware IDs:               USB\VID_1D6B&PID_0106&REV_0618&MI_02
+                            USB\VID_1D6B&PID_0106&MI_02
+Compatible IDs:             USB\MS_COMP_WINUSB
+                            USB\COMPAT_VID_1d6b&Class_ff&SubClass_42&Prot_01
+                            USB\COMPAT_VID_1d6b&Class_ff&SubClass_42
+                            USB\COMPAT_VID_1d6b&Class_ff
+                            USB\Class_ff&SubClass_42&Prot_01
+                            USB\Class_ff&SubClass_42
+                            USB\Class_ff
+Service:                    WINUSB
+Stack:                      WINUSB
+                            usbccgp
+
+Microsoft PnP Utility
+
+Instance ID:                USB\VID_1D6B&PID_0106&MI_00\6&14ee87bf&0&0000
+Device Description:         USB �����豸 (COM8)
+Class Name:                 Ports
+Class GUID:                 {4d36e978-e325-11ce-bfc1-08002be10318}
+Manufacturer Name:          Microsoft
+Status:                     Started
+Driver Name:                usbser.inf
+Hardware IDs:               USB\VID_1D6B&PID_0106&REV_0618&MI_00
+                            USB\VID_1D6B&PID_0106&MI_00
+Compatible IDs:             USB\COMPAT_VID_1d6b&Class_02&SubClass_02&Prot_01
+                            USB\COMPAT_VID_1d6b&Class_02&SubClass_02
+                            USB\COMPAT_VID_1d6b&Class_02
+                            USB\Class_02&SubClass_02&Prot_01
+                            USB\Class_02&SubClass_02
+                            USB\Class_02
+Service:                    usbser
+Stack:                      usbser
+                            usbccgp
+
+Microsoft PnP Utility
+
+Instance ID:                USB\VID_1D6B&PID_0106\TB371FC-LINUX618-DIAG
+Device Description:         USB Composite Device
+Class Name:                 USB
+Class GUID:                 {36fc9e60-c465-11cf-8056-444553540000}
+Manufacturer Name:          (��׼ USB ��������)
+Status:                     Started
+Driver Name:                usb.inf
+Hardware IDs:               USB\VID_1D6B&PID_0106&REV_0618
+                            USB\VID_1D6B&PID_0106
+Compatible IDs:             USB\COMPAT_VID_1D6B&DevClass_00&SubClass_00&Prot00
+                            USB\COMPAT_VID_1D6B&DevClass_00&SubClass_00
+                            USB\COMPAT_VID_1D6B&DevClass_00
+                            USB\DevClass_00&SubClass_00&Prot_00
+                            USB\DevClass_00&SubClass_00
+                            USB\DevClass_00
+                            USB\COMPOSITE
+Service:                    usbccgp
+Stack:                      usbccgp
+                            ACPI
+                            USBHUB3

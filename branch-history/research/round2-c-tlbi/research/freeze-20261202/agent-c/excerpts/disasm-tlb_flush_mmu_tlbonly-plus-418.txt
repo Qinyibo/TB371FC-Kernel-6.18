@@ -1,0 +1,7 @@
+# current vmlinux tlb_flush_mmu_tlbonly around +0x418
+# base ffff8000803801a4  size 0x49c  (+0x418 => ffff8000803805bc)
+
+ffff8000803805b0:      	mov	w8, wzr           ; +0x40c
+ffff8000803805b4:      	tlbi	vale1is, x8       ; +0x410
+ffff8000803805b8:      	dsb	ish               ; +0x414
+ffff8000803805bc:      	b	0xffff800080380460  ; +0x418  <-- test-144 PC

@@ -1,0 +1,42 @@
+01-09 07:55:53.003  2398  4031 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: PhotonicModulator
+01-09 07:55:53.003  2398  4031 E AndroidRuntime: android.os.ServiceSpecificException:  (code -13)
+01-09 07:55:53.003  2398  4031 E AndroidRuntime: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3353)
+01-09 07:55:53.003  2398  4031 E AndroidRuntime: 	at android.os.Parcel.createException(Parcel.java:3323)
+01-09 07:55:53.003  2398  4031 E AndroidRuntime: 	at android.os.Parcel.readException(Parcel.java:3306)
+01-09 07:55:53.003  2398  4031 E AndroidRuntime: 	at android.os.Parcel.readException(Parcel.java:3248)
+01-09 07:55:53.003  2398  4031 E AndroidRuntime: 	at android.hardware.light.ILights$Stub$Proxy.setLightState(ILights.java:148)
+01-09 07:55:53.003  2398  4031 E AndroidRuntime: 	at com.android.server.lights.LightsService$LightImpl.setLightUnchecked(LightsService.java:490)
+01-09 07:55:53.003  2398  4031 E AndroidRuntime: 	at com.android.server.lights.LightsService$LightImpl.setLightLocked(LightsService.java:465)
+01-09 07:55:53.003   817   817 E qdlights: write_int failed to open /sys/class/backlight/panel0-backlight/brightness, errno = 13
+01-09 07:55:53.003  2398  3560 I InputReader: Reconfiguring input devices, changes=DISPLAY_INFO
+01-09 07:55:53.003  2398  2667 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+01-09 07:55:53.003  2398  4031 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: PhotonicModulator
+01-09 07:55:53.003  2398  4031 E AndroidRuntime: android.os.ServiceSpecificException:  (code -13)
+01-09 07:55:53.003  2398  4031 E AndroidRuntime: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3353)
+01-09 07:55:53.003  2398  4031 E AndroidRuntime: 	at android.os.Parcel.createException(Parcel.java:3323)
+01-09 07:55:53.003  2398  4031 E AndroidRuntime: 	at android.os.Parcel.readException(Parcel.java:3306)
+01-09 07:55:53.003  2398  4031 E AndroidRuntime: 	at android.os.Parcel.readException(Parcel.java:3248)
+01-09 07:55:48.069  2398  2579 E SystemServerInitThreadPool: Failure in PersistentDataBlockService.onStart: java.lang.IllegalStateException: persistent partition not readable
+01-09 07:55:48.069  2398  2579 E SystemServerInitThreadPool: java.lang.IllegalStateException: persistent partition not readable
+01-09 07:55:48.069  2398  2579 E SystemServerInitThreadPool: 	at com.android.server.pdb.PersistentDataBlockService.readDataBlock(PersistentDataBlockService.java:795)
+01-09 07:55:48.069  2398  2579 E SystemServerInitThreadPool: 	at com.android.server.pdb.PersistentDataBlockService.hasFrpSecretMagic(PersistentDataBlockService.java:718)
+01-09 07:55:48.069  2398  2579 E SystemServerInitThreadPool: 	at com.android.server.pdb.PersistentDataBlockService.deactivateFrp(PersistentDataBlockService.java:738)
+01-09 07:55:48.069  2398  2579 E SystemServerInitThreadPool: 	at com.android.server.pdb.PersistentDataBlockService.automaticallyDeactivateFrpIfPossible(PersistentDataBlockService.java:623)
+01-09 07:55:48.069  2398  2579 E SystemServerInitThreadPool: 	at com.android.server.pdb.PersistentDataBlockService.lambda$onStart$0(PersistentDataBlockService.java:276)
+01-09 07:55:48.069  2398  2579 E SystemServerInitThreadPool: 	at com.android.server.pdb.PersistentDataBlockService.$r8$lambda$konnAXJEAnzKBClo_dB4T2g6MZ4(PersistentDataBlockService.java:0)
+01-09 07:55:48.069  2398  2579 E SystemServerInitThreadPool: 	at com.android.server.pdb.PersistentDataBlockService$$ExternalSyntheticLambda0.run(R8$$SyntheticClass:0)
+01-09 07:57:46.359 14933 14933 V SystemServerTiming: OnBootPhase_500 took to complete: 10077ms
+01-09 07:57:46.359   451   451 E ion     : open /dev/ion failed: No such file or directory
+01-09 07:57:46.359   451   451 E sscrpcd : vendor/qcom/proprietary/adsprpc/src/rpcmem_android.c:154:Error: rpcmem_init_internal: ion_open failed, errno No such file or directory (init count: 1) !
+01-09 07:57:46.359   451   451 E sscrpcd : vendor/qcom/proprietary/adsprpc/src/rpcmem_android.c:166:Error 0x2: rpcmem_init_internal failed
+01-09 07:57:46.359   451   451 I sscrpcd : vendor/qcom/proprietary/adsprpc/src/fastrpc_apps_user.c:3092: fastrpc_apps_user_init done with default domain:0 and &fastrpc_trace:0xec81f23cffa0
+01-09 07:57:46.359 14933 14933 E Zygote  : System zygote died with fatal exception
+01-09 07:57:46.359 14933 14933 E Zygote  : java.lang.RuntimeException: Failed to boot service com.android.server.pdb.PersistentDataBlockService: onBootPhase threw an exception during phase 500
+01-09 07:57:46.359 14933 14933 E Zygote  : 	at com.android.server.SystemServiceManager.startBootPhase(SystemServiceManager.java:321)
+01-09 07:57:46.359 14933 14933 E Zygote  : 	at com.android.server.SystemServer.startOtherServices(SystemServer.java:3062)
+01-09 07:58:02.256 15973 15973 V SystemServerTiming: OnBootPhase_500 took to complete: 10076ms
+01-09 07:58:18.036 17014 17014 V SystemServerTiming: OnBootPhase_500 took to complete: 10068ms
+01-09 07:58:24.070 18189 18189 V SystemServerTiming: OnBootPhase_500 took to complete: 126ms
+01-09 07:58:24.952 18189 18189 V SystemServerTiming: OnBootPhase_550 took to complete: 521ms
+01-09 07:58:26.498 18189 18189 V SystemServerTiming: OnBootPhase_600 took to complete: 70ms
+01-09 07:58:26.913 18189 18189 V SystemServerTiming: StartSystemUI took to complete: 16ms

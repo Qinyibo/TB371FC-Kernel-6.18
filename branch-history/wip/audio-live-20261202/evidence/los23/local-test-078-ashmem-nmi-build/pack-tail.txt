@@ -1,0 +1,17 @@
+"ramdisk_size": 23813790,
+    "ramdisk_sha256": "53e45330f31bd1e2d959999fd6c70a2cc1c8d3b2bf367ca250ac57f7e3e6e13b",
+    "dtb_size": 1609179,
+    "dtb_sha256": "a2d8321e85e46cea0feb5007bf780ad00253eb168e07a7325e09c44c12dfdd5f",
+    "recovery_dtbo_size": 4299963,
+    "recovery_dtbo_sha256": "fddb6b6a128341c83679e5154520c0ba73cfd3728399acb8c92108c6d211bdf6"
+  }
+]
+fa1422582c96e7f1d5ae5a08765fc62279c0b9f3f5d672d59f47ed5df859c54e  /var/tmp/tb371fc-los23-local-20261128/local-test-078-ashmem-nmi/tb371fc-android16-firststage.img
+init
+android-init
+bin/tb371fc-autoreturn
+bin/tb371fc-modules
+bin/tb371fc-android-guard
+bin/tb371fc-sparse
+bin/tb371fc-cdc-receive
+fa1422582c96e7f1d5ae5a08765fc62279c0b9f3f5d672d59f47ed5df859c54e  tb371fc-android16-firststage.img

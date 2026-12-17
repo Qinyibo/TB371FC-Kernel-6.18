@@ -1,0 +1,7 @@
+service	rc_path	orig_sha256	orig_bytes	overlay_bytes	removed_lines	kept_services
+display-color-hal-1-0	etc/init/vendor.display.color@1.0-service.rc	9f450ab55031c52612b8c662bb75947d1ed2a8ba7d91079e8276302b1fe56336	125	89	4	-
+qvrd_vndr	etc/init/qvrd_vndr.rc	a291961643f6bc29546b5cea47958ef4ddfeb82cd7a6389e4fa424b774f21bb7	625	446	8	-
+sxrd	etc/init/sxrd.rc	a7d94adb945bcc7e6686fdb3b575f070c7dd94c2144d888c1b3333540d2f697c	375	331	4	-
+wifidisplayhalservice	etc/init/com.qualcomm.qti.wifidisplayhal@1.0-service.rc	a8ac68e72fbce5e2382515961a12a82e2fe2c9dd4ad7dff05e7dcf166d28051b	288	227	6	-
+wfdvndservice	etc/init/wfdvndservice.rc	5e689f961b5d0c0ee4b36e29d751dd374920699492f740736e325d04fa7bf630	226	220	4	-
+wfdhdcphalservice	etc/init/android.hardware.drm@1.1-service.wfdhdcp.rc	a81f13b6a2e10337ea9e550421f1ffb1e38dd30f0573f3ffdc6f142402a4cf0b	228	226	3	-

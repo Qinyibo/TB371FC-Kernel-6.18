@@ -1,0 +1,51 @@
+TB371FC ColorOS 16 R5 / 6.18.65 static compatibility, 2026-12-12 Asia/Shanghai
+R5 logical images (observed by the extractor and verified against the release manifest)
+odm_a: 15138816 bytes eec06da5d0fbab6808028cc7341a495ed810de30b7f931db988ca664a9525a17 OK
+product_a: 16777216 bytes 8f590c8e5c7a94d3d350c54b4eea6e6597d56d9f5eba4d0373ac5fd55d481bcd OK
+system_a: 9932111872 bytes 8e119e3c515440837f7be591b182b1ef163f804bef1312e2c310025e5fc88b7b OK
+system_ext_a: 2013265920 bytes c82350bf2bfd31163c7d7bb95c4904d5d7cb7ace955decaaef9f668707b9d40c OK
+vendor_a: 899739648 bytes ae4b291db68eda3ed1155aa2b32a019c30983c7c8379f5f83faa8bc8eac2168f OK
+Exact R5 and native 281 USB R1 boot artifacts
+9cce59f34b1c67cfbfbd0fbc4b8947788d9520e35580f50ca9bfd4fb6e341a21  /mnt/d/TB371FC-release/tb371fc-last-20261116/boot.img
+36ff107a7c043879fe9700fb951906bf3ca651b6df906bcd85defb5f1664225f  /mnt/d/capture/TB371FC-281-FULL-TEST/boot-normal-a.img
+4dcaebca4ccca59c5172b4e6c573bea22ed5b039a1cb8eab0fa45ff39bc6bf52  r5.config
+3af73ce10dfd5483e204d8e538fb9d591c949cd684feeef2482683f354bae3a5  native-281-usb-r1.config
+R5 framework level 5 XML and device manifest bytes
+d10efa2e90f0247ceb1121aad0968bb5b23b9c736007e29c5cd6b1f58ad9980d  system/vintf/compatibility_matrix.5.xml
+4652a120819b16ffb8bceb324a88cb3f24080307c27fb24ce112dd5dae20f053  vendor/vintf/manifest.xml
+R5 original fstab.qcom SHA256
+ef90833a01ebb5ca8d1c03d047a6f957f14e51ff4278bd06cd653dc29cf1960e  -
+R5 data and metadata encryption both request wrappedkey_v0.
+system: 8 top-level XML files
+  compatibility_matrix.202404.xml level=202404: 6.1.0, 6.6.0
+  compatibility_matrix.202504.xml level=202504: 6.12.0
+  compatibility_matrix.5.xml level=5: 4.19.110, 5.4.61
+  compatibility_matrix.6.xml level=6: 4.19.191, 5.4.86, 5.10.43
+  compatibility_matrix.7.xml level=7: 5.10.107, 5.15.41
+  compatibility_matrix.8.xml level=8: 5.15.0, 6.1.0
+  compatibility_matrix.device.xml level=unspecified: -
+system_ext: 1 top-level XML files
+product: 0 top-level XML files
+vendor/manifest.xml: target-level=5 kernel-target-level=5
+R5 4.19.325 declared x.y and minimum patch: 5@4.19.110, 6@4.19.191
+6.18 6.18.65 declared x.y and minimum patch: NONE
+Selected built-in/disabled configuration comparison (absent means no config entry):
+  CONFIG_ANDROID_BINDER_IPC: R5=y 6.18=y
+  CONFIG_ANDROID_BINDERFS: R5=y 6.18=y
+  CONFIG_BLK_DEV_DM: R5=y 6.18=y
+  CONFIG_DM_VERITY: R5=y 6.18=y
+  CONFIG_DM_DEFAULT_KEY: R5=y 6.18=y
+  CONFIG_EXT4_FS: R5=y 6.18=y
+  CONFIG_F2FS_FS: R5=y 6.18=y
+  CONFIG_BLK_INLINE_ENCRYPTION: R5=y 6.18=y
+  CONFIG_BLK_INLINE_ENCRYPTION_FALLBACK: R5=y 6.18=y
+  CONFIG_FS_ENCRYPTION: R5=y 6.18=y
+  CONFIG_FS_ENCRYPTION_INLINE_CRYPT: R5=y 6.18=y
+  CONFIG_SCSI_UFS_CRYPTO: R5=y 6.18=n
+  CONFIG_USB_CONFIGFS_F_FS: R5=y 6.18=y
+  CONFIG_DRM_MSM: R5=n 6.18=y
+  CONFIG_QCOM_KGSL: R5=y 6.18=absent
+  CONFIG_ION: R5=y 6.18=absent
+  CONFIG_DMABUF_HEAPS: R5=absent 6.18=y
+Scope: static framework kernel entries and selected build configuration.
+DeepSeek independent read-only review: e89078ae04399d5cf1a4ea4340ff3176 (succeeded); original R5 images audited locally.

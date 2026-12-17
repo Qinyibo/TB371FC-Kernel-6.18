@@ -1,0 +1,109 @@
+﻿D-P1 offline regression results (test-081 D line)
+=================================================
+generated   : 2026-11-30T20:16:59+08:00
+branch      : exp/offline-d-evidence
+base commit : fe869e6 (this run is the working tree on top of it)
+host        : Microsoft Windows NT 10.0.26300.0
+python      : 3.12.10
+pyserial    : 3.5
+hardware    : none. No ADB / Fastboot / serial port / flash / reboot was issued.
+
+[1] static check
+----------------
+[ok] syntax: los23-evidence-collect.py parses and compiles
+[ok] imports: 17 imported names, none unused
+[ok] whitespace: no tabs, no trailing spaces
+[ok] argparse: 28 options, unique dests, all documented
+[ok] output directory is positional: 'output'
+[ok] legacy handoff spelling parses (--serial/--cdc-com/--usb-poll-ms/--duration-sec/--out)
+[ok] adb failure streak is reset only by a completed snapshot
+[ok] probe_adb_ports queries every port (no early break)
+[ok] _adb_loop probes all ports and selects across them
+[ok] serial_ports returns list / [] / None and says so
+[ok] CdcState.update keeps the port on a failed enumeration
+[ok] handshake trigger and ready marker match the device script
+[ok] USB backend has a PnP fallback and channels report growth
+[sha256] los23-evidence-collect.py c28940ffb7650627199e25c5675d90b4119ba16ddb57f8c1685368efb11f064c
+[sha256] los23-evidence-076-pretimeout-replay.json 10411abd19e7716ac471ab1215fb1aab9f5670a699293906b2814bb49cb40e05
+STATIC CHECK PASSED
+
+[2] unit + regression tests
+------------------------------
+test_adb_late_appearance_is_not_a_loss (test_evidence_collect.CollectorCase.test_adb_late_appearance_is_not_a_loss)
+Review item 4: ADB missing at start, present from 70 s on. ... ok
+test_adb_loss_keeps_cdc_running (test_evidence_collect.CollectorCase.test_adb_loss_keeps_cdc_running)
+Review item 5: CDC keeps producing bytes after ADB dies. ... ok
+test_both_ports_lock_the_serial_not_the_number (test_evidence_collect.CollectorCase.test_both_ports_lock_the_serial_not_the_number) ... ok
+test_brief_usb_disconnect_and_reconnect (test_evidence_collect.CollectorCase.test_brief_usb_disconnect_and_reconnect)
+A real 0.4 s disconnect is reported, and the run is not shortened. ... ok
+test_cdc_keeps_writing_while_the_adb_shell_is_stalled (test_evidence_collect.CollectorCase.test_cdc_keeps_writing_while_the_adb_shell_is_stalled)
+Review 5/10: the CDC follower is independent of the shell. ... ok
+test_cdc_port_vanishes_without_adb_loss (test_evidence_collect.CollectorCase.test_cdc_port_vanishes_without_adb_loss)
+Review item 8: the COM port disappears while ADB is healthy. ... ok
+test_cli_accepts_every_documented_name (test_evidence_collect.CollectorCase.test_cli_accepts_every_documented_name)
+Review items 1 and 2: argparse names match the handoff document. ... ok
+test_com_enumeration_failure_is_not_a_disconnect (test_evidence_collect.CollectorCase.test_com_enumeration_failure_is_not_a_disconnect)
+Review 8/9: three-state serial_ports; None keeps the attachment. ... ok
+test_com_number_change (test_evidence_collect.CollectorCase.test_com_number_change)
+Review item 8: COM7 -> COM9 detach, reopen and byte attribution. ... ok
+test_com_number_change_after_an_enumeration_blip (test_evidence_collect.CollectorCase.test_com_number_change_after_an_enumeration_blip)
+Review 9/10: a blip adds no detach; COM7 -> COM9 still follows. ... ok
+test_deadline_extends_while_the_device_is_running (test_evidence_collect.CollectorCase.test_deadline_extends_while_the_device_is_running) ... ok
+test_deadline_only_extends (test_evidence_collect.CollectorCase.test_deadline_only_extends) ... ok
+test_exact_serial_wins_over_a_device_on_an_earlier_port (test_evidence_collect.CollectorCase.test_exact_serial_wins_over_a_device_on_an_earlier_port)
+Review 2: exact --adb-serial match; ambiguity attaches nothing. ... ok
+test_handshake_timeout_writes_nothing (test_evidence_collect.CollectorCase.test_handshake_timeout_writes_nothing)
+Round 3.5: one marker only -> no write, timeout reported, exit 3. ... ok
+test_handshake_writes_the_trigger_exactly_once (test_evidence_collect.CollectorCase.test_handshake_writes_the_trigger_exactly_once)
+Round 3.5: both markers -> one trigger write, console never reopened. ... ok
+test_help_lists_the_canonical_options (test_evidence_collect.CollectorCase.test_help_lists_the_canonical_options) ... ok
+test_multi_port_empty_server_does_not_hide_the_device (test_evidence_collect.CollectorCase.test_multi_port_empty_server_does_not_hide_the_device)
+Review 1: every port is probed, not just the first that answers. ... ok
+test_planned_duration_is_enforced (test_evidence_collect.CollectorCase.test_planned_duration_is_enforced)
+Review item 3: --seconds really stops the main loop. ... ok
+test_pnp_query_failure_reports_the_real_error (test_evidence_collect.CollectorCase.test_pnp_query_failure_reports_the_real_error) ... ok
+test_pnputil_failure_falls_back_to_pnp (test_evidence_collect.CollectorCase.test_pnputil_failure_falls_back_to_pnp) ... ok
+test_pnputil_failure_is_not_a_disconnect (test_evidence_collect.CollectorCase.test_pnputil_failure_is_not_a_disconnect)
+Review item 6: a failed sample keeps the old USB state. ... ok
+test_pnputil_failure_modes_are_not_an_empty_list (test_evidence_collect.CollectorCase.test_pnputil_failure_modes_are_not_an_empty_list)
+Review item 6 at unit level: every invalid sample returns None. ... ok
+test_pnputil_localised_output_still_parses (test_evidence_collect.CollectorCase.test_pnputil_localised_output_still_parses)
+test-080: a localised Instance ID label made every pnputil sample fail. ... ok
+test_port_5037_locks_the_target (test_evidence_collect.CollectorCase.test_port_5037_locks_the_target) ... ok
+test_port_5038_locks_the_target (test_evidence_collect.CollectorCase.test_port_5038_locks_the_target) ... ok
+test_post_loss_extends_but_never_shortens (test_evidence_collect.CollectorCase.test_post_loss_extends_but_never_shortens)
+Review items 3 and 5: the loss window only moves the stop later. ... ok
+test_pyserial_is_required_for_live_capture (test_evidence_collect.CollectorCase.test_pyserial_is_required_for_live_capture)
+Review item 9: no timeout-less blocking read as a fallback. ... ok
+test_real_076_replay_is_preserved_and_reproduces_the_gap (test_evidence_collect.CollectorCase.test_real_076_replay_is_preserved_and_reproduces_the_gap)
+The committed 076 transcript must keep producing the known numbers. ... ok
+test_real_disconnect_then_reenumeration (test_evidence_collect.CollectorCase.test_real_disconnect_then_reenumeration)
+A real USB disconnect, R108 re-enumeration and a new Android boot. ... ok
+test_self_test_flag_runs_the_076_replay (test_evidence_collect.CollectorCase.test_self_test_flag_runs_the_076_replay) ... ok
+test_snapshot_recovery_clears_the_failure_streak (test_evidence_collect.CollectorCase.test_snapshot_recovery_clears_the_failure_streak)
+Review 5/6: only a completed snapshot resets the counter. ... ok
+test_three_shell_timeouts_trigger_a_stall (test_evidence_collect.CollectorCase.test_three_shell_timeouts_trigger_a_stall)
+Review 3/4/7: listed transport is not a working shell. ... ok
+test_three_usb_classes_are_separate (test_evidence_collect.CollectorCase.test_three_usb_classes_are_separate)
+Review item 7: Android, R108 stage-1 and Fastboot differ. ... ok
+test_timebase_fits_each_boot_separately (test_evidence_collect.CollectorCase.test_timebase_fits_each_boot_separately)
+Review item 10: separate boot_id fits and boot-correct attribution. ... ok
+test_usb_classification (test_evidence_collect.CollectorCase.test_usb_classification) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 5.363s
+
+OK
+
+[3] USB inventory backends on this host (read-only PnP enumeration)
+-------------------------------------------------------------------
+pnp_inventory ['USB\\VID_18D1&PID_D00D\\HA1W0JA3'] err= '' ms= 912
+pnputil_inventory ['USB\\VID_18D1&PID_D00D\\HA1W0JA3'] ms= 1525
+
+[4] independent USB monitor, 4 s trial
+---------------------------------------
+20:17:08 usb_changed present=True classes=fastboot
+monitor finished: 3 samples, 0 failed, 5.1 s
+exit code: 0
+{"mono_s":0.683,"classes":{"fastboot":["USB\\VID_18D1\u0026PID_D00D\\HA1W0JA3"]},"matching_interfaces":["USB\\VID_18D1\u0026PID_D00D\\HA1W0JA3"],"backend":"get-pnpdevice","utc":"2026-11-30T20:17:08.8434391+08:00","usb_count":12,"event":"usb_sample","ok":true,"ms":659}
+{"present":true,"previous":null,"backend":"get-pnpdevice","mono_s":0.722,"utc":"2026-11-30T20:17:08.8434391+08:00","classes":{"fastboot":["USB\\VID_18D1\u0026PID_D00D\\HA1W0JA3"]},"matching_interfaces":["USB\\VID_18D1\u0026PID_D00D\\HA1W0JA3"],"event":"usb_changed"}

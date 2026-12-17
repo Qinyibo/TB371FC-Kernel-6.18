@@ -1,0 +1,12 @@
+# Route-2 phase 2B optional fragment. Do not use as a reason to flip
+# KASAN/KFENCE on (those change timing). Do not merge into the freeze branch.
+# Phase 2A needs no kconfig change if ftrace/tracefs is already enabled
+# in the current test-121b/123 image (LOCKUP_DETECTOR and TRACE were on).
+#
+# CONFIG_TB371FC_ROUTE2 is added by patches/0001-tb371fc-route2-bounded-ring.patch
+CONFIG_DEBUG_FS=y
+CONFIG_TB371FC_ROUTE2=y
+# Keep existing lockup detectors; do not also flip BOOTPARAM_HARDLOCKUP_PANIC
+# in the same build if you still need a single-variable panic test later.
+# CONFIG_FUNCTION_TRACER is already typically y on ACK; do not enable
+# CONFIG_FUNCTION_GRAPH_TRACER in the running experiment even if built.

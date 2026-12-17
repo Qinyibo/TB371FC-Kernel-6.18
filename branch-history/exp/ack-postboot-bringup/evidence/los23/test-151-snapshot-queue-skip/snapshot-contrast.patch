@@ -1,0 +1,21 @@
+--- a/drivers/gpu/drm/msm/disp/msm_disp_snapshot.c
++++ b/drivers/gpu/drm/msm/disp/msm_disp_snapshot.c
+@@ -5,6 +5,7 @@
+ 
+ #define pr_fmt(fmt)	"[drm:%s:%d] " fmt, __func__, __LINE__
+ 
++#include <linux/of.h>
+ #include "msm_disp_snapshot.h"
+ 
+ static ssize_t __maybe_unused disp_devcoredump_read(char *buffer, loff_t offset,
+@@ -91,6 +92,10 @@
+ 	priv = drm_dev->dev_private;
+ 	kms = priv->kms;
+ 
++	if (of_machine_is_compatible("lenovo,tb371fc")) {
++		pr_err("TB371FC_SNAP queue-skipped caller=%pS\n", (void *)_RET_IP_);
++		return;
++	}
+ 	kthread_queue_work(kms->dump_worker, &kms->dump_work);
+ }
+ 

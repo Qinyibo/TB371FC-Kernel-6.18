@@ -1,0 +1,8 @@
+123 43 7:2 / /data rw,nosuid,nodev,noatime shared:30 - ext4 /dev/block/loop2 rw,seclabel
+230 123 7:2 /data /data/user/0 rw,nosuid,nodev,noatime shared:30 - ext4 /dev/block/loop2 rw,seclabel
+231 127 7:2 /data /data_mirror/data_ce/null/0 rw,nosuid,nodev,noatime shared:30 - ext4 /dev/block/loop2 rw,seclabel
+388.14 2296.81
+/dev/block/loop54 -> /data/local/tmp/tb371fc-pdb.1qfT7C/pdb-test.raw
+711 0 0 /dev/block/bootdevice
+711 0 0 /dev/block/bootdevice/by-name
+388.22 2297.29

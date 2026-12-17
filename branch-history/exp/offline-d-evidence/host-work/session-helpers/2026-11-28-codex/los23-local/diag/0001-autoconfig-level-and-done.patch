@@ -1,0 +1,77 @@
+# SPDX-License-Identifier: GPL-2.0
+# test-082: make the A-line AUTOCONFIG result visible under dmesg -n 4.
+#
+# - log() at level 3: dmesg -n 4 keeps priorities 0..3, so level 4 was still
+#   filtered; level 3 is the right one for the STEP/DONE markers.
+# - verify_console reads /proc/sys/kernel/printk with awk: that file is TAB
+#   separated, so cut -d space -f1 returned the whole line and always failed.
+# - per-step results are written to /run/tb371fc/autoconfig.result and the
+#   failure case prints DONE ok/fail/failed at level 3.
+#
+# Source artifact: tb371fc-autoconfig.sh from the test-081 R2 review evidence
+#   sha256 c0fd8d555dcb31465494bc715a813e34b6f6c1d47b1343df58bee7afeb1649e6
+# Apply in the directory that holds tb371fc-autoconfig.sh:  patch -p0 < this
+#--- tb371fc-autoconfig.sh
++++ tb371fc-autoconfig.sh
+@@ -22,17 +22,19 @@
+ ok_count=0
+ fail_count=0
+ failed_steps=
++results=
+ started=$(cat /proc/uptime | cut -d' ' -f1)
+ 
+ log()
+ {
+-    printf '<6>TB371FC_AUTOCONFIG: %s\n' "$*" > "$KMSG" 2>/dev/null
++    printf '<3>TB371FC_AUTOCONFIG: %s\n' "$*" > "$KMSG" 2>/dev/null
+     echo "TB371FC_AUTOCONFIG: $*"
+ }
+ 
+ step_ok()
+ {
+     ok_count=$((ok_count + 1))
++    results="$results$1=0 "
+     log "STEP $1 OK $2"
+ }
+ 
+@@ -40,6 +42,7 @@
+ {
+     fail_count=$((fail_count + 1))
+     failed_steps="$failed_steps $1"
++    results="$results$1=1 "
+     log "STEP $1 FAIL $2"
+ }
+ 
+@@ -325,13 +328,13 @@
+ apply_console()
+ {
+     dmesg -n 4 || { step_fail console "dmesg -n failed"; return; }
+-    level=$(cut -d' ' -f1 /proc/sys/kernel/printk)
++    level=$(awk '{print $1}' /proc/sys/kernel/printk)
+     [ "$level" = 4 ] && step_ok console "printk console level=4" || step_fail console "level=$level"
+ }
+ 
+ verify_console()
+ {
+-    level=$(cut -d' ' -f1 /proc/sys/kernel/printk)
++    level=$(awk '{print $1}' /proc/sys/kernel/printk)
+     [ "$level" = 4 ] && step_ok console "verified" || step_fail console "drifted level=$level"
+ }
+ 
+@@ -357,5 +360,16 @@
+ elapsed=$(awk -v s="$started" -v n="$(cat /proc/uptime | cut -d' ' -f1)" 'BEGIN { printf "%.1f", n - s }')
+ log "DONE mode=$MODE ok=$ok_count fail=$fail_count elapsed=${elapsed}s failed=[${failed_steps# }]"
+ 
++# Machine-readable result for the diagnostic beacon.
++mkdir -p /run/tb371fc 2>/dev/null || :
++: > /run/tb371fc/autoconfig.result 2>/dev/null || :
++for item in $results; do
++    printf '%s\n' "$item" >> /run/tb371fc/autoconfig.result 2>/dev/null || :
++done
++if [ "$fail_count" -ne 0 ]; then
++    printf '<3>TB371FC_AUTOCONFIG: DONE ok=%s fail=%s failed=[%s]\n' \
++        "$ok_count" "$fail_count" "${failed_steps# }" > "$KMSG" 2>/dev/null
++fi
++
+ # Fail loudly: init logs the failed exec, and the DONE marker carries the detail.
+ [ "$fail_count" -eq 0 ]

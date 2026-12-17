@@ -1,0 +1,587 @@
+     1	/* SPDX-License-Identifier: GPL-2.0-only */
+     2	/*
+     3	 * Based on arch/arm/include/asm/tlbflush.h
+     4	 *
+     5	 * Copyright (C) 1999-2003 Russell King
+     6	 * Copyright (C) 2012 ARM Ltd.
+     7	 */
+     8	#ifndef __ASM_TLBFLUSH_H
+     9	#define __ASM_TLBFLUSH_H
+    10	
+    11	#ifndef __ASSEMBLY__
+    12	
+    13	#include <linux/bitfield.h>
+    14	#include <linux/mm_types.h>
+    15	#include <linux/sched.h>
+    16	#include <linux/mmu_notifier.h>
+    17	#include <asm/cputype.h>
+    18	#include <asm/mmu.h>
+    19	
+    20	/*
+    21	 * Raw TLBI operations.
+    22	 *
+    23	 * Where necessary, use the __tlbi() macro to avoid asm()
+    24	 * boilerplate. Drivers and most kernel code should use the TLB
+    25	 * management routines in preference to the macro below.
+    26	 *
+    27	 * The macro can be used as __tlbi(op) or __tlbi(op, arg), depending
+    28	 * on whether a particular TLBI operation takes an argument or
+    29	 * not. The macros handles invoking the asm with or without the
+    30	 * register argument as appropriate.
+    31	 */
+    32	#define __TLBI_0(op, arg) asm (ARM64_ASM_PREAMBLE			       \
+    33				       "tlbi " #op "\n"				       \
+    34				    : : )
+    35	
+    36	#define __TLBI_1(op, arg) asm (ARM64_ASM_PREAMBLE			       \
+    37				       "tlbi " #op ", %x0\n"			       \
+    38				    : : "rZ" (arg))
+    39	
+    40	#define __TLBI_N(op, arg, n, ...) __TLBI_##n(op, arg)
+    41	
+    42	#define __tlbi(op, ...)		__TLBI_N(op, ##__VA_ARGS__, 1, 0)
+    43	
+    44	#define __tlbi_user(op, arg) do {						\
+    45		if (arm64_kernel_unmapped_at_el0())					\
+    46			__tlbi(op, (arg) | USER_ASID_FLAG);				\
+    47	} while (0)
+    48	
+    49	/* This macro creates a properly formatted VA operand for the TLBI */
+    50	#define __TLBI_VADDR(addr, asid)				\
+    51		({							\
+    52			unsigned long __ta = (addr) >> 12;		\
+    53			__ta &= GENMASK_ULL(43, 0);			\
+    54			__ta |= (unsigned long)(asid) << 48;		\
+    55			__ta;						\
+    56		})
+    57	
+    58	/*
+    59	 * Get translation granule of the system, which is decided by
+    60	 * PAGE_SIZE.  Used by TTL.
+    61	 *  - 4KB	: 1
+    62	 *  - 16KB	: 2
+    63	 *  - 64KB	: 3
+    64	 */
+    65	#define TLBI_TTL_TG_4K		1
+    66	#define TLBI_TTL_TG_16K		2
+    67	#define TLBI_TTL_TG_64K		3
+    68	
+    69	static inline unsigned long get_trans_granule(void)
+    70	{
+    71		switch (PAGE_SIZE) {
+    72		case SZ_4K:
+    73			return TLBI_TTL_TG_4K;
+    74		case SZ_16K:
+    75			return TLBI_TTL_TG_16K;
+    76		case SZ_64K:
+    77			return TLBI_TTL_TG_64K;
+    78		default:
+    79			return 0;
+    80		}
+    81	}
+    82	
+    83	#ifdef CONFIG_ARM64_ERRATUM_4193714
+    84	
+    85	extern cpumask_t sme_active_cpus;
+    86	
+    87	void sme_do_dvmsync(const struct cpumask *mask);
+    88	
+    89	static inline void sme_dvmsync(struct mm_struct *mm)
+    90	{
+    91		if (!alternative_has_cap_unlikely(ARM64_WORKAROUND_4193714))
+    92			return;
+    93	
+    94		sme_do_dvmsync(mm_cpumask(mm));
+    95	}
+    96	
+    97	static inline void sme_dvmsync_batch(void)
+    98	{
+    99		if (!alternative_has_cap_unlikely(ARM64_WORKAROUND_4193714))
+   100			return;
+   101	
+   102		sme_do_dvmsync(&sme_active_cpus);
+   103	}
+   104	
+   105	#else
+   106	
+   107	static inline void sme_dvmsync(struct mm_struct *mm)
+   108	{
+   109	}
+   110	static inline void sme_dvmsync_batch(void)
+   111	{
+   112	}
+   113	
+   114	#endif /* CONFIG_ARM64_ERRATUM_4193714 */
+   115	
+   116	/*
+   117	 * Level-based TLBI operations.
+   118	 *
+   119	 * When ARMv8.4-TTL exists, TLBI operations take an additional hint for
+   120	 * the level at which the invalidation must take place. If the level is
+   121	 * wrong, no invalidation may take place. In the case where the level
+   122	 * cannot be easily determined, the value TLBI_TTL_UNKNOWN will perform
+   123	 * a non-hinted invalidation. Any provided level outside the hint range
+   124	 * will also cause fall-back to non-hinted invalidation.
+   125	 *
+   126	 * For Stage-2 invalidation, use the level values provided to that effect
+   127	 * in asm/stage2_pgtable.h.
+   128	 */
+   129	#define TLBI_TTL_MASK		GENMASK_ULL(47, 44)
+   130	
+   131	#define TLBI_TTL_UNKNOWN	INT_MAX
+   132	
+   133	#define __tlbi_level(op, addr, level) do {				\
+   134		u64 arg = addr;							\
+   135										\
+   136		if (alternative_has_cap_unlikely(ARM64_HAS_ARMv8_4_TTL) &&	\
+   137		    level >= 0 && level <= 3) {					\
+   138			u64 ttl = level & 3;					\
+   139			ttl |= get_trans_granule() << 2;			\
+   140			arg &= ~TLBI_TTL_MASK;					\
+   141			arg |= FIELD_PREP(TLBI_TTL_MASK, ttl);			\
+   142		}								\
+   143										\
+   144		__tlbi(op, arg);						\
+   145	} while(0)
+   146	
+   147	#define __tlbi_user_level(op, arg, level) do {				\
+   148		if (arm64_kernel_unmapped_at_el0())				\
+   149			__tlbi_level(op, (arg | USER_ASID_FLAG), level);	\
+   150	} while (0)
+   151	
+   152	/*
+   153	 * This macro creates a properly formatted VA operand for the TLB RANGE. The
+   154	 * value bit assignments are:
+   155	 *
+   156	 * +----------+------+-------+-------+-------+----------------------+
+   157	 * |   ASID   |  TG  | SCALE |  NUM  |  TTL  |        BADDR         |
+   158	 * +-----------------+-------+-------+-------+----------------------+
+   159	 * |63      48|47  46|45   44|43   39|38   37|36                   0|
+   160	 *
+   161	 * The address range is determined by below formula: [BADDR, BADDR + (NUM + 1) *
+   162	 * 2^(5*SCALE + 1) * PAGESIZE)
+   163	 *
+   164	 * Note that the first argument, baddr, is pre-shifted; If LPA2 is in use, BADDR
+   165	 * holds addr[52:16]. Else BADDR holds page number. See for example ARM DDI
+   166	 * 0487J.a section C5.5.60 "TLBI VAE1IS, TLBI VAE1ISNXS, TLB Invalidate by VA,
+   167	 * EL1, Inner Shareable".
+   168	 *
+   169	 */
+   170	#define TLBIR_ASID_MASK		GENMASK_ULL(63, 48)
+   171	#define TLBIR_TG_MASK		GENMASK_ULL(47, 46)
+   172	#define TLBIR_SCALE_MASK	GENMASK_ULL(45, 44)
+   173	#define TLBIR_NUM_MASK		GENMASK_ULL(43, 39)
+   174	#define TLBIR_TTL_MASK		GENMASK_ULL(38, 37)
+   175	#define TLBIR_BADDR_MASK	GENMASK_ULL(36,  0)
+   176	
+   177	#define __TLBI_VADDR_RANGE(baddr, asid, scale, num, ttl)		\
+   178		({								\
+   179			unsigned long __ta = 0;					\
+   180			unsigned long __ttl = (ttl >= 1 && ttl <= 3) ? ttl : 0;	\
+   181			__ta |= FIELD_PREP(TLBIR_BADDR_MASK, baddr);		\
+   182			__ta |= FIELD_PREP(TLBIR_TTL_MASK, __ttl);		\
+   183			__ta |= FIELD_PREP(TLBIR_NUM_MASK, num);		\
+   184			__ta |= FIELD_PREP(TLBIR_SCALE_MASK, scale);		\
+   185			__ta |= FIELD_PREP(TLBIR_TG_MASK, get_trans_granule());	\
+   186			__ta |= FIELD_PREP(TLBIR_ASID_MASK, asid);		\
+   187			__ta;							\
+   188		})
+   189	
+   190	/* These macros are used by the TLBI RANGE feature. */
+   191	#define __TLBI_RANGE_PAGES(num, scale)	\
+   192		((unsigned long)((num) + 1) << (5 * (scale) + 1))
+   193	#define MAX_TLBI_RANGE_PAGES		__TLBI_RANGE_PAGES(31, 3)
+   194	
+   195	/*
+   196	 * Generate 'num' values from -1 to 31 with -1 rejected by the
+   197	 * __flush_tlb_range() loop below. Its return value is only
+   198	 * significant for a maximum of MAX_TLBI_RANGE_PAGES pages. If
+   199	 * 'pages' is more than that, you must iterate over the overall
+   200	 * range.
+   201	 */
+   202	#define __TLBI_RANGE_NUM(pages, scale)					\
+   203		({								\
+   204			int __pages = min((pages),				\
+   205					  __TLBI_RANGE_PAGES(31, (scale)));	\
+   206			(__pages >> (5 * (scale) + 1)) - 1;			\
+   207		})
+   208	
+   209	#define __repeat_tlbi_sync(op, arg...)						\
+   210	do {										\
+   211		if (!alternative_has_cap_unlikely(ARM64_WORKAROUND_REPEAT_TLBI))	\
+   212			break;								\
+   213		__tlbi(op, ##arg);							\
+   214		dsb(ish);								\
+   215	} while (0)
+   216	
+   217	/*
+   218	 * Complete broadcast TLB maintenance issued by the host which invalidates
+   219	 * stage 1 information in the host's own translation regime.
+   220	 */
+   221	static inline void __tlbi_sync_s1ish(struct mm_struct *mm)
+   222	{
+   223		dsb(ish);
+   224		__repeat_tlbi_sync(vale1is, 0);
+   225		sme_dvmsync(mm);
+   226	}
+   227	
+   228	static inline void __tlbi_sync_s1ish_batch(void)
+   229	{
+   230		dsb(ish);
+   231		__repeat_tlbi_sync(vale1is, 0);
+   232		sme_dvmsync_batch();
+   233	}
+   234	
+   235	static inline void __tlbi_sync_s1ish_kernel(void)
+   236	{
+   237		dsb(ish);
+   238		__repeat_tlbi_sync(vale1is, 0);
+   239	}
+   240	
+   241	/*
+   242	 * Complete broadcast TLB maintenance issued by hyp code which invalidates
+   243	 * stage 1 translation information in any translation regime.
+   244	 */
+   245	static inline void __tlbi_sync_s1ish_hyp(void)
+   246	{
+   247		dsb(ish);
+   248		__repeat_tlbi_sync(vale2is, 0);
+   249	}
+   250	
+   251	/*
+   252	 *	TLB Invalidation
+   253	 *	================
+   254	 *
+   255	 * 	This header file implements the low-level TLB invalidation routines
+   256	 *	(sometimes referred to as "flushing" in the kernel) for arm64.
+   257	 *
+   258	 *	Every invalidation operation uses the following template:
+   259	 *
+   260	 *	DSB ISHST	// Ensure prior page-table updates have completed
+   261	 *	TLBI ...	// Invalidate the TLB
+   262	 *	DSB ISH		// Ensure the TLB invalidation has completed
+   263	 *      if (invalidated kernel mappings)
+   264	 *		ISB	// Discard any instructions fetched from the old mapping
+   265	 *
+   266	 *
+   267	 *	The following functions form part of the "core" TLB invalidation API,
+   268	 *	as documented in Documentation/core-api/cachetlb.rst:
+   269	 *
+   270	 *	flush_tlb_all()
+   271	 *		Invalidate the entire TLB (kernel + user) on all CPUs
+   272	 *
+   273	 *	flush_tlb_mm(mm)
+   274	 *		Invalidate an entire user address space on all CPUs.
+   275	 *		The 'mm' argument identifies the ASID to invalidate.
+   276	 *
+   277	 *	flush_tlb_range(vma, start, end)
+   278	 *		Invalidate the virtual-address range '[start, end)' on all
+   279	 *		CPUs for the user address space corresponding to 'vma->mm'.
+   280	 *		Note that this operation also invalidates any walk-cache
+   281	 *		entries associated with translations for the specified address
+   282	 *		range.
+   283	 *
+   284	 *	flush_tlb_kernel_range(start, end)
+   285	 *		Same as flush_tlb_range(..., start, end), but applies to
+   286	 * 		kernel mappings rather than a particular user address space.
+   287	 *		Whilst not explicitly documented, this function is used when
+   288	 *		unmapping pages from vmalloc/io space.
+   289	 *
+   290	 *	flush_tlb_page(vma, addr)
+   291	 *		Invalidate a single user mapping for address 'addr' in the
+   292	 *		address space corresponding to 'vma->mm'.  Note that this
+   293	 *		operation only invalidates a single, last-level page-table
+   294	 *		entry and therefore does not affect any walk-caches.
+   295	 *
+   296	 *
+   297	 *	Next, we have some undocumented invalidation routines that you probably
+   298	 *	don't want to call unless you know what you're doing:
+   299	 *
+   300	 *	local_flush_tlb_all()
+   301	 *		Same as flush_tlb_all(), but only applies to the calling CPU.
+   302	 *
+   303	 *	__flush_tlb_kernel_pgtable(addr)
+   304	 *		Invalidate a single kernel mapping for address 'addr' on all
+   305	 *		CPUs, ensuring that any walk-cache entries associated with the
+   306	 *		translation are also invalidated.
+   307	 *
+   308	 *	__flush_tlb_range(vma, start, end, stride, last_level, tlb_level)
+   309	 *		Invalidate the virtual-address range '[start, end)' on all
+   310	 *		CPUs for the user address space corresponding to 'vma->mm'.
+   311	 *		The invalidation operations are issued at a granularity
+   312	 *		determined by 'stride' and only affect any walk-cache entries
+   313	 *		if 'last_level' is equal to false. tlb_level is the level at
+   314	 *		which the invalidation must take place. If the level is wrong,
+   315	 *		no invalidation may take place. In the case where the level
+   316	 *		cannot be easily determined, the value TLBI_TTL_UNKNOWN will
+   317	 *		perform a non-hinted invalidation.
+   318	 *
+   319	 *
+   320	 *	Finally, take a look at asm/tlb.h to see how tlb_flush() is implemented
+   321	 *	on top of these routines, since that is our interface to the mmu_gather
+   322	 *	API as used by munmap() and friends.
+   323	 */
+   324	static inline void local_flush_tlb_all(void)
+   325	{
+   326		dsb(nshst);
+   327		__tlbi(vmalle1);
+   328		dsb(nsh);
+   329		isb();
+   330	}
+   331	
+   332	static inline void flush_tlb_all(void)
+   333	{
+   334		dsb(ishst);
+   335		__tlbi(vmalle1is);
+   336		__tlbi_sync_s1ish_kernel();
+   337		isb();
+   338	}
+   339	
+   340	static inline void flush_tlb_mm(struct mm_struct *mm)
+   341	{
+   342		unsigned long asid;
+   343	
+   344		dsb(ishst);
+   345		asid = __TLBI_VADDR(0, ASID(mm));
+   346		__tlbi(aside1is, asid);
+   347		__tlbi_user(aside1is, asid);
+   348		__tlbi_sync_s1ish(mm);
+   349		mmu_notifier_arch_invalidate_secondary_tlbs(mm, 0, -1UL);
+   350	}
+   351	
+   352	static inline void __flush_tlb_page_nosync(struct mm_struct *mm,
+   353						   unsigned long uaddr)
+   354	{
+   355		unsigned long addr;
+   356	
+   357		dsb(ishst);
+   358		addr = __TLBI_VADDR(uaddr, ASID(mm));
+   359		__tlbi(vale1is, addr);
+   360		__tlbi_user(vale1is, addr);
+   361		mmu_notifier_arch_invalidate_secondary_tlbs(mm, uaddr & PAGE_MASK,
+   362							(uaddr & PAGE_MASK) + PAGE_SIZE);
+   363	}
+   364	
+   365	static inline void flush_tlb_page_nosync(struct vm_area_struct *vma,
+   366						 unsigned long uaddr)
+   367	{
+   368		return __flush_tlb_page_nosync(vma->vm_mm, uaddr);
+   369	}
+   370	
+   371	static inline void flush_tlb_page(struct vm_area_struct *vma,
+   372					  unsigned long uaddr)
+   373	{
+   374		flush_tlb_page_nosync(vma, uaddr);
+   375		__tlbi_sync_s1ish(vma->vm_mm);
+   376	}
+   377	
+   378	static inline bool arch_tlbbatch_should_defer(struct mm_struct *mm)
+   379	{
+   380		return true;
+   381	}
+   382	
+   383	/*
+   384	 * To support TLB batched flush for multiple pages unmapping, we only send
+   385	 * the TLBI for each page in arch_tlbbatch_add_pending() and wait for the
+   386	 * completion at the end in arch_tlbbatch_flush(). Since we've already issued
+   387	 * TLBI for each page so only a DSB is needed to synchronise its effect on the
+   388	 * other CPUs.
+   389	 *
+   390	 * This will save the time waiting on DSB comparing issuing a TLBI;DSB sequence
+   391	 * for each page.
+   392	 */
+   393	static inline void arch_tlbbatch_flush(struct arch_tlbflush_unmap_batch *batch)
+   394	{
+   395		__tlbi_sync_s1ish_batch();
+   396	}
+   397	
+   398	/*
+   399	 * This is meant to avoid soft lock-ups on large TLB flushing ranges and not
+   400	 * necessarily a performance improvement.
+   401	 */
+   402	#define MAX_DVM_OPS	PTRS_PER_PTE
+   403	
+   404	/*
+   405	 * __flush_tlb_range_op - Perform TLBI operation upon a range
+   406	 *
+   407	 * @op:	TLBI instruction that operates on a range (has 'r' prefix)
+   408	 * @start:	The start address of the range
+   409	 * @pages:	Range as the number of pages from 'start'
+   410	 * @stride:	Flush granularity
+   411	 * @asid:	The ASID of the task (0 for IPA instructions)
+   412	 * @tlb_level:	Translation Table level hint, if known
+   413	 * @tlbi_user:	If 'true', call an additional __tlbi_user()
+   414	 *              (typically for user ASIDs). 'flase' for IPA instructions
+   415	 * @lpa2:	If 'true', the lpa2 scheme is used as set out below
+   416	 *
+   417	 * When the CPU does not support TLB range operations, flush the TLB
+   418	 * entries one by one at the granularity of 'stride'. If the TLB
+   419	 * range ops are supported, then:
+   420	 *
+   421	 * 1. If FEAT_LPA2 is in use, the start address of a range operation must be
+   422	 *    64KB aligned, so flush pages one by one until the alignment is reached
+   423	 *    using the non-range operations. This step is skipped if LPA2 is not in
+   424	 *    use.
+   425	 *
+   426	 * 2. The minimum range granularity is decided by 'scale', so multiple range
+   427	 *    TLBI operations may be required. Start from scale = 3, flush the largest
+   428	 *    possible number of pages ((num+1)*2^(5*scale+1)) that fit into the
+   429	 *    requested range, then decrement scale and continue until one or zero pages
+   430	 *    are left. We must start from highest scale to ensure 64KB start alignment
+   431	 *    is maintained in the LPA2 case.
+   432	 *
+   433	 * 3. If there is 1 page remaining, flush it through non-range operations. Range
+   434	 *    operations can only span an even number of pages. We save this for last to
+   435	 *    ensure 64KB start alignment is maintained for the LPA2 case.
+   436	 */
+   437	#define __flush_tlb_range_op(op, start, pages, stride,			\
+   438					asid, tlb_level, tlbi_user, lpa2)	\
+   439	do {									\
+   440		typeof(start) __flush_start = start;				\
+   441		typeof(pages) __flush_pages = pages;				\
+   442		int num = 0;							\
+   443		int scale = 3;							\
+   444		int shift = lpa2 ? 16 : PAGE_SHIFT;				\
+   445		unsigned long addr;						\
+   446										\
+   447		while (__flush_pages > 0) {					\
+   448			if (!system_supports_tlb_range() ||			\
+   449			    __flush_pages == 1 ||				\
+   450			    (lpa2 && __flush_start != ALIGN(__flush_start, SZ_64K))) {	\
+   451				addr = __TLBI_VADDR(__flush_start, asid);	\
+   452				__tlbi_level(op, addr, tlb_level);		\
+   453				if (tlbi_user)					\
+   454					__tlbi_user_level(op, addr, tlb_level);	\
+   455				__flush_start += stride;			\
+   456				__flush_pages -= stride >> PAGE_SHIFT;		\
+   457				continue;					\
+   458			}							\
+   459										\
+   460			num = __TLBI_RANGE_NUM(__flush_pages, scale);		\
+   461			if (num >= 0) {						\
+   462				addr = __TLBI_VADDR_RANGE(__flush_start >> shift, asid, \
+   463							scale, num, tlb_level);	\
+   464				__tlbi(r##op, addr);				\
+   465				if (tlbi_user)					\
+   466					__tlbi_user(r##op, addr);		\
+   467				__flush_start += __TLBI_RANGE_PAGES(num, scale) << PAGE_SHIFT; \
+   468				__flush_pages -= __TLBI_RANGE_PAGES(num, scale);\
+   469			}							\
+   470			scale--;						\
+   471		}								\
+   472	} while (0)
+   473	
+   474	#define __flush_s2_tlb_range_op(op, start, pages, stride, tlb_level) \
+   475		__flush_tlb_range_op(op, start, pages, stride, 0, tlb_level, false, kvm_lpa2_is_enabled());
+   476	
+   477	static inline bool __flush_tlb_range_limit_excess(unsigned long start,
+   478			unsigned long end, unsigned long pages, unsigned long stride)
+   479	{
+   480		/*
+   481		 * When the system does not support TLB range based flush
+   482		 * operation, (MAX_DVM_OPS - 1) pages can be handled. But
+   483		 * with TLB range based operation, MAX_TLBI_RANGE_PAGES
+   484		 * pages can be handled.
+   485		 */
+   486		if ((!system_supports_tlb_range() &&
+   487		     (end - start) >= (MAX_DVM_OPS * stride)) ||
+   488		    pages > MAX_TLBI_RANGE_PAGES)
+   489			return true;
+   490	
+   491		return false;
+   492	}
+   493	
+   494	static inline void __flush_tlb_range_nosync(struct mm_struct *mm,
+   495					     unsigned long start, unsigned long end,
+   496					     unsigned long stride, bool last_level,
+   497					     int tlb_level)
+   498	{
+   499		unsigned long asid, pages;
+   500	
+   501		start = round_down(start, stride);
+   502		end = round_up(end, stride);
+   503		pages = (end - start) >> PAGE_SHIFT;
+   504	
+   505		if (__flush_tlb_range_limit_excess(start, end, pages, stride)) {
+   506			flush_tlb_mm(mm);
+   507			return;
+   508		}
+   509	
+   510		dsb(ishst);
+   511		asid = ASID(mm);
+   512	
+   513		if (last_level)
+   514			__flush_tlb_range_op(vale1is, start, pages, stride, asid,
+   515					     tlb_level, true, lpa2_is_enabled());
+   516		else
+   517			__flush_tlb_range_op(vae1is, start, pages, stride, asid,
+   518					     tlb_level, true, lpa2_is_enabled());
+   519	
+   520		mmu_notifier_arch_invalidate_secondary_tlbs(mm, start, end);
+   521	}
+   522	
+   523	static inline void __flush_tlb_range(struct vm_area_struct *vma,
+   524					     unsigned long start, unsigned long end,
+   525					     unsigned long stride, bool last_level,
+   526					     int tlb_level)
+   527	{
+   528		__flush_tlb_range_nosync(vma->vm_mm, start, end, stride,
+   529					 last_level, tlb_level);
+   530		__tlbi_sync_s1ish(vma->vm_mm);
+   531	}
+   532	
+   533	static inline void flush_tlb_range(struct vm_area_struct *vma,
+   534					   unsigned long start, unsigned long end)
+   535	{
+   536		/*
+   537		 * We cannot use leaf-only invalidation here, since we may be invalidating
+   538		 * table entries as part of collapsing hugepages or moving page tables.
+   539		 * Set the tlb_level to TLBI_TTL_UNKNOWN because we can not get enough
+   540		 * information here.
+   541		 */
+   542		__flush_tlb_range(vma, start, end, PAGE_SIZE, false, TLBI_TTL_UNKNOWN);
+   543	}
+   544	
+   545	static inline void flush_tlb_kernel_range(unsigned long start, unsigned long end)
+   546	{
+   547		const unsigned long stride = PAGE_SIZE;
+   548		unsigned long pages;
+   549	
+   550		start = round_down(start, stride);
+   551		end = round_up(end, stride);
+   552		pages = (end - start) >> PAGE_SHIFT;
+   553	
+   554		if (__flush_tlb_range_limit_excess(start, end, pages, stride)) {
+   555			flush_tlb_all();
+   556			return;
+   557		}
+   558	
+   559		dsb(ishst);
+   560		__flush_tlb_range_op(vaale1is, start, pages, stride, 0,
+   561				     TLBI_TTL_UNKNOWN, false, lpa2_is_enabled());
+   562		__tlbi_sync_s1ish_kernel();
+   563		isb();
+   564	}
+   565	
+   566	/*
+   567	 * Used to invalidate the TLB (walk caches) corresponding to intermediate page
+   568	 * table levels (pgd/pud/pmd).
+   569	 */
+   570	static inline void __flush_tlb_kernel_pgtable(unsigned long kaddr)
+   571	{
+   572		unsigned long addr = __TLBI_VADDR(kaddr, 0);
+   573	
+   574		dsb(ishst);
+   575		__tlbi(vaae1is, addr);
+   576		__tlbi_sync_s1ish_kernel();
+   577		isb();
+   578	}
+   579	
+   580	static inline void arch_tlbbatch_add_pending(struct arch_tlbflush_unmap_batch *batch,
+   581			struct mm_struct *mm, unsigned long start, unsigned long end)
+   582	{
+   583		__flush_tlb_range_nosync(mm, start, end, PAGE_SIZE, true, 3);
+   584	}
+   585	#endif
+   586	
+   587	#endif

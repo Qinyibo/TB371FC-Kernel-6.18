@@ -1,0 +1,52 @@
+start_incl	end_incl	end_excl	size_bytes	size_human	source_4.19_6.18_log	attributes	no_map	test140_cutoff_or_test145_sweep	evidence_level	counterevidence	notes
+0x80000000	0x805fffff	0x80600000	6291456	6 MiB	4.19 reserved-memory-audit hyp_region@80000000; test-145 kmsg OF memory@80000000	no-map / hyp; 6.18 OF nomap non-reusable 6144 KiB	yes	不在 Early memory，不会被 tmpfs 清扫	E3	无反证表明 6.18 把它纳入 buddy	
+0x80600000	0x806fffff	0x80700000	1048576	1 MiB	memory-audit.json bank1; test-145/140 Early memory	System RAM	no	test-140 保留；test-145 可能分配但无 PFN	E3	无	
+0x80700000	0x8085ffff	0x80860000	1441792	1.38 MiB	4.19 xbl_aop_region@80700000; 6.18 OF memory@80700000	no-map	yes	非可用页	E3	无	
+0x80860000	0x8087ffff	0x80880000	131072	128 KiB	4.19 reserved-memory@80860000; 6.18 OF memory@80860000	no-map	yes	非可用页	E3	无	
+0x80880000	0x80893fff	0x80894000	81920	80 KiB	4.19 Stage-1 console + audit: res_xbl_uefi_log_region@80880000 removed-dma-pool no-map; 6.18 Early memory 从 0x80894000 恢复 RAM，但 test-145 kmsg OF reserved 列表未打印该节点	4.19 no-map; 6.18 洞仍在、OF 节点缺失	4.19 yes; 6.18 OF 未打印	非 buddy。这是遗漏 OF/no-map 节点，不是把该页当成系统 RAM	E3(4.19 节点与洞边界); E2(6.18 缺 OF 行)	缺 OF 行不等于会分配该物理页	
+0x80894000	0x808fffff	0x80900000	442368	432 KiB	memory-audit bank2; Early memory	System RAM	no	test-140 保留；无 PFN	E3	无	
+0x80900000	0x80afffff	0x80b00000	2097152	2 MiB	4.19 smem_region@80900000; 6.18 OF memory@80900000	no-map	yes	非可用页	E3	无	
+0x80b00000	0x85dfffff	0x85e00000	87031808	83 MiB	4.19 removed_region@80b00000; 6.18 OF memory@80b00000	no-map	yes	非可用页	E3	无	
+0x85e00000	0x861fffff	0x86200000	4194304	4 MiB	memory-audit bank3; Early memory	System RAM	no	test-140 保留；无 PFN	E3	无	
+0x86200000	0x866fffff	0x86700000	5242880	5 MiB	4.19 pil_camera_region@86200000; 6.18 OF memory@86200000	no-map	yes	非可用页	E3	无	
+0x86700000	0x867fffff	0x86800000	1048576	1 MiB	4.19 pil_wlan_fw_region@86700000; 6.18 OF memory@86700000	no-map	yes	非可用页	E3	无	
+0x86800000	0x8680ffff	0x86810000	65536	64 KiB	4.19 pil_ipa_fw_region@86800000; 6.18 OF memory@86800000	no-map	yes	非可用页	E3	无	
+0x86810000	0x86819fff	0x8681a000	40960	40 KiB	4.19 pil_ipa_gsi_region@86810000; 6.18 OF memory@86810000	no-map	yes	非可用页	E3	无	
+0x8681a000	0x8681bfff	0x8681c000	8192	8 KiB	4.19 pil_gpu_region@8681a000; 6.18 OF memory@8681a000	no-map	yes	非可用页	E3	无	
+0x8681c000	0x868fffff	0x86900000	933888	912 KiB	memory-audit bank4; Early memory	System RAM	no	test-140 保留；无 PFN	E3	无	
+0x86900000	0x86dfffff	0x86e00000	5242880	5 MiB	4.19 pil_npu_region@86900000; 6.18 OF memory@86900000	no-map	yes	非可用页	E3	无	
+0x86e00000	0x872fffff	0x87300000	5242880	5 MiB	4.19 pil_video_region@86e00000; 6.18 OF memory@86e00000	no-map	yes	非可用页	E3	无	
+0x87300000	0x877fffff	0x87800000	5242880	5 MiB	4.19 pil_cvp_region@87300000; 6.18 OF memory@87300000	no-map	yes	非可用页	E3	无	
+0x87800000	0x88bfffff	0x88c00000	20971520	20 MiB	4.19 pil_cdsp_region@87800000; 6.18 OF memory@87800000	no-map	yes	非可用页	E3	无	
+0x88c00000	0x8a0fffff	0x8a100000	22020096	21 MiB	4.19 pil_slpi_region@88c00000; 6.18 OF memory@88c00000	no-map	yes	非可用页	E3	无	
+0x8a100000	0x8bdfffff	0x8be00000	30408704	29 MiB	4.19 pil_adsp_region@8a100000; 6.18 OF memory@8a100000	no-map	yes	非可用页	E3	无	
+0x8be00000	0x8befffff	0x8bf00000	1048576	1 MiB	4.19 pil_spss_region@8be00000; 6.18 OF memory@8be00000	no-map	yes	非可用页	E3	无	
+0x8bf00000	0x904fffff	0x90500000	73400320	70 MiB	4.19 cdsp_secure_heap@8bf00000; 6.18 OF memory@8bf00000	no-map	yes	非可用页	E3	无	
+0x90500000	0x9bffffff	0x9c000000	196083712	187 MiB	memory-audit bank5; Early memory	System RAM	no	test-140 保留；无 PFN	E3	无	
+0x9c000000	0x9e3fffff	0x9e400000	37748736	36 MiB	4.19 audit: cont_splash@9c000000 mapped 0x9c000000-0x9e300000, disp_rdump 0x9c000000-0x9c800000, dfps 0x9e300000-0x9e400000 (mapped, 非 no-map)。6.18 Early memory 留洞，kmsg OF 未打印这些节点	4.19 mapped reserved; 6.18 洞保留但 OF 未打印	4.19 no (mapped); 6.18 OF 未打印	非 buddy。test-145 停 zygote 且未拉 SF 仍锁死，削弱必须经过 splash 扫描才能触发的说法	E3(洞边界与 4.19 审计); E2(6.18 缺 OF 行)	缺 OF 不等于 6.18 会把该段当系统 RAM	
+0x9e400000	0xa27fffff	0xa2800000	71303168	68 MiB	memory-audit bank6; Early memory; 6.18 OF ramoops@9e400000 0x9e400000-0x9e4fffff map non-reusable; test-140 iomem 同段 reserved	System RAM + ACK 新增 1 MiB ramoops (非 no-map)	ramoops: no (map non-reusable)	test-140 仍包含；不能解释 896 MiB 清扫阈值	E3	无	
+0xa2800000	0xa2dfffff	0xa2e00000	6291456	6 MiB	memory-audit 洞。4.19 动态 OEM 节点(mem_dump/sp/user_contig/qseecom 等)在 audit 中仅标 mapped、本轮无独立地址，不能指定此洞所有者	洞 / 所有者未证实	未知	非 6.18 buddy	E2(洞存在); E0(所有者)	不得写成已证实的 TZ/QSEE 区间	
+0xa2e00000	0xaed43fff	0xaed44000	200556544	191.27 MiB	memory-audit bank7; Early memory; kexec 窗 kexec_mem_min=0xa4000000 .. kexec_mem_max_inclusive=0xae1fffff 落在此银行内。test-140 iomem: Kernel code 0xa4000000-0xa651ffff, Kernel data 0xa67f0000-0xa6faffff, 以及两段 reserved	System RAM。kexec 窗是普通 RAM，不是 no-map 保留区；6.18 内核映像位于此窗	no	test-140 未截到这里。禁止把该窗写成 crashkernel 或遗漏 no-map	E3	运行中的 6.18 正在使用该窗，不能假设可作 crash kexec 装载区	
+0xaed44000	0xaee31fff	0xaee32000	974848	952 KiB	memory-audit 洞；本轮 OF/iomem 未点名	洞 / 所有者未知	未知	非 buddy	E2(洞存在); E0(所有者)	无点名日志	
+0xaee32000	0xaef44fff	0xaef45000	1126400	1.07 MiB	memory-audit bank8; Early memory	System RAM	no	test-140 保留；无 PFN	E3	无	
+0xaef45000	0xafffefff	0xaffff000	17539072	16.73 MiB	memory-audit 洞；所有者未点名	洞 / 所有者未知	未知	非 buddy	E2; E0(所有者)	无点名	
+0xaffff000	0xafffffff	0xb0000000	4096	4 KiB	memory-audit bank9; Early memory	System RAM	no	test-140 保留	E3	无	
+0xb0000000	0xb007ffff	0xb0080000	524288	512 KiB	4.19 boot_log_region@0 no-map 0xb0000000-0xb0080000; 6.18 Early memory 留洞，kmsg OF 未打印该节点	4.19 no-map; 6.18 洞保留但 OF 未打印	4.19 yes; 6.18 OF 未打印	非 buddy	E3(4.19+洞); E2(6.18 缺 OF)	缺 OF 不等于会分配	
+0xb0080000	0xbbafefff	0xbbaff000	195555328	186.50 MiB	memory-audit bank10; Early memory	System RAM	no	test-140 保留；无 PFN	E3	无	
+0xbbaff000	0xbfffffff	0xc0000000	72355840	69.00 MiB	memory-audit 洞；所有者未点名（可能与 4.19 动态池有关，地址未独立核实）	洞 / 所有者未知	未知	非 buddy	E2; E0(所有者)	无点名	
+0xc0000000	0xe9ffffff	0xea000000	704643072	672 MiB	memory-audit bank11; Early memory 0xc0000000-0xe9ffffff。6.18 kmsg: cma Reserved 32 MiB at 0xe8000000。test-140 iomem: 0xe4000000-0xe9ffffff reserved (96 MiB)。4.19 Memory 行 356352K cma-reserved (348 MiB)，CDC 无 4.19 CMA 基址	System RAM + 6.18 CMA 32MiB@0xe8000000；iomem 另见 96MiB reserved。4.19 CMA 体量大得多且基址未知	CMA/reserved 非 no-map	test-140 仍包含该银行。CMA 体量差异是已证实的属性差，但不能证明 test-145 第 8 块写到了该区间	E3(6.18 CMA 基址/大小、iomem 96MiB、4.19 CMA 大小); E0(4.19 CMA 基址)	4.19 动态 shared-dma-pool 地址未还原，不能关闭“6.18 是否把原池页当普通 RAM”	
+0xea000000	0xffbfffff	0xffc00000	364904448	348 MiB	memory-audit 洞；所有者未点名	洞 / 所有者未知	未知	非 buddy	E2; E0(所有者)	无点名	
+0xffc00000	0xffc1ffff	0xffc20000	131072	128 KiB	4.19 audit: mailbox_region no-map 实测 0xffc00000-0xffc20000; 6.18 Early memory 从 0xffc20000 开始，kmsg OF 未打印 mailbox 节点	4.19 no-map; 6.18 洞保留但 OF 未打印	4.19 yes; 6.18 OF 未打印	非 buddy	E3(4.19+洞); E2(6.18 缺 OF)	缺 OF 不等于会分配	
+0xffc20000	0x1f8bfffff	0x1f8c00000	4177395712	3983.88 MiB	memory-audit bank12; test-145 Early memory 0xffc20000-0x1f8bfffff。test-140 被 mem=5120M 截成 0xffc20000-0x1edbf8fff。test-140 iomem 在截断末尾有多段未点名 reserved（0x1e5940000 起至 0x1edbf8fff）	System RAM，高端含未点名 reserved	银行本身 no；内部 reserved 未点名	test-140 切掉 0x1edbf9000-0x1f8c00000 约 176 MiB 以及其后全部。test-145 拥有完整银行。第 8 块是否落入：无 PFN，不得猜	E3	test-140 仍锁死，排除‘只是 0x1f8c00000 以上越界’；但 0x1edbf9000-0x1f8c00000 在 test-140 也被切掉，不能用 test-140 排除这 176 MiB 尾巴	
+0x1f8c00000	0x1f99fffff	0x1f9a00000	14680064	14 MiB	memory-audit 洞。test-140 mem=5120M 整段不可见。本轮仓库无 r108-iomem 原件，所有者未点名	洞（生成 audit 时已从 usable 扣除，4.19 iomem 侧应为 reserved 或非 RAM）	未知	test-140 已避开；6.18 Early memory 未包含，不会被 buddy 分配	E2(洞存在); E0(所有者)	不得写成已证实 TZ/XPU 区	
+0x1f9a00000	0x1f9beffff	0x1f9bf0000	2031616	1.94 MiB	memory-audit bank13; test-145 Early memory	System RAM 高端碎片	no	test-140 已避开（>0x1edbf8fff）。test-145 可能分配，无 PFN	E3	test-140 排除‘必须碰到此段才锁死’	
+0x1f9bf0000	0x1ff9fffff	0x1ffa00000	98631680	94.06 MiB	memory-audit 洞；所有者未点名	洞 / 所有者未知	未知	test-140 已避开；非 buddy	E2; E0(所有者)	无点名	
+0x1ffa00000	0x1ffa25fff	0x1ffa26000	155648	152 KiB	memory-audit bank14; test-145 Early memory	System RAM 高端碎片	no	test-140 已避开；无 PFN	E3	test-140 排除必须碰到此段	
+0x1ffa26000	0x1ffbeefff	0x1ffbef000	1871872	1.79 MiB	memory-audit 洞；所有者未点名	洞 / 所有者未知	未知	test-140 已避开；非 buddy	E2; E0(所有者)	无点名	
+0x1ffbef000	0x1ffbf0fff	0x1ffbf1000	8192	8 KiB	memory-audit bank15; test-145 Early memory	System RAM 高端碎片	no	test-140 已避开；无 PFN	E3	test-140 排除必须碰到此段	
+0x1ffbf1000	0x1ffffffff	0x200000000	4255744	4.06 MiB	memory-audit 洞（至 4x512MiB 银行之前）；所有者未点名	洞 / 所有者未知	未知	test-140 已避开；非 buddy	E2; E0(所有者)	无点名	
+0x200000000	0x21fffffff	0x220000000	536870912	512 MiB	memory-audit bank16; test-145 Early memory 合并记录为 0x200000000-0x27fffffff。4.19 Stage-1: mem-offline Added memory blocks ranging from mem16 - mem19。尺寸 512 MiB 与惯例 512MiB/块一致，对应关系为强对照但日志未打印每块物理基址	6.18: 普通 System RAM，位于 ZONE_NORMAL。4.19: mem-offline 可下线块（是否已下线/自刷新：本轮无后续 mem-offline 日志）	no	test-140 mem=5120M 整段不可见，但仍锁死，故不能把本段当成该类硬锁死的必要物理范围。test-145 若 zonelist 偏好 Normal，第 8 块有可能来自高端（含本段），但无 PFN，不得当成已对齐	E3(6.18 银行存在与 2GiB 合并范围); E2(与 mem16-19 的块号/512MiB 对应)	test-140 反证‘必须碰到 mem16-19 才锁死’；本轮无 4.19 块基址打印，也无 6.18 下线/自刷新状态	
+0x220000000	0x23fffffff	0x240000000	536870912	512 MiB	memory-audit bank17; 同 mem16-19 对照	同上	no	同上	E3/E2 同上	同上（test-140 反证必要性）	
+0x240000000	0x25fffffff	0x260000000	536870912	512 MiB	memory-audit bank18; 同 mem16-19 对照	同上	no	同上	E3/E2 同上	同上	
+0x260000000	0x27fffffff	0x280000000	536870912	512 MiB	memory-audit bank19; 同 mem16-19 对照。6.18 NUMA fake node 结束于 0x27fffffff	同上	no	同上	E3/E2 同上	同上	
+0x9200000	0x964ffff	0x9650000	4521984	4.31 MiB	test-140 pre185 iomem: 0x09200000-0x0964ffff system-cache-controller llcc*_base / llcc_broadcast_base（寄存器窗，非 DRAM bank）	MMIO / LLCC 控制器，不是可用物理内存属性	n/a	与 test-145 清扫的物理页无直接包含关系	E3(6.18 iomem)	未比较 4.19 vs 6.18 的 LLCC DRAM carve-out，因为本轮未见 LLCC 作为内存节点出现	

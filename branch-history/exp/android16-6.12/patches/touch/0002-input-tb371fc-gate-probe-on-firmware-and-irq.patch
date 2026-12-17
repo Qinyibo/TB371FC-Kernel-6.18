@@ -1,0 +1,451 @@
+diff --git a/drivers/input/touchscreen/Kconfig b/drivers/input/touchscreen/Kconfig
+index 1ac26fc2e..e65684597 100644
+--- a/drivers/input/touchscreen/Kconfig
++++ b/drivers/input/touchscreen/Kconfig
+@@ -12,6 +12,8 @@ menuconfig INPUT_TOUCHSCREEN
+ 
+ if INPUT_TOUCHSCREEN
+ 
++source "drivers/input/touchscreen/nt36523/Kconfig"
++
+ config TOUCHSCREEN_88PM860X
+ 	tristate "Marvell 88PM860x touchscreen"
+ 	depends on MFD_88PM860X
+diff --git a/drivers/input/touchscreen/Makefile b/drivers/input/touchscreen/Makefile
+index 82bc837ca..0db57f0d0 100644
+--- a/drivers/input/touchscreen/Makefile
++++ b/drivers/input/touchscreen/Makefile
+@@ -117,3 +117,5 @@ obj-$(CONFIG_TOUCHSCREEN_IQS5XX)	+= iqs5xx.o
+ obj-$(CONFIG_TOUCHSCREEN_IQS7211)	+= iqs7211.o
+ obj-$(CONFIG_TOUCHSCREEN_ZINITIX)	+= zinitix.o
+ obj-$(CONFIG_TOUCHSCREEN_HIMAX_HX83112B)	+= himax_hx83112b.o
++
++obj-$(CONFIG_TOUCHSCREEN_NT36523_SPI) += nt36523/
+diff --git a/drivers/input/touchscreen/nt36523/Kconfig b/drivers/input/touchscreen/nt36523/Kconfig
+index d18c75da1..315367eca 100644
+--- a/drivers/input/touchscreen/nt36523/Kconfig
++++ b/drivers/input/touchscreen/nt36523/Kconfig
+@@ -3,7 +3,8 @@
+ #
+ config TOUCHSCREEN_NT36523_SPI
+ 	tristate "Novatek NT36xxx no-flash SPI driver"
+-	default n
++	depends on SPI && OF && GPIOLIB
++	select FW_LOADER
+ 	help
+ 	  Say Y here if you have a Novatek NT36523 or NT36532 no-flash
+ 	  touchscreen and active-pen digitizer connected by SPI.
+diff --git a/drivers/input/touchscreen/nt36523/nt36xxx.c b/drivers/input/touchscreen/nt36523/nt36xxx.c
+index c12a23a38..66c2adce1 100644
+--- a/drivers/input/touchscreen/nt36523/nt36xxx.c
++++ b/drivers/input/touchscreen/nt36523/nt36xxx.c
+@@ -57,7 +57,8 @@ const uint16_t touch_key_array[TOUCH_KEY_NUM] = {
+ };
+ #endif
+ 
+-static uint8_t bTouchIsAwake = 0;
++static uint8_t bTouchIsAwake;
++static DEFINE_MUTEX(nvt_device_lock);
+ 
+ /*******************************************************
+ Description:
+@@ -814,7 +815,7 @@ static int nvt_gpio_config(struct nvt_ts_data *ts)
+ 	}
+ 
+ 	if (!ts->fw_name)
+-		ts->fw_name = DEFAULT_BOOT_UPDATE_FIRMWARE_NAME;
++		return dev_err_probe(&ts->client->dev, -EINVAL, "no panel firmware selected\n");
+ 
+ 	return 0;
+ }
+@@ -920,47 +921,6 @@ static uint8_t nvt_wdt_fw_recovery(uint8_t *point_data)
+ 
+ #define PEN_DATA_LEN 14
+ #define FW_HISTORY_SIZE 128
+-static uint32_t nvt_dump_fw_history(void)
+-{
+-	int32_t ret = 0;
+-	uint8_t buf[FW_HISTORY_SIZE + 1 + DUMMY_BYTES] = {0};
+-	int32_t i = 0;
+-	char *tmp_dump = NULL;
+-	int32_t line_cnt = 0;
+-
+-	if (ts->mmap->FW_HISTORY_ADDR == 0) {
+-		NVT_ERR("FW_HISTORY_ADDR not available!\n");
+-		ret = -1;
+-		goto exit_nvt_dump_fw_history;
+-	}
+-	nvt_set_page(ts->mmap->FW_HISTORY_ADDR);
+-	buf[0] = ts->mmap->FW_HISTORY_ADDR & 0xFF;
+-	CTP_SPI_READ(ts->client, buf, FW_HISTORY_SIZE + 1);
+-	if (ret) {
+-		NVT_ERR("CTP_SPI_READ failed.(%d)\n", ret);
+-		ret = -1;
+-		goto exit_nvt_dump_fw_history;
+-		}
+-
+-	tmp_dump = (char *)kzalloc(FW_HISTORY_SIZE * 4, GFP_KERNEL);
+-	for (i = 0; i < FW_HISTORY_SIZE; i++) {
+-		sprintf(tmp_dump + i * 3 + line_cnt, "%02X ", buf[1 + i]);
+-		if ((i + 1) % 16 == 0) {
+-			sprintf(tmp_dump + i * 3 + line_cnt + 3, "%c", '\n');
+-			line_cnt++;
+-		}
+-	}
+-	NVT_LOG("%s", tmp_dump);
+-
+-exit_nvt_dump_fw_history:
+-	if (tmp_dump) {
+-		kfree(tmp_dump);
+-		tmp_dump = NULL;
+-	}
+-	nvt_set_page(ts->mmap->EVENT_BUF_ADDR);
+-
+-	return ret;
+-}
+ 
+ #define POINT_DATA_LEN 108
+ #define LEGACY_POINT_DATA_LEN 65
+@@ -1271,10 +1231,14 @@ static int8_t nvt_ts_check_chip_ver_trim(uint32_t chip_ver_trim_addr)
+ 	return -ENODEV;
+ }
+ 
+-static int32_t disable_pen_input_device(bool disable) {
++static int32_t disable_pen_input_device(bool disable)
++{
+ 	uint8_t buf[8] = {0};
+ 	int32_t ret = 0;
+ 
++	if (!ts || !ts->pen_support)
++		return 0;
++
+ 	NVT_LOG("++\n");
+ 	if (!bTouchIsAwake || !ts) {
+ 		NVT_LOG("touch suspend, stop set pen state %s", disable ? "DISABLE" : "ENABLE");
+@@ -1308,18 +1272,6 @@ static int32_t disable_pen_input_device(bool disable) {
+ 	return ret;
+ }
+ 
+-static void nvt_suspend_work(struct work_struct *work)
+-{
+-	struct nvt_ts_data *ts_core = container_of(work, struct nvt_ts_data, suspend_work);
+-	nvt_ts_suspend(&ts_core->client->dev);
+-}
+-
+-static void nvt_resume_work(struct work_struct *work)
+-{
+-	struct nvt_ts_data *ts_core = container_of(work, struct nvt_ts_data, resume_work);
+-	nvt_ts_resume(&ts_core->client->dev);
+-}
+-
+ /*******************************************************
+ Description:
+ 	Novatek touchscreen driver probe function.
+@@ -1334,12 +1286,18 @@ static int32_t nvt_ts_probe(struct spi_device *client)
+ 	int32_t retry = 0;
+ #endif
+ 
++	mutex_lock(&nvt_device_lock);
++	if (ts) {
++		ret = -EBUSY;
++		goto err_unlock;
++	}
++
+ 	NVT_LOG("probe start\n");
+ 
+ 	ts = kzalloc(sizeof(struct nvt_ts_data), GFP_KERNEL);
+ 	if (ts == NULL) {
+-		NVT_ERR("failed to allocated memory for nvt ts data\n");
+-		return -ENOMEM;
++		ret = -ENOMEM;
++		goto err_unlock;
+ 	}
+ 
+ 	ts->xbuf = (uint8_t *)kzalloc((NVT_TRANSFER_LEN+1+DUMMY_BYTES), GFP_KERNEL);
+@@ -1455,8 +1413,17 @@ static int32_t nvt_ts_probe(struct spi_device *client)
+ 					ts->fw_ver, ts->x_num, ts->y_num,
+ 					ts->abs_x_max, ts->abs_y_max, ts->max_button_num);
+ 
++	ret = nvt_update_firmware(ts->fw_name);
++	if (ret || !ts->abs_x_max || !ts->abs_y_max) {
++		ret = ret ?: -EINVAL;
++		dev_err_probe(&client->dev, ret, "failed to initialize touch firmware and axes\n");
++		goto err_input_register_device_failed;
++	}
++
+ #if MT_PROTOCOL_B
+-	input_mt_init_slots(ts->input_dev, ts->max_touch_num, 0);
++	ret = input_mt_init_slots(ts->input_dev, ts->max_touch_num, 0);
++	if (ret)
++		goto err_input_register_device_failed;
+ #endif
+ 
+ 	input_set_abs_params(ts->input_dev, ABS_MT_PRESSURE, 0, TOUCH_FORCE_NUM, 0, 0);    //pressure = TOUCH_FORCE_NUM
+@@ -1550,86 +1517,29 @@ static int32_t nvt_ts_probe(struct spi_device *client)
+ 		}
+ 	} /* if (ts->pen_support) */
+ 
+-	//---set int-pin & request irq---
+-	client->irq = gpiod_to_irq(ts->irq_gpio);
+-	if (client->irq) {
+-		NVT_LOG("int_trigger_type=%d\n", ts->int_trigger_type);
+-		ts->irq_enabled = true;
+-		ret = request_threaded_irq(client->irq, NULL, nvt_ts_work_func,
+-				ts->int_trigger_type | IRQF_ONESHOT, NVT_SPI_NAME, ts);
+-		if (ret != 0) {
+-			NVT_ERR("request irq failed. ret=%d\n", ret);
+-			goto err_int_request_failed;
+-		} else {
+-			nvt_irq_enable(false);
+-			NVT_LOG("request irq %d succeed\n", client->irq);
+-		}
+-	}
+-
+-	ts->pen_is_charge = false;
+-
+-	ts->lkdown_readed =false;
+-	pm_stay_awake(&client->dev);
+-
+ 	ts->ic_state = NVT_IC_INIT;
+-	ts->dev_pm_suspend = false;
+ 	ts->gesture_command_delayed = -1;
++	ts->pen_input_dev_enable = ts->pen_support;
+ 	init_completion(&ts->dev_pm_suspend_completion);
+-	ts->fw_debug = false;
+-
+-//#ifdef CONFIG_FACTORY_BUILD
+-	ts->pen_input_dev_enable = 1;
+-//#else
+-//	ts->pen_input_dev_enable = 0;
+-//#endif
+-
+-#if BOOT_UPDATE_FIRMWARE
+-	ret = nvt_update_firmware(ts->fw_name);
+-	if (ret)
+-		NVT_ERR("download firmware failed\n");
+-#endif
+ 
+-	NVT_LOG("NVT_TOUCH_ESD_PROTECT is %d\n", NVT_TOUCH_ESD_PROTECT);
+-#if NVT_TOUCH_ESD_PROTECT
+-	INIT_DELAYED_WORK(&nvt_esd_check_work, nvt_esd_check_func);
+-	nvt_esd_check_wq = alloc_workqueue("nvt_esd_check_wq", WQ_MEM_RECLAIM, 1);
+-	if (!nvt_esd_check_wq) {
+-		NVT_ERR("nvt_esd_check_wq create workqueue failed\n");
+-		ret = -ENOMEM;
+-		goto err_create_nvt_esd_check_wq_failed;
++	client->irq = gpiod_to_irq(ts->irq_gpio);
++	if (client->irq <= 0) {
++		ret = client->irq ?: -EINVAL;
++		goto err_int_request_failed;
+ 	}
+-	queue_delayed_work(nvt_esd_check_wq, &nvt_esd_check_work,
+-			msecs_to_jiffies(NVT_TOUCH_ESD_CHECK_PERIOD));
+-#endif /* #if NVT_TOUCH_ESD_PROTECT */
+ 
+-	ts->event_wq = alloc_workqueue("nvt-event-queue",
+-		WQ_UNBOUND | WQ_HIGHPRI | WQ_CPU_INTENSIVE, 1);
+-	if (!ts->event_wq) {
+-		NVT_ERR("Can not create work thread for suspend/resume!!");
+-		ret = -ENOMEM;
+-		goto err_alloc_work_thread_failed;
+-	}
+-	INIT_WORK(&ts->resume_work, nvt_resume_work);
+-	INIT_WORK(&ts->suspend_work, nvt_suspend_work);
++	ret = request_threaded_irq(client->irq, NULL, nvt_ts_work_func,
++				   ts->int_trigger_type | IRQF_ONESHOT | IRQF_NO_AUTOEN,
++				   NVT_SPI_NAME, ts);
++	if (ret)
++		goto err_int_request_failed;
+ 
+ 	bTouchIsAwake = 1;
+ 	disable_pen_input_device(false);
+-	NVT_LOG("end\n");
+-
+ 	nvt_irq_enable(true);
+-
++	mutex_unlock(&nvt_device_lock);
+ 	return 0;
+-err_alloc_work_thread_failed:
+ 
+-#if NVT_TOUCH_ESD_PROTECT
+-	if (nvt_esd_check_wq) {
+-		cancel_delayed_work_sync(&nvt_esd_check_work);
+-		destroy_workqueue(nvt_esd_check_wq);
+-		nvt_esd_check_wq = NULL;
+-	}
+-err_create_nvt_esd_check_wq_failed:
+-#endif
+-	free_irq(client->irq, ts);
+ err_int_request_failed:
+ 	if (ts->pen_support) {
+ 		input_unregister_device(ts->pen_input_dev);
+@@ -1673,6 +1583,8 @@ static int32_t nvt_ts_probe(struct spi_device *client)
+ 		kfree(ts);
+ 		ts = NULL;
+ 	}
++err_unlock:
++	mutex_unlock(&nvt_device_lock);
+ 	return ret;
+ }
+ 
+@@ -1685,61 +1597,27 @@ static int32_t nvt_ts_probe(struct spi_device *client)
+ *******************************************************/
+ static void nvt_ts_remove(struct spi_device *client)
+ {
+-	NVT_LOG("Removing driver...\n");
+-
+-#if NVT_TOUCH_ESD_PROTECT
+-	if (nvt_esd_check_wq) {
+-		cancel_delayed_work_sync(&nvt_esd_check_work);
+-		nvt_esd_check_enable(false);
+-		destroy_workqueue(nvt_esd_check_wq);
+-		nvt_esd_check_wq = NULL;
+-	}
+-#endif
+-
++	mutex_lock(&nvt_device_lock);
+ 	nvt_irq_enable(false);
+ 	free_irq(client->irq, ts);
++	bTouchIsAwake = 0;
+ 
++	if (ts->pen_input_dev)
++		input_unregister_device(ts->pen_input_dev);
++	input_unregister_device(ts->input_dev);
+ 	mutex_destroy(&ts->xbuf_lock);
+ 	mutex_destroy(&ts->lock);
+-
+-	nvt_gpio_deconfig(ts);
+-
+-	if (ts->pen_support) {
+-		if (ts->pen_input_dev) {
+-			input_unregister_device(ts->pen_input_dev);
+-			ts->pen_input_dev = NULL;
+-		}
+-	}
+-
+-	if (ts->input_dev) {
+-		input_unregister_device(ts->input_dev);
+-		ts->input_dev = NULL;
+-	}
+-
+ 	spi_set_drvdata(client, NULL);
+-
+-	if (ts) {
+-		kfree(ts);
+-		ts = NULL;
+-	}
++	kfree(ts->rbuf);
++	kfree(ts->xbuf);
++	kfree(ts);
++	ts = NULL;
++	mutex_unlock(&nvt_device_lock);
+ }
+ 
+ static void nvt_ts_shutdown(struct spi_device *client)
+ {
+-	NVT_LOG("Shutdown driver...\n");
+-
+ 	nvt_irq_enable(false);
+-
+-	destroy_workqueue(ts->event_wq);
+-
+-#if NVT_TOUCH_ESD_PROTECT
+-	if (nvt_esd_check_wq) {
+-		cancel_delayed_work_sync(&nvt_esd_check_work);
+-		nvt_esd_check_enable(false);
+-		destroy_workqueue(nvt_esd_check_wq);
+-		nvt_esd_check_wq = NULL;
+-	}
+-#endif /* #if NVT_TOUCH_ESD_PROTECT */
+ }
+ 
+ /*******************************************************
+@@ -1854,6 +1732,9 @@ static int32_t nvt_ts_resume(struct device *dev)
+ 	if (ts->dev_pm_suspend)
+ 		pm_stay_awake(dev);
+ 
++	if (ts->db_wakeup)
++		disable_irq_wake(ts->client->irq);
++	nvt_irq_enable(false);
+ 	mutex_lock(&ts->lock);
+ 
+ 	NVT_LOG("resume start\n");
+@@ -1864,26 +1745,22 @@ static int32_t nvt_ts_resume(struct device *dev)
+ 	gpiod_set_value_cansleep(ts->reset_gpio, 0);
+ #endif
+ 	ret = nvt_update_firmware(ts->fw_name);
+-	if (ret)
+-		NVT_ERR("download firmware failed\n");
+-
+-	nvt_check_fw_reset_state(RESET_STATE_REK);
+-
+-	if (!ts->db_wakeup && !ts->irq_enabled) {
+-		nvt_irq_enable(true);
++	if (!ret)
++		ret = nvt_check_fw_reset_state(RESET_STATE_REK);
++	if (ret) {
++		ts->ic_state = NVT_IC_SUSPEND_OUT;
++		mutex_unlock(&ts->lock);
++		if (ts->dev_pm_suspend)
++			pm_relax(dev);
++		return dev_err_probe(dev, ret, "touch firmware did not resume\n");
+ 	}
+ 
+-#if NVT_TOUCH_ESD_PROTECT
+-	nvt_esd_check_enable(false);
+-	queue_delayed_work(nvt_esd_check_wq, &nvt_esd_check_work,
+-			msecs_to_jiffies(NVT_TOUCH_ESD_CHECK_PERIOD));
+-#endif /* #if NVT_TOUCH_ESD_PROTECT */
+-
+ 	bTouchIsAwake = 1;
+ 
+ 	mutex_unlock(&ts->lock);
+ 
+ 	disable_pen_input_device(false);
++	nvt_irq_enable(true);
+ 	if (likely(ts->ic_state == NVT_IC_RESUME_IN)) {
+ 		ts->ic_state = NVT_IC_RESUME_OUT;
+ 	} else {
+diff --git a/drivers/input/touchscreen/nt36523/nt36xxx.h b/drivers/input/touchscreen/nt36523/nt36xxx.h
+index 3f703a6fe..dfe99dbdd 100644
+--- a/drivers/input/touchscreen/nt36523/nt36xxx.h
++++ b/drivers/input/touchscreen/nt36523/nt36xxx.h
+@@ -86,13 +86,12 @@ extern const uint16_t touch_key_array[TOUCH_KEY_NUM];
+ #define PACKET_PALM_OFF 4
+ 
+ #define BOOT_UPDATE_FIRMWARE 1
+-#define DEFAULT_BOOT_UPDATE_FIRMWARE_NAME "novatek/nt36523.bin"
+ #define DEFAULT_MP_UPDATE_FIRMWARE_NAME   "novatek_ts_mp.bin"
+ 
+ //---ESD Protect.---
+-#define NVT_TOUCH_ESD_PROTECT 1
++#define NVT_TOUCH_ESD_PROTECT 0
+ #define NVT_TOUCH_ESD_CHECK_PERIOD 1500	/* ms */
+-#define NVT_TOUCH_WDT_RECOVERY 1
++#define NVT_TOUCH_WDT_RECOVERY 0
+ 
+ enum nvt_ic_state {
+ 	NVT_IC_SUSPEND_IN,
+@@ -162,9 +161,6 @@ struct nvt_ts_data {
+ 	struct input_dev *pen_input_dev;
+ 	bool pen_input_dev_enable;
+ 	int8_t pen_phys[32];
+-	struct workqueue_struct *event_wq;
+-	struct work_struct suspend_work;
+-	struct work_struct resume_work;
+ 	int result_type;
+ 	int panel_index;
+ 	uint32_t spi_max_freq;
+diff --git a/drivers/input/touchscreen/nt36523/nt36xxx_fw_update.c b/drivers/input/touchscreen/nt36523/nt36xxx_fw_update.c
+index 6d6268ebd..9b51c1d80 100644
+--- a/drivers/input/touchscreen/nt36523/nt36xxx_fw_update.c
++++ b/drivers/input/touchscreen/nt36523/nt36xxx_fw_update.c
+@@ -855,6 +855,8 @@ int32_t nvt_update_firmware(const char *firmware_name)
+ 	}
+ 
+ download_fail:
++	kfree(fwbuf);
++	fwbuf = NULL;
+ 	if (!IS_ERR_OR_NULL(bin_map)) {
+ 		kfree(bin_map);
+ 		bin_map = NULL;

@@ -1,0 +1,17 @@
+  0.026 fastboot reboot recovery accepted
+  0.042 USB identity: |       "USB Serial Number" = "device01" | |       "kUSBSerialNumberString" = "device01"
+  1.061 USB identity:
+ 18.572 CDC opened: /dev/cu.usbmodem60801
+ 19.266 USB identity: |       "USB Serial Number" = "TB371FC-R108-STAGE1" | |       "kUSBSerialNumberString" = "TB371FC-R108-STAGE1"
+ 25.231 R108 report 1
+ 30.608 sent one Linux 6.18 handoff trigger
+ 30.632 R108 report 2
+ 35.988 R108 report 3
+ 41.390 R108 report 4
+ 46.880 R108 report 5
+ 48.346 CDC disconnected: /dev/cu.usbmodem60801
+ 48.605 USB identity:
+ 49.970 CDC opened: /dev/cu.usbmodem60401
+ 50.635 opened a separate 60-second Stage-2 capture window
+ 50.636 USB identity: |       "USB Serial Number" = "TB371FC-LINUX618-DIAG" | |       "kUSBSerialNumberString" = "TB371FC-LINUX618-DIAG"
+ 58.316 received complete Linux 6.18 diagnostic report

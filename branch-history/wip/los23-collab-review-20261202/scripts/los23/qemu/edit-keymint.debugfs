@@ -1,0 +1,37 @@
+mkdir /system/etc/tb371fc-qemu
+ea_set /system/etc/tb371fc-qemu security.selinux -f sdk36-reference/keymint-files/system_file.label
+mkdir /system/etc/tb371fc-qemu/lib64
+ea_set /system/etc/tb371fc-qemu/lib64 security.selinux -f sdk36-reference/keymint-files/system_file.label
+write sdk36-reference/keymint-files/keymint-service /system/etc/tb371fc-qemu/keymint-service
+set_inode_field /system/etc/tb371fc-qemu/keymint-service mode 0100755
+ea_set /system/etc/tb371fc-qemu/keymint-service security.selinux -f sdk36-reference/keymint-files/hal_keymaster_default_exec.label
+write sdk36-reference/keymint-files/libpuresoftkeymasterdevice.so /system/etc/tb371fc-qemu/lib64/libpuresoftkeymasterdevice.so
+ea_set /system/etc/tb371fc-qemu/lib64/libpuresoftkeymasterdevice.so security.selinux -f sdk36-reference/keymint-files/system_file.label
+write sdk36-reference/keymint-files/libcppcose_rkp.so /system/etc/tb371fc-qemu/lib64/libcppcose_rkp.so
+ea_set /system/etc/tb371fc-qemu/lib64/libcppcose_rkp.so security.selinux -f sdk36-reference/keymint-files/system_file.label
+write sdk36-reference/keymint-files/libcppbor.so /system/etc/tb371fc-qemu/lib64/libcppbor.so
+ea_set /system/etc/tb371fc-qemu/lib64/libcppbor.so security.selinux -f sdk36-reference/keymint-files/system_file.label
+write sdk36-reference/keymint-files/libsoft_attestation_cert.so /system/etc/tb371fc-qemu/lib64/libsoft_attestation_cert.so
+ea_set /system/etc/tb371fc-qemu/lib64/libsoft_attestation_cert.so security.selinux -f sdk36-reference/keymint-files/system_file.label
+write sdk36-reference/keymint-files/libkeymaster_portable.so /system/etc/tb371fc-qemu/lib64/libkeymaster_portable.so
+ea_set /system/etc/tb371fc-qemu/lib64/libkeymaster_portable.so security.selinux -f sdk36-reference/keymint-files/system_file.label
+write sdk36-reference/keymint-files/libkeymaster_messages.so /system/etc/tb371fc-qemu/lib64/libkeymaster_messages.so
+ea_set /system/etc/tb371fc-qemu/lib64/libkeymaster_messages.so security.selinux -f sdk36-reference/keymint-files/system_file.label
+write sdk36-reference/keymint-files/libkeymint.so /system/etc/tb371fc-qemu/lib64/libkeymint.so
+ea_set /system/etc/tb371fc-qemu/lib64/libkeymint.so security.selinux -f sdk36-reference/keymint-files/system_file.label
+write sdk36-reference/keymint-files/lib_android_keymaster_keymint_utils.so /system/etc/tb371fc-qemu/lib64/lib_android_keymaster_keymint_utils.so
+ea_set /system/etc/tb371fc-qemu/lib64/lib_android_keymaster_keymint_utils.so security.selinux -f sdk36-reference/keymint-files/system_file.label
+write sdk36-reference/keymint-files/libhardware.so /system/etc/tb371fc-qemu/lib64/libhardware.so
+ea_set /system/etc/tb371fc-qemu/lib64/libhardware.so security.selinux -f sdk36-reference/keymint-files/system_file.label
+write sdk36-reference/keymint-files/android.hardware.security.keymint-V4-ndk.so /system/etc/tb371fc-qemu/lib64/android.hardware.security.keymint-V4-ndk.so
+ea_set /system/etc/tb371fc-qemu/lib64/android.hardware.security.keymint-V4-ndk.so security.selinux -f sdk36-reference/keymint-files/system_file.label
+write sdk36-reference/keymint-files/android.hardware.security.secureclock-V1-ndk.so /system/etc/tb371fc-qemu/lib64/android.hardware.security.secureclock-V1-ndk.so
+ea_set /system/etc/tb371fc-qemu/lib64/android.hardware.security.secureclock-V1-ndk.so security.selinux -f sdk36-reference/keymint-files/system_file.label
+write sdk36-reference/keymint-files/android.hardware.security.sharedsecret-V1-ndk.so /system/etc/tb371fc-qemu/lib64/android.hardware.security.sharedsecret-V1-ndk.so
+ea_set /system/etc/tb371fc-qemu/lib64/android.hardware.security.sharedsecret-V1-ndk.so security.selinux -f sdk36-reference/keymint-files/system_file.label
+write sdk36-reference/keymint-files/android.hardware.security.rkp-V3-ndk.so /system/etc/tb371fc-qemu/lib64/android.hardware.security.rkp-V3-ndk.so
+ea_set /system/etc/tb371fc-qemu/lib64/android.hardware.security.rkp-V3-ndk.so security.selinux -f sdk36-reference/keymint-files/system_file.label
+write sdk36-reference/keymint-files/libhidlbase.so /system/etc/tb371fc-qemu/lib64/libhidlbase.so
+ea_set /system/etc/tb371fc-qemu/lib64/libhidlbase.so security.selinux -f sdk36-reference/keymint-files/system_file.label
+write sdk36-reference/keymint-files/manifest.xml /system/etc/tb371fc-qemu/manifest.xml
+ea_set /system/etc/tb371fc-qemu/manifest.xml security.selinux -f sdk36-reference/keymint-files/vendor_configs_file.label

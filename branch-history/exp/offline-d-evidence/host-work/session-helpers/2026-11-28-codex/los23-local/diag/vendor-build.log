@@ -1,0 +1,108 @@
+
+### 1. baseline
+source /mnt/c/Users/Administrator/Documents/Codex/deepseek-bridge/workspaces/tb371fc-graphics-vendor/images/vendor-graphics-v2.raw
+sha256 3c51c02dfe12adeef339173f2b76138c5fd0a76966b5dbb09908fd60b8ad1bc5
+expected 3c51c02dfe12adeef339173f2b76138c5fd0a76966b5dbb09908fd60b8ad1bc5
+
+### 2. stage the tree (EROFS mount, cp -a keeps xattrs)
+staged entries: 2791
+
+### 3. install beacon + init service, copy labels from siblings
+bin/los23-diag-beacon.sh: u:object_r:vendor_file:s0
+etc/init/tb371fc-diag-beacon.rc: u:object_r:vendor_configs_file:s0
+
+### 4. A-line AUTOCONFIG patch (level 3 + awk)
+autoconfig in image: c0fd8d555dcb31465494bc715a813e34b6f6c1d47b1343df58bee7afeb1649e6
+autoconfig patched: 801a9ec9805333418ae406547a3db8d98152c89bb7fbd2977e65bf71f8103eaf
+
+### 5. pack EROFS
+packed size 501829632 (partition 537067520)
+padded to 537067520
+new vendor.raw sha256 de0f47362d69bb4ebf9daae97984a10b491091d20f66754357f1da0694eed110 size 537067520
+
+### 6. readback: hash, mode, SELinux label
+PASS bin/los23-diag-beacon.sh mode=0755 label=u:object_r:vendor_file:s0 sha256=5f9c29fd4ad062eb7f061e41ed951f9157b1a51e0eed04a4631889bb95945cd2
+PASS etc/init/tb371fc-diag-beacon.rc mode=0644 label=u:object_r:vendor_configs_file:s0 sha256=96359c6a9da66ce6f370cb2554d9b1f255f469e5e9a1504267eb21ecc3ac3498
+
+### 7. transports (fix 3: raw hashes vs gz hashes)
+vendor.gz size 385564830 sha256 b5956a0a76d4fc6fff5927a1e7dadcc863f8c14a69282d65ac25dd1895be8d94
+transport: /var/tmp/tb371fc-los23-local-20261128/graphics-v2r2-transport
+6bcc3cc42f832a844d00f5204535e09346fd314635df784a42f8d7d227ef7567  system.raw
+3c51c02dfe12adeef339173f2b76138c5fd0a76966b5dbb09908fd60b8ad1bc5  vendor.raw
+67bb43eeee88ce85f06e042accc80486666cc74f7973325c6794da5bf4235707  data.raw
+774e4a0474cbbbd48e562ce58dc2dcf5c72b4a1bd461bfc29c58ed36fe873133  system.gz
+b5956a0a76d4fc6fff5927a1e7dadcc863f8c14a69282d65ac25dd1895be8d94  vendor.gz
+0a0628d04a8c8a2eae763f712c47835eafc5941925fb3d4a4fa3cfa50c678d2f  data.gz
+
+### 8. rewrite image-list and rebuild the recovery
+data 158011760 67bb43eeee88ce85f06e042accc80486666cc74f7973325c6794da5bf4235707
+system 1334271980 6bcc3cc42f832a844d00f5204535e09346fd314635df784a42f8d7d227ef7567
+vendor 385564830 de0f47362d69bb4ebf9daae97984a10b491091d20f66754357f1da0694eed110
+/var/tmp/tb371fc-overnight-20261128/recovery-backup.img: OK
+/var/tmp/tb371fc-overnight-20261128/probe-base/s1/bin/busybox: OK
+/var/tmp/tb371fc-r108-kexec-recovery/arm64-kexec-tools/sysroot/sbin/kexec: OK
+/var/tmp/tb371fc-r108-kexec-recovery/arm64-kexec-tools/sysroot/usr/lib/ld-linux-aarch64.so.1: OK
+/var/tmp/tb371fc-r108-kexec-recovery/arm64-kexec-tools/sysroot/usr/lib/aarch64-linux-gnu/libc.so.6: OK
+/var/tmp/tb371fc-r108-kexec-recovery/arm64-kexec-tools/sysroot/usr/lib/aarch64-linux-gnu/libz.so.1: OK
+/var/tmp/tb371fc-r108-kexec-recovery/arm64-kexec-tools/sysroot/usr/lib/aarch64-linux-gnu/libgcc_s.so.1: OK
+boot magic: ANDROID!
+kernel_size: 37445648
+kernel load address: 0x00008000
+ramdisk size: 28987228
+ramdisk load address: 0x01000000
+second bootloader size: 0
+second bootloader load address: 0x00000000
+kernel tags load address: 0x00000100
+page size: 4096
+os version: 99.87.36
+os patch level: 2099-12
+boot image header version: 2
+product name: 
+command line args: console=ttyMSM0,115200n8 earlycon=msm_geni_serial,0xa90000 androidboot.hardware=qcom androidboot.console=ttyMSM0 androidboot.memcg=1 lpm_levels.sleep_disabled=1 video=vfb:640x400,bpp=32,memsize=3072000 msm_rtb.filter=0x237 service_locator.enable=1 androidboot.usbcontroller=a600000.dwc3 swiotlb=2048 loop.max_part=7 cgroup.memory=nokmem,nosocket reboot=panic_warm buildvariant=user
+additional command line args: 
+recovery dtbo size: 4299963
+recovery dtbo offset: 0x0000000003f5d000
+boot header size: 1660
+dtb size: 1609107
+dtb address: 0x0000000001f00000
+stock/dtb: OK
+stock/recovery_dtbo: OK
+Verified ARM64 Image, RAM, TLMM, SPMI, UFS and USB2. Display: tianma. Adreno: False. WLAN: False. Touch: False.
+Image: OK
+board.dtb: OK
+initramfs.cpio.gz: OK
+cmdline: OK
+[
+  {
+    "file": "recovery.img",
+    "file_size": 80601088,
+    "header_version": 2,
+    "page_size": 4096,
+    "os_version": "99.87.36",
+    "sha256": "39a6d595d453af42e8654f612e5a0e2ff6b8d3820c3c36896620d8d335cb67ff",
+    "kernel_size": 50894864,
+    "kernel_sha256": "fc5f3832cf4e0f6aa421c3503e036fa7a00be0b05fa0a850a7b977bf66c30569",
+    "ramdisk_size": 23789314,
+    "ramdisk_sha256": "54b7b075f1774128cf7ff52d569e29f5d6d32fd53a475cd9731364e4dd186d12",
+    "dtb_size": 1609179,
+    "dtb_sha256": "a2d8321e85e46cea0feb5007bf780ad00253eb168e07a7325e09c44c12dfdd5f",
+    "recovery_dtbo_size": 4299963,
+    "recovery_dtbo_sha256": "fddb6b6a128341c83679e5154520c0ba73cfd3728399acb8c92108c6d211bdf6"
+  }
+]
+39a6d595d453af42e8654f612e5a0e2ff6b8d3820c3c36896620d8d335cb67ff  /var/tmp/tb371fc-los23-local-20261128/local-test-082-diag/tb371fc-android16-firststage.img
+
+=== test-082 candidate ===
+image   : /mnt/c/Users/Administrator/Documents/Codex/2026-11-28/new-chat-4/outputs/tb371fc-linux618-android16/local-test-082-diag/tb371fc-android16-firststage.img
+sha256  : 39a6d595d453af42e8654f612e5a0e2ff6b8d3820c3c36896620d8d335cb67ff
+stage2  :
+          33d8e027534187117990263e02d8c390c6f5895549ebdb0abe6b0a1985a983c5  Image
+          c01aa705f1401f9d4ab0c09c8e6b7210e1e5a497f3c8f307dc5680176bbb47c6  board.dtb
+          3cf02e5f60f091ca6db3ddf54ff25a869458d650df40b0b98855dce62914baa5  initramfs.cpio.gz
+          134b3956728a0d1d79e17d8ee3e52b699657a52fde688e49668bf4e6e8bbc20f  cmdline
+
+baseline (081 R2) image sha256:
+  9224a76c89721ccb9c5b02703058858d365475afd24e1f0f4569ddc54123fef9  tb371fc-android16-firststage.img
+
+old initramfs: 841561e9c2366de99261d1af17e5e80f265b260aec241ad85055ecfd4c8481dd
+new initramfs: 3cf02e5f60f091ca6db3ddf54ff25a869458d650df40b0b98855dce62914baa5

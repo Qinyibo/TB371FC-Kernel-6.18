@@ -1,0 +1,34 @@
+755 0 0 /dev/block/bootdevice/by-name
+
+PDB_READY
+2026-12-02T14:52:49.746017+08:00 uptime=111.75
+ boot=
+ pids=
+--
+60000
+
+SCREEN_TIMEOUT=600000
+2026-12-02T14:57:52.776174+08:00 uptime=414.80
+ boot=
+ pids=8022
+--
+2026-12-02T14:57:59.326403+08:00 uptime=421.36
+ boot=
+ pids=8022
+2026-12-02T14:57:59.587303+08:00 lights ready=True 664 0 1000 /sys/devices/platform/soc@0/9c0000.geniqup/994000.i2c/i2c-5/5-0011/backlight/panel0-backlight/brightness
+
+664 0 1000 /sys/devices/platform/soc@0/9c0000.geniqup/994000.i2c/i2c-5/5-0011/backlight/panel0-backlight/bl_power
+
+2026-12-02T14:58:15.993743+08:00 uptime=438.02
+ boot=
+ pids=708 8022
+2026-12-02T14:58:19.299900+08:00 uptime=441.29
+ boot=1
+ pids=708 8022
+2026-12-02T14:58:21.602574+08:00 captured desktop.png
+2026-12-02T14:58:24.833178+08:00 uptime=446.87
+ boot=1
+ pids=708 8022
+2026-12-02T14:58:27.851950+08:00 failed shell (1) adb.exe: device 'TB371FC-LINUX618-DIAG' not found
+2026-12-02T14:58:30.893701+08:00 failed shell (1) adb.exe: device 'TB371FC-LINUX618-DIAG' not found
+2026-12-02T14:58:30.913290+08:00 same device returned to Fastboot

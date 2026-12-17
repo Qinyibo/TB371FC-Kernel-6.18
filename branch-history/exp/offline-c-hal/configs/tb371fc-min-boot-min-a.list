@@ -1,0 +1,16 @@
+# min-boot candidate, stage 1 (profile min-a)
+#
+# Format: <service name><TAB><rc path relative to the vendor tree root>
+# Lines starting with # and blank lines are ignored.
+#
+# Selection rule: no desktop role, and (a) inside the seccomp-policy crash family
+# (see HAL-INVENTORY.md section 6) or (b) observed crashing/restarting on device.
+# None of them owns a VINTF HAL of its own, so taking them out does not make the
+# framework retry anything. display-color-hal-1-0 is tier T4 in the inventory but
+# is treated as T2 here because test-076 r2 saw it exit and restart repeatedly.
+wfdhdcphalservice	etc/init/android.hardware.drm@1.1-service.wfdhdcp.rc
+wfdvndservice	etc/init/wfdvndservice.rc
+wifidisplayhalservice	etc/init/com.qualcomm.qti.wifidisplayhal@1.0-service.rc
+sxrd	etc/init/sxrd.rc
+qvrd_vndr	etc/init/qvrd_vndr.rc
+display-color-hal-1-0	etc/init/vendor.display.color@1.0-service.rc

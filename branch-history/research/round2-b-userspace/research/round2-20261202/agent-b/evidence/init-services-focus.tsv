@@ -1,0 +1,30 @@
+# 来源：test-143/144 kernel-kmsg.txt 中 init “starting service / started service has pid / exited|received signal”。android-logcat.txt 只有 main 缓冲，不含这些 init 行。
+# start_interval 是 init 重新拉起的间隔，不是 *sprpcd 进程内 “will restart after” 间隔。
+# 证据等级：两轮 kmsg 一致处为 E3 观察。不是锁死根因，也不等于必须停用。
+round	init_service	role	starts	exits	first_start_uptime_s	first_pid	notes
+143	vendor.adsprpcd	adsprpcd 进程内 25ms 环	1	0	105.831855	1142	启动后一直活着，不经 init 换 PID
+143	vendor.adsprpcd_audiopd	第二条 adsprpcd 25ms 环	1	0	105.837209	1143	与 1142 并发
+143	vendor.cdsprpcd	cdsprpcd 进程内 100ms 环	1	0	105.844432	1146	
+143	vendor.sensors	sscrpcd 进程（pid 对齐）	1	0	96.660834	443	kmsg 另解析了 vendor.sensors.sscrpcd.rc；starting service 字面名是 vendor.sensors。不要误停 vendor.sensors.qti / vendor.sensors-hal-2-0-multihal
+143	vendor.camera-provider-2-4	相机 HAL 约 5s 崩溃环	44	44	102.743961	823	exit status 1；start 间隔 min=1335 p50=5004 p90=5006 max=5015 ms
+143	display-color-hal-1-0	约 5s 崩溃环	43	43	102.864453	846	exit status 1；p50≈5004 ms。logcat 精确串 0，但有 vendor.display.color@1.0-service 注册失败。不要盲停
+143	qvrd_vndr	约 5s 崩溃环	42	42	105.924016	1175	received signal 6；p50≈5005 ms。logcat 精确串 0。不要盲停
+143	sxrd	约 5s 崩溃环	42	42	105.929936	1177	received signal 6；p50≈5004 ms。logcat 精确串 0。不要盲停
+143	vendor.dspservice	约 5s 崩溃环	43	42	102.968609	864	received signal 6；p50≈5004 ms。非本清单必停项
+143	vendor.graphics.allocator	minigbm AIDL 前身/本体	2	1	102.728695	813	首实例 pid 813 于 105.330s exit 1；第二实例 186.427s pid 6851=minigbm AIDL。不要停
+143	gpu	GPU 服务	1	0	103.233623	912	stage3 init.svc.gpu=running。不要停
+143	wificond	Wi-Fi 用户态	4	3	105.570161	1101	多次 signal 9 后重拉；缺 IInterceptor VINTF。验收基线，不要当必停
+143	vendor.wifi_hal_legacy	Wi-Fi HAL	1	0	102.832014	839	
+143	touchscreen_hal_service	触控 HAL	1	1	102.897824	855	103.554s exit status 1，未形成 5s 环
+143	flags_health_check	oneshot exec UPDATABLE_CRASHING	472	(各 1)	首条 logcat 121.274s	2433	服务名是 exec N (/system/bin/flags_health_check ...)，每次新 PID，exit 0。不是 25ms 守护进程
+144	vendor.adsprpcd	adsprpcd 进程内 25ms 环	1	0	102.949782	1159	
+144	vendor.adsprpcd_audiopd	第二条 adsprpcd 25ms 环	1	0	102.956499	1161	
+144	vendor.cdsprpcd	cdsprpcd 进程内 100ms 环	1	0	102.964510	1162	
+144	vendor.sensors	sscrpcd 进程（pid 对齐）	1	0	93.466065	443	同上，rc 文件 vendor.sensors.sscrpcd.rc
+144	vendor.camera-provider-2-4	相机 HAL 约 5s 崩溃环	33	33	(kmsg 同类)	831 等	logcat 有 getProviderImpl: camera provider init failed
+144	display-color-hal-1-0	约 5s 崩溃环	33	33			不要盲停
+144	qvrd_vndr	约 5s 崩溃环	32	32			不要盲停
+144	sxrd	约 5s 崩溃环	32	32			不要盲停
+144	vendor.dspservice	约 5s 崩溃环	33	(同类)			非必停
+144	wificond	Wi-Fi 用户态	4	(同类)	102.695583	1115	同样缺 IInterceptor、signal 9
+144	vendor.wifi_hal_legacy	Wi-Fi HAL	1	0	99.917752	850	

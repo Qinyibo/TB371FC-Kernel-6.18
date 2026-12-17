@@ -1,0 +1,29 @@
+# Optional heavier memory/lockup diagnostic fragment. NOT the default for
+# route-2 phase 2A (it changes allocator and timing). If used, do it as a
+# separate later experiment, one variable at a time, and never claim E4/E5
+# from offline review of this file.
+#
+# Already on in the test-121b/.config (verified in WSL out/.config):
+#   CONFIG_HARDLOCKUP_DETECTOR=y
+#   CONFIG_HARDLOCKUP_DETECTOR_PERF=y
+#   CONFIG_SOFTLOCKUP_DETECTOR=y
+#   CONFIG_LOCKUP_DETECTOR=y
+#   CONFIG_WATCHDOG_PRETIMEOUT_DEFAULT_GOV_PANIC=y
+#   CONFIG_ARM64_PSEUDO_NMI=y
+#   CONFIG_MEMFD_ASHMEM_SHIM=y
+#   CONFIG_SLUB_DEBUG=y
+#   # CONFIG_BOOTPARAM_HARDLOCKUP_PANIC is not set
+#   # CONFIG_KASAN is not set
+#   # CONFIG_KFENCE is not set
+#   # CONFIG_INIT_ON_ALLOC_DEFAULT_ON is not set
+#   # CONFIG_DEBUG_PAGEALLOC is not set
+#
+# Conservative next step after a real stack is captured, not before:
+# CONFIG_BOOTPARAM_HARDLOCKUP_PANIC=y
+# CONFIG_KFENCE=y
+# CONFIG_KFENCE_SAMPLE_INTERVAL=100
+# CONFIG_SLUB_DEBUG_ON=y
+# CONFIG_INIT_ON_ALLOC_DEFAULT_ON=y
+#
+# Avoid first: CONFIG_KASAN=y (very high overhead, will perturb the race).
+# Never: disabling IOMMU, hiding faults, or faking completions.

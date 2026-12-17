@@ -1,0 +1,160 @@
+tb371fc C-line offline verification
+host time : 2026-11-30T18:12:29+08:00
+vendor    : /var/tmp/tb371fc-los23-local-20261128/minigbm-transport/tree (read-only)
+
+### 1. regenerate inventory artifacts
+== 1. extract ==
+== 2. index + classify ==
+| tier | services |
+| --- | ---: |
+| T0 | 13 |
+| T1 | 19 |
+| T2 | 128 |
+| T3 | 30 |
+| T4 | 13 |
+== 3. assemble document ==
+== 4. refresh stats block ==
+stats block updated: 21 keys
+== 5. hashes ==
+HAL-INVENTORY.md: valid utf-8, 498 lines
+| tier | services |
+| --- | ---: |
+| T0 | 13 |
+| T1 | 19 |
+| T2 | 128 |
+| T3 | 30 |
+| T4 | 13 |
+
+### 2. rebuild the committed candidate
+edit  etc/init/vendor.display.color@1.0-service.rc               display-color-hal-1-0 (removed 4 line(s), kept services: -)
+edit  etc/init/qvrd_vndr.rc                                      qvrd_vndr (removed 8 line(s), kept services: -)
+edit  etc/init/sxrd.rc                                           sxrd (removed 4 line(s), kept services: -)
+edit  etc/init/com.qualcomm.qti.wifidisplayhal@1.0-service.rc    wifidisplayhalservice (removed 6 line(s), kept services: -)
+edit  etc/init/wfdvndservice.rc                                  wfdvndservice (removed 4 line(s), kept services: -)
+edit  etc/init/android.hardware.drm@1.1-service.wfdhdcp.rc       wfdhdcphalservice (removed 3 line(s), kept services: -)
+
+list entries      : 6
+isolated services : 6
+edited rc files   : 6
+candidate written to candidates/tb371fc-min-boot-min-a
+no device was touched.
+
+### 3. stats consistency
+== check-hal-stats ==
+
+-- tree vs document --
+  PASS: 21 keys identical
+
+-- derived table arithmetic --
+  PASS: service-index.tsv rows = 203 = service.unique
+  PASS: service-tiers.tsv rows = 203 = service.unique
+  PASS: service-table.md rows = 203 = service.unique
+  PASS: tier-sum rows = 203 = service.unique
+
+RESULT: PASS (authoritative service count: 203)
+
+### 4. candidate self-test
+
+[1m== 0. preflight ==[0m
+  PASS  tree readable: /var/tmp/tb371fc-los23-local-20261128/minigbm-transport/tree
+  PASS  list: configs/tb371fc-min-boot-min-a.list (6 entries, 6 rc files)
+
+[1m== 1. inventory statistics consistency ==[0m
+  PASS  RESULT: PASS (authoritative service count: 203)
+
+[1m== 2. generate overlay from the list ==[0m
+  PASS  isolated services : 6
+  PASS  edited rc files   : 6
+
+[1m== 3. structure: overlay <-> backup <-> manifest ==[0m
+  PASS  manifest rc count 6 == list rc count 6
+  PASS  overlay rc count 6 == 6
+  PASS  backup rc count 6 == 6
+  PASS  manifest paths == overlay paths
+  PASS  manifest paths == backup paths
+  PASS  backup/overlay/manifest agree for every rc file
+  PASS  services covered 6 == list entries 6
+  PASS  every listed service is declared in its rc file
+
+[1m== 4. semantics: only the listed services were removed ==[0m
+  PASS  etc/init/vendor.display.color@1.0-service.rc: 8 checks, all pass
+  PASS  etc/init/qvrd_vndr.rc: 10 checks, all pass
+  PASS  etc/init/sxrd.rc: 9 checks, all pass
+  PASS  etc/init/com.qualcomm.qti.wifidisplayhal@1.0-service.rc: 8 checks, all pass
+  PASS  etc/init/wfdvndservice.rc: 8 checks, all pass
+  PASS  etc/init/android.hardware.drm@1.1-service.wfdhdcp.rc: 8 checks, all pass
+  PASS  preserved in qvrd_vndr.rc: mkdir /data/vendor/qvr 0770 system system
+  PASS  preserved in qvrd_vndr.rc: chown system system /sys/module/drm/parameters/vblankoffdelay
+  PASS  preserved in sxrd.rc: mkdir /data/vendor/sxr 0770 system system
+
+[1m== 5. rc syntax (static) ==[0m
+  PASS  overlay files parse as rc
+  PASS  original rc files parse (structure only)
+
+[1m== 6. round-trip: stage -> apply -> revert -> compare ==[0m
+  PASS  staged 115 rc files from the tree
+  PASS  overlay applied to 6 file(s)
+  PASS  revert.sh reported success (6 files restored)
+  PASS  whole staged rc tree byte-identical to the pre-apply state
+  PASS  every restored file matches its original sha256
+
+[1m== verdict ==[0m
+  PASS  tree readable: /var/tmp/tb371fc-los23-local-20261128/minigbm-transport/tree
+  PASS  list: configs/tb371fc-min-boot-min-a.list (6 entries, 6 rc files)
+  PASS  RESULT: PASS (authoritative service count: 203)
+  PASS  isolated services : 6
+  PASS  edited rc files   : 6
+  PASS  manifest rc count 6 == list rc count 6
+  PASS  overlay rc count 6 == 6
+  PASS  backup rc count 6 == 6
+  PASS  manifest paths == overlay paths
+  PASS  manifest paths == backup paths
+  PASS  backup/overlay/manifest agree for every rc file
+  PASS  services covered 6 == list entries 6
+  PASS  every listed service is declared in its rc file
+  PASS  etc/init/vendor.display.color@1.0-service.rc: 8 checks, all pass
+  PASS  etc/init/qvrd_vndr.rc: 10 checks, all pass
+  PASS  etc/init/sxrd.rc: 9 checks, all pass
+  PASS  etc/init/com.qualcomm.qti.wifidisplayhal@1.0-service.rc: 8 checks, all pass
+  PASS  etc/init/wfdvndservice.rc: 8 checks, all pass
+  PASS  etc/init/android.hardware.drm@1.1-service.wfdhdcp.rc: 8 checks, all pass
+  PASS  preserved in qvrd_vndr.rc: mkdir /data/vendor/qvr 0770 system system
+  PASS  preserved in qvrd_vndr.rc: chown system system /sys/module/drm/parameters/vblankoffdelay
+  PASS  preserved in sxrd.rc: mkdir /data/vendor/sxr 0770 system system
+  PASS  overlay files parse as rc
+  PASS  original rc files parse (structure only)
+  PASS  staged 115 rc files from the tree
+  PASS  overlay applied to 6 file(s)
+  PASS  revert.sh reported success (6 files restored)
+  PASS  whole staged rc tree byte-identical to the pre-apply state
+  PASS  every restored file matches its original sha256
+
+RESULT: PASS  (29 checks, 0 failed)
+
+### 5. negative tests
+== A. bad list must be refused ==
+  PASS  generator refused (refuse: /var/tmp/tb371fc-los23-local-20261128/minigbm-transport/tree/etc/init/sxrd.rc does not declare ['this.service.does.not.exist'])
+
+== base candidate for B/C/D ==
+  ok    generated 6-file candidate
+
+== B. overlay that drops a non-target on-action must fail semantics ==
+  PASS  harness rejected it (FAIL  all 2 on-block(s) preserved byte-identically, same order)
+
+== C. overlay identical to the original must fail structure ==
+  PASS  harness rejected it (FAIL  overlay is identical to the original, nothing was isolated: etc/init/sxrd.rc)
+
+== D. missing backup must fail structure ==
+  PASS  harness rejected it (FAIL  backup rc count 5 != 6)
+
+== E. target service still present must fail semantics ==
+  PASS  harness rejected it (FAIL  service sxrd is no longer defined)
+
+RESULT: PASS (5 negative checks)
+
+### summary
+regen inventory    PASS
+rebuild candidate  PASS
+check-hal-stats    PASS
+candidate harness  PASS
+negative tests     PASS

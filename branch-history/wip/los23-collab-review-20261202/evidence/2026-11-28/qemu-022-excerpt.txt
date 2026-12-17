@@ -1,0 +1,35 @@
+[  154.795018] init: ... started service 'netd' has pid 517
+[  155.567367] init: ... started service 'zygote' has pid 520
+[  155.754169] init: ... started service 'zygote_secondary' has pid 521
+[  349.631381] init: Service 'zygote' (pid 520) received signal 9
+[  351.193473] init: Command 'restart netd' action=onrestart (<Service 'zygote' onrestart>:8) took 156ms and succeeded
+[  351.657477] init: Service 'zygote_secondary' (pid 521) received signal 9
+[  352.412425] init: ... started service 'zygote_secondary' has pid 2141
+[  352.626069] init: ... started service 'zygote' has pid 2143
+[  353.598131] init: ... started service 'netd' has pid 2148
+[  506.753518] init: Service 'zygote' (pid 2143) received signal 9
+[  507.720065] init: Command 'restart netd' action=onrestart (<Service 'zygote' onrestart>:8) took 161ms and succeeded
+[  508.269446] init: Service 'zygote_secondary' (pid 2141) received signal 9
+[  509.511904] init: ... started service 'zygote_secondary' has pid 3286
+[  509.756779] init: ... started service 'zygote' has pid 3288
+[  510.485994] init: ... started service 'netd' has pid 3295
+[  621.389915] init: Service 'zygote' (pid 3288) received signal 9
+[  622.193605] init: Command 'restart netd' action=onrestart (<Service 'zygote' onrestart>:8) took 81ms and succeeded
+[  622.537571] init: Service 'zygote_secondary' (pid 3286) received signal 9
+[  623.349765] init: ... started service 'zygote_secondary' has pid 4254
+[  623.512831] init: ... started service 'zygote' has pid 4255
+[  624.095117] init: ... started service 'netd' has pid 4261
+[  703.974998] init: Service 'zygote' (pid 4255) received signal 9
+[  705.070095] init: Service 'zygote_secondary' (pid 4254) received signal 9
+[  705.631007] init: ... started service 'zygote_secondary' has pid 5131
+[  705.786367] init: ... started service 'zygote' has pid 5132
+[  706.424588] init: ... started service 'netd' has pid 5138
+[  788.364050] init: Service 'zygote' (pid 5132) received signal 9
+[  789.401462] init: Command 'restart netd' action=onrestart (<Service 'zygote' onrestart>:8) took 87ms and succeeded
+[  789.747901] init: Service 'zygote_secondary' (pid 5131) received signal 9
+[  790.217193] init: ... started service 'zygote_secondary' has pid 6020
+[  790.394618] init: ... started service 'zygote' has pid 6021
+[  790.960388] init: ... started service 'netd' has pid 6026
+[  868.185804] init: Service 'zygote' (pid 6021) received signal 9
+[  868.885667] init: Command 'restart netd' action=onrestart (<Service 'zygote' onrestart>:8) took 97ms and succeeded
+[  869.177100] init: Service 'zygote_secondary' (pid 6020) received signal 9

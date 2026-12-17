@@ -1,0 +1,8 @@
+[    2.656285] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+[  155.211477] TB371FC_ANDROID_IMAGE_OK system
+[  187.167805] TB371FC_ANDROID_IMAGE_OK vendor
+[  243.366457] TB371FC_ANDROID_IMAGE_OK data
+[  245.757503] init: init second stage started!
+[  245.972507] apexd-bootstrap: Scanning /vendor/apex for pre-installed ApexFiles
+[  245.972596] apexd-bootstrap: Failed to collect APEX keys : Can't open /vendor/apex for reading : Permission denied
+[  246.086985] reboot: Restarting system with command 'bootloader,bootstrap-apexd-failed'

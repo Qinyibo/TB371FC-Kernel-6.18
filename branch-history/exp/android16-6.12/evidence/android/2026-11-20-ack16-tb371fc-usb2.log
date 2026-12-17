@@ -1,0 +1,42 @@
+Android 16 ACK commit 14d40582269013a9bc6df12b2479da18f27e3d33
+6.12.96-4k-tb371fc-usb2-g14d405822690-dirty
+Ubuntu clang version 21.1.8 (++20251221032922+2078da43e25a-1~exp1~20251221153059.70)
+Ubuntu LLD 21.1.8 (compatible with GNU linkers)
+
+Final Image.gz build targets
+  LD      .tmp_vmlinux1
+  NM      .tmp_vmlinux1.syms
+  KSYMS   .tmp_vmlinux1.kallsyms.S
+  AS      .tmp_vmlinux1.kallsyms.o
+  LD      .tmp_vmlinux2
+  NM      .tmp_vmlinux2.syms
+  KSYMS   .tmp_vmlinux2.kallsyms.S
+  AS      .tmp_vmlinux2.kallsyms.o
+  LD      vmlinux
+  NM      System.map
+  SORTTAB vmlinux
+  OBJCOPY arch/arm64/boot/Image
+  GZIP    arch/arm64/boot/Image.gz
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Machine:                           AArch64
+
+Built-in platform and gadget functions
+ffffffc0808bd0c4 t qcom_snps_hsphy_probe
+ffffffc0808cb408 t sm8250_pinctrl_probe
+ffffffc080977e28 t rpmhpd_probe
+ffffffc0809e5460 t arm_smmu_device_probe
+ffffffc080b97f58 T dwc3_gadget_init
+ffffffc080ba5520 t dwc3_qcom_probe
+ffffffc080bf64d0 t ffs_alloc_inst
+ffffffc082077908 d ffs_fs_type
+CONFIG_MODVERSIONS=y
+CONFIG_GENDWARFKSYMS=y
+CONFIG_MODULE_SIG=y
+CONFIG_USB_DWC3=y
+CONFIG_USB_F_FS=y
+CONFIG_USB_CONFIGFS_F_FS=y
+
+Board DTB checks
+PASS: base USB disabled, USB2 peripheral DTB has one PHY and no role switch; UFS and USB3 stay disabled
+PASS: L5/L12/L2 PM8150 rail identities and voltages match both R5 DTBO variants

@@ -1,0 +1,17 @@
+image        : /var/tmp/tb371fc-los23-local-20261128/local-test-082-diag/tb371fc-android16-firststage.img
+image sha256 : a5aa93c16b47f75aca4ce1bdeb276744ad58621af1e2d94bffaa9f322a77ef0c
+image size   : 80605184
+
+stage-1 entries matching sd-samples:
+
+embedded sd-samples:
+  system 2685145088 0 8c94f45d0dff02e247fa50977cb8756e731d1453d4da63734ed13fd8559b8532
+  system 2685145088 1280 cef65e2087fdebfa3d19a20543da400570fb1793d6c4526b329d7201c768ce07
+  system 2685145088 2559 9898cbd41260be41cb16eae6ba4f59a5f59ac9f8f34797968812b9e03994d551
+  vendor 537067520 0 2110dde3ba783e1ddaf3bc1dc44240264fcc64cc99e292030133b21cc34961a6
+  vendor 537067520 256 6331f390ca0e4b33d1ea0df866093fd6ecfcb33484b9cbbc3076205300a03160
+  vendor 537067520 511 30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58
+PASS vendor block 0 2110dde3ba783e1ddaf3bc1dc44240264fcc64cc99e292030133b21cc34961a6
+PASS vendor block 256 6331f390ca0e4b33d1ea0df866093fd6ecfcb33484b9cbbc3076205300a03160
+PASS vendor block 511 30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58
+RESULT: PASS (three vendor rows match the new image, system rows untouched)

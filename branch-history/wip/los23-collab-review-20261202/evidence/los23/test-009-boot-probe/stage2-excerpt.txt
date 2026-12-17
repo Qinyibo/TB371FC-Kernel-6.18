@@ -1,0 +1,24 @@
+[    2.606122] TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97
+[  156.089473] TB371FC_ANDROID_IMAGE_OK system
+[  188.343082] TB371FC_ANDROID_IMAGE_OK vendor
+[  249.496187] TB371FC_ANDROID_IMAGE_OK data
+[  251.987236] init: init second stage started!
+[  263.165136] EXT4-fs (loop2): mounted filesystem [uuid] r/w with ordered data mode. Quota mode: none.
+[  264.222460] ServiceManagerCppClient: Waited one second for android.security.maintenance (is service started? Number of threads started in the threadpool: 17. Are binder threads started and available?)
+TB371FC_BOOT_PROBE_BEGIN
+6.18.64-tb371fc-android16-firststage+
+Enforcing
+ro.build.version.sdk=36
+[  277.175477] type=1400 audit(277.167:155): avc:  denied  { read } for  comm="getprop" name="u:object_r:apexd_prop:s0" dev="tmpfs" ino=31 scontext=u:r:shell:s0 tcontext=u:object_r:apexd_prop:s0 tclass=file permissive=0
+init.svc.apexd=
+init.svc.adbd=
+[  277.284647] type=1400 audit(277.275:156): avc:  denied  { read } for  comm="getprop" name="u:object_r:ffs_control_prop:s0" dev="tmpfs" ino=166 scontext=u:r:shell:s0 tcontext=u:object_r:ffs_control_prop:s0 tclass=file permissive=0
+init.svc.vold=running
+init.svc.keystore2=running
+init.svc.zygote=
+sys.boot_completed=
+ls: /dev/usb-ffs/adb: No such file or directory
+ls: /apex/com.android.adbd: No such file or directory
+Service android.security.maintenance: not found
+01-01 00:04:23.166   364   377 I keystore2: system/security/keystore2/src/maintenance.rs:299 - property 'apexd.status' is now 'Err(SystemPropertyAbsent)'
+TB371FC_BOOT_PROBE_END

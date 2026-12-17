@@ -1,0 +1,204 @@
+service	rc	binary	class	user	oneshot	disabled	interfaces
+vendor.graphics.allocator	etc/init/allocator.minigbm.rc	/vendor/bin/hw/android.hardware.graphics.allocator-service.minigbm	hal animation	system	oneshot	disabled	interface aidl android.hardware.graphics.allocator.IAllocator/default
+vendor.atrace-hal-1-0	etc/init/android.hardware.atrace@1.0-service.rc	/vendor/bin/hw/android.hardware.atrace@1.0-service	early_hal	system			interface android.hardware.atrace@1.0::IAtraceDevice default
+vendor.audio-hal	etc/init/android.hardware.audio.service.rc,etc/init/hw/init.qcom.rc	/vendor/bin/hw/android.hardware.audio.service	hal	audioserver			
+vendor.fps_hal	etc/init/android.hardware.biometrics.fingerprint@2.1-service.rc	/vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-service	late_start	system			
+vendor.bluetooth-1-0-qti	etc/init/android.hardware.bluetooth@1.0-service-qti.rc	/vendor/bin/hw/android.hardware.bluetooth@1.0-service-qti	hal	bluetooth			
+vendor.boot-hal-1-1	etc/init/android.hardware.boot@1.1-service.rc	/vendor/bin/hw/android.hardware.boot@1.1-service	early_hal	root			interface android.hardware.boot@1.0::IBootControl default; interface android.hardware.boot@1.1::IBootControl default
+vendor.camera-provider-2-4	etc/init/android.hardware.camera.provider@2.4-service_64.rc	/vendor/bin/hw/android.hardware.camera.provider@2.4-service_64	hal	cameraserver			interface android.hardware.camera.provider@2.4::ICameraProvider legacy/0; interface vendor.qti.hardware.camera.postproc@1.0::IPostProcService camerapostprocservice
+vendor.cas-hal-1-2	etc/init/android.hardware.cas@1.2-service.rc	/vendor/bin/hw/android.hardware.cas@1.2-service	hal	media			
+wfdhdcphalservice	etc/init/android.hardware.drm@1.1-service.wfdhdcp.rc	/vendor/bin/wfdhdcphalservice	main	system			
+vendor.drm-clearkey-hal-1-3	etc/init/android.hardware.drm@1.3-service.clearkey.rc	/vendor/bin/hw/android.hardware.drm@1.3-service.clearkey	hal	media			interface android.hardware.drm@1.0::ICryptoFactory clearkey; interface android.hardware.drm@1.0::IDrmFactory clearkey; interface android.hardware.drm@1.1::ICryptoFactory clearkey; interface android.hardware.drm@1.1::IDrmFactory clearkey; interface android.hardware.drm@1.2::ICryptoFactory clearkey; interface android.hardware.drm@1.2::IDrmFactory clearkey; interface android.hardware.drm@1.3::ICryptoFactory clearkey; interface android.hardware.drm@1.3::IDrmFactory clearkey
+vendor.move_data_sh	etc/init/android.hardware.drm@1.3-service.widevine.rc	/system/bin/move_widevine_data.sh	late_start	media	oneshot	disabled	
+vendor.drm-widevine-hal-1-3	etc/init/android.hardware.drm@1.3-service.widevine.rc	/vendor/bin/hw/android.hardware.drm@1.3-service.widevine	hal	media			interface android.hardware.drm@1.0::ICryptoFactory widevine; interface android.hardware.drm@1.0::IDrmFactory widevine; interface android.hardware.drm@1.1::ICryptoFactory widevine; interface android.hardware.drm@1.1::IDrmFactory widevine; interface android.hardware.drm@1.2::ICryptoFactory widevine; interface android.hardware.drm@1.2::IDrmFactory widevine; interface android.hardware.drm@1.3::ICryptoFactory widevine; interface android.hardware.drm@1.3::IDrmFactory widevine; interface android.hidl.base@1.0::IBase widevine
+health-hal-2-1	etc/init/android.hardware.health@2.1-service.rc	/vendor/bin/hw/android.hardware.health@2.1-service	hal charger	system			
+vendor.light-qti	etc/init/android.hardware.lights-qti.rc	/vendor/bin/hw/android.hardware.lights-service.qti	hal	system			
+vendor.media.omx	etc/init/android.hardware.media.omx@1.0-service.rc	/vendor/bin/hw/android.hardware.media.omx@1.0-service	main	mediacodec			
+vendor.memtrack-hal-1-0	etc/init/android.hardware.memtrack@1.0-service.rc	/vendor/bin/hw/android.hardware.memtrack@1.0-service	hal	system			interface android.hardware.memtrack@1.0::IMemtrack default
+neuralnetworks_hal_service	etc/init/android.hardware.neuralnetworks@1.3-service-qti.rc	/vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-qti	hal	system			
+vendor.power	etc/init/android.hardware.power-service.rc	/vendor/bin/hw/android.hardware.power-service	hal	system			
+vendor.keymint-default	etc/init/android.hardware.security.keymint-service.rc	/vendor/bin/hw/android.hardware.security.keymint-service	early_hal	nobody			
+vendor.sensors-hal-2-0-multihal	etc/init/android.hardware.sensors@2.0-service-multihal.rc	/vendor/bin/hw/android.hardware.sensors@2.0-service.multihal	hal	system			
+android.thermal-hal	etc/init/android.hardware.thermal@2.0-service.qti.rc	/vendor/bin/hw/android.hardware.thermal@2.0-service.qti	hal	root			interface android.hardware.thermal@1.0::IThermal default; interface android.hardware.thermal@2.0::IThermal default
+vendor.usb-hal-1-2	etc/init/android.hardware.usb@1.2-service-qti.rc	/vendor/bin/hw/android.hardware.usb@1.2-service-qti	hal	root			
+wpa_supplicant	etc/init/android.hardware.wifi.supplicant-service.rc,etc/init/hw/init.qcom.rc	/vendor/bin/hw/wpa_supplicant	main		oneshot	disabled	interface android.hardware.wifi.supplicant@1.0::ISupplicant default; interface android.hardware.wifi.supplicant@1.1::ISupplicant default; interface android.hardware.wifi.supplicant@1.2::ISupplicant default; interface android.hardware.wifi.supplicant@1.3::ISupplicant default; interface vendor.qti.hardware.wifi.supplicant@2.0::ISupplicantVendor default; interface vendor.qti.hardware.wifi.supplicant@2.1::ISupplicantVendor default; interface vendor.qti.hardware.wifi.supplicant@2.2::ISupplicantVendor default; interface android.hardware.wifi.supplicant@1.0::ISupplicant default; interface android.hardware.wifi.supplicant@1.1::ISupplicant default; interface android.hardware.wifi.supplicant@1.2::ISupplicant default; interface android.hardware.wifi.supplicant@1.3::ISupplicant default; interface vendor.qti.hardware.wifi.supplicant@2.0::ISupplicantVendor default; interface vendor.qti.hardware.wifi.supplicant@2.1::ISupplicantVendor default; interface vendor.qti.hardware.wifi.supplicant@2.2::ISupplicantVendor default
+vendor.wifi_hal_legacy	etc/init/android.hardware.wifi@1.0-service.rc	/vendor/bin/hw/android.hardware.wifi@1.0-service	hal	wifi			interface android.hardware.wifi@1.0::IWifi default; interface android.hardware.wifi@1.1::IWifi default; interface android.hardware.wifi@1.2::IWifi default; interface android.hardware.wifi@1.3::IWifi default; interface android.hardware.wifi@1.4::IWifi default
+boringssl_self_test32_vendor	etc/init/boringssl_self_test.rc	/vendor/bin/boringssl_self_test32					reboot_on_failure reboot,boringssl-self-check-failed
+boringssl_self_test64_vendor	etc/init/boringssl_self_test.rc	/vendor/bin/boringssl_self_test64					reboot_on_failure reboot,boringssl-self-check-failed
+vendor.cnd	etc/init/cnd.rc	/system/vendor/bin/cnd	main	system			
+wifidisplayhalservice	etc/init/com.qualcomm.qti.wifidisplayhal@1.0-service.rc	/vendor/bin/wifidisplayhalservice	main	system			
+vendor.dataadpl	etc/init/dataadpl.rc	/system/vendor/bin/adpl	main	radio		disabled	
+vendor.dataqti	etc/init/dataqti.rc	/system/vendor/bin/qti	main	radio		disabled	
+dpmQmiMgr	etc/init/dpmQmiMgr.rc	/system/vendor/bin/dpmQmiMgr	main	system		disabled	interface com.qualcomm.qti.dpm.api@1.0::IdpmQmi dpmQmiService
+feature_enabler_client	etc/init/feature_enabler_client.rc	/vendor/bin/feature_enabler_client	late_start	system			
+hostapd	etc/init/hostapd.android.rc	/vendor/bin/hw/hostapd	main	wifi	oneshot	disabled	interface android.hardware.wifi.hostapd@1.0::IHostapd default; interface android.hardware.wifi.hostapd@1.1::IHostapd default; interface android.hardware.wifi.hostapd@1.2::IHostapd default; interface vendor.qti.hardware.wifi.hostapd@1.0::IHostapdVendor default; interface vendor.qti.hardware.wifi.hostapd@1.1::IHostapdVendor default; interface vendor.qti.hardware.wifi.hostapd@1.2::IHostapdVendor default
+vendor.hwcomposer-3	etc/init/hwc3-drm.rc	/vendor/bin/hw/android.hardware.composer.hwc3-service.drm	hal animation	system	oneshot	disabled	interface aidl android.hardware.graphics.composer3.IComposer/default
+vendor.ims_rtp_daemon	etc/init/ims_rtp_daemon.rc	/vendor/bin/ims_rtp_daemon	main	radio			
+vendor.imsdatadaemon	etc/init/imsdatadaemon.rc	/vendor/bin/imsdatadaemon	main	radio		disabled	
+vendor.imsqmidaemon	etc/init/imsqmidaemon.rc	/vendor/bin/imsqmidaemon	main	radio			
+vendor.imsrcsservice	etc/init/imsrcsd.rc	/vendor/bin/imsrcsd	main	radio			
+vendor.qcc-trd	etc/init/init.qdmastats.rc	/system/vendor/bin/qcc-trd	late_start	system			
+qti_display_boot	etc/init/init.qti.display_boot.rc	/vendor/bin/init.qti.display_boot.sh	main	system	oneshot	disabled	
+fm_dl	etc/init/init.qti.fm.rc	/vendor/bin/init.qti.fm.sh	late_start	system	oneshot	disabled	
+qti-media	etc/init/init.qti.media.rc	/vendor/bin/init.qti.media.sh	main	media	oneshot	disabled	seclabel u:r:vendor_qti_media:s0
+vendor.spdaemon	etc/init/init.spdaemon_wait_spunvm.rc	/vendor/bin/spdaemon	core	system			
+vendor.sec_nvm	etc/init/init.spdaemon_wait_spunvm.rc	/vendor/bin/sec_nvm	core	system			
+time_daemon	etc/init/init.time_daemon.rc,etc/init/hw/init.qcom.rc	/vendor/bin/time_daemon	main	system			
+qfp-daemon	etc/init/init_qfp_daemon.rc	/vendor/bin/qfp-daemon	late_start	system			
+thermal-engine	etc/init/init_thermal-engine.rc	/vendor/bin/thermal-engine	main	root			
+vendor.ipacm-diag	etc/init/ipacm-diag.rc	/system/vendor/bin/ipacm-diag	main	radio			
+vendor.mot.input-hal-1-1	etc/init/motorola.hardware.input@1.1-service.rc	/vendor/bin/hw/motorola.hardware.input@1.1-service	hal	system	oneshot		
+vendor.mutualex	etc/init/mutualex.rc	/vendor/bin/mutualex	main	radio	oneshot		
+vendor.netmgrd	etc/init/netmgrd.rc	/system/vendor/bin/netmgrd	main				
+nvram_cc	etc/init/nvram.rc	/system/vendor/bin/nvram_cc	main	root	oneshot		
+ifaa_check	etc/init/nvram.rc	vendor/bin/ifaa_product	main	system	oneshot	disabled	
+vendor.port-bridge	etc/init/port-bridge.rc	/system/vendor/bin/port-bridge	main	radio	oneshot		
+poweropt-service	etc/init/poweropt-service.rc	/vendor/bin/poweropt-service	main	root			
+qdcmss	etc/init/qdcmss.rc	/vendor/bin/qdcmss	late_start	system		disabled	
+vendor.qmipriod	etc/init/qmipriod.rc	/system/vendor/bin/qmipriod	main	radio		disabled	
+qvrd_vndr	etc/init/qvrd_vndr.rc	/vendor/bin/hw/qvrservice	late_start	system			
+vendor.shsusrd	etc/init/shsusrd.rc	/system/vendor/bin/shsusrd	main	radio		disabled	
+vendor.ssgtzd	etc/init/ssgtzd.rc	/vendor/bin/ssgtzd	late_start	system		disabled	
+sxrd	etc/init/sxrd.rc	/vendor/bin/hw/sxrservice	late_start	system			
+vendor.tlocd	etc/init/tloc_daemon.rc	/vendor/bin/tloc_daemon	late_start	system			
+display-color-hal-1-0	etc/init/vendor.display.color@1.0-service.rc	/vendor/bin/hw/vendor.display.color@1.0-service	hal	system			
+dms-hal-2-0	etc/init/vendor.dolby.hardware.dms@2.0-service.rc	/vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service	hal	media			
+vendor.lenovo.battery-hal-2-0	etc/init/vendor.lenovo.hardware.battery@2.0-service.rc	/vendor/bin/hw/vendor.lenovo.hardware.battery@2.0-service	hal	system			
+display_hal_service	etc/init/vendor.lenovo.hardware.display@1.0-service.rc	/vendor/bin/hw/vendor.lenovo.hardware.display@1.0-service	hal	system	oneshot		interface vendor.lenovo.hardware.display@1.0::IDisplay default
+factory_hal_service	etc/init/vendor.lenovo.hardware.factory@1.0-service.rc	/vendor/bin/hw/vendor.lenovo.hardware.factory@1.0-service	hal	system			
+vendor.lenovo.misc-hal-1-0	etc/init/vendor.lenovo.hardware.misc@1.0-service.rc	/vendor/bin/hw/vendor.lenovo.hardware.misc@1.0-service	hal	system			
+vendor.lenovo.performance-hal-1-0	etc/init/vendor.lenovo.hardware.performance@1.0-service.rc	/vendor/bin/hw/vendor.lenovo.hardware.performance@1.0-service	hal	system			interface vendor.lenovo.hardware.performance@1.0::IPerformance default
+touchscreen_hal_service	etc/init/vendor.lenovo.hardware.touchscreen@1.0-service.rc	/vendor/bin/hw/vendor.lenovo.hardware.touchscreen@1.0-service	hal	system	oneshot		interface vendor.lenovo.hardware.touchscreen@1.0::ITouchscreen default
+vendor.adsprpcd	etc/init/vendor.qti.adsprpc-service.rc	/vendor/bin/adsprpcd	main	system			
+vendor.adsprpcd_audiopd	etc/init/vendor.qti.adsprpc-service.rc	/vendor/bin/adsprpcd	main	media			
+vendor.cdsprpcd	etc/init/vendor.qti.cdsprpc-service.rc	/vendor/bin/cdsprpcd	main	system			
+qti_esepowermanager_service_1_1	etc/init/vendor.qti.esepowermanager@1.1-service.rc	/vendor/bin/hw/vendor.qti.esepowermanager@1.1-service	hal	system			
+alarm-hal-1-0	etc/init/vendor.qti.hardware.alarm@1.0-service.rc	/vendor/bin/hw/vendor.qti.hardware.alarm@1.0-service	hal	system	oneshot	disabled	interface vendor.qti.hardware.alarm@1.0::IAlarm default
+vendor.capabilityconfigstore	etc/init/vendor.qti.hardware.capabilityconfigstore@1.0-service.rc	/vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore@1.0-service	hal	system			
+vendor.hvdcp_opti	etc/init/vendor.qti.hardware.charger_monitor@1.0-service.rc	/vendor/bin/hvdcp_opti	main	system		disabled	
+vendor.qti-chg-policy-sh	etc/init/vendor.qti.hardware.charger_monitor@1.0-service.rc	/vendor/bin/init.qti.chg_policy.sh	core	root	oneshot	disabled	
+vendor.qti.hardware.display.allocator	etc/init/vendor.qti.hardware.display.allocator-service.rc	/vendor/bin/hw/vendor.qti.hardware.display.allocator-service	hal animation	system			
+vendor.dspservice	etc/init/vendor.qti.hardware.dsp@1.0-service.rc	/vendor/bin/dspservice	hal	system			interface vendor.qti.hardware.dsp@1.0::IDspService dspservice
+vendor-factory-hal-1-0	etc/init/vendor.qti.hardware.factory@1.0-service.rc	/vendor/bin/hw/vendor.qti.hardware.factory@1.0-service	hal	system	oneshot	disabled	interface vendor.qti.hardware.factory@1.0::IFactory default; interface vendor.qti.hardware.factory@1.1::IFactory default
+fstman	etc/init/vendor.qti.hardware.fstman@1.0-service.rc	/vendor/bin/fstman	main	wifi	oneshot	disabled	
+fstman_wlan0	etc/init/vendor.qti.hardware.fstman@1.0-service.rc	/vendor/bin/fstman	main	wifi	oneshot	disabled	interface vendor.qti.hardware.fstman@1.0::IFstManager default
+ifaa-2-0	etc/init/vendor.qti.hardware.ifaa@2.0-service.rc	/vendor/bin/hw/vendor.qti.hardware.ifaa@2.0-service	hal	system			
+iop-hal-2-0	etc/init/vendor.qti.hardware.iop@2.0-service.rc	/vendor/bin/hw/vendor.qti.hardware.iop@2.0-service	hal	root			
+vendor.limits-hal	etc/init/vendor.qti.hardware.limits@1.0-service.rc	/vendor/bin/hw/vendor.qti.hardware.limits@1.0-service	hal	root			interface vendor.qti.hardware.limits@1.0::ILimits default
+perf-hal-2-2	etc/init/vendor.qti.hardware.perf@2.2-service.rc	/vendor/bin/hw/vendor.qti.hardware.perf@2.2-service	hal	root			
+qccvndhalservice	etc/init/vendor.qti.hardware.qccvndhal@1.0-service.rc	/vendor/bin/hw/vendor.qti.hardware.qccvndhal@1.0-service	hal	system			
+qteeconnector-hal-1-0	etc/init/vendor.qti.hardware.qteeconnector@1.0-service.rc	/vendor/bin/hw/vendor.qti.hardware.qteeconnector@1.0-service	hal	system			
+sensorscal-hal-1-0	etc/init/vendor.qti.hardware.sensorscalibrate@1.0-service.rc	/vendor/bin/hw/vendor.qti.hardware.sensorscalibrate@1.0-service	hal	system			
+vendor.servicetracker-1-2	etc/init/vendor.qti.hardware.servicetracker@1.2-service.rc	/vendor/bin/hw/vendor.qti.hardware.servicetracker@1.2-service	hal	system			
+soter-1-0	etc/init/vendor.qti.hardware.soter@1.0-service.rc	/vendor/bin/hw/vendor.qti.hardware.soter@1.0-service	hal	system			
+tinnokeyboard	etc/init/vendor.qti.hardware.tinno_keyboard@1.0-service.rc	/vendor/bin/hw/vendor.qti.hardware.tinno_keyboard@1.0-service	hal	system	oneshot		interface vendor.qti.hardware.tinno_keyboard@1.0::ITinnoKeyBoard default; interface vendor.qti.hardware.tinno_keyboard@1.0::ITinnoKeyBoard default
+tui_comm-1-0	etc/init/vendor.qti.hardware.tui_comm@1.0-service-qti.rc	/vendor/bin/hw/vendor.qti.hardware.tui_comm@1.0-service-qti	hal	system			
+vendor.qti.vibrator	etc/init/vendor.qti.hardware.vibrator.service.rc	/vendor/bin/hw/vendor.qti.hardware.vibrator.service	hal	system			
+vendor.wifilearner	etc/init/vendor.qti.hardware.wifi.wifilearner@1.0-service.rc	/system/vendor/bin/wifilearner	main	wifi	oneshot	disabled	interface vendor.qti.hardware.wifi.wifilearner@1.0::IWifiStats wifiStats
+wigighalsvc	etc/init/vendor.qti.hardware.wigig.supptunnel@1.0-service.rc	/vendor/bin/wigighalsvc	hal	wifi		disabled	interface vendor.qti.hardware.wigig.supptunnel@1.0::ISuppTunnelProvider default
+vendor.wigig_hostapd	etc/init/vendor.qti.hardware.wigig.supptunnel@1.0-service.rc	/vendor/bin/hw/hostapd	late_start	wifi	oneshot	disabled	interface android.hardware.wifi.hostapd@1.0::IHostapd wigighostapd; interface android.hardware.wifi.hostapd@1.1::IHostapd wigighostapd; interface android.hardware.wifi.hostapd@1.2::IHostapd wigighostapd; interface vendor.qti.hardware.wifi.hostapd@1.0::IHostapdVendor wigighostapd; interface vendor.qti.hardware.wifi.hostapd@1.1::IHostapdVendor wigighostapd; interface vendor.qti.hardware.wifi.hostapd@1.2::IHostapdVendor wigighostapd
+vendor-qti-media-c2-hal-1-0	etc/init/vendor.qti.media.c2@1.0-service.rc	/vendor/bin/hw/vendor.qti.media.c2@1.0-service	hal	mediacodec			
+pasr-hal-1-0	etc/init/vendor.qti.power.pasrmanager@1.0-service.rc	/vendor/bin/hw/vendor.qti.power.pasrmanager@1.0-service	hal	system			
+qspmhal	etc/init/vendor.qti.qspmhal@1.0-service.rc	/vendor/bin/vendor.qti.qspmhal@1.0-service	hal	system			
+vendor.rmt_storage	etc/init/vendor.qti.rmt_storage.rc	/vendor/bin/rmt_storage	core	root			
+vendor.tftp_server	etc/init/vendor.qti.tftp.rc	/vendor/bin/tftp_server	core	root			
+vendor.sensors.qti	etc/init/vendor.sensors.qti.rc	/vendor/bin/sensors.qti	core	system			
+vendor-sensor-sh	etc/init/vendor.sensors.qti.rc	/vendor/bin/init.qcom.sensors.sh	late_start	root	oneshot		
+vendor.sensors	etc/init/vendor.sensors.sscrpcd.rc	/vendor/bin/sscrpcd	early_hal	system			
+hqkitservice	etc/init/vendor.stc.hardware.hqkitservice@1.0-service.rc	/vendor/bin/hw/vendor.stc.hardware.hqkitservice@1.0-service	hal	system			
+vendor_flash_recovery	etc/init/vendor_flash_recovery.rc	/vendor/bin/install-recovery.sh	main		oneshot		
+vndservicemanager	etc/init/vndservicemanager.rc	/vendor/bin/vndservicemanager	core	system			
+vendor.vppservice	etc/init/vppservice.rc	/vendor/bin/vppservice	hal	media	oneshot		interface vendor.qti.hardware.vpp@1.1::IHidlVppService vppService; interface vendor.qti.hardware.vpp@1.2::IHidlVppService vppService; interface vendor.qti.hardware.vpp@1.3::IHidlVppService vppService
+wfdvndservice	etc/init/wfdvndservice.rc	/vendor/bin/wfdvndservice	main	system			
+hwdiag	etc/init/yepdiag.rc	/vendor/bin/hwdiag	core	root			seclabel u:r:hwdiag:s0
+fastmmi	etc/init/hw/init.qcom.factory.rc	/system_ext/bin/mmi		root		disabled	
+vendor.mmid	etc/init/hw/init.qcom.factory.rc	/vendor/bin/mmid		root		disabled	
+mmi_diag	etc/init/hw/init.qcom.factory.rc	/system_ext/bin/mmi_diag	main	root		disabled	
+vendor.audio_tc53	etc/init/hw/init.qcom.factory.rc	/vendor/bin/mm-audio-ftm		audio	oneshot	disabled	
+vendor.audio_tc51	etc/init/hw/init.qcom.factory.rc	/vendor/bin/mm-audio-ftm		audio	oneshot	disabled	
+vendor.audio_tc56	etc/init/hw/init.qcom.factory.rc	/vendor/bin/mm-audio-ftm		audio	oneshot	disabled	
+vendor.audio_tc222	etc/init/hw/init.qcom.factory.rc	/vendor/bin/mm-audio-ftm		audio	oneshot	disabled	
+vendor.audio_tc228	etc/init/hw/init.qcom.factory.rc	/vendor/bin/mm-audio-ftm		audio	oneshot	disabled	
+vendor.audio_tc229	etc/init/hw/init.qcom.factory.rc	/vendor/bin/mm-audio-ftm		audio	oneshot	disabled	
+vendor.audio_tc230	etc/init/hw/init.qcom.factory.rc	/vendor/bin/mm-audio-ftm		audio	oneshot	disabled	
+vendor.audio_tc225	etc/init/hw/init.qcom.factory.rc	/vendor/bin/mm-audio-ftm		audio	oneshot	disabled	
+vendor.audio_tc246	etc/init/hw/init.qcom.factory.rc	/vendor/bin/mm-audio-ftm		audio	oneshot	disabled	
+vendor.audio_tc247	etc/init/hw/init.qcom.factory.rc	/vendor/bin/mm-audio-ftm		audio	oneshot	disabled	
+vendor.audio_tc250	etc/init/hw/init.qcom.factory.rc	/vendor/bin/mm-audio-ftm		audio	oneshot	disabled	
+vendor.audio_tc251	etc/init/hw/init.qcom.factory.rc	/vendor/bin/mm-audio-ftm		audio	oneshot	disabled	
+vendor.audio_tc252	etc/init/hw/init.qcom.factory.rc	/vendor/bin/mm-audio-ftm		audio	oneshot	disabled	
+vendor.audio_tc253	etc/init/hw/init.qcom.factory.rc	/vendor/bin/mm-audio-ftm		audio	oneshot	disabled	
+vendor.audio_tc11	etc/init/hw/init.qcom.factory.rc	/vendor/bin/mm-audio-ftm		audio	oneshot	disabled	
+vendor.audio_tc101	etc/init/hw/init.qcom.factory.rc	/vendor/bin/mm-audio-ftm		audio	oneshot	disabled	
+vendor.audio_tc102	etc/init/hw/init.qcom.factory.rc	/vendor/bin/mm-audio-ftm		audio	oneshot	disabled	
+vendor.audio_tc103	etc/init/hw/init.qcom.factory.rc	/vendor/bin/mm-audio-ftm		audio	oneshot	disabled	
+vendor.audio_tc104	etc/init/hw/init.qcom.factory.rc	/vendor/bin/mm-audio-ftm		audio	oneshot	disabled	
+nqnfcinfo	etc/init/hw/init.qcom.rc	/system/vendor/bin/nqnfcinfo	late_start	system	oneshot		
+iop	etc/init/hw/init.qcom.rc	/system/vendor/bin/iop	main	root		disabled	
+qcomsysd	etc/init/hw/init.qcom.rc	/system/vendor/bin/qcom-system-daemon	main	root		disabled	
+vendor.ssr_setup	etc/init/hw/init.qcom.rc	/system/vendor/bin/ssr_setup			oneshot	disabled	
+vendor.ss_ramdump	etc/init/hw/init.qcom.rc	/system/vendor/bin/subsystem_ramdump	main	system		disabled	
+qcom-c_core-sh	etc/init/hw/init.qcom.rc	/vendor/bin/init.qcom.class_core.sh	core	root	oneshot		
+qcom-c_main-sh	etc/init/hw/init.qcom.rc	/vendor/bin/init.class_main.sh	main	root	oneshot		
+vendor.qrtr-ns	etc/init/hw/init.qcom.rc	/vendor/bin/qrtr-ns	core	vendor_qrtr			
+irsc_util	etc/init/hw/init.qcom.rc	/vendor/bin/irsc_util	core	root	oneshot		
+qmiproxy	etc/init/hw/init.qcom.rc	/system/bin/qmiproxy	main	radio		disabled	
+vendor.wigig_supplicant	etc/init/hw/init.qcom.rc	/vendor/bin/hw/wpa_supplicant	main		oneshot	disabled	
+vendor.move_wifi_data	etc/init/hw/init.qcom.rc	/system/bin/move_wifi_data.sh	main	wifi	oneshot	disabled	
+wigignpt	etc/init/hw/init.qcom.rc	/vendor/bin/wigignpt	hal	system		disabled	interface vendor.qti.hardware.wigig.netperftuner@1.0::INetPerfTuner default
+vendor.sensingdaemon	etc/init/hw/init.qcom.rc	/vendor/bin/sensingdaemon	hal	system		disabled	
+dhcpcd_wlan0	etc/init/hw/init.qcom.rc	/system/bin/dhcpcd	late_start		oneshot	disabled	
+dhcpcd_bond0	etc/init/hw/init.qcom.rc	/system/bin/dhcpcd	late_start		oneshot	disabled	
+dhcpcd_p2p	etc/init/hw/init.qcom.rc	/system/bin/dhcpcd	late_start		oneshot	disabled	
+dhcpcd_wigig0	etc/init/hw/init.qcom.rc	/system/bin/dhcpcd	late_start		oneshot	disabled	
+iprenew_wlan0	etc/init/hw/init.qcom.rc	/system/bin/dhcpcd	late_start		oneshot	disabled	
+iprenew_bond0	etc/init/hw/init.qcom.rc	/system/bin/dhcpcd	late_start		oneshot	disabled	
+iprenew_p2p	etc/init/hw/init.qcom.rc	/system/bin/dhcpcd	late_start		oneshot	disabled	
+iprenew_wigig0	etc/init/hw/init.qcom.rc	/system/bin/dhcpcd	late_start		oneshot	disabled	
+ptt_socket_app	etc/init/hw/init.qcom.rc	/system/vendor/bin/ptt_socket_app	main	wifi	oneshot		
+ptt_ffbm	etc/init/hw/init.qcom.rc	/system/vendor/bin/ptt_socket_app		root	oneshot	disabled	
+wifi_ftmd	etc/init/hw/init.qcom.rc	/system/vendor/bin/wifi_ftmd		system	oneshot	disabled	
+cnss-daemon	etc/init/hw/init.qcom.rc	/system/vendor/bin/cnss-daemon	late_start	system			
+dhcpcd_bt-pan	etc/init/hw/init.qcom.rc	/system/bin/dhcpcd	late_start		oneshot	disabled	
+iprenew_bt-pan	etc/init/hw/init.qcom.rc	/system/bin/dhcpcd	late_start		oneshot	disabled	
+ssgqmigd	etc/init/hw/init.qcom.rc	/vendor/bin/ssgqmigd	late_start	radio			
+mlid	etc/init/hw/init.qcom.rc	/vendor/bin/mlid	late_start	gps			
+loc_launcher	etc/init/hw/init.qcom.rc	/system/vendor/bin/loc_launcher	late_start	gps			
+qcom-sh	etc/init/hw/init.qcom.rc	/vendor/bin/init.qcom.sh	late_start	root	oneshot		
+qcom-post-boot	etc/init/hw/init.qcom.rc	/vendor/bin/init.qcom.post_boot.sh	late_start	root	oneshot	disabled	
+wifi-sdio-on	etc/init/hw/init.qcom.rc	/vendor/bin/init.qcom.sdio.sh	late_start		oneshot	disabled	
+wifi-crda	etc/init/hw/init.qcom.rc	/vendor/bin/init.crda.sh	late_start	root	oneshot	disabled	
+qvop-daemon	etc/init/hw/init.qcom.rc	/vendor/bin/qvop-daemon	late_start	system			
+vendor.atfwd	etc/init/hw/init.qcom.rc	/vendor/bin/ATFWD-daemon	late_start	system			
+hostapd_fst	etc/init/hw/init.qcom.rc	/vendor/bin/hw/hostapd	main	wifi	oneshot	disabled	
+battery_monitor	etc/init/hw/init.qcom.rc	/system/bin/battery_monitor		system		disabled	
+vendor.ril-daemon2	etc/init/hw/init.qcom.rc	/vendor/bin/hw/rild	main	radio		disabled	
+vendor.ril-daemon3	etc/init/hw/init.qcom.rc	/vendor/bin/hw/rild	main	radio		disabled	
+profiler_daemon	etc/init/hw/init.qcom.rc	/system/bin/profiler_daemon	late_start	root		disabled	
+charger	etc/init/hw/init.qcom.rc	/system/bin/charger	charger	system			seclabel u:r:charger:s0
+vendor.ssr_diag	etc/init/hw/init.qcom.rc	/system/vendor/bin/ssr_diag	late_start	system		disabled	
+diag_mdlog_start	etc/init/hw/init.qcom.rc	/system/vendor/bin/diag_mdlog	late_start	shell	oneshot	disabled	
+diag_mdlog_stop	etc/init/hw/init.qcom.rc	/system/vendor/bin/diag_mdlog	late_start	shell	oneshot	disabled	
+qlogd	etc/init/hw/init.qcom.rc	/system/xbin/qlogd	main			disabled	
+vm_bms	etc/init/hw/init.qcom.rc	/vendor/bin/vm_bms		root		disabled	
+vendor.msm_irqbalance	etc/init/hw/init.qcom.rc	/vendor/bin/msm_irqbalance	core	root		disabled	
+vendor.msm_irqbal_lb	etc/init/hw/init.qcom.rc	/vendor/bin/msm_irqbalance	core	root		disabled	
+vendor.msm_irqbl_sdm630	etc/init/hw/init.qcom.rc	/vendor/bin/msm_irqbalance	core	root		disabled	
+vendor.LKCore-dbg	etc/init/hw/init.qcom.rc	/vendor/bin/LKCore	late_start	root	oneshot	disabled	
+vendor.LKCore-rel	etc/init/hw/init.qcom.rc	/vendor/bin/LKCore	late_start	system	oneshot	disabled	
+qseeproxydaemon	etc/init/hw/init.qcom.rc	/system/vendor/bin/qseeproxydaemon	late_start	system			
+esepmdaemon	etc/init/hw/init.qcom.rc	/system/vendor/bin/esepmdaemon	core	system			
+poweroffhandler	etc/init/hw/init.qcom.rc	/system/vendor/bin/poweroffhandler	core	media	oneshot	disabled	
+vendor.power_off_alarm	etc/init/hw/init.qcom.rc	/vendor/bin/power_off_alarm	core		oneshot	disabled	
+vendor.hbtp	etc/init/hw/init.qcom.rc	/vendor/bin/hbtp_daemon	main	system		disabled	
+chre	etc/init/hw/init.qcom.rc	/vendor/bin/chre	late_start	system			
+bugreport	etc/init/hw/init.qcom.rc	/system/bin/dumpstate	main		oneshot	disabled	
+vendor.lowi	etc/init/hw/init.target.rc	/vendor/bin/sscrpcd	core	system			
+camera_lenovo_service	etc/init/hw/init.target.rc	/vendor/bin/init.dtab.camera.sh	late_start	camera	oneshot	disabled	
+vendor.pd_mapper	etc/init/hw/init.target.rc	/vendor/bin/pd-mapper	core	system			
+vendor.per_mgr	etc/init/hw/init.target.rc	/vendor/bin/pm-service	core	system			
+vendor.per_proxy	etc/init/hw/init.target.rc	/vendor/bin/pm-proxy	core	system		disabled	
+vendor.mdm_helper	etc/init/hw/init.target.rc	/vendor/bin/mdm_helper	core			disabled	
+vendor.mdm_launcher	etc/init/hw/init.target.rc	/vendor/bin/sh	core		oneshot		
+vendor.cnss_diag	etc/init/hw/init.target.rc	/system/vendor/bin/cnss_diag	main	system	oneshot		
+dcvs-sh	etc/init/hw/init.target.rc	/vendor/bin/init.qti.dcvs.sh	late_start	root	oneshot	disabled	

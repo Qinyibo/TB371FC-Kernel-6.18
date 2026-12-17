@@ -1,0 +1,310 @@
+{
+ "name": "test-076 watchdog-pretimeout, replayed from evidence/los23/local-test-076-watchdog-pretimeout",
+ "source": "outputs/.../local-test-076-watchdog-pretimeout-collector snapshots.jsonl + events.jsonl",
+ "t0_utc": "2026-11-30T06:22:37.585+00:00",
+ "note": "kmsg tail anchored through the slope/intercept measured for that run; the real run captured no CDC console, so no console bytes appear",
+ "steps": [
+  {
+   "t": 175.453,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [],
+   "adb": true,
+   "uptime": 83.29
+  },
+  {
+   "t": 181.172,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [],
+   "adb": true,
+   "uptime": 89.0
+  },
+  {
+   "t": 186.656,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [],
+   "adb": true,
+   "uptime": 94.47
+  },
+  {
+   "t": 192.047,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [],
+   "adb": true,
+   "uptime": 99.9
+  },
+  {
+   "t": 197.547,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [],
+   "adb": true,
+   "uptime": 105.37
+  },
+  {
+   "t": 203.125,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [],
+   "adb": true,
+   "uptime": 110.97
+  },
+  {
+   "t": 208.578,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [],
+   "adb": true,
+   "uptime": 116.43
+  },
+  {
+   "t": 214.14,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [],
+   "adb": true,
+   "uptime": 121.96
+  },
+  {
+   "t": 219.703,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [],
+   "adb": true,
+   "uptime": 127.53
+  },
+  {
+   "t": 225.109,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [],
+   "adb": true,
+   "uptime": 132.95
+  },
+  {
+   "t": 230.609,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [],
+   "adb": true,
+   "uptime": 138.44
+  },
+  {
+   "t": 236.094,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [],
+   "adb": true,
+   "uptime": 143.93
+  },
+  {
+   "t": 241.547,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [],
+   "adb": true,
+   "uptime": 149.4
+  },
+  {
+   "t": 247.062,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [],
+   "adb": true,
+   "uptime": 154.9
+  },
+  {
+   "t": 252.625,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [],
+   "adb": true,
+   "uptime": 160.49
+  },
+  {
+   "t": 258.219,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [],
+   "adb": true,
+   "uptime": 166.06
+  },
+  {
+   "t": 263.656,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [],
+   "adb": true,
+   "uptime": 171.5
+  },
+  {
+   "t": 269.015,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [],
+   "adb": true,
+   "uptime": 176.87
+  },
+  {
+   "t": 274.609,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [],
+   "adb": true,
+   "uptime": 182.43
+  },
+  {
+   "t": 280.062,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [],
+   "adb": true,
+   "uptime": 187.91
+  },
+  {
+   "t": 285.562,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [],
+   "adb": true,
+   "uptime": 193.42
+  },
+  {
+   "t": 291.031,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [],
+   "adb": true,
+   "uptime": 198.88
+  },
+  {
+   "t": 296.609,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [],
+   "adb": true,
+   "uptime": 204.44
+  },
+  {
+   "t": 302.078,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [],
+   "adb": true,
+   "uptime": 209.91
+  },
+  {
+   "t": 307.562,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [],
+   "adb": true,
+   "uptime": 215.43
+  },
+  {
+   "t": 313.14,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [],
+   "adb": true,
+   "uptime": 220.97
+  },
+  {
+   "t": 318.64,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [],
+   "adb": true,
+   "uptime": 226.49
+  },
+  {
+   "t": 324.219,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [],
+   "adb": true,
+   "uptime": 232.06
+  },
+  {
+   "t": 329.781,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [],
+   "adb": true,
+   "uptime": 237.63
+  },
+  {
+   "t": 335.25,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [],
+   "adb": true,
+   "uptime": 243.08
+  },
+  {
+   "t": 340.703,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [],
+   "adb": true,
+   "uptime": 248.54
+  },
+  {
+   "t": 345.866,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [],
+   "adb": false,
+   "kmsg": "14,211316,253708041,-;servicemanager: Could not find android.hardware.gnss.IGnss/default\n"
+  },
+  {
+   "t": 380.359,
+   "usb": [],
+   "com": [],
+   "adb": false
+  },
+  {
+   "t": 398.015,
+   "usb": [
+    "USB\\VID_1D6B&PID_0104\\TB371FC-R108-STAGE1"
+   ],
+   "com": [],
+   "adb": false
+  }
+ ]
+}

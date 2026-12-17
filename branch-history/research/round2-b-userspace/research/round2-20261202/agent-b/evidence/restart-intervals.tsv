@@ -1,0 +1,14 @@
+# 百分位算法：对同一 PID 上连续两条 “will restart after” 的 logcat 墙钟差值（毫秒）做线性插值，index=(p/100)*(n-1)。只统计同 PID，不把并发 PID 混成一条序列。
+# logcat 墙钟为未同步 RTC，形态为 1970-01-01 00:xx，数值上与内核 uptime 接近（见 CONVERGENCE-SPLIT-PLAN 时间基一节）。
+# announced_ms 来自日志文本；measured_* 为实测间隔。证据等级：两轮同模式为 E3 观察，不是锁死根因。
+round	daemon	init_service	pid	events	announced_ms	interval_n	min_ms	p50_ms	p90_ms	max_ms	mean_ms	first_logcat	last_logcat
+143	adsprpcd	vendor.adsprpcd	1142	7243	25	7242	27	28	29	38	28.437	01-01 00:01:47.239	01-01 00:05:13.179
+143	adsprpcd	vendor.adsprpcd_audiopd	1143	7238	25	7237	27	28	29	55	28.453	01-01 00:01:47.264	01-01 00:05:13.179
+143	adsprpcd	(两 PID 各自间隔合并)	1142+1143	14481	25	14479	27	28	29	55	28.445	01-01 00:01:47.239	01-01 00:05:13.179
+143	sscrpcd	vendor.sensors	443	7184	25	7183	27	29	30	48	28.672	01-01 00:01:47.253	01-01 00:05:13.202
+143	cdsprpcd	vendor.cdsprpcd	1146	1988	100	1987	102	104	104	109	103.577	01-01 00:01:47.301	01-01 00:05:13.109
+144	adsprpcd	vendor.adsprpcd	1159	5502	25	5501	27	28	29	57	28.440	01-01 00:01:44.045	01-01 00:04:20.494
+144	adsprpcd	vendor.adsprpcd_audiopd	1161	5522	25	5521	27	28	29	37	28.334	01-01 00:01:44.060	01-01 00:04:20.493
+144	adsprpcd	(两 PID 各自间隔合并)	1159+1161	11024	25	11022	27	28	29	57	28.387	01-01 00:01:44.045	01-01 00:04:20.494
+144	sscrpcd	vendor.sensors	443	5474	25	5473	27	28	30	81	28.583	01-01 00:01:44.050	01-01 00:04:20.484
+144	cdsprpcd	vendor.cdsprpcd	1162	1511	100	1510	102	103	104	109	103.502	01-01 00:01:44.107	01-01 00:04:20.395

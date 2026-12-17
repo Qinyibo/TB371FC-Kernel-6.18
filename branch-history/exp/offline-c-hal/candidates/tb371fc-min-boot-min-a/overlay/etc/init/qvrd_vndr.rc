@@ -1,0 +1,13 @@
+# File: qvrd_vndr.rc
+#
+# Copyright (c) 2018-2021 Qualcomm Technologies, Inc.
+# All Rights Reserved.
+# Confidential and Proprietary - Qualcomm Technologies, Inc.
+
+on post-fs-data
+    mkdir /data/vendor/qvr 0770 system system
+
+# Add qvrservice_vndr,qvrservice_vndr_camera sockets for qvrservice
+# [tb371fc-min-boot] removed service qvrd_vndr (8 lines, original lines 11-18)
+on boot
+    chown system system /sys/module/drm/parameters/vblankoffdelay

@@ -1,0 +1,8 @@
+38,220154,257515353,-;type=1400 audit(1767945355.299:206668): avc:  denied  { getattr } for  comm="HwBinder:856_1" path=2F6D656D66643A4D6573736167655175657565202864656C6574656429 dev="tmpfs" ino=2131 scontext=u:r:mediaswcodec:s0 tcontext=u:object_r:tmpfs:s0 tclass=file permissive=1
+38,220155,257515419,-;type=1400 audit(1767945355.299:206669): avc:  denied  { map } for  comm="HwBinder:856_1" path=2F6D656D66643A4D6573736167655175657565202864656C6574656429 dev="tmpfs" ino=2131 scontext=u:r:mediaswcodec:s0 tcontext=u:object_r:tmpfs:s0 tclass=file permissive=1
+38,220156,257515482,-;type=1400 audit(1767945355.299:206670): avc:  denied  { read } for  comm="HwBinder:856_1" path=2F6D656D66643A4D6573736167655175657565202864656C6574656429 dev="tmpfs" ino=2131 scontext=u:r:mediaswcodec:s0 tcontext=u:object_r:tmpfs:s0 tclass=file permissive=1
+11,220157,257569363,-;servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: media_quality
+11,220158,257569444,-;servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: media_quality
+11,220159,257633619,-;servicemanager: VINTF HALs require names in the format type/instance (e.g. some.package.foo.IFoo/default) but got: media_quality
+14,220160,258207084,-;servicemanager: Caller(pid=8293,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.gnss.IGnss/default in the VINTF manifest. No alternative instances declared in VINTF.
+11,220161,258408265,-;init: Control message: Could not find 'vendor.qti.hardware.soter@1.0::ISoter/default' for ctl.interface_start from pid: 376 (/system/system_ext/bin/hwservicemanager)

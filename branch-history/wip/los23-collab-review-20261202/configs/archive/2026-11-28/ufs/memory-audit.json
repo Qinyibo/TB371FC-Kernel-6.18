@@ -1,0 +1,18 @@
+{
+  "dtb_sha256": "cc4abf781a371334b226d840629320630967b2eeb09b42e16d49ea9ae97aed5e",
+  "ranges_end_exclusive": [
+    [
+      "0xa4000000",
+      "0xae200000"
+    ]
+  ],
+  "usable_bytes": 169869312,
+  "tlmm_profile": "legacy",
+  "unattended": true,
+  "pon_bootloader": false,
+  "memory_source": "v37_archive",
+  "runtime_dtb_sha256": "01c29f5e78ecc4fa40941ae2853d22be03996b3facea0305ab8a94805e994fb8",
+  "iomem_sha256": null,
+  "kexec_mem_min": "0xa4000000",
+  "kexec_mem_max_inclusive": "0xae1fffff"
+}

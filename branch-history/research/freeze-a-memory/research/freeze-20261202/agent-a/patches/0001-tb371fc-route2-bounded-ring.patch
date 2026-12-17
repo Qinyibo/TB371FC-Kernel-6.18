@@ -1,0 +1,296 @@
+From: Agent A Memory Audit <offline@local>
+Date: Wed, 2 Dec 2026 03:20:00 +0800
+Subject: [PATCH] tb371fc: add bounded route-2 ENTRY/EXIT ring and debugfs
+
+This is an OPTIONAL diagnostic patch for a private worktree. Do not
+merge it into review/offline-round1, main, or exp/linux618-source-rebuild.
+
+It adds a lockless per-CPU 256-entry x 32-byte ring and debugfs snapshots
+so a host can drain records before USB disconnect. Helpers are no-ops
+when CONFIG_TB371FC_ROUTE2 is disabled.
+
+Call sites (see TRACE-ROUTE2-PROBES.tsv) should use:
+
+    tb371fc_r2_enter(TB371FC_R2_SCM_CALL, fn, arg);
+    ret = ...
+    tb371fc_r2_exit(TB371FC_R2_SCM_CALL, ret);
+
+Do not hook __schedule, try_to_wake_up, clk_enable/disable, or
+vprintk_emit. Hooks must not call printk.
+
+Suggested hook sites in the ACK 6.18.65 tree
+(kernel_common-c22205f6c5bc5c483d45ffd8d39340a505976a2a):
+
+  qcom_scm_call                 drivers/firmware/qcom/qcom_scm.c:312
+  __scm_smc_do_quirk            drivers/firmware/qcom/qcom_scm-smc.c:41
+  fastrpc_internal_invoke       drivers/misc/fastrpc.c:1215
+  fastrpc_device_ioctl          drivers/misc/fastrpc.c:2141
+  rpmh_write                    drivers/soc/qcom/rpmh.c:253
+  _genpd_power_on/_off          drivers/pmdomain/core.c:831/882
+  memfd_ashmem_shim_ioctl       mm/memfd-ashmem-shim.c:107
+  usb_gadget_disconnect         drivers/usb/gadget/udc/core.c:810
+  console_unlock                kernel/printk/printk.c:3385
+                                (re-entrant; never printk)
+
+---
+ include/linux/tb371fc_route2.h        |  90 +++++++++++++++++
+ drivers/soc/qcom/tb371fc_route2.c     | 220 +++++++++++++++++++++++++++++++++++
+ drivers/soc/qcom/Kconfig              |  12 ++
+ drivers/soc/qcom/Makefile             |   1 +
+ 4 files changed, 323 insertions(+)
+ create mode 100644 include/linux/tb371fc_route2.h
+ create mode 100644 drivers/soc/qcom/tb371fc_route2.c
+
+diff --git a/include/linux/tb371fc_route2.h b/include/linux/tb371fc_route2.h
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/include/linux/tb371fc_route2.h
+@@ -0,0 +1,90 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++#ifndef _LINUX_TB371FC_ROUTE2_H
++#define _LINUX_TB371FC_ROUTE2_H
++
++#include <linux/types.h>
++
++/*
++ * Paired ev ids: ENTER uses the even base, EXIT uses base+1.
++ * Keep this table in sync with research/freeze-20261202/agent-a/TRACE-ROUTE2-PROBES.tsv
++ */
++#define TB371FC_R2_SCM_CALL		0x10
++#define TB371FC_R2_SMC_DO_QUIRK		0x12
++#define TB371FC_R2_FASTRPC_INVOKE	0x20
++#define TB371FC_R2_FASTRPC_IOCTL	0x22
++#define TB371FC_R2_RPMH_WRITE		0x30
++#define TB371FC_R2_RPMH_ASYNC		0x32
++#define TB371FC_R2_RPMH_BATCH		0x34
++#define TB371FC_R2_GENPD_ON		0x40
++#define TB371FC_R2_GENPD_OFF		0x42
++#define TB371FC_R2_ASHMEM_IOCTL		0x50
++#define TB371FC_R2_USB_DISCONNECT	0x60
++#define TB371FC_R2_USB_IRQ_SAMPLE	0x62
++#define TB371FC_R2_USB_SUSPEND		0x64
++#define TB371FC_R2_CONSOLE_UNLOCK	0x70
++#define TB371FC_R2_CONSOLE_FLUSH	0x72
++
++#define TB371FC_R2_F_EXIT		0x01
++#define TB371FC_R2_F_IRQ		0x02
++#define TB371FC_R2_F_RECURSE		0x04
++
++struct tb371fc_r2_rec {
++	u64 ktime_ns;
++	u16 ev;
++	u8  cpu;
++	u8  flags;
++	u32 pid;
++	u32 tgid;
++	u32 a0;
++	u32 a1;
++} __packed; /* 28 bytes; ring stores 32 with pad */
++
++#ifdef CONFIG_TB371FC_ROUTE2
++void tb371fc_r2_record(u16 ev, u32 a0, u32 a1, u8 flags);
++
++static inline void tb371fc_r2_enter(u16 ev_base, u32 a0, u32 a1)
++{
++	tb371fc_r2_record(ev_base, a0, a1, 0);
++}
++
++static inline void tb371fc_r2_exit(u16 ev_base, u32 a1)
++{
++	tb371fc_r2_record(ev_base | 1, 0, a1, TB371FC_R2_F_EXIT);
++}
++#else
++static inline void tb371fc_r2_record(u16 ev, u32 a0, u32 a1, u8 flags) { }
++static inline void tb371fc_r2_enter(u16 ev_base, u32 a0, u32 a1) { }
++static inline void tb371fc_r2_exit(u16 ev_base, u32 a1) { }
++#endif
++
++#endif
++
+diff --git a/drivers/soc/qcom/tb371fc_route2.c b/drivers/soc/qcom/tb371fc_route2.c
+new file mode 100644
+index 0000000..2222222
+--- /dev/null
++++ b/drivers/soc/qcom/tb371fc_route2.c
+@@ -0,0 +1,220 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Bounded, low-overhead ENTRY/EXIT ring for TB371FC lockup path capture.
++ * No printk on the record path. Host drains debugfs before USB disconnect.
++ */
++#include <linux/atomic.h>
++#include <linux/debugfs.h>
++#include <linux/ktime.h>
++#include <linux/module.h>
++#include <linux/percpu.h>
++#include <linux/sched.h>
++#include <linux/seq_file.h>
++#include <linux/slab.h>
++#include <linux/smp.h>
++#include <linux/tb371fc_route2.h>
++
++#define TB371FC_R2_PERCPU	256
++#define TB371FC_R2_SLOT		32
++
++struct tb371fc_r2_slot {
++	struct tb371fc_r2_rec rec;
++	u32 seq;
++	u32 pad;
++};
++
++struct tb371fc_r2_cpu {
++	u32 head;
++	u32 lost;
++	int nesting;
++	struct tb371fc_r2_slot slots[TB371FC_R2_PERCPU];
++} ____cacheline_aligned_in_smp;
++
++static DEFINE_PER_CPU(struct tb371fc_r2_cpu, tb371fc_r2_cpu);
++static atomic64_t tb371fc_r2_seq;
++static struct dentry *tb371fc_r2_dir;
++
++void tb371fc_r2_record(u16 ev, u32 a0, u32 a1, u8 flags)
++{
++	struct tb371fc_r2_cpu *c;
++	struct tb371fc_r2_slot *s;
++	unsigned int cpu;
++	u32 idx;
++
++	/* Re-entrancy: especially for console_unlock hooks. Drop + count. */
++	c = this_cpu_ptr(&tb371fc_r2_cpu);
++	if (unlikely(c->nesting)) {
++		c->lost++;
++		return;
++	}
++	c->nesting++;
++
++	cpu = raw_smp_processor_id();
++	idx = c->head & (TB371FC_R2_PERCPU - 1);
++	s = &c->slots[idx];
++	s->rec.ktime_ns = ktime_get_boottime_ns();
++	s->rec.ev = ev;
++	s->rec.cpu = (u8)cpu;
++	s->rec.flags = flags | (in_irq() || in_softirq() ? TB371FC_R2_F_IRQ : 0);
++	s->rec.pid = current->pid;
++	s->rec.tgid = current->tgid;
++	s->rec.a0 = a0;
++	s->rec.a1 = a1;
++	s->seq = (u32)atomic64_inc_return(&tb371fc_r2_seq);
++	c->head++;
++	c->nesting--;
++}
++EXPORT_SYMBOL_GPL(tb371fc_r2_record);
++
++static void *r2_snap_copy(size_t *out_len, u32 *out_lost)
++{
++	int cpu;
++	size_t len;
++	u8 *buf, *p;
++	u32 lost = 0;
++
++	len = (size_t)num_possible_cpus() * TB371FC_R2_PERCPU * TB371FC_R2_SLOT;
++	buf = kvzalloc(len, GFP_ATOMIC);
++	if (!buf)
++		return NULL;
++	p = buf;
++	for_each_possible_cpu(cpu) {
++		struct tb371fc_r2_cpu *c = per_cpu_ptr(&tb371fc_r2_cpu, cpu);
++		u32 i;
++
++		lost += c->lost;
++		/* Snapshot in ring order (oldest first for this CPU). */
++		for (i = 0; i < TB371FC_R2_PERCPU; i++) {
++			u32 idx = (c->head + i) & (TB371FC_R2_PERCPU - 1);
++			memcpy(p, &c->slots[idx], TB371FC_R2_SLOT);
++			p += TB371FC_R2_SLOT;
++		}
++	}
++	*out_len = len;
++	*out_lost = lost;
++	return buf;
++}
++
++static int r2_snap_show(struct seq_file *m, void *v)
++{
++	size_t len = 0, i;
++	u32 lost = 0;
++	u8 *buf;
++	u64 seq = atomic64_read(&tb371fc_r2_seq);
++
++	buf = r2_snap_copy(&len, &lost);
++	if (!buf)
++		return -ENOMEM;
++	/* One header line, then hex records. Compact enough for 50-100ms adb poll. */
++	seq_printf(m, "TB371FC_R2 seq=%llu lost=%u cpus=%u rec=%u\n",
++		   seq, lost, num_possible_cpus(), TB371FC_R2_PERCPU);
++	for (i = 0; i < len; i += TB371FC_R2_SLOT) {
++		struct tb371fc_r2_slot *s = (void *)(buf + i);
++
++		if (!s->seq && !s->rec.ktime_ns)
++			continue;
++		seq_printf(m, "%08x %llu c%u ev=%04x f=%02x pid=%u tgid=%u a0=%08x a1=%08x\n",
++			   s->seq, s->rec.ktime_ns, s->rec.cpu, s->rec.ev,
++			   s->rec.flags, s->rec.pid, s->rec.tgid, s->rec.a0,
++			   s->rec.a1);
++	}
++	kvfree(buf);
++	return 0;
++}
++DEFINE_SHOW_ATTRIBUTE(r2_snap);
++
++static int r2_status_show(struct seq_file *m, void *v)
++{
++	int cpu;
++	u32 lost = 0;
++
++	for_each_possible_cpu(cpu) {
++		struct tb371fc_r2_cpu *c = per_cpu_ptr(&tb371fc_r2_cpu, cpu);
++
++		lost += c->lost;
++		seq_printf(m, "cpu%u head=%u lost=%u\n", cpu, c->head, c->lost);
++	}
++	seq_printf(m, "seq=%llu lost_sum=%u ring=%u*%u\n",
++		   atomic64_read(&tb371fc_r2_seq), lost,
++		   num_possible_cpus(), TB371FC_R2_PERCPU);
++	return 0;
++}
++DEFINE_SHOW_ATTRIBUTE(r2_status);
++
++static int __init tb371fc_r2_init(void)
++{
++	tb371fc_r2_dir = debugfs_create_dir("tb371fc_route2", NULL);
++	debugfs_create_file("snap", 0444, tb371fc_r2_dir, NULL, &r2_snap_fops);
++	debugfs_create_file("status", 0444, tb371fc_r2_dir, NULL, &r2_status_fops);
++	return 0;
++}
++late_initcall(tb371fc_r2_init);
++
++MODULE_DESCRIPTION("TB371FC bounded route-2 ENTRY/EXIT ring");
++MODULE_LICENSE("GPL");
++
+diff --git a/drivers/soc/qcom/Kconfig b/drivers/soc/qcom/Kconfig
+index 0000000..3333333
+--- a/drivers/soc/qcom/Kconfig
++++ b/drivers/soc/qcom/Kconfig
+@@ -1,3 +1,15 @@
++# NOTE: This hunk is a marker. If it fails to apply, append the
++# following stanza to drivers/soc/qcom/Kconfig and keep the .c/.h files.
++config TB371FC_ROUTE2
++	bool "TB371FC bounded route-2 ENTRY/EXIT ring"
++	depends on DEBUG_FS && ARCH_QCOM
++	help
++	  Lockless per-CPU ring for paired ENTRY/EXIT records used to
++	  capture the last kernel path before a silent hard lockup.
++	  Host must drain debugfs; the record path does not printk.
++	  Do not enable together with global function_graph tracing.
++
+ # SPDX-License-Identifier: GPL-2.0-only
+diff --git a/drivers/soc/qcom/Makefile b/drivers/soc/qcom/Makefile
+index 0000000..4444444
+--- a/drivers/soc/qcom/Makefile
++++ b/drivers/soc/qcom/Makefile
+@@ -1,3 +1,4 @@
++# NOTE: If this hunk fails, add the obj- line next to other qcom objects.
+ obj-$(CONFIG_TB371FC_ROUTE2) += tb371fc_route2.o
+ # SPDX-License-Identifier: GPL-2.0

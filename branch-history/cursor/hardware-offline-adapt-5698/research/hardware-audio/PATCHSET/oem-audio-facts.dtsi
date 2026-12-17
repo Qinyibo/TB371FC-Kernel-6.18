@@ -1,0 +1,69 @@
+/dts-v1/;
+/*
+ * 原厂 port-dtbo.2.dts 的音频事实摘录。全部 disabled。
+ * 不是声卡。没有填供电、pinctrl、时钟 phandle。
+ * 不要把另一套未证实的 I2C 智能功放写进这张图。这份 DTBO 没有那个 compatible。
+ */
+/ {
+	tb371fc-audio-facts {
+		compatible = "tb371fc,audio-facts-disabled";
+		status = "disabled";
+
+		bolero {
+			compatible = "qcom,bolero-clk-rsc-mngr";
+			status = "disabled";
+			oem-num-macros = <4>;
+		};
+
+		tx-macro {
+			compatible = "qcom,tx-macro";
+			status = "disabled";
+			oem-base = <0x3220000>;
+		};
+
+		rx-macro {
+			compatible = "qcom,rx-macro";
+			status = "disabled";
+			oem-base = <0x3200000>;
+		};
+
+		wsa-macro {
+			compatible = "qcom,wsa-macro";
+			status = "disabled";
+			oem-base = <0x3240000>;
+		};
+
+		wcd938x {
+			compatible = "qcom,wcd938x-codec";
+			status = "disabled";
+			tx-slave-reg = <0x0d 0x1170223>;
+			rx-slave-reg = <0x0d 0x1170224>;
+		};
+
+		/* 四个节点，前缀两左两右。位置未用听音确认。 */
+		wsa881x-0 {
+			compatible = "qcom,wsa881x";
+			status = "disabled";
+			oem-reg = <0x10 0x20170211>;
+			oem-prefix = "SpkrLeft";
+		};
+		wsa881x-1 {
+			compatible = "qcom,wsa881x";
+			status = "disabled";
+			oem-reg = <0x10 0x20170212>;
+			oem-prefix = "SpkrRight";
+		};
+		wsa881x-2 {
+			compatible = "qcom,wsa881x";
+			status = "disabled";
+			oem-reg = <0x10 0x21170213>;
+			oem-prefix = "SpkrLeft";
+		};
+		wsa881x-3 {
+			compatible = "qcom,wsa881x";
+			status = "disabled";
+			oem-reg = <0x10 0x21170214>;
+			oem-prefix = "SpkrRight";
+		};
+	};
+};

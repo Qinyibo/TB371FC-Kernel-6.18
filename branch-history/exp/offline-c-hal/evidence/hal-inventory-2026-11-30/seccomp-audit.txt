@@ -1,0 +1,35 @@
+== /vendor/etc/seccomp_policy ==
+count: 12
+codec2.vendor.base-arm.policy
+codec2.vendor.ext-arm.policy
+imsrtp.policy
+mediacodec.policy
+qspm.policy
+qti-systemd.policy
+qvr@2.0.policy
+sxr@2.0.policy
+vendor.qti.hardware.dsp.policy
+wfdhdcphalservice.policy
+wfdvndservice.policy
+wifidisplayhalservice.policy
+
+== policy files referenced from init rc (seccomp_policy keyword) ==
+
+== services and their rc file ==
+vendor.audio-hal                 etc/init/android.hardware.audio.service.rc
+vendor.light-qti                 etc/init/android.hardware.lights-qti.rc
+vendor.hwcomposer-3              etc/init/hwc3-drm.rc
+vendor.graphics.allocator        etc/init/allocator.minigbm.rc
+vendor.power                     etc/init/android.hardware.power-service.rc
+health-hal-2-1                   etc/init/android.hardware.health@2.1-service.rc
+vendor.qti.vibrator              etc/init/vendor.qti.hardware.vibrator.service.rc
+qspmhal                          etc/init/vendor.qti.qspmhal@1.0-service.rc
+vendor.dspservice                etc/init/vendor.qti.hardware.dsp@1.0-service.rc
+sxrd                             etc/init/sxrd.rc
+qvrd_vndr                        etc/init/qvrd_vndr.rc
+wfdhdcphalservice                etc/init/android.hardware.drm@1.1-service.wfdhdcp.rc
+vendor.keymint-default           etc/init/android.hardware.security.keymint-service.rc
+vendor.boot-hal-1-1              etc/init/android.hardware.boot@1.1-service.rc
+vndservicemanager                etc/init/vndservicemanager.rc
+vendor.memtrack-hal-1-0          etc/init/android.hardware.memtrack@1.0-service.rc
+vendor.atrace-hal-1-0            etc/init/android.hardware.atrace@1.0-service.rc

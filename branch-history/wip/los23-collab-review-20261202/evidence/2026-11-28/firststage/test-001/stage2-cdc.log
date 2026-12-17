@@ -1,0 +1,13 @@
+TB371FC_ANDROID_NATIVE_BOOT 6.18.64-tb371fc-android16-firststage+
+TB371FC_ANDROID_STORAGE_RO disks=6 block_nodes=97\x0aTB371FC_ANDROID_LOOP_RO device=loop0
+TB371FC_ANDROID_FIRSTSTAGE_EXEC kernel_pid=1
+android-init: mount("sysfs", "/sys", "sysfs", 0, NULL) failed Invalid argument
+android-init: mount("selinuxfs", "/sys/fs/selinux", "selinuxfs", 0, NULL) failed Invalid argument
+android-init: Init encountered errors starting first stage, aborting
+android-init: InitFatalReboot: signal 6
+android-init:   #00 pc 00000000003cece8  /android-init (unwindstack::AndroidLocalUnwinder::InternalUnwind(std::__1::optional<int>, unwindstack::AndroidUnwinderData&)+116) (BuildId: 611ea1904a96019098ce0c44375b61ed)
+android-init:   #01 pc 00000000003c8edc  /android-init (android::init::InitFatalReboot(int)+204) (BuildId: 611ea1904a96019098ce0c44375b61ed)
+android-init:   #02 pc 00000000003c9368  /android-init (android::init::InstallRebootSignalHandlers()::$_0::__invoke(int)+32) (BuildId: 611ea1904a96019098ce0c44375b61ed)
+android-init:   #03 pc 00000000000008c0  [vdso]
+android-init:   #04 pc 0000000000357828  /android-init (abort+152) (BuildId: 611ea1904a96019098ce0c44375b61ed)
+android-init:   #05 pc 00000000003ce254  /android-init (android::init::InitAborter(char const*)+28) (BuildId: 611ea1904a96019098ce0c44375b61ed)

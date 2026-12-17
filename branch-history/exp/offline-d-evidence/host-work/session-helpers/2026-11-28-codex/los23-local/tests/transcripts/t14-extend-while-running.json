@@ -1,0 +1,45 @@
+{
+ "name": "deadline reached while the tablet is still running",
+ "kind": "synthetic",
+ "note": "Synthetic. Exercises --extend-seconds: the first deadline is crossed with the device alive, so the capture must continue and only stop at the extended deadline.",
+ "t0_utc": "2026-11-30T00:00:00.000+00:00",
+ "steps": [
+  {
+   "t": 0.0,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [
+    "COM7"
+   ],
+   "adb": true,
+   "uptime": 100.0,
+   "boot_id": "bootA"
+  },
+  {
+   "t": 100.0,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [
+    "COM7"
+   ],
+   "adb": true,
+   "uptime": 200.0,
+   "boot_id": "bootA",
+   "console": "still running\n"
+  },
+  {
+   "t": 155.0,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [
+    "COM7"
+   ],
+   "adb": true,
+   "uptime": 255.0,
+   "boot_id": "bootA"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+# min-boot candidate, stage 2 (profile min-b) = min-a + these.
+#
+# DIAGNOSIS ONLY. Every entry here except the two crash sources is a VINTF-declared
+# HAL; taking out the rc without touching the manifest fragment means the framework
+# turns the missing service into a ctl.interface_start retry storm. Use it to
+# collapse the log surface, never as a shipped candidate.
+#
+# vendor.sensors is started explicitly from init.target.rc ("on early-boot"), so
+# only removing the service definition actually stops it.
+qspmhal	etc/init/vendor.qti.qspmhal@1.0-service.rc
+vendor.dspservice	etc/init/vendor.qti.hardware.dsp@1.0-service.rc
+vendor.bluetooth-1-0-qti	etc/init/android.hardware.bluetooth@1.0-service-qti.rc
+vendor.wifi_hal_legacy	etc/init/android.hardware.wifi@1.0-service.rc
+wpa_supplicant	etc/init/android.hardware.wifi.supplicant-service.rc
+hostapd	etc/init/hostapd.android.rc
+vendor.camera-provider-2-4	etc/init/android.hardware.camera.provider@2.4-service_64.rc
+vendor.sensors-hal-2-0-multihal	etc/init/android.hardware.sensors@2.0-service-multihal.rc
+vendor.sensors	etc/init/vendor.sensors.sscrpcd.rc
+vendor.qti.vibrator	etc/init/vendor.qti.hardware.vibrator.service.rc

@@ -1,0 +1,74 @@
+# test-082 candidate verification
+generated: 2026-12-01T02:00:32+08:00
+old: /var/tmp/tb371fc-los23-local-20261128/local-test-081-autoconfig-r2
+new: /var/tmp/tb371fc-los23-local-20261128/local-test-082-diag
+
+## image hashes
+9224a76c89721ccb9c5b02703058858d365475afd24e1f0f4569ddc54123fef9  local-test-081-autoconfig-r2/tb371fc-android16-firststage.img
+a5aa93c16b47f75aca4ce1bdeb276744ad58621af1e2d94bffaa9f322a77ef0c  local-test-082-diag/tb371fc-android16-firststage.img
+sizes: old=80596992 new=80605184
+
+## boot image components (old vs new)
+kernel         SAME fc5f3832cf4e0f6aa421c3503e036fa7a00be0b05fa0a850a7b977bf66c30569
+ramdisk        DIFF old=9dde887a18c92b354a269beb7d1c42714dfe1e4e18df3e080fb8fbac38f44c8f new=17cc8dfd8ad99083dba05191c31fcf7f232a78761f345e2390ba3d5fd3ab59e0
+dtb            SAME a2d8321e85e46cea0feb5007bf780ad00253eb168e07a7325e09c44c12dfdd5f
+recovery_dtbo  SAME fddb6b6a128341c83679e5154520c0ba73cfd3728399acb8c92108c6d211bdf6
+
+## stage-2 payload
+payload/Image      SAME
+payload/board.dtb  SAME
+payload/cmdline    SAME
+stage2 old: 841561e9c2366de99261d1af17e5e80f265b260aec241ad85055ecfd4c8481dd
+stage2 new: 715c7820d96daad5c00d94404f9a4ca68e5b5807f4ea7154698bcf20f5daaf15
+
+## nested stage-2 initramfs
+beacon: 9b9b9b70ce6472aac4654a0e90f9d2faff33613241ef1baddf133f318641eaef
+init  : af15cd3104ec6e2243601cdefbbb2f66a174d44fd8ac81ce8b011b4809042b5b
+init hook occurrences: 1 (expect 1)
+  87:    printf '<3>TB371FC_DIAG_BEACON_STARTED pid=%s\n' "$!" > /dev/kmsg
+  89:    printf '<3>TB371FC_DIAG_BEACON_MISSING\n' > /dev/kmsg
+
+## printk levels used by the beacon
+levels: <3>
+init marker level: OK
+
+## sd-samples identity rows
+  system 2685145088 0 8c94f45d0dff02e247fa50977cb8756e731d1453d4da63734ed13fd8559b8532
+  system 2685145088 1280 cef65e2087fdebfa3d19a20543da400570fb1793d6c4526b329d7201c768ce07
+  system 2685145088 2559 9898cbd41260be41cb16eae6ba4f59a5f59ac9f8f34797968812b9e03994d551
+  vendor 537067520 0 2110dde3ba783e1ddaf3bc1dc44240264fcc64cc99e292030133b21cc34961a6
+  vendor 537067520 256 6331f390ca0e4b33d1ea0df866093fd6ecfcb33484b9cbbc3076205300a03160
+  vendor 537067520 511 30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58
+PASS vendor block 0 2110dde3ba783e1ddaf3bc1dc44240264fcc64cc99e292030133b21cc34961a6
+PASS vendor block 256 6331f390ca0e4b33d1ea0df866093fd6ecfcb33484b9cbbc3076205300a03160
+PASS vendor block 511 30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58
+
+## embedded image-list
+  data 158011760 67bb43eeee88ce85f06e042accc80486666cc74f7973325c6794da5bf4235707
+  system 1334271980 6bcc3cc42f832a844d00f5204535e09346fd314635df784a42f8d7d227ef7567
+  vendor 385562174 129ae760d924e4610fd220aca5824f854ddca7b1ed8285e5b4b42405b085246e
+image-list: matches the run directory
+
+## beacon self-test output (host, no device)
+  DIAG_READY version=test-082.2 tag=unknown pid=845 up=223.47 boot=117be377 console=/tmp/tmp.vUrF7G7DtE/beacon.out tick=1s tf=off trace=on
+  BEACON up=223.48 boot=117be377 tag=unknown link=ok tf=off trace=on
+  WDT up=223.48 trace=on pings_ok=[] fail=[]
+  PROC up=223.48 zy= ss= sf= ba=
+  USB up=223.48 udc=? gadget=none ffs=no adbd=? usb_state=? ffs_ready=?
+  FRAME up=223.48 boot_completed=? phase=? zygote=? bootanim=?
+  AUTOCONFIG DONE status=missing ok=0 fail=0 failed=none
+  BEACON up=224.53 boot=117be377 tag=unknown link=ok tf=off trace=on
+  WDT up=224.53 trace=on pings_ok=[] fail=[]
+  PROC up=224.53 zy= ss= sf= ba=
+  USB up=224.53 udc=? gadget=none ffs=no adbd=? usb_state=? ffs_ready=?
+  FRAME up=224.53 boot_completed=? phase=? zygote=? bootanim=?
+  BEACON up=225.56 boot=117be377 tag=unknown link=ok tf=off trace=on
+  WDT up=225.56 trace=on pings_ok=[] fail=[]
+  PROC up=225.56 zy= ss= sf= ba=
+  USB up=225.56 udc=? gadget=none ffs=no adbd=? usb_state=? ffs_ready=?
+  FRAME up=225.56 boot_completed=? phase=? zygote=? bootanim=?
+  DIAG_STOP up=225.59 ticks=3
+  bytes for 3 ticks: 1036
+  kmsg levels: <3> 
+
+RESULT: PASS

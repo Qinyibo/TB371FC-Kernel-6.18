@@ -1,0 +1,11 @@
+# File: sxr.rc
+#
+# Copyright (c) 2019-2021 Qualcomm Technologies, Inc.
+# All Rights Reserved.
+# Confidential and Proprietary - Qualcomm Technologies, Inc.
+
+on post-fs-data
+    mkdir /data/vendor/sxr 0770 system system
+
+# Add sxrservice socket for sxrservice
+# [tb371fc-min-boot] removed service sxrd (4 lines, original lines 11-14)

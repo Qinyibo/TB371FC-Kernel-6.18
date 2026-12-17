@@ -1,0 +1,14 @@
+diff --git a/net/bluetooth/af_bluetooth.c b/net/bluetooth/af_bluetooth.c
+index 6a72ddcd3d70429fe1399e046bb5644f2f7e38b8..82840f140de1ad0e413fd94728bbb4d5e2d27382 100644
+--- a/net/bluetooth/af_bluetooth.c
++++ b/net/bluetooth/af_bluetooth.c
+@@ -118,9 +118,6 @@ static int bt_sock_create(struct net *net, struct socket *sock, int proto,
+ {
+ 	int err;
+ 
+-	if (net != &init_net)
+-		return -EAFNOSUPPORT;
+-
+ 	if (proto < 0 || proto >= BT_MAX_PROTO)
+ 		return -EINVAL;
+ 

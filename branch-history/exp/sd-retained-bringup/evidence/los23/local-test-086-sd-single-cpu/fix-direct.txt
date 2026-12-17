@@ -1,0 +1,10 @@
+exit=0
+235 47 7:2 /local/tmp/tb371fc-lights /sys/class/backlight rw,nosuid,nodev,noatime shared:30 - ext4 /dev/block/loop2 rw,seclabel
+123 43 7:2 / /data rw,nosuid,nodev,noatime shared:30 - ext4 /dev/block/loop2 rw,seclabel
+284.27 127.74
+700 0 0 /sys/class/backlight
+700 0 0 /dev/block/bootdevice
+700 0 0 /dev/block/bootdevice/by-name
+755 0 0 /sys/class/backlight
+711 0 0 /dev/block/bootdevice
+711 0 0 /dev/block/bootdevice/by-name

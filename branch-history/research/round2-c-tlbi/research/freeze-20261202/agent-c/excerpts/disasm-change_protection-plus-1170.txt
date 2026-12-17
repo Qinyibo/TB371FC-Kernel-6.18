@@ -1,0 +1,20 @@
+# current vmlinux change_protection around +0x1170
+# base ffff800080380b68  size 0x1358  (+0x1170 => ffff800080381cd8)
+
+ffff800080381c94:      	tlbi	aside1is, x8
+ffff800080381c98:      	nop
+ffff800080381c9c:      	dsb	ish
+...
+ffff800080381cd0:      	bl	__mmu_notifier_arch_invalidate_secondary_tlbs
+ffff800080381cd4:      	dsb	ish              ; +0x116c  tlbflush.h:223
+ffff800080381cd8:      	nop                   ; +0x1170  <-- test-138 PC offset
+ffff800080381cdc:      	nop                   ; +0x1174
+
+# same function, out-of-line vale1is path (NOT at +0x1170):
+ffff800080381e4c:      	mov	w8, wzr           ; +0x12e4
+ffff800080381e50:      	tlbi	vale1is, x8
+ffff800080381e54:      	dsb	ish
+ffff800080381e58:      	b	0xffff800080381cdc
+
+# knowledge-base absolute 0xffff800080381358 is +0x7f0 on this vmlinux:
+ffff800080381358:      	ldur	x8, [x29, #-0x88]

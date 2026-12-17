@@ -1,0 +1,15 @@
+Sending 'recovery_a' (76232 KB)                    OKAY [  0.188s]
+Writing 'recovery_a'                               OKAY [  0.201s]
+Finished. Total time: 0.446s
+Opened TB371FC-R108-STAGE1 /dev/cu.usbmodem60801
+Triggered Android kernel handoff
+Opened TB371FC-LINUX618-DIAG /dev/cu.usbmodem60401
+Received Android first-stage result
+Traceback (most recent call last):
+  File "/local-user/Documents/ChatGPT/6.18 内核移植/artifacts/2026-11-28/android16-firststage-device01-73193d6/tools/test-firststage.py", line 119, in <module>
+    main()
+  File "/local-user/Documents/ChatGPT/6.18 内核移植/artifacts/2026-11-28/android16-firststage-device01-73193d6/tools/test-firststage.py", line 105, in main
+    target = await_value(45, fastboot_ready)
+  File "/local-user/Documents/ChatGPT/6.18 内核移植/artifacts/2026-11-28/tianma-device01-73193d6/tools/device_helper.py", line 44, in await_value
+    raise TimeoutError(f"Timed out after {timeout}s waiting for {callback.__name__}")
+TimeoutError: Timed out after 45s waiting for fastboot_ready

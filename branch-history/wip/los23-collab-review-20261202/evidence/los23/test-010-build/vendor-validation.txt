@@ -1,0 +1,11 @@
+SSH Ubuntu 22.04, Python 3.11.12, GCC 11.4.0, debugfs 1.46.5, erofs-utils 1.8.10.
+Source vendor B EROFS checked against fc52e85c6259cc0e634a6f481a07e48daf459ca0abc9ca4ebfe913c60a57303f.
+SDK 36 vendor ext4 checked against 9cbf19cdaddff880d3312a09f20518bbb2785cbcf942c5e236b13f468b3c085e.
+2417d1c7b147c4dd086e5d9a53110470ec48ef96d64f5c2cc2f1ba8757fbdd46  android.hardware.security.keymint-service
+1a1ebb19a27b10738b776bd6a8b785b8cb07db4f3d5021556a8a8cf34ab01809  com.android.hardware.gatekeeper.nonsecure.apex
+The first pack failed readback because the PAX entries were missing from paths with a leading ./.
+The next pack verified all 2752 extended attributes over a full EROFS readback, including eight file capabilities from the source.
+The vendor_sepolicy.cil bytes also matched the baseline.
+2d4d36b539f657fbcb0d50517877e11d4b151415683f9807175c1323ab305a1e  vendor.raw
+The R108 packer independently extracted and matched Image, board.dtb, initramfs, and cmdline.
+Image, board.dtb, cmdline and kernel-023.config matched test-009.

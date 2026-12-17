@@ -1,0 +1,88 @@
+{
+ "name": "USB disappears for 0.4 s and comes back",
+ "kind": "synthetic",
+ "note": "Synthetic. Exercises review item 6 from the other side: a real, valid transition is still reported, and a short loss does not shorten the run.",
+ "t0_utc": "2026-11-30T00:00:00.000+00:00",
+ "steps": [
+  {
+   "t": 0.0,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [
+    "COM7"
+   ],
+   "adb": true,
+   "uptime": 100.0,
+   "boot_id": "bootA"
+  },
+  {
+   "t": 5.0,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [
+    "COM7"
+   ],
+   "adb": true,
+   "uptime": 105.0,
+   "boot_id": "bootA",
+   "console": "before the blip\n"
+  },
+  {
+   "t": 10.0,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [
+    "COM7"
+   ],
+   "adb": true,
+   "uptime": 110.0,
+   "boot_id": "bootA"
+  },
+  {
+   "t": 10.4,
+   "usb": [],
+   "com": [],
+   "adb": false
+  },
+  {
+   "t": 10.8,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [
+    "COM7"
+   ],
+   "adb": true,
+   "uptime": 111.0,
+   "boot_id": "bootA",
+   "console": "after the reconnect\n"
+  },
+  {
+   "t": 19.5,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [
+    "COM7"
+   ],
+   "adb": true,
+   "uptime": 119.5,
+   "boot_id": "bootA"
+  },
+  {
+   "t": 25.0,
+   "usb": [
+    "USB\\VID_1D6B&PID_0106\\TB371FC-LINUX618-DIAG"
+   ],
+   "com": [
+    "COM7"
+   ],
+   "adb": true,
+   "uptime": 125.0,
+   "boot_id": "bootA"
+  }
+ ]
+}

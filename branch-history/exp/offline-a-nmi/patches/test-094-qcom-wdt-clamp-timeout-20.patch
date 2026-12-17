@@ -1,0 +1,33 @@
+Subject: [PATCH] watchdog: qcom-wdt: clamp the effective hard timeout to 20 s (test-094)
+
+test-093 showed that the DT timeout-sec = <0x14> is overridden the moment
+Android's watchdogd opens the device: it asks for interval(10)+margin(20) = 30 s
+and qcom_wdt_set_timeout() stores it, so /sys/class/watchdog/watchdog0/timeout
+reads 30 again.  Clamp values above 20 s inside the driver so the 20 s window
+survives the userspace open; shorter values are still honoured.
+
+qcom_wdt_start() is untouched: it still writes BITE = wdd->timeout and
+BARK = wdd->timeout - wdd->pretimeout, so the bark/bite relationship is unchanged.
+Remove the clamp block (marked test-094) to restore the old behaviour.
+
+Signed-off-by: TB371FC offline analysis
+---
+--- a/drivers/watchdog/qcom-wdt.c
++++ b/drivers/watchdog/qcom-wdt.c
+@@ -108,6 +108,16 @@
+ static int qcom_wdt_set_timeout(struct watchdog_device *wdd,
+ 				unsigned int timeout)
+ {
++	/*
++	 * test-094: pin the effective hard timeout for the reset-window
++	 * experiment.  Android's watchdogd opens the device with
++	 * interval(10) + margin(20) and would otherwise raise the DT's
++	 * 20 s back to 30 s.  Values above 20 s are clamped; shorter
++	 * values are honoured.  Remove this block to restore the
++	 * previous behaviour (no clamp).
++	 */
++	if (timeout > 20)
++		timeout = 20;
+ 	wdd->timeout = timeout;
+ 	return qcom_wdt_start(wdd);
+ }

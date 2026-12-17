@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: GPL-2.0
+#
+# DRAFT - Android init service for the low-rate diagnostic beacon.
+# Target path in the vendor image: /vendor/etc/init/tb371fc-diag-beacon.rc
+# Script target path:             /vendor/bin/los23-diag-beacon.sh
+#
+# Why this exists: the Stage-2 initramfs can spawn the same script before
+# Android takes over, but that process is an orphan after /init execs Android
+# init.  This service makes the beacon a first-class Android service so it is
+# restarted and survives SELinux/zygote transitions.
+#
+# Both instances guard against double output with a pid file, so enabling this
+# service does not duplicate the stream when the initramfs instance is alive.
+
+service tb371fc-diag-beacon /system/bin/sh /vendor/bin/los23-diag-beacon.sh
+    class core
+    user root
+    group root system shell
+    seclabel u:r:shell:s0
+    setenv TB371FC_DIAG_STATE /data/vendor/tb371fc/diag
+    setenv TB371FC_DIAG_TAG android
+    setenv TB371FC_DIAG_FALLBACK /data/vendor/tb371fc/diag/beacon.log
+    disabled
+
+on early-init
+    mkdir /data/vendor/tb371fc 0770 root system
+    mkdir /data/vendor/tb371fc/diag 0770 root system
+
+# post-fs-data is the earliest point where the service can run with /data
+# mounted and properties live; it is well before boot_completed.
+on post-fs-data
+    start tb371fc-diag-beacon
+
+# ffs.ready fires when the diagnostic gadget has been re-enumerated as 0106,
+# i.e. exactly the window in which test-081 R2 went silent.
+on property:sys.usb.ffs.ready=1
+    start tb371fc-diag-beacon
+
+# Belt and braces: if ffs never comes up (adbd never starts), still beacon.
+on property:sys.boot_completed=1
+    start tb371fc-diag-beacon
