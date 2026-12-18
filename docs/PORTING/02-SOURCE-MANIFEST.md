@@ -13,6 +13,7 @@
 | [Linux Stable](https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tag/?h=v6.18.64) | `v6.18.64` | `fd7cfd39c88596fec816639ad83cbf3e9d316372` | 6.18 硬件线 |
 | [AOSP ACK 16](https://android.googlesource.com/kernel/common/+/14d40582269013a9bc6df12b2479da18f27e3d33) | `android16-6.12` | `14d40582269013a9bc6df12b2479da18f27e3d33` | Android 16 组合候选 |
 | [AOSP ACK 17](https://android.googlesource.com/kernel/common/+/2f7358ff0815e14b5f83bbdd3b61df98289930fe) | `android17-6.18` | `2f7358ff0815e14b5f83bbdd3b61df98289930fe` | Android 17 组合候选 |
+| [AOSP ACK 18](https://android.googlesource.com/kernel/common/+/c8157a596a8a3513bc569fd77e2d9ab5230395b2) | `android18-7.3` | `c8157a596a8a3513bc569fd77e2d9ab5230395b2` | Android 18 基线候选（Linux 7.3.2，2026-12-18 观察；见 [85 号审计](85-2026-12-18-ANDROID18-ACK73-BASELINE-AUDIT.md)） |
 
 Android 16 的 [官方构建输入](../../evidence/android/2026-11-20-ack-build-inputs-boot-storage.md)已固定 50 个项目，包括 `common`、Kleaf 和 Clang。见 [Repo 锁定清单](../../manifests/android16-6.12.lock.xml)。
 

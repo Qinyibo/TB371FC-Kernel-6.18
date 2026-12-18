@@ -27,6 +27,7 @@ bash env/check-env.sh                      # 核对工具版本
 | `linux-6.18` | Linux 6.18 纯内核硬件 bring-up | `README.md`、`docs/PORTING/`、`ACK-KNOWLEDGE.md` |
 | `android-16` | ACK 6.18.65 + Android 16 / LineageOS 23 | `HANDOFF-2026-12-05-ACK618-UFS.md`、`HANDOFF-2026-12-06-ACK618-UFS.md`、`docs/PORTING/` |
 | `android-17` | AOSP 17 QPR2 + ACK 6.18.65 主线 | `archive-20261216` 索引见归档仓；本分支文档/补丁/配置 |
+| `android-18` | Android 18 + ACK 7.3（`android18-7.3`，Linux 7.3.2）基线适配 | `docs/PORTING/85-2026-12-18-ANDROID18-ACK73-BASELINE-AUDIT.md`；`scripts/android18/audit-patch-compat.py` |
 
 ## 4. 获取上游与固定版本
 

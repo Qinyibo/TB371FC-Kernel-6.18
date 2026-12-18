@@ -1,8 +1,19 @@
-# TB371FC ACK 6.18.65 原生 UFS Android 17 移植工作区
+# TB371FC Android 18 移植线（基于 android-17 / ACK 6.18.65 工作基底）
 
 本项目目标是在 **Lenovo TB371FC（小新 Pad Pro 12.7 / SM8250）** 上基于 **ACK 6.18.65 + 普通 `boot_a` + `dtbo_a` + 机内物理 UFS `super`（Android 17）** 打通全硬件功能。
 
 > **新会话快速接手**：请先阅读根目录交接文档 [HANDOFF-2026-12-05-ACK618-UFS.md](HANDOFF-2026-12-05-ACK618-UFS.md) 与协作约束 [AGENTS.md](AGENTS.md)。
+
+## Android 18 移植线（本分支 `android-18`）
+
+本分支基于 `android-17`（提交 `8578490`）开启 Android 18 / ACK 7.3 适配，后续内容以 `android-17` 的补丁、配置与真机记录为参考。
+
+- 固定上游：ACK `android18-7.3`，commit `c8157a596a8a3513bc569fd77e2d9ab5230395b2`（Linux 7.3.2）
+- 基线审计：[docs/PORTING/85-2026-12-18-ANDROID18-ACK73-BASELINE-AUDIT.md](docs/PORTING/85-2026-12-18-ANDROID18-ACK73-BASELINE-AUDIT.md)
+- 审计脚本：`scripts/android18/audit-patch-compat.py`
+- 当前状态：**仅完成基线锁定与静态补丁审计，尚未编译、未生成镜像、未实机验证（`UNKNOWN`）**
+
+以下 Android 17 内容作为上位线参考保留。
 
 ## 当前目录结构（已清理过时 `recovery_a` / kexec / NBD 历史文件）
 
