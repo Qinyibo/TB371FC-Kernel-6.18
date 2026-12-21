@@ -30,3 +30,16 @@
 ## Integrated QS speaker status
 
 This branch combines the two collaboration histories. See [scope, validation and remaining audio gates](docs/PORTING/TB371FC-INTEGRATED-QS-STATUS.md). Historical recovery, boot and validation material remains available for reference; it is not the current deployment workflow. Repository documentation does not authorize partition writes.
+
+## 2026-12-18 → 2026-12-22 增量归档
+
+2026-12-18 之后由 Codex/ChatGPT 与 Google Antigravity（Gemini）在本地产生的 Android 17 / ACK 6.18.65 增量成果已按原分支追加归档，未新建分支、未改写既有内容：
+
+- 总览与阅读顺序：[docs/a17-20261222/README.md](docs/a17-20261222/README.md)
+- 状态与基线快照：[docs/a17-20261222/status/BASELINE.md](docs/a17-20261222/status/BASELINE.md)
+- 补丁索引：[docs/a17-20261222/PATCHES.md](docs/a17-20261222/PATCHES.md)
+- 56 项任务队列状态：[docs/a17-20261222/QUEUE-STATUS.md](docs/a17-20261222/QUEUE-STATUS.md)
+- 来源与哈希清单：[docs/a17-20261222/INDEX.csv](docs/a17-20261222/INDEX.csv)
+- FS48 F2FS 挂载前检查修复（对应私有仓 `exp/a17-qpr2-batch3` 提交 `c5756ff`）：[docs/a17-20261222/handoffs/fs48/RECOVERY.md](docs/a17-20261222/handoffs/fs48/RECOVERY.md)
+
+截至 2026-12-21 20:56 的实装基线：`boot_a` W02（`e3380fad…`）、`vendor_a` V18（`8c7bf659…`）、`system_a` S04-SHADE47（`79b9d64c…`）。镜像本体与原始日志不入库。
