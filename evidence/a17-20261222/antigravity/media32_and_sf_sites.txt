@@ -1,0 +1,235 @@
+=== MEDIA32 system_a.img filesystem ===
+/mnt/e/TB371FC-Recovered-20261217/system_a.img: EROFS filesystem, compat: SB_CHKSUM MTIME, blocksize=12, exslots=0, uuid=BBD892D3-676C-F758-B0B2-091AD46C5BC2, incompat: LZ4_0PADDING
+/mnt/e/TB371FC-Recovered-20261217/system_a.img: UUID="d392d8bb-6c67-58f7-b0b2-091ad46c5bc2" TYPE="erofs"
+Filesystem magic number:                      0xE0F5E1E2
+Filesystem blocksize:                         4096
+Filesystem blocks:                            324772
+Filesystem inode metadata start block:        0
+Filesystem shared xattr metadata start block: 0
+Filesystem root nid:                          72
+Filesystem lz4_max_distance:                  65535
+Filesystem sb_size:                           128
+Filesystem inode count:                       4415
+Filesystem created:                           Wed Dec 16 06:21:23 2026
+Filesystem features:                          sb_csum mtime xattr_filter 0padding 
+Filesystem UUID:                              d392d8bb-6c67-58f7-b0b2-091ad46c5bc2
+/tmp/check_media32_sf.sh: line 12: tune2fs: not found
+=== Compare MEDIA32 surfaceflinger vs out/ surfaceflinger ===
+-rwxr-xr-x 1 root 2000 10879592 Dec  9 14:52 /tmp/m32_mnt_37487d7c/system/bin/surfaceflinger
+-rwxr-xr-x 1 1000 1000 10879608 Dec 21 03:31 /var/tmp/role47-01a293b9/ubuntu/work/out/target/product/tb371fc/system/bin/surfaceflinger
+a5a6067f87734b40920c08bfd812ea871b9e82020cb9a0998d24f4a9523e4668  /tmp/m32_mnt_37487d7c/system/bin/surfaceflinger
+3c787bae73004e9b5e15d7d59d20d5e8a5f3b41cb8ecd5fd5c0eca5f910ab2db  /var/tmp/role47-01a293b9/ubuntu/work/out/target/product/tb371fc/system/bin/surfaceflinger
+--- NEEDED diff ---
+--- undefined dynamic symbols diff ---
+  1403 /tmp/u_m32.txt
+  1403 /tmp/u_out.txt
+  2806 total
+--- build-id ---
+    Build ID: 78977cd74e67f531d10cad6c2433bf59
+    Build ID: b756e0ddb9b490d7a6c7a38e5460bded
+--- selinux root ---
+ls: cannot access '/tmp/m32_mnt_37487d7c/bin/surfaceflinger': No such file or directory
+-rwxr-xr-x 1 root 2000 ? 10879592 Dec  9 14:52 /tmp/m32_mnt_37487d7c/system/bin/surfaceflinger
+=== RuntimeEffectManager.h / SkiaRenderEngine.h / ClientCompositionRequestCache.cpp ===
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.h-88-    // * The max display luminance is the max luminance of the physical display in nits
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.h-89-    // * The current luminance of the physical display in nits
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.h-90-    // * The max luminance is provided as the max luminance for the buffer, either from the SMPTE
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.h-91-    // 2086 or as the max light level from the CTA 861.3 standard.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.h-92-    // * An AHardwareBuffer for implementations that support gralloc4 metadata for
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.h-93-    // communicating any HDR metadata.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.h-94-    // * A RenderIntent that communicates the downstream renderintent for a physical display, for
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.h-95-    // image quality compensation.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.h:96:    static sk_sp<SkShader> createLinearEffectShader(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.h-97-            sk_sp<SkShader> inputShader, const shaders::LinearEffect& linearEffect,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.h-98-            sk_sp<SkRuntimeEffect> runtimeEffect, const mat4& colorTransform,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.h-99-            float maxDisplayLuminance, float currentDisplayLuminanceNits, float maxLuminance,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.h-100-            AHardwareBuffer* buffer,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.h-101-            aidl::android::hardware::graphics::composer3::RenderIntent renderIntent,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.h-102-            ftl::Flags<ColorSpaceOptions> options = ColorSpaceOptions::None);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.h-103-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.h-104-    std::array<sk_sp<SkRuntimeEffect>, kEffectCount> mKnownEffects;
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp-844-        if (usedAgtm) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp-845-            // Output range of the agtm shader is expected to be between 0 and targetHdrSdrRatio
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp-846-            // ...but we need to normalize to a range of [0, 1]
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp-847-            const float scale = 1.f / parameters.display.targetHdrSdrRatio;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp-848-            colorTransform *= mat4::scale(vec4(scale, scale, scale, 1.f));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp-849-        }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp-850-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp-851-        const auto hardwareBuffer = graphicBuffer ? graphicBuffer->toAHardwareBuffer() : nullptr;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp:852:        shader = RuntimeEffectManager::createLinearEffectShader(shader, effect, runtimeEffect,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp-853-                                                                std::move(colorTransform),
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp-854-                                                                parameters.display.maxLuminance,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp-855-                                                                parameters.display
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp-856-                                                                        .currentLuminanceNits,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp-857-                                                                parameters.layer.source.buffer
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp-858-                                                                        .maxLuminanceNits,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp-859-                                                                hardwareBuffer,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp-860-                                                                parameters.display.renderIntent,
+--- ClientCompositionRequestCache.cpp 1-80 ---
+/*
+ * Copyright (C) 2020 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#include <algorithm>
+
+#include <compositionengine/impl/ClientCompositionRequestCache.h>
+#include <renderengine/DisplaySettings.h>
+#include <renderengine/LayerSettings.h>
+
+namespace android::compositionengine::impl {
+
+namespace {
+LayerFE::LayerSettings getLayerSettingsSnapshot(const LayerFE::LayerSettings& settings) {
+    LayerFE::LayerSettings snapshot = settings;
+    snapshot.source.buffer.buffer = nullptr;
+    snapshot.source.buffer.fence = nullptr;
+    return snapshot;
+}
+
+inline bool equalIgnoringSource(const renderengine::LayerSettings& lhs,
+                                const renderengine::LayerSettings& rhs) {
+    return lhs.geometry == rhs.geometry && lhs.alpha == rhs.alpha &&
+            lhs.sourceDataspace == rhs.sourceDataspace &&
+            lhs.colorTransform == rhs.colorTransform &&
+            lhs.disableBlending == rhs.disableBlending && lhs.shadow == rhs.shadow &&
+            lhs.backgroundBlurRadius == rhs.backgroundBlurRadius &&
+            lhs.backgroundBlurScale == rhs.backgroundBlurScale &&
+            lhs.stretchEffect == rhs.stretchEffect &&
+            lhs.edgeExtensionEffect == rhs.edgeExtensionEffect &&
+            lhs.whitePointNits == rhs.whitePointNits && lhs.blurRegions == rhs.blurRegions;
+}
+
+inline bool equalIgnoringBuffer(const renderengine::Buffer& lhs, const renderengine::Buffer& rhs) {
+    return lhs.useTextureFiltering == rhs.useTextureFiltering &&
+            lhs.textureTransform == rhs.textureTransform &&
+            lhs.usePremultipliedAlpha == rhs.usePremultipliedAlpha &&
+            lhs.isOpaque == rhs.isOpaque && lhs.maxLuminanceNits == rhs.maxLuminanceNits;
+}
+
+inline bool equalIgnoringBuffer(const renderengine::LayerSettings& lhs,
+                                const renderengine::LayerSettings& rhs) {
+    // compare LayerSettings without LayerSettings.PixelSource
+    return equalIgnoringSource(lhs, rhs) &&
+
+            // compare LayerSettings.PixelSource without buffer
+            lhs.source.solidColor == rhs.source.solidColor &&
+
+            // compare LayerSettings.PixelSource.Buffer without buffer & fence
+            equalIgnoringBuffer(lhs.source.buffer, rhs.source.buffer);
+}
+
+bool layerSettingsAreEqual(const LayerFE::LayerSettings& lhs, const LayerFE::LayerSettings& rhs) {
+    return lhs.bufferId == rhs.bufferId && lhs.frameNumber == rhs.frameNumber &&
+            lhs.renderCommandBufferFrameId == rhs.renderCommandBufferFrameId &&
+            equalIgnoringBuffer(lhs, rhs);
+}
+
+} // namespace
+
+ClientCompositionRequestCache::ClientCompositionRequest::ClientCompositionRequest(
+        const renderengine::DisplaySettings& initDisplay,
+        const std::vector<LayerFE::LayerSettings>& initLayerSettings)
+      : display(initDisplay) {
+    layerSettings.reserve(initLayerSettings.size());
+    for (const LayerFE::LayerSettings& settings : initLayerSettings) {
+        layerSettings.push_back(getLayerSettingsSnapshot(settings));
+    }
+--- SkiaRenderEngine.cpp DrawImage parameters struct ---
+1831-                useFakeOutputDataspaceForRuntimeEffect;
+1832-
+1833-        // quick abort from drawing the remaining portion of the layer
+1834-        if (layer.skipContentDraw ||
+1835-            (!layer.renderCommandBufferFrameId && layer.alpha == 0 && !requiresLinearEffect &&
+1836-             !layer.disableBlending &&
+1837-             (!displayColorTransform || displayColorTransform->isAlphaUnchanged()))) {
+1838-            continue;
+1839-        }
+1840-
+1841-        const ui::Dataspace layerDataspace = layer.sourceDataspace;
+1842-
+1843:        std::optional<skhdr::AdaptiveGlobalToneMap> agtm;
+1844-        if (layer.source.buffer.buffer) {
+1845-            std::optional<std::vector<uint8_t>> smpte2094_50;
+1846-            if (layer.source.buffer.buffer->getBuffer()->getSmpte2094_50(&smpte2094_50) == OK &&
+1847-                smpte2094_50) {
+1848-                auto smpte2094_50Data =
+1849-                        SkData::MakeWithoutCopy(smpte2094_50->data(), smpte2094_50->size());
+1850-                skhdr::AdaptiveGlobalToneMap parsedAgtm;
+1851-                if (parsedAgtm.parse(smpte2094_50Data.get())) {
+1852-                    agtm = parsedAgtm;
+1853-                }
+1854-            }
+1855-        }
+--- Check tonemap_test.cpp + shaders_test.cpp existence & LayerFE.cpp ---
+281-        maxLuminance = mSnapshot->hdrMetadata.cta8613.maxContentLightLevel;
+282-    } else {
+283-        switch (layerSettings.sourceDataspace & HAL_DATASPACE_TRANSFER_MASK) {
+284-            case HAL_DATASPACE_TRANSFER_ST2084:
+285-            case HAL_DATASPACE_TRANSFER_HLG:
+286-                // Behavior-match previous releases for HDR content
+287-                maxLuminance = defaultMaxLuminance;
+288-                break;
+289-        }
+290-    }
+291:    layerSettings.source.buffer.maxLuminanceNits = maxLuminance;
+292-    layerSettings.frameNumber = mSnapshot->frameNumber;
+293-    layerSettings.bufferId = mSnapshot->externalTexture->getId();
+294-    layerSettings.sequence = mSnapshot->sequence.get();
+295-
+296-    const bool useFiltering = targetSettings.needsFiltering ||
+297-            mSnapshot->geomLayerTransform.get().needsBilinearFiltering();
+298-
+299-    // Query the texture matrix given our current filtering mode.
+300-    float textureMatrix[16];
+301-    getDrawingTransformMatrix(layerSettings.source.buffer.buffer, mSnapshot->geomContentCrop,
+--- Check SkiaRenderEngine.cpp call to createLinearEffectShader ---
+834-                mRuntimeEffectManager.getOrCreateLinearRuntimeEffect(effect);
+835-
+836-        mat4 colorTransform = parameters.layer.colorTransform;
+837-
+838-        if (!usingLocalTonemap) {
+839-            colorTransform *=
+840-                    mat4::scale(vec4(parameters.layerDimmingRatio, parameters.layerDimmingRatio,
+841-                                     parameters.layerDimmingRatio, 1.f));
+842-        }
+843-
+844-        if (usedAgtm) {
+845-            // Output range of the agtm shader is expected to be between 0 and targetHdrSdrRatio
+846-            // ...but we need to normalize to a range of [0, 1]
+847-            const float scale = 1.f / parameters.display.targetHdrSdrRatio;
+848-            colorTransform *= mat4::scale(vec4(scale, scale, scale, 1.f));
+849-        }
+850-
+851-        const auto hardwareBuffer = graphicBuffer ? graphicBuffer->toAHardwareBuffer() : nullptr;
+852:        shader = RuntimeEffectManager::createLinearEffectShader(shader, effect, runtimeEffect,
+853-                                                                std::move(colorTransform),
+854-                                                                parameters.display.maxLuminance,
+855-                                                                parameters.display
+856-                                                                        .currentLuminanceNits,
+857-                                                                parameters.layer.source.buffer
+858-                                                                        .maxLuminanceNits,
+859-                                                                hardwareBuffer,
+860-                                                                parameters.display.renderIntent,
+861-                                                                parameters.colorSpaceOptions);
+862-    }
+863-    if (parameters.layer.postProcessEffect &&
+864-        parameters.layer.postProcessTarget == LayerSettings::SampleTarget::Self) {
+865-        const auto& effect = parameters.layer.postProcessEffect;
+866-        sk_sp<SkData> uniforms = nullptr;
+867-        if (parameters.layer.postProcessUniforms) {
+868-            uniforms = SkData::MakeWithCopy(parameters.layer.postProcessUniforms->data(),
+869-                                            parameters.layer.postProcessUniforms->size());
+870-        }

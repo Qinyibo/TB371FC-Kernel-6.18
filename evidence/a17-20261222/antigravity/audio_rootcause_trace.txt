@@ -1,0 +1,279 @@
+=== Spatializer no supportted ===
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.h:1174:    sp<Spatializer> mSpatializer;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/Spatializer.h:501:    sp<media::INativeSpatializerCallback> mSpatializerCallback GUARDED_BY(mMutex);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyInterfaceImpl.cpp:2831:    if (mSpatializer != nullptr) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyInterfaceImpl.cpp:2833:                binderStatusFromStatusT(mSpatializer->registerCallback(callback)));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyInterfaceImpl.cpp:2834:        _aidl_return->spatializer = mSpatializer;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp:366:            mSpatializer = Spatializer::create(this, effectsFactoryHal);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp:369:        if (mSpatializer == nullptr) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp:629:    if (mSpatializer != nullptr) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp:636:    if (mSpatializer == nullptr) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp:637:        ALOGV("%s mSpatializer == null", __func__);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp:641:    ALOGV("%s mSpatializer %p level %d",
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp:642:        __func__, mSpatializer.get(), (int)mSpatializer->getLevel());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp:644:    // Note: mSpatializer != nullptr =>  mAudioPolicyManager != nullptr
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp:645:    if (mSpatializer->getLevel() != Spatialization::Level::NONE) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp:646:        audio_io_handle_t currentOutput = mSpatializer->getOutput();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp:649:        audio_config_base_t config = mSpatializer->getAudioInConfig();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp:663:        mSpatializer->detachOutput();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp:665:            status = mSpatializer->attachOutput(newOutput, activeTracksMasks);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp:671:    } else if (mSpatializer->getLevel() == Spatialization::Level::NONE &&
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp:672:               mSpatializer->getOutput() != AUDIO_IO_HANDLE_NONE) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp:673:        audio_io_handle_t output = mSpatializer->detachOutput();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp:696:    if (mSpatializer == nullptr) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp:704:    if (mSpatializer == nullptr) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp:707:    audio_io_handle_t output = mSpatializer->getOutput();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp:713:    mSpatializer->updateActiveTracks(activeTracksMasks);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp:1358:        if (mSpatializer != nullptr) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp:1359:            std::string dumpString = mSpatializer->toString(1 /* level */);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp:1362:            String8 spatializerPtr = String8::format("Spatializer no supportted on this device\n");
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/Spatializer.cpp:114:            : mSpatializer(spatializer) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/Spatializer.cpp:161:        sp<Spatializer> spatializer = mSpatializer.promote();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/Spatializer.cpp:212:    wp<Spatializer> mSpatializer;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/Spatializer.cpp:521:    if (mSpatializerCallback != nullptr) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/Spatializer.cpp:522:        if (IInterface::asBinder(callback) == IInterface::asBinder(mSpatializerCallback)) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/Spatializer.cpp:524:                __func__, mSpatializerCallback.get());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/Spatializer.cpp:528:            __func__, mSpatializerCallback.get());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/Spatializer.cpp:535:        mSpatializerCallback = callback;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/Spatializer.cpp:547:        mSpatializerCallback.clear();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/Spatializer.cpp:577:        callback = mSpatializerCallback;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/Spatializer.cpp:698:        if (mSpatializerCallback == nullptr) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/Spatializer.cpp:702:        sp<IBinder> binder = IInterface::asBinder(mSpatializerCallback);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/Spatializer.cpp:704:        mSpatializerCallback.clear();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/Spatializer.cpp:1017:        callback = mSpatializerCallback;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/Spatializer.cpp:1054:        callback = mSpatializerCallback;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/tests/spatializer_tests.cpp:79:        mSpatializer = Spatializer::create(&mTestCallback, effectsFactoryHal);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/tests/spatializer_tests.cpp:80:        if (mSpatializer == nullptr) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/tests/spatializer_tests.cpp:84:        binder::Status status = mSpatializer->getSupportedLevels(&levels);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/tests/spatializer_tests.cpp:88:                mSpatializer->setLevel(level);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/tests/spatializer_tests.cpp:92:        mSpatializer->setOutput(sTestOutput);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/tests/spatializer_tests.cpp:96:        if (mSpatializer == nullptr) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/tests/spatializer_tests.cpp:99:        mSpatializer->setLevel(Spatialization::Level::NONE);
+=== audio_effects_config / EffectsConfig / AudioPolicyEffects ===
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.h:43: * With HIDL HAL, the configuration file `audio_effects.xml` will be loaded by libAudioHal. If this
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/audio_policy_config_vendor_1.mk:1:$(call soong_config_set_bool,frameworks_av,use_aosp_audio_effects_config,true)
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/audio_policy_config_vendor_1.mk:9:    aosp_audio_effects.xml \
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libeffects/config/include/media/EffectsConfig.h:38:constexpr const char* DEFAULT_NAME = "audio_effects.xml";
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libeffects/data/Android.bp:16:    name: "framework-audio_effects.xml",
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libeffects/data/Android.bp:17:    src: "audio_effects.xml",
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libeffects/data/Android.bp:18:    filename: "audio_effects.xml",
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libeffects/data/Android.bp:22:    name: "aosp_audio_effects.xml",
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libeffects/data/Android.bp:23:    src: "audio_effects.xml",
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libeffects/data/Android.bp:26:    enabled: select(soong_config_variable("frameworks_av", "use_aosp_audio_effects_config"), {
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/EffectMain.cpp:29:static const char* kDefaultConfigName = "audio_effects_config.xml";
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects.mk:17:PRODUCT_PACKAGES += audio_effects_config.xml
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects.mk:18:$(call soong_config_set_bool,hardware_interfaces_audio,use_default_audio_effects_config,true)
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml:5:         audio_effects.xml, with effect library names updated to AIDL libraries we currently have.
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml:18:         Existing audio_effects.xml should working without any change as long as:
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/Android.bp:507:    name: "audio_effects_config.xml",
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/Android.bp:508:    src: "audio_effects_config.xml",
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/Android.bp:510:    enabled: select(soong_config_variable("hardware_interfaces_audio", "use_default_audio_effects_config"), {
+=== AudioPolicyEffects::addDeviceEffect / EffectConfig ===
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-900-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-901-    // access to mInputSources and mOutputStreams requires mMutex;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-902-    loadProcessingChain(processings->preprocess, mInputSources);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-903-    loadProcessingChain(processings->postprocess, mOutputStreams);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-904-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp:905:    // access to mDeviceEffects requires mDeviceEffectsMutex
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp:906:    loadDeviceProcessingChain(processings->deviceprocess, mDeviceEffects);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-907-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-908-    return skippedElements;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-909-}
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-910-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-911-status_t AudioPolicyEffects::loadAudioEffectConfigLegacy_l(const char *path)
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-932-    return NO_ERROR;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-933-}
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-934-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-935-void AudioPolicyEffects::initDefaultDeviceEffects()
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-936-{
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp:937:    std::lock_guard _l(mDeviceEffectsMutex);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp:938:    for (const auto& deviceEffectsIter : mDeviceEffects) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp:939:        const auto& deviceEffects =  deviceEffectsIter.second;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp:940:        for (const auto& effectDesc : *deviceEffects->mEffectDescriptors) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-941-            AttributionSourceState attributionSource;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-942-            attributionSource.packageName = "android";
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-943-            attributionSource.token = sp<BBinder>::make();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-944-            sp<AudioEffect> fx = sp<AudioEffect>::make(attributionSource);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-945-            fx->set(EFFECT_UUID_NULL, &effectDesc->mUuid, 0 /* priority */, nullptr /* callback */,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-946-                    AUDIO_SESSION_DEVICE, AUDIO_IO_HANDLE_NONE,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp:947:                    AudioDeviceTypeAddr{deviceEffects->getDeviceType(),
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp:948:                                        deviceEffects->getDeviceAddress()});
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-949-            status_t status = fx->initCheck();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-950-            if (status != NO_ERROR && status != ALREADY_EXISTS) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-951-                ALOGE("%s(): failed to create Fx %s on port type=%d address=%s", __func__,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp:952:                      effectDesc->mName.c_str(), deviceEffects->getDeviceType(),
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp:953:                      deviceEffects->getDeviceAddress().c_str());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-954-                // fx goes out of scope and strong ref on AudioEffect is released
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-955-                continue;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-956-            }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-957-            fx->setEnabled(true);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-958-            ALOGV("%s(): create Fx %s added on port type=%d address=%s", __func__,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp:959:                  effectDesc->mName.c_str(), deviceEffects->getDeviceType(),
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp:960:                  deviceEffects->getDeviceAddress().c_str());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp:961:            deviceEffects->mEffects.push_back(std::move(fx));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-962-        }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-963-    }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-964-}
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-965-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-966-} // namespace android
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.h-115-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.h-116-    // Remove the default stream effect from wherever it's attached.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.h-117-    status_t removeStreamDefaultEffect(audio_unique_id_t id) EXCLUDES_AudioPolicyEffects_Mutex;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.h-118-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.h-119-    // Initializes the Effects (AudioSystem must be ready as this creates audio client objects).
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.h:120:    void initDefaultDeviceEffects() EXCLUDES(mDeviceEffectsMutex) EXCLUDES_EffectHandle_Mutex;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.h-121-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.h-122-private:
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.h-123-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.h-124-    // class to store the description of an effects and its parameters
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.h-125-    // as defined in audio_effects.conf
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.h-198-        const std::string mDeviceAddress;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.h-199-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.h-200-    };
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.h-201-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.h-202-    status_t loadAudioEffectConfig_ll(const sp<EffectsFactoryHalInterface>& effectsFactoryHal)
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.h:203:            REQUIRES(mMutex, mDeviceEffectsMutex);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.h-204-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.h-205-    // Legacy: Begin methods below.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.h-206-    // Parse audio_effects.conf - called from constructor.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.h-207-    status_t loadAudioEffectConfigLegacy_l(const char* path) REQUIRES(mMutex);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.h-208-
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.h-264-    // Automatic output effects are unique for an audio_session_t.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.h-265-    std::map<audio_session_t, std::shared_ptr<EffectVector>> mOutputSessions
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.h-266-            GUARDED_BY(mMutex);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.h-267-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.h-268-    /**
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.h:269:     * @brief mDeviceEffects map of device effects indexed by the device address
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.h-270-     */
+=== AudioFlinger EffectConfig / Spatializer init ===
+/*
+**
+** Copyright 2021, The Android Open Source Project
+**
+** Licensed under the Apache License, Version 2.0 (the "License");
+** you may not use this file except in compliance with the License.
+** You may obtain a copy of the License at
+**
+**     http://www.apache.org/licenses/LICENSE-2.0
+**
+** Unless required by applicable law or agreed to in writing, software
+** distributed under the License is distributed on an "AS IS" BASIS,
+** WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+** See the License for the specific language governing permissions and
+** limitations under the License.
+*/
+
+#include <string>
+#define LOG_TAG "Spatializer"
+//#define LOG_NDEBUG 0
+#include <utils/Log.h>
+
+#include "Spatializer.h"
+#include "SpatializerHelper.h"
+
+// go/keep-sorted start
+#include <android/content/AttributionSourceState.h>
+#include <android/sysprop/BluetoothProperties.sysprop.h>
+#include <audio_utils/fixedfft.h>
+#include <audio_utils/threads.h>
+#include <cutils/bitops.h>
+#include <hardware/sensors.h>
+#include <media/MediaMetricsItem.h>
+#include <media/QuaternionUtil.h>
+#include <media/ShmemCompat.h>
+#include <media/stagefright/foundation/AHandler.h>
+#include <media/stagefright/foundation/AMessage.h>
+#include <mediautils/SchedulingPolicyService.h>
+#include <mediautils/ServiceUtilities.h>
+#include <utils/Thread.h>
+// go/keep-sorted end
+
+// go/keep-sorted start
+#include <algorithm>
+#include <inttypes.h>
+#include <limits.h>
+#include <stdint.h>
+#include <sys/types.h>
+// go/keep-sorted end
+
+namespace android {
+
+using aidl_utils::binderStatusFromStatusT;
+using aidl_utils::statusTFromBinderStatus;
+using android::content::AttributionSourceState;
+using binder::Status;
+using internal::ToString;
+using media::HeadTrackingMode;
+using media::Pose3f;
+using media::SensorPoseProvider;
+using media::audio::common::HeadTracking;
+using media::audio::common::Spatialization;
+
+using namespace std::chrono_literals;
+
+static audio_channel_mask_t getMaxChannelMask(
+        const std::vector<audio_channel_mask_t>& masks, size_t channelLimit = SIZE_MAX) {
+    uint32_t maxCount = 0;
+    audio_channel_mask_t maxMask = AUDIO_CHANNEL_NONE;
+    for (auto mask : masks) {
+        const size_t count = audio_channel_count_from_out_mask(mask);
+        if (count > channelLimit) continue;  // ignore masks greater than channelLimit
+        if (count > maxCount) {
+            maxMask = mask;
+            maxCount = count;
+        }
+    }
+    return maxMask;
+}
+
+static std::vector<float> recordFromTranslationRotationVector(
+        const std::vector<float>& trVector) {
+    auto headToStageOpt = Pose3f::fromVector(trVector);
+    if (!headToStageOpt) return {};
+
+    const auto stageToHead = headToStageOpt.value().inverse();
+    const auto stageToHeadTranslation = stageToHead.translation();
+    constexpr float RAD_TO_DEGREE = 180.f / M_PI;
+    std::vector<float> record{
+        stageToHeadTranslation[0], stageToHeadTranslation[1], stageToHeadTranslation[2],
+        0.f, 0.f, 0.f};
+    media::quaternionToAngles(stageToHead.rotation(), &record[3], &record[4], &record[5]);
+    record[3] *= RAD_TO_DEGREE;
+    record[4] *= RAD_TO_DEGREE;
+    record[5] *= RAD_TO_DEGREE;
+    return record;
+}
+
+template<typename T>
+static constexpr const T& safe_clamp(const T& value, const T& low, const T& high) {
+    if constexpr (std::is_floating_point_v<T>) {
+        return value != value /* constexpr isnan */
+                ? low : std::clamp(value, low, high);
+    } else /* constexpr */ {
+        return std::clamp(value, low, high);
+    }
+}
+
+// ---------------------------------------------------------------------------
+
+class Spatializer::EngineCallbackHandler : public AHandler {
+public:
+    EngineCallbackHandler(wp<Spatializer> spatializer)
+            : mSpatializer(spatializer) {
+    }
+
+    enum {
+        // Device state callbacks
+        kWhatOnFramesProcessed,    // AudioEffect::EVENT_FRAMES_PROCESSED
+        kWhatOnHeadToStagePose,    // SpatializerPoseController::Listener::onHeadToStagePose
+=== SpatializerPolicyCallback / Spatializer::supportsHeadTracking / create ===
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp:363:            // Unlock as Spatializer::create() will use the callback and acquire the
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp:366:            mSpatializer = Spatializer::create(this, effectsFactoryHal);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/Spatializer.cpp:255:sp<Spatializer> Spatializer::create(SpatializerPolicyCallback* callback,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/tests/spatializer_tests.cpp:79:        mSpatializer = Spatializer::create(&mTestCallback, effectsFactoryHal);
+=== audio_effects_config.xml examples in AOSP ===
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml

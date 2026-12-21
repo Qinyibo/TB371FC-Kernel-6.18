@@ -1,0 +1,1260 @@
+{
+  "gate": {
+    "time": "2026-12-21T05:29:56+08:00",
+    "bootTag": "a5f6819a782e",
+    "dual": true,
+    "adbd": 713,
+    "interactive": false,
+    "screenOn": false,
+    "unlocked": false,
+    "muted": false,
+    "displayCount": 1,
+    "orientation": [
+      "1"
+    ],
+    "playing": 0
+  },
+  "scope": "SF retained display frames only. Passive snapshot; no fixed workload.",
+  "frames": [
+    {
+      "index": 0,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.9444,
+      "Expected": [
+        12.89,
+        21.39,
+        21.39
+      ],
+      "Actual": [
+        13.24,
+        14.8,
+        21.39
+      ]
+    },
+    {
+      "index": 1,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944484,
+      "Expected": [
+        33.72,
+        42.22,
+        42.22
+      ],
+      "Actual": [
+        34.18,
+        36.45,
+        42.22
+      ]
+    },
+    {
+      "index": 2,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944506,
+      "Expected": [
+        54.56,
+        63.06,
+        63.06
+      ],
+      "Actual": [
+        54.84,
+        57.54,
+        63.06
+      ]
+    },
+    {
+      "index": 3,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944474,
+      "Expected": [
+        75.39,
+        83.89,
+        83.89
+      ],
+      "Actual": [
+        75.63,
+        77.79,
+        83.89
+      ]
+    },
+    {
+      "index": 4,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944486,
+      "Expected": [
+        96.22,
+        104.72,
+        104.72
+      ],
+      "Actual": [
+        96.47,
+        99.03,
+        104.72
+      ]
+    },
+    {
+      "index": 5,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944448,
+      "Expected": [
+        117.06,
+        125.56,
+        125.56
+      ],
+      "Actual": [
+        117.61,
+        121.14,
+        125.56
+      ]
+    },
+    {
+      "index": 6,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Late Start",
+      "Vsync Period": 6.944411,
+      "Expected": [
+        137.89,
+        146.39,
+        146.39
+      ],
+      "Actual": [
+        140.31,
+        141.46,
+        146.39
+      ]
+    },
+    {
+      "index": 7,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944476,
+      "Expected": [
+        158.72,
+        167.22,
+        167.22
+      ],
+      "Actual": [
+        158.95,
+        162.52,
+        167.22
+      ]
+    },
+    {
+      "index": 8,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944468,
+      "Expected": [
+        179.56,
+        188.06,
+        188.06
+      ],
+      "Actual": [
+        179.97,
+        183.72,
+        188.06
+      ]
+    },
+    {
+      "index": 9,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944419,
+      "Expected": [
+        200.39,
+        208.89,
+        208.89
+      ],
+      "Actual": [
+        200.84,
+        202.27,
+        208.89
+      ]
+    },
+    {
+      "index": 10,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944387,
+      "Expected": [
+        221.22,
+        229.72,
+        229.72
+      ],
+      "Actual": [
+        221.54,
+        224.23,
+        229.72
+      ]
+    },
+    {
+      "index": 11,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944439,
+      "Expected": [
+        242.06,
+        250.56,
+        250.56
+      ],
+      "Actual": [
+        242.37,
+        244.76,
+        250.56
+      ]
+    },
+    {
+      "index": 12,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944437,
+      "Expected": [
+        262.89,
+        271.39,
+        271.39
+      ],
+      "Actual": [
+        263.21,
+        266.35,
+        271.39
+      ]
+    },
+    {
+      "index": 13,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944432,
+      "Expected": [
+        325.39,
+        333.89,
+        333.89
+      ],
+      "Actual": [
+        325.92,
+        327.66,
+        333.89
+      ]
+    },
+    {
+      "index": 14,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Late Start",
+      "Vsync Period": 6.944486,
+      "Expected": [
+        346.22,
+        354.72,
+        354.72
+      ],
+      "Actual": [
+        350.13,
+        351.52,
+        354.72
+      ]
+    },
+    {
+      "index": 15,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944466,
+      "Expected": [
+        367.06,
+        375.56,
+        375.56
+      ],
+      "Actual": [
+        367.44,
+        369.18,
+        375.56
+      ]
+    },
+    {
+      "index": 16,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944485,
+      "Expected": [
+        387.89,
+        396.39,
+        396.39
+      ],
+      "Actual": [
+        388.17,
+        390.51,
+        396.39
+      ]
+    },
+    {
+      "index": 17,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.94446,
+      "Expected": [
+        408.72,
+        417.22,
+        417.22
+      ],
+      "Actual": [
+        409.15,
+        412.98,
+        417.22
+      ]
+    },
+    {
+      "index": 18,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944448,
+      "Expected": [
+        429.56,
+        438.06,
+        438.06
+      ],
+      "Actual": [
+        430.22,
+        431.84,
+        438.06
+      ]
+    },
+    {
+      "index": 19,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944434,
+      "Expected": [
+        450.39,
+        458.89,
+        458.89
+      ],
+      "Actual": [
+        451.09,
+        452.44,
+        458.89
+      ]
+    },
+    {
+      "index": 20,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944389,
+      "Expected": [
+        471.22,
+        479.72,
+        479.72
+      ],
+      "Actual": [
+        471.89,
+        473.15,
+        479.72
+      ]
+    },
+    {
+      "index": 21,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944364,
+      "Expected": [
+        492.06,
+        500.56,
+        500.56
+      ],
+      "Actual": [
+        492.43,
+        495.52,
+        500.56
+      ]
+    },
+    {
+      "index": 22,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944372,
+      "Expected": [
+        512.89,
+        521.39,
+        521.39
+      ],
+      "Actual": [
+        513.55,
+        516.12,
+        521.39
+      ]
+    },
+    {
+      "index": 23,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944371,
+      "Expected": [
+        533.72,
+        542.22,
+        542.22
+      ],
+      "Actual": [
+        534.34,
+        535.48,
+        542.22
+      ]
+    },
+    {
+      "index": 24,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944376,
+      "Expected": [
+        554.55,
+        563.05,
+        563.05
+      ],
+      "Actual": [
+        555.77,
+        556.75,
+        563.06
+      ]
+    },
+    {
+      "index": 25,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944404,
+      "Expected": [
+        575.39,
+        583.89,
+        583.89
+      ],
+      "Actual": [
+        575.73,
+        577.24,
+        583.89
+      ]
+    },
+    {
+      "index": 26,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944428,
+      "Expected": [
+        596.22,
+        604.72,
+        604.72
+      ],
+      "Actual": [
+        596.46,
+        599.7,
+        604.72
+      ]
+    },
+    {
+      "index": 27,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944462,
+      "Expected": [
+        617.06,
+        625.56,
+        625.56
+      ],
+      "Actual": [
+        617.11,
+        620.54,
+        625.56
+      ]
+    },
+    {
+      "index": 28,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944497,
+      "Expected": [
+        637.89,
+        646.39,
+        646.39
+      ],
+      "Actual": [
+        638.09,
+        641.36,
+        646.39
+      ]
+    },
+    {
+      "index": 29,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944494,
+      "Expected": [
+        658.72,
+        667.22,
+        667.22
+      ],
+      "Actual": [
+        658.95,
+        662.29,
+        667.22
+      ]
+    },
+    {
+      "index": 30,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944479,
+      "Expected": [
+        679.56,
+        688.06,
+        688.06
+      ],
+      "Actual": [
+        679.94,
+        681.46,
+        688.06
+      ]
+    },
+    {
+      "index": 31,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.94449,
+      "Expected": [
+        700.39,
+        708.89,
+        708.89
+      ],
+      "Actual": [
+        700.83,
+        704.52,
+        708.89
+      ]
+    },
+    {
+      "index": 32,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944465,
+      "Expected": [
+        721.22,
+        729.72,
+        729.72
+      ],
+      "Actual": [
+        721.35,
+        725.03,
+        729.72
+      ]
+    },
+    {
+      "index": 33,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944433,
+      "Expected": [
+        742.06,
+        750.56,
+        750.56
+      ],
+      "Actual": [
+        742.15,
+        744.64,
+        750.56
+      ]
+    },
+    {
+      "index": 34,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944433,
+      "Expected": [
+        762.89,
+        771.39,
+        771.39
+      ],
+      "Actual": [
+        762.94,
+        766.4,
+        771.39
+      ]
+    },
+    {
+      "index": 35,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944468,
+      "Expected": [
+        783.72,
+        792.22,
+        792.22
+      ],
+      "Actual": [
+        783.78,
+        787.28,
+        792.23
+      ]
+    },
+    {
+      "index": 36,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944478,
+      "Expected": [
+        804.56,
+        813.06,
+        813.06
+      ],
+      "Actual": [
+        804.65,
+        808.14,
+        813.06
+      ]
+    },
+    {
+      "index": 37,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944511,
+      "Expected": [
+        825.39,
+        833.89,
+        833.89
+      ],
+      "Actual": [
+        825.48,
+        828.13,
+        833.89
+      ]
+    },
+    {
+      "index": 38,
+      "Prediction State": "Valid",
+      "Jank Type": "SurfaceFlinger deadline missed (while in GPU comp)",
+      "Present Metadata": "Late Present",
+      "Finish Metadata": "Late Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944515,
+      "Expected": [
+        846.23,
+        854.73,
+        854.73
+      ],
+      "Actual": [
+        846.48,
+        848.98,
+        861.67
+      ]
+    },
+    {
+      "index": 39,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.94452,
+      "Expected": [
+        867.06,
+        875.56,
+        875.56
+      ],
+      "Actual": [
+        867.31,
+        869.19,
+        875.56
+      ]
+    },
+    {
+      "index": 40,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944489,
+      "Expected": [
+        887.89,
+        896.39,
+        896.39
+      ],
+      "Actual": [
+        888.17,
+        890.36,
+        896.39
+      ]
+    },
+    {
+      "index": 41,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944452,
+      "Expected": [
+        908.72,
+        917.22,
+        917.22
+      ],
+      "Actual": [
+        908.98,
+        910.73,
+        917.22
+      ]
+    },
+    {
+      "index": 42,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944396,
+      "Expected": [
+        929.56,
+        938.06,
+        938.06
+      ],
+      "Actual": [
+        929.6,
+        932.28,
+        938.06
+      ]
+    },
+    {
+      "index": 43,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.94436,
+      "Expected": [
+        950.39,
+        958.89,
+        958.89
+      ],
+      "Actual": [
+        951.42,
+        954.65,
+        958.89
+      ]
+    },
+    {
+      "index": 44,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944341,
+      "Expected": [
+        971.22,
+        979.72,
+        979.72
+      ],
+      "Actual": [
+        971.28,
+        974.17,
+        979.72
+      ]
+    },
+    {
+      "index": 45,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944359,
+      "Expected": [
+        992.06,
+        1000.56,
+        1000.56
+      ],
+      "Actual": [
+        992.41,
+        995.79,
+        1000.56
+      ]
+    },
+    {
+      "index": 46,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944406,
+      "Expected": [
+        1012.89,
+        1021.39,
+        1021.39
+      ],
+      "Actual": [
+        1012.95,
+        1017.93,
+        1021.39
+      ]
+    },
+    {
+      "index": 47,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944429,
+      "Expected": [
+        1033.72,
+        1042.22,
+        1042.22
+      ],
+      "Actual": [
+        1033.89,
+        1038.36,
+        1042.22
+      ]
+    },
+    {
+      "index": 48,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944475,
+      "Expected": [
+        1054.56,
+        1063.06,
+        1063.06
+      ],
+      "Actual": [
+        1054.71,
+        1058.82,
+        1063.06
+      ]
+    },
+    {
+      "index": 49,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944467,
+      "Expected": [
+        1075.39,
+        1083.89,
+        1083.89
+      ],
+      "Actual": [
+        1075.7,
+        1078.09,
+        1083.89
+      ]
+    },
+    {
+      "index": 50,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944495,
+      "Expected": [
+        1096.22,
+        1104.72,
+        1104.72
+      ],
+      "Actual": [
+        1096.36,
+        1099.72,
+        1104.72
+      ]
+    },
+    {
+      "index": 51,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944486,
+      "Expected": [
+        1117.06,
+        1125.56,
+        1125.56
+      ],
+      "Actual": [
+        1117.24,
+        1120.12,
+        1125.56
+      ]
+    },
+    {
+      "index": 52,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944449,
+      "Expected": [
+        1137.89,
+        1146.39,
+        1146.39
+      ],
+      "Actual": [
+        1137.96,
+        1140.67,
+        1146.39
+      ]
+    },
+    {
+      "index": 53,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.94442,
+      "Expected": [
+        1158.72,
+        1167.22,
+        1167.22
+      ],
+      "Actual": [
+        1159.04,
+        1160.53,
+        1167.22
+      ]
+    },
+    {
+      "index": 54,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944374,
+      "Expected": [
+        1179.56,
+        1188.06,
+        1188.06
+      ],
+      "Actual": [
+        1179.98,
+        1183.13,
+        1188.06
+      ]
+    },
+    {
+      "index": 55,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944382,
+      "Expected": [
+        1200.39,
+        1208.89,
+        1208.89
+      ],
+      "Actual": [
+        1200.68,
+        1202.97,
+        1208.89
+      ]
+    },
+    {
+      "index": 56,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944397,
+      "Expected": [
+        1221.22,
+        1229.72,
+        1229.72
+      ],
+      "Actual": [
+        1221.28,
+        1224.49,
+        1229.72
+      ]
+    },
+    {
+      "index": 57,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944381,
+      "Expected": [
+        1242.05,
+        1250.55,
+        1250.55
+      ],
+      "Actual": [
+        1242.12,
+        1245.16,
+        1250.56
+      ]
+    },
+    {
+      "index": 58,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944448,
+      "Expected": [
+        1262.89,
+        1271.39,
+        1271.39
+      ],
+      "Actual": [
+        1262.95,
+        1266.18,
+        1271.39
+      ]
+    },
+    {
+      "index": 59,
+      "Prediction State": "Valid",
+      "Jank Type": "None",
+      "Present Metadata": "On Time Present",
+      "Finish Metadata": "On Time Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944454,
+      "Expected": [
+        1283.72,
+        1292.22,
+        1292.22
+      ],
+      "Actual": [
+        1283.86,
+        1289.06,
+        1292.22
+      ]
+    },
+    {
+      "index": 60,
+      "Prediction State": "Valid",
+      "Jank Type": "Display not ON",
+      "Present Metadata": "Unknown Present",
+      "Finish Metadata": "Unknown Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944455,
+      "Expected": [
+        1304.56,
+        1313.06,
+        1313.06
+      ],
+      "Actual": [
+        1534.5,
+        1537.0,
+        1537.0
+      ]
+    },
+    {
+      "index": 61,
+      "Prediction State": "Valid",
+      "Jank Type": "Display not ON",
+      "Present Metadata": "Unknown Present",
+      "Finish Metadata": "Unknown Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944455,
+      "Expected": [
+        1547.61,
+        1556.11,
+        1556.11
+      ],
+      "Actual": [
+        1547.71,
+        1550.05,
+        1550.05
+      ]
+    },
+    {
+      "index": 62,
+      "Prediction State": "Valid",
+      "Jank Type": "Display not ON",
+      "Present Metadata": "Unknown Present",
+      "Finish Metadata": "Unknown Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944455,
+      "Expected": [
+        2200.39,
+        2208.89,
+        2208.89
+      ],
+      "Actual": [
+        2200.45,
+        2200.89,
+        2200.89
+      ]
+    },
+    {
+      "index": 63,
+      "Prediction State": "Valid",
+      "Jank Type": "Display not ON",
+      "Present Metadata": "Unknown Present",
+      "Finish Metadata": "Unknown Finish",
+      "Start Metadata": "Unknown Start",
+      "Vsync Period": 6.944455,
+      "Expected": [
+        2825.39,
+        2833.89,
+        2833.89
+      ],
+      "Actual": [
+        2826.88,
+        2827.65,
+        2827.65
+      ]
+    }
+  ],
+  "summary": {
+    "count": 64,
+    "validDisplayFrames": 60,
+    "jank": {
+      "None": 59,
+      "SurfaceFlinger deadline missed (while in GPU comp)": 1,
+      "Display not ON": 4
+    },
+    "vsyncPeriodMedianMs": 6.944448,
+    "validAdjacentIntervals": 59,
+    "intervalsMs": {
+      "20.83": 38,
+      "20.84": 18,
+      "62.5": 1,
+      "27.78": 1,
+      "13.89": 1
+    },
+    "nearThreePeriods": 56,
+    "intervalMedianMs": 20.83
+  },
+  "code": [
+    "a5a6067f87734b40920c08bfd812ea871b9e82020cb9a0998d24f4a9523e4668  /system/bin/surfaceflinger",
+    "431c1b25c041aef8690c2a807b94f967ec89702d8972c8cf5df3c74673d34fb7  /system/lib64/libhwui.so"
+  ]
+}

@@ -1,0 +1,189 @@
+=== DynamicsProcessing descriptor flags ===
+=== AudioFlinger Device Effects dump ===
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.cpp-203-    if (effectsFactory != 0) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.cpp-204-        status = effectsFactory->createEffect(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.cpp-205-                pEffectUuid, sessionId, AUDIO_IO_HANDLE_NONE, deviceId, effect);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.cpp-206-    }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.cpp-207-    return status;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.cpp-208-}
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.cpp-209-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.cpp-210-void DeviceEffectManager::dump(int fd)
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.cpp-211-{
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.cpp-212-    afutils::FallibleLockGuard l{mutex()};
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.cpp-213-    if (!l) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.cpp-214-        String8 result("DeviceEffectManager may be deadlocked\n");
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.cpp-215-        write(fd, result.c_str(), result.size());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.cpp-216-    }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.cpp-217-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.cpp:218:    String8 heading("\nDevice Effects:\n");
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.cpp-219-    write(fd, heading.c_str(), heading.size());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.cpp-220-    for (const auto& iter : mDeviceEffects) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.cpp-221-        String8 outStr;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.cpp-222-        outStr.appendFormat("%*sEffect for device %s address %s:\n", 2, "",
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.cpp-223-                ::android::toString(iter.first.mType).c_str(), iter.first.getAddress());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.cpp-224-        for (const auto& effect : iter.second) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.cpp-225-            write(fd, outStr.c_str(), outStr.size());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.cpp-226-            effect->dump2(fd, 4);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.cpp-227-        }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.cpp-228-    }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.cpp-229-}
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.cpp-230-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.cpp-231-size_t DeviceEffectManager::removeEffect(const sp<IAfDeviceEffectProxy>& effect)
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.cpp-232-{
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.cpp-233-    audio_utils::lock_guard _l(mutex());
+=== AudioEffect::set AUDIO_SESSION_DEVICE / createEffect ===
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.h-82-private:
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.h-83-    static status_t checkEffectCompatibility(const effect_descriptor_t *desc);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.h-84-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.h-85-    audio_utils::mutex& mutex() const RETURN_CAPABILITY(audio_utils::DeviceEffectManager_Mutex) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.h-86-       return mMutex;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.h-87-   }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.h-88-    mutable audio_utils::mutex mMutex{audio_utils::MutexOrder::kDeviceEffectManager_Mutex};
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.h-89-    const sp<IAfDeviceEffectManagerCallback> mAfDeviceEffectManagerCallback;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.h-90-    const sp<DeviceEffectManagerCallback> mMyCallback;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.h-91-    std::map<AudioDeviceTypeAddr, std::vector<sp<IAfDeviceEffectProxy>>>
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.h:92:            mDeviceEffects GUARDED_BY(mutex());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.h-93-};
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.h-94-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.h-95-class DeviceEffectManagerCallback : public EffectCallbackInterface {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.h-96-public:
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.h-97-    explicit DeviceEffectManagerCallback(DeviceEffectManager& manager)
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.h-98-        : mManager(manager) {}
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.h-99-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.h-100-    status_t createEffectHal(const effect_uuid_t *pEffectUuid,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.h-101-            int32_t sessionId, int32_t deviceId, sp<EffectHalInterface> *effect) final {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/DeviceEffectManager.h-102-                return mManager.createEffectHal(pEffectUuid, sessionId, deviceId, effect);
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/AudioFlinger.cpp-672-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/AudioFlinger.cpp-673-    return ret;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/AudioFlinger.cpp-674-}
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/AudioFlinger.cpp-675-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/AudioFlinger.cpp-676-status_t AudioFlinger::addEffectToHal(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/AudioFlinger.cpp-677-        const struct audio_port_config *device, const sp<EffectHalInterface>& effect) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/AudioFlinger.cpp-678-    audio_utils::lock_guard lock(hardwareMutex());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/AudioFlinger.cpp-679-    if (auto it = mAudioHwDevs.find(device->ext.device.hw_module);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/AudioFlinger.cpp-680-            it != mAudioHwDevs.end()) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/AudioFlinger.cpp-681-        const AudioHwDevice* const audioHwDevice = it->second;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/AudioFlinger.cpp:682:        return audioHwDevice->hwDevice()->addDeviceEffect(device, effect);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/AudioFlinger.cpp-683-    } else {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/AudioFlinger.cpp-684-        return NO_INIT;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/AudioFlinger.cpp-685-    }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/AudioFlinger.cpp-686-}
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/AudioFlinger.cpp-687-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/AudioFlinger.cpp-688-status_t AudioFlinger::removeEffectFromHal(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/AudioFlinger.cpp-689-        const struct audio_port_config *device, const sp<EffectHalInterface>& effect) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/AudioFlinger.cpp-690-    audio_utils::lock_guard lock(hardwareMutex());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/AudioFlinger.cpp-691-    if (auto it = mAudioHwDevs.find(device->ext.device.hw_module);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/AudioFlinger.cpp-692-            it != mAudioHwDevs.end()) {
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/tests/Threads_tests.cpp-399-    status_t createAudioPatch(unsigned int, const struct audio_port_config*,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/tests/Threads_tests.cpp-400-                              unsigned int, const struct audio_port_config*,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/tests/Threads_tests.cpp-401-                              audio_patch_handle_t*) override { return NO_ERROR; }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/tests/Threads_tests.cpp-402-    status_t releaseAudioPatch(audio_patch_handle_t) override { return NO_ERROR; }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/tests/Threads_tests.cpp-403-    status_t getAudioPort(struct audio_port*) override { return NO_ERROR; }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/tests/Threads_tests.cpp-404-    status_t getAudioPort(struct audio_port_v7*) override { return NO_ERROR; }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/tests/Threads_tests.cpp-405-    status_t setAudioPortConfig(const struct audio_port_config*) override { return NO_ERROR; }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/tests/Threads_tests.cpp-406-    status_t getMicrophones(std::vector<audio_microphone_characteristic_t>*) override {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/tests/Threads_tests.cpp-407-        return NO_ERROR;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/tests/Threads_tests.cpp-408-    }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/tests/Threads_tests.cpp:409:    status_t addDeviceEffect(const struct audio_port_config*, sp<EffectHalInterface>) override {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/tests/Threads_tests.cpp-410-        return NO_ERROR;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/tests/Threads_tests.cpp-411-    }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/tests/Threads_tests.cpp-412-    status_t removeDeviceEffect(const struct audio_port_config*, sp<EffectHalInterface>) override {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/tests/Threads_tests.cpp-413-        return NO_ERROR;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/tests/Threads_tests.cpp-414-    }
+=== SpatializerSw descriptor ===
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.h-41-  private:
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.h-42-    std::unordered_map<Spatializer::Tag, Spatializer> mParamsMap;
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.h-43-};
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.h-44-
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.h-45-class SpatializerSw final : public EffectImpl {
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.h-46-  public:
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.h-47-    static const std::string kEffectName;
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.h-48-    static const Capability kCapability;
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.h:49:    static const Descriptor kDescriptor;
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.h-50-    ~SpatializerSw();
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.h-51-
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.h-52-    ndk::ScopedAStatus getDescriptor(Descriptor* _aidl_return) override;
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.h-53-    ndk::ScopedAStatus setParameterSpecific(const Parameter::Specific& specific)
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.h-54-            REQUIRES(mImplMutex) override;
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.h-55-    ndk::ScopedAStatus getParameterSpecific(const Parameter::Id& id, Parameter::Specific* specific)
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.h-56-            REQUIRES(mImplMutex) override;
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.h-57-
+--
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.cpp-51-    return EX_NONE;
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.cpp-52-}
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.cpp-53-
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.cpp-54-extern "C" binder_exception_t queryEffect(const AudioUuid* in_impl_uuid, Descriptor* _aidl_return) {
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.cpp-55-    if (!in_impl_uuid || *in_impl_uuid != getEffectImplUuidSpatializerSw()) {
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.cpp-56-        LOG(ERROR) << __func__ << "uuid not supported";
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.cpp-57-        return EX_ILLEGAL_ARGUMENT;
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.cpp-58-    }
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.cpp:59:    *_aidl_return = SpatializerSw::kDescriptor;
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.cpp-60-    return EX_NONE;
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.cpp-61-}
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.cpp-62-
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.cpp-63-namespace aidl::android::hardware::audio::effect {
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.cpp-64-
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.cpp-65-const std::string SpatializerSw::kEffectName = "SpatializerSw";
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.cpp-66-
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.cpp:67:const AudioChannelLayout kSupportedChannelMask =
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.cpp-68-        AudioChannelLayout::make<AudioChannelLayout::layoutMask>(
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.cpp-69-                AudioChannelLayout::LAYOUT_5POINT1);
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.cpp-70-const std::vector<Range::SpatializerRange> SpatializerSw::kRanges = {
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.cpp:71:        MAKE_RANGE(Spatializer, supportedChannelLayout, {kSupportedChannelMask},
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.cpp:72:                   {kSupportedChannelMask}),
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.cpp-73-        MAKE_RANGE(Spatializer, spatializationLevel, Spatialization::Level::NONE,
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.cpp-74-                   Spatialization::Level::BED_PLUS_OBJECTS),
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.cpp-75-        MAKE_RANGE(Spatializer, spatializationMode, Spatialization::Mode::BINAURAL,
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.cpp-76-                   Spatialization::Mode::TRANSAURAL),
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.cpp-77-        MAKE_RANGE(Spatializer, headTrackingSensorId, std::numeric_limits<int>::min(),
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.cpp-78-                   std::numeric_limits<int>::max()),
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.cpp-79-        MAKE_RANGE(Spatializer, headTrackingMode, HeadTracking::Mode::OTHER,
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.cpp-80-                   HeadTracking::Mode::RELATIVE_SCREEN),
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.cpp-81-        MAKE_RANGE(Spatializer, headTrackingConnectionMode,
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/SpatializerSw.cpp-82-                   HeadTracking::ConnectionMode::FRAMEWORK_PROCESSED,
+=== Audio HAL tb371fc source check ===
+$(call soong_config_set,tb371fc_audio,board_routes,true)
+$(call inherit-product, hardware/interfaces/audio/aidl/default/audio_effects.mk)
+PRODUCT_PACKAGES += com.android.hardware.audio
+PRODUCT_VENDOR_PROPERTIES += ro.audio.monitorRotation=true
+
+tb371fc_audio_files := \
+    audio_policy_configuration.xml \
+    primary_audio_policy_configuration.xml \
+    bluetooth_audio_policy_configuration_7_0.xml \
+    usb_audio_policy_configuration.xml \
+    r_submix_audio_policy_configuration.xml \
+    audio_policy_volumes.xml \
+    default_volume_tables.xml \
+    surround_sound_configuration_5_0.xml \
+    mixer_paths_tb371fc.xml \
+    init/init.tb371fc.audio.rc
+
+PRODUCT_COPY_FILES += $(foreach f,$(tb371fc_audio_files),\
+    device/lenovo/tb371fc/audio/$(notdir $(f)):$(TARGET_COPY_OUT_VENDOR)/etc/$(f))
+PRODUCT_PACKAGES += tb371fc.audio.usb.manifest
+=== V08 RAM & build status ===
+              total        used        free      shared  buff/cache   available
+Mem:          43.1G       42.7G      327.3M      780.0K      132.7M      104.1M
+Swap:         32.0G       26.6G        5.4G
+ 4044  9:30   S    8868 soong_ui
+ 4286  9:29   SN    47m siso
+ 4300  9:29   SN   4936 siso
+ 4327  9:29   SN    35g soong_build
+OUT_DIR=out
+SOONG_ONLY=false
+SOONG_SISO_RACING=true
+SOONG_INCREMENTAL_ANALYSIS=true
+============================================
+[100% 1/1] bootstrap blueprint
+Running globs...
+
+Globs changed, rerunning soong...
+One culprit glob (may be more): hardware/interfaces/audio/aidl/**/*.h
+ninja: 
+ninja: SISO_EXPERIMENTS=ignore-missing-out-in-depfile enabled
+
+ninja: ignore missing out error in depfile 
+

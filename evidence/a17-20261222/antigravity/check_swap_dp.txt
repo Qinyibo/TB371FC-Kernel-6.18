@@ -1,0 +1,73 @@
+=== free -h ===
+              total        used        free      shared  buff/cache   available
+Mem:          43.1G       42.7G      295.5M      744.0K      150.0M       80.7M
+Swap:         32.0G       28.3G        3.7G
+=== soong procs ===
+ 4044 10:52   S    9508 soong_ui
+ 4286 10:51   SN    49m siso
+ 4300 10:51   SN   4936 siso
+ 4327 10:51   SN    34g soong_build
+=== build.log ===
+34 /var/tmp/v08-jdsp-37487d7c/build.log
+TARGET_2ND_CPU_VARIANT=cortex-a15
+HOST_OS=linux
+HOST_OS_EXTRA=Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-Ubuntu-24.04-LTS
+HOST_CROSS_OS=windows
+BUILD_ID=CP4A.261205.010
+OUT_DIR=out
+SOONG_ONLY=false
+SOONG_SISO_RACING=true
+SOONG_INCREMENTAL_ANALYSIS=true
+============================================
+[100% 1/1] bootstrap blueprint
+Running globs...
+
+Globs changed, rerunning soong...
+One culprit glob (may be more): hardware/interfaces/audio/aidl/**/*.h
+ninja: 
+ninja: SISO_EXPERIMENTS=ignore-missing-out-in-depfile enabled
+
+ninja: ignore missing out error in depfile 
+
+=== DeviceEffectManager.cpp 260-340 ===
+        return false;
+    }
+    // restore suspended effects if the disconnected handle was enabled and the last one.
+    bool remove = (effect->removeHandle(handle) == 0) && (!effect->isPinned() || unpinIfLast);
+    if (remove) {
+        mManager.removeEffect(effect);
+        if (handle->enabled()) {
+            effectBase->checkSuspendOnEffectEnabled(false, false /*threadLocked*/);
+        }
+    }
+    return true;
+}
+
+bool DeviceEffectManagerCallback::isAudioPolicyReady() const {
+    return mManager.afDeviceEffectManagerCallback()->isAudioPolicyReady();
+}
+
+int DeviceEffectManagerCallback::newEffectId() const {
+    return mManager.afDeviceEffectManagerCallback()->nextUniqueId(AUDIO_UNIQUE_ID_USE_EFFECT);
+}
+
+} // namespace android
+=== dynamicProcessing dir ===
+Android.bp
+DynamicsProcessing.cpp
+DynamicsProcessing.h
+DynamicsProcessingContext.cpp
+DynamicsProcessingContext.h
+dsp
+=== onAudioSystemReady / initDefaultDeviceEffects callers ===
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-377-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-378-const IPermissionProvider& AudioPolicyService::getPermissionProvider() const {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-379-    return *mPermissionController;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-380-}
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-381-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp:382:void AudioPolicyService::onAudioSystemReady() {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-383-    sp<AudioPolicyEffects> audioPolicyEffects;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-384-    {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-385-        audio_utils::lock_guard _l(mMutex);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-386-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-387-        audioPolicyEffects = mAudioPolicyEffects;

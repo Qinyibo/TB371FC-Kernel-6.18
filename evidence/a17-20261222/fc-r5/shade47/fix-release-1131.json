@@ -1,0 +1,51 @@
+{
+  "source": "fix-release-1131",
+  "apk": "18a14ac71a6d9e91dafc4741bb9cb886dd6b479773b39eb9f03e92a444f9b1f8",
+  "actualCount": 40,
+  "evidence": {
+    "candidate": {
+      "count": 10,
+      "forwardingIssue": 6,
+      "interopIssue": 0,
+      "clearFailures": 4,
+      "anyIssue": 6,
+      "rootByScenario": {
+        "thenTap": 2,
+        "thenSingle": 2,
+        "cancelAfter": 2
+      },
+      "childByScenario": {}
+    },
+    "joint": {
+      "count": 10,
+      "forwardingIssue": 0,
+      "interopIssue": 0,
+      "clearFailures": 0,
+      "anyIssue": 0,
+      "rootByScenario": {},
+      "childByScenario": {}
+    },
+    "original": {
+      "count": 10,
+      "forwardingIssue": 6,
+      "interopIssue": 0,
+      "clearFailures": 4,
+      "anyIssue": 6,
+      "rootByScenario": {
+        "thenTap": 2,
+        "thenSingle": 2,
+        "cancelAfter": 2
+      },
+      "childByScenario": {}
+    },
+    "terminal": {
+      "count": 10,
+      "forwardingIssue": 0,
+      "interopIssue": 0,
+      "clearFailures": 0,
+      "anyIssue": 0,
+      "rootByScenario": {},
+      "childByScenario": {}
+    }
+  }
+}

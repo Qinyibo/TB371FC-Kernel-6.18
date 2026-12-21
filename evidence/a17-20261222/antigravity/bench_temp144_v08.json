@@ -1,0 +1,56 @@
+{
+  "active_rr": "renderRate=144.00 Hz\n    activeMode={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}\n    renderRate=144.00 Hz\n    activeMode={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}",
+  "cold_ms": 380,
+  "warm_ms": [
+    57,
+    57,
+    57,
+    55
+  ],
+  "gfx": {
+    "com.android.settings": {
+      "total_frames": 1266,
+      "janky_frames": 13,
+      "janky_pct": 1.03,
+      "p50_ms": 5,
+      "p90_ms": 6,
+      "p95_ms": 8,
+      "p99_ms": 15,
+      "missed_vsync": 0,
+      "deadline_missed": 13,
+      "gpu_p50_ms": 3,
+      "gpu_p99_ms": 6,
+      "vsync_med_ms": 6.944,
+      "vsync_n": 106
+    },
+    "com.android.launcher3": {
+      "total_frames": 779,
+      "janky_frames": 7,
+      "janky_pct": 0.9,
+      "p50_ms": 5,
+      "p90_ms": 5,
+      "p95_ms": 7,
+      "p99_ms": 12,
+      "missed_vsync": 0,
+      "deadline_missed": 7,
+      "gpu_p50_ms": 3,
+      "gpu_p99_ms": 6,
+      "vsync_med_ms": 6.944,
+      "vsync_n": 118
+    },
+    "com.android.systemui": {
+      "total_frames": 172,
+      "janky_frames": 3,
+      "janky_pct": 1.74,
+      "p50_ms": 5,
+      "p90_ms": 7,
+      "p95_ms": 12,
+      "p99_ms": 21,
+      "missed_vsync": 0,
+      "deadline_missed": 3,
+      "gpu_p50_ms": 3,
+      "gpu_p99_ms": 13
+    }
+  },
+  "restored_min_rr": "0.0"
+}

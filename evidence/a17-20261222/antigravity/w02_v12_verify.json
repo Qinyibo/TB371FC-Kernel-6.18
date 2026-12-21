@@ -1,0 +1,120 @@
+{
+  "tests": [
+    {
+      "name": "quiet_25s",
+      "kind": "none",
+      "usbAt": 15.765,
+      "triggerAt": null,
+      "event": null,
+      "success_delta": 2,
+      "fw_delta": 0,
+      "deauth_delta": 0,
+      "assoc_delta": 0,
+      "ath_err_delta": 0,
+      "same_adbd": true,
+      "same_port": true,
+      "tls_after": {
+        "ok": true,
+        "rc": 0,
+        "err": "",
+        "elapsed": 0.063
+      },
+      "log": [
+        "wakeup using \"no\" from /dev/rtc0 at Fri Feb 20 12:43:25 1970",
+        "ITER=1 ENTER 42.24 253.13",
+        "MEM_ERR=1",
+        "ITER=1 EXIT dur=[0.603873802 0.415197603] rsn=[193 PCIe PME] 43.29 257.91",
+        "ITER=2 ENTER 43.31 258.00",
+        "ITER=2 EXIT dur=[0.683764896 13.318706348] rsn=[193 PCIe PME] 57.37 263.54",
+        "ITER=3 ENTER 57.38 263.58",
+        "MEM_ERR=1",
+        "ITER=3 EXIT dur=[0.165713229 0.000000000] rsn=[Abort: Device a600000.usb failed to suspend: error -16] 57.60 265.05",
+        "ITER=4 ENTER 57.61 265.08",
+        "MEM_ERR=1",
+        "ITER=4 EXIT dur=[0.160695833 0.000000000] rsn=[Abort: Device a600000.usb failed to suspend: error -16] 57.82 266.46",
+        "ITER=5 ENTER 57.84 266.56",
+        "MEM_ERR=1"
+      ],
+      "wow": "WoWLAN is enabled: |  * wake up on disconnect |  * wake up on GTK rekeying failure"
+    },
+    {
+      "name": "adb_wake_4s",
+      "kind": "adb",
+      "usbAt": 5.157,
+      "triggerAt": 4.047,
+      "event": {
+        "ok": true,
+        "rc": 0,
+        "err": "",
+        "elapsed": 0.594
+      },
+      "success_delta": 2,
+      "fw_delta": 0,
+      "deauth_delta": 0,
+      "assoc_delta": 0,
+      "ath_err_delta": 0,
+      "same_adbd": true,
+      "same_port": true,
+      "tls_after": {
+        "ok": true,
+        "rc": 0,
+        "err": "",
+        "elapsed": 0.047
+      },
+      "log": [
+        "wakeup using \"no\" from /dev/rtc0 at Fri Feb 20 12:43:39 1970",
+        "ITER=1 ENTER 61.87 291.08",
+        "ITER=1 EXIT dur=[0.544810260 0.053661458] rsn=[193 PCIe PME] 62.55 295.74",
+        "ITER=2 ENTER 62.56 295.78",
+        "ITER=2 EXIT dur=[0.684816041 3.074433071] rsn=[193 PCIe PME] 66.36 301.28",
+        "ITER=3 ENTER 66.38 301.38",
+        "MEM_ERR=1",
+        "ITER=3 EXIT dur=[0.160848541 0.000000000] rsn=[Abort: Device a600000.usb failed to suspend: error -16] 66.60 302.76",
+        "ITER=4 ENTER 66.62 302.83",
+        "MEM_ERR=1",
+        "ITER=4 EXIT dur=[0.115827552 0.000000000] rsn=[Abort: Device a600000.usb failed to suspend: error -16] 66.79 303.92",
+        "RESTORED"
+      ],
+      "wow": "WoWLAN is enabled: |  * wake up on disconnect |  * wake up on GTK rekeying failure"
+    },
+    {
+      "name": "syn_wake_8s",
+      "kind": "syn",
+      "usbAt": 9.407,
+      "triggerAt": 8.078,
+      "event": {
+        "ok": true,
+        "elapsed": 0.141
+      },
+      "success_delta": 2,
+      "fw_delta": 0,
+      "deauth_delta": 0,
+      "assoc_delta": 0,
+      "ath_err_delta": 0,
+      "same_adbd": true,
+      "same_port": true,
+      "tls_after": {
+        "ok": true,
+        "rc": 0,
+        "err": "",
+        "elapsed": 0.141
+      },
+      "log": [
+        "wakeup using \"no\" from /dev/rtc0 at Fri Feb 20 12:43:50 1970",
+        "ITER=1 ENTER 70.79 329.35",
+        "ITER=1 EXIT dur=[0.575311406 0.019200885] rsn=[193 PCIe PME] 71.43 333.98",
+        "ITER=2 ENTER 71.45 334.07",
+        "ITER=2 EXIT dur=[0.718030000 7.056712184] rsn=[193 PCIe PME] 79.27 339.84",
+        "ITER=3 ENTER 79.28 339.87",
+        "MEM_ERR=1",
+        "ITER=3 EXIT dur=[0.178311146 0.000000000] rsn=[Abort: Device a600000.usb failed to suspend: error -16] 79.52 341.43",
+        "ITER=4 ENTER 79.54 341.51",
+        "MEM_ERR=1",
+        "ITER=4 EXIT dur=[0.141401667 0.000000000] rsn=[Abort: Device a600000.usb failed to suspend: error -16] 79.75 342.81",
+        "RESTORED"
+      ],
+      "wow": "WoWLAN is enabled: |  * wake up on disconnect |  * wake up on GTK rekeying failure"
+    }
+  ],
+  "post": "1 packets transmitted, 1 received, 0% packet loss, time 0ms\nrtt min/avg/max/mdev = 2.504/2.504/2.504/0.000 ms\nsh: <stdin>[2]: curl: inaccessible or not found\nWAKEUP_FILE=enabled\nVOL=[V] volume is 1 in range [0..15]"
+}

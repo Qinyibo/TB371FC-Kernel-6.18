@@ -1,0 +1,15 @@
+版本,测试组合,平板插头,电源,状态/结果,目标和实际限流 mA,板端电压 V,输入电流估计 A,输入功率估计 W,电池净充电 mA 正充负放,USB 数据状态,本地证据
+NET35,vivo 原线,正,FLOAT,21/10,500,4.861,0.477,2.32,-604,configured,usb-a2.log
+NET35,vivo 原线,反,FLOAT,21/10,500,4.862,0.478,2.32,-542,configured,usb-a4.log
+NET35,vivo 原线关调试,反,FLOAT,21/10,500,4.860,0.477,2.32,-567,not attached,usb-a-debugoff2.log
+NET35,vivo 电脑线,正,FLOAT,21/10,500,4.924,0.477,2.35,-855,not attached,source-control-2.log
+受控实验,vivo 电脑线,正,DCP,01/08,1500,4.973,1.474,7.33,+504,not attached,control-after-restore.log
+受控实验,vivo 电脑线 5 分钟,正,DCP,01/08,1500,4.979,1.475,7.35,+513,not attached,control-dcp-hold.log
+NET35,电脑热插,正,FLOAT,21/10,500,4.942,0.477,2.36,-601,configured,bc12-direct-before.log
+BC12,电脑开机,正,SDP,01/01,500,4.935,0.477,2.35,-979,configured,bc12-coldpc.log
+BC12,vivo 电脑线,正,DCP,01/08,1500,4.985,1.476,7.36,+476,not attached,bc12-vivo-pcwire-2.log
+BC12,vivo 原线,反,DCP,01/08,1500,4.726,1.474,6.97,+465,not attached,bc12-vivo-original-rev2.log
+BC12,vivo 原线,正,DCP,01/08,1500,4.777,1.475,7.05,+456,not attached,bc12-vivo-original-normal2.log
+BC12,双 C,反,PD,01/02,2000,11.592,1.977,22.91,+2852,not attached,bc12-s3-next.log
+BC12,电脑热插,正,SDP,01/01,500,4.928,0.477,2.35,-589,configured,bc12-hotpc.log
+BC12,电脑热插,反,SDP,01/01,500,4.927,0.478,2.35,-875,configured,bc12-pc-rev.log

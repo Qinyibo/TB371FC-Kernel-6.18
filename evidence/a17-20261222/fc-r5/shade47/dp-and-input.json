@@ -1,0 +1,138 @@
+{
+  "scope": "Phone-retained display logs + prior same-session gesture summary. Not a fresh casting run. No time of dialog authorization inferred.",
+  "displayRecords": {
+    "before": {
+      "host": "2026-12-21T01:13:59.654+08:00",
+      "uptimeMs": 4708460,
+      "sourceSha256": "1174f7bff4ef165e01cdadd53f36b0fde8af23f54565624df490e124d5ca98b5",
+      "dp": [
+        "disconnected",
+        "disabled"
+      ]
+    },
+    "on-normal": {
+      "host": "2026-12-21T01:17:55.247+08:00",
+      "uptimeMs": 4943670,
+      "sourceSha256": "2a3e8f9147da277c05dcd6edcee69a4da5721b4c955a546e1120bd02f45521dd",
+      "dp": [
+        "connected",
+        "enabled",
+        "On"
+      ],
+      "adbd_server_hwc": [
+        713,
+        787,
+        386
+      ]
+    },
+    "panel-connected": {
+      "host": "2026-12-21T01:18:07.628+08:00",
+      "uptimeMs": 4956100,
+      "sourceSha256": "fc39a91923d818d9a882f4872e759e3932b0811ae8365cc50d90647c70792c1d",
+      "ui_home_sf": [
+        1159,
+        1398,
+        607
+      ],
+      "statusBars": [
+        {
+          "display": 0,
+          "clone": false,
+          "nonfocusable": true
+        },
+        {
+          "display": 2,
+          "clone": true,
+          "nonfocusable": true
+        }
+      ]
+    },
+    "off-normal": {
+      "host": "2026-12-21T01:19:02.965+08:00",
+      "uptimeMs": 5011510,
+      "sourceSha256": "c1e52244146486f10512f920a5ef5e111727af7d6313f9aedced40ccf1906171",
+      "dp": [
+        "disconnected",
+        "disabled",
+        "Off"
+      ],
+      "adbd_server_hwc": [
+        713,
+        787,
+        386
+      ]
+    },
+    "on-reverse": {
+      "host": "2026-12-21T01:19:58.672+08:00",
+      "uptimeMs": 5066710,
+      "sourceSha256": "9e05d2c8cb88eb897d5b111454581f2f687f2d328bbcc357e2cb63b8d73e1682",
+      "dp": [
+        "connected",
+        "enabled",
+        "On"
+      ],
+      "adbd_server_hwc": [
+        713,
+        787,
+        386
+      ]
+    },
+    "off-reverse": {
+      "host": "2026-12-21T01:20:51.787+08:00",
+      "uptimeMs": 5120350,
+      "sourceSha256": "cf8ec377c4eb83a57cf6bdff3b6873b3b52d8c57f18250c6cbbc1ba65496b3b4",
+      "dp": [
+        "disconnected",
+        "disabled",
+        "Off"
+      ],
+      "adbd_server_hwc": [
+        713,
+        787,
+        386
+      ]
+    },
+    "return": {
+      "host": "2026-12-21T01:21:27.667+08:00",
+      "uptimeMs": 5155460,
+      "sourceSha256": "4ec96e5ac74173b364e1b28a754d1cc9f45b479fe9bf2d0f0c11f3f05d380cd3",
+      "dp": [
+        "disconnected",
+        "disabled"
+      ],
+      "adbd_server_ui": [
+        713,
+        787,
+        1159
+      ]
+    }
+  },
+  "gestureReportHash": "f6ffb704be115c99f338a1f4492d0e0c80bceb8a85e660f3e1625fe2a48af52e",
+  "failedDownTimesMs": [
+    5216692,
+    5242012,
+    5371641
+  ],
+  "lowerBoundAfterSampleMs": [
+    96342,
+    121662,
+    251291
+  ],
+  "referenceBootTimeMs": 5120350,
+  "timebase": "Approximate ordering only. Input uptime excludes suspend. /proc/uptime includes suspend. Sampling and formatting precision apply.",
+  "sameSystemUiPidAtReconnectAndPassiveSnapshot": true,
+  "currentRetainedIdleMismatch": [
+    [
+      [
+        "12-20 07:36:40.316",
+        "enter",
+        "gone"
+      ],
+      [
+        "12-20 07:44:58.815",
+        "exit",
+        "lockscreen"
+      ]
+    ]
+  ]
+}

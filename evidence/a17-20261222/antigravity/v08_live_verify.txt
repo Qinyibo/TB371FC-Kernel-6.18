@@ -1,0 +1,139 @@
+=== APEX & LIBJAMESDSPAIDL ===
+-rw-r--r-- 1 system system u:object_r:vendor_file:s0  1872536 1969-12-31 13:00 /apex/com.android.hardware.audio/lib64/soundfx/libjamesdspaidl.so
+/dev/block/loop44 on /apex/com.android.hardware.audio@1 type erofs (ro,dirsync,seclabel,nodev,noatime,user_xattr,acl,cache_strategy=readaround,file=/vendor/apex/com.android.hardware.audio.apex)
+/dev/block/loop44 on /apex/com.android.hardware.audio type erofs (ro,dirsync,seclabel,nodev,noatime,user_xattr,acl,cache_strategy=readaround,file=/vendor/apex/com.android.hardware.audio.apex)
+=== AUDIO PROCS & SPAT PROP ===
+603 android.hardware.audio.service-aidl.tb371fc
+  608 android.hardware.audio.effect.service-aidl.tb371fc
+  610 audioserver
+  623 surfaceflinger
+prop_spat=[]
+=== PUSH & RUN EFFECTPROBE + JAMESDSPPROBE ===
+EFFECT_COUNT=19
+EFF name=Automatic Gain Control V2 | impl=The Android Open Source Project | type=ae3c653b-be18-4ab8-8938-418f0a7f06ac | uuid=89f38e65-d4d2-4d64-ad0e-2b3e799ea886 | mode=Pre Processing
+EFF name=Insert Environmental Reverb | impl=NXP Software Ltd. | type=c2e5d5f0-94bd-4763-9cac-4e234d06839e | uuid=c7a511a0-a3bb-11df-860e-0002a5d5c51b | mode=Insert
+EFF name=Auxiliary Environmental Reverb | impl=NXP Software Ltd. | type=c2e5d5f0-94bd-4763-9cac-4e234d06839e | uuid=4a387fc0-8ab3-11df-8bad-0002a5d5c51b | mode=Auxiliary
+EFF name=SpatializerSw | impl=The Android Open Source Project | type=ccd4cf09-a79d-46c2-9aae-06a1698d6c8f | uuid=fa81a880-588b-11ed-9b6a-0242ac120002 | mode=Insert
+EFF name=Visualizer | impl=The Android Open Source Project | type=e46b26a0-dddd-11db-8afd-0002a5d5c51b | uuid=d069d9e0-8329-11df-9168-0002a5d5c51b | mode=Insert
+EFF name=James Audio DSP arm64 | impl=James Fung | type=f98765f4-c321-5de6-9a45-123459495ab2 | uuid=f27317f4-c984-4de6-9a90-545759495bf2 | mode=Insert
+EFF name=ExtensionEffectExample | impl=The Android Open Source Project | type=fa81dbde-588b-11ed-9b6a-0242ac120002 | uuid=fa81dd00-588b-11ed-9b6a-0242ac120002 | mode=Insert
+EFF name=Loudness Enhancer | impl=The Android Open Source Project | type=fe3199be-aed0-413f-87bb-11260eb63cf1 | uuid=fa415329-2034-4bea-b5dc-5b381c8d1e2c | mode=Insert
+EFF name=Dynamic Bass Boost | impl=NXP Software Ltd. | type=0634f220-ddd4-11db-a0fc-0002a5d5c51b | uuid=8631f300-72e2-11df-b57e-0002a5d5c51b | mode=Insert
+EFF name=Volume | impl=NXP Software Ltd. | type=09e8ede0-ddde-11db-b4f6-0002a5d5c51b | uuid=119341a0-8469-11df-81f9-0002a5d5c51b | mode=Insert
+EFF name=EqualizerBundle | impl=NXP Software Ltd. | type=0bed4300-ddd6-11db-8f34-0002a5d5c51b | uuid=ce772f20-847d-11df-bb17-0002a5d5c51b | mode=Insert
+EFF name=Haptic Generator | impl=The Android Open Source Project | type=1411e6d6-aecd-4021-a1cf-a6aceb0d71e5 | uuid=97c4acd1-8b82-4f2f-832e-c2fe5d7a9931 | mode=Insert
+EFF name=Virtualizer | impl=NXP Software Ltd. | type=37cc2c00-dddd-11db-8577-0002a5d5c51b | uuid=1d4033c0-8557-11df-9f2d-0002a5d5c51b | mode=Insert
+EFF name=Multichannel Downmix To Stereo | impl=The Android Open Source Project | type=381e49cc-a858-4aa2-87f6-e8388e7601b2 | uuid=93f04452-e4fe-41cc-91f9-e475b6d1d69f | mode=Insert
+EFF name=Auxiliary Preset Reverb | impl=NXP Software Ltd. | type=47382d60-ddd8-11db-bf3a-0002a5d5c51b | uuid=f29a1400-a3bb-11df-8ddc-0002a5d5c51b | mode=Auxiliary
+EFF name=Insert Preset Reverb | impl=NXP Software Ltd. | type=47382d60-ddd8-11db-bf3a-0002a5d5c51b | uuid=172cdf00-a3bc-11df-a72f-0002a5d5c51b | mode=Insert
+EFF name=Noise Suppression | impl=The Android Open Source Project | type=58b4b260-8e06-11e0-aa8e-0002a5d5c51b | uuid=c06c8400-8e06-11e0-9cb6-0002a5d5c51b | mode=Pre Processing
+EFF name=DynamicsProcessing | impl=The Android Open Source Project | type=7261676f-6d75-7369-6364-28e2fd3ac39e | uuid=e0e6539b-1781-7261-676f-6d7573696340 | mode=Insert
+EFF name=Acoustic Echo Canceler | impl=The Android Open Source Project | type=7b491460-8d4d-11e0-bd61-0002a5d5c51b | uuid=bb392ec0-8d4d-11e0-a896-0002a5d5c51b | mode=Pre Processing
+--- JAMESDSP PROBE ---
+FOUND name=James Audio DSP arm64 type=f98765f4-c321-5de6-9a45-123459495ab2 uuid=f27317f4-c984-4de6-9a90-545759495bf2 impl=James Fung mode=Insert
+OPENED name=James Audio DSP arm64 uuid=f27317f4-c984-4de6-9a90-545759495bf2 id=11
+GET_PARAM 19998 rc=4 val=0
+GET_PARAM 19999 rc=4 val=128
+GET_PARAM 20000 rc=4 val=128
+GET_PARAM 20001 rc=4 val=48000
+GET_PARAM 20002 rc=4 val=608
+ENABLE rc=0 enabled=true
+SET_PARAM_SHORT 1200=0 rc=0
+SET_PARAM_SHORT 1201=0 rc=0
+DISABLE rc=0 enabled=false
+JAMESDSP_PROBE_PASS
+=== IFactory queryProcessing(null) ===
+Result: Parcel(	
+0x00000000: 00000000 00000002 00000001 000004a8 '................'
+0x00000010: 00000001 00000000 00000003 00000001 '................'
+0x00000020: 00000001 00000490 00000001 00000108 '................'
+0x00000030: 00000001 00000050 00000001 00000020 '....P....... ...'
+0x00000040: 7261676f 00006d75 00007369 00006364 'ogarum..is..dc..'
+0x00000050: 00000006 3afde228 00009ec3 00000001 '....(..:........'
+0x00000060: 00000020 e0e6539b 00001781 00007261 ' ....S......ar..'
+0x00000070: 0000676f 00000006 6973756d 00004063 'og......music@..'
+0x00000080: 00000000 00000001 00000034 00000000 '........4.......'
+0x00000090: 00000002 00000001 00000000 00000000 '................'
+0x000000a0: 00000000 00000000 00000000 00000000 '................'
+0x000000b0: 00000000 00000000 00000000 00000000 '................'
+0x000000c0: 00000000 00000012 00790044 0061006e '........D.y.n.a.'
+0x000000d0: 0069006d 00730063 00720050 0063006f 'm.i.c.s.P.r.o.c.'
+0x000000e0: 00730065 00690073 0067006e 00000000 'e.s.s.i.n.g.....'
+0x000000f0: 0000001f 00680054 00200065 006e0041 '....T.h.e. .A.n.'
+0x00000100: 00720064 0069006f 00200064 0070004f 'd.r.o.i.d. .O.p.'
+0x00000110: 006e0065 00530020 0075006f 00630072 'e.n. .S.o.u.r.c.'
+0x00000120: 00200065 00720050 006a006f 00630065 'e. .P.r.o.j.e.c.'
+0x00000130: 00000074 00000001 0000037c 00000001 't.......|.......'
+0x00000140: 00000010 00000001 00000001 00000000 '................'
+0x00000150: 00000001 00000006 00000009 00000001 '................'
+0x00000160: 0000009c 00000001 00000001 00000001 '................'
+0x00000170: 00000040 00000000 3f800000 00000001 '@..........?....'
+0x00000180: 0000000c 00000000 00000000 00000001 '................'
+0x00000190: 0000000c 00000000 00000000 00000001 '................'
+0x000001a0: 0000000c 00000000 00000000 00000000 '................'
+0x000001b0: 00000001 00000001 00000001 00000040 '............@...'
+0x000001c0: 00000001 447a0000 00000001 0000000c '......zD........'
+0x000001d0: 00000001 00000080 00000001 0000000c '................'
+0x000001e0: 00000001 00000080 00000001 0000000c '................'
+0x000001f0: 00000001 00000080 00000001 00000001 '................'
+0x00000200: 0000003c 00000001 00000002 00000001 '<...............'
+0x00000210: 00000001 0000000c 00000000 00000000 '................'
+0x00000220: 00000001 00000002 00000001 00000001 '................'
+0x00000230: 0000000c 7fffffff 00000001 00000001 '................'
+0x00000240: 0000003c 00000001 00000003 00000001 '<...............'
+0x00000250: 00000001 0000000c 00000000 00000000 '................'
+0x00000260: 00000001 00000003 00000001 00000001 '................'
+0x00000270: 0000000c 7fffffff 00000001 00000001 '................'
+0x00000280: 0000003c 00000001 00000006 00000001 '<...............'
+0x00000290: 00000001 0000000c 00000000 00000000 '................'
+0x000002a0: 00000001 00000006 00000001 00000001 '................'
+0x000002b0: 0000000c 7fffffff 00000001 00000001 '................'
+0x000002c0: 00000054 00000001 00000004 00000001 'T...............'
+0x000002d0: 00000001 00000018 00000000 00000000 '................'
+0x000002e0: 00000000 00000000 c3480000 00000001 '..........H.....'
+0x000002f0: 00000004 00000001 00000001 00000018 '................'
+0x00000300: 7fffffff 7fffffff 00000001 483b8000 '..............;H'
+0x00000310: 43480000 00000001 00000054 00000001 '..HC....T.......'
+0x00000320: 00000005 00000001 00000001 00000018 '................'
+0x00000330: 00000000 00000000 00000000 00000000 '................'
+0x00000340: c3480000 00000001 00000005 00000001 '..H.............'
+0x00000350: 00000001 00000018 7fffffff 7fffffff '................'
+0x00000360: 00000001 483b8000 43480000 00000001 '......;H..HC....'
+0x00000370: 00000094 00000001 00000007 00000001 '................'
+0x00000380: 00000001 00000038 00000000 00000000 '....8...........'
+0x00000390: 00000000 00000000 00000000 00000000 '................'
+0x000003a0: 3f800000 c3480000 00000000 c3480000 '...?..H.......H.'
+=== DUMPSYS AUDIO SPATIALIZER ===
+mHasSpatializerEffect:false (effect present)
+isSpatializerEnabled:false (routing dependent)
+=== HEVC HDR10+ CHECK ===
+Decoder "c2.v4l2.hevc.decoder" supports
+    hal name: "c2.v4l2.hevc.decoder"
+       8192/16777216 (Main10HDR10Plus/Main 6.2) ]
+=== TOMBSTONES & LOGCAT JDSP ===
+total 12240
+-rw-rw-r-- 1 tombstoned system  61799 2026-12-20 06:26 tombstone_04
+-rw-rw-r-- 1 tombstoned system  21623 2026-12-20 06:26 tombstone_04.pb
+-rw-rw-r-- 1 tombstoned system  61906 2026-12-20 04:27 tombstone_03
+-rw-rw-r-- 1 tombstoned system  21640 2026-12-20 04:27 tombstone_03.pb
+-rw-rw-r-- 1 tombstoned system 256172 2026-12-15 17:41 tombstone_02
+12-09 21:59:31.167   725   725 I adbd    : adbd service requested 'shell,v2,TERM=dumb,raw:su 0 sh -c 'set -e; set -o pipefail; sha256sum /vendor/lib64/hw/vulkan.freedreno.so /vendor/bin/hw/android.hardware.composer.hwc3-service.drm /system/bin/surfaceflinger /vendor/bin/hw/android.hardware.camera.provider-service.tb371fc /vendor/bin/hw/android.hardware.usb.gadget-service.tb371fc /vendor/etc/audio_effects_config.xml /vendor/lib64/libv4l2_codec2_components.so /vendor/lib64/libv4l2_codec2_v4l2.so''
+12-20 19:40:27.051   725   725 I adbd    : adbd service requested 'shell,v2,TERM=dumb,raw:su 0 sh -c 'set -e; set -o pipefail; ls -laZ /apex/com.android.hardware.audio/lib64/soundfx/libjamesdspaidl.so; mount | grep audio || true''
+12-20 19:40:27.760  2677  2677 D nativeloader: Load libaudioeffect_jni.so using system ns (caller=/system/framework/framework.jar!2): ok
+12-20 19:40:27.811   725   725 I adbd    : adbd service requested 'shell,v2,TERM=dumb,raw:CLASSPATH=/data/local/tmp/jamesdspprobe.dex app_process /data/local/tmp JamesDspProbe 2>&1'
+12-20 19:40:27.977  2688  2688 D AndroidRuntime: Calling main entry JamesDspProbe
+12-20 19:40:27.977  2688  2688 D nativeloader: Load libaudioeffect_jni.so using system ns (caller=/system/framework/framework.jar!2): ok
+12-20 19:40:27.993   608   608 D JamesDSP_AIDL: JamesDSPAIDL
+12-20 19:40:27.993   608   608 D JamesDSP_AIDL: createEffect instance 0xb400f188a66124d0 created
+12-20 19:40:27.993   608   608 D JamesDSP_AIDL: getDescriptorDescriptor{common: Common{id: Identity{type: AudioUuid{timeLow: -108567052, timeMid: 49953, timeHiAndVersion: 24038, clockSeq: 39493, node: [18, 52, 89, 73, 90, 178]}, uuid: AudioUuid{timeLow: -227338252, timeMid: 51588, timeHiAndVersion: 19942, clockSeq: 39568, node: [84, 87, 89, 73, 91, 242]}, proxy: (null)}, flags: Flags{type: INSERT, insert: LAST, volume: CTRL, hwAcceleratorMode: NONE, offloadIndication: false, deviceIndication: false, audioModeIndication: false, audioSourceIndication: false, bypass: false, sinkMetadataIndication: false, sourceMetadataIndication: false, notEligibleForSuspend: false}, cpuLoad: 0, memoryUsage: 0, name: James Audio DSP arm64, implementor: James Fung}, capability: Capability{vendorExtension: VendorExtension{extension: AParcelableHolder}, range: Range{vendorExtension: []}}}
+12-20 19:40:27.997   608   608 D JamesDSP_AIDL: JamesDSPAIDLContext
+12-20 19:40:28.101   608   608 I JamesDSP_AIDL: createContext: AIDL input config: AudioConfig{base: AudioConfigBase{sampleRate: 48000, channelMask: AudioChannelLayout{layoutMask: 3}, format: AudioFormatDescription{type: PCM, pcm: FLOAT_32_BIT, encoding: }}, offloadInfo: AudioOffloadInfo{base: AudioConfigBase{sampleRate: 0, channelMask: AudioChannelLayout{none: 0}, format: AudioFormatDescription{type: DEFAULT, pcm: DEFAULT, encoding: }}, streamType: INVALID, bitRatePerSecond: 0, durationUs: 0, hasVideo: false, isStreaming: false, bitWidth: 16, offloadBufferSize: 0, usage: INVALID, encapsulationMode: INVALID, contentId: 0, syncId: 0}, frameCount: 4096}
+12-20 19:40:28.101   608   608 I JamesDSP_AIDL: createContext: AIDL output config: AudioConfig{base: AudioConfigBase{sampleRate: 48000, channelMask: AudioChannelLayout{layoutMask: 3}, format: AudioFormatDescription{type: PCM, pcm: FLOAT_32_BIT, encoding: }}, offloadInfo: AudioOffloadInfo{base: AudioConfigBase{sampleRate: 0, channelMask: AudioChannelLayout{none: 0}, format: AudioFormatDescription{type: DEFAULT, pcm: DEFAULT, encoding: }}, streamType: INVALID, bitRatePerSecond: 0, durationUs: 0, hasVideo: false, isStreaming: false, bitWidth: 16, offloadBufferSize: 0, usage: INVALID, encapsulationMode: INVALID, contentId: 0, syncId: 0}, frameCount: 4096}
+12-20 19:40:28.101   608   608 I JamesDSP_AIDL: createContext: Legacy input config: rate: 48000, channels: 3, format: 5
+12-20 19:40:28.101   608   608 I JamesDSP_AIDL: createContext: Legacy output config: rate: 48000, channels: 3, format: 5
+12-20 19:40:28.108   608   608 D JamesDSP_AIDL: ~JamesDSPAIDLContext
+12-20 19:40:28.108   608   608 D JamesDSP_AIDL: getDescriptorDescriptor{common: Common{id: Identity{type: AudioUuid{timeLow: -108567052, timeMid: 49953, timeHiAndVersion: 24038, clockSeq: 39493, node: [18, 52, 89, 73, 90, 178]}, uuid: AudioUuid{timeLow: -227338252, timeMid: 51588, timeHiAndVersion: 19942, clockSeq: 39568, node: [84, 87, 89, 73, 91, 242]}, proxy: (null)}, flags: Flags{type: INSERT, insert: LAST, volume: CTRL, hwAcceleratorMode: NONE, offloadIndication: false, deviceIndication: false, audioModeIndication: false, audioSourceIndication: false, bypass: false, sinkMetadataIndication: false, sourceMetadataIndication: false, notEligibleForSuspend: false}, cpuLoad: 0, memoryUsage: 0, name: James Audio DSP arm64, implementor: James Fung}, capability: Capability{vendorExtension: VendorExtension{extension: AParcelableHolder}, range: Range{vendorExtension: []}}}
+12-20 19:40:28.109   608   608 D JamesDSP_AIDL: ~JamesDSPAIDL
+12-20 19:40:28.524   725   725 I adbd    : adbd service requested 'shell,v2,TERM=dumb,raw:logcat -d | grep -i -E 'jamesdsp|libjamesdsp|AudioEffect|audio_effects' | tail -n 30 || true'
+=== CLEANUP PROBES ===
+CLEANED

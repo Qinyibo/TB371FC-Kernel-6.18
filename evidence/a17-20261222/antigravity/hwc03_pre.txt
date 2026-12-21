@@ -1,0 +1,394 @@
+=== PersistentHdrEnabled ===
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/utils/properties.cpp-146-  return (property_get_bool("vendor.hwc.drm.enable_color_pipeline", 0) != 0);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/utils/properties.cpp-147-}
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/utils/properties.cpp-148-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/utils/properties.cpp:149:auto Properties::PersistentHdrEnabled() -> bool {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/utils/properties.cpp:150:  return (property_get_bool("vendor.hwc.drm.persistent_hdr", 0) != 0);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/utils/properties.cpp-151-}
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/utils/properties.cpp-152-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/utils/properties.cpp-153-/**
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/utils/properties.h-48-  static auto SkipInternalDisplayReset() -> bool;
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/utils/properties.h-49-  static auto ForceColorMode() -> int;
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/utils/properties.h-50-  static auto ForceHdcpLevel() -> int;
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/utils/properties.h:51:  static auto PersistentHdrEnabled() -> bool;
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/utils/properties.h-52-  static auto ValidationShortCircuiting() -> bool;
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/utils/properties.h-53-  static auto ShortCircuitIgnoreGeometry() -> bool;
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/utils/properties.h-54-  static auto ShortCircuitIgnoreCtm() -> bool;
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/drm/ResourceManager.cpp-166-  color_pipeline_enabled_ = Properties::UseColorPipeline();
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/drm/ResourceManager.cpp-167-  force_ctm_handles_offset_ = Properties::ForceCtmHandlesOffset();
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/drm/ResourceManager.cpp-168-  force_color_mode_ = Properties::ForceColorMode();
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/drm/ResourceManager.cpp:169:  persistent_hdr_enabled_ = Properties::PersistentHdrEnabled();
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/drm/ResourceManager.cpp-170-  external_hdr_enabled_ = Properties::ExternalHdrEnabled();
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/drm/ResourceManager.cpp-171-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/drm/ResourceManager.cpp-172-  // Could be a valid path or it can have at the end of it the wildcard %
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/drm/ResourceManager.h-79-    return color_pipeline_enabled_;
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/drm/ResourceManager.h-80-  }
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/drm/ResourceManager.h-81-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/drm/ResourceManager.h:82:  bool PersistentHdrEnabled() const {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/drm/ResourceManager.h:83:    return persistent_hdr_enabled_;
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/drm/ResourceManager.h-84-  }
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/drm/ResourceManager.h-85-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/drm/ResourceManager.h-86-  bool ForceCtmHandlesOffset() const {
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/drm/ResourceManager.h-124-  bool color_pipeline_enabled_{};
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/drm/ResourceManager.h-125-  bool force_ctm_handles_offset_{};
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/drm/ResourceManager.h-126-  int force_color_mode_{};
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/drm/ResourceManager.h:127:  bool persistent_hdr_enabled_{};
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/drm/ResourceManager.h-128-  bool external_hdr_enabled_{};
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/drm/ResourceManager.h-129-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/drm/ResourceManager.h-130-  std::shared_ptr<UEventListener> uevent_listener_;
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-122-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-123-  HwcConfigParameters params = {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-124-      .use_color_pipeline = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:125:      .persistent_hdr_enabled = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-126-  };
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-127-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-128-  const auto configs_opt = generator.GenerateDisplayConfigs(*connector, params);
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-155-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-156-  HwcConfigParameters params = {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-157-      .use_color_pipeline = true,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:158:      .persistent_hdr_enabled = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-159-  };
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-160-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-161-  const auto configs_opt = generator.GenerateDisplayConfigs(*connector, params);
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-177-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-178-  HwcConfigParameters params = {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-179-      .use_color_pipeline = true,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:180:      .persistent_hdr_enabled = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-181-      .external_hdr_enabled = true,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-182-  };
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-183-
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-209-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-210-  HwcConfigParameters params = {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-211-      .use_color_pipeline = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:212:      .persistent_hdr_enabled = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-213-      .capabilities = &capabilities,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-214-  };
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-215-
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-240-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-241-  HwcConfigParameters params = {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-242-      .use_color_pipeline = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:243:      .persistent_hdr_enabled = true,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-244-      .capabilities = &capabilities,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-245-  };
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-246-
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-265-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-266-  HwcConfigParameters params = {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-267-      .use_color_pipeline = true,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:268:      .persistent_hdr_enabled = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-269-  };
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-270-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-271-  const auto configs_opt = generator.GenerateDisplayConfigs(*connector, params);
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-288-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-289-  HwcConfigParameters params = {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-290-      .use_color_pipeline = true,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:291:      .persistent_hdr_enabled = true,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-292-  };
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-293-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-294-  const auto configs_opt = generator.GenerateDisplayConfigs(*connector, params);
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-313-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-314-  HwcConfigParameters params = {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-315-      .use_color_pipeline = true,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:316:      .persistent_hdr_enabled = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-317-      .external_hdr_enabled = true,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-318-  };
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-319-
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-358-  connector->SetModes(modes);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-359-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-360-  HwcConfigParameters params = {.use_color_pipeline = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:361:                                .persistent_hdr_enabled = false};
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-362-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-363-  const auto configs_opt = generator.GenerateDisplayConfigs(*connector, params);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-364-  ASSERT_TRUE(configs_opt.has_value());
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-380-  connector->SetModes(modes);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-381-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-382-  HwcConfigParameters params = {.use_color_pipeline = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:383:                                .persistent_hdr_enabled = false};
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-384-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-385-  const auto configs_opt = generator.GenerateDisplayConfigs(*connector, params);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-386-  ASSERT_TRUE(configs_opt.has_value());
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-407-  connector->SetModes(modes);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-408-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-409-  HwcConfigParameters params = {.use_color_pipeline = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:410:                                .persistent_hdr_enabled = false};
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-411-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-412-  auto configs_opt = generator.GenerateDisplayConfigs(*connector, params);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-413-  ASSERT_TRUE(configs_opt.has_value());
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-469-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-470-TEST_F(HwcDisplayConfigsGeneratorTest, GetDisplayConfigsNoIdRecycling) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-471-  HwcConfigParameters params = {.use_color_pipeline = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:472:                                .persistent_hdr_enabled = false};
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-473-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-474-  auto connector1 = std::make_unique<FakeDrmConnector>(&fake_device, 1, false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-475-                                                       500, 300);
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-508-  // Do not call SetModes() -> connector will have an empty modes list.
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-509-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-510-  HwcConfigParameters params = {.use_color_pipeline = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:511:                                .persistent_hdr_enabled = false};
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-512-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-513-  auto configs_opt = generator.GenerateDisplayConfigs(*connector, params);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-514-  EXPECT_FALSE(configs_opt.has_value());
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-526-  connector->SetModes(modes);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-527-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-528-  HwcConfigParameters params = {.use_color_pipeline = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:529:                                .persistent_hdr_enabled = false};
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-530-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-531-  auto configs_opt = generator.GenerateDisplayConfigs(*connector, params);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-532-  EXPECT_FALSE(configs_opt.has_value());
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-543-  connector->SetModes(modes);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-544-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-545-  HwcConfigParameters params = {.use_color_pipeline = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:546:                                .persistent_hdr_enabled = false};
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-547-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-548-  const auto configs_opt = generator.GenerateDisplayConfigs(*connector, params);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-549-  ASSERT_TRUE(configs_opt.has_value());
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-567-  connector->SetModes(modes);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-568-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-569-  HwcConfigParameters params = {.use_color_pipeline = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:570:                                .persistent_hdr_enabled = false};
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-571-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-572-  const auto configs_opt = generator.GenerateDisplayConfigs(*connector, params);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-573-  ASSERT_TRUE(configs_opt.has_value());
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-615-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-616-  HwcConfigParameters params = {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-617-      .use_color_pipeline = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:618:      .persistent_hdr_enabled = true,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-619-  };
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-620-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-621-  const auto configs_opt = generator.GenerateDisplayConfigs(*connector, params);
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-646-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-647-  HwcConfigParameters params = {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-648-      .use_color_pipeline = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:649:      .persistent_hdr_enabled = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-650-      .capabilities = &capabilities,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-651-  };
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-652-
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-685-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-686-  HwcConfigParameters params = {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-687-      .use_color_pipeline = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:688:      .persistent_hdr_enabled = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-689-      .capabilities = &mock_capabilities,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-690-  };
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-691-
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-708-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-709-  HwcConfigParameters params = {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-710-      .use_color_pipeline = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:711:      .persistent_hdr_enabled = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-712-      .max_refresh_rate = 60.0F,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-713-  };
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-714-
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-738-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-739-  HwcConfigParameters params = {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-740-      .use_color_pipeline = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:741:      .persistent_hdr_enabled = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-742-      .max_refresh_rate = 60.0F,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-743-  };
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-744-
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-762-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-763-  HwcConfigParameters params = {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-764-      .use_color_pipeline = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:765:      .persistent_hdr_enabled = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-766-      .max_refresh_rate = 60.0F,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-767-  };
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-768-
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-794-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-795-  HwcConfigParameters params = {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-796-      .use_color_pipeline = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:797:      .persistent_hdr_enabled = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-798-      .min_refresh_rate = 60.0F,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-799-  };
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-800-
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-823-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-824-  HwcConfigParameters params = {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-825-      .use_color_pipeline = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:826:      .persistent_hdr_enabled = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-827-      .min_refresh_rate = 60.0F,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-828-  };
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-829-
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-848-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-849-  HwcConfigParameters params = {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-850-      .use_color_pipeline = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:851:      .persistent_hdr_enabled = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-852-      .min_refresh_rate = 60.0F,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-853-      .max_refresh_rate = 90.0F,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-854-  };
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-879-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-880-  HwcConfigParameters params = {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-881-      .use_color_pipeline = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:882:      .persistent_hdr_enabled = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-883-      .force_disable_mrr = true,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-884-  };
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-885-
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-906-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-907-  HwcConfigParameters params = {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-908-      .use_color_pipeline = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:909:      .persistent_hdr_enabled = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-910-      .force_disable_mrr = true,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-911-  };
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-912-
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-929-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-930-  HwcConfigParameters params = {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-931-      .use_color_pipeline = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:932:      .persistent_hdr_enabled = false,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-933-      .min_refresh_rate = 90.0F,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-934-  };
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp-935-
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigs.cpp-117-    }
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigs.cpp-118-  }
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigs.cpp-119-  enable_hdr = enable_hdr && (connector.IsExternal() ? params.external_hdr_enabled
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigs.cpp:120:                                                     : params.persistent_hdr_enabled);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigs.cpp-121-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigs.cpp-122-  // Order determines preferred output type
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigs.cpp-123-  const std::vector<OutputType>
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigs.h-61-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigs.h-62-struct HwcConfigParameters {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigs.h-63-  bool use_color_pipeline = false;
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigs.h:64:  bool persistent_hdr_enabled = false;
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigs.h-65-  bool external_hdr_enabled = false;
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigs.h-66-  const BackendDisplayCapabilities *capabilities = nullptr;
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigs.h-67-  std::optional<float> min_refresh_rate = std::nullopt;
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp-876-  const bool hdr_sysprop_enabled = GetPipe().connector->Get()->IsExternal()
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp-877-                                       ? hwc_->GetResMan().ExternalHdrEnabled()
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp-878-                                       : hwc_->GetResMan()
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:879:                                             .PersistentHdrEnabled();
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp-880-  if (!hdr_sysprop_enabled) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp-881-    has_hdr_support_ = false;
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp-882-    return;
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp-1002-
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp-1003-    const HwcConfigParameters params = {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp-1004-        .use_color_pipeline = Properties::UseColorPipeline(),
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:1005:        .persistent_hdr_enabled = Properties::PersistentHdrEnabled(),
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp-1006-        .external_hdr_enabled = Properties::ExternalHdrEnabled(),
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp-1007-        .capabilities = pipeline_->capabilities.get(),
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp-1008-        .min_refresh_rate = Properties::MinRefreshRate(),
+=== DisplayColorProfile::getBestColorMode ===
+354:void DisplayColorProfile::getBestColorMode(Dataspace dataspace, RenderIntent intent,
+355-                                           Dataspace* outDataspace, ColorMode* outMode,
+356-                                           RenderIntent* outIntent) const {
+357-    auto iter = mColorModes.find(getColorModeKey(dataspace, intent));
+358-    if (iter != mColorModes.end()) {
+359-        *outDataspace = iter->second.dataspace;
+360-        *outMode = iter->second.colorMode;
+361-        *outIntent = iter->second.renderIntent;
+362-    } else {
+363-        ALOGI("map unknown (%s)/(%s) to default color mode",
+364-              dataspaceDetails(static_cast<android_dataspace_t>(dataspace)).c_str(),
+365-              decodeRenderIntent(intent).c_str());
+366-        *outDataspace = Dataspace::UNKNOWN;
+367-        *outMode = ColorMode::NATIVE;
+368-        *outIntent = RenderIntent::COLORIMETRIC;
+369-    }
+370-}
+371-
+372-bool DisplayColorProfile::isDataspaceSupported(Dataspace dataspace) const {
+373-    switch (dataspace) {
+374-        case Dataspace::BT2020_PQ:
+375-        case Dataspace::BT2020_ITU_PQ:
+376-            return hasHDR10Support();
+377-
+378-        case Dataspace::BT2020_HLG:
+379-        case Dataspace::BT2020_ITU_HLG:
+380-            return hasHLGSupport();
+381-
+382-        default:
+383-            return true;
+384-    }
+385-}
+386-
+387-void DisplayColorProfile::dump(std::string& out) const {
+388-    out.append("   Composition Display Color State:");
+389-
+390-    out.append("\n   HWC Support: ");
+391-
+392-    dumpVal(out, "wideColorGamut", hasWideColorGamut());
+393-    dumpVal(out, "hdr10plus", hasHDR10PlusSupport());
+394-    dumpVal(out, "hdr10", hasHDR10Support());
+395-    dumpVal(out, "hlg", hasHLGSupport());
+396-    dumpVal(out, "dv", hasDolbyVisionSupport());
+397-    dumpVal(out, "metadata", getSupportedPerFrameMetadata());
+398-
+399-    out.append("\n   Hdr Luminance Info:");
+=== HwcDisplay.cpp 1146-1175 ===
+  1146	}
+  1147	
+  1148	void HwcDisplay::GetHdrCapabilities(std::vector<ui::Hdr> *types,
+  1149	                                    float *max_luminance,
+  1150	                                    float *max_average_luminance,
+  1151	                                    float *min_luminance) const {
+  1152	  if (IsInHeadlessMode() || !has_hdr_support_) {
+  1153	    return;
+  1154	  }
+  1155	
+  1156	  if (pipeline_->capabilities) {
+  1157	    auto override_types = pipeline_->capabilities->GetHdrTypesOverride();
+  1158	    if (override_types.has_value()) {
+  1159	      *types = *override_types;
+  1160	      if (GetEdid()) {
+  1161	        GetEdid()->GetHdrLuminance(max_luminance, max_average_luminance,
+  1162	                                   min_luminance);
+  1163	      }
+  1164	      return;
+  1165	    }
+  1166	  }
+  1167	
+  1168	  GetEdid()->GetHdrCapabilities(*types, max_luminance, max_average_luminance,
+  1169	                                min_luminance);
+  1170	  // TODO: pick appropriate HDR type
+  1171	  if (types->empty() && forced_color_mode_) {
+  1172	    types->emplace_back(ui::Hdr::HDR10);
+  1173	  }
+  1174	}
+  1175	
+=== HwcDisplay.cpp 400-465 (check line offsets vs hwc-full) ===
+   435	                                 });
+   436	    if (it != layers_.end()) {
+   437	      punch_out_layers.push_back(it->first);
+   438	    }
+   439	  }
+   440	
+   441	  return ValidateResult{
+   442	      .changed_layers = std::move(changed_layers),
+   443	      .punch_out_layers = std::move(punch_out_layers),
+   444	  };
+   445	}
+   446	
+   447	auto HwcDisplay::GetDisplayBoundsMm() const -> std::pair<int32_t, int32_t> {
+   448	  if (IsInHeadlessMode()) {
+   449	    return {configs_.mm_width, -1};
+   450	  }
+=== Check tonemap luminance 0.323 ===

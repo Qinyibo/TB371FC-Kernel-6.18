@@ -1,0 +1,71 @@
+{
+  "start": "2026-12-21T08:44:00+08:00",
+  "rounds": [
+    {
+      "cold": "cold-1797813797026634200.json",
+      "pid": "10578",
+      "oldPid": "",
+      "fullScreen": true,
+      "ms": 661,
+      "firstHomeObservationMs": 2078,
+      "visible": 210,
+      "views": 596,
+      "actual": "land",
+      "rotation": 1,
+      "tabs": true,
+      "sha256": "85ec966ca89628d0efef0627f8fdbfcf2ffbddb3c07236139b24910afca93e90"
+    },
+    {
+      "cold": "cold-1797813843376037800.json",
+      "pid": "14816",
+      "oldPid": "10578",
+      "fullScreen": true,
+      "ms": 663,
+      "firstHomeObservationMs": 2219,
+      "visible": 216,
+      "views": 602,
+      "actual": "land",
+      "rotation": 1,
+      "tabs": true,
+      "sha256": "3fefb73e8cb0f6f7825e06aedb01d56dbd4b0bbc8cb586f859e891a5ecf5c1bc"
+    },
+    {
+      "cold": "cold-1797813867661262700.json",
+      "pid": "18606",
+      "oldPid": "14816",
+      "fullScreen": true,
+      "ms": 658,
+      "firstHomeObservationMs": 2079,
+      "visible": 218,
+      "views": 604,
+      "actual": "land",
+      "rotation": 1,
+      "tabs": true,
+      "sha256": "674615266e6ff67316ec6838fa5a7708f800b11c39609e5b3ca90fbe3abccfb7"
+    },
+    {
+      "cold": "cold-1797813891524055900.json",
+      "pid": "22469",
+      "oldPid": "18606",
+      "fullScreen": true,
+      "ms": 700,
+      "firstHomeObservationMs": 2171,
+      "visible": 220,
+      "views": 606,
+      "actual": "land",
+      "rotation": 1,
+      "tabs": true,
+      "sha256": "2f115f8a5703cbc2b025dc793bec94135fefe209fe9d3e9c285a5445e6ccf630"
+    }
+  ],
+  "requested": 5,
+  "boot": "a5f6819a782e",
+  "before": "ChangeId(357141415; name=UNIVERSAL_RESIZABLE_BY_DEFAULT; enableSinceTargetSdk=36; packageOverrides={com.luna.music=true}; rawOverrides={com.luna.music=true}; overridable)",
+  "identityProbe": "tablet",
+  "order": "landscape 2944x1840",
+  "complete": false,
+  "end": "2026-12-21T08:45:36+08:00",
+  "after": "ChangeId(357141415; name=UNIVERSAL_RESIZABLE_BY_DEFAULT; enableSinceTargetSdk=36; packageOverrides={com.luna.music=true}; rawOverrides={com.luna.music=true}; overridable)",
+  "front": "com.luna.music/com.luna.biz.playing.landscape.LandscapeFeedActivity",
+  "lastPid": "26347"
+}

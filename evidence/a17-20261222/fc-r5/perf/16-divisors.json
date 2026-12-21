@@ -1,0 +1,36 @@
+{
+  "inputs": [
+    {
+      "project": "frameworks/native",
+      "commit": "593e3052380a5890d9c5fcefcda1e7275f6a2c01",
+      "path": "services/surfaceflinger/Scheduler/include/scheduler/Fps.h",
+      "sha256": "7ae843457d7ab6402082873d02fb51bfc5ecdd750ad018f58dd0f38f95a4d7a5"
+    },
+    {
+      "project": "frameworks/native",
+      "commit": "593e3052380a5890d9c5fcefcda1e7275f6a2c01",
+      "path": "services/surfaceflinger/Scheduler/RefreshRateSelector.cpp",
+      "sha256": "e2dcdc03b253aa9f575e0ad951ebc0bda37c514c6de70eed7aea8010d19497d5"
+    },
+    {
+      "project": "frameworks/native",
+      "commit": "593e3052380a5890d9c5fcefcda1e7275f6a2c01",
+      "path": "services/surfaceflinger/Scheduler/RefreshRateSelector.h",
+      "sha256": "d900e3b8c56dfa9aba3322f4a666566febfd6e2b092a6daf3e757dd1089b348e"
+    }
+  ],
+  "sourceSHA": "c591e4c535050a41d28c5d4e4b8b2a8e2bb5f298a7245bd090628b2e57d737d1",
+  "result": [
+    "observed 48.00 36.00 28.80 24.00 20.57",
+    "candidate 144.00 72.00 48.00 36.00 28.80 24.00 20.57",
+    "app-request-range 144.00 72.00 48.00 36.00 28.80 24.00 20.57",
+    "tighter-render-cap 48.00 36.00 28.80 24.00 20.57",
+    "tighter-30 28.80 24.00 20.57",
+    "actual-60-group 60.00 30.00 20.00",
+    "actual-120-group 120.00 60.00 40.00 30.00 24.00 20.00",
+    "old-120-group 60.00 40.00 30.00 24.00 20.00",
+    "min-72 144.00 72.00",
+    "PASS rows=9 retainedLowRates=5 additionalEligibleRates=2"
+  ],
+  "guard": "Reference logic, current group one at a time. Not an on-device benchmark or final scheduler choice."
+}

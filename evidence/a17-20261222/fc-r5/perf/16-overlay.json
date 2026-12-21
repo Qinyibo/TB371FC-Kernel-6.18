@@ -1,0 +1,71 @@
+{
+  "tool": "",
+  "live": "a2467bd77d49c53147ddb643a8b6bbb550513dfc35fa5023f96ddd63f856cf01",
+  "framework": "439b7f52decf3d8c485810119230e6e037c4aa0282092c36fa9c31eb8772b882",
+  "actual": {
+    "bool/config_enableUdcSysfsUsbStateUpdate": [
+      "7f010000",
+      "true"
+    ],
+    "bool/config_showNavigationBar": [
+      "7f010001",
+      "true"
+    ],
+    "integer/config_defaultPeakRefreshRate": [
+      "7f020000",
+      "144"
+    ],
+    "xml/power_profile": [
+      "7f030000",
+      "(file) res/xml/power_profile.xml type=XML"
+    ]
+  },
+  "candidate": {
+    "bool/config_enableUdcSysfsUsbStateUpdate": [
+      "7f010000",
+      "true"
+    ],
+    "bool/config_showNavigationBar": [
+      "7f010001",
+      "true"
+    ],
+    "integer/config_defaultPeakRefreshRate": [
+      "7f020000",
+      "144"
+    ],
+    "integer/config_defaultRefreshRate": [
+      "7f020001",
+      "@integer/config_defaultPeakRefreshRate"
+    ],
+    "xml/power_profile": [
+      "7f030000",
+      "(file) res/xml/power_profile.xml type=XML"
+    ]
+  },
+  "labControlSHA256": "1e4d3264e86cf089a662b95db59ae3370a44b5731406b69f1e5eb62da7f31089",
+  "labOverlaySHA256": "e32e011f48c414b626fd96cfa5f534fa2ae0cf7a7189b2496116f390ae63ea2b",
+  "components": {
+    "live": {
+      "resources.arsc": "eb6b4255eea98cb91b397376bda11c17f7d009ad4e1e08bd9d4e6e41f3f2c879",
+      "AndroidManifest.xml": "f0097a7f06dd2ce1f8ee53c708b29df0ade788ea4ecdeb0559190d6ada6ef131",
+      "res/xml/power_profile.xml": "ec82959b84e7d294d3477dc8351753e27dec692d8e0687fc585564a34e02a8dd"
+    },
+    "control": {
+      "resources.arsc": "eb6b4255eea98cb91b397376bda11c17f7d009ad4e1e08bd9d4e6e41f3f2c879",
+      "AndroidManifest.xml": "f0097a7f06dd2ce1f8ee53c708b29df0ade788ea4ecdeb0559190d6ada6ef131",
+      "res/xml/power_profile.xml": "ec82959b84e7d294d3477dc8351753e27dec692d8e0687fc585564a34e02a8dd"
+    },
+    "candidate": {
+      "resources.arsc": "e6f90f16d8ab4bd23efed3b0ec80aae07c68716325f5d20b3fe26aa893ae7f8d",
+      "AndroidManifest.xml": "f0097a7f06dd2ce1f8ee53c708b29df0ade788ea4ecdeb0559190d6ada6ef131",
+      "res/xml/power_profile.xml": "ec82959b84e7d294d3477dc8351753e27dec692d8e0687fc585564a34e02a8dd"
+    }
+  },
+  "labPatch": "1174f8fa3d65a7707b79c064ecde4f08b658b703b961929023b906a1bd2c8c65",
+  "repoPatch": "13c855a4a82a333d6f11806f16aa3a22b3cb86adede869cf71ce0809a1be9e3b",
+  "caveats": [
+    "unsigned, not installable",
+    "repository has one extra power-button resource; only current device table reproduced for comparison",
+    "no power, idle or frame-rate improvement measured"
+  ]
+}

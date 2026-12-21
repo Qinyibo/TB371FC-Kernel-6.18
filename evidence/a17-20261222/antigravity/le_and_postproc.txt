@@ -1,0 +1,132 @@
+=== free -h & V08 ===
+              total        used        free      shared  buff/cache   available
+Mem:          43.1G       42.7G      273.5M      760.0K      143.0M       55.2M
+Swap:         32.0G       29.1G        2.9G
+ 4044 11:48   S    9348 soong_ui
+ 4286 11:47   SN    45m siso
+ 4300 11:47   SN   5176 siso
+ 4327 11:47   SN    34g soong_build
+34 /var/tmp/v08-jdsp-37487d7c/build.log
+TARGET_2ND_CPU_VARIANT=cortex-a15
+HOST_OS=linux
+HOST_OS_EXTRA=Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-Ubuntu-24.04-LTS
+HOST_CROSS_OS=windows
+BUILD_ID=CP4A.261205.010
+OUT_DIR=out
+SOONG_ONLY=false
+SOONG_SISO_RACING=true
+SOONG_INCREMENTAL_ANALYSIS=true
+============================================
+[100% 1/1] bootstrap blueprint
+Running globs...
+
+Globs changed, rerunning soong...
+One culprit glob (may be more): hardware/interfaces/audio/aidl/**/*.h
+ninja: 
+ninja: SISO_EXPERIMENTS=ignore-missing-out-in-depfile enabled
+
+ninja: ignore missing out error in depfile 
+
+=== renderengine LinearEffect callers ===
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.cpp-222-sk_sp<SkShader> RuntimeEffectManager::createLinearEffectShader(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.cpp-223-        sk_sp<SkShader> shader, const shaders::LinearEffect& linearEffect,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.cpp-224-        sk_sp<SkRuntimeEffect> runtimeEffect, const mat4& colorTransform, float maxDisplayLuminance,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.cpp-225-        float currentDisplayLuminanceNits, float maxLuminance, AHardwareBuffer* buffer,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.cpp-226-        aidl::android::hardware::graphics::composer3::RenderIntent renderIntent,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.cpp-227-        ftl::Flags<ColorSpaceOptions> options) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.cpp-228-    SFTRACE_CALL();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.cpp-229-    SkRuntimeShaderBuilder effectBuilder(runtimeEffect);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.cpp-230-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.cpp-231-    effectBuilder.child("child") = shader;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.cpp-232-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.cpp-233-    const auto uniforms =
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.cpp:234:            shaders::buildLinearEffectUniforms(linearEffect, colorTransform, maxDisplayLuminance,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.cpp-235-                                               currentDisplayLuminanceNits, maxLuminance, buffer,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.cpp-236-                                               renderIntent);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.cpp-237-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.cpp-238-    for (const auto& uniform : uniforms) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.cpp-239-        effectBuilder.uniform(uniform.name.c_str()).set(uniform.value.data(), uniform.value.size());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.cpp-240-    }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.cpp-241-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.cpp-242-    shader = effectBuilder.makeShader();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.cpp-243-    if (shader) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.cpp-244-        // The linear effect SkSL assumes it operates in with a linear gamma in the source gamut.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.cpp-245-        // Wrapping it in a working color space shader satisfies this requirement and will
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.cpp-246-        // automatically convert the linear effect's output (in the linear source space) to
+=== AudioPolicyEffects postprocess music check ===
+180-        descriptors[i] = effects[i]->descriptor();
+181-    }
+182-    if (effects.size() > *count) {
+183-        status = NO_MEMORY;
+184-    }
+185-    *count = effects.size();
+186-    return status;
+187-}
+188-
+189-
+190:status_t AudioPolicyEffects::addOutputSessionEffects(audio_io_handle_t output,
+191-                         audio_stream_type_t stream,
+192-                         audio_session_t audioSession)
+193-{
+194-    using android::effect::utils::operator==;
+195-
+196-    status_t status = NO_ERROR;
+197-
+198-    audio_utils::lock_guard _l(mMutex);
+199-    // create audio processors according to stream
+200-    // FIXME: should we have specific post processing settings for internal streams?
+201-    // default to media for now.
+202-    if (stream >= AUDIO_STREAM_PUBLIC_CNT) {
+203-        stream = AUDIO_STREAM_MUSIC;
+204-    }
+205:    auto it = mOutputStreams.find(stream);
+206:    if (it == mOutputStreams.end()) {
+207:        ALOGV("addOutputSessionEffects(): no output processing needed for this stream");
+208-        return NO_ERROR;
+209-    }
+210-
+211-    std::shared_ptr<EffectVector>& procDesc = mOutputSessions[audioSession];
+212-    if (procDesc == nullptr) {
+213-        procDesc = std::make_shared<EffectVector>(audioSession);
+214-    }
+215-    procDesc->mRefCount++;
+216-
+217:    ALOGV("addOutputSessionEffects(): session: %d, refCount: %d",
+218-          audioSession, procDesc->mRefCount);
+219-
+220-    // If we see a short count in effects for the session, we create any missing ones.
+221-    const size_t procDescSize = procDesc->mEffects.size();
+222-    if (const std::shared_ptr<EffectDescVector>& effects = it->second;
+223-        procDescSize < (*effects).size()) {
+224-        // make sure effects are associated to audio server even if we are executing a binder call
+=== Check MEDIA32 system_a file list / how system_a was built ===
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/sepolicy/vendor/hal_tb371fc.te:92:allow surfaceflinger { appdomain_tmpfs tmpfs system_server_tmpfs }:file { map read write };
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/sepolicy/vendor/property.te:3:get_prop({ appdomain bootanim hal_graphics_allocator_default hal_graphics_composer_default mediaswcodec surfaceflinger system_server }, vendor_tb_minigbm_prop)
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/tools/check-wifi-cycles.py:31:for proc in system_server surfaceflinger audioserver com.android.networkstack.process; do
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/tools/verify_tb371fc.sh:263:    current=$(device 'pidof system_server && pidof surfaceflinger && pidof audioserver')
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/tools/verify_tb371fc.sh:283:    baseline=$(device 'pidof system_server && pidof surfaceflinger && pidof audioserver')
+total 13815156
+drwxr-xr-x  19 1000 1000      12288 Dec 21 06:08 .
+drwxr-xr-x  18 1000 1000       4096 Dec 21 06:08 ..
+drwxr-xr-x  20 1000 1000       4096 Dec 21 04:32 .intermediates
+-rw-r--r--   1 1000 1000     172393 Dec 21 06:08 .kati_stamp.preconfig.tb371fc
+-rw-r--r--   1 1000 1000     518535 Dec 21 06:08 .kati_stamp.productconfig.tb371fc
+-rw-r--r--   1 1000 1000     175522 Dec 20 19:47 .kati_stamp.user_09ce8afcada43afaf9a516040498857d.tb371fc
+-rw-r--r--   1 1000 1000       1734 Dec 21 06:08 .siso_config
+-rw-r--r--   1 1000 1000         16 Dec 21 06:08 .siso_deps
+-rw-r--r--   1 1000 1000         35 Dec 21 06:08 .siso_filegroups
+-rw-------   1 1000 1000     175773 Dec 21 06:08 .siso_fs_state
+-rw-------   1 1000 1000     175457 Dec 20 19:51 .siso_fs_state.0
+-rw-r--r--   1 1000 1000         25 Dec 21 06:08 .siso_fs_state.journal
+-rw-r--r--   1 1000 1000          5 Dec 21 06:08 .siso_lock
+-rw-r--r--   1 1000 1000          0 Dec 20 19:48 .soong.bootstrap.epoch.1
+drwxr-xr-x   2 1000 1000       4096 Dec 21 06:08 .temp
+-rw-r--r--   1 1000 1000  883494842 Dec 21 06:15 Android-tb371fc.mk
+drwxr-xr-x   2 1000 1000       4096 Dec 20 18:36 action_sandboxing_workdir
+drwxr-xr-x   2 1000 1000       4096 Dec 20 22:16 aidl
+-rw-r--r--   1 1000 1000        261 Dec 21 02:17 api_levels.json
+-rw-r--r--   1 1000 1000   11442055 Dec 21 06:08 bootstrap.ninja
+-rw-r--r--   1 1000 1000        382 Dec 21 06:07 build.preconfig.tb371fc.ninja
+-rw-r--r--   1 1000 1000       7018 Dec 21 06:07 build.productconfig.tb371fc.ninja
+-rw-r--r--   1 1000 1000 1056964608 Dec 21 06:20 build.tb371fc.0.ninja
+-rw-r--r--   1 1000 1000 1459911201 Dec 21 06:20 build.tb371fc.1.ninja

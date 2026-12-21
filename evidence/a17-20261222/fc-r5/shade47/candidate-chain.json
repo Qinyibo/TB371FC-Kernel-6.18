@@ -1,0 +1,22 @@
+{
+  "file": "packages/SystemUI/src/com/android/systemui/statusbar/pipeline/shared/ui/composable/StatusBarRoot.kt",
+  "installedSource": "3a99d559ff69cf376a2f125a65f24f19fd75c53118b439591b8407af3670034d",
+  "first": "b135c9232bc8d2b9b7b2409985b609e4ad0e52b610d642c25b025ba16d81eecb",
+  "second": "745acaf2b5a863eb19da72d47adfa7ee42b05fce513fae4b90b32233c9d58f6a",
+  "complete": "0067cfdc8ab1f9ecff6c82c3a12136578e6febfe84682d3f35a59bf1ec2593e2",
+  "patches": [
+    {
+      "name": "05-forward-pointer-membership.patch",
+      "sha256": "7b3cbd580d6578ff07ce08620ed39a8af54120a7a274b00ff2b9b1362c74e76e"
+    },
+    {
+      "name": "06b-after-05.patch",
+      "sha256": "88695869925eb75d7b11a965c25d71ae97762d1e0b8703cbce062248c2520dcf"
+    },
+    {
+      "name": "07-after-05-06b.patch",
+      "sha256": "0bd88ce60ad25921a1b0096aa1181779089e9b98ffb925565b65f2c6c009203b"
+    }
+  ],
+  "independentTravel": "e826b19277c301da7495fd4fa9e4b50a99444f5d23d59e018ffa2ce08b0f85c5"
+}

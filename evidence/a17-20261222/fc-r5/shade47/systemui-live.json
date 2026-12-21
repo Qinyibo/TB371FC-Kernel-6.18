@@ -1,0 +1,45 @@
+{
+  "gate": {
+    "time": "2026-12-21T03:45:51+08:00",
+    "bootTag": "a5f6819a782e",
+    "dual": true,
+    "adbd": 713,
+    "interactive": false,
+    "screenOn": false,
+    "unlocked": false,
+    "muted": false,
+    "displayCount": 1,
+    "orientation": [
+      "1"
+    ],
+    "playing": 0
+  },
+  "apk": "8386c603f1404182af1b4259b24433d3c550e548fa97dba77d0d0093e1abc29e",
+  "bytes": 48398196,
+  "certSha256": "c8a2e9bccf597c2fb6dc66bee293fc13f2fc47ec77bc6b2b0d52c11f51192ab8",
+  "signatureScheme": [
+    "Verified using v1 scheme (JAR signing): false",
+    "Verified using v2 scheme (APK Signature Scheme v2): false",
+    "Verified using v3 scheme (APK Signature Scheme v3): true",
+    "Verified using v3.1 scheme (APK Signature Scheme v3.1): false",
+    "Verified using v4 scheme (APK Signature Scheme v4): false"
+  ],
+  "pm": [
+    "codePath=/system/system_ext/priv-app/SystemUI",
+    "    resourcePath=/system/system_ext/priv-app/SystemUI",
+    "    versionCode=37 minSdk=10000 targetSdk=10000",
+    "    versionName=DEV",
+    "    flags=[ SYSTEM HAS_CODE PERSISTENT ALLOW_BACKUP ]",
+    "    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE DEFAULT_TO_DEVICE_PROTECTED_STORAGE DIRECT_BOOT_AWARE PARTIALLY_DIRECT_BOOT_AWARE PRIVILEGED SYSTEM_EXT PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]"
+  ],
+  "flags": [
+    "com.android.server.display.feature.flags.enable_display_content_mode_management enabled - default read-write system",
+    "com.android.systemui.black_screen_on_scene_container_start_fix enabled - default read-write system",
+    "com.android.systemui.enable_compose_external_display_dialog enabled - default read-write system",
+    "com.android.systemui.scene_container enabled - default read-write system",
+    "com.android.window.flags.enable_desktop_windowing_mode enabled - default read-write system",
+    "com.android.window.flags.enable_desktop_windowing_mode_modifier_done enabled - default read-write system",
+    "com.android.window.flags.enable_external_display_connection_while_locked enabled - default read-write system"
+  ],
+  "systemuiPid": 1159
+}

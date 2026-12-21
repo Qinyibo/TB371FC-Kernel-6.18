@@ -1,0 +1,134 @@
+=== minigbm Mapper.cpp 2094 ===
+505-            return -AIMAPPER_ERROR_NO_RESOURCES;
+506-        } else {
+507-            return cta ? provide(*cta) : 0;
+508-        }
+509-    }
+510:    if constexpr (metadataType == StandardMetadataType::SMPTE2094_50) {
+511-        std::optional<std::vector<uint8_t>> smpte;
+512:        if (crosBuffer->get_smpte2094_50(&smpte)) {
+513-            return -AIMAPPER_ERROR_NO_RESOURCES;
+514-        } else {
+515-            return smpte ? provide(*smpte) : 0;
+516-        }
+517-    }
+--
+559-        // Supported to set
+560-        case StandardMetadataType::BLEND_MODE:
+561-        case StandardMetadataType::CTA861_3:
+562-        case StandardMetadataType::DATASPACE:
+563-        case StandardMetadataType::SMPTE2086:
+564:        case StandardMetadataType::SMPTE2094_50:
+565-            break;
+566-
+567-        // Everything else unsupported
+568-        default:
+569-            return AIMAPPER_ERROR_UNSUPPORTED;
+--
+594-        ret = crosBuffer->set_dataspace(value);
+595-    }
+596-    if constexpr (TYPE == StandardMetadataType::SMPTE2086) {
+597-        ret = crosBuffer->set_smpte2086(value);
+598-    }
+599:    if constexpr (TYPE == StandardMetadataType::SMPTE2094_50) {
+600:        ret = crosBuffer->set_smpte2094_50(value);
+601-    }
+602-
+603-    if (ret) {
+604-        return AIMAPPER_ERROR_NO_RESOURCES;
+605-    }
+--
+641-            describeStandard(StandardMetadataType::COMPRESSION, true, false),
+642-            describeStandard(StandardMetadataType::BLEND_MODE, true, true),
+643-            describeStandard(StandardMetadataType::SMPTE2086, true, true),
+644-            describeStandard(StandardMetadataType::CTA861_3, true, true),
+645-            describeStandard(StandardMetadataType::STRIDE, true, false),
+646:            describeStandard(StandardMetadataType::SMPTE2094_50, true, true),
+647-            {kArmMetadataTypePlaneFds,
+648-             "Vector of file descriptors of each plane",
+649-             true,
+650-             false,
+651-             {0}},
+--
+711-    dump(StandardMetadata<StandardMetadataType::INTERLACED>{});
+712-    dump(StandardMetadata<StandardMetadataType::CHROMA_SITING>{});
+713-    dump(StandardMetadata<StandardMetadataType::PLANE_LAYOUTS>{});
+714-    dump(StandardMetadata<StandardMetadataType::DATASPACE>{});
+715-    dump(StandardMetadata<StandardMetadataType::BLEND_MODE>{});
+716:    dump(StandardMetadata<StandardMetadataType::SMPTE2094_50>{});
+717-}
+718-
+719-AIMapper_Error CrosGrallocMapperV5::dumpBuffer(
+720-        buffer_handle_t _Nonnull bufferHandle,
+721-        AIMapper_DumpBufferCallback _Nonnull dumpBufferCallback, void* _Null_unspecified context) {
+=== SF / gui / renderengine HdrMetadata & hdr10plus & 2094 ===
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/gui/Surface.cpp:1551:        mapper.setSmpte2086(buffer->handle, queueBufferInput.getHdrMetadata().getSmpte2086());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/gui/Surface.cpp:1553:        mapper.setCta861_3(buffer->handle, queueBufferInput.getHdrMetadata().getCta8613());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/gui/Surface.cpp:1555:        mapper.setSmpte2094_40(buffer->handle, queueBufferInput.getHdrMetadata().getHdr10Plus());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/gui/Surface.cpp:3070:        mHdrMetadata.hdr10plus.assign(metadata, metadata + size);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/gui/Surface.cpp:3074:        mHdrMetadata.hdr10plus.clear();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/FrontEnd/RequestedLayerState.cpp:115:    hdrMetadata.validTypes = 0;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/FrontEnd/Caching/MergeableHierarchyManager.cpp:50:    if (layer->hdrMetadata.validTypes != 0) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/FrontEnd/Caching/MergeableHierarchyManager.cpp:56:        if (layer->externalTexture->getBuffer()->getSmpte2094_50(&smpte2094_50) == OK &&
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/FrontEnd/LayerSnapshotBuilder.cpp:1528:            SFTRACE_NAME("getSmpte2094_50");
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/FrontEnd/LayerSnapshotBuilder.cpp:1529:            err = snapshot.buffer->getSmpte2094_50(&smpte2094_50);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/FrontEnd/LayerSnapshot.cpp:533:        hdrMetadata = requested.hdrMetadata;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/FrontEnd/LayerSnapshot.cpp:623:                SFTRACE_NAME("getSmpte2094_50");
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/FrontEnd/LayerSnapshot.cpp:624:                err = mapper.getSmpte2094_50(buffer->handle, &smpte2094_50);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/LayerFE.cpp:272:    bool hasSmpte2086 = mSnapshot->hdrMetadata.validTypes & HdrMetadata::SMPTE2086;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/LayerFE.cpp:273:    bool hasCta861_3 = mSnapshot->hdrMetadata.validTypes & HdrMetadata::CTA861_3;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/LayerFE.cpp:276:        maxLuminance = std::min(mSnapshot->hdrMetadata.smpte2086.maxLuminance,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/LayerFE.cpp:277:                                mSnapshot->hdrMetadata.cta8613.maxContentLightLevel);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/LayerFE.cpp:279:        maxLuminance = mSnapshot->hdrMetadata.smpte2086.maxLuminance;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/LayerFE.cpp:281:        maxLuminance = mSnapshot->hdrMetadata.cta8613.maxContentLightLevel;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp:1846:            if (layer.source.buffer.buffer->getBuffer()->getSmpte2094_50(&smpte2094_50) == OK &&
+=== surfaceflinger baseline check ===
+-rwxr-xr-x 1 1000 1000 10879608 Dec 21 03:31 /var/tmp/role47-01a293b9/ubuntu/work/out/target/product/tb371fc/system/bin/surfaceflinger
+-rwxr-xr-x 1 1000 1000  2124352 Dec 21 03:19 /var/tmp/role47-01a293b9/ubuntu/work/out/target/product/tb371fc/system/lib64/libgui.so
+-rwxr-xr-x 1 1000 1000   460848 Dec 21 03:13 /var/tmp/role47-01a293b9/ubuntu/work/out/target/product/tb371fc/system/lib64/libui.so
+3c787bae73004e9b5e15d7d59d20d5e8a5f3b41cb8ecd5fd5c0eca5f910ab2db  /var/tmp/role47-01a293b9/ubuntu/work/out/target/product/tb371fc/system/bin/surfaceflinger
+91614905458fd19a5175a312e7ec478c3b99b186a9822a444eb678e40a206798  /var/tmp/role47-01a293b9/ubuntu/work/out/target/product/tb371fc/system/lib64/libgui.so
+e5c47ee64b46f7d739e037a19f4861ff18eb6f55e047557a83915899fdc35696  /var/tmp/role47-01a293b9/ubuntu/work/out/target/product/tb371fc/system/lib64/libui.so
+=== check existing E:/TB371FC-Recovered-20261217/system_a.img ===
+-rwxrwxrwx 1 root root 1.3G Dec 17 10:12 /mnt/e/TB371FC-Recovered-20261217/system_a.img
+=== check if skia has any st2094-40 / hdr10plus / agtm ===
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/include/private/SkHdrMetadata.h:147: * https://github.com/SMPTE/st2094-50
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/include/private/SkHdrMetadata.h:150:struct SK_API AdaptiveGlobalToneMap {
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/include/private/SkHdrMetadata.h:266:    bool operator==(const AdaptiveGlobalToneMap& other) const {
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/include/private/SkHdrMetadata.h:308:    bool getAdaptiveGlobalToneMap(AdaptiveGlobalToneMap* agtm) const;
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/include/private/SkHdrMetadata.h:313:    void setAdaptiveGlobalToneMap(const AdaptiveGlobalToneMap& agtm);
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/include/private/SkHdrMetadata.h:352:    std::optional<AdaptiveGlobalToneMap> fAdaptiveGlobalToneMap;
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/src/codec/SkHdrAgtm.cpp:147:        const AdaptiveGlobalToneMap::ComponentMixingFunction& mix, const SkColor4f& c) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/src/codec/SkHdrAgtm.cpp:167:float EvaluateGainCurve(const AdaptiveGlobalToneMap::GainCurve& gainCurve, float x) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/src/codec/SkHdrAgtm.cpp:221:        const AdaptiveGlobalToneMap::ColorGainFunction& gain, const SkColor4f& c) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/src/codec/SkHdrAgtm.cpp:235:void PopulateSlopeFromPCHIP(AdaptiveGlobalToneMap::GainCurve& gainCurve) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/src/codec/SkHdrAgtm.cpp:237:    SkASSERT_RELEASE(cp.size() >= AdaptiveGlobalToneMap::GainCurve::kMinNumControlPoints &&
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/src/codec/SkHdrAgtm.cpp:238:                     cp.size() <= AdaptiveGlobalToneMap::GainCurve::kMaxNumControlPoints);
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/src/codec/SkHdrAgtm.cpp:242:    std::array<float, AdaptiveGlobalToneMap::GainCurve::kMaxNumControlPoints> h;
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/src/codec/SkHdrAgtm.cpp:246:    std::array<float, AdaptiveGlobalToneMap::GainCurve::kMaxNumControlPoints> s;
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/src/codec/SkHdrAgtm.cpp:304:MakeGainCurveXYMImage(const AdaptiveGlobalToneMap::HeadroomAdaptiveToneMap& hatm) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/src/codec/SkHdrAgtm.cpp:341:void PopulateUsingRwtmo(AdaptiveGlobalToneMap::HeadroomAdaptiveToneMap& hatm) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/src/codec/SkHdrAgtm.cpp:357:        gain = AdaptiveGlobalToneMap::ColorGainFunction();
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/src/codec/SkHdrAgtm.cpp:401:Weighting ComputeWeighting(const AdaptiveGlobalToneMap::HeadroomAdaptiveToneMap& hatm,
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/src/codec/SkHdrAgtm.cpp:412:    float H[AdaptiveGlobalToneMap::HeadroomAdaptiveToneMap::kMaxNumAlternateImages + 1];
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/src/codec/SkHdrAgtm.cpp:416:    size_t indices[AdaptiveGlobalToneMap::HeadroomAdaptiveToneMap::kMaxNumAlternateImages + 1];
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/src/codec/SkHdrAgtm.cpp:473:void ApplyGain(const AdaptiveGlobalToneMap::HeadroomAdaptiveToneMap& hatm,
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/src/codec/SkHdrAgtm.cpp:521:        const AdaptiveGlobalToneMap::HeadroomAdaptiveToneMap& hatm) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/src/codec/SkHdrAgtm.cpp:530:        const AdaptiveGlobalToneMap::HeadroomAdaptiveToneMap& hatm,
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/src/codec/SkHdrAgtm.cpp:610:                               AdaptiveGlobalToneMap* outAgtm,
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/src/codec/SkHdrAgtm.cpp:617:    float inputPqOrHlgWhite = AdaptiveGlobalToneMap::kDefaultHdrReferenceWhite;
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/src/codec/SkHdrAgtm.cpp:632:    AdaptiveGlobalToneMap agtm;
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/src/codec/SkHdrAgtm.cpp:634:    bool hadAgtmMetadata = metadata.getAdaptiveGlobalToneMap(&agtm);
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/src/codec/SkHdrAgtm.cpp:668:bool Validate(const AdaptiveGlobalToneMap& agtm) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/src/codec/SkHdrAgtm.cpp:681:bool Validate(const AdaptiveGlobalToneMap::HeadroomAdaptiveToneMap& hatm) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/src/codec/SkHdrAgtm.cpp:692:            AdaptiveGlobalToneMap::HeadroomAdaptiveToneMap::kMaxNumAlternateImages) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/src/codec/SkHdrAgtm.cpp:770:        if (curve.fControlPoints.size() < AdaptiveGlobalToneMap::GainCurve::kMinNumControlPoints ||
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/src/codec/SkHdrAgtm.cpp:771:            curve.fControlPoints.size() > AdaptiveGlobalToneMap::GainCurve::kMaxNumControlPoints) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/src/codec/SkHdrAgtm.cpp:808:SkString AdaptiveGlobalToneMap::toString() const {
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/src/codec/SkHdrAgtm.cpp:828:bool AdaptiveGlobalToneMap::isValid() const {
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/src/codec/SkHdrAgtmParse.cpp:151:    skhdr::AdaptiveGlobalToneMap::HeadroomAdaptiveToneMap::kMaxNumAlternateImages);
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/src/codec/SkHdrAgtmParse.cpp:154:    skhdr::AdaptiveGlobalToneMap::GainCurve::kMaxNumControlPoints);
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/src/codec/SkHdrAgtmParse.cpp:368:bool AdaptiveGlobalToneMap::parse(const SkData* data) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/src/codec/SkHdrAgtmParse.cpp:520:sk_sp<SkData> AdaptiveGlobalToneMap::serialize() const {
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/src/codec/SkHdrMetadata.cpp:190:bool Metadata::getAdaptiveGlobalToneMap(AdaptiveGlobalToneMap* agtm) const {
+/var/tmp/role47-01a293b9/ubuntu/work/external/skia/src/codec/SkHdrMetadata.cpp:191:    if (!fAdaptiveGlobalToneMap.has_value()) {

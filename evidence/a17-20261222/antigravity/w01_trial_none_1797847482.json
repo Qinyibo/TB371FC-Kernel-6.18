@@ -1,0 +1,133 @@
+{
+  "mode": "enable",
+  "probe": "none",
+  "delay": 0.0,
+  "rtc": 20,
+  "auto": true,
+  "usbDetached": true,
+  "usbAt": 1.531,
+  "triggerAt": null,
+  "event": null,
+  "before": {
+    "uptime": "1774.65",
+    "screen": "Asleep",
+    "mem": "[s2idle]",
+    "success": "0",
+    "fail": "0",
+    "reason": "",
+    "duration": "0.000000000 0.000000000",
+    "rtc": "",
+    "usb": "configured",
+    "level": "80",
+    "volt": "4174000",
+    "temp": "147",
+    "wake": "enabled",
+    "wow": "1",
+    "wow_line": "WoWLAN is enabled:| adb_keys apex bin bootstrap-apex bt_firmware bugreports cache config d data data_mirror debug_ramdisk dev efs etc init init.environ.rc linkerconfig metadata mnt odm odm_dlkm oem persist postinstall proc product sdcard sec_storage second_stage_resources storage sys system system_dlkm system_ext tmp vendor vendor_dlkm wake up on disconnect| adb_keys apex bin bootstrap-apex bt_firmware bugreports cache config d data data_mirror debug_ramdisk dev efs etc init init.environ.rc linkerconfig metadata mnt odm odm_dlkm oem persist postinstall proc product sdcard sec_storage second_stage_resources storage sys system system_dlkm system_ext tmp vendor vendor_dlkm wake up on GTK rekeying failure|",
+    "changes": "2",
+    "link": "up",
+    "addr": "1",
+    "route": "1",
+    "deauth": "0",
+    "assoc": "1",
+    "fw": "1",
+    "err": "0",
+    "pme": "0",
+    "tls_port": "36043",
+    "ip": "<LAN_IP>",
+    "adbd": "724",
+    "supp": "1050",
+    "power_off": "N",
+    "last_dev": "",
+    "last_step": "",
+    "rx_pkts": "2895",
+    "tx_pkts": "1226",
+    "rx_bytes": "343816"
+  },
+  "after": {
+    "uptime": "1779.05",
+    "screen": "Asleep",
+    "mem": "[s2idle]",
+    "success": "1",
+    "fail": "0",
+    "reason": "193 PCIe PME;",
+    "duration": "0.614287135 0.037709739",
+    "rtc": "",
+    "usb": "configured",
+    "level": "80",
+    "volt": "4170000",
+    "temp": "147",
+    "wake": "enabled",
+    "wow": "1",
+    "wow_line": "WoWLAN is enabled:| adb_keys apex bin bootstrap-apex bt_firmware bugreports cache config d data data_mirror debug_ramdisk dev efs etc init init.environ.rc linkerconfig metadata mnt odm odm_dlkm oem persist postinstall proc product sdcard sec_storage second_stage_resources storage sys system system_dlkm system_ext tmp vendor vendor_dlkm wake up on disconnect| adb_keys apex bin bootstrap-apex bt_firmware bugreports cache config d data data_mirror debug_ramdisk dev efs etc init init.environ.rc linkerconfig metadata mnt odm odm_dlkm oem persist postinstall proc product sdcard sec_storage second_stage_resources storage sys system system_dlkm system_ext tmp vendor vendor_dlkm wake up on GTK rekeying failure|",
+    "changes": "2",
+    "link": "up",
+    "addr": "1",
+    "route": "1",
+    "deauth": "0",
+    "assoc": "1",
+    "fw": "1",
+    "err": "0",
+    "pme": "0",
+    "tls_port": "36043",
+    "ip": "<LAN_IP>",
+    "adbd": "724",
+    "supp": "1050",
+    "power_off": "N",
+    "last_dev": "",
+    "last_step": "",
+    "rx_pkts": "2958",
+    "tx_pkts": "1344",
+    "rx_bytes": "349460"
+  },
+  "delta": {
+    "uptime": [
+      "1774.65",
+      "1779.05"
+    ],
+    "success": [
+      "0",
+      "1"
+    ],
+    "reason": [
+      "",
+      "193 PCIe PME;"
+    ],
+    "duration": [
+      "0.000000000 0.000000000",
+      "0.614287135 0.037709739"
+    ],
+    "volt": [
+      "4174000",
+      "4170000"
+    ],
+    "rx_pkts": [
+      "2895",
+      "2958"
+    ],
+    "tx_pkts": [
+      "1226",
+      "1344"
+    ],
+    "rx_bytes": [
+      "343816",
+      "349460"
+    ]
+  },
+  "sameAdbd": true,
+  "sameIp": true,
+  "samePort": true,
+  "originalTlsAfter": {
+    "ok": true,
+    "elapsed": 0.11
+  },
+  "trace": [
+    "[    2.450195] mhi mhi0: Requested to power ON",
+    "[    2.874497] ath11k_pci 0000:01:00.0: fw_version 0x10121492 fw_build_timestamp 2021-11-04 11:23 fw_build_id ",
+    "[   14.262120] wlan0: associated",
+    "[ 1777.611233] PM: suspend entry (s2idle)",
+    "[ 1777.820432] PM: pm_system_irq_wakeup: 193 triggered PCIe PME",
+    "[ 1778.243070] Resume caused by IRQ 193, PCIe PME",
+    "[ 1778.243840] PM: suspend exit"
+  ]
+}

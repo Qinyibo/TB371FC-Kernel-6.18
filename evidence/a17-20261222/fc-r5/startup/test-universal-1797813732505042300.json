@@ -1,0 +1,44 @@
+{
+  "controlOnly": true,
+  "before": "ChangeId(357141415; name=UNIVERSAL_RESIZABLE_BY_DEFAULT; enableSinceTargetSdk=36; overridable)",
+  "time": "2026-12-21T08:42:12+08:00",
+  "angle": {
+    "rotation": 1,
+    "historyCount": 8,
+    "digest": "eba931f4dff9198adc20be44cc81c4b8f54a78d4fde7e5111c6a4f45e33ce6aa"
+  },
+  "old": "",
+  "measurements": [
+    {
+      "index": 1,
+      "cold": "cold-1797813734770574500.json",
+      "sha256": "cf88b15d3c5a4286202efacb1a35e56527b1bbf8e56026aa3726c88f6d1304fc",
+      "views": 594,
+      "angle": "1",
+      "sw": 866,
+      "config": "land",
+      "actual": "mWindowingMode=fullscreen",
+      "outcome": "no_stable_home_review",
+      "home": false
+    }
+  ],
+  "odm": "tablet",
+  "activeForTarget": true,
+  "restored": true,
+  "end": "2026-12-21T08:42:34+08:00",
+  "gate": {
+    "time": "2026-12-21T08:42:35+08:00",
+    "bootTag": "a5f6819a782e",
+    "dual": true,
+    "adbd": 713,
+    "interactive": true,
+    "screenOn": true,
+    "unlocked": true,
+    "muted": true,
+    "displayCount": 1,
+    "orientation": [
+      "1"
+    ],
+    "playing": 0
+  }
+}

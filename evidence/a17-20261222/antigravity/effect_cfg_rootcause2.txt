@@ -1,0 +1,280 @@
+=== mHasSpatializerEffect in AudioService.java ===
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-1853-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-1854-            mUserManagerInternal.addUserRestrictionsListener(mUserRestrictionsListener);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-1855-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-1856-            mRecordMonitor.initMonitor();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-1857-        }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-1858-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-1859-        mMonitorRotation = SystemProperties.getBoolean("ro.audio.monitorRotation", false);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-1860-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java:1861:        mHasSpatializerEffect = SystemProperties.getBoolean("ro.audio.spatializer_enabled", false);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-1862-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-1863-        // monitor routing updates coming from native
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-1864-        mAudioSystem.setRoutingListener(this);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-1865-        // monitor requests for volume range initialization coming from native (typically when
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-1866-        // errors are found by AudioPolicyManager
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-1867-        mAudioSystem.setVolRangeInitReqListener(this);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-1868-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-1869-        // done with service initialization, continue additional work in our Handler thread
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-2259-                SENDMSG_REPLACE, 0, 0, null,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-2260-                /*delay*/ 0);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-2261-    }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-2262-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-2263-    /**
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-2264-     * called when handling MSG_ROUTING_UPDATED
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-2265-     */
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-2266-    void onRoutingUpdatedFromAudioThread() {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java:2267:        if (mHasSpatializerEffect) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-2268-            mSpatializerHelper.onRoutingUpdated();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-2269-        }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-2270-        checkMuteAwaitConnection();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-2271-        if (DEBUG_VOL) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-2272-            Slog.d(TAG, "Clear volume cache after routing update");
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-2273-        }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-2274-        AudioManager.clearVolumeCache(AudioManager.VOLUME_CACHING_API);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-2275-    }
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-2519-                    // ALLOW_CAPTURE_BY_ALL, which will result in removing the cached
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-2520-                    // capture policy in PlaybackActivityMonitor.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-2521-                    mPlaybackMonitor.setAllowedCapturePolicy(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-2522-                            entry.getKey(), AudioAttributes.ALLOW_CAPTURE_BY_ALL);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-2523-                }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-2524-            }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-2525-        }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-2526-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java:2527:        mSpatializerHelper.reset(/* featureEnabled */ mHasSpatializerEffect);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-2528-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-2529-        // Restore rotation information.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-2530-        if (mMonitorRotation) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-2531-            RotationHelper.forceUpdate();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-2532-        }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-2533-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-2534-        onIndicateSystemReady();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-2535-
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-12411-                    mAudioEventWakeLock.release();
+=== Spatializer no supportted ===
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-1350-        if (mPermissionController != nullptr) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-1351-            std::string perm_dump = "\nPermission Controller Dump:\n"
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-1352-                    + mPermissionController->dumpString();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-1353-            write(fd, perm_dump.c_str(), perm_dump.size());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-1354-        }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-1355-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-1356-        dumpReleaseLock(mMutex, locked);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-1357-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-1358-        if (mSpatializer != nullptr) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-1359-            std::string dumpString = mSpatializer->toString(1 /* level */);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-1360-            write(fd, dumpString.c_str(), dumpString.size());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-1361-        } else {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp:1362:            String8 spatializerPtr = String8::format("Spatializer no supportted on this device\n");
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-1363-            write(fd, spatializerPtr.c_str(), spatializerPtr.size());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-1364-        }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-1365-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-1366-        {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-1367-            std::string timeCheckStats = getIAudioPolicyServiceStatistics().dump();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-1368-            dprintf(fd, "\nIAudioPolicyService binder call profile\n");
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-1369-            write(fd, timeCheckStats.c_str(), timeCheckStats.size());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-1370-        }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-1371-    }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-1372-    return NO_ERROR;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-1373-}
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-1374-
+=== AudioPolicyEffects loadAudioEffectConfig ===
+38-using content::AttributionSourceState;
+39-
+40-// ----------------------------------------------------------------------------
+41-// AudioPolicyEffects Implementation
+42-// ----------------------------------------------------------------------------
+43-
+44-AudioPolicyEffects::AudioPolicyEffects(const sp<EffectsFactoryHalInterface>& effectsFactoryHal) {
+45-    // Note: clang thread-safety permits the ctor to call guarded _l methods without
+46-    // acquiring the associated mutex capability as standard practice is to assume
+47-    // single threaded construction and destruction.
+48-
+49-    // load xml config with effectsFactoryHal
+50:    status_t loadResult = loadAudioEffectConfig_ll(effectsFactoryHal);
+51-    if (loadResult < 0) {
+52-        ALOGW("Failed to query effect configuration, fallback to load .conf");
+53-        // load automatic audio effect modules
+54-        if (access(AUDIO_EFFECT_VENDOR_CONFIG_FILE, R_OK) == 0) {
+55:            loadAudioEffectConfigLegacy_l(AUDIO_EFFECT_VENDOR_CONFIG_FILE);
+56-        } else if (access(AUDIO_EFFECT_DEFAULT_CONFIG_FILE, R_OK) == 0) {
+57:            loadAudioEffectConfigLegacy_l(AUDIO_EFFECT_DEFAULT_CONFIG_FILE);
+58-        }
+59-    } else if (loadResult > 0) {
+60-        ALOGE("Effect config is partially invalid, skipped %d elements", loadResult);
+61-    }
+62-}
+63-
+64-status_t AudioPolicyEffects::addInputEffects(audio_io_handle_t input,
+65-                             audio_source_t inputSource,
+66-                             audio_session_t audioSession)
+67-{
+68-    status_t status = NO_ERROR;
+69-
+--
+851-        ALOGV("loadEffects() loading effect %s", node->name);
+852-        auto effect = loadEffect(node);
+853-        if (effect == NULL) {
+854-            node = node->next;
+855-            continue;
+856-        }
+857-        effects.push_back(std::move(effect));
+858-        node = node->next;
+859-    }
+860-    return effects;
+861-}
+862-
+863:status_t AudioPolicyEffects::loadAudioEffectConfig_ll(
+864-        const sp<EffectsFactoryHalInterface>& effectsFactoryHal) {
+865-    if (!effectsFactoryHal) {
+866-        ALOGE("%s Null EffectsFactoryHalInterface", __func__);
+867-        return UNEXPECTED_NULL;
+868-    }
+869-
+870-    const auto skippedElements = VALUE_OR_RETURN_STATUS(effectsFactoryHal->getSkippedElements());
+871-    const auto processings = effectsFactoryHal->getProcessings();
+872-    if (!processings) {
+873-        ALOGE("%s Null processings with %zu skipped elements", __func__, skippedElements);
+874-        return UNEXPECTED_NULL;
+875-    }
+--
+899-    };
+900-
+901-    // access to mInputSources and mOutputStreams requires mMutex;
+902-    loadProcessingChain(processings->preprocess, mInputSources);
+903-    loadProcessingChain(processings->postprocess, mOutputStreams);
+904-
+905-    // access to mDeviceEffects requires mDeviceEffectsMutex
+906-    loadDeviceProcessingChain(processings->deviceprocess, mDeviceEffects);
+907-
+908-    return skippedElements;
+909-}
+910-
+911:status_t AudioPolicyEffects::loadAudioEffectConfigLegacy_l(const char *path)
+912-{
+913-    cnode *root;
+914-    char *data;
+=== EffectConfig.cpp deviceEffects / kUuidNameTypeMap ===
+62-
+63-        // Parse effects
+64-        for (auto& xmlEffects : getChildren(xmlConfig, "effects")) {
+65-            for (auto& xmlEffect : getChildren(xmlEffects)) {
+66-                registerFailure(parseEffect(xmlEffect));
+67-            }
+68-        }
+69-
+70-        // Parse pre processing chains
+71-        for (auto& xmlPreprocess : getChildren(xmlConfig, "preprocess")) {
+72-            for (auto& xmlStream : getChildren(xmlPreprocess, "stream")) {
+73-                // AudioSource
+74:                registerFailure(parseProcessing(Processing::Type::source, xmlStream));
+75-            }
+76-        }
+77-
+78-        // Parse post processing chains
+79-        for (auto& xmlPostprocess : getChildren(xmlConfig, "postprocess")) {
+80-            for (auto& xmlStream : getChildren(xmlPostprocess, "stream")) {
+81-                // AudioStreamType
+82:                registerFailure(parseProcessing(Processing::Type::streamType, xmlStream));
+83-            }
+84-        }
+85-
+86-        // Parse device effect chains
+87:        for (auto& xmlDeviceEffects : getChildren(xmlConfig, "deviceEffects")) {
+88-            for (auto& xmlDevice : getChildren(xmlDeviceEffects, "device")) {
+89-                // AudioDevice
+90:                registerFailure(parseProcessing(Processing::Type::device, xmlDevice));
+91-            }
+92-        }
+93-    }
+94-    LOG(DEBUG) << __func__ << " successfully parsed " << file << ", skipping " << mSkippedElements
+95-               << " element(s)";
+96-}
+97-
+98-std::vector<std::reference_wrapper<const tinyxml2::XMLElement>> EffectConfig::getChildren(
+99-        const tinyxml2::XMLNode& node, const char* childTag) {
+100-    std::vector<std::reference_wrapper<const tinyxml2::XMLElement>> children;
+101-    for (auto* child = node.FirstChildElement(childTag); child != nullptr;
+102-         child = child->NextSiblingElement(childTag)) {
+--
+264-        auto ret = ::aidl::android::legacy2aidl_audio_device_AudioDevice(deviceType, address);
+265-        if (!ret.has_value()) {
+266-            LOG(ERROR) << __func__ << "DeviceEffect: Failed to get AudioDevice from type "
+267-                    << deviceType << ", address " << address;
+268-            return std::nullopt;
+269-        }
+270-        return ret.value();
+271-    }
+272-
+273-    return std::nullopt;
+274-}
+275-
+276:bool EffectConfig::parseProcessing(Processing::Type::Tag typeTag, const tinyxml2::XMLElement& xml) {
+277-    LOG(VERBOSE) << __func__ << dump(xml);
+278-    const char* typeStr = xml.Attribute("type");
+279-    const char* addressStr = xml.Attribute("address");
+280-    // For device effect, device address is optional, match will be done for the given device type
+281-    // with empty address.
+282-    auto aidlType = stringToProcessingType(typeTag, typeStr, addressStr ? addressStr : "");
+283-    RETURN_VALUE_IF(!aidlType.has_value(), false, "illegalStreamType");
+284-    RETURN_VALUE_IF(0 != mProcessingMap.count(aidlType.value()), false, "duplicateStreamType");
+285-
+286-    for (auto& apply : getChildren(xml, "apply")) {
+287-        const char* name = apply.get().Attribute("effect");
+288-        if (mEffectsMap.find(name) == mEffectsMap.end()) {
+289-            LOG(ERROR) << __func__ << " effect " << name << " doesn't exist, skipping";
+290-            continue;
+291-        }
+292-        RETURN_VALUE_IF(!name, false, "noEffectAttribute");
+293-        mProcessingMap[aidlType.value()].emplace_back(mEffectsMap[name]);
+294-    }
+295-    return true;
+296-}
+297-
+298-const std::map<Processing::Type, std::vector<EffectConfig::EffectLibraries>>&
+299:EffectConfig::getProcessingMap() const {
+300-    return mProcessingMap;
+301-}
+302-
+303-bool EffectConfig::findUuid(const std::pair<std::string, struct EffectLibraries>& effectElem,
+304-                            AudioUuid* uuid) {
+305-// Difference from EFFECT_TYPE_LIST_DEF, there could be multiple name mapping to same Effect Type
+306-#define EFFECT_XML_TYPE_LIST_DEF(V)                        \
+307-    V("acoustic_echo_canceler", AcousticEchoCanceler)      \
+308-    V("automatic_gain_control_v1", AutomaticGainControlV1) \
+309-    V("automatic_gain_control_v2", AutomaticGainControlV2) \
+310-    V("bassboost", BassBoost)                              \
+311-    V("downmix", Downmix)                                  \
+=== AudioEffect.queryEffects android.jar / d8 check ===
+-rw-r--r-- 1 1000 1000 26364684 Dec 20 18:33 /var/tmp/role47-01a293b9/ubuntu/work/prebuilts/sdk/34/public/android.jar
+-rw-r--r-- 1 1000 1000 27100040 Dec 20 18:33 /var/tmp/role47-01a293b9/ubuntu/work/prebuilts/sdk/35/public/android.jar
+-rw-r--r-- 1 1000 1000 27768026 Dec 20 18:33 /var/tmp/role47-01a293b9/ubuntu/work/prebuilts/sdk/36/public/android.jar
+-rwxr-xr-x 1 1000 1000     2678 Dec 20 18:34 /var/tmp/role47-01a293b9/ubuntu/work/prebuilts/sdk/tools/linux/bin/d8
+1
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+2
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+3
+30
+31
+=== DONE_RC2 ===

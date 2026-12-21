@@ -1,0 +1,33 @@
+{
+  "ath11k": {
+    "buildId": "625c77f280988fd09a5fa9f5bb61b72b10c41eae",
+    "checks": 218,
+    "depends": [
+      "mac80211",
+      "cfg80211",
+      "qmi_helpers"
+    ],
+    "exportCount": 50,
+    "loadIndex": 10,
+    "name": "ath11k",
+    "sha256": "183fc9701a02cd91ae81f5099d3f8bee5a9737fad3a987af8fae9ec9e9f6115b",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "base": "df6d1f83b789e00a1acb04c98e7ee8366a2be8e8093ef48ca239661ac6be9594",
+  "bootModules": 106,
+  "bytes": 31670272,
+  "config": "9b1d2bcd46ddba3faf56282838d068d6f78be115c7b30374ed54051fec92a1c3",
+  "crcCount": 6904,
+  "dtb": "cfd7443db24a61db76c474931705ba36c1d833bb81963c4831a74ec857f1dcde",
+  "emptyRoundTrip": true,
+  "file": "boot-K2-W01-e10d2031.img",
+  "kernel": "1d9cddf600dc120e6a67f18aebf9d21eb1ce47ac5bc8989867d4af3b2383c63e",
+  "kernelID": "80a692594609c249de315b7534a968bc15a1ee26",
+  "modules": "144fb9d52e981ba73690338f30345d0978e83f268ae0a63c2ecb0b43b9821004",
+  "patch": "acc6a4e05d8d45e46a9b713ab38888d6ea2f7750e29a68870e9eb6edd97c7611",
+  "ramdisk": "01bb285cb889bef08805e0eb3cc4decc5322a3768dece9088b8474f3e3a095bc",
+  "repeat": true,
+  "sha256": "e10d20310f07256bd2d9ddf6fe594c9600bdbaebc801e1437349f1ef3361c5db",
+  "vendorModules": 15,
+  "version": 2
+}

@@ -1,0 +1,403 @@
+=== EffectMain.cpp ===
+/*
+ * Copyright (C) 2022 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#include "effectFactory-impl/EffectFactory.h"
+
+#include <android-base/logging.h>
+#include <android/binder_manager.h>
+#include <android/binder_process.h>
+#include <system/audio_config.h>
+
+#ifdef __ANDROID_APEX__
+#include <android/apexsupport.h>
+#endif
+
+/** Default name of effect configuration file. */
+static const char* kDefaultConfigName = "audio_effects_config.xml";
+
+static inline std::string config_file_path() {
+    if constexpr (__ANDROID_VENDOR_API__ >= 202404) {
+        AApexInfo *apexInfo;
+        if (AApexInfo_create(&apexInfo) == AAPEXINFO_OK) {
+            std::string apexName(AApexInfo_getName(apexInfo));
+            AApexInfo_destroy(apexInfo);
+            std::string candidatePath("/apex/");
+            candidatePath.append(apexName).append("/etc/").append(kDefaultConfigName);
+            LOG(DEBUG) << __func__ << " effect lib path " << candidatePath;
+            if (access(candidatePath.c_str(), R_OK) == 0) {
+                return candidatePath;
+            }
+        }
+    } else {
+        LOG(DEBUG) << __func__ << " libapexsupport is not supported";
+    }
+    LOG(DEBUG) << __func__ << ": Unable to resolve config file path in APEX";
+    return android::audio_find_readable_configuration_file(kDefaultConfigName);
+}
+
+int main() {
+    // This is a debug implementation, always enable debug logging.
+    android::base::SetMinimumLogSeverity(::android::base::DEBUG);
+    ABinderProcess_setThreadPoolMaxThreadCount(0);
+
+    auto configFile = config_file_path();
+    if (configFile == "") {
+        LOG(ERROR) << __func__ << ": config file " << kDefaultConfigName << " not found!";
+        return EXIT_FAILURE;
+    }
+    LOG(DEBUG) << __func__ << ": start factory with configFile:" << configFile;
+    auto effectFactory =
+            ndk::SharedRefBase::make<aidl::android::hardware::audio::effect::Factory>(configFile);
+
+    std::string serviceName = std::string() + effectFactory->descriptor + "/default";
+    binder_status_t status =
+            AServiceManager_addService(effectFactory->asBinder().get(), serviceName.c_str());
+    CHECK_EQ(STATUS_OK, status);
+
+    LOG(DEBUG) << __func__ << ": effectFactory: " << serviceName << " start";
+    ABinderProcess_joinThreadPool();
+    return EXIT_FAILURE;  // should not reach
+}
+=== EffectFactory.cpp ===
+/*
+ * Copyright (C) 2022 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#include <dlfcn.h>
+#include <algorithm>
+#include <iterator>
+#include <memory>
+#include <optional>
+#include <tuple>
+#include <unordered_set>
+#define LOG_TAG "AHAL_EffectFactory"
+
+#include <android-base/logging.h>
+#include <android/binder_ibinder_platform.h>
+#include <system/audio_aidl_utils.h>
+#include <system/audio_effects/effect_uuid.h>
+#include <system/thread_defs.h>
+
+#include "effect-impl/EffectTypes.h"
+#include "effectFactory-impl/EffectFactory.h"
+
+using aidl::android::media::audio::common::AudioUuid;
+
+namespace aidl::android::hardware::audio::effect {
+
+Factory::Factory(const std::string& file) : mConfig(EffectConfig(file)) {
+    LOG(DEBUG) << __func__ << " with config file: " << file;
+    loadEffectLibs();
+}
+
+Factory::~Factory() {
+    if (auto count = mEffectMap.size()) {
+        LOG(WARNING) << __func__ << " remaining " << count
+                     << " effect instances not destroyed indicating resource leak!";
+        for (const auto& it : mEffectMap) {
+            if (auto spEffect = it.first.lock()) {
+                LOG(WARNING) << __func__ << " erase remaining instance UUID "
+                             << ::android::audio::utils::toString(it.second.first);
+                destroyEffectImpl_l(spEffect);
+            }
+        }
+    }
+}
+
+ndk::ScopedAStatus Factory::getDescriptorWithUuid_l(const AudioUuid& uuid, Descriptor* desc) {
+    RETURN_IF(!desc, EX_NULL_POINTER, "nullDescriptor");
+
+    if (mEffectLibMap.count(uuid)) {
+        auto& entry = mEffectLibMap[uuid];
+        getDlSyms_l(entry);
+        auto& libInterface = std::get<kMapEntryInterfaceIndex>(entry);
+        RETURN_IF(!libInterface || !libInterface->queryEffectFunc, EX_NULL_POINTER,
+                  "dlNullQueryEffectFunc");
+        RETURN_IF_BINDER_EXCEPTION(libInterface->queryEffectFunc(&uuid, desc));
+        return ndk::ScopedAStatus::ok();
+    }
+
+    return ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_ARGUMENT);
+}
+
+ndk::ScopedAStatus Factory::queryEffects(const std::optional<AudioUuid>& in_type_uuid,
+                                         const std::optional<AudioUuid>& in_impl_uuid,
+                                         const std::optional<AudioUuid>& in_proxy_uuid,
+                                         std::vector<Descriptor>* _aidl_return) {
+    std::lock_guard lg(mMutex);
+    // get the matching list
+    std::vector<Descriptor::Identity> idList;
+    std::copy_if(mIdentitySet.begin(), mIdentitySet.end(), std::back_inserter(idList),
+                 [&](auto& id) {
+                     return (!in_type_uuid.has_value() || in_type_uuid.value() == id.type) &&
+                            (!in_impl_uuid.has_value() || in_impl_uuid.value() == id.uuid) &&
+                            (!in_proxy_uuid.has_value() ||
+                             (id.proxy.has_value() && in_proxy_uuid.value() == id.proxy.value()));
+                 });
+    // query through the matching list
+    for (const auto& id : idList) {
+        if (mEffectLibMap.count(id.uuid)) {
+            Descriptor desc;
+            RETURN_IF_ASTATUS_NOT_OK(getDescriptorWithUuid_l(id.uuid, &desc),
+                                     "getDescriptorFailed");
+            // update proxy UUID with information from config xml
+            desc.common.id.proxy = id.proxy;
+            _aidl_return->emplace_back(std::move(desc));
+        }
+    }
+    return ndk::ScopedAStatus::ok();
+}
+
+ndk::ScopedAStatus Factory::queryProcessing(const std::optional<Processing::Type>& in_type,
+                                            std::vector<Processing>* _aidl_return) {
+    std::lock_guard lg(mMutex);
+    const auto& processings = mConfig.getProcessingMap();
+    // Processing stream type
+    for (const auto& procIter : processings) {
+        if (!in_type.has_value() || in_type.value() == procIter.first) {
+            Processing process = {.type = procIter.first /* Processing::Type */};
+            for (const auto& libs : procIter.second /* std::vector<struct EffectLibraries> */) {
+                for (const auto& lib : libs.libraries /* std::vector<struct Library> */) {
+                    Descriptor desc;
+                    if (libs.proxyLibrary.has_value()) {
+                        desc.common.id.proxy = libs.proxyLibrary.value().uuid;
+                    }
+                    RETURN_IF_ASTATUS_NOT_OK(getDescriptorWithUuid_l(lib.uuid, &desc),
+                                             "getDescriptorFailed");
+                    process.ids.emplace_back(desc);
+                }
+            }
+=== SpatializerSw.cpp UUID ===
+14- * limitations under the License.
+15- */
+16-
+17-#define LOG_TAG "AHAL_SpatializerSw"
+18-
+19-#include "SpatializerSw.h"
+20-
+21-#include <android-base/logging.h>
+22:#include <system/audio_effects/effect_uuid.h>
+23-
+24-#include <optional>
+25-
+26-using aidl::android::hardware::audio::common::getChannelCount;
+27-using aidl::android::hardware::audio::effect::Descriptor;
+28:using aidl::android::hardware::audio::effect::getEffectImplUuidSpatializerSw;
+29:using aidl::android::hardware::audio::effect::getEffectTypeUuidSpatializer;
+30-using aidl::android::hardware::audio::effect::IEffect;
+31-using aidl::android::hardware::audio::effect::SpatializerSw;
+32-using aidl::android::hardware::audio::effect::State;
+33-using aidl::android::media::audio::common::AudioChannelLayout;
+34:using aidl::android::media::audio::common::AudioUuid;
+35-using aidl::android::media::audio::common::HeadTracking;
+36-using aidl::android::media::audio::common::Spatialization;
+37-
+38:extern "C" binder_exception_t createEffect(const AudioUuid* in_impl_uuid,
+39-                                           std::shared_ptr<IEffect>* instanceSpp) {
+40:    if (!in_impl_uuid || *in_impl_uuid != getEffectImplUuidSpatializerSw()) {
+41:        LOG(ERROR) << __func__ << "uuid not supported";
+42-        return EX_ILLEGAL_ARGUMENT;
+43-    }
+44-    if (!instanceSpp) {
+45-        LOG(ERROR) << __func__ << " invalid input parameter!";
+46-        return EX_ILLEGAL_ARGUMENT;
+47-    }
+48-
+49-    *instanceSpp = ndk::SharedRefBase::make<SpatializerSw>();
+50-    LOG(DEBUG) << __func__ << " instance " << instanceSpp->get() << " created";
+51-    return EX_NONE;
+52-}
+53-
+54:extern "C" binder_exception_t queryEffect(const AudioUuid* in_impl_uuid, Descriptor* _aidl_return) {
+55:    if (!in_impl_uuid || *in_impl_uuid != getEffectImplUuidSpatializerSw()) {
+56:        LOG(ERROR) << __func__ << "uuid not supported";
+57-        return EX_ILLEGAL_ARGUMENT;
+58-    }
+=== audio_effects_config.xml in AOSP ===
+<?xml version="1.0" encoding="UTF-8"?>
+<audio_effects_conf version="2.0" xmlns="http://schemas.android.com/audio/audio_effects_conf/v2_0">
+    <!-- Overview.
+         This example config file was copy from existing one: frameworks/av/media/libeffects/data/
+         audio_effects.xml, with effect library names updated to AIDL libraries we currently have.
+
+         All "library" attributes in "effect" element must must match a "library" element with the
+         same value of the "name" attribute.
+         All "effect" attributes in "preprocess" and "postprocess" element must match an "effect"
+         element with the same value of the "name" attribute.
+
+         AIDL EffectFactory are relying on the "name" attribute in "effect" element to identify the
+         effect type, so it's necessary to have the mapping from name to effect type UUID. Make
+         sure to either use existing effect name as key of
+         ::android::hardware::audio::effect::kUuidNameTypeMap, or add a new {name, typeUUID} map
+         item to the kUuidNameTypeMap.
+
+         Existing audio_effects.xml should working without any change as long as:
+         1. "path" attribute of "library" element matches with the actual effect library name.
+         2. "name" attribute of "effect" and "effectProxy" element correctly added as key of
+            kUuidNameTypeMap, with value matches Identity.type in Descriptor.aidl.
+         3. "uuid" attribute of "effect" element matches Identity.uuid in Descriptor.aidl.
+         4. "uuid" attribute of "effectProxy" element matches Identity.proxy in Descriptor.aidl.
+    -->
+
+    <!-- List of effect libraries to load.
+         Each library element must contain a "name" attribute and a "path" attribute giving the
+         name of a library .so file on the target device.
+    -->
+    <libraries>
+        <library name="aecsw" path="libaecsw.so"/>
+        <library name="agc1sw" path="libagc1sw.so"/>
+        <library name="agc2sw" path="libagc2sw.so"/>
+        <library name="bassboostsw" path="libbassboostsw.so"/>
+        <library name="bundle" path="libbundleaidl.so"/>
+        <library name="downmix" path="libdownmixaidl.so"/>
+        <library name="dynamics_processing" path="libdynamicsprocessingaidl.so"/>
+        <library name="equalizersw" path="libequalizersw.so"/>
+        <library name="eraser" path="liberaser.so"/>
+        <library name="haptic_generator" path="libhapticgeneratoraidl.so"/>
+        <library name="loudness_enhancer" path="libloudnessenhanceraidl.so"/>
+        <library name="nssw" path="libnssw.so"/>
+        <library name="env_reverbsw" path="libenvreverbsw.so"/>
+        <library name="pre_processing" path="libpreprocessingaidl.so"/>
+        <library name="preset_reverbsw" path="libpresetreverbsw.so"/>
+        <library name="reverb" path="libreverbaidl.so"/>
+        <library name="virtualizersw" path="libvirtualizersw.so"/>
+        <library name="visualizer" path="libvisualizeraidl.so"/>
+        <library name="volumesw" path="libvolumesw.so"/>
+        <library name="extensioneffect" path="libextensioneffect.so"/>
+        <library name="spatializersw" path="libspatializersw.so"/>
+    </libraries>
+
+    <!-- list of effects to load.
+         Each "effect" element must contain a "name", "library" and a "uuid" attribute, an optional
+         "type" attribute can be used to add any customized effect type.
+         The value of the "library" attribute must correspond to the name of one library element in
+         the "libraries" element.
+         The "name" attribute used to specific effect type, and should be mapping to a key of
+         aidl::android::hardware::audio::effect::kUuidNameTypeMap.
+         The "uuid" attribute is the implementation specific UUID as specified by the effect vendor.
+
+         Effect proxy can be supported with "effectProxy" element, each sub-element should contain
+         "library" and "uuid" attribute, all other attributes were ignored. Framework side use
+         result of IFactory.queryEffects() to decide which effect implementation should be part of
+         proxy and which not.
+
+         Only "name", "library", "uuid", and "type" attributes in "effects" element are meaningful
+          and parsed out by EffectConfig class, all other attributes are ignored.
+         Only "name" and "uuid" attributes in "effectProxy" element are meaningful and parsed out
+         by EffectConfig class, all other attributes are ignored.
+    -->
+
+    <effects>
+        <effect name="automatic_gain_control_v2" library="pre_processing" uuid="89f38e65-d4d2-4d64-ad0e-2b3e799ea886"/>
+        <effect name="bassboost" library="bundle" uuid="8631f300-72e2-11df-b57e-0002a5d5c51b"/>
+        <effect name="downmix" library="downmix" uuid="93f04452-e4fe-41cc-91f9-e475b6d1d69f"/>
+        <effect name="dynamics_processing" library="dynamics_processing" uuid="e0e6539b-1781-7261-676f-6d7573696340"/>
+        <effect name="eraser" library="eraser" uuid="fa81ad26-588b-11ed-9b6a-0242ac120002"/>
+        <effect name="haptic_generator" library="haptic_generator" uuid="97c4acd1-8b82-4f2f-832e-c2fe5d7a9931"/>
+=== out/target/product/tb371fc/vendor ===
+total 8348
+drwxr-xr-x 5 1000 1000    4096 Dec 21 03:42 .
+drwxr-xr-x 3 1000 1000    4096 Dec 20 19:46 ..
+-rw-r--r-- 1 1000 1000      40 Dec 20 21:38 .copied_headers_list
+-rw-r--r-- 1 1000 1000 4940766 Dec 20 21:38 .installable_files
+-rw-r--r-- 1 1000 1000 3394607 Dec 21 02:37 all_modules.txt
+-rw-r--r-- 1 1000 1000      67 Dec 20 19:46 build_fingerprint-tb371fc.txt
+-rw-r--r-- 1 1000 1000      75 Dec 20 19:46 build_system_fingerprint-tb371fc.txt
+-rw-r--r-- 1 1000 1000      44 Dec 20 19:46 build_thumbprint-tb371fc.txt
+-rw-r--r-- 1 1000 1000  170749 Dec 20 21:36 clean_steps.mk
+drwxr-xr-x 3 1000 1000    4096 Dec 21 03:42 data
+drwxr-xr-x 7 1000 1000    4096 Dec 21 03:23 system
+drwxr-xr-x 4 1000 1000    4096 Dec 21 03:26 vendor
+total 16
+drwxr-xr-x 4 1000 1000 4096 Dec 21 03:26 .
+drwxr-xr-x 5 1000 1000 4096 Dec 21 03:42 ..
+drwxr-xr-x 3 1000 1000 4096 Dec 21 03:26 bin
+drwxr-xr-x 3 1000 1000 4096 Dec 21 05:17 lib64
+=== EffectConfig::findConfig / default ===
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/EffectMain.cpp-17-#include "effectFactory-impl/EffectFactory.h"
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/EffectMain.cpp-18-
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/EffectMain.cpp-19-#include <android-base/logging.h>
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/EffectMain.cpp-20-#include <android/binder_manager.h>
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/EffectMain.cpp-21-#include <android/binder_process.h>
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/EffectMain.cpp-22-#include <system/audio_config.h>
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/EffectMain.cpp-23-
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/EffectMain.cpp-24-#ifdef __ANDROID_APEX__
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/EffectMain.cpp-25-#include <android/apexsupport.h>
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/EffectMain.cpp-26-#endif
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/EffectMain.cpp-27-
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/EffectMain.cpp-28-/** Default name of effect configuration file. */
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/EffectMain.cpp:29:static const char* kDefaultConfigName = "audio_effects_config.xml";
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/EffectMain.cpp-30-
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/EffectMain.cpp-31-static inline std::string config_file_path() {
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/EffectMain.cpp-32-    if constexpr (__ANDROID_VENDOR_API__ >= 202404) {
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/EffectMain.cpp-33-        AApexInfo *apexInfo;
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/EffectMain.cpp-34-        if (AApexInfo_create(&apexInfo) == AAPEXINFO_OK) {
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/EffectMain.cpp-35-            std::string apexName(AApexInfo_getName(apexInfo));
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/EffectMain.cpp-36-            AApexInfo_destroy(apexInfo);
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/EffectMain.cpp-37-            std::string candidatePath("/apex/");
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/EffectMain.cpp-38-            candidatePath.append(apexName).append("/etc/").append(kDefaultConfigName);
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/EffectMain.cpp-39-            LOG(DEBUG) << __func__ << " effect lib path " << candidatePath;
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/EffectMain.cpp-40-            if (access(candidatePath.c_str(), R_OK) == 0) {
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/EffectMain.cpp-41-                return candidatePath;
+--
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects.mk-5-# you may not use this file except in compliance with the License.
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects.mk-6-# You may obtain a copy of the License at
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects.mk-7-#
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects.mk-8-#      http://www.apache.org/licenses/LICENSE-2.0
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects.mk-9-#
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects.mk-10-# Unless required by applicable law or agreed to in writing, software
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects.mk-11-# distributed under the License is distributed on an "AS IS" BASIS,
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects.mk-12-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects.mk-13-# See the License for the specific language governing permissions and
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects.mk-14-# limitations under the License.
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects.mk-15-#
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects.mk-16-
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects.mk:17:PRODUCT_PACKAGES += audio_effects_config.xml
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects.mk:18:$(call soong_config_set_bool,hardware_interfaces_audio,use_default_audio_effects_config,true)
+--
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/Android.bp-495-    src: "android.hardware.audio.service-aidl.example.rc",
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/Android.bp-496-    installable: false,
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/Android.bp-497-}
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/Android.bp-498-
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/Android.bp-499-prebuilt_etc {
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/Android.bp-500-    name: "android.hardware.audio.service-aidl.xml",
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/Android.bp-501-    src: "android.hardware.audio.service-aidl.xml",
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/Android.bp-502-    sub_dir: "vintf",
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/Android.bp-503-    installable: false,
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/Android.bp-504-}
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/Android.bp-505-
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/Android.bp-506-prebuilt_etc {
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/Android.bp:507:    name: "audio_effects_config.xml",
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/Android.bp:508:    src: "audio_effects_config.xml",
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/Android.bp-509-    vendor: true,
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/Android.bp:510:    enabled: select(soong_config_variable("hardware_interfaces_audio", "use_default_audio_effects_config"), {
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/Android.bp-511-        true: true,
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/Android.bp-512-        default: false,
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/Android.bp-513-    }),
+=== DONE_AUDIO ===

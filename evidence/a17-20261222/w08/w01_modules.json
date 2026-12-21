@@ -1,0 +1,1456 @@
+{
+  "apr.ko": {
+    "buildId": "a64d192e43e72582f8e23d0c5aba94f9f56c6812",
+    "checks": 48,
+    "depends": [
+      "pdr_interface"
+    ],
+    "exportCount": 8,
+    "loadIndex": 35,
+    "name": "apr",
+    "sha256": "b65a59615022c434513e933d86e6fde461fd0cff074ccd44b9ddefad6ac2055c",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "ath11k.ko": {
+    "buildId": "625c77f280988fd09a5fa9f5bb61b72b10c41eae",
+    "checks": 218,
+    "depends": [
+      "mac80211",
+      "cfg80211",
+      "qmi_helpers"
+    ],
+    "exportCount": 50,
+    "loadIndex": 10,
+    "name": "ath11k",
+    "sha256": "183fc9701a02cd91ae81f5099d3f8bee5a9737fad3a987af8fae9ec9e9f6115b",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "ath11k_pci.ko": {
+    "buildId": "abdf6d81954bc579557d4f7c17c45fdd5d48642f",
+    "checks": 100,
+    "depends": [
+      "ath11k",
+      "mhi"
+    ],
+    "exportCount": 0,
+    "loadIndex": 11,
+    "name": "ath11k_pci",
+    "sha256": "097afcbf1b45d48ef5e15429ded6db524a91e44d7399d62b6f2b620c6b3f0ed6",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "aux-bridge.ko": {
+    "buildId": "8ae627ccec39acd6a2d4803873488c48a845c546",
+    "checks": 20,
+    "depends": [],
+    "exportCount": 1,
+    "loadIndex": 67,
+    "name": "aux_bridge",
+    "sha256": "1ebcda46536b793437c13fc26f64144521d62410b0ad360cb85982f2b3b9fe81",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "aux-hpd-bridge.ko": {
+    "buildId": "68e9e5085cecadfcad2851b35b961d63cec3bff5",
+    "checks": 19,
+    "depends": [],
+    "exportCount": 4,
+    "loadIndex": 65,
+    "name": "aux_hpd_bridge",
+    "sha256": "4e496132af6612c3898b2e51e2262dbf7cdebc9581408a883760f5eb0c48c82c",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "bluetooth.ko": {
+    "buildId": "092b21d125927206b95573d12235b9ed367c2680",
+    "checks": 241,
+    "depends": [
+      "rfkill",
+      "ecdh_generic"
+    ],
+    "exportCount": 93,
+    "loadIndex": 14,
+    "name": "bluetooth",
+    "sha256": "e5b74b56a3ad2b843e09722103aa97a08b6b2ecabdc57317983d62236d6ae9a3",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "btbcm.ko": {
+    "buildId": "af0a7f97b8f37ded047e2f02f8f59a7ab31e9c58",
+    "checks": 19,
+    "depends": [
+      "bluetooth"
+    ],
+    "exportCount": 9,
+    "loadIndex": 15,
+    "name": "btbcm",
+    "sha256": "51c3951196fccf629f27fb3d3ee8a77cf03bd6e4ef990fff139ac6ac90913c7a",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "btqca.ko": {
+    "buildId": "f9ddec4a14016f502b5a2b1436dbd894aad15c2f",
+    "checks": 29,
+    "depends": [
+      "bluetooth"
+    ],
+    "exportCount": 5,
+    "loadIndex": 16,
+    "name": "btqca",
+    "sha256": "395e78654544bd42e7386e40d9a4434815bd860f221f03fbd06b3d9389b1ad51",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "camcc-sm8250.ko": {
+    "buildId": "5621b604ca93dafe6afa334df2d44d5cb2cdb919",
+    "checks": 16,
+    "depends": [],
+    "exportCount": 0,
+    "loadIndex": null,
+    "name": "camcc_sm8250",
+    "sha256": "cf366da91946bbe98edf09da9c351f01e28f5ebae96591dfcbb0dd1b3c83f683",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "cfg80211.ko": {
+    "buildId": "35af892137197ae06c466e7aa5e58a332432e532",
+    "checks": 193,
+    "depends": [
+      "rfkill"
+    ],
+    "exportCount": 175,
+    "loadIndex": 6,
+    "name": "cfg80211",
+    "sha256": "48fc2b095155cd858064243471ecaaa5c75982d0fb1528861497951f8c0a8ac4",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "ecc.ko": {
+    "buildId": "32c7264f58dc882381a4fea9f9b7b0a00d0bf264",
+    "checks": 17,
+    "depends": [],
+    "exportCount": 21,
+    "loadIndex": 12,
+    "name": "ecc",
+    "sha256": "6b842f35306544328d358d18142e01e4a0cfbf31eac467bf86534abdb4b44230",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "ecdh_generic.ko": {
+    "buildId": "a440f98747aeabec3df588dda0ff5f81637dc2a2",
+    "checks": 17,
+    "depends": [
+      "ecc"
+    ],
+    "exportCount": 3,
+    "loadIndex": 13,
+    "name": "ecdh_generic",
+    "sha256": "a373f9a3a02f7e33bdcfbc37ea2ca3ef049c0c3dde797051eba2a7d957a39a89",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "fastrpc.ko": {
+    "buildId": "3b7ec06b2e6c5ba809244b835ed940c464f91bff",
+    "checks": 85,
+    "depends": [],
+    "exportCount": 0,
+    "loadIndex": 32,
+    "name": "fastrpc",
+    "sha256": "051675fccdcbb827d21588d185dd766a1f8bb6a832514f9e396c6919816ae9b5",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "fsa4480.ko": {
+    "buildId": "357d1aef7428fd5c9a71ce0db1c83bb29b6bd8be",
+    "checks": 25,
+    "depends": [
+      "typec"
+    ],
+    "exportCount": 0,
+    "loadIndex": 70,
+    "name": "fsa4480",
+    "sha256": "114707d6cc18dfeb5ea1c9ccb66ea470f251e5e24fe609d791386ca8ad9d6e56",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "fuse.ko": {
+    "buildId": "9a418d1a48b118a08b98aa580e57b12992384b10",
+    "checks": 399,
+    "depends": [],
+    "exportCount": 29,
+    "loadIndex": null,
+    "name": "fuse",
+    "sha256": "b17570369460a22f93691ee92a3d9e104823101e3c5cbb8e71fc5f712fdcc842",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "hci_uart.ko": {
+    "buildId": "9baa3972ecf0a2710bc89e3198f42409ed4f7346",
+    "checks": 182,
+    "depends": [
+      "bluetooth",
+      "btbcm",
+      "btqca"
+    ],
+    "exportCount": 4,
+    "loadIndex": 17,
+    "name": "hci_uart",
+    "sha256": "c6039759d0a38e155037e134120e6bfcc9994e7c1f8c647ab6974a381917e6fd",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "hi1339_raw.ko": {
+    "buildId": "fc7ae99a4f96e41b97fcebd2859538acdf928ca1",
+    "checks": 56,
+    "depends": [
+      "videodev",
+      "v4l2-cci",
+      "v4l2-fwnode",
+      "mc",
+      "v4l2-async"
+    ],
+    "exportCount": 0,
+    "loadIndex": null,
+    "name": "hi1339_raw",
+    "sha256": "cac832993c999297dee63c942679d43f03333075ad67047f9d227687d4657928",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "hid-multitouch.ko": {
+    "buildId": "15dbe7818e6a3b6958afec1ab59a85cec512299d",
+    "checks": 44,
+    "depends": [],
+    "exportCount": 0,
+    "loadIndex": 28,
+    "name": "hid_multitouch",
+    "sha256": "bceb675f9c94af772f829886e76d662c4dda50829877d270db65984c5f4bc350",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "i2c-hid-of.ko": {
+    "buildId": "a24ecb96d68e6ede82dd9ab57e6bd055d0e93785",
+    "checks": 19,
+    "depends": [
+      "i2c-hid"
+    ],
+    "exportCount": 0,
+    "loadIndex": 30,
+    "name": "i2c_hid_of",
+    "sha256": "6d23cd47e56a89d917fd4a7eaba4fcd8d28efc6a957cbdcb435baf968d565671",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "i2c-hid.ko": {
+    "buildId": "ca6e183e20510ca5df5a6f4cb8f8a1170db2795d",
+    "checks": 48,
+    "depends": [],
+    "exportCount": 4,
+    "loadIndex": 29,
+    "name": "i2c_hid",
+    "sha256": "92b6fc3f5162ed1f83a019b5cb66e8f5c09cb966c1d3ba55668ef06035937664",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "i2c-qcom-cci.ko": {
+    "buildId": "7cc96076af503867af402f296c5174d236474633",
+    "checks": 35,
+    "depends": [],
+    "exportCount": 0,
+    "loadIndex": null,
+    "name": "i2c_qcom_cci",
+    "sha256": "854624b6a18e645dd3467f7e119df131c297e101e7748dd58e457b740a1bfd46",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "icc-bwmon.ko": {
+    "buildId": "c0737faf8d22d431bdb8517c702ee7085b7930e3",
+    "checks": 35,
+    "depends": [],
+    "exportCount": 0,
+    "loadIndex": 77,
+    "name": "icc_bwmon",
+    "sha256": "5f63e6d93906660721c2de30e164a5ffe76a13b307f75af02dc7ee4a6fb3543c",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "led-class-flash.ko": {
+    "buildId": "8a6503c7b2905c6de1f5876c11541debeb65d561",
+    "checks": 13,
+    "depends": [],
+    "exportCount": 9,
+    "loadIndex": 100,
+    "name": "led_class_flash",
+    "sha256": "96f7e008cfff62cb460cc64f99b0fbc5e7586c3b15458170a3b0ada1758ad10a",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "leds-qcom-flash.ko": {
+    "buildId": "6cb9d8ad7d1190149706e0d6b914837e5641b861",
+    "checks": 23,
+    "depends": [
+      "led-class-flash"
+    ],
+    "exportCount": 0,
+    "loadIndex": 101,
+    "name": "leds_qcom_flash",
+    "sha256": "7d08ccd604738e1fdd21ce6c2be8164ee3da18e3dc27c8b5c6b1951421d2281d",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "libarc4.ko": {
+    "buildId": "ae97178d4da94300abc1ed01d1ba4c139ea27883",
+    "checks": 1,
+    "depends": [],
+    "exportCount": 2,
+    "loadIndex": 7,
+    "name": "libarc4",
+    "sha256": "96c182b087130d09776c6e89a0dbf7ddbc9e460a0411155a2c5c756ef1315333",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "mac80211.ko": {
+    "buildId": "6e0b5faf4d85fbfefe2b10bcc9117e3c5f1fa4af",
+    "checks": 335,
+    "depends": [
+      "cfg80211",
+      "libarc4"
+    ],
+    "exportCount": 154,
+    "loadIndex": 8,
+    "name": "mac80211",
+    "sha256": "52718cb487a2fea68a2b088aaf653eb72e8ac70354cb5b588d7e2d3f747158ca",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "mc.ko": {
+    "buildId": "c2c3901528e892ef6d71faacab19e160f88d8f32",
+    "checks": 58,
+    "depends": [],
+    "exportCount": 59,
+    "loadIndex": 52,
+    "name": "mc",
+    "sha256": "cac94e764847045d8925b9fb7c38bd7243d17fcee51c8615d4888ea40e7fe926",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "mhi.ko": {
+    "buildId": "c9d0d37b1e387cfa3a4fd41c27f5aa0caf00ef8a",
+    "checks": 114,
+    "depends": [],
+    "exportCount": 31,
+    "loadIndex": 2,
+    "name": "mhi",
+    "sha256": "db74215936eda35db43da09097513d21fe770d989c53e3ef943df34adba7735d",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "michael_mic.ko": {
+    "buildId": "f3d5cf02d064b7264d5af5194e8b1cc83094ce82",
+    "checks": 4,
+    "depends": [],
+    "exportCount": 0,
+    "loadIndex": 1,
+    "name": "michael_mic",
+    "sha256": "c1c6dee313d9b2d187909f77377acf28a183dfe3b7c6fa4f81a07b5834d13c08",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "mm8013.ko": {
+    "buildId": "4b929b89c6f069f79fc459916a916dc60fefc9a7",
+    "checks": 21,
+    "depends": [],
+    "exportCount": 0,
+    "loadIndex": 21,
+    "name": "mm8013",
+    "sha256": "0652fcfa40f0ab05feb874ecab7cc297cdc40c2688a1b30ddd5c4b8ec15a196b",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "nt36523_ts.ko": {
+    "buildId": "f9fb1599749fc5d9a08fad74876c12ca24db701c",
+    "checks": 61,
+    "depends": [],
+    "exportCount": 0,
+    "loadIndex": 20,
+    "name": "nt36523_ts",
+    "sha256": "6f08964e7fe0e28144b03e5cb9ad4b67b45dbab9c524ca0edd6c38914fb83a19",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "panel-novatek-nt36523.ko": {
+    "buildId": "c0518c2bf3b810ab9d281f4d3e4e9a8945a560c5",
+    "checks": 43,
+    "depends": [],
+    "exportCount": 0,
+    "loadIndex": 19,
+    "name": "panel_novatek_nt36523",
+    "sha256": "86cb6233a1f3f59313bef2d3506ee1bf3d0e72dd3c203c1130e1321d1488a43e",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "pci-pwrctrl-pwrseq.ko": {
+    "buildId": "772185eb243a601d59ce2a4aae529ec160797153",
+    "checks": 13,
+    "depends": [],
+    "exportCount": 0,
+    "loadIndex": 0,
+    "name": "pci_pwrctrl_pwrseq",
+    "sha256": "3de0417212ae89cae3a3dac3a43b3af8755fe70a21f0d9cffefee8a7c4db1675",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "pdr_interface.ko": {
+    "buildId": "55568eef9c65109f2a8c327094cca8e35f3d7fd8",
+    "checks": 34,
+    "depends": [
+      "qcom_pdr_msg",
+      "qmi_helpers"
+    ],
+    "exportCount": 4,
+    "loadIndex": 34,
+    "name": "pdr_interface",
+    "sha256": "4648314b89743783cb44fda0df9afe80b2a1fd3e46a8192eace6c3d6598886c1",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "phy-qcom-qmp-combo.ko": {
+    "buildId": "8771b94ada2f8f93e577533517d1f1fa1c779941",
+    "checks": 60,
+    "depends": [
+      "aux-bridge",
+      "typec"
+    ],
+    "exportCount": 0,
+    "loadIndex": 68,
+    "name": "phy_qcom_qmp_combo",
+    "sha256": "80e8a2179ade1181ed024223e8f769fe5dfc4c264d515bd066b8cbdeac22a2f5",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "pinctrl-lpass-lpi.ko": {
+    "buildId": "bbd4c064ab613536d50c2ae3b02b04e78c8c8e4e",
+    "checks": 32,
+    "depends": [],
+    "exportCount": 2,
+    "loadIndex": 81,
+    "name": "pinctrl_lpass_lpi",
+    "sha256": "a30d8778e94987b2bc470498cb5432b84e58e1ea208cb2928d1d19a200a5c1d6",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "pinctrl-sm8250-lpass-lpi.ko": {
+    "buildId": "13c7aa328158f9b80592092992b35bae06c32d14",
+    "checks": 5,
+    "depends": [
+      "pinctrl-lpass-lpi"
+    ],
+    "exportCount": 0,
+    "loadIndex": 82,
+    "name": "pinctrl_sm8250_lpass_lpi",
+    "sha256": "b9f4ef71ae24b3bdf51745393a475114d18950284263a4f7d92f2a8153512a2d",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "ps5169.ko": {
+    "buildId": "1f37d416b7ee6221d65cc4899a2454c73ca6b4e3",
+    "checks": 39,
+    "depends": [
+      "typec",
+      "aux-bridge"
+    ],
+    "exportCount": 0,
+    "loadIndex": 69,
+    "name": "ps5169",
+    "sha256": "c73406eebc410f772a186a83f17058e9c388b7fbc04c497a3ffb38f119444363",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "q6adm.ko": {
+    "buildId": "8540b096daeb7b5adbf3bcbf78a90f09aa7b3d0a",
+    "checks": 28,
+    "depends": [
+      "q6afe",
+      "snd-q6dsp-common",
+      "apr",
+      "q6core"
+    ],
+    "exportCount": 4,
+    "loadIndex": 48,
+    "name": "q6adm",
+    "sha256": "9118e92598106901f2b6d3e45b30976e3eb5f2b23f5a852d4874a1d0f122c1b2",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "q6afe-clocks.ko": {
+    "buildId": "459b4a1a02d8596871437afdeeca960425bb813c",
+    "checks": 7,
+    "depends": [
+      "q6afe",
+      "snd-q6dsp-common"
+    ],
+    "exportCount": 0,
+    "loadIndex": 47,
+    "name": "q6afe_clocks",
+    "sha256": "3b64d94eb71ef4c3e1890099211c5463334b8bc630c966d1556e39bbf1206cde",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "q6afe-dai.ko": {
+    "buildId": "dffa7d10ee34ebf2603004b09dee7bab60c33906",
+    "checks": 26,
+    "depends": [
+      "snd-q6dsp-common",
+      "snd-soc-core",
+      "q6afe",
+      "snd-pcm"
+    ],
+    "exportCount": 0,
+    "loadIndex": 46,
+    "name": "q6afe_dai",
+    "sha256": "13a8a6af29a24050f4827a6407c03ac7afe61c25b111fd4452042743c2e6f228",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "q6afe.ko": {
+    "buildId": "2505549683e808f3d1348b147840726358195a6a",
+    "checks": 29,
+    "depends": [
+      "apr",
+      "q6core"
+    ],
+    "exportCount": 16,
+    "loadIndex": 37,
+    "name": "q6afe",
+    "sha256": "f2b19cc8d56cdbb816e67b43e15a4a6e23bb77d806463c797ef46dde644e75c3",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "q6asm-dai.ko": {
+    "buildId": "78db26406c2c0c60f5dd6d411531d1995aea16c2",
+    "checks": 53,
+    "depends": [
+      "snd-soc-core",
+      "snd-pcm",
+      "q6asm",
+      "q6routing"
+    ],
+    "exportCount": 0,
+    "loadIndex": 51,
+    "name": "q6asm_dai",
+    "sha256": "68fc6c6370b912d7c457601b21722d3702e32bf9087b8494ba998d84a017c839",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "q6asm.ko": {
+    "buildId": "219606187285d754c841aa7eae14296dd517dbe7",
+    "checks": 28,
+    "depends": [
+      "apr",
+      "snd-q6dsp-common",
+      "q6core"
+    ],
+    "exportCount": 22,
+    "loadIndex": 49,
+    "name": "q6asm",
+    "sha256": "f904008a391e8be410e0ba70c1c357308599ef541ed7987a1ca61c96d245b0c3",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "q6core.ko": {
+    "buildId": "226c6d42f68fda8bd1ebbf257a7f3b3e49bca7c2",
+    "checks": 20,
+    "depends": [
+      "apr"
+    ],
+    "exportCount": 2,
+    "loadIndex": 36,
+    "name": "q6core",
+    "sha256": "1e5beab0cec2d9aece7b6119f9f79c4c05ea0d35849138f9150d34a233dfd020",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "q6routing.ko": {
+    "buildId": "b4d9d5e1efe7b2067eeef0d589d48f0832344b2e",
+    "checks": 21,
+    "depends": [
+      "q6adm",
+      "snd-soc-core"
+    ],
+    "exportCount": 2,
+    "loadIndex": 50,
+    "name": "q6routing",
+    "sha256": "222b39cb54dd10a8fd131cecaa82c347917e952cef5b0eb031d4c7678fb0859b",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "qcom-camss.ko": {
+    "buildId": "89326118320f48cbfd6f451faa63fecef3bcf8d7",
+    "checks": 124,
+    "depends": [
+      "mc",
+      "videodev",
+      "v4l2-async",
+      "v4l2-fwnode",
+      "videobuf2-common",
+      "videobuf2-dma-sg",
+      "videobuf2-v4l2"
+    ],
+    "exportCount": 0,
+    "loadIndex": null,
+    "name": "qcom_camss",
+    "sha256": "9c1ecf698466f23fee2e33c4660610d949c7c9203aba787bf7a0525dbe364990",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "qcom-spmi-adc5.ko": {
+    "buildId": "f4a85fe86b095b1457459a037e7423c573dc9847",
+    "checks": 37,
+    "depends": [
+      "qcom-vadc-common"
+    ],
+    "exportCount": 0,
+    "loadIndex": 63,
+    "name": "qcom_spmi_adc5",
+    "sha256": "404dbf95021df4811bbb72ff8cbe466612a553bf059b7f712c1d9b978ff7467f",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "qcom-vadc-common.ko": {
+    "buildId": "31f10dcafce51c9f55cb1e40a69933ecabf3f549",
+    "checks": 2,
+    "depends": [],
+    "exportCount": 9,
+    "loadIndex": 62,
+    "name": "qcom_vadc_common",
+    "sha256": "ad3680854ed897e2e84df90775dc4bf07600b8b8c902a1a3a691e2da48455335",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "qcom_common.ko": {
+    "buildId": "0d3874c9f41f75a71a532a751bd0ec92cae332c7",
+    "checks": 39,
+    "depends": [
+      "qcom_glink_smem"
+    ],
+    "exportCount": 12,
+    "loadIndex": 26,
+    "name": "qcom_common",
+    "sha256": "f54848c5719bb419c920206262a44c23271829e456f98cd7ce07ef4732a4b463",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "qcom_glink_smem.ko": {
+    "buildId": "fca2c38d7c4b46f547037a5250afb41692e9d855",
+    "checks": 29,
+    "depends": [],
+    "exportCount": 2,
+    "loadIndex": 25,
+    "name": "qcom_glink_smem",
+    "sha256": "161ab6e50c0df1fe513895876da4edee1935f4703e3731147f30ca6f165858f5",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "qcom_pd_mapper.ko": {
+    "buildId": "171c58c4af2754b35e42b1226e3652ac1bb507fd",
+    "checks": 27,
+    "depends": [
+      "qmi_helpers",
+      "qcom_pdr_msg"
+    ],
+    "exportCount": 0,
+    "loadIndex": null,
+    "name": "qcom_pd_mapper",
+    "sha256": "400e892d106cabc2b1b998a6eaec19ae030ff2a60be822da2e530d203faf6b3c",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "qcom_pdr_msg.ko": {
+    "buildId": "49a7e9f2ca02cef5977f7f8a1a16c6c0aaa825be",
+    "checks": 2,
+    "depends": [
+      "qmi_helpers"
+    ],
+    "exportCount": 11,
+    "loadIndex": 33,
+    "name": "qcom_pdr_msg",
+    "sha256": "41924ffdf411c48c8569d8b02ee9369edcb35b4958e12ae1b0bffc2e265065e6",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "qcom_pil_info.ko": {
+    "buildId": "e96ab80697d5ba54a41dc7ef71398387b3bdb4ab",
+    "checks": 16,
+    "depends": [],
+    "exportCount": 1,
+    "loadIndex": 27,
+    "name": "qcom_pil_info",
+    "sha256": "305daacc7951fcd847f952828df2751007ba26d782037e9f6ddf1b2e917f25cf",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "qcom_pmic_tcpm.ko": {
+    "buildId": "3e43d4feca485722073d186556396969d7767242",
+    "checks": 55,
+    "depends": [
+      "aux-hpd-bridge",
+      "tcpm"
+    ],
+    "exportCount": 0,
+    "loadIndex": 73,
+    "name": "qcom_pmic_tcpm",
+    "sha256": "144c48f24bcb0cec88952e8deac02dbf99910b6f01578b8db45415e104135e4f",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "qcom_q6v5.ko": {
+    "buildId": "a58b480998f877df47f95ed498bfbaba7cea3623",
+    "checks": 22,
+    "depends": [
+      "qcom_sysmon"
+    ],
+    "exportCount": 7,
+    "loadIndex": 24,
+    "name": "qcom_q6v5",
+    "sha256": "ce320503def9b4dcdecf12101e6f79d1cb0569f58eb0ae2281c137a145bcc4f7",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "qcom_q6v5_pas.ko": {
+    "buildId": "08101f13fc4a28c370b28c9245c0351ac9caa5aa",
+    "checks": 71,
+    "depends": [
+      "qcom_q6v5",
+      "qcom_common",
+      "qcom_sysmon",
+      "qcom_pil_info"
+    ],
+    "exportCount": 0,
+    "loadIndex": null,
+    "name": "qcom_q6v5_pas",
+    "sha256": "c870baa34d14663726798df72080879e7c8f91a7a0344b55d66b45cb6d1dae79",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "qcom_stats.ko": {
+    "buildId": "c65c02a65fe8421dcd0cabfa6c621f32be93979d",
+    "checks": 23,
+    "depends": [],
+    "exportCount": 0,
+    "loadIndex": 76,
+    "name": "qcom_stats",
+    "sha256": "efb65afe8301eef729b297e3d7231b0a4a8302a45802b906752233ddab30f92d",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "qcom_sysmon.ko": {
+    "buildId": "438e8d717c15d45075eed921e0ddd89172dd87b4",
+    "checks": 36,
+    "depends": [
+      "qmi_helpers"
+    ],
+    "exportCount": 3,
+    "loadIndex": 23,
+    "name": "qcom_sysmon",
+    "sha256": "6e7dc33d11e597e536d088d6ef7876ef55ec2d228fd333768392026c9244024f",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "qcom_usb_vbus-regulator.ko": {
+    "buildId": "c9e9b205e49ad7761b022129775c13c0a0dea0d7",
+    "checks": 15,
+    "depends": [],
+    "exportCount": 0,
+    "loadIndex": 64,
+    "name": "qcom_usb_vbus_regulator",
+    "sha256": "6bed70de827349b014d0cf4bad1ffa83851373239b391e4268aa87f4d8108b6e",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "qmi_helpers.ko": {
+    "buildId": "575b211b5aaa9211044b4da0151f2b2b4fe1e01b",
+    "checks": 33,
+    "depends": [],
+    "exportCount": 13,
+    "loadIndex": 9,
+    "name": "qmi_helpers",
+    "sha256": "cd763cbe256e2f706d5583d004ce49178c85b1df8b8086b38951a677c61082d3",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "qrtr-mhi.ko": {
+    "buildId": "5bc7f28749a4b9f8a5b47d9aa9d1f5f683fa8196",
+    "checks": 21,
+    "depends": [
+      "mhi",
+      "qrtr"
+    ],
+    "exportCount": 0,
+    "loadIndex": 4,
+    "name": "qrtr_mhi",
+    "sha256": "6570b2549481715633fa950a3efc8eb04f61240fea39e0931f3775e0ece5ed9a",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "qrtr-smd.ko": {
+    "buildId": "118016dbfcff60126fc5791539fee1125a38be5e",
+    "checks": 12,
+    "depends": [
+      "qrtr"
+    ],
+    "exportCount": 0,
+    "loadIndex": 31,
+    "name": "qrtr_smd",
+    "sha256": "10f161725858882152b7238accbe9ac4d3f5346419d94adaa78916b4fdfdd79e",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "qrtr.ko": {
+    "buildId": "c721a678decea440f3237de5f9454d2662fcc1c9",
+    "checks": 112,
+    "depends": [],
+    "exportCount": 5,
+    "loadIndex": 3,
+    "name": "qrtr",
+    "sha256": "e8202ec8d973dbe82b76a6c7612edcbd2aaae04e348fa11df96a4f4328e60964",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "regmap-sdw.ko": {
+    "buildId": "0dfb5759f1ae80780cb8ce5e71d84c55767f5692",
+    "checks": 5,
+    "depends": [
+      "soundwire-bus"
+    ],
+    "exportCount": 2,
+    "loadIndex": 88,
+    "name": "regmap_sdw",
+    "sha256": "200c6fc7830d0fa475d0b3b67ea92fe6e888491d101636b4733ba46c855773d5",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "rfkill.ko": {
+    "buildId": "f03a100a4ea15bf9ac37598fc91b9542a06c94d9",
+    "checks": 64,
+    "depends": [],
+    "exportCount": 15,
+    "loadIndex": 5,
+    "name": "rfkill",
+    "sha256": "2bbdd8726e412201fe72ab59cd097de5539c4fe4394cbb4bfe3f94844a920016",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "rtc-pm8xxx.ko": {
+    "buildId": "03d177a1ba10bee53e3a754e39d185a882721caa",
+    "checks": 31,
+    "depends": [],
+    "exportCount": 0,
+    "loadIndex": 22,
+    "name": "rtc_pm8xxx",
+    "sha256": "7eb34a65130081cb76b2e5e2879564aac19649b8c1bc6a9d7f6c297cc2c377ab",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "s5k4h7.ko": {
+    "buildId": "8eb37afa8e23239123266ebdda9b1e153c7f913e",
+    "checks": 59,
+    "depends": [
+      "videodev",
+      "v4l2-cci",
+      "v4l2-fwnode",
+      "mc",
+      "v4l2-async"
+    ],
+    "exportCount": 0,
+    "loadIndex": null,
+    "name": "s5k4h7",
+    "sha256": "0e7b7530091cf81dbfa0eb2ffe94d65fc9ef587356b72e8b5c5137af00bd0e87",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "sdhci-msm.ko": {
+    "buildId": "6805d9f0e4d32a017999faf884b78f3a6b8b0284",
+    "checks": 91,
+    "depends": [],
+    "exportCount": 0,
+    "loadIndex": null,
+    "name": "sdhci_msm",
+    "sha256": "409da354820c96b49e7a0179ad1bcd299a40f85ca222376a547e846820482de8",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "sg.ko": {
+    "buildId": "c95512b9eb424e114c25dcd3a39b3016ad8f54e2",
+    "checks": 91,
+    "depends": [],
+    "exportCount": 0,
+    "loadIndex": 75,
+    "name": "sg",
+    "sha256": "a2a1bbd0e213b5542023939f1c2196c500919f0fbf00a78d2783b84a2ad34956",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "slimbus.ko": {
+    "buildId": "4d5097c595a7619151c68fb38c3439673a9f8351",
+    "checks": 50,
+    "depends": [],
+    "exportCount": 26,
+    "loadIndex": 87,
+    "name": "slimbus",
+    "sha256": "4fce4d0acc7204c2a2aab79da074fd85e1a6c77b23fee5cb416a72bd7fcedcd9",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "snd-compress.ko": {
+    "buildId": "5e79061ac3800710139ae40524942ed8e81fb44a",
+    "checks": 48,
+    "depends": [
+      "snd-pcm",
+      "snd"
+    ],
+    "exportCount": 5,
+    "loadIndex": 43,
+    "name": "snd_compress",
+    "sha256": "e8680bd3284bf49306fe3e5cf3111daff17c93b743a3e62366c6963c30609961",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "snd-hwdep.ko": {
+    "buildId": "db94bed9e491ac4c5134ba9c2fde4a41cc74405f",
+    "checks": 40,
+    "depends": [
+      "snd"
+    ],
+    "exportCount": 1,
+    "loadIndex": 96,
+    "name": "snd_hwdep",
+    "sha256": "b2be85538cb3c79a145d52bbf68171f45aec7d6bf1007d9df3bfe2bfeda4b45e",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "snd-pcm-dmaengine.ko": {
+    "buildId": "9142e5c9e28b2489ffa3c79f2f3e09ef883bdf0b",
+    "checks": 12,
+    "depends": [
+      "snd-pcm"
+    ],
+    "exportCount": 12,
+    "loadIndex": 44,
+    "name": "snd_pcm_dmaengine",
+    "sha256": "eb42e40fcde92f22a86a8051310735ec287f2e2d35713dcbda50386a2fb7ba73",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "snd-pcm.ko": {
+    "buildId": "198b01f90e648b6bd42e4f108bcdbe79d97ed07e",
+    "checks": 147,
+    "depends": [
+      "snd",
+      "snd-timer"
+    ],
+    "exportCount": 91,
+    "loadIndex": 42,
+    "name": "snd_pcm",
+    "sha256": "2b978b45bfd3f4cabc97e8ac7367dfdf25aebbdc815b1b4cfcd767af177559fb",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "snd-q6dsp-common.ko": {
+    "buildId": "76f45e5ae357056a18095d4e20df229be8f163f7",
+    "checks": 8,
+    "depends": [],
+    "exportCount": 5,
+    "loadIndex": 38,
+    "name": "snd_q6dsp_common",
+    "sha256": "dab23775dbb0d571691be3685de7505e076ae8c5b929d42d33f036be72b45d7e",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "snd-rawmidi.ko": {
+    "buildId": "0c1666a8a685374c55d688496862ed0d3ed92175",
+    "checks": 68,
+    "depends": [
+      "snd"
+    ],
+    "exportCount": 20,
+    "loadIndex": 95,
+    "name": "snd_rawmidi",
+    "sha256": "8dd0682f5155fb8991a85e3a788a46015f81c46de38bf4ebbcfc03cb7c4818c8",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "snd-soc-core.ko": {
+    "buildId": "1a06988a1a1bbc7877b976b113531967c8c3e044",
+    "checks": 207,
+    "depends": [
+      "snd",
+      "snd-pcm",
+      "snd-compress",
+      "snd-pcm-dmaengine"
+    ],
+    "exportCount": 224,
+    "loadIndex": 45,
+    "name": "snd_soc_core",
+    "sha256": "a46eeb2a2b97396327588e2f4953233c13c0ea8a87da9c36f856bbb6975cc955",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "snd-soc-lpass-macro-common.ko": {
+    "buildId": "20c453011d4c1c9aafcf877cce4f45048ca2b99d",
+    "checks": 10,
+    "depends": [],
+    "exportCount": 4,
+    "loadIndex": 83,
+    "name": "snd_soc_lpass_macro_common",
+    "sha256": "ca5bc1d8867e68ca66df4f4ca818fd9c3888cc6f72db71bc5bb255b7aac6c27c",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "snd-soc-lpass-rx-macro.ko": {
+    "buildId": "9088935dd152593420d6b3da1714100e540f2c69",
+    "checks": 62,
+    "depends": [
+      "snd-soc-lpass-macro-common",
+      "snd-soc-core",
+      "snd-pcm"
+    ],
+    "exportCount": 0,
+    "loadIndex": 84,
+    "name": "snd_soc_lpass_rx_macro",
+    "sha256": "27129036ec36f7985f2327aa17c5bf48366df796d1ca0312a6cc10db053417fb",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "snd-soc-lpass-tx-macro.ko": {
+    "buildId": "fb3abb8d68dc78bd78525304ffddcf49c666284f",
+    "checks": 60,
+    "depends": [
+      "snd-soc-core",
+      "snd-soc-lpass-macro-common"
+    ],
+    "exportCount": 0,
+    "loadIndex": 85,
+    "name": "snd_soc_lpass_tx_macro",
+    "sha256": "fa71c853c59c26bbf3fc67a87560befb38c21d73f2b9aa23c818f84ad701b870",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "snd-soc-lpass-va-macro.ko": {
+    "buildId": "6bcf4e16e5208859b23757312869b7dc4bc0edd0",
+    "checks": 56,
+    "depends": [
+      "snd-soc-lpass-macro-common",
+      "snd-soc-core"
+    ],
+    "exportCount": 0,
+    "loadIndex": 99,
+    "name": "snd_soc_lpass_va_macro",
+    "sha256": "b84b0e99ec4e079f50e0e86f9c9d1935d0c472773f6855de3aef620c8e971d9f",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "snd-soc-qcom-sdw.ko": {
+    "buildId": "741124cfe1403908be2e0c01b22f87bee3b104b4",
+    "checks": 11,
+    "depends": [
+      "soundwire-bus",
+      "snd-soc-core"
+    ],
+    "exportCount": 5,
+    "loadIndex": 102,
+    "name": "snd_soc_qcom_sdw",
+    "sha256": "6197363ebac01937df5851988a9a22a4c8d564c98f6972e376de0b48812f433e",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "snd-soc-tfa98xx.ko": {
+    "buildId": "6cdc9537d923f9aade6fb48a9cde7cd8ff057594",
+    "checks": 80,
+    "depends": [
+      "snd-soc-core",
+      "snd-pcm"
+    ],
+    "exportCount": 0,
+    "loadIndex": null,
+    "name": "snd_soc_tfa98xx",
+    "sha256": "490108bd2ceec3c9d32fc1d554e01171c3f39a395278cbaf463dc69e64891f7f",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "snd-soc-wcd-classh.ko": {
+    "buildId": "0b59fdd485ffaa63ce2e635e57737b9358dbb78f",
+    "checks": 7,
+    "depends": [
+      "snd-soc-core"
+    ],
+    "exportCount": 5,
+    "loadIndex": 92,
+    "name": "snd_soc_wcd_classh",
+    "sha256": "0383f177820607a77a07795ea67e73a73a1074af12ad3b92b8b2cdcefb21d8f2",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "snd-soc-wcd-common.ko": {
+    "buildId": "02e468cc20e74ba3cf0909d1671312cd7ef396f2",
+    "checks": 18,
+    "depends": [
+      "soundwire-bus"
+    ],
+    "exportCount": 6,
+    "loadIndex": 90,
+    "name": "snd_soc_wcd_common",
+    "sha256": "cdbab3fea92716d524a460158cafae637c2c8943dcc5d421070ce1880bd5fbb7",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "snd-soc-wcd-mbhc.ko": {
+    "buildId": "55ced170da68e4aef073482841ed3c1cd470db75",
+    "checks": 36,
+    "depends": [
+      "snd-soc-core"
+    ],
+    "exportCount": 11,
+    "loadIndex": 91,
+    "name": "snd_soc_wcd_mbhc",
+    "sha256": "d7d312f7699290a3eae76341b884bb5ec51a94e60012a863e188233c5c97ac7b",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "snd-soc-wcd938x-sdw.ko": {
+    "buildId": "d24a4ac3536beeac09758821a49f27e8175438ed",
+    "checks": 23,
+    "depends": [
+      "soundwire-bus",
+      "regmap-sdw",
+      "snd-soc-wcd-common"
+    ],
+    "exportCount": 3,
+    "loadIndex": 93,
+    "name": "snd_soc_wcd938x_sdw",
+    "sha256": "9cd3201223c2deedb54d750b04466beb00af63a48d9ae5b6146259ec89311a89",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "snd-soc-wcd938x.ko": {
+    "buildId": "e62682cf90442985393366c47c42e0b3cdcc9c3f",
+    "checks": 95,
+    "depends": [
+      "snd-soc-wcd-common",
+      "snd-soc-wcd-mbhc",
+      "soundwire-bus",
+      "snd-soc-core",
+      "snd-soc-wcd-classh",
+      "snd-soc-wcd938x-sdw"
+    ],
+    "exportCount": 0,
+    "loadIndex": 94,
+    "name": "snd_soc_wcd938x",
+    "sha256": "554b2a9ffb5fa6c47a7e6944c7cae510c7db16e31d2454b25979cc6e40b1ac3b",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "snd-timer.ko": {
+    "buildId": "da90bdc5e72ada6e43f74f303e0ea21e58bfafcd",
+    "checks": 63,
+    "depends": [
+      "snd"
+    ],
+    "exportCount": 15,
+    "loadIndex": 41,
+    "name": "snd_timer",
+    "sha256": "97f2fd3c890a4bf61dc7fd51222f13e7c620cdfaf4c71e189e659da3968ed15e",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "snd-usb-audio.ko": {
+    "buildId": "8ddebdf3670470e0db5a92d1c3651746e94275c6",
+    "checks": 153,
+    "depends": [
+      "snd",
+      "snd-usbmidi-lib",
+      "snd-pcm",
+      "snd-hwdep",
+      "mc"
+    ],
+    "exportCount": 14,
+    "loadIndex": 98,
+    "name": "snd_usb_audio",
+    "sha256": "4a9516a09ca775f5720a65d535906d216f31a826d545c979076001b626190edf",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "snd-usbmidi-lib.ko": {
+    "buildId": "935aaf5c9c298bc29ab833225c3f738d38e14b59",
+    "checks": 67,
+    "depends": [
+      "snd-rawmidi",
+      "snd"
+    ],
+    "exportCount": 6,
+    "loadIndex": 97,
+    "name": "snd_usbmidi_lib",
+    "sha256": "5315475d301847363ad7fcdb5dcd010f16214a1a51bd65a318f597dc2ec0affa",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "snd.ko": {
+    "buildId": "8e66183bda39a1cd428157eb07a63c730e36d7e5",
+    "checks": 132,
+    "depends": [
+      "soundcore"
+    ],
+    "exportCount": 79,
+    "loadIndex": 40,
+    "name": "snd",
+    "sha256": "88b6c77236f532810c9a0dbd856e12725a0deebe129f29fa6886ca8882fd438b",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "soundcore.ko": {
+    "buildId": "30a49bb6edb4234f65197c064398b1a1b16f8ee9",
+    "checks": 4,
+    "depends": [],
+    "exportCount": 1,
+    "loadIndex": 39,
+    "name": "soundcore",
+    "sha256": "bbfa2bdb018f47f3df99da090b47c9ade0db2809c53f1f53c6db4fa9245667ad",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "soundwire-bus.ko": {
+    "buildId": "08a38e7d4b57ef46ee1103c7cf937ec65082d1ff",
+    "checks": 102,
+    "depends": [],
+    "exportCount": 53,
+    "loadIndex": 86,
+    "name": "soundwire_bus",
+    "sha256": "3adecb02f9b58715ebb6aa7bfcc6e0f76caafb9a6718dec1b7a3a7ff3856bbde",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "soundwire-qcom.ko": {
+    "buildId": "342c24c468c9d436a92ffd85bedace863b23f695",
+    "checks": 67,
+    "depends": [
+      "soundwire-bus",
+      "slimbus",
+      "snd-soc-core"
+    ],
+    "exportCount": 0,
+    "loadIndex": 89,
+    "name": "soundwire_qcom",
+    "sha256": "e6fc6c6ef9a190b0c104e6fb501b0a125dcad71ffde7878f01770f2331e60e5f",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "tb371fc-ktz8866.ko": {
+    "buildId": "7dcfc144dee3a6e89f5d925ed43ae79d016b2e5e",
+    "checks": 21,
+    "depends": [],
+    "exportCount": 0,
+    "loadIndex": 18,
+    "name": "tb371fc_ktz8866",
+    "sha256": "8943d390c4caf906b1aeb249c3861055372531e2c9f0f1919a128137849e568b",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "tb371fc_charge_report.ko": {
+    "buildId": "349917fa6c3559a7a86bd45597c0a0840681b9e0",
+    "checks": 21,
+    "depends": [],
+    "exportCount": 0,
+    "loadIndex": 78,
+    "name": "tb371fc_charge_report",
+    "sha256": "b5156f8dc214bbc5bcffef57f6bdafc49d11511c6ca54c34219f1e027ef9c39b",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "tb371fc_ctn730.ko": {
+    "buildId": "343ff5075f2eaee49a19290816a58eeeac1344ea",
+    "checks": 19,
+    "depends": [],
+    "exportCount": 0,
+    "loadIndex": null,
+    "name": "tb371fc_ctn730",
+    "sha256": "5bc2a21ea49875449b116ec88c5ec6daec6e7584719f5a566aad48f827d85768",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "tb371fc_firstcard_listen.ko": {
+    "buildId": "44b09b9c4345c43a62a7f3d8832fc91627b2654f",
+    "checks": 30,
+    "depends": [
+      "snd-soc-core",
+      "snd-soc-qcom-sdw",
+      "soundwire-bus"
+    ],
+    "exportCount": 0,
+    "loadIndex": null,
+    "name": "tb371fc_firstcard_listen",
+    "sha256": "c577a10e140ef231affcd477cc27478ea0058ffe0c95a0b7ddeae0e8b7780e79",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "tb371fc_goodix_fp.ko": {
+    "buildId": "372da56b443188671c3523e026300017afb59876",
+    "checks": 59,
+    "depends": [],
+    "exportCount": 0,
+    "loadIndex": 80,
+    "name": "tb371fc_goodix_fp",
+    "sha256": "38ffaab1976768cf1f9a086ade74e76be7d9c93e099baf5c757d82c13fb739c9",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "tb371fc_gt9772.ko": {
+    "buildId": "0d4f4c5f7633e14ef1ea9f140a188b94372b6756",
+    "checks": 28,
+    "depends": [
+      "videodev"
+    ],
+    "exportCount": 0,
+    "loadIndex": null,
+    "name": "tb371fc_gt9772",
+    "sha256": "61435fcddd83d4807c3f71f50a8c2213b00134bce1073cc5fd1bcbfe8e6eb05b",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "tb371fc_qseecom_compat.ko": {
+    "buildId": "a1583b96ae010921a83c1c944f56c2c10eec4f32",
+    "checks": 44,
+    "depends": [],
+    "exportCount": 0,
+    "loadIndex": 79,
+    "name": "tb371fc_qseecom_compat",
+    "sha256": "417766dc302ff0aa029c6224f89967d13d9d22e3871297e08c6e23a28f74fc44",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "tb371fc_smb1396_pps.ko": {
+    "buildId": "3af0786d3bcfa83f195598cc73300fe467b8e981",
+    "checks": 42,
+    "depends": [],
+    "exportCount": 0,
+    "loadIndex": null,
+    "name": "tb371fc_smb1396_pps",
+    "sha256": "f4ddc7889c62ef633a3816809a43a0b67dcd43ffff859cca2f56af9a6d9f168c",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "tb371fc_torch.ko": {
+    "buildId": "72fd169a367e8f98ed7bbccc4d43ae5090d9f9ee",
+    "checks": 41,
+    "depends": [],
+    "exportCount": 0,
+    "loadIndex": 74,
+    "name": "tb371fc_torch",
+    "sha256": "b96e695c1d79704f35400e04330c2abf1eeac29654d75135d13c7e3b407754c2",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "tcpm.ko": {
+    "buildId": "480161bf5934e429c36a32caeffb575abcfb5a4a",
+    "checks": 117,
+    "depends": [
+      "typec"
+    ],
+    "exportCount": 14,
+    "loadIndex": 72,
+    "name": "tcpm",
+    "sha256": "7dfb028088f8787a8ceb2390f3da3f20485efb68a2ca43a7ec878c56b39a317b",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "typec.ko": {
+    "buildId": "9214a6f65be2b9d45d37304f867107941edc46ac",
+    "checks": 70,
+    "depends": [],
+    "exportCount": 96,
+    "loadIndex": 66,
+    "name": "typec",
+    "sha256": "0e3cc33afb195bd026db27a56f1563e51e2cda2f09ef588a2f31bfacf17d2898",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "typec_displayport.ko": {
+    "buildId": "0fa808dc8d583547a156a963db501298b476060c",
+    "checks": 38,
+    "depends": [
+      "typec"
+    ],
+    "exportCount": 2,
+    "loadIndex": 71,
+    "name": "typec_displayport",
+    "sha256": "4798fdf7a74443359e40034a990bee60e4bf1e509f11dbd28cfc191b4ffd4e1a",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "v4l2-async.ko": {
+    "buildId": "c7237782c65bae29e7c92fb0fcca42312fb9beb9",
+    "checks": 27,
+    "depends": [
+      "videodev",
+      "mc"
+    ],
+    "exportCount": 12,
+    "loadIndex": 103,
+    "name": "v4l2_async",
+    "sha256": "52217887137c16bfca5488b25c06c79adc4ab8e27e02460743e60af4cbfa0926",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "v4l2-cci.ko": {
+    "buildId": "cdb5e089ed0966ef23ca479b2db87aba192c80bd",
+    "checks": 8,
+    "depends": [],
+    "exportCount": 5,
+    "loadIndex": 105,
+    "name": "v4l2_cci",
+    "sha256": "a476db3bc80eea229684668ae71063393042529364d2a735f8e7c156a10f2cfc",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "v4l2-fwnode.ko": {
+    "buildId": "5b60cf0a860c59b4d12c43f664fc30536dc18381",
+    "checks": 30,
+    "depends": [
+      "v4l2-async",
+      "videodev"
+    ],
+    "exportCount": 10,
+    "loadIndex": 104,
+    "name": "v4l2_fwnode",
+    "sha256": "98f0a12fc5a33be1e0f8618f980b09ccb4e50f6baaad263dbc54495e9c8ee8e1",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "v4l2-mem2mem.ko": {
+    "buildId": "72eb1715717a3a0720ab1eb89869dfcf54758599",
+    "checks": 49,
+    "depends": [
+      "videobuf2-common",
+      "videobuf2-v4l2",
+      "videodev",
+      "mc"
+    ],
+    "exportCount": 57,
+    "loadIndex": 58,
+    "name": "v4l2_mem2mem",
+    "sha256": "1620dc7068a8140a54b7cb9d011dc7603a0a17bd06aaf153b7fd20f5dee976c3",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "venus-core.ko": {
+    "buildId": "3e0309ad97b56167805fd95485be0b4b240cd40b",
+    "checks": 141,
+    "depends": [
+      "v4l2-mem2mem",
+      "videodev",
+      "videobuf2-common"
+    ],
+    "exportCount": 59,
+    "loadIndex": 59,
+    "name": "venus_core",
+    "sha256": "a457a2dfd43903255860f50929a83ce5505a3c1b916e793b3e7c7da23e032fc6",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "venus-dec.ko": {
+    "buildId": "3e95324cf8ea3f467ca8b49f0fd2a582ded4bcff",
+    "checks": 127,
+    "depends": [
+      "videodev",
+      "venus-core",
+      "v4l2-mem2mem",
+      "videobuf2-dma-contig",
+      "videobuf2-v4l2",
+      "videobuf2-common"
+    ],
+    "exportCount": 0,
+    "loadIndex": 60,
+    "name": "venus_dec",
+    "sha256": "e9427c4f1e5fe24b2aefe1a590b002d2da966e8d47d8f96799f1dede88b23052",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "venus-enc.ko": {
+    "buildId": "c579c2ec01d1659f3cbdcb0b08dc5bcf8b0e9d63",
+    "checks": 92,
+    "depends": [
+      "videodev",
+      "venus-core",
+      "v4l2-mem2mem",
+      "videobuf2-dma-contig",
+      "videobuf2-v4l2",
+      "videobuf2-common"
+    ],
+    "exportCount": 0,
+    "loadIndex": 61,
+    "name": "venus_enc",
+    "sha256": "e2891724a759688a58bdd18e3595e008ec782a646f4299fee3e69e9a17c1dce1",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "videobuf2-common.ko": {
+    "buildId": "e99cec2ee21ad6d8965975272fae217bd2d1fd22",
+    "checks": 69,
+    "depends": [
+      "mc"
+    ],
+    "exportCount": 46,
+    "loadIndex": 54,
+    "name": "videobuf2_common",
+    "sha256": "94075aca30b21daded815d93bb48b04fa282e4b65579d29447a3979e0710acf1",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "videobuf2-dma-contig.ko": {
+    "buildId": "377a8831797bc195d6cee5cf8298c2d7ecb0f0e0",
+    "checks": 44,
+    "depends": [
+      "videobuf2-memops",
+      "videobuf2-common"
+    ],
+    "exportCount": 2,
+    "loadIndex": 57,
+    "name": "videobuf2_dma_contig",
+    "sha256": "a1b7126dae52bac97df597cc3a8919f8f40943b6bec591118daf1fe0276352d1",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "videobuf2-dma-sg.ko": {
+    "buildId": "1bff5b2aa05e1b978d328052d335b7bb0d5e529d",
+    "checks": 39,
+    "depends": [
+      "videobuf2-memops",
+      "videobuf2-common"
+    ],
+    "exportCount": 1,
+    "loadIndex": null,
+    "name": "videobuf2_dma_sg",
+    "sha256": "2fe21887cde524023735311a176033ca151899180e4bad3227e77095e06c6c12",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "videobuf2-memops.ko": {
+    "buildId": "3fdf3faa3e45fbc0770d377b6b5e7e4560d65c8b",
+    "checks": 7,
+    "depends": [
+      "videobuf2-common"
+    ],
+    "exportCount": 3,
+    "loadIndex": 56,
+    "name": "videobuf2_memops",
+    "sha256": "832dfb676157996d4e64b029d438ff4d174a461e200905976ec5364105340d55",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "videobuf2-v4l2.ko": {
+    "buildId": "00261f69d61ae1f65fe3e89cd69563602269eabf",
+    "checks": 38,
+    "depends": [
+      "videobuf2-common",
+      "mc",
+      "videodev"
+    ],
+    "exportCount": 36,
+    "loadIndex": 55,
+    "name": "videobuf2_v4l2",
+    "sha256": "b8f1fe18c3f5d3ae4f4ff401155d34df80e46b4a5d0d9ffc76c3b927a10fcdb0",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  },
+  "videodev.ko": {
+    "buildId": "18a60f7c59e929f7c5bd47bc440df804a2c88023",
+    "checks": 127,
+    "depends": [
+      "mc"
+    ],
+    "exportCount": 184,
+    "loadIndex": 53,
+    "name": "videodev",
+    "sha256": "bc1e175a096878c1686e9450736d01b06e9ff39f54a0a83b1ee3efb9be15f9b6",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  }
+}

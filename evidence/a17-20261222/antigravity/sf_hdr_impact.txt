@@ -1,0 +1,611 @@
+=== Hdr.aidl ===
+/**
+ * Copyright (c) 2021, The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+///////////////////////////////////////////////////////////////////////////////
+// THIS FILE IS IMMUTABLE. DO NOT EDIT IN ANY CASE.                          //
+///////////////////////////////////////////////////////////////////////////////
+
+// This file is a snapshot of an AIDL file. Do not edit it manually. There are
+// two cases:
+// 1). this is a frozen version file - do not edit this in any case.
+// 2). this is a 'current' file. If you make a backwards compatible change to
+//     the interface (from the latest frozen version), the build system will
+//     prompt you to update this file with `m <name>-update-api`.
+//
+// You must not make a backward incompatible change to any AIDL file built
+// with the aidl_interface module type with versions property set. The module
+// type is used to build AIDL files in a way that they can be used across
+// independently updatable components of the system. If a device is shipped
+// with such a backward incompatible change, it has a high risk of breaking
+// later when a module using the interface is updated, e.g., Mainline modules.
+
+package android.hardware.graphics.common;
+/* @hide */
+@Backing(type="int") @VintfStability
+enum Hdr {
+  DOLBY_VISION = 1,
+  HDR10 = 2,
+  HLG = 3,
+  HDR10_PLUS = 4,
+}
+/**
+ * Copyright (c) 2021, The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+///////////////////////////////////////////////////////////////////////////////
+// THIS FILE IS IMMUTABLE. DO NOT EDIT IN ANY CASE.                          //
+///////////////////////////////////////////////////////////////////////////////
+
+// This file is a snapshot of an AIDL file. Do not edit it manually. There are
+// two cases:
+// 1). this is a frozen version file - do not edit this in any case.
+// 2). this is a 'current' file. If you make a backwards compatible change to
+//     the interface (from the latest frozen version), the build system will
+//     prompt you to update this file with `m <name>-update-api`.
+//
+// You must not make a backward incompatible change to any AIDL file built
+// with the aidl_interface module type with versions property set. The module
+// type is used to build AIDL files in a way that they can be used across
+// independently updatable components of the system. If a device is shipped
+// with such a backward incompatible change, it has a high risk of breaking
+// later when a module using the interface is updated, e.g., Mainline modules.
+
+package android.hardware.graphics.common;
+/* @hide */
+@Backing(type="int") @VintfStability
+enum Hdr {
+  INVALID = 0,
+  DOLBY_VISION = 1,
+  HDR10 = 2,
+  HLG = 3,
+  HDR10_PLUS = 4,
+  DOLBY_VISION_4K30 = 5,
+  HLG_PLUS = 6,
+}
+/**
+ * Copyright (c) 2021, The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+///////////////////////////////////////////////////////////////////////////////
+// THIS FILE IS IMMUTABLE. DO NOT EDIT IN ANY CASE.                          //
+///////////////////////////////////////////////////////////////////////////////
+
+// This file is a snapshot of an AIDL file. Do not edit it manually. There are
+// two cases:
+// 1). this is a frozen version file - do not edit this in any case.
+// 2). this is a 'current' file. If you make a backwards compatible change to
+//     the interface (from the latest frozen version), the build system will
+//     prompt you to update this file with `m <name>-update-api`.
+//
+// You must not make a backward incompatible change to any AIDL file built
+// with the aidl_interface module type with versions property set. The module
+// type is used to build AIDL files in a way that they can be used across
+// independently updatable components of the system. If a device is shipped
+// with such a backward incompatible change, it has a high risk of breaking
+// later when a module using the interface is updated, e.g., Mainline modules.
+
+package android.hardware.graphics.common;
+/* @hide */
+@Backing(type="int") @VintfStability
+enum Hdr {
+  INVALID = 0,
+  DOLBY_VISION = 1,
+  HDR10 = 2,
+  HLG = 3,
+  HDR10_PLUS = 4,
+  DOLBY_VISION_4K30 = 5,
+}
+/**
+ * Copyright (c) 2021, The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+///////////////////////////////////////////////////////////////////////////////
+// THIS FILE IS IMMUTABLE. DO NOT EDIT IN ANY CASE.                          //
+///////////////////////////////////////////////////////////////////////////////
+
+// This file is a snapshot of an AIDL file. Do not edit it manually. There are
+// two cases:
+// 1). this is a frozen version file - do not edit this in any case.
+// 2). this is a 'current' file. If you make a backwards compatible change to
+//     the interface (from the latest frozen version), the build system will
+//     prompt you to update this file with `m <name>-update-api`.
+//
+// You must not make a backward incompatible change to any AIDL file built
+// with the aidl_interface module type with versions property set. The module
+// type is used to build AIDL files in a way that they can be used across
+// independently updatable components of the system. If a device is shipped
+// with such a backward incompatible change, it has a high risk of breaking
+// later when a module using the interface is updated, e.g., Mainline modules.
+
+package android.hardware.graphics.common;
+/* @hide */
+@Backing(type="int") @VintfStability
+enum Hdr {
+  INVALID = 0,
+  DOLBY_VISION = 1,
+  HDR10 = 2,
+  HLG = 3,
+  HDR10_PLUS = 4,
+  DOLBY_VISION_4K30 = 5,
+}
+/**
+ * Copyright (c) 2021, The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+///////////////////////////////////////////////////////////////////////////////
+// THIS FILE IS IMMUTABLE. DO NOT EDIT IN ANY CASE.                          //
+///////////////////////////////////////////////////////////////////////////////
+
+// This file is a snapshot of an AIDL file. Do not edit it manually. There are
+// two cases:
+// 1). this is a frozen version file - do not edit this in any case.
+// 2). this is a 'current' file. If you make a backwards compatible change to
+//     the interface (from the latest frozen version), the build system will
+//     prompt you to update this file with `m <name>-update-api`.
+//
+// You must not make a backward incompatible change to any AIDL file built
+// with the aidl_interface module type with versions property set. The module
+// type is used to build AIDL files in a way that they can be used across
+// independently updatable components of the system. If a device is shipped
+// with such a backward incompatible change, it has a high risk of breaking
+// later when a module using the interface is updated, e.g., Mainline modules.
+
+package android.hardware.graphics.common;
+/* @hide */
+@Backing(type="int") @VintfStability
+enum Hdr {
+  INVALID = 0,
+  DOLBY_VISION = 1,
+  HDR10 = 2,
+  HLG = 3,
+  HDR10_PLUS = 4,
+  DOLBY_VISION_4K30 = 5,
+}
+/**
+ * Copyright (c) 2021, The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+///////////////////////////////////////////////////////////////////////////////
+// THIS FILE IS IMMUTABLE. DO NOT EDIT IN ANY CASE.                          //
+///////////////////////////////////////////////////////////////////////////////
+
+// This file is a snapshot of an AIDL file. Do not edit it manually. There are
+// two cases:
+// 1). this is a frozen version file - do not edit this in any case.
+// 2). this is a 'current' file. If you make a backwards compatible change to
+//     the interface (from the latest frozen version), the build system will
+//     prompt you to update this file with `m <name>-update-api`.
+//
+// You must not make a backward incompatible change to any AIDL file built
+// with the aidl_interface module type with versions property set. The module
+// type is used to build AIDL files in a way that they can be used across
+// independently updatable components of the system. If a device is shipped
+// with such a backward incompatible change, it has a high risk of breaking
+// later when a module using the interface is updated, e.g., Mainline modules.
+
+package android.hardware.graphics.common;
+/* @hide */
+@Backing(type="int") @VintfStability
+enum Hdr {
+  INVALID = 0,
+  DOLBY_VISION = 1,
+  HDR10 = 2,
+  HLG = 3,
+  HDR10_PLUS = 4,
+  DOLBY_VISION_4K30 = 5,
+  HLG_PLUS = 6,
+}
+/**
+ * Copyright (c) 2021, The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package android.hardware.graphics.common;
+
+/**
+ * Supported HDR formats. Must be kept in sync with equivalents in Display.java.
+ * @hide
+ */
+@VintfStability
+@Backing(type="int")
+enum Hdr {
+    /**
+     * Invalid HDR type
+     */
+    INVALID = 0,
+    /**
+     * Device supports Dolby Vision HDR
+     */
+    DOLBY_VISION = 1,
+    /**
+     * Device supports HDR10
+     */
+    HDR10 = 2,
+    /**
+     * Device supports hybrid log-gamma HDR
+     */
+    HLG = 3,
+    /**
+     * Device supports HDR10+
+     */
+    HDR10_PLUS = 4,
+    /**
+     * If present, indicates that device supports Dolby Vision only up to 4k30hz graphics mode
+     */
+    DOLBY_VISION_4K30 = 5,
+    /**
+     * Device supports HLG+
+     */
+    HLG_PLUS = 6,
+}
+=== HwcDisplay SetOutputType callers ===
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc3/ComposerClient.cpp:112:    case HwcOutputType::kSystem:
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc3/ComposerClient.cpp:113:      return AidlOutputType::SYSTEM;
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc3/ComposerClient.cpp:114:    case HwcOutputType::kSdr:
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc3/ComposerClient.cpp:115:      return AidlOutputType::SDR;
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc3/ComposerClient.cpp:116:    case HwcOutputType::kHdr10:
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc3/ComposerClient.cpp:117:      return AidlOutputType::HDR10;
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc3/ComposerClient.cpp:118:    case HwcOutputType::kInvalid:
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc3/ComposerClient.cpp:121:      return AidlOutputType::INVALID;
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/early_animation/EarlyBootAnimationTest.cpp:379:  auto current_60hz = MakeConfig(1, 1920, 1080, 60, OutputType::kSdr);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/early_animation/EarlyBootAnimationTest.cpp:380:  auto config_120hz = MakeConfig(2, 1920, 1080, 120, OutputType::kSdr);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/early_animation/EarlyBootAnimationTest.cpp:381:  auto config_240hz = MakeConfig(3, 1920, 1080, 240, OutputType::kSdr);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/early_animation/EarlyBootAnimationTest.cpp:382:  auto config_diff_res = MakeConfig(4, 3840, 2160, 120, OutputType::kSdr);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/early_animation/EarlyBootAnimationTest.cpp:383:  auto config_hdr = MakeConfig(5, 1920, 1080, 120, OutputType::kHdr10);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/early_animation/EarlyBootAnimationTest.cpp:395:  auto current_75hz = MakeConfig(99, 1920, 1080, 75, OutputType::kSdr);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/early_animation/EarlyBootAnimationTest.cpp:409:  auto cur_grp1_60hz = MakeConfig(10, 1920, 1080, 60, OutputType::kSdr,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/early_animation/EarlyBootAnimationTest.cpp:411:  auto grp1_120hz = MakeConfig(11, 1920, 1080, 120, OutputType::kSdr,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/early_animation/EarlyBootAnimationTest.cpp:413:  auto grp2_240hz = MakeConfig(12, 1920, 1080, 240, OutputType::kSdr,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:144:  EXPECT_EQ(preferred_config->second.output_type, OutputType::kSdr);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:166:  EXPECT_EQ(configs.hwc_configs.begin()->second.output_type, OutputType::kSdr);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:190:            OutputType::kSystem);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:221:  EXPECT_EQ(configs.hwc_configs.begin()->second.output_type, OutputType::kSdr);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:253:            OutputType::kSystem);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:276:  EXPECT_EQ(configs.hwc_configs.begin()->second.output_type, OutputType::kSdr);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:300:            OutputType::kSystem);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:331:      case OutputType::kSystem:
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:334:      case OutputType::kSdr:
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:346:  EXPECT_EQ(preferred_config->second.output_type, OutputType::kSystem);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:451:      .output_type = OutputType::kSdr,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:458:      .output_type = OutputType::kSystem,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:465:  EXPECT_EQ(configs.hwc_configs.at(1).output_type, OutputType::kSdr);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:467:  EXPECT_EQ(configs.hwc_configs.at(2).output_type, OutputType::kSystem);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:594:  EXPECT_EQ(config->second.output_type, OutputType::kSystem);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:627:  EXPECT_EQ(configs.hwc_configs.begin()->second.output_type, OutputType::kSdr);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.h:414:  void SetOutputType(OutputType hdr_output_type);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigs.cpp:87:      .output_type = OutputType::kSystem,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigs.cpp:126:                                             OutputType>{OutputType::kSystem,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigs.cpp:127:                                                         OutputType::kSdr}
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigs.cpp:129:                                             OutputType::kSdr};
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:204:void HwcDisplay::SetOutputType(OutputType hdr_output_type) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:217:    case OutputType::kHdr10: {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:224:    case OutputType::kSystem: {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:265:    case OutputType::kSdr:
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:272:    case OutputType::kInvalid:
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:303:  // TODO(b/533481169) - updating the state via SetOutputType should happen
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:305:  SetOutputType(new_config->output_type);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:356:    SetOutputType(current_config->output_type);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:393:      SetOutputType(OutputType::kSystem);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:1247:  SetOutputType(config->output_type);
+=== HwcDisplay.cpp 225-260 ===
+   225	      std::vector<ui::Hdr> hdr_types;
+   226	      GetEdid()->GetSupportedHdrTypes(hdr_types);
+   227	      if (hdr_types.empty() && !forced_color_mode_) {
+   228	        SetHdrOutputMetadata(kBt2020Gamut, TransferFunction::kSrgb);
+   229	        min_bpc_ = 6;
+   230	        colorspace_ = HwcColorspace::kBt2020;
+   231	        break;
+   232	      }
+   233	
+   234	      // TODO(b/553171429): Clean up sentinel once early boot animation is active.
+   235	      if (boot_animation_state_ == BootAnimationState::kActive) {
+   236	        hdr_headroom_ = {};
+   237	        SetHdrOutputMetadata(kBt2020Gamut, TransferFunction::kSmpte170M);
+   238	        min_bpc_ = 8;
+   239	        colorspace_ = HwcColorspace::kBt2020;
+   240	        break;
+   241	      }
+   242	
+   243	      // TODO: pick appropriate HDR type
+   244	      SetHdrHeadroom();
+   245	      min_bpc_ = 8;
+   246	      colorspace_ = HwcColorspace::kBt2020;
+   247	      auto type = (hdr_types.empty() && forced_color_mode_) ? ui::Hdr::HDR10
+   248	                                                            : hdr_types.front();
+   249	      switch (type) {
+   250	        case ui::Hdr::HDR10:
+   251	          SetHdrOutputMetadata(kBt2020Gamut, TransferFunction::kPq);
+   252	          break;
+   253	        case ui::Hdr::HLG:
+   254	          SetHdrOutputMetadata(kBt2020Gamut, TransferFunction::kHlg);
+   255	          break;
+   256	        default:
+   257	          ALOGW("HDR type %d is not supported, using Display BT2020 instead.",
+   258	                static_cast<int>(type));
+   259	          SetHdrOutputMetadata(kBt2020Gamut,
+   260	                               TransferFunction::kSmpte170M);
+=== SurfaceFlinger DisplayColorProfile.cpp ===
+202-    populateColorModes(args.hwcColorModes);
+203-
+204-    std::vector<ui::Hdr> types = args.hdrCapabilities.getSupportedHdrTypes();
+205-    for (ui::Hdr hdrType : types) {
+206-        switch (hdrType) {
+207:            case ui::Hdr::HDR10_PLUS:
+208-                mHasHdr10Plus = true;
+209-                break;
+210:            case ui::Hdr::HDR10:
+211-                mHasHdr10 = true;
+212-                break;
+213:            case ui::Hdr::HLG:
+214-                mHasHLG = true;
+215-                break;
+216:            case ui::Hdr::DOLBY_VISION:
+217-                mHasDolbyVision = true;
+218-                break;
+219-            default:
+220-                ALOGE("UNKNOWN HDR capability: %d", static_cast<int32_t>(hdrType));
+221-        }
+--
+227-
+228-    minLuminance = minLuminance <= 0.0 ? sDefaultMinLumiance : minLuminance;
+229-    maxLuminance = maxLuminance <= 0.0 ? sDefaultMaxLumiance : maxLuminance;
+230-    maxAverageLuminance = maxAverageLuminance <= 0.0 ? sDefaultMaxLumiance : maxAverageLuminance;
+231-
+232:    mHdrCapabilities = HdrCapabilities(types, maxLuminance, maxAverageLuminance, minLuminance);
+233-}
+234-
+235-DisplayColorProfile::~DisplayColorProfile() = default;
+236-
+237-bool DisplayColorProfile::isValid() const {
+--
+244-
+245-int32_t DisplayColorProfile::getSupportedPerFrameMetadata() const {
+246-    return mSupportedPerFrameMetadata;
+247-}
+248-
+249:bool DisplayColorProfile::hasHDR10PlusSupport() const {
+250-    return mHasHdr10Plus;
+251-}
+252-
+253:bool DisplayColorProfile::hasHDR10Support() const {
+254-    return mHasHdr10;
+255-}
+256-
+257:bool DisplayColorProfile::hasHLGSupport() const {
+258-    return mHasHLG;
+259-}
+260-
+261-bool DisplayColorProfile::hasDolbyVisionSupport() const {
+262-    return mHasDolbyVision;
+263-}
+264-
+265-const HdrCapabilities& DisplayColorProfile::getHdrCapabilities() const {
+266:    return mHdrCapabilities;
+267-}
+268-
+269-void DisplayColorProfile::populateColorModes(
+270-        const DisplayColorProfileCreationArgs::HwcColorModes& hwcColorModes) {
+271-    // collect all known SDR render intents
+--
+339-    }
+340-    return false;
+341-}
+342-
+343-bool DisplayColorProfile::hasLegacyHdrSupport(Dataspace dataspace) const {
+344:    if ((dataspace == Dataspace::BT2020_PQ && hasHDR10Support()) ||
+345:        (dataspace == Dataspace::BT2020_HLG && hasHLGSupport())) {
+346-        auto iter =
+347-                mColorModes.find(getColorModeKey(dataspace, RenderIntent::TONE_MAP_COLORIMETRIC));
+348-        return iter == mColorModes.end() || iter->second.dataspace != dataspace;
+349-    }
+350-
+--
+371-
+372-bool DisplayColorProfile::isDataspaceSupported(Dataspace dataspace) const {
+373-    switch (dataspace) {
+374-        case Dataspace::BT2020_PQ:
+375-        case Dataspace::BT2020_ITU_PQ:
+376:            return hasHDR10Support();
+377-
+378-        case Dataspace::BT2020_HLG:
+379-        case Dataspace::BT2020_ITU_HLG:
+380:            return hasHLGSupport();
+381-
+382-        default:
+383-            return true;
+384-    }
+385-}
+=== SurfaceFlinger Output.cpp HDR / pickColorMode / OutputDataspace ===
+1562-
+1563-    // If we have a valid current display brightness use that, otherwise fall back to the
+1564-    // display's max desired
+1565-    clientCompositionDisplay.currentLuminanceNits = outputState.displayBrightnessNits > 0.f
+1566-            ? outputState.displayBrightnessNits
+1567:            : mDisplayColorProfile->getHdrCapabilities().getDesiredMaxLuminance();
+1568-    clientCompositionDisplay.maxLuminance =
+1569:            mDisplayColorProfile->getHdrCapabilities().getDesiredMaxLuminance();
+1570-
+1571-    float hdrSdrRatioMultiplier = 1.0f / getHdrSdrRatio(buffer);
+1572-    clientCompositionDisplay.targetLuminanceNits = outputState.clientTargetBrightness *
+1573-            outputState.displayBrightnessNits * hdrSdrRatioMultiplier;
+1574-    clientCompositionDisplay.dimmingStage = outputState.clientTargetDimmingStage;
+=== SurfaceFlinger.cpp getHdrOutputType / setLayerPerFrameMetadata / 4825-4850 ===
+  4825	        } else {
+  4826	            creationArgs.requestedRefreshRate = state.requestedRefreshRate;
+  4827	        }
+  4828	    }
+  4829	
+  4830	    if (const auto id = compositionDisplay->getDisplayIdVariant().and_then(
+  4831	                asHalDisplayId<DisplayIdVariant>)) {
+  4832	        getHwComposer().getHdrCapabilities(*id, &creationArgs.hdrCapabilities);
+  4833	        creationArgs.supportedPerFrameMetadata = getHwComposer().getSupportedPerFrameMetadata(*id);
+  4834	    }
+  4835	
+  4836	    compositionSurface->allocateBuffers();
+  4837	    sp<ANativeWindow> nativeWindow = compositionSurface;
+  4838	    creationArgs.nativeWindow = nativeWindow;
+  4839	
+  4840	    // Make sure that composition can never be stalled by a virtual display
+  4841	    // consumer that isn't processing buffers fast enough. We have to do this
+  4842	    // here, in case the display is composed entirely by HWC.
+  4843	    if (state.isVirtual()) {
+  4844	        nativeWindow->setSwapInterval(nativeWindow.get(), 0);
+  4845	    }
+  4846	
+  4847	    creationArgs.initialPowerMode = state.initialPowerMode;
+  4848	
+  4849	    sp<DisplayDevice> display = getFactory().createDisplayDevice(creationArgs);
+  4850	
+  4851	    ui::ColorMode defaultColorMode = ui::ColorMode::NATIVE;
+  4852	    Dataspace defaultDataSpace = Dataspace::UNKNOWN;
+  4853	    if (display->hasWideColorGamut()) {
+  4854	        defaultColorMode = ui::ColorMode::SRGB;
+  4855	        defaultDataSpace = Dataspace::V0_SRGB;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.cpp:360:bool DisplayDevice::hasHDR10PlusSupport() const {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.cpp:361:    return mCompositionDisplay->getDisplayColorProfile()->hasHDR10PlusSupport();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.cpp:364:bool DisplayDevice::hasHDR10Support() const {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.cpp:365:    return mCompositionDisplay->getDisplayColorProfile()->hasHDR10Support();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.cpp:368:bool DisplayDevice::hasHLGSupport() const {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.cpp:369:    return mCompositionDisplay->getDisplayColorProfile()->hasHLGSupport();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/tests/unittests/SurfaceFlinger_SetupNewDisplayDeviceInternalTest.cpp:295:    EXPECT_EQ(Case::HdrSupport::HDR10_PLUS_SUPPORTED, device->hasHDR10PlusSupport());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/tests/unittests/SurfaceFlinger_SetupNewDisplayDeviceInternalTest.cpp:296:    EXPECT_EQ(Case::HdrSupport::HDR10_SUPPORTED, device->hasHDR10Support());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/tests/unittests/SurfaceFlinger_SetupNewDisplayDeviceInternalTest.cpp:297:    EXPECT_EQ(Case::HdrSupport::HDR_HLG_SUPPORTED, device->hasHLGSupport());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.h:177:    bool hasHDR10PlusSupport() const;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.h:178:    bool hasHDR10Support() const;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.h:179:    bool hasHLGSupport() const;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:214:        EXPECT_FALSE(profile.hasHDR10PlusSupport());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:215:        EXPECT_FALSE(profile.hasHDR10Support());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:216:        EXPECT_FALSE(profile.hasHLGSupport());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:225:        EXPECT_TRUE(profile.hasHDR10PlusSupport());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:226:        EXPECT_FALSE(profile.hasHDR10Support());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:227:        EXPECT_FALSE(profile.hasHLGSupport());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:236:        EXPECT_FALSE(profile.hasHDR10PlusSupport());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:237:        EXPECT_TRUE(profile.hasHDR10Support());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:238:        EXPECT_FALSE(profile.hasHLGSupport());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:247:        EXPECT_FALSE(profile.hasHDR10PlusSupport());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:248:        EXPECT_FALSE(profile.hasHDR10Support());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:249:        EXPECT_TRUE(profile.hasHLGSupport());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:258:        EXPECT_FALSE(profile.hasHDR10Support());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:259:        EXPECT_FALSE(profile.hasHLGSupport());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/include/compositionengine/DisplayColorProfile.h:73:    virtual bool hasHDR10PlusSupport() const = 0;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/include/compositionengine/DisplayColorProfile.h:76:    virtual bool hasHDR10Support() const = 0;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/include/compositionengine/DisplayColorProfile.h:79:    virtual bool hasHLGSupport() const = 0;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/include/compositionengine/impl/DisplayColorProfile.h:51:    bool hasHDR10PlusSupport() const override;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/include/compositionengine/impl/DisplayColorProfile.h:52:    bool hasHDR10Support() const override;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/include/compositionengine/impl/DisplayColorProfile.h:53:    bool hasHLGSupport() const override;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/include/compositionengine/mock/DisplayColorProfile.h:39:    MOCK_CONST_METHOD0(hasHDR10PlusSupport, bool());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/include/compositionengine/mock/DisplayColorProfile.h:40:    MOCK_CONST_METHOD0(hasHDR10Support, bool());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/include/compositionengine/mock/DisplayColorProfile.h:41:    MOCK_CONST_METHOD0(hasHLGSupport, bool());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/DisplayColorProfile.cpp:249:bool DisplayColorProfile::hasHDR10PlusSupport() const {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/DisplayColorProfile.cpp:253:bool DisplayColorProfile::hasHDR10Support() const {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/DisplayColorProfile.cpp:257:bool DisplayColorProfile::hasHLGSupport() const {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/DisplayColorProfile.cpp:344:    if ((dataspace == Dataspace::BT2020_PQ && hasHDR10Support()) ||
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/DisplayColorProfile.cpp:345:        (dataspace == Dataspace::BT2020_HLG && hasHLGSupport())) {
+=== HwcDisplay.cpp InitWcgSupported (840-865) ===
+   840	  }
+   841	
+   842	  use_color_pipeline_ = hwc_->GetResMan().UseColorPipeline() &&
+   843	                        GetPipe().primary_plane &&
+   844	                        GetPipe().primary_plane->Get() &&
+   845	                        GetPipe().primary_plane->Get()->HasColorPipeline();
+   846	}
+   847	
+   848	void HwcDisplay::InitWcgSupported() {
+   849	  if (IsInHeadlessMode()) {
+   850	    has_wcg_support_ = false;
+   851	    return;
+   852	  }
+   853	
+   854	  bool crtc_ctm = GetPipe().crtc && GetPipe().crtc->Get() &&
+   855	                  GetPipe().crtc->Get()->GetCtmProperty();
+   856	  std::vector<ColorMode> color_modes;
+   857	  GetEdid()->GetColorModes(color_modes);
+   858	  // TODO check for WCG modes
+   859	  has_wcg_support_ = (use_color_pipeline_ || crtc_ctm) &&
+   860	                     (!color_modes.empty() ||
+   861	                      (forced_color_mode_ &&
+   862	                       forced_color_mode_.value() != ColorMode::kNative));
+   863	}
+   864	
+   865	void HwcDisplay::InitHdrSupported() {
+=== TB371FC hdr luminance in scratch or r6 ===
+=== check HWC02 live vendor path & props ===

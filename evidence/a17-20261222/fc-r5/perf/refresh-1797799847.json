@@ -1,0 +1,66 @@
+{
+  "gate": {
+    "time": "2026-12-21T04:50:43+08:00",
+    "bootTag": "a5f6819a782e",
+    "dual": true,
+    "adbd": 713,
+    "interactive": false,
+    "screenOn": false,
+    "unlocked": false,
+    "muted": false,
+    "displayCount": 1,
+    "orientation": [
+      "1"
+    ],
+    "playing": 0
+  },
+  "values": {
+    "config_defaultRefreshRate": 60,
+    "config_defaultPeakRefreshRate": 144
+  },
+  "overlay": [
+    "mTargetPackageName.....: android",
+    "  mBaseCodePath..........: /vendor/overlay/TB371FCFramework.apk",
+    "  mState.................: STATE_ENABLED",
+    "  mIsMutable.............: false",
+    "  mPriority..............: 1",
+    "  mIsFabricated..........: false"
+  ],
+  "settings": [
+    "peak_refresh_rate=Infinity",
+    "min_refresh_rate=0.0",
+    "low_power=0",
+    "match_content_frame_rate=1"
+  ],
+  "display": [
+    "mCurrentOrientation=1",
+    "    mDisplayModeSpecs={baseModeId=1 allowGroupSwitching=false primary=physical: (0.0 144.00002) render:  (0.0 60.0) appRequest=physical: (0.0 144.00002) render:  (0.0 144.00002) idleScreenRefreshRateConfig=null workDurationsData=null}",
+    "    mActiveModeId=1",
+    "    mDefaultModeId=1",
+    "    DisplayDeviceConfig{mLoadedFrom=<config.xml>",
+    "    mRefreshRateData= RefreshRateData[defaultData=RefreshRateData$DefaultData[refreshRate=60, peakRefreshRate=144, refreshRateInHbmHdr=0, refreshRateInHbmSunlight=0, workDurations=null], lowPowerData=RefreshRateData$LowPowerData[supportedModes=[], workDurations=null], lowerBlockingZoneData=RefreshRateData$BlockingZoneData[supportedModes=[], default",
+    "    mDesiredDisplayModeSpecs={baseModeId=1 allowGroupSwitching=false primary=physical: (0.0 144.00002) render:  (0.0 60.0) appRequest=physical: (0.0 144.00002) render:  (0.0 144.00002) idleScreenRefreshRateConfig=null workDurationsData=null}",
+    "  mModeSwitchingType: SWITCHING_TYPE_WITHIN_GROUPS",
+    "    mDefaultRefreshRate: 60.0",
+    "    mDefaultPeakRefreshRate: 144.0",
+    "      PRIORITY_DEFAULT_REFRESH_RATE -> RenderVote{ RefreshRateVote{  mMinRefreshRate=0.0, mMaxRefreshRate=60.0 } }",
+    "      PRIORITY_USER_SETTING_PEAK_RENDER_FRAME_RATE -> RenderVote{ RefreshRateVote{  mMinRefreshRate=0.0, mMaxRefreshRate=144.00002 } }",
+    "      PRIORITY_USER_SETTING_PEAK_REFRESH_RATE -> CombinedVote{ mVotes=[PhysicalVote{ RefreshRateVote{  mMinRefreshRate=0.0, mMaxRefreshRate=144.00002 } }, DisableRefreshRateSwitchingVote{ mDisableRefreshRateSwitching=false }] }",
+    "      PRIORITY_USER_SETTING_MIN_RENDER_FRAME_RATE -> RenderVote{ RefreshRateVote{  mMinRefreshRate=0.0, mMaxRefreshRate=Infinity } }"
+  ],
+  "sf": [
+    "KernelIdleTimer=false",
+    "activeMode={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}",
+    "displayManagerPolicy={defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, 144.00 Hz], render=[0.00 Hz, 60.00 Hz]}, appRequestRanges={physical=[0.00 Hz, 144.00 Hz], render=[0.00 Hz, 144.00 Hz]} idleScreenConfig=nullptr}",
+    "enableFrameRateOverride=true",
+    "renderRate=48.00 Hz",
+    "touchTimer=200.000 ms",
+    "{id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}",
+    "{id=1, hwcId=3, resolution=2944x1840, vsyncRate=120.00 Hz, dpi=272.91x272.91, group=2, vrrConfig=N/A, hdrOutputType=SDR}",
+    "{id=2, hwcId=4, resolution=2944x1840, vsyncRate=60.00 Hz, dpi=272.91x272.91, group=3, vrrConfig=N/A, hdrOutputType=SDR}"
+  ],
+  "hash": {
+    "/vendor/overlay/TB371FCFramework.apk": "a2467bd77d49c53147ddb643a8b6bbb550513dfc35fa5023f96ddd63f856cf01",
+    "/system/framework/framework-res.apk": "439b7f52decf3d8c485810119230e6e037c4aa0282092c36fa9c31eb8772b882"
+  }
+}

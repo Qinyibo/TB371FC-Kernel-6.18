@@ -1,0 +1,73 @@
+{
+  "source": "fix-03-main",
+  "apk": "27dfe883173ebf52109cface58c51684ebdc0961ab58925ad649f3d6b92f6805",
+  "actualCount": 256,
+  "evidence": {
+    "candidate": {
+      "count": 64,
+      "forwardingIssue": 20,
+      "interopIssue": 2,
+      "clearFailures": 17,
+      "anyIssue": 20,
+      "rootByScenario": {
+        "cancelAfter": 3,
+        "thenSingle": 3,
+        "cancelSwap": 4,
+        "cancelSwapBefore": 4,
+        "disposeDrag": 3,
+        "cancelSecondary": 3
+      },
+      "childByScenario": {
+        "thenSingle": 2
+      }
+    },
+    "joint": {
+      "count": 64,
+      "forwardingIssue": 0,
+      "interopIssue": 2,
+      "clearFailures": 0,
+      "anyIssue": 2,
+      "rootByScenario": {},
+      "childByScenario": {
+        "thenSingle": 2
+      }
+    },
+    "original": {
+      "count": 64,
+      "forwardingIssue": 26,
+      "interopIssue": 2,
+      "clearFailures": 15,
+      "anyIssue": 26,
+      "rootByScenario": {
+        "firstBefore": 2,
+        "secondBefore": 2,
+        "cancelAfter": 3,
+        "secondLeavesFirst": 2,
+        "thenSingle": 3,
+        "cancelSwap": 4,
+        "cancelSwapBefore": 4,
+        "disposeDrag": 3,
+        "cancelSecondary": 3
+      },
+      "childByScenario": {
+        "thenSingle": 2
+      }
+    },
+    "terminal": {
+      "count": 64,
+      "forwardingIssue": 8,
+      "interopIssue": 2,
+      "clearFailures": 0,
+      "anyIssue": 10,
+      "rootByScenario": {
+        "firstBefore": 2,
+        "secondBefore": 2,
+        "secondLeavesFirst": 2,
+        "cancelSwapBefore": 2
+      },
+      "childByScenario": {
+        "thenSingle": 2
+      }
+    }
+  }
+}

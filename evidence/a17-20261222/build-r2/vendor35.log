@@ -1,0 +1,13 @@
+fs48.img: OK
+/root/ug35-r2/run.4oOwXI
+/root/ug35-r2/run.4oOwXI/repl/etc/selinux/vendor_sepolicy.cil: OK
+/root/ug35-r2/run.4oOwXI/repl/bin/hw/android.hardware.usb.gadget-service.tb371fc: OK
+ed7d852016e63d2a2958a0b00fc44d08ab105f6dad538af5705f673c510faac5  /root/ug35-r2/run.4oOwXI/a.img
+ed7d852016e63d2a2958a0b00fc44d08ab105f6dad538af5705f673c510faac5  /root/ug35-r2/run.4oOwXI/b.img
+entries 696 bad labels 0 diffs 3
+bin/hw/android.hardware.usb.gadget-service.tb371fc [(6, 'e5017df0f5a2ab12729435fc27b3bda38a28db07af0412be679653b6fd2ba935', 'fb16b068842e4fc73171432e025947ef0204389d39b91a97abe004415b780f79')]
+etc/init/init.tb371fc.gadget.rc [(6, 'e3f00fffc274754b820ed4d3f4c34e3743a8f6df615e111be2273d3e0648597f', 'b7d12122062addebe4ddaa23fb34e09598785c78b90c4bf4117df299b9af5ffc')]
+etc/selinux/vendor_sepolicy.cil [(6, '2e49d6bff70a6b4822e45d57b8e6e14a95a3f734f3fb685526aadd4591806551', '8a72c258d300786a032ccca1c27c9a5c22eb871510552c211225ac05b834211c')]
+PASS all content outside allowlist, every label and all metadata unchanged
+110538752
+PASS UG35

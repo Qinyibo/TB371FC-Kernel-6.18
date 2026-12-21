@@ -1,0 +1,180 @@
+=== hasLegacyHdrSupport callers ===
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:362: * DisplayColorProfile::hasLegacyHdrSupport
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:365:TEST_F(DisplayColorProfileTest, hasLegacyHdrSupport) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:369:        EXPECT_FALSE(profile.hasLegacyHdrSupport(Dataspace::BT2020_PQ));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:370:        EXPECT_FALSE(profile.hasLegacyHdrSupport(Dataspace::BT2020_HLG));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:376:        EXPECT_TRUE(profile.hasLegacyHdrSupport(Dataspace::BT2020_PQ));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:377:        EXPECT_FALSE(profile.hasLegacyHdrSupport(Dataspace::BT2020_HLG));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:383:        EXPECT_TRUE(profile.hasLegacyHdrSupport(Dataspace::BT2020_PQ));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:384:        EXPECT_FALSE(profile.hasLegacyHdrSupport(Dataspace::BT2020_HLG));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:390:        EXPECT_FALSE(profile.hasLegacyHdrSupport(Dataspace::BT2020_PQ));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:391:        EXPECT_TRUE(profile.hasLegacyHdrSupport(Dataspace::BT2020_HLG));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:397:        EXPECT_TRUE(profile.hasLegacyHdrSupport(Dataspace::BT2020_PQ));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:398:        EXPECT_FALSE(profile.hasLegacyHdrSupport(Dataspace::BT2020_HLG));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/OutputTest.cpp:2521:            EXPECT_CALL(*getInstance()->mDisplayColorProfile, hasLegacyHdrSupport(dataspace))
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/OutputTest.cpp:2754:        EXPECT_CALL(*mDisplayColorProfile, hasLegacyHdrSupport(ui::Dataspace::BT2020_PQ))
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/include/compositionengine/DisplayColorProfile.h:58:    virtual bool hasLegacyHdrSupport(ui::Dataspace) const = 0;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/include/compositionengine/impl/DisplayColorProfile.h:42:    bool hasLegacyHdrSupport(ui::Dataspace dataspace) const override;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/include/compositionengine/mock/DisplayColorProfile.h:33:    MOCK_CONST_METHOD1(hasLegacyHdrSupport, bool(ui::Dataspace));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/DisplayColorProfile.cpp:343:bool DisplayColorProfile::hasLegacyHdrSupport(Dataspace dataspace) const {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp:1122:            !mDisplayColorProfile->hasLegacyHdrSupport(hdrDataSpace) && !isHdrClientComposition;
+=== isDataspaceSupported callers ===
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:690: * RenderSurface::isDataspaceSupported()
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:693:TEST_F(DisplayColorProfileTest, isDataspaceSupportedWorksForProfileWithNoHdrSupport) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:696:    EXPECT_TRUE(profile.isDataspaceSupported(Dataspace::UNKNOWN));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:697:    EXPECT_TRUE(profile.isDataspaceSupported(Dataspace::V0_SRGB));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:698:    EXPECT_FALSE(profile.isDataspaceSupported(Dataspace::BT2020_PQ));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:699:    EXPECT_FALSE(profile.isDataspaceSupported(Dataspace::BT2020_ITU_PQ));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:700:    EXPECT_FALSE(profile.isDataspaceSupported(Dataspace::BT2020_HLG));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:701:    EXPECT_FALSE(profile.isDataspaceSupported(Dataspace::BT2020_ITU_HLG));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:704:TEST_F(DisplayColorProfileTest, isDataspaceSupportedWorksForProfileWithHdr10Support) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:707:    EXPECT_TRUE(profile.isDataspaceSupported(Dataspace::UNKNOWN));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:708:    EXPECT_TRUE(profile.isDataspaceSupported(Dataspace::V0_SRGB));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:709:    EXPECT_TRUE(profile.isDataspaceSupported(Dataspace::BT2020_PQ));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:710:    EXPECT_TRUE(profile.isDataspaceSupported(Dataspace::BT2020_ITU_PQ));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:711:    EXPECT_FALSE(profile.isDataspaceSupported(Dataspace::BT2020_HLG));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:712:    EXPECT_FALSE(profile.isDataspaceSupported(Dataspace::BT2020_ITU_HLG));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:715:TEST_F(DisplayColorProfileTest, isDataspaceSupportedWorksForProfileWithHlgSupport) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:718:    EXPECT_TRUE(profile.isDataspaceSupported(Dataspace::UNKNOWN));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:719:    EXPECT_TRUE(profile.isDataspaceSupported(Dataspace::V0_SRGB));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:720:    EXPECT_FALSE(profile.isDataspaceSupported(Dataspace::BT2020_PQ));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:721:    EXPECT_FALSE(profile.isDataspaceSupported(Dataspace::BT2020_ITU_PQ));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:722:    EXPECT_TRUE(profile.isDataspaceSupported(Dataspace::BT2020_HLG));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:723:    EXPECT_TRUE(profile.isDataspaceSupported(Dataspace::BT2020_ITU_HLG));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/OutputLayerTest.cpp:617:        EXPECT_CALL(mDisplayColorProfile, isDataspaceSupported(_)).WillRepeatedly(Return(true));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/OutputLayerTest.cpp:797:    EXPECT_CALL(mDisplayColorProfile, isDataspaceSupported(_)).WillRepeatedly(Return(false));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/include/compositionengine/DisplayColorProfile.h:88:    virtual bool isDataspaceSupported(ui::Dataspace) const = 0;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/include/compositionengine/impl/DisplayColorProfile.h:57:    bool isDataspaceSupported(ui::Dataspace) const override;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/include/compositionengine/mock/DisplayColorProfile.h:45:    MOCK_CONST_METHOD1(isDataspaceSupported, bool(ui::Dataspace));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/DisplayColorProfile.cpp:372:bool DisplayColorProfile::isDataspaceSupported(Dataspace dataspace) const {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/OutputLayer.cpp:650:    if (layerFEState->forceClientComposition || !profile.isDataspaceSupported(state.dataspace) ||
+=== DisplayDevice::isHdr / getBestColorMode / getDataspace ===
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.cpp-88-    mCompositionDisplay->setPredictCompositionStrategy(mFlinger->mPredictCompositionStrategy);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.cpp-89-    mCompositionDisplay->setTreat170mAsSrgb(mFlinger->mTreat170mAsSrgb);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.cpp-90-    mCompositionDisplay->createDisplayColorProfile(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.cpp-91-            compositionengine::DisplayColorProfileCreationArgsBuilder()
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.cpp-92-                    .setHasWideColorGamut(args.hasWideColorGamut)
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.cpp:93:                    .setHdrCapabilities(std::move(args.hdrCapabilities))
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.cpp-94-                    .setSupportedPerFrameMetadata(args.supportedPerFrameMetadata)
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.cpp-95-                    .setHwcColorModes(std::move(args.hwcColorModes))
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.cpp-96-                    .Build());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.cpp-97-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.cpp-98-    if (!mCompositionDisplay->isValid()) {
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.cpp-379-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.cpp-380-void DisplayDevice::overrideHdrTypes(const std::vector<ui::Hdr>& hdrTypes) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.cpp-381-    mOverrideHdrTypes = hdrTypes;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.cpp-382-}
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.cpp-383-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.cpp:384:HdrCapabilities DisplayDevice::getHdrCapabilities() const {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.cpp:385:    const HdrCapabilities& capabilities =
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.cpp:386:            mCompositionDisplay->getDisplayColorProfile()->getHdrCapabilities();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.cpp-387-    std::vector<ui::Hdr> hdrTypes = capabilities.getSupportedHdrTypes();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.cpp-388-    if (!mOverrideHdrTypes.empty()) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.cpp-389-        hdrTypes = mOverrideHdrTypes;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.cpp-390-    }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.cpp:391:    return HdrCapabilities(hdrTypes, capabilities.getDesiredMaxLuminance(),
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.cpp-392-                           capabilities.getDesiredMaxAverageLuminance(),
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.cpp-393-                           capabilities.getDesiredMinLuminance());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.cpp-394-}
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.cpp-395-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.cpp-396-void DisplayDevice::enableHdrSdrRatioOverlay(bool enable) {
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-55-#pragma clang diagnostic pop // ignored "-Wconversion"
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-56-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-57-#include <android-base/properties.h>
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-58-#include <gui/LayerState.h>
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-59-#include <ui/DebugUtils.h>
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp:60:#include <ui/HdrCapabilities.h>
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-61-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-62-#include "TracedOrdinal.h"
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-63-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-64-using aidl::android::hardware::graphics::composer3::Composition;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-65-
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-1043-//  - Dataspace::DISPLAY_P3
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-1044-//  - Dataspace::DISPLAY_BT2020
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-1045-// The returned HDR data space is one of
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-1046-//  - Dataspace::UNKNOWN
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-1047-//  - Dataspace::BT2020_HLG
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp:1048://  - Dataspace::BT2020_PQ
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-1049-ui::Dataspace Output::getBestDataspace(ui::Dataspace* outHdrDataSpace,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-1050-                                       bool* outIsHdrClientComposition) const {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-1051-    ui::Dataspace bestDataSpace = ui::Dataspace::V0_SRGB;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-1052-    *outHdrDataSpace = ui::Dataspace::UNKNOWN;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-1053-
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-1069-                bestDataSpace = ui::Dataspace::DISPLAY_BT2020;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-1070-                break;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-1071-            case ui::Dataspace::DISPLAY_P3:
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-1072-                bestDataSpace = ui::Dataspace::DISPLAY_P3;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-1073-                break;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp:1074:            case ui::Dataspace::BT2020_PQ:
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp:1075:            case ui::Dataspace::BT2020_ITU_PQ:
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-1076-                bestDataSpace = ui::Dataspace::DISPLAY_P3;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp:1077:                *outHdrDataSpace = ui::Dataspace::BT2020_PQ;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-1078-                *outIsHdrClientComposition =
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-1079-                        layer->getLayerFE().getCompositionState()->forceClientComposition;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-1080-                break;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-1081-            case ui::Dataspace::BT2020_HLG:
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-1082-            case ui::Dataspace::BT2020_ITU_HLG:
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-1562-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-1563-    // If we have a valid current display brightness use that, otherwise fall back to the
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-1564-    // display's max desired
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-1565-    clientCompositionDisplay.currentLuminanceNits = outputState.displayBrightnessNits > 0.f
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-1566-            ? outputState.displayBrightnessNits
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp:1567:            : mDisplayColorProfile->getHdrCapabilities().getDesiredMaxLuminance();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-1568-    clientCompositionDisplay.maxLuminance =
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp:1569:            mDisplayColorProfile->getHdrCapabilities().getDesiredMaxLuminance();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-1570-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-1571-    float hdrSdrRatioMultiplier = 1.0f / getHdrSdrRatio(buffer);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-1572-    clientCompositionDisplay.targetLuminanceNits = outputState.clientTargetBrightness *
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-1573-            outputState.displayBrightnessNits * hdrSdrRatioMultiplier;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp-1574-    clientCompositionDisplay.dimmingStage = outputState.clientTargetDimmingStage;
+=== SurfaceFlinger.cpp setActiveColorMode / getBestColorMode ===
+=== Check Display.java / DisplayInfo.java HDR types ===
+326-            break;
+327-    }
+328-}
+329-
+330-HdrCapabilities filterOut4k30(const HdrCapabilities& displayHdrCapabilities) {
+331-    std::vector<ui::Hdr> hdrTypes;
+332:    for (ui::Hdr type : displayHdrCapabilities.getSupportedHdrTypes()) {
+333-        if (type != ui::Hdr::DOLBY_VISION_4K30) {
+334-            hdrTypes.push_back(type);
+335-        }
+336-    }
+337-    return {hdrTypes, displayHdrCapabilities.getDesiredMaxLuminance(),
+338-            displayHdrCapabilities.getDesiredMaxAverageLuminance(),
+--
+1428-        outMode.presentationDeadline =
+1429-                scheduler::Scheduler::getPresentationDeadline(peakFps,
+1430-                                                              Duration::fromNs(
+1431-                                                                      outMode.sfVsyncOffset));
+1432-        if (FlagManager::getInstance().connected_display_hdr_v2() ||
+1433-            FlagManager::getInstance().connected_display_hdr_v3()) {
+1434:            filterHdrTypes(display->getHdrCapabilities().getSupportedHdrTypes(), outMode);
+1435-        } else {
+1436:            excludeDolbyVisionIf4k30Present(display->getHdrCapabilities().getSupportedHdrTypes(),
+1437-                                            outMode);
+1438-        }
+1439-        info->supportedDisplayModes.push_back(outMode);
+1440-    }
+1441-
+1442-    info->supportedColorModes = snapshot.filterColorModes(mSupportsWideColor);
+--
+10867-    }
+10868-
+10869-    outInfo->activeColorMode = static_cast<int32_t>(info.activeColorMode);
+10870-
+10871-    gui::HdrCapabilities& hdrCapabilities = outInfo->hdrCapabilities;
+10872-    hdrCapabilities.supportedHdrTypes.clear();
+10873:    hdrCapabilities.supportedHdrTypes.reserve(info.hdrCapabilities.getSupportedHdrTypes().size());
+10874:    for (const auto& hdr : info.hdrCapabilities.getSupportedHdrTypes()) {
+10875-        hdrCapabilities.supportedHdrTypes.push_back(static_cast<int32_t>(hdr));
+10876-    }
+10877-    hdrCapabilities.maxLuminance = info.hdrCapabilities.getDesiredMaxLuminance();
+10878-    hdrCapabilities.maxAverageLuminance = info.hdrCapabilities.getDesiredMaxAverageLuminance();
+10879-    hdrCapabilities.minLuminance = info.hdrCapabilities.getDesiredMinLuminance();
+10880-

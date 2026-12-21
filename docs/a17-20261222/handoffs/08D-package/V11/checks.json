@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-21T16:30:27+08:00",
+  "readback": true,
+  "query": "regular codecs, hardware encoder and decoder",
+  "appUid": true,
+  "tests": [
+    {
+      "codec": "hevc",
+      "size": "1920x1080",
+      "frames": 6,
+      "pts": true,
+      "eos": true,
+      "csd": "[32, 33, 34]",
+      "samples": 2304,
+      "maxError": 0
+    },
+    {
+      "codec": "avc",
+      "size": "1920x1080",
+      "frames": 6,
+      "pts": true,
+      "eos": true,
+      "csd": "[7, 8]",
+      "samples": 2304,
+      "maxError": 1
+    },
+    {
+      "codec": "hevc",
+      "size": "3840x2160",
+      "frames": 4,
+      "pts": true,
+      "eos": true,
+      "csd": "[32, 33, 34]",
+      "samples": 1536,
+      "maxError": 1
+    },
+    {
+      "codec": "avc",
+      "size": "3840x2160",
+      "frames": 4,
+      "pts": true,
+      "eos": true,
+      "csd": "[7, 8]",
+      "samples": 1536,
+      "maxError": 1
+    },
+    {
+      "codec": "hevc",
+      "size": "1920x1080",
+      "frames": 6,
+      "pts": true,
+      "eos": true,
+      "csd": "[32, 33, 34]",
+      "samples": 2304,
+      "maxError": 0
+    }
+  ],
+  "limitsRejected": [
+    "8192x4320",
+    "90fps",
+    "50Mbps"
+  ],
+  "egl": "EGL10_RENDER vis=43 glErr=0x0 px=0xccaaf5f4 RGBA10=(500,701,202,3) expect=(500,701,202,3) renderer=FD650",
+  "pack": [
+    "NEEDED_IDENTICAL: libv4l2_codec2_common.so",
+    "NEEDED_IDENTICAL: libv4l2_codec2_components.so",
+    "NEEDED_IDENTICAL: libv4l2_codec2_v4l2.so",
+    "V11_TREE_OK entries=698 unlabeled=0 diffs=['etc/media_codecs_c2.xml', 'lib64/libv4l2_codec2_common.so', 'lib64/libv4l2_codec2_components.so', 'lib64/libv4l2_codec2_v4l2.so']",
+    "V11_TREE_OK entries=698 unlabeled=0 diffs=['etc/media_codecs_c2.xml', 'lib64/libv4l2_codec2_common.so', 'lib64/libv4l2_codec2_components.so', 'lib64/libv4l2_codec2_v4l2.so']",
+    "V11_PACKED vendor-TU03-HWC02-DC-AUD02-HDR10PB-JDSP01-HZ144L-EGL10-HEVCENC-7d86cd25.img size=111747072 sha256=7d86cd25c4ce3360706fab47b38637c5f6e5c6b32187c32ad87096a5fa529a0a"
+  ],
+  "sdiff": {
+    "1010102": {
+      "mad": 0.15878,
+      "p95": 0.2952,
+      "max": 0.2962
+    },
+    "8888": {
+      "mad": 0.15906,
+      "p95": 0.2941,
+      "max": 0.298
+    }
+  },
+  "sources": {
+    "AntigravityProbe/HevcEncProbe.java": "2a2f8475b355c7efb682d95f3e61024c6fec1982e4ae08732146e1fa2d08aca8",
+    "AntigravityProbe/Check19.java": "b3843092360a624670b9b427a7f698592e0ac5dc4f16372ed199136e2e398876",
+    "Verify11/Verify11.java": "44b5489f66b4b7aeb91301bb737623cb8e24bfffabe40b70f914197aca6212db",
+    "Verify11/AndroidManifest.xml": "3d94bea602249239cb838ff3f67a8f8afb6185e9d91542e72b5bb6fa7f45536f",
+    "Verify11/verify.apk": "ace4e088fbc117b4585d4512e6dacb05936c31dc96f0fbcdf4ffa9723f737431",
+    "Verify11/egl10_render_test.c": "c14bd8fc2e51860bb8f6e8b3019d683dcf53c0e4474589efc8515e791aa62657"
+  },
+  "externalReview": {
+    "job_id": "41ce27334d98c1b23944773b8be724c5",
+    "scope": "generic YUV sampling review only",
+    "state": "succeeded",
+    "sharedFiles": []
+  }
+}

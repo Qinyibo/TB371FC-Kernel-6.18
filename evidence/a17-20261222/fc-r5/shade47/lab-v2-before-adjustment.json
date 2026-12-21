@@ -1,0 +1,62 @@
+{
+  "scope": "isolated forwarding pipeline, not full SystemUI and no physical mirror",
+  "package": "8a2c4123a25a5bac1813990ff5c0919524922ca9b00488fbff0392b8729d9bdf",
+  "result": {
+    "original": {
+      "tests": 64,
+      "incompleteOrRejected": 26,
+      "lingering": 15,
+      "rejections": 5,
+      "problemsByMode": {
+        "firstBefore": 2,
+        "secondBefore": 2,
+        "cancelAfter": 3,
+        "secondLeavesFirst": 2,
+        "thenSingle": 3,
+        "cancelSwap": 4,
+        "cancelSwapBefore": 4,
+        "disposeDrag": 3,
+        "cancelSecondary": 3
+      }
+    },
+    "candidate": {
+      "tests": 64,
+      "incompleteOrRejected": 20,
+      "lingering": 17,
+      "rejections": 3,
+      "problemsByMode": {
+        "cancelAfter": 3,
+        "thenSingle": 3,
+        "cancelSwap": 4,
+        "cancelSwapBefore": 4,
+        "disposeDrag": 3,
+        "cancelSecondary": 3
+      }
+    },
+    "terminal": {
+      "tests": 64,
+      "incompleteOrRejected": 12,
+      "lingering": 2,
+      "rejections": 4,
+      "problemsByMode": {
+        "firstBefore": 2,
+        "secondBefore": 2,
+        "secondLeavesFirst": 2,
+        "thenSingle": 2,
+        "cancelSwapBefore": 3,
+        "cancelSwap": 1
+      }
+    },
+    "joint": {
+      "tests": 64,
+      "incompleteOrRejected": 4,
+      "lingering": 2,
+      "rejections": 0,
+      "problemsByMode": {
+        "thenSingle": 2,
+        "cancelSwap": 1,
+        "cancelSwapBefore": 1
+      }
+    }
+  }
+}

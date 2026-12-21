@@ -1,0 +1,764 @@
+{
+  "at": "2026-12-21T08:59:59+08:00",
+  "before": {
+    "time": "2026-12-21T08:59:59+08:00",
+    "bootTag": "a5f6819a782e",
+    "dual": true,
+    "adbd": 713,
+    "interactive": true,
+    "screenOn": true,
+    "unlocked": true,
+    "muted": true,
+    "displayCount": 1,
+    "orientation": [
+      "1"
+    ],
+    "playing": 0
+  },
+  "thermal": {
+    "at": "2026-12-21T08:59:59+08:00",
+    "reportedStatus": [
+      "0"
+    ],
+    "sensors": {
+      "cpu": {
+        "cpu0-thermal": [
+          28.4,
+          0
+        ],
+        "cpu1-thermal": [
+          28.4,
+          0
+        ],
+        "cpu2-thermal": [
+          27.6,
+          0
+        ],
+        "cpu3-thermal": [
+          29.2,
+          0
+        ],
+        "cpu4-bottom-thermal": [
+          27.6,
+          0
+        ],
+        "cpu4-top-thermal": [
+          28.0,
+          0
+        ],
+        "cpu5-bottom-thermal": [
+          28.0,
+          0
+        ],
+        "cpu5-top-thermal": [
+          28.0,
+          0
+        ],
+        "cpu6-bottom-thermal": [
+          28.0,
+          0
+        ],
+        "cpu6-top-thermal": [
+          28.4,
+          0
+        ],
+        "cpu7-bottom-thermal": [
+          27.6,
+          0
+        ],
+        "cpu7-top-thermal": [
+          28.4,
+          0
+        ]
+      },
+      "gpu": {
+        "gpu-bottom-thermal": [
+          25.2,
+          0
+        ],
+        "gpu-top-thermal": [
+          25.3,
+          0
+        ]
+      }
+    },
+    "battery": [
+      "USB powered: true",
+      "  level: 60",
+      "  voltage: 3856",
+      "  temperature: 187"
+    ]
+  },
+  "probe": "b24d4a92121c46c7d24a5957d0142cb2a45a89f87afb2f2e5b625c5efde7b42b",
+  "cases": [
+    {
+      "layers": [
+        "1 SurfaceView"
+      ],
+      "hwc": [
+        "Current color mode: ColorMode::NATIVE (0)",
+        "    activeMode={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}",
+        "   HWC Support: wideColorGamut=false hdr10plus=false hdr10=false hlg=false dv=false metadata=0"
+      ],
+      "drm": [
+        "enabled",
+        "Maximum: 8"
+      ],
+      "errors": [],
+      "test": 6,
+      "lines": [
+        "--------- beginning of main",
+        "START test=6 px=2944x1840 fmt=1 hz=48.000004 wide=false hdr=[]",
+        "CONFIG total=36 window=36 rgb10a2=0 window10=0 window10es3=0 visual43=0 candidates=12",
+        "AHB format=43 sampled_fbo=1 target=2944x1840 overlay=1 encodeAllocation=1",
+        "ATTACH rgba=10,10,10,2 format=1908 type=8368",
+        "RESULT precision levels=1024 mismatches=0 samples=1024 rgba=10,10,10,2 query_dup=1 query_open=0 errno=0,0"
+      ],
+      "pid": "9766",
+      "planes": {
+        "active": [
+          {
+            "plane": 45,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "213x51+1365+0"
+          },
+          {
+            "plane": 63,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x51+0+0"
+          },
+          {
+            "plane": 69,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x360+0+1480"
+          }
+        ],
+        "mode": [
+          [
+            "2944x1840",
+            "144"
+          ]
+        ]
+      },
+      "compositor": [
+        "1 SurfaceView"
+      ]
+    },
+    {
+      "layers": [
+        "1 0x8810000",
+        "      1 2944x1840",
+        "      5 SurfaceView"
+      ],
+      "hwc": [
+        "Current color mode: ColorMode::NATIVE (0)",
+        "    activeMode={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}",
+        "   HWC Support: wideColorGamut=false hdr10plus=false hdr10=false hlg=false dv=false metadata=0"
+      ],
+      "drm": [
+        "enabled",
+        "Maximum: 8"
+      ],
+      "errors": [],
+      "test": 2,
+      "lines": [
+        "--------- beginning of main",
+        "START test=2 px=2944x1840 fmt=1 hz=48.000004 wide=false hdr=[]",
+        "CONFIG total=36 window=36 rgb10a2=0 window10=0 window10es3=0 visual43=0 candidates=12",
+        "RESULT presented GLES fmt=8,8,8,8 2944x1840 renderer=FD650 version=OpenGL ES 3.2 Mesa 25.2.8 query_dup=1 query_open=0 errno=0,0",
+        "RAMP_8BIT_COPY min=0 max=255 distinct=256 reversals=0"
+      ],
+      "pid": "10070",
+      "planes": {
+        "active": [
+          {
+            "plane": 45,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x1840+0+0"
+          },
+          {
+            "plane": 63,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "213x51+1365+0"
+          },
+          {
+            "plane": 69,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x51+0+0"
+          },
+          {
+            "plane": 75,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x360+0+1480"
+          }
+        ],
+        "mode": [
+          [
+            "2944x1840",
+            "144"
+          ]
+        ]
+      },
+      "compositor": [
+        "1 0x8810000",
+        "      1 0xb400f098",
+        "      1 2944x1840",
+        "      5 SurfaceView"
+      ]
+    },
+    {
+      "layers": [
+        "1 0x8810000",
+        "      1 2944x1840",
+        "      5 SurfaceView"
+      ],
+      "hwc": [
+        "Current color mode: ColorMode::NATIVE (0)",
+        "    activeMode={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}",
+        "   HWC Support: wideColorGamut=false hdr10plus=false hdr10=false hlg=false dv=false metadata=0"
+      ],
+      "drm": [
+        "enabled",
+        "Maximum: 8"
+      ],
+      "errors": [],
+      "test": 9,
+      "lines": [
+        "--------- beginning of main",
+        "START test=9 px=2944x1840 fmt=43 hz=48.000004 wide=false hdr=[]",
+        "PAIR i=0 vk=37 cs=0",
+        "PAIR i=1 vk=37 cs=1000104001",
+        "PAIR i=2 vk=37 cs=1000104003",
+        "PAIR i=3 vk=37 cs=1000104004",
+        "PAIR i=4 vk=37 cs=1000104005",
+        "PAIR i=5 vk=37 cs=1000104006",
+        "PAIR i=6 vk=37 cs=1000104007",
+        "PAIR i=7 vk=37 cs=1000104008",
+        "PAIR i=8 vk=37 cs=1000104010",
+        "PAIR i=9 vk=37 cs=1000104011",
+        "PAIR i=10 vk=37 cs=1000104012",
+        "PAIR i=11 vk=37 cs=1000104013",
+        "PAIR i=12 vk=37 cs=1000104003",
+        "PAIR i=13 vk=43 cs=0",
+        "PAIR i=14 vk=43 cs=1000104001",
+        "PAIR i=15 vk=43 cs=1000104003",
+        "PAIR i=16 vk=43 cs=1000104004",
+        "PAIR i=17 vk=43 cs=1000104005",
+        "PAIR i=18 vk=43 cs=1000104006",
+        "PAIR i=19 vk=43 cs=1000104007",
+        "PAIR i=20 vk=43 cs=1000104008",
+        "PAIR i=21 vk=43 cs=1000104010",
+        "PAIR i=22 vk=43 cs=1000104011",
+        "PAIR i=23 vk=43 cs=1000104012",
+        "PAIR i=24 vk=43 cs=1000104013",
+        "PAIR i=25 vk=43 cs=1000104003",
+        "PAIR i=26 vk=4 cs=0",
+        "PAIR i=27 vk=4 cs=1000104001",
+        "PAIR i=28 vk=4 cs=1000104003",
+        "PAIR i=29 vk=4 cs=1000104004",
+        "PAIR i=30 vk=4 cs=1000104005",
+        "PAIR i=31 vk=4 cs=1000104006",
+        "PAIR i=32 vk=4 cs=1000104007",
+        "PAIR i=33 vk=4 cs=1000104008",
+        "PAIR i=34 vk=4 cs=1000104010",
+        "PAIR i=35 vk=4 cs=1000104011",
+        "PAIR i=36 vk=4 cs=1000104012",
+        "PAIR i=37 vk=4 cs=1000104013",
+        "PAIR i=38 vk=4 cs=1000104003",
+        "PAIR i=39 vk=97 cs=0",
+        "PAIR i=40 vk=97 cs=1000104001",
+        "PAIR i=41 vk=97 cs=1000104003",
+        "PAIR i=42 vk=97 cs=1000104004",
+        "PAIR i=43 vk=97 cs=1000104005",
+        "PAIR i=44 vk=97 cs=1000104006",
+        "PAIR i=45 vk=97 cs=1000104007",
+        "PAIR i=46 vk=97 cs=1000104008",
+        "PAIR i=47 vk=97 cs=1000104010",
+        "PAIR i=48 vk=97 cs=1000104011",
+        "PAIR i=49 vk=97 cs=1000104012",
+        "PAIR i=50 vk=97 cs=1000104013",
+        "PAIR i=51 vk=97 cs=1000104003",
+        "PAIR i=52 vk=97 cs=1000104002",
+        "PAIR i=53 vk=97 cs=1000104014",
+        "PAIR i=54 vk=64 cs=0",
+        "PAIR i=55 vk=64 cs=1000104001",
+        "PAIR i=56 vk=64 cs=1000104003",
+        "PAIR i=57 vk=64 cs=1000104004",
+        "PAIR i=58 vk=64 cs=1000104005",
+        "PAIR i=59 vk=64 cs=1000104006",
+        "PAIR i=60 vk=64 cs=1000104007",
+        "PAIR i=61 vk=64 cs=1000104008",
+        "PAIR i=62 vk=64 cs=1000104010",
+        "PAIR i=63 vk=64 cs=1000104011",
+        "PAIR i=64 vk=64 cs=1000104012",
+        "PAIR i=65 vk=64 cs=1000104013",
+        "PAIR i=66 vk=64 cs=1000104003",
+        "RESULT presented Vulkan Turnip Adreno (TM) 650 api=1.3.359 fmt=64 2944x1840 acquire=0 queuePresent=0 colorspaceExt=1 cs=0 pairs=67  query_dup=1 query_open=0 errno=0,0",
+        "RAMP_8BIT_COPY min=0 max=255 distinct=256 reversals=0"
+      ],
+      "pid": "10369",
+      "planes": {
+        "active": [
+          {
+            "plane": 45,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x1840+0+0"
+          }
+        ],
+        "mode": [
+          [
+            "2944x1840",
+            "144"
+          ]
+        ]
+      },
+      "compositor": [
+        "1 0x8810000",
+        "      1 0xb400f098",
+        "      1 2944x1840",
+        "      5 SurfaceView"
+      ]
+    },
+    {
+      "layers": [
+        "1 0x9",
+        "      1 2944x1840",
+        "      5 SurfaceView"
+      ],
+      "hwc": [
+        "Current color mode: ColorMode::NATIVE (0)",
+        "    activeMode={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}",
+        "   HWC Support: wideColorGamut=false hdr10plus=false hdr10=false hlg=false dv=false metadata=0"
+      ],
+      "drm": [
+        "enabled",
+        "Maximum: 8"
+      ],
+      "errors": [],
+      "test": 7,
+      "lines": [
+        "--------- beginning of main",
+        "START test=7 px=2944x1840 fmt=43 hz=48.000004 wide=false hdr=[]",
+        "PAIR i=0 vk=37 cs=0",
+        "PAIR i=1 vk=37 cs=1000104001",
+        "PAIR i=2 vk=37 cs=1000104003",
+        "PAIR i=3 vk=37 cs=1000104004",
+        "PAIR i=4 vk=37 cs=1000104005",
+        "PAIR i=5 vk=37 cs=1000104006",
+        "PAIR i=6 vk=37 cs=1000104007",
+        "PAIR i=7 vk=37 cs=1000104008",
+        "PAIR i=8 vk=37 cs=1000104010",
+        "PAIR i=9 vk=37 cs=1000104011",
+        "PAIR i=10 vk=37 cs=1000104012",
+        "PAIR i=11 vk=37 cs=1000104013",
+        "PAIR i=12 vk=37 cs=1000104003",
+        "PAIR i=13 vk=43 cs=0",
+        "PAIR i=14 vk=43 cs=1000104001",
+        "PAIR i=15 vk=43 cs=1000104003",
+        "PAIR i=16 vk=43 cs=1000104004",
+        "PAIR i=17 vk=43 cs=1000104005",
+        "PAIR i=18 vk=43 cs=1000104006",
+        "PAIR i=19 vk=43 cs=1000104007",
+        "PAIR i=20 vk=43 cs=1000104008",
+        "PAIR i=21 vk=43 cs=1000104010",
+        "PAIR i=22 vk=43 cs=1000104011",
+        "PAIR i=23 vk=43 cs=1000104012",
+        "PAIR i=24 vk=43 cs=1000104013",
+        "PAIR i=25 vk=43 cs=1000104003",
+        "PAIR i=26 vk=4 cs=0",
+        "PAIR i=27 vk=4 cs=1000104001",
+        "PAIR i=28 vk=4 cs=1000104003",
+        "PAIR i=29 vk=4 cs=1000104004",
+        "PAIR i=30 vk=4 cs=1000104005",
+        "PAIR i=31 vk=4 cs=1000104006",
+        "PAIR i=32 vk=4 cs=1000104007",
+        "PAIR i=33 vk=4 cs=1000104008",
+        "PAIR i=34 vk=4 cs=1000104010",
+        "PAIR i=35 vk=4 cs=1000104011",
+        "PAIR i=36 vk=4 cs=1000104012",
+        "PAIR i=37 vk=4 cs=1000104013",
+        "PAIR i=38 vk=4 cs=1000104003",
+        "PAIR i=39 vk=97 cs=0",
+        "PAIR i=40 vk=97 cs=1000104001",
+        "PAIR i=41 vk=97 cs=1000104003",
+        "PAIR i=42 vk=97 cs=1000104004",
+        "PAIR i=43 vk=97 cs=1000104005",
+        "PAIR i=44 vk=97 cs=1000104006",
+        "PAIR i=45 vk=97 cs=1000104007",
+        "PAIR i=46 vk=97 cs=1000104008",
+        "PAIR i=47 vk=97 cs=1000104010",
+        "PAIR i=48 vk=97 cs=1000104011",
+        "PAIR i=49 vk=97 cs=1000104012",
+        "PAIR i=50 vk=97 cs=1000104013",
+        "PAIR i=51 vk=97 cs=1000104003",
+        "PAIR i=52 vk=97 cs=1000104002",
+        "PAIR i=53 vk=97 cs=1000104014",
+        "PAIR i=54 vk=64 cs=0",
+        "PAIR i=55 vk=64 cs=1000104001",
+        "PAIR i=56 vk=64 cs=1000104003",
+        "PAIR i=57 vk=64 cs=1000104004",
+        "PAIR i=58 vk=64 cs=1000104005",
+        "PAIR i=59 vk=64 cs=1000104006",
+        "PAIR i=60 vk=64 cs=1000104007",
+        "PAIR i=61 vk=64 cs=1000104008",
+        "PAIR i=62 vk=64 cs=1000104010",
+        "PAIR i=63 vk=64 cs=1000104011",
+        "PAIR i=64 vk=64 cs=1000104012",
+        "PAIR i=65 vk=64 cs=1000104013",
+        "PAIR i=66 vk=64 cs=1000104003",
+        "RESULT presented Vulkan Turnip Adreno (TM) 650 api=1.3.359 fmt=64 2944x1840 acquire=0 queuePresent=0 colorspaceExt=1 cs=1000104008 pairs=67  query_dup=1 query_open=0 errno=0,0",
+        "RAMP_8BIT_COPY min=0 max=85 distinct=86 reversals=0"
+      ],
+      "pid": "10671",
+      "planes": {
+        "active": [
+          {
+            "plane": 45,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x1840+0+0"
+          }
+        ],
+        "mode": [
+          [
+            "2944x1840",
+            "144"
+          ]
+        ]
+      },
+      "compositor": [
+        "1 0x9c60000",
+        "      1 0xb400f098",
+        "      1 2944x1840",
+        "      5 SurfaceView"
+      ]
+    },
+    {
+      "layers": [
+        "1 2944x1840",
+        "      5 SurfaceView"
+      ],
+      "hwc": [
+        "Current color mode: ColorMode::NATIVE (0)",
+        "    activeMode={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}",
+        "   HWC Support: wideColorGamut=false hdr10plus=false hdr10=false hlg=false dv=false metadata=0"
+      ],
+      "drm": [
+        "enabled",
+        "Maximum: 8"
+      ],
+      "errors": [],
+      "test": 8,
+      "lines": [
+        "--------- beginning of main",
+        "START test=8 px=2944x1840 fmt=43 hz=48.000004 wide=false hdr=[]",
+        "PAIR i=0 vk=37 cs=0",
+        "PAIR i=1 vk=37 cs=1000104001",
+        "PAIR i=2 vk=37 cs=1000104003",
+        "PAIR i=3 vk=37 cs=1000104004",
+        "PAIR i=4 vk=37 cs=1000104005",
+        "PAIR i=5 vk=37 cs=1000104006",
+        "PAIR i=6 vk=37 cs=1000104007",
+        "PAIR i=7 vk=37 cs=1000104008",
+        "PAIR i=8 vk=37 cs=1000104010",
+        "PAIR i=9 vk=37 cs=1000104011",
+        "PAIR i=10 vk=37 cs=1000104012",
+        "PAIR i=11 vk=37 cs=1000104013",
+        "PAIR i=12 vk=37 cs=1000104003",
+        "PAIR i=13 vk=43 cs=0",
+        "PAIR i=14 vk=43 cs=1000104001",
+        "PAIR i=15 vk=43 cs=1000104003",
+        "PAIR i=16 vk=43 cs=1000104004",
+        "PAIR i=17 vk=43 cs=1000104005",
+        "PAIR i=18 vk=43 cs=1000104006",
+        "PAIR i=19 vk=43 cs=1000104007",
+        "PAIR i=20 vk=43 cs=1000104008",
+        "PAIR i=21 vk=43 cs=1000104010",
+        "PAIR i=22 vk=43 cs=1000104011",
+        "PAIR i=23 vk=43 cs=1000104012",
+        "PAIR i=24 vk=43 cs=1000104013",
+        "PAIR i=25 vk=43 cs=1000104003",
+        "PAIR i=26 vk=4 cs=0",
+        "PAIR i=27 vk=4 cs=1000104001",
+        "PAIR i=28 vk=4 cs=1000104003",
+        "PAIR i=29 vk=4 cs=1000104004",
+        "PAIR i=30 vk=4 cs=1000104005",
+        "PAIR i=31 vk=4 cs=1000104006",
+        "PAIR i=32 vk=4 cs=1000104007",
+        "PAIR i=33 vk=4 cs=1000104008",
+        "PAIR i=34 vk=4 cs=1000104010",
+        "PAIR i=35 vk=4 cs=1000104011",
+        "PAIR i=36 vk=4 cs=1000104012",
+        "PAIR i=37 vk=4 cs=1000104013",
+        "PAIR i=38 vk=4 cs=1000104003",
+        "PAIR i=39 vk=97 cs=0",
+        "PAIR i=40 vk=97 cs=1000104001",
+        "PAIR i=41 vk=97 cs=1000104003",
+        "PAIR i=42 vk=97 cs=1000104004",
+        "PAIR i=43 vk=97 cs=1000104005",
+        "PAIR i=44 vk=97 cs=1000104006",
+        "PAIR i=45 vk=97 cs=1000104007",
+        "PAIR i=46 vk=97 cs=1000104008",
+        "PAIR i=47 vk=97 cs=1000104010",
+        "PAIR i=48 vk=97 cs=1000104011",
+        "PAIR i=49 vk=97 cs=1000104012",
+        "PAIR i=50 vk=97 cs=1000104013",
+        "PAIR i=51 vk=97 cs=1000104003",
+        "PAIR i=52 vk=97 cs=1000104002",
+        "PAIR i=53 vk=97 cs=1000104014",
+        "PAIR i=54 vk=64 cs=0",
+        "PAIR i=55 vk=64 cs=1000104001",
+        "PAIR i=56 vk=64 cs=1000104003",
+        "PAIR i=57 vk=64 cs=1000104004",
+        "PAIR i=58 vk=64 cs=1000104005",
+        "PAIR i=59 vk=64 cs=1000104006",
+        "PAIR i=60 vk=64 cs=1000104007",
+        "PAIR i=61 vk=64 cs=1000104008",
+        "PAIR i=62 vk=64 cs=1000104010",
+        "PAIR i=63 vk=64 cs=1000104011",
+        "PAIR i=64 vk=64 cs=1000104012",
+        "PAIR i=65 vk=64 cs=1000104013",
+        "PAIR i=66 vk=64 cs=1000104003",
+        "RESULT presented Vulkan Turnip Adreno (TM) 650 api=1.3.359 fmt=64 2944x1840 acquire=0 queuePresent=0 colorspaceExt=1 cs=1000104010 pairs=67  query_dup=1 query_open=0 errno=0,0",
+        "RAMP_8BIT_COPY min=0 max=74 distinct=75 reversals=0"
+      ],
+      "pid": "10968",
+      "planes": {
+        "active": [
+          {
+            "plane": 45,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x1840+0+0"
+          }
+        ],
+        "mode": [
+          [
+            "2944x1840",
+            "144"
+          ]
+        ]
+      },
+      "compositor": [
+        "1 0xa060000",
+        "      1 0xb400f098",
+        "      1 2944x1840",
+        "      5 SurfaceView"
+      ]
+    },
+    {
+      "layers": [
+        "1 0x8810000",
+        "      1 2944x1840",
+        "      5 SurfaceView"
+      ],
+      "hwc": [
+        "Current color mode: ColorMode::NATIVE (0)",
+        "    activeMode={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}",
+        "   HWC Support: wideColorGamut=false hdr10plus=false hdr10=false hlg=false dv=false metadata=0"
+      ],
+      "drm": [
+        "enabled",
+        "Maximum: 8"
+      ],
+      "errors": [],
+      "test": 9,
+      "lines": [
+        "--------- beginning of main",
+        "START test=9 px=2944x1840 fmt=43 hz=48.000004 wide=false hdr=[]",
+        "PAIR i=0 vk=37 cs=0",
+        "PAIR i=1 vk=37 cs=1000104001",
+        "PAIR i=2 vk=37 cs=1000104003",
+        "PAIR i=3 vk=37 cs=1000104004",
+        "PAIR i=4 vk=37 cs=1000104005",
+        "PAIR i=5 vk=37 cs=1000104006",
+        "PAIR i=6 vk=37 cs=1000104007",
+        "PAIR i=7 vk=37 cs=1000104008",
+        "PAIR i=8 vk=37 cs=1000104010",
+        "PAIR i=9 vk=37 cs=1000104011",
+        "PAIR i=10 vk=37 cs=1000104012",
+        "PAIR i=11 vk=37 cs=1000104013",
+        "PAIR i=12 vk=37 cs=1000104003",
+        "PAIR i=13 vk=43 cs=0",
+        "PAIR i=14 vk=43 cs=1000104001",
+        "PAIR i=15 vk=43 cs=1000104003",
+        "PAIR i=16 vk=43 cs=1000104004",
+        "PAIR i=17 vk=43 cs=1000104005",
+        "PAIR i=18 vk=43 cs=1000104006",
+        "PAIR i=19 vk=43 cs=1000104007",
+        "PAIR i=20 vk=43 cs=1000104008",
+        "PAIR i=21 vk=43 cs=1000104010",
+        "PAIR i=22 vk=43 cs=1000104011",
+        "PAIR i=23 vk=43 cs=1000104012",
+        "PAIR i=24 vk=43 cs=1000104013",
+        "PAIR i=25 vk=43 cs=1000104003",
+        "PAIR i=26 vk=4 cs=0",
+        "PAIR i=27 vk=4 cs=1000104001",
+        "PAIR i=28 vk=4 cs=1000104003",
+        "PAIR i=29 vk=4 cs=1000104004",
+        "PAIR i=30 vk=4 cs=1000104005",
+        "PAIR i=31 vk=4 cs=1000104006",
+        "PAIR i=32 vk=4 cs=1000104007",
+        "PAIR i=33 vk=4 cs=1000104008",
+        "PAIR i=34 vk=4 cs=1000104010",
+        "PAIR i=35 vk=4 cs=1000104011",
+        "PAIR i=36 vk=4 cs=1000104012",
+        "PAIR i=37 vk=4 cs=1000104013",
+        "PAIR i=38 vk=4 cs=1000104003",
+        "PAIR i=39 vk=97 cs=0",
+        "PAIR i=40 vk=97 cs=1000104001",
+        "PAIR i=41 vk=97 cs=1000104003",
+        "PAIR i=42 vk=97 cs=1000104004",
+        "PAIR i=43 vk=97 cs=1000104005",
+        "PAIR i=44 vk=97 cs=1000104006",
+        "PAIR i=45 vk=97 cs=1000104007",
+        "PAIR i=46 vk=97 cs=1000104008",
+        "PAIR i=47 vk=97 cs=1000104010",
+        "PAIR i=48 vk=97 cs=1000104011",
+        "PAIR i=49 vk=97 cs=1000104012",
+        "PAIR i=50 vk=97 cs=1000104013",
+        "PAIR i=51 vk=97 cs=1000104003",
+        "PAIR i=52 vk=97 cs=1000104002",
+        "PAIR i=53 vk=97 cs=1000104014",
+        "PAIR i=54 vk=64 cs=0",
+        "PAIR i=55 vk=64 cs=1000104001",
+        "PAIR i=56 vk=64 cs=1000104003",
+        "PAIR i=57 vk=64 cs=1000104004",
+        "PAIR i=58 vk=64 cs=1000104005",
+        "PAIR i=59 vk=64 cs=1000104006",
+        "PAIR i=60 vk=64 cs=1000104007",
+        "PAIR i=61 vk=64 cs=1000104008",
+        "PAIR i=62 vk=64 cs=1000104010",
+        "PAIR i=63 vk=64 cs=1000104011",
+        "PAIR i=64 vk=64 cs=1000104012",
+        "PAIR i=65 vk=64 cs=1000104013",
+        "PAIR i=66 vk=64 cs=1000104003",
+        "RESULT presented Vulkan Turnip Adreno (TM) 650 api=1.3.359 fmt=64 2944x1840 acquire=0 queuePresent=0 colorspaceExt=1 cs=0 pairs=67  query_dup=1 query_open=0 errno=0,0",
+        "RAMP_8BIT_COPY min=0 max=255 distinct=256 reversals=0"
+      ],
+      "pid": "11265",
+      "planes": {
+        "active": [
+          {
+            "plane": 45,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x1840+0+0"
+          }
+        ],
+        "mode": [
+          [
+            "2944x1840",
+            "144"
+          ]
+        ]
+      },
+      "compositor": [
+        "1 0x8810000",
+        "      1 0xb400f098",
+        "      1 2944x1840",
+        "      5 SurfaceView"
+      ]
+    }
+  ],
+  "ended": "2026-12-21T09:00:19+08:00",
+  "after": {
+    "time": "2026-12-21T09:00:20+08:00",
+    "bootTag": "a5f6819a782e",
+    "dual": true,
+    "adbd": 713,
+    "interactive": true,
+    "screenOn": true,
+    "unlocked": true,
+    "muted": true,
+    "displayCount": 1,
+    "orientation": [
+      "1"
+    ],
+    "playing": 0
+  },
+  "thermalEnd": {
+    "at": "2026-12-21T09:00:20+08:00",
+    "reportedStatus": [
+      "0"
+    ],
+    "sensors": {
+      "cpu": {
+        "cpu0-thermal": [
+          35.0,
+          0
+        ],
+        "cpu1-thermal": [
+          34.6,
+          0
+        ],
+        "cpu2-thermal": [
+          34.6,
+          0
+        ],
+        "cpu3-thermal": [
+          35.8,
+          0
+        ],
+        "cpu4-bottom-thermal": [
+          35.8,
+          0
+        ],
+        "cpu4-top-thermal": [
+          36.2,
+          0
+        ],
+        "cpu5-bottom-thermal": [
+          35.4,
+          0
+        ],
+        "cpu5-top-thermal": [
+          35.8,
+          0
+        ],
+        "cpu6-bottom-thermal": [
+          41.3,
+          0
+        ],
+        "cpu6-top-thermal": [
+          40.5,
+          0
+        ],
+        "cpu7-bottom-thermal": [
+          45.5,
+          0
+        ],
+        "cpu7-top-thermal": [
+          54.9,
+          0
+        ]
+      },
+      "gpu": {
+        "gpu-bottom-thermal": [
+          30.6,
+          0
+        ],
+        "gpu-top-thermal": [
+          30.3,
+          0
+        ]
+      }
+    },
+    "battery": [
+      "USB powered: true",
+      "  level: 60",
+      "  voltage: 3830",
+      "  temperature: 187"
+    ]
+  },
+  "uninstalled": true,
+  "rule": true
+}

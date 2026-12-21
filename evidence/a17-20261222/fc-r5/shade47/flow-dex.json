@@ -1,0 +1,22 @@
+{
+  "apk": "8386c603f1404182af1b4259b24433d3c550e548fa97dba77d0d0093e1abc29e",
+  "checks": {
+    "inputs": true,
+    "lambda": true,
+    "suspension": true,
+    "handler": true
+  },
+  "inputOrder": [
+    "pending",
+    "keyguard",
+    "concurrentDisplaysInProgress",
+    "isInKioskMode"
+  ],
+  "handlerParameters": [
+    "pending",
+    "keyguard",
+    "isInKioskMode",
+    "concurrentDisplaysInProgress"
+  ],
+  "scope": "verified static DEX routing, not a live cast failure"
+}

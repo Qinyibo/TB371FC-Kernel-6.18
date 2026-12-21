@@ -1,0 +1,154 @@
+=== BILI PID / LOGCAT HDR/CODEC ===
+BPID=2979
+12-21 00:03:25.815  2979  4682 D CCodec  :   int32_t color-range = 2
+12-21 00:03:25.815  2979  4682 D CCodec  :   int32_t color-transfer = 3
+12-21 00:03:25.815  2979  4682 D CCodec  :   int32_t sar-height = 1
+12-21 00:03:25.815  2979  4682 D CCodec  :   int32_t rotation-degrees = 0
+12-21 00:03:25.815  2979  4682 D CCodec  :   Buffer hdr-static-info = {
+12-21 00:03:25.815  2979  4682 D CCodec  :     00000000:  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  ................
+12-21 00:03:25.815  2979  4682 D CCodec  :     00000010:  00 00 00 00 00 00 00 00  00                       .........
+12-21 00:03:25.815  2979  4682 D CCodec  :   }
+12-21 00:03:25.815  2979  4682 D CCodec  :   int32_t sar-width = 1
+12-21 00:03:25.815  2979  4682 D CCodec  :   Rect crop(0, 0, 1919, 1079)
+12-21 00:03:25.815  2979  4682 D CCodec  :   int32_t width = 1920
+12-21 00:03:25.815  2979  4682 D CCodec  :   int32_t height = 1080
+12-21 00:03:25.815  2979  4682 D CCodec  :   int32_t horizontal-flip = 0
+12-21 00:03:25.815  2979  4682 D CCodec  :   string mime = "video/raw"
+12-21 00:03:25.815  2979  4682 D CCodec  :   Buffer hdr10-plus-info = {
+12-21 00:03:25.815  2979  4682 D CCodec  :   }
+12-21 00:03:25.815  2979  4682 D CCodec  :   int32_t color-format = 2130708361
+12-21 00:03:25.815  2979  4682 D CCodec  : }
+12-21 00:03:25.815  2979  4682 I CCodecConfig: query failed after returning 12 values (BAD_INDEX)
+12-21 00:03:25.815  2979  4682 W CCodecResources: Failed to query component interface for required system resources: 6
+12-21 00:03:25.824  2979  4682 D CCodecBufferChannel: [c2.v4l2.hevc.decoder#782] Created input block pool with allocatorID 19 => poolID 17 - OK (0)
+12-21 00:03:25.824  2979  4682 D Codec2Client: GraphicBufferAllocator created
+12-21 00:03:25.824  2979  4682 I CCodecBufferChannel: [c2.v4l2.hevc.decoder#782] Created output block pool with allocatorID 18 => poolID 17 - OK
+12-21 00:03:25.825  2979  4682 D CCodecBufferChannel: [c2.v4l2.hevc.decoder#782] Configured output block pool ids 17 => OK
+12-21 00:03:25.825  2979  4682 D Codec2Client: setOutputSurface -- failed to set consumer usage (6/BAD_INDEX)
+12-21 00:03:25.825  2979  4682 D Codec2Client: setOutputSurface -- generation=3050497 consumer usage=0x900
+12-21 00:03:26.203  2979  4682 D CCodecConfig: c2 config diff is   c2::u32 raw.color.matrix = 1
+12-21 00:03:26.203  2979  4682 D CCodecConfig:   c2::u32 raw.color.primaries = 1
+12-21 00:03:26.203  2979  4682 D CCodecConfig:   c2::u32 raw.color.transfer = 3
+12-21 00:03:26.203  2979  4682 D CCodecConfig:   c2::u32 raw.crop.height = 1080
+12-21 00:03:26.203  2979  4682 D CCodecConfig:   c2::u32 raw.crop.left = 0
+12-21 00:03:26.203  2979  4682 D CCodecConfig:   c2::u32 raw.crop.top = 0
+12-21 00:03:26.203  2979  4682 D CCodecConfig:   c2::u32 raw.crop.width = 1920
+12-21 00:03:26.204  2979  4705 W System.err: 	at android.media.MediaFormat.getInteger(MediaFormat.java:2109)
+12-21 00:03:26.204  2979  4705 W System.err: 	at android.media.MediaFormat.getInteger(MediaFormat.java:2109)
+12-21 00:03:26.204  2979  4705 E IJKMEDIA: SDL_AMediaFormatJava_getInt32: CallIntMethod: failed, name=stride
+12-21 00:03:26.204  2979  4705 W System.err: 	at android.media.MediaFormat.getInteger(MediaFormat.java:2109)
+12-21 00:03:26.204  2979  4705 W System.err: 	at android.media.MediaFormat.getInteger(MediaFormat.java:2109)
+12-21 00:03:26.204  2979  4705 E IJKMEDIA: SDL_AMediaFormatJava_getInt32: CallIntMethod: failed, name=slice-height
+12-21 00:03:26.318  2979  2979 E AdMiniPreload: jumpUrl not match, jumpUrl=https://www.bilibili.com/video/av117132482317772?trackid=related_0.router-related-2589621-2nm2w.1797851005743.264&track_id=pbaes.gfmhm4l58K9omsSXCLv5JaoC-xQ-Na72JfoIBxIl69EsI88Z0EhXl686RMVNW4cu9iZQBBynqbqeNPjMcY3aZ1MjyVEAI2T2xp1PMQZQrjSaRPa30aquGO1cPBtINiSb7cosea9cfcxWRwInRz4HKwaWKD0glbWn6w2WJXqSn3zLQW8OYCafvEZdyd51dTVcCNWCdQRsBS-moEoMXbfS9Q&caid=__CAID__&resource_id=__RESOURCEID__&source_id=2338&request_id=1797851005759q10a86a147a105q4323&from_spmid=united.player-video-detail.relatedvideo.cm&creative_id=4682454751&linked_creative_id=4824238546
+12-21 00:03:29.744  2979  2979 E AdMiniPreload: jumpUrl not match, jumpUrl=https://www.bilibili.com/video/av117132482317772?trackid=related_0.router-related-2589621-2nm2w.1797851005743.264&track_id=pbaes.gfmhm4l58K9omsSXCLv5JaoC-xQ-Na72JfoIBxIl69EsI88Z0EhXl686RMVNW4cu9iZQBBynqbqeNPjMcY3aZ1MjyVEAI2T2xp1PMQZQrjSaRPa30aquGO1cPBtINiSb7cosea9cfcxWRwInRz4HKwaWKD0glbWn6w2WJXqSn3zLQW8OYCafvEZdyd51dTVcCNWCdQRsBS-moEoMXbfS9Q&caid=__CAID__&resource_id=__RESOURCEID__&source_id=2338&request_id=1797851005759q10a86a147a105q4323&from_spmid=united.player-video-detail.relatedvideo.cm&creative_id=4682454751&linked_creative_id=4824238546
+12-21 00:03:29.793  2979  2979 I ImeTracker: tv.danmaku.bili:71e8bdb7: onRequestHide at ORIGIN_CLIENT reason HIDE_CLOSE_CURRENT_SESSION fromUser false userId 0 displayId 0
+12-21 00:03:31.163  2979  4682 D CCodecConfig: c2 config diff is   c2::u32 raw.crop.height = 2160
+12-21 00:03:31.163  2979  4682 D CCodecConfig:   c2::u32 raw.crop.width = 3840
+12-21 00:03:31.163  2979  4682 D CCodecConfig:   c2::u32 raw.size.height = 2160
+12-21 00:03:31.163  2979  4682 D CCodecConfig:   c2::u32 raw.size.width = 3840
+12-21 00:03:31.164  2979  4682 D CCodecBuffers: [c2.v4l2.hevc.decoder#782:2D-Output] popFromStashAndRegister: at 165171000us, output format changed to AMessage(what = 0x00000000) = {
+12-21 00:03:31.164  2979  4682 D CCodecBuffers:   int32_t android._video-scaling = 1
+12-21 00:03:31.164  2979  4682 D CCodecBuffers:   int32_t android._dataspace = 260
+12-21 00:03:31.164  2979  4682 D CCodecBuffers:   int32_t color-standard = 1
+12-21 00:03:31.164  2979  4682 D CCodecBuffers:   int32_t color-range = 2
+12-21 00:03:31.164  2979  4682 D CCodecBuffers:   int32_t color-transfer = 3
+12-21 00:03:31.164  2979  4682 D CCodecBuffers:   int32_t sar-height = 1
+12-21 00:03:31.164  2979  4682 D CCodecBuffers:   int32_t rotation-degrees = 0
+12-21 00:03:31.164  2979  4682 D CCodecBuffers:   Buffer hdr-static-info = {
+12-21 00:03:31.164  2979  4682 D CCodecBuffers:     00000000:  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  ................
+12-21 00:03:31.164  2979  4682 D CCodecBuffers:     00000010:  00 00 00 00 00 00 00 00  00                       .........
+12-21 00:03:31.164  2979  4682 D CCodecBuffers:   }
+12-21 00:03:31.164  2979  4682 D CCodecBuffers:   int32_t sar-width = 1
+12-21 00:03:31.164  2979  4682 D CCodecBuffers:   Rect crop(0, 0, 3839, 2159)
+12-21 00:03:31.164  2979  4682 D CCodecBuffers:   int32_t width = 3840
+12-21 00:03:31.164  2979  4682 D CCodecBuffers:   int32_t height = 2160
+12-21 00:03:31.164  2979  4682 D CCodecBuffers:   int32_t horizontal-flip = 0
+12-21 00:03:31.164  2979  4682 D CCodecBuffers:   string mime = "video/raw"
+12-21 00:03:31.164  2979  4682 D CCodecBuffers:   Buffer hdr10-plus-info = {
+12-21 00:03:31.164  2979  4682 D CCodecBuffers:   }
+12-21 00:03:31.164  2979  4682 D CCodecBuffers:   int32_t color-format = 2130708361
+12-21 00:03:31.164  2979  4682 D CCodecBuffers: }
+12-21 00:03:31.166  2979  4705 W System.err: 	at android.media.MediaFormat.getInteger(MediaFormat.java:2109)
+12-21 00:03:31.167  2979  4705 W System.err: 	at android.media.MediaFormat.getInteger(MediaFormat.java:2109)
+12-21 00:03:31.167  2979  4705 E IJKMEDIA: SDL_AMediaFormatJava_getInt32: CallIntMethod: failed, name=stride
+12-21 00:03:31.167  2979  4705 W System.err: 	at android.media.MediaFormat.getInteger(MediaFormat.java:2109)
+12-21 00:03:31.167  2979  4705 W System.err: 	at android.media.MediaFormat.getInteger(MediaFormat.java:2109)
+12-21 00:03:31.167  2979  4705 E IJKMEDIA: SDL_AMediaFormatJava_getInt32: CallIntMethod: failed, name=slice-height
+12-21 00:03:35.124  2979  2979 I cr_DisplayManager: Is Display Topology available: false
+12-21 00:03:35.203  2979  2979 I MiniRuntimeX: loading theme followAppTheme=false backgroundColor=-1
+12-21 00:03:35.333  2979  5068 W cr_VAUtil: Unknown profile: 8 for codec video/hevc
+12-21 00:03:45.629  2979  2979 I Thread-97: type=1400 audit(0.0:4406): avc:  denied  { read } for  name="tcp" dev="proc" ino=4026532022 scontext=u:r:untrusted_app_34:s0:c4,c256,c512,c768 tcontext=u:object_r:proc_net_tcp_udp:s0 tclass=file permissive=1 app=tv.danmaku.bili
+12-21 00:03:45.629  2979  2979 I Thread-97: type=1400 audit(0.0:4407): avc:  denied  { open } for  path="/proc/2979/net/tcp" dev="proc" ino=4026532022 scontext=u:r:untrusted_app_34:s0:c4,c256,c512,c768 tcontext=u:object_r:proc_net_tcp_udp:s0 tclass=file permissive=1 app=tv.danmaku.bili
+12-21 00:03:45.629  2979  2979 I Thread-97: type=1400 audit(0.0:4408): avc:  denied  { getattr } for  path="/proc/2979/net/tcp" dev="proc" ino=4026532022 scontext=u:r:untrusted_app_34:s0:c4,c256,c512,c768 tcontext=u:object_r:proc_net_tcp_udp:s0 tclass=file permissive=1 app=tv.danmaku.bili
+=== C2 / MEDIA CODEC HDR PROFILES ===
+adb.exe : Can't find service: media.codec
+At line:2 char:136
++ ... dr_why.sh | & E:\android-sdk\platform-tools\adb.exe -s <DEVICE_SERIAL> shell ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Can't find service: media.codec:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+=== SF ACTIVE MODE & HDR ===
+    activeMode={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}
+        {id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}
+        {id=1, hwcId=3, resolution=2944x1840, vsyncRate=120.00 Hz, dpi=272.91x272.91, group=2, vrrConfig=N/A, hdrOutputType=SDR}
+        {id=2, hwcId=4, resolution=2944x1840, vsyncRate=60.00 Hz, dpi=272.91x272.91, group=3, vrrConfig=N/A, hdrOutputType=SDR}
+	mDisplayModePtr={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}
+    colorModes=
+    activeMode={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}
+        {id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}
+        {id=1, hwcId=3, resolution=2944x1840, vsyncRate=120.00 Hz, dpi=272.91x272.91, group=2, vrrConfig=N/A, hdrOutputType=SDR}
+        {id=2, hwcId=4, resolution=2944x1840, vsyncRate=60.00 Hz, dpi=272.91x272.91, group=3, vrrConfig=N/A, hdrOutputType=SDR}
+   colorMode=NATIVE (0) renderIntent=COLORIMETRIC (0) dataspace=UNKNOWN (0) 
+   HWC Support: wideColorGamut=false hdr10plus=true hdr10=true hlg=true dv=false metadata=0 
+=== SYSTEMUI / SETTINGS HDR ===
+force_desktop_mode_on_external_displays=0
+global_color_palette_version=1796885727
+overlay_display_devices=null
+shade_display_awareness=status_bar_latest_touch
+user_disabled_hdr_formats=
+wifi_display_certification_on=0
+wifi_display_on=0
+accessibility_color_correction_prompt_status=2
+accessibility_display_daltonizer_enabled=0
+accessibility_display_daltonizer_saturation_level=7
+accessibility_display_inversion_enabled=0
+accessibility_display_magnification_enabled=0
+accessibility_display_magnification_scale=2.0
+accessibility_qs_targets=com.android.server.accessibility/Daltonizer:com.android.server.accessibility/ColorInversion
+mirror_built_in_display=1
+qs_auto_tiles=wallet,cast,cell,color_correction,inversion
+sysui_qs_tiles=wifi,bt,dnd,alarm,airplane,controls,wallet,rotation,battery,cast,screenrecord,custom(com.android.permissioncontroller/.permission.service.v33.SafetyCenterQsTileService),cell,custom(com.android.settings/.bluetooth.quicksettings.audiostream.AuracastTileService),ime,flashlight,camera,qr_code_scanner,color_correction,inversion
+=== CHECK BILI DISPLAY HDR VIA DUMPSYS ===
+    init=1840x2944 340dpi mMinSizeOfResizeableTaskDp=220 cur=2944x1840 app=2944x1840 rng=1840x1840-2944x2944
+=== CHECK MEDIA.PLAYER ACTIVE CODECS ===
+    colors: [
+  Encoder "c2.android.avc.encoder" supports
+      "OMX.google.h264.encoder" ]
+    hal name: "c2.android.avc.encoder"
+    profile/levels: [
+    colors: [
+Media type 'video/hevc':
+  Encoder "c2.v4l2.hevc.encoder" supports
+    hal name: "c2.v4l2.hevc.encoder"
+    profile/levels: [
+    colors: [
+  Encoder "c2.android.hevc.encoder" supports
+    hal name: "c2.android.hevc.encoder"
+    profile/levels: [
+    colors: [
+  Encoder "c2.android.mpeg4.encoder" supports
+      "OMX.google.mpeg4.encoder" ]
+    hal name: "c2.android.mpeg4.encoder"
+    profile/levels: [
+    colors: [
+  Encoder "c2.android.vp8.encoder" supports
+      "OMX.google.vp8.encoder" ]
+    hal name: "c2.android.vp8.encoder"
+    profile/levels: [
+    colors: [
+  Encoder "c2.android.vp9.encoder" supports
+      "OMX.google.vp9.encoder" ]
+    hal name: "c2.android.vp9.encoder"
+    profile/levels: [
+    colors: [

@@ -1,0 +1,30 @@
+{
+  "scope": "release static control flow only; no evidence a flag or event fired in a live process",
+  "sha256": "c1153b86dc20a6cc48b2bc800e6fee753caebd90476404fb7a4620ba7046ab72",
+  "checks": {
+    "graph_required_for_nav_saved_state": true,
+    "fragment_activity_view_model": true,
+    "subclass_uses_base_on_create": true,
+    "three_observers_in_order": true,
+    "main_thread_uses_inline_set": true,
+    "uses_androidx_dispatch": true,
+    "cached_or_async_graph": true,
+    "bridge_boolean_preserved": true,
+    "request_deferred_graph": true,
+    "event_holds_defer_boolean": true,
+    "dispatch_paths_and_ready_mark": true,
+    "graph_scheduled_on_main": true,
+    "posted_graph_reaches_observable": true,
+    "ready_consumes_once_after_flags": true,
+    "pre_requires_two_flags": true,
+    "graph_skips_installed": true,
+    "same_defer_key": true,
+    "explicit_defer_exits_before_navigate": true,
+    "pre_no_graph_returns": true,
+    "ready_no_graph_returns": true,
+    "graph_observer_no_direct_fallback": true,
+    "controller_inherits_graph_restore": true
+  },
+  "total": 22,
+  "pass": 22
+}

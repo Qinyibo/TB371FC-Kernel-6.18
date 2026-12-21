@@ -1,0 +1,97 @@
+=== AUDIO EFFECTS CONFIG (live) ===
+999310015628555e555887896b768f1b36d7802ef5850ce040fd8086f027a522  /vendor/etc/audio_effects_config.xml
+10:        <library name="dynamics_processing" path="libdynamicsprocessingaidl.so"/>
+24:        <library name="spatializersw" path="libspatializersw.so"/>
+25:        <library name="jamesdsp" path="libjamesdspaidl.so"/>
+32:        <effect name="dynamics_processing" library="dynamics_processing" uuid="e0e6539b-1781-7261-676f-6d7573696340"/>
+47:        <effect name="spatializer" library="spatializersw" uuid="fa81a880-588b-11ed-9b6a-0242ac120002" type="ccd4cf09-a79d-46c2-9aae-06a1698d6c8f"/>
+48:        <effect name="jamesdsp" library="jamesdsp" uuid="f27317f4-c984-4de6-9a90-545759495bf2" type="f98765f4-c321-5de6-9a45-123459495ab2"/>
+=== SPATIALIZER PROP ===
+
+=== JAMESDSP SO IN APEX ===
+-rw-r--r-- 1 system system 468K 1969-12-31 13:00 /apex/com.android.hardware.audio/lib64/soundfx/libdynamicsprocessingaidl.so
+-rw-r--r-- 1 system system 1.7M 1969-12-31 13:00 /apex/com.android.hardware.audio/lib64/soundfx/libjamesdspaidl.so
+=== AUDIO HAL EFFECTS LOADED ===
+  Standby: no
+  Sample rate: 48000 Hz
+  HAL frame count: 4096
+  HAL format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+  Channel count: 2
+  Channel mask: 0x00000003 (front-left, front-right)
+  Processing format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+  Timestamp stats: n=154 disc=12 cold=0 nRdy=0 err=4781 rate=nan jitterMs(ave=-0.623422 std=4.6396 min=-22.9949 max=24.7564) localSR(48003.4, 5.74829e-08) correctedJitterMs(ave=-0.691366 std=4.53639 min=-22.9949 max=24.7564)
+  Process time ms stats: ave=0.303184 std=0.177768 min=0.091927 max=2.42443
+  Mixer channel Mask: 0x3 (front-left, front-right)
+  Master balance: 0.000000 (balance 0 channelCount 2 volumes: 1 1)
+    Type     Id Active Client(pid/uid) Session Port Id S  Flags   Format Chn mask  SRate x ST Usg CT  G db  L dB  R dB  VS dB  PortVol dB  PortMuted   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect InternalMute   Latency
+  0 Effect Chains
+                                                         Type     Id Active Client(pid/uid) Session Port Id S  Flags   Format Chn mask  SRate x ST Usg CT  G db  L dB  R dB  VS dB  PortVol dB  PortMuted   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect InternalMute   Latency
+Device Effects:
+=== AUDIO POLICY / SPATIALIZER ===
+ Primary Output I/O handle: 13
+ Force use for HDMI system audio: 0
+  1. Port ID: 2; "Speaker"; {AUDIO_DEVICE_OUT_SPEAKER, @:CARD_0_DEV_0}
+  1. Handle: 10; "primary"
+      1. "primary output"; 0x0002 (AUDIO_OUTPUT_FLAG_PRIMARY)
+        1. Port ID: 2; "Speaker"; {AUDIO_DEVICE_OUT_SPEAKER, @:CARD_0_DEV_0}
+      1. "primary input"; 0x0000 (AUDIO_INPUT_FLAG_NONE)
+    1. Port ID: 2; "Speaker"; {AUDIO_DEVICE_OUT_SPEAKER, @:CARD_0_DEV_0}
+      1. Mix; Sink: "Speaker"
+         Sources: "primary output"
+      2. Mix; Sink: "primary input"
+      1. "a2dp output"; 0x0000 (AUDIO_OUTPUT_FLAG_NONE)
+        1. "BT A2DP Out"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP, @:}
+        2. "BT A2DP Headphones"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_HEADPHONES, @:}
+        3. "BT A2DP Speaker"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_SPEAKER, @:}
+    1. "BT A2DP Out"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP, @:}
+    2. "BT A2DP Headphones"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_HEADPHONES, @:}
+    3. "BT A2DP Speaker"; {AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_SPEAKER, @:}
+      1. Mix; Sink: "BT A2DP Out"
+         Sources: "a2dp output"
+      2. Mix; Sink: "BT A2DP Headphones"
+         Sources: "a2dp output"
+      3. Mix; Sink: "BT A2DP Speaker"
+         Sources: "a2dp output"
+  1. Port ID: 1; I/O handle: 13; IOProfile name:primary output; Latency: 85; 0x0002 (AUDIO_OUTPUT_FLAG_PRIMARY)
+     Devices: {AUDIO_DEVICE_OUT_SPEAKER, @:CARD_0_DEV_0}
+         DAP Primary Mix: 0x0
+         DAP Primary Mix: 0x0
+            DAP Primary Mix: 0x0
+     [sink 1] Device Port ID: 2; {AUDIO_DEVICE_OUT_SPEAKER, @:CARD_0_DEV_0}
+=== TFA98XX / SMARTPA / ALSA ===
+ 0 [TB371FCFirstTFA]: tb371fc-firsttf - TB371FCFirstTFA
+                      TB371FCFirstTFA
+total 0
+drwxr-xr-x  2 root root    0 1970-02-20 13:24 .
+drwxr-xr-x 43 root root    0 1970-02-20 13:24 ..
+lrwxrwxrwx  1 root root    0 2026-12-21 00:09 15-0034 -> ../../../../devices/platform/soc@0/8c0000.geniqup/884000.i2c/i2c-15/15-0034
+lrwxrwxrwx  1 root root    0 2026-12-21 00:09 15-0035 -> ../../../../devices/platform/soc@0/8c0000.geniqup/884000.i2c/i2c-15/15-0035
+lrwxrwxrwx  1 root root    0 2026-12-21 00:09 15-0036 -> ../../../../devices/platform/soc@0/8c0000.geniqup/884000.i2c/i2c-15/15-0036
+lrwxrwxrwx  1 root root    0 2026-12-21 00:09 15-0037 -> ../../../../devices/platform/soc@0/8c0000.geniqup/884000.i2c/i2c-15/15-0037
+--w-------  1 root root 4096 2026-12-21 00:09 bind
+lrwxrwxrwx  1 root root    0 2026-12-21 00:09 module -> ../../../../module/snd_soc_tfa98xx
+--w-------  1 root root 4096 2026-12-21 00:09 uevent
+--w-------  1 root root 4096 2026-12-21 00:09 unbind
+[   30.923742] tfa98xx 15-0035: TB371FC_TRACE: init_work fw=3 init=0 pending=0 stream=1
+[   30.925460] tfa98xx 15-0036: TB371FC_TRACE: init_work fw=3 init=0 pending=0 stream=1
+[   30.925481] tfa98xx 15-0037: TB371FC_TRACE: init_work fw=3 init=0 pending=0 stream=1
+[   30.925853] tfa98xx 15-0034: TB371FC_SEQ: CALIBRATION_OK otc=1 ex=1 re25=6593
+[   30.925866] tfa98xx 15-0034: TB371FC_TRACE: DSP start enter profile=0 vstep=0
+[   30.938217] tfa98xx 15-0034: TB371FC_TRACE: DSP start returned 0
+[   30.943158] tfa98xx 15-0035: TB371FC_SEQ: CALIBRATION_OK otc=1 ex=1 re25=7028
+[   30.943199] tfa98xx 15-0035: TB371FC_TRACE: DSP start enter profile=0 vstep=0
+[   30.961610] tfa98xx 15-0035: TB371FC_TRACE: DSP start returned 0
+[   30.966678] tfa98xx 15-0036: TB371FC_SEQ: CALIBRATION_OK otc=1 ex=1 re25=6815
+[   30.966712] tfa98xx 15-0036: TB371FC_TRACE: DSP start enter profile=0 vstep=0
+[   30.986824] tfa98xx 15-0036: TB371FC_TRACE: DSP start returned 0
+[   30.991386] tfa98xx 15-0037: TB371FC_SEQ: CALIBRATION_OK otc=1 ex=1 re25=6955
+[   30.991438] tfa98xx 15-0037: TB371FC_TRACE: DSP start enter profile=0 vstep=0
+[   31.008302] tfa98xx 15-0037: TB371FC_TRACE: DSP start returned 0
+[   31.020627] tfa98xx 15-0034: TB371FC_GROUP: UNMUTE rc=0
+[   31.023321] tfa98xx 15-0035: TB371FC_GROUP: UNMUTE rc=0
+[   31.025442] tfa98xx 15-0036: TB371FC_GROUP: UNMUTE rc=0
+[   31.028400] tfa98xx 15-0037: TB371FC_GROUP: UNMUTE rc=0
+[  132.326815] type=1400 audit(1797851106.609:4412): avc:  denied  { write } for  comm="binder:596_3" path=2F6D656D66643A4D656D6F72794865617042617365202864656C6574656429 dev="tmpfs" ino=134 scontext=u:r:untrusted_app_34:s0:c4,c256,c512,c768 tcontext=u:object_r:audioserver_tmpfs:s0 tclass=file permissive=1
+=== AUDIO EFFECT PACKAGES ===
+=== CHECK DPFrequency LOGCAT ===
+0

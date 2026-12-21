@@ -1,0 +1,108 @@
+{
+  "time": "2026-12-21T09:17:10+08:00",
+  "pid": "13837",
+  "gate": {
+    "time": "2026-12-21T09:17:10+08:00",
+    "bootTag": "bddaddd01ad2",
+    "dual": true,
+    "adbd": 715,
+    "interactive": true,
+    "screenOn": true,
+    "unlocked": true,
+    "muted": true,
+    "displayCount": 1,
+    "orientation": [
+      "1"
+    ],
+    "playing": 1
+  },
+  "launch": "com.luna.music/com.luna.biz.playing.landscape.LandscapeFeedActivity",
+  "secondary": {
+    "activityCount": 1,
+    "resumed": true,
+    "windowFocus": true,
+    "homeFragment": false,
+    "views": 497,
+    "visibleUnderBar": 241,
+    "childrenUnderBar": 1,
+    "underBarDescendants": 484,
+    "tabs": {},
+    "fragmentCount": 5,
+    "sw": 866,
+    "widthDp": 1385,
+    "heightDp": 810,
+    "density": 340,
+    "config": "land",
+    "bounds": [
+      0,
+      0,
+      2944,
+      1840
+    ],
+    "hasContainer": true
+  },
+  "primary": {
+    "activityCount": 1,
+    "resumed": false,
+    "windowFocus": false,
+    "homeFragment": true,
+    "views": 603,
+    "visibleUnderBar": 0,
+    "childrenUnderBar": 1,
+    "underBarDescendants": 543,
+    "tabs": {
+      "explore": {
+        "rect": [
+          0,
+          1670,
+          588,
+          1806
+        ],
+        "visible": false,
+        "enabled": true,
+        "clickable": true,
+        "selected": false
+      },
+      "play": {
+        "rect": [
+          1177,
+          1670,
+          1766,
+          1806
+        ],
+        "visible": false,
+        "enabled": true,
+        "clickable": true,
+        "selected": false
+      }
+    },
+    "fragmentCount": 6,
+    "sw": 866,
+    "widthDp": 1385,
+    "heightDp": 810,
+    "density": 340,
+    "config": "land",
+    "bounds": [
+      0,
+      0,
+      2944,
+      1840
+    ],
+    "hasContainer": true,
+    "visibleAboveBar": 0,
+    "childrenAboveBar": 0,
+    "visibleOverBar": 0,
+    "childrenOverBar": 0,
+    "foreground": false,
+    "uptime": 138.52
+  },
+  "appAudio": [
+    1,
+    0
+  ],
+  "rotation": {
+    "rotation": 1,
+    "historyCount": 1,
+    "digest": "f09669f93f76cb74d69988803046252c7c81e072710ca6d57a152e10ada9a3f2"
+  }
+}

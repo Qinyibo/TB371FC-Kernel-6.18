@@ -1,0 +1,195 @@
+=== itu_t_t35 / 0xb5 / 2094_40 in frameworks/av ===
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libstagefright/webm/include/webm/WebmConstants.h-117-    kMkvLuminanceMax = 0x55D9,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libstagefright/webm/include/webm/WebmConstants.h-118-    kMkvLuminanceMin = 0x55DA,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libstagefright/webm/include/webm/WebmConstants.h-119-    kMkvFrameRate = 0x2383E3,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libstagefright/webm/include/webm/WebmConstants.h-120-    kMkvAudio = 0xE1,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libstagefright/webm/include/webm/WebmConstants.h:121:    kMkvSamplingFrequency = 0xB5,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libstagefright/webm/include/webm/WebmConstants.h-122-    kMkvOutputSamplingFrequency = 0x78B5,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libstagefright/webm/include/webm/WebmConstants.h-123-    kMkvChannels = 0x9F,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libstagefright/webm/include/webm/WebmConstants.h-124-    kMkvBitDepth = 0x6264,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libstagefright/webm/include/webm/WebmConstants.h-125-    kMkvCues = 0x1C53BB6B,
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libstagefright/include/media/stagefright/MediaCodecConstants.h-1165-inline constexpr char KEY_GRID_COLUMNS[] = "grid-cols";
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libstagefright/include/media/stagefright/MediaCodecConstants.h-1166-inline constexpr char KEY_GRID_ROWS[] = "grid-rows";
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libstagefright/include/media/stagefright/MediaCodecConstants.h-1167-inline constexpr char KEY_HDR_ST2094_50_INFO[] = "hdr-st2094-50-info";
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libstagefright/include/media/stagefright/MediaCodecConstants.h-1168-inline constexpr char KEY_HDR_STATIC_INFO[] = "hdr-static-info";
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libstagefright/include/media/stagefright/MediaCodecConstants.h:1169:inline constexpr char KEY_HDR10_PLUS_INFO[] = "hdr10-plus-info";
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libstagefright/include/media/stagefright/MediaCodecConstants.h-1170-inline constexpr char KEY_HEIGHT[] = "height";
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libstagefright/include/media/stagefright/MediaCodecConstants.h-1171-inline constexpr char KEY_I_FRAME_INTERVAL[] = "i-frame-interval";
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libstagefright/include/media/stagefright/MediaCodecConstants.h-1172-inline constexpr char KEY_IMPORTANCE[] = "importance";
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libstagefright/include/media/stagefright/MediaCodecConstants.h-1173-
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-652-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-653-    add(ConfigMapper("csd-0",           C2_PARAMKEY_INIT_DATA,       "value")
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-654-        .limitTo(D::OUTPUT & D::READ));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-655-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp:656:    deprecated(ConfigMapper(KEY_HDR10_PLUS_INFO, C2_PARAMKEY_INPUT_HDR10_PLUS_INFO, "value")
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-657-        .limitTo(D::VIDEO & D::PARAM & D::INPUT & (D::CONFIG | D::PARAM)));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-658-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp:659:    deprecated(ConfigMapper(KEY_HDR10_PLUS_INFO, C2_PARAMKEY_OUTPUT_HDR10_PLUS_INFO, "value")
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-660-        .limitTo(D::VIDEO & D::OUTPUT & D::READ));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-661-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-662-    add(ConfigMapper(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-663-            std::string(C2_PARAMKEY_INPUT_HDR_DYNAMIC_INFO) + ".type",
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1736-            if (android::media::codec::provider_->agtm_metadata()
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1737-                    && type == HDR_DYNAMIC_METADATA_TYPE_SMPTE_2094_50) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1738-                hdrKey = KEY_HDR_ST2094_50_INFO;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1739-            } else if (type == HDR_DYNAMIC_METADATA_TYPE_SMPTE_2094_40) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp:1740:                hdrKey = KEY_HDR10_PLUS_INFO;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1741-            }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1742-            if (!hdrKey.empty()) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1743-                msg->setBuffer(hdrKey.c_str(), data);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1744-            }
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-2033-        sp<ABuffer> hdrDynamicInfo;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-2034-        if (android::media::codec::provider_->agtm_metadata()
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-2035-                && params->findBuffer(KEY_HDR_ST2094_50_INFO, &hdrDynamicInfo)) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-2036-            hdrKey = HDR_DYNAMIC_METADATA_TYPE_SMPTE_2094_50;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp:2037:        } else if (params->findBuffer(KEY_HDR10_PLUS_INFO, &hdrDynamicInfo)) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-2038-            hdrKey = HDR_DYNAMIC_METADATA_TYPE_SMPTE_2094_40;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-2039-        }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-2040-        if (hdrKey != 0) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-2041-            // Only map it to input port C2Param as components only accept input params.
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/DESIGN_MD/CCodecConfig.md-44-    *   These map through `Codec2Mapper` to ensure the framework profile (e.g., AVCProfileHigh) matches the C2 enum.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/DESIGN_MD/CCodecConfig.md-45-5.  **Color Aspects & HDR Metadata**
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/DESIGN_MD/CCodecConfig.md-46-    *   `KEY_COLOR_RANGE`, `KEY_COLOR_STANDARD`, `KEY_COLOR_TRANSFER` -> `C2_PARAMKEY_COLOR_ASPECTS` and `C2_PARAMKEY_DEFAULT_COLOR_ASPECTS`. Crucial for video decoders to output correct YUV metadata for SurfaceFlinger.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/DESIGN_MD/CCodecConfig.md-47-    *   `KEY_HDR_STATIC_INFO` -> `C2_PARAMKEY_HDR_STATIC_INFO` (Mastering display data, MaxCLL, MaxFALL).
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/DESIGN_MD/CCodecConfig.md:48:    *   `KEY_HDR10_PLUS_INFO` -> `C2_PARAMKEY_HDR_DYNAMIC_INFO` (Dynamic metadata per frame).
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/DESIGN_MD/CCodecConfig.md-49-6.  **Video Cropping & Rotation**
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/DESIGN_MD/CCodecConfig.md-50-    *   `KEY_CROP_LEFT`, `KEY_CROP_RIGHT`, `KEY_CROP_TOP`, `KEY_CROP_BOTTOM` -> `C2_PARAMKEY_CROP_RECT`. Sets the active video region within the larger buffer stride.
+=== 0xb5 / 2094_40 in frameworks/base ===
+1680-    /**
+1681-     * An optional key describing the HDR10+ metadata of the video content.
+1682-     *
+1683-     * The associated value is a ByteBuffer containing HDR10+ metadata conforming to the
+1684:     * user_data_registered_itu_t_t35() syntax of SEI message for ST 2094-40. This key will
+1685-     * be present on:
+1686-     *<p>
+1687-     * - The formats of output buffers of a decoder configured for HDR10+ profiles (such as
+1688-     *   {@link MediaCodecInfo.CodecProfileLevel#VP9Profile2HDR10Plus}, {@link
+--
+1693-     *   uses out-of-band metadata (such as {@link
+1694-     *   MediaCodecInfo.CodecProfileLevel#VP9Profile2HDR10Plus} or {@link
+1695-     *   MediaCodecInfo.CodecProfileLevel#VP9Profile3HDR10Plus}).
+1696-     *
+1697:     * @see MediaCodec#PARAMETER_KEY_HDR10_PLUS_INFO
+1698-     */
+1699:    public static final String KEY_HDR10_PLUS_INFO = "hdr10-plus-info";
+1700-
+1701-    /**
+1702-     * An optional key describing the SMPTE ST 2094-50 metadata of the video content.
+1703-     *
+=== CCodecBufferChannel.cpp 1705-1755 ===
+        std::static_pointer_cast<const C2StreamHdrStaticInfo::output>(
+                c2Buffer->getInfo(C2StreamHdrStaticInfo::output::PARAM_TYPE));
+
+    // HDR10 plus info
+    std::shared_ptr<const C2StreamHdr10PlusInfo::output> hdr10PlusInfo =
+        std::static_pointer_cast<const C2StreamHdr10PlusInfo::output>(
+                c2Buffer->getInfo(C2StreamHdr10PlusInfo::output::PARAM_TYPE));
+    if (hdr10PlusInfo && hdr10PlusInfo->flexCount() == 0) {
+        hdr10PlusInfo.reset();
+    }
+
+    // HDR dynamic info
+    std::shared_ptr<const C2StreamHdrDynamicMetadataInfo::output> hdrDynamicInfo =
+        std::static_pointer_cast<const C2StreamHdrDynamicMetadataInfo::output>(
+                c2Buffer->getInfo(C2StreamHdrDynamicMetadataInfo::output::PARAM_TYPE));
+    // TODO: make this sticky & enable unset
+    if (hdrDynamicInfo && hdrDynamicInfo->flexCount() == 0) {
+        hdrDynamicInfo.reset();
+    }
+
+    if (hdr10PlusInfo) {
+        // C2StreamHdr10PlusInfo is deprecated; components should use
+        // C2StreamHdrDynamicMetadataInfo
+        // TODO: #metric
+        if (hdrDynamicInfo) {
+            // It is unexpected that C2StreamHdr10PlusInfo and
+            // C2StreamHdrDynamicMetadataInfo is both present.
+            // C2StreamHdrDynamicMetadataInfo takes priority.
+            // TODO: #metric
+        } else {
+            std::shared_ptr<C2StreamHdrDynamicMetadataInfo::output> info =
+                    C2StreamHdrDynamicMetadataInfo::output::AllocShared(
+                            hdr10PlusInfo->flexCount(),
+                            0u,
+                            C2Config::HDR_DYNAMIC_METADATA_TYPE_SMPTE_2094_40);
+            memcpy(info->m.data, hdr10PlusInfo->m.value, hdr10PlusInfo->flexCount());
+            hdrDynamicInfo = info;
+        }
+    }
+
+    std::vector<C2ConstGraphicBlock> blocks = c2Buffer->data().graphicBlocks();
+    if (blocks.size() != 1u) {
+        ALOGD("[%s] expected 1 graphic block, but got %zu", mName, blocks.size());
+        return UNKNOWN_ERROR;
+    }
+    const C2ConstGraphicBlock &block = blocks.front();
+    C2Fence c2fence = block.fence();
+    sp<Fence> fence = Fence::NO_FENCE;
+    // TODO: it's not sufficient to just check isHW() and then construct android::fence from it.
+    // Once C2Fence::type() is added, check the exact C2Fence type
+    if (c2fence.isHW()) {
+=== H264/HEVC NalParser header ===
+// Copyright 2021 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#ifndef ANDROID_V4L2_CODEC2_COMMON_HEVCNALPARSER_H
+#define ANDROID_V4L2_CODEC2_COMMON_HEVCNALPARSER_H
+
+#include <stdint.h>
+
+#include <v4l2_codec2/common/NalParser.h>
+
+namespace android {
+
+// Helper class to parse HEVC NAL units from data.
+class HEVCNalParser : public NalParser {
+public:
+    // Type of a SPS NAL unit.
+    static constexpr uint8_t kIDRType = 19;  //IDR_W_RADL
+    static constexpr uint8_t kSPSType = 33;
+
+    HEVCNalParser(const uint8_t* data, size_t length);
+    ~HEVCNalParser() = default;
+
+    // Locate the sequence parameter set (SPS).
+    bool locateSPS() override;
+    bool locateIDR() override;
+
+    // Get the type of the current NAL unit.
+    uint8_t type() const override;
+
+    // Find the HEVC video's color aspects in the current SPS NAL.
+    bool findCodedColorAspects(ColorAspects* colorAspects) override;
+};
+
+}  // namespace android
+
+#endif  // ANDROID_V4L2_CODEC2_COMMON_HEVCNALPARSER_H
+=== audio apex build output ===
+NO_INTERM
+=== audio_effects.mk ===
+#
+# Copyright (C) 2025 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+
+PRODUCT_PACKAGES += audio_effects_config.xml
+$(call soong_config_set_bool,hardware_interfaces_audio,use_default_audio_effects_config,true)=== check apex tools in ubuntu rootfs & out ===
+=== DONE4 ===

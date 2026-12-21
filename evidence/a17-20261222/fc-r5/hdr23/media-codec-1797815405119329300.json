@@ -1,0 +1,577 @@
+{
+  "at": "2026-12-21T09:10:04+08:00",
+  "gate": {
+    "time": "2026-12-21T09:10:04+08:00",
+    "bootTag": "a5f6819a782e",
+    "dual": true,
+    "adbd": 713,
+    "interactive": true,
+    "screenOn": true,
+    "unlocked": true,
+    "muted": true,
+    "displayCount": 1,
+    "orientation": [
+      "1"
+    ],
+    "playing": 0
+  },
+  "thermal": {
+    "at": "2026-12-21T09:10:05+08:00",
+    "reportedStatus": [
+      "0"
+    ],
+    "sensors": {
+      "cpu": {
+        "cpu0-thermal": [
+          27.6,
+          0
+        ],
+        "cpu1-thermal": [
+          28.0,
+          0
+        ],
+        "cpu2-thermal": [
+          27.6,
+          0
+        ],
+        "cpu3-thermal": [
+          28.4,
+          0
+        ],
+        "cpu4-bottom-thermal": [
+          27.6,
+          0
+        ],
+        "cpu4-top-thermal": [
+          28.8,
+          0
+        ],
+        "cpu5-bottom-thermal": [
+          27.2,
+          0
+        ],
+        "cpu5-top-thermal": [
+          27.6,
+          0
+        ],
+        "cpu6-bottom-thermal": [
+          28.4,
+          0
+        ],
+        "cpu6-top-thermal": [
+          29.2,
+          0
+        ],
+        "cpu7-bottom-thermal": [
+          27.2,
+          0
+        ],
+        "cpu7-top-thermal": [
+          28.0,
+          0
+        ]
+      },
+      "gpu": {
+        "gpu-bottom-thermal": [
+          24.8,
+          0
+        ],
+        "gpu-top-thermal": [
+          25.3,
+          0
+        ]
+      }
+    },
+    "battery": [
+      "USB powered: true",
+      "  level: 58",
+      "  voltage: 3841",
+      "  temperature: 185"
+    ]
+  },
+  "sha": "f92deee41a0df2d3fc9758774604f93d4585c026978c98b234a8e5b031eeb267",
+  "sequences": [
+    {
+      "hwc": [
+        "Current color mode: ColorMode::NATIVE (0)",
+        "    activeMode={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}",
+        "   HWC Support: wideColorGamut=false hdr10plus=false hdr10=false hlg=false dv=false metadata=0"
+      ],
+      "drm": [
+        "enabled",
+        "Maximum: 8"
+      ],
+      "errors": [],
+      "route": 6,
+      "clip": 3,
+      "lines": [
+        "--------- beginning of main",
+        "START clip=sdr8 route=6 visible=2944x1840 hdr=[]",
+        "INPUT width=3840 height=2160 profile=1 color-format=-1 color-standard=1 color-transfer=3 color-range=2 stride=-1 slice-height=-1 staticBytes=0",
+        "CHOICE regular=c2.v4l2.hevc.decoder",
+        "CODEC name=c2.v4l2.hevc.decoder hw=true supported=true colors=[2130708361, 2135033992, 19, 21, 20, 39]",
+        "PRIVATE size=1920x1080",
+        "OUTPUT width=3840 height=2160 profile=-1 color-format=2130708361 color-standard=1 color-transfer=3 color-range=2 stride=-1 slice-height=-1 staticBytes=25 maxCLL=0 avgCLL=0",
+        "PRESENTED pts=0",
+        "PRESENTED pts=41666",
+        "PRESENTED pts=83333",
+        "PRESENTED pts=125000",
+        "PRESENTED pts=166666",
+        "PRESENTED pts=208333",
+        "PRESENTED pts=250000",
+        "PRESENTED pts=291666",
+        "PRESENTED pts=333333",
+        "PRESENTED pts=375000",
+        "PRESENTED pts=416666",
+        "PRESENTED pts=458333",
+        "DRAIN inputs=12 pictures=12 eos=true inspected=false",
+        "LAST_CALLBACK=true",
+        "COMPOSED detected=true distinct=64 descents=0 min=0 max=253 frames=10",
+        "PIXELCOPY alphaPositive=64 hasGB=63 status=0 distinct=64 descents=0 min=0 max=253",
+        "FINISHED"
+      ],
+      "pid": "19465",
+      "planes": {
+        "active": [
+          {
+            "plane": 45,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x1840+0+0"
+          },
+          {
+            "plane": 63,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "213x51+1365+0"
+          },
+          {
+            "plane": 69,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x51+0+0"
+          },
+          {
+            "plane": 75,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x360+0+1480"
+          }
+        ],
+        "mode": [
+          [
+            "2944x1840",
+            "144"
+          ]
+        ]
+      },
+      "layer": [
+        "3 SurfaceView"
+      ]
+    },
+    {
+      "hwc": [
+        "Current color mode: ColorMode::NATIVE (0)",
+        "    activeMode={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}",
+        "   HWC Support: wideColorGamut=false hdr10plus=false hdr10=false hlg=false dv=false metadata=0"
+      ],
+      "drm": [
+        "enabled",
+        "Maximum: 8"
+      ],
+      "errors": [],
+      "route": 6,
+      "clip": 0,
+      "lines": [
+        "--------- beginning of main",
+        "START clip=sdr route=6 visible=2944x1840 hdr=[]",
+        "INPUT width=3840 height=2160 profile=2 color-format=-1 color-standard=1 color-transfer=3 color-range=2 stride=-1 slice-height=-1 staticBytes=0",
+        "CHOICE regular=c2.v4l2.hevc.decoder",
+        "CODEC name=c2.v4l2.hevc.decoder hw=true supported=true colors=[2130708361, 2135033992, 19, 21, 20, 39]",
+        "PRIVATE size=1920x1080",
+        "OUTPUT width=3840 height=2160 profile=-1 color-format=2130708361 color-standard=1 color-transfer=3 color-range=2 stride=-1 slice-height=-1 staticBytes=25 maxCLL=0 avgCLL=0",
+        "PRESENTED pts=0",
+        "PRESENTED pts=41666",
+        "PRESENTED pts=83333",
+        "PRESENTED pts=125000",
+        "PRESENTED pts=166666",
+        "PRESENTED pts=208333",
+        "PRESENTED pts=250000",
+        "PRESENTED pts=291666",
+        "PRESENTED pts=333333",
+        "PRESENTED pts=375000",
+        "PRESENTED pts=416666",
+        "PRESENTED pts=458333",
+        "DRAIN inputs=12 pictures=12 eos=true inspected=false",
+        "LAST_CALLBACK=true",
+        "COMPOSED detected=true distinct=64 descents=0 min=0 max=253 frames=13",
+        "PIXELCOPY alphaPositive=0 hasGB=0 status=0 distinct=1 descents=0 min=0 max=0",
+        "FINISHED"
+      ],
+      "pid": "19828",
+      "planes": {
+        "active": [
+          {
+            "plane": 45,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x1840+0+0"
+          },
+          {
+            "plane": 63,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "213x51+1365+0"
+          },
+          {
+            "plane": 69,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x51+0+0"
+          },
+          {
+            "plane": 75,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x360+0+1480"
+          }
+        ],
+        "mode": [
+          [
+            "2944x1840",
+            "144"
+          ]
+        ]
+      },
+      "layer": [
+        "3 SurfaceView"
+      ]
+    },
+    {
+      "hwc": [
+        "Current color mode: ColorMode::NATIVE (0)",
+        "    activeMode={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}",
+        "   HWC Support: wideColorGamut=false hdr10plus=false hdr10=false hlg=false dv=false metadata=0"
+      ],
+      "drm": [
+        "enabled",
+        "Maximum: 8"
+      ],
+      "errors": [],
+      "route": 6,
+      "clip": 1,
+      "lines": [
+        "--------- beginning of main",
+        "START clip=pq route=6 visible=2944x1840 hdr=[]",
+        "INPUT width=3840 height=2160 profile=4096 color-format=-1 color-standard=6 color-transfer=6 color-range=2 stride=-1 slice-height=-1 staticBytes=0",
+        "CHOICE regular=c2.v4l2.hevc.decoder",
+        "CODEC name=c2.v4l2.hevc.decoder hw=true supported=true colors=[2130708361, 2135033992, 19, 21, 20, 39]",
+        "PRIVATE size=1920x1080",
+        "OUTPUT width=3840 height=2160 profile=-1 color-format=2130708361 color-standard=6 color-transfer=6 color-range=2 stride=-1 slice-height=-1 staticBytes=25 maxCLL=100 avgCLL=30",
+        "PRESENTED pts=0",
+        "PRESENTED pts=41666",
+        "PRESENTED pts=83333",
+        "PRESENTED pts=125000",
+        "PRESENTED pts=166666",
+        "PRESENTED pts=208333",
+        "PRESENTED pts=250000",
+        "PRESENTED pts=291666",
+        "PRESENTED pts=333333",
+        "PRESENTED pts=375000",
+        "PRESENTED pts=416666",
+        "PRESENTED pts=458333",
+        "DRAIN inputs=12 pictures=12 eos=true inspected=false",
+        "LAST_CALLBACK=true",
+        "COMPOSED detected=true distinct=51 descents=0 min=0 max=118 frames=12",
+        "PIXELCOPY alphaPositive=0 hasGB=0 status=0 distinct=1 descents=0 min=0 max=0",
+        "FINISHED"
+      ],
+      "pid": "20211",
+      "planes": {
+        "active": [
+          {
+            "plane": 45,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x1840+0+0"
+          },
+          {
+            "plane": 63,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "213x51+1365+0"
+          },
+          {
+            "plane": 69,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x51+0+0"
+          },
+          {
+            "plane": 75,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x360+0+1480"
+          }
+        ],
+        "mode": [
+          [
+            "2944x1840",
+            "144"
+          ]
+        ]
+      },
+      "layer": [
+        "3 SurfaceView"
+      ]
+    },
+    {
+      "hwc": [
+        "Current color mode: ColorMode::NATIVE (0)",
+        "    activeMode={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}",
+        "   HWC Support: wideColorGamut=false hdr10plus=false hdr10=false hlg=false dv=false metadata=0"
+      ],
+      "drm": [
+        "enabled",
+        "Maximum: 8"
+      ],
+      "errors": [],
+      "route": 6,
+      "clip": 2,
+      "lines": [
+        "--------- beginning of main",
+        "START clip=hlg route=6 visible=2944x1840 hdr=[]",
+        "INPUT width=3840 height=2160 profile=2 color-format=-1 color-standard=6 color-transfer=7 color-range=2 stride=-1 slice-height=-1 staticBytes=0",
+        "CHOICE regular=c2.v4l2.hevc.decoder",
+        "CODEC name=c2.v4l2.hevc.decoder hw=true supported=true colors=[2130708361, 2135033992, 19, 21, 20, 39]",
+        "PRIVATE size=1920x1080",
+        "OUTPUT width=3840 height=2160 profile=-1 color-format=2130708361 color-standard=6 color-transfer=7 color-range=2 stride=-1 slice-height=-1 staticBytes=25 maxCLL=0 avgCLL=0",
+        "PRESENTED pts=0",
+        "PRESENTED pts=41666",
+        "PRESENTED pts=83333",
+        "PRESENTED pts=125000",
+        "PRESENTED pts=166666",
+        "PRESENTED pts=208333",
+        "PRESENTED pts=250000",
+        "PRESENTED pts=291666",
+        "PRESENTED pts=333333",
+        "PRESENTED pts=375000",
+        "PRESENTED pts=416666",
+        "DRAIN inputs=12 pictures=12 eos=true inspected=false",
+        "PRESENTED pts=458333",
+        "LAST_CALLBACK=true",
+        "COMPOSED detected=true distinct=57 descents=0 min=0 max=73 frames=11",
+        "PIXELCOPY alphaPositive=0 hasGB=0 status=0 distinct=1 descents=0 min=0 max=0",
+        "FINISHED"
+      ],
+      "pid": "20581",
+      "planes": {
+        "active": [
+          {
+            "plane": 45,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x1840+0+0"
+          },
+          {
+            "plane": 63,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "213x51+1365+0"
+          },
+          {
+            "plane": 69,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x51+0+0"
+          },
+          {
+            "plane": 75,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x360+0+1480"
+          }
+        ],
+        "mode": [
+          [
+            "2944x1840",
+            "144"
+          ]
+        ]
+      },
+      "layer": [
+        "3 SurfaceView"
+      ]
+    },
+    {
+      "hwc": [
+        "Current color mode: ColorMode::NATIVE (0)",
+        "    activeMode={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}",
+        "   HWC Support: wideColorGamut=false hdr10plus=false hdr10=false hlg=false dv=false metadata=0"
+      ],
+      "drm": [
+        "enabled",
+        "Maximum: 8"
+      ],
+      "errors": [],
+      "route": 6,
+      "clip": 3,
+      "lines": [
+        "--------- beginning of main",
+        "START clip=sdr8 route=6 visible=2944x1840 hdr=[]",
+        "INPUT width=3840 height=2160 profile=1 color-format=-1 color-standard=1 color-transfer=3 color-range=2 stride=-1 slice-height=-1 staticBytes=0",
+        "CHOICE regular=c2.v4l2.hevc.decoder",
+        "CODEC name=c2.v4l2.hevc.decoder hw=true supported=true colors=[2130708361, 2135033992, 19, 21, 20, 39]",
+        "PRIVATE size=1920x1080",
+        "OUTPUT width=3840 height=2160 profile=-1 color-format=2130708361 color-standard=1 color-transfer=3 color-range=2 stride=-1 slice-height=-1 staticBytes=25 maxCLL=0 avgCLL=0",
+        "PRESENTED pts=0",
+        "PRESENTED pts=41666",
+        "PRESENTED pts=83333",
+        "PRESENTED pts=125000",
+        "PRESENTED pts=166666",
+        "PRESENTED pts=208333",
+        "PRESENTED pts=250000",
+        "PRESENTED pts=291666",
+        "PRESENTED pts=333333",
+        "PRESENTED pts=375000",
+        "PRESENTED pts=416666",
+        "PRESENTED pts=458333",
+        "DRAIN inputs=12 pictures=12 eos=true inspected=false",
+        "LAST_CALLBACK=true",
+        "COMPOSED detected=true distinct=64 descents=0 min=0 max=253 frames=11",
+        "PIXELCOPY alphaPositive=64 hasGB=63 status=0 distinct=64 descents=0 min=0 max=253",
+        "FINISHED"
+      ],
+      "pid": "20935",
+      "planes": {
+        "active": [
+          {
+            "plane": 45,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x1840+0+0"
+          },
+          {
+            "plane": 63,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "213x51+1365+0"
+          },
+          {
+            "plane": 69,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x51+0+0"
+          },
+          {
+            "plane": 75,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x360+0+1480"
+          }
+        ],
+        "mode": [
+          [
+            "2944x1840",
+            "144"
+          ]
+        ]
+      },
+      "layer": [
+        "3 SurfaceView"
+      ]
+    }
+  ],
+  "end": "2026-12-21T09:10:25+08:00",
+  "thermalEnd": {
+    "at": "2026-12-21T09:10:25+08:00",
+    "reportedStatus": [
+      "0"
+    ],
+    "sensors": {
+      "cpu": {
+        "cpu0-thermal": [
+          35.8,
+          0
+        ],
+        "cpu1-thermal": [
+          35.0,
+          0
+        ],
+        "cpu2-thermal": [
+          33.5,
+          0
+        ],
+        "cpu3-thermal": [
+          36.2,
+          0
+        ],
+        "cpu4-bottom-thermal": [
+          35.0,
+          0
+        ],
+        "cpu4-top-thermal": [
+          35.0,
+          0
+        ],
+        "cpu5-bottom-thermal": [
+          36.2,
+          0
+        ],
+        "cpu5-top-thermal": [
+          36.6,
+          0
+        ],
+        "cpu6-bottom-thermal": [
+          35.8,
+          0
+        ],
+        "cpu6-top-thermal": [
+          35.8,
+          0
+        ],
+        "cpu7-bottom-thermal": [
+          34.2,
+          0
+        ],
+        "cpu7-top-thermal": [
+          35.4,
+          0
+        ]
+      },
+      "gpu": {
+        "gpu-bottom-thermal": [
+          29.8,
+          0
+        ],
+        "gpu-top-thermal": [
+          29.6,
+          0
+        ]
+      }
+    },
+    "battery": [
+      "USB powered: true",
+      "  level: 58",
+      "  voltage: 3831",
+      "  temperature: 185"
+    ]
+  },
+  "uninstalled": true,
+  "gateAfter": {
+    "time": "2026-12-21T09:10:25+08:00",
+    "bootTag": "a5f6819a782e",
+    "dual": true,
+    "adbd": 713,
+    "interactive": true,
+    "screenOn": true,
+    "unlocked": true,
+    "muted": true,
+    "displayCount": 1,
+    "orientation": [
+      "1"
+    ],
+    "playing": 0
+  },
+  "rule": true
+}

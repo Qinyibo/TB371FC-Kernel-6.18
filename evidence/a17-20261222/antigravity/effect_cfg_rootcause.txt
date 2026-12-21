@@ -1,0 +1,282 @@
+=== EffectConfig.cpp deviceEffects / spatializer ===
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-5-         audio_effects.xml, with effect library names updated to AIDL libraries we currently have.
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-6-
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-7-         All "library" attributes in "effect" element must must match a "library" element with the
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-8-         same value of the "name" attribute.
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-9-         All "effect" attributes in "preprocess" and "postprocess" element must match an "effect"
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-10-         element with the same value of the "name" attribute.
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-11-
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-12-         AIDL EffectFactory are relying on the "name" attribute in "effect" element to identify the
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-13-         effect type, so it's necessary to have the mapping from name to effect type UUID. Make
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-14-         sure to either use existing effect name as key of
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml:15:         ::android::hardware::audio::effect::kUuidNameTypeMap, or add a new {name, typeUUID} map
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml:16:         item to the kUuidNameTypeMap.
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-17-
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-18-         Existing audio_effects.xml should working without any change as long as:
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-19-         1. "path" attribute of "library" element matches with the actual effect library name.
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-20-         2. "name" attribute of "effect" and "effectProxy" element correctly added as key of
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml:21:            kUuidNameTypeMap, with value matches Identity.type in Descriptor.aidl.
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-22-         3. "uuid" attribute of "effect" element matches Identity.uuid in Descriptor.aidl.
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-23-         4. "uuid" attribute of "effectProxy" element matches Identity.proxy in Descriptor.aidl.
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-24-    -->
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-25-
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-26-    <!-- List of effect libraries to load.
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-27-         Each library element must contain a "name" attribute and a "path" attribute giving the
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-28-         name of a library .so file on the target device.
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-29-    -->
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-30-    <libraries>
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-31-        <library name="aecsw" path="libaecsw.so"/>
+--
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-41-        <library name="loudness_enhancer" path="libloudnessenhanceraidl.so"/>
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-42-        <library name="nssw" path="libnssw.so"/>
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-43-        <library name="env_reverbsw" path="libenvreverbsw.so"/>
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-44-        <library name="pre_processing" path="libpreprocessingaidl.so"/>
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-45-        <library name="preset_reverbsw" path="libpresetreverbsw.so"/>
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-46-        <library name="reverb" path="libreverbaidl.so"/>
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-47-        <library name="virtualizersw" path="libvirtualizersw.so"/>
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-48-        <library name="visualizer" path="libvisualizeraidl.so"/>
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-49-        <library name="volumesw" path="libvolumesw.so"/>
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-50-        <library name="extensioneffect" path="libextensioneffect.so"/>
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml:51:        <library name="spatializersw" path="libspatializersw.so"/>
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-52-    </libraries>
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-53-
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-54-    <!-- list of effects to load.
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-55-         Each "effect" element must contain a "name", "library" and a "uuid" attribute, an optional
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-56-         "type" attribute can be used to add any customized effect type.
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-57-         The value of the "library" attribute must correspond to the name of one library element in
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-58-         the "libraries" element.
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-59-         The "name" attribute used to specific effect type, and should be mapping to a key of
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml:60:         aidl::android::hardware::audio::effect::kUuidNameTypeMap.
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-61-         The "uuid" attribute is the implementation specific UUID as specified by the effect vendor.
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-62-
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-63-         Effect proxy can be supported with "effectProxy" element, each sub-element should contain
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-64-         "library" and "uuid" attribute, all other attributes were ignored. Framework side use
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-65-         result of IFactory.queryEffects() to decide which effect implementation should be part of
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-66-         proxy and which not.
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-67-
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-68-         Only "name", "library", "uuid", and "type" attributes in "effects" element are meaningful
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-69-          and parsed out by EffectConfig class, all other attributes are ignored.
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-70-         Only "name" and "uuid" attributes in "effectProxy" element are meaningful and parsed out
+--
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-136-            <stream type="voice_call">
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-137-                <apply effect="voice_post_proc"/>
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-138-            </stream>
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-139-            <stream type="notification">
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-140-                <apply effect="notification_post_proc"/>
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-141-            </stream>
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-142-        </postprocess>
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-143-    -->
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-144-
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-145-    <!-- Device pre/post processor configurations.
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml:146:         The device pre/post processor configuration is described in a deviceEffects element and
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-147-         consists in a list of elements each describing pre/post processor settings for a given
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-148-         device.
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-149-         Each device element has a "type" attribute corresponding to the device type (e.g.
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-150-         speaker, bus), an "address" attribute corresponding to the device address and contains a
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-151-         list of "apply" elements indicating one effect to apply.
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-152-         If the device is a source, only pre processing effects are expected, if the
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-153-         device is a sink, only post processing effects are expected.
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-154-         The effect to apply is designated by its name in the "effects" elements.
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-155-         The effect will be enabled by default and the audio framework will automatically add
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-156-         and activate the effect if the given port is involved in an audio patch.
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-157-         If the patch is "HW", the effect must be HW accelerated.
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-158-         Note:
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-159-         -Device are not expected to be always attached. It may be loaded dynamically. As the device
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-160-         effect manager is getting called on any audio patch operation, it will ensure if the given
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-161-         device is involved in an audio patch and attach the requested effect.
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-162-         -Address is optional. If not set, the match to instantiate the device effect will be done
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-163-         using the given type and device (of this type) with empty address only.
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-164-
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml:165:       <deviceEffects>
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-166-           <device type="AUDIO_DEVICE_OUT_BUS" address="BUS00_USAGE_MAIN">
+=== EffectConfig.cpp ===
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/include/effectFactory-impl/EffectConfig.h
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/EffectConfig.cpp
+=== AudioPolicy/AudioFlinger deviceEffects / Spatializer ===
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-889-        for (auto& deviceProcess : processingChain) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-890-            auto effectDescs = std::make_unique<EffectDescVector>();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-891-            for (auto& effect : deviceProcess.effects) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-892-                effectDescs->push_back(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-893-                        std::make_shared<EffectDesc>(effect->name, effect->uuid));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-894-            }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp:895:            auto devEffects = std::make_unique<DeviceEffects>(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-896-                        std::move(effectDescs), deviceProcess.type, deviceProcess.address);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-897-            devicesEffects.emplace(deviceProcess.address, std::move(devEffects));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-898-        }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-899-    };
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-900-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-901-    // access to mInputSources and mOutputStreams requires mMutex;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-902-    loadProcessingChain(processings->preprocess, mInputSources);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-903-    loadProcessingChain(processings->postprocess, mOutputStreams);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-904-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp:905:    // access to mDeviceEffects requires mDeviceEffectsMutex
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp:906:    loadDeviceProcessingChain(processings->deviceprocess, mDeviceEffects);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-907-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-908-    return skippedElements;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-909-}
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-910-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-911-status_t AudioPolicyEffects::loadAudioEffectConfigLegacy_l(const char *path)
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-912-{
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-929-    free(root);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-930-    free(data);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-931-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-932-    return NO_ERROR;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-933-}
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-934-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp:935:void AudioPolicyEffects::initDefaultDeviceEffects()
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-936-{
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp:937:    std::lock_guard _l(mDeviceEffectsMutex);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp:938:    for (const auto& deviceEffectsIter : mDeviceEffects) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp:939:        const auto& deviceEffects =  deviceEffectsIter.second;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp:940:        for (const auto& effectDesc : *deviceEffects->mEffectDescriptors) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-941-            AttributionSourceState attributionSource;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-942-            attributionSource.packageName = "android";
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-943-            attributionSource.token = sp<BBinder>::make();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-944-            sp<AudioEffect> fx = sp<AudioEffect>::make(attributionSource);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-945-            fx->set(EFFECT_UUID_NULL, &effectDesc->mUuid, 0 /* priority */, nullptr /* callback */,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-946-                    AUDIO_SESSION_DEVICE, AUDIO_IO_HANDLE_NONE,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp:947:                    AudioDeviceTypeAddr{deviceEffects->getDeviceType(),
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp:948:                                        deviceEffects->getDeviceAddress()});
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-949-            status_t status = fx->initCheck();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-950-            if (status != NO_ERROR && status != ALREADY_EXISTS) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-951-                ALOGE("%s(): failed to create Fx %s on port type=%d address=%s", __func__,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp:952:                      effectDesc->mName.c_str(), deviceEffects->getDeviceType(),
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp:953:                      deviceEffects->getDeviceAddress().c_str());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-954-                // fx goes out of scope and strong ref on AudioEffect is released
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-955-                continue;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-956-            }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-957-            fx->setEnabled(true);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-958-            ALOGV("%s(): create Fx %s added on port type=%d address=%s", __func__,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp:959:                  effectDesc->mName.c_str(), deviceEffects->getDeviceType(),
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp:960:                  deviceEffects->getDeviceAddress().c_str());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp:961:            deviceEffects->mEffects.push_back(std::move(fx));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-962-        }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-963-    }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-964-}
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-965-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp-966-} // namespace android
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-383-    sp<AudioPolicyEffects> audioPolicyEffects;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-384-    {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-385-        audio_utils::lock_guard _l(mMutex);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-386-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-387-        audioPolicyEffects = mAudioPolicyEffects;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp-388-    }
+=== SpatializerHelper effectExpected ===
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-14014-    }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-14015-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-14016-    void onInitAdiDeviceStates() {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-14017-        mDeviceBroker.onReadAudioDeviceSettings(mSpatializerHelper.mBinauralEnabledDefault,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-14018-                mSpatializerHelper.mTransauralEnabledDefault);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-14019-        mSoundDoseHelper.initCachedAudioDeviceCategories(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-14020-                mDeviceBroker.getImmutableDeviceInventory());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-14021-    }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-14022-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-14023-    void onInitSpatializer() {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java:14024:        mSpatializerHelper.init(/*effectExpected*/ mHasSpatializerEffect);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-14025-        mSpatializerHelper.setFeatureEnabled(mHasSpatializerEffect);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-14026-    }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-14027-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-14028-    /*package*/ boolean isSADevice(AdiDeviceState deviceState) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-14029-        return mSpatializerHelper.isSADevice(deviceState);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-14030-    }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-14031-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-14032-    private boolean isBluetoothPrividged() {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-14033-        return PackageManager.PERMISSION_GRANTED == mContext.checkCallingOrSelfPermission(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/AudioService.java-14034-                Manifest.permission.BLUETOOTH_CONNECT)
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/SpatializerHelper.java-191-            boolean transauralEnabledDefault, boolean headTrackingEnabledDefault) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/SpatializerHelper.java-192-        mAudioService = mother;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/SpatializerHelper.java-193-        mASA = asa;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/SpatializerHelper.java-194-        mDeviceBroker = deviceBroker;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/SpatializerHelper.java-195-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/SpatializerHelper.java-196-        mBinauralEnabledDefault = binauralEnabledDefault;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/SpatializerHelper.java-197-        mTransauralEnabledDefault = transauralEnabledDefault;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/SpatializerHelper.java-198-        mHeadTrackingEnabledDefault = headTrackingEnabledDefault;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/SpatializerHelper.java-199-    }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/SpatializerHelper.java-200-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/SpatializerHelper.java:201:    synchronized void init(boolean effectExpected) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/SpatializerHelper.java:202:        loglogi("init effectExpected=" + effectExpected);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/SpatializerHelper.java:203:        if (!effectExpected) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/SpatializerHelper.java-204-            loglogi("init(): setting state to STATE_NOT_SUPPORTED due to effect not expected");
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/SpatializerHelper.java-205-            mState = STATE_NOT_SUPPORTED;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/SpatializerHelper.java-206-            return;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/SpatializerHelper.java-207-        }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/services/core/java/com/android/server/audio/SpatializerHelper.java-208-        if (mState != STATE_UNINITIALIZED) {
+=== SpatializerSw kDesc / UUID ===
+/*
+ * Copyright (C) 2023 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#pragma once
+
+#include "effect-impl/EffectContext.h"
+#include "effect-impl/EffectImpl.h"
+
+#include <fmq/AidlMessageQueue.h>
+
+#include <unordered_map>
+#include <vector>
+
+namespace aidl::android::hardware::audio::effect {
+
+class SpatializerSwContext final : public EffectContext {
+  public:
+    SpatializerSwContext(int statusDepth, const Parameter::Common& common);
+    ~SpatializerSwContext();
+
+    template <typename TAG>
+    std::optional<Spatializer> getParam(TAG tag);
+    template <typename TAG>
+    ndk::ScopedAStatus setParam(TAG tag, Spatializer spatializer);
+
+    IEffect::Status process(float* in, float* out, int samples);
+
+  private:
+    std::unordered_map<Spatializer::Tag, Spatializer> mParamsMap;
+};
+
+class SpatializerSw final : public EffectImpl {
+  public:
+    static const std::string kEffectName;
+    static const Capability kCapability;
+    static const Descriptor kDescriptor;
+    ~SpatializerSw();
+
+    ndk::ScopedAStatus getDescriptor(Descriptor* _aidl_return) override;
+    ndk::ScopedAStatus setParameterSpecific(const Parameter::Specific& specific)
+            REQUIRES(mImplMutex) override;
+    ndk::ScopedAStatus getParameterSpecific(const Parameter::Id& id, Parameter::Specific* specific)
+            REQUIRES(mImplMutex) override;
+
+    std::shared_ptr<EffectContext> createContext(const Parameter::Common& common)
+            REQUIRES(mImplMutex) override;
+    RetCode releaseContext() REQUIRES(mImplMutex) override;
+
+    std::string getEffectName() override { return kEffectName; };
+    IEffect::Status effectProcessImpl(float* in, float* out, int samples)
+            REQUIRES(mImplMutex) override;
+
+  private:
+    static const std::vector<Range::SpatializerRange> kRanges;
+    std::shared_ptr<SpatializerSwContext> mContext GUARDED_BY(mImplMutex) = nullptr;
+};
+}  // namespace aidl::android::hardware::audio::effect
+=== audio_effects_config.xml in tb371fc ===
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/migration/physical/README.md:101:  The active A17 AIDL effects factory uses audio_effects_config.xml
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/migration/physical/README.md:103:  audioserver. Legacy audio_effects.xml is not the AIDL config.
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/audio/audio.mk:2:$(call inherit-product, hardware/interfaces/audio/aidl/default/audio_effects.mk)
+=== DONE_RC ===

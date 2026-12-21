@@ -1,0 +1,47 @@
+{
+  "characterDevice": true,
+  "inputs": {
+    "/vendor/lib64/libion.so": {
+      "sha256": "e48294a9625b2683ab03e76029b813a2b7012c40664fe126dd9f60c0f8486ef5",
+      "bytes": 9160,
+      "soname": [
+        "libion.so"
+      ],
+      "exports": [
+        "ion_alloc_fd",
+        "ion_close",
+        "ion_open",
+        "ion_query_heap_cnt"
+      ],
+      "io": [
+        "__errno",
+        "close",
+        "ioctl",
+        "open"
+      ]
+    },
+    "/system/lib64/libion.so": {
+      "sha256": "495869330019d0737acb1fac8e212b08d3763f0dc563755983dc1debab05adb1",
+      "bytes": 35232,
+      "soname": [
+        "libion.so"
+      ],
+      "exports": [
+        "ion_alloc",
+        "ion_alloc_fd",
+        "ion_close",
+        "ion_free",
+        "ion_import",
+        "ion_is_legacy",
+        "ion_is_using_modular_heaps",
+        "ion_map",
+        "ion_open",
+        "ion_query_get_heaps",
+        "ion_query_heap_cnt",
+        "ion_share",
+        "ion_sync_fd"
+      ],
+      "io": []
+    }
+  }
+}

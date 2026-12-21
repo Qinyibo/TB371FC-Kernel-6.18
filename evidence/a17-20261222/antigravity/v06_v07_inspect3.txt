@@ -1,0 +1,401 @@
+=== C2_PARAMKEY_OUTPUT_HDR_DYNAMIC_INFO usages ===
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2120-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2121-    DEFINE_AND_DESCRIBE_FLEX_C2STRUCT(HdrDynamicMetadata, data)
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2122-    C2FIELD(type_, "type")
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2123-    C2FIELD(data, "data")
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2124-};
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2125-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2126-/**
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2127- * Dynamic HDR Metadata Info.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2128- */
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2129-typedef C2StreamParam<C2Info, C2HdrDynamicMetadataStruct, kParamIndexHdrDynamicMetadata>
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2130-        C2StreamHdrDynamicMetadataInfo;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2131-constexpr char C2_PARAMKEY_INPUT_HDR_DYNAMIC_INFO[] = "input.hdr-dynamic-info";
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h:2132:constexpr char C2_PARAMKEY_OUTPUT_HDR_DYNAMIC_INFO[] = "output.hdr-dynamic-info";
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2133-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2134-/**
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2135- * HDR Format
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2136- */
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2137-C2ENUM(C2Config::hdr_format_t, uint32_t,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2138-    UNKNOWN,     ///< HDR format not known (default)
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2139-    SDR,         ///< not HDR (SDR)
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2140-    HLG,         ///< HLG
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2141-    HDR10,       ///< HDR10
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2142-    HDR10_PLUS,  ///< HDR10+
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2143-);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2144-
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-661-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-662-    add(ConfigMapper(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-663-            std::string(C2_PARAMKEY_INPUT_HDR_DYNAMIC_INFO) + ".type",
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-664-            C2_PARAMKEY_INPUT_HDR_DYNAMIC_INFO, "type")
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-665-        .limitTo(D::VIDEO & D::PARAM & D::INPUT & (D::CONFIG | D::PARAM)));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-666-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-667-    add(ConfigMapper(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-668-            std::string(C2_PARAMKEY_INPUT_HDR_DYNAMIC_INFO) + ".data",
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-669-            C2_PARAMKEY_INPUT_HDR_DYNAMIC_INFO, "data")
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-670-        .limitTo(D::VIDEO & D::PARAM & D::INPUT & (D::CONFIG | D::PARAM)));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-671-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-672-    add(ConfigMapper(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp:673:            std::string(C2_PARAMKEY_OUTPUT_HDR_DYNAMIC_INFO) + ".type",
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp:674:            C2_PARAMKEY_OUTPUT_HDR_DYNAMIC_INFO, "type")
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-675-        .limitTo(D::VIDEO & D::OUTPUT & D::READ));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-676-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-677-    add(ConfigMapper(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp:678:            std::string(C2_PARAMKEY_OUTPUT_HDR_DYNAMIC_INFO) + ".data",
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp:679:            C2_PARAMKEY_OUTPUT_HDR_DYNAMIC_INFO, "data")
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-680-        .limitTo(D::VIDEO & D::OUTPUT & D::READ));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-681-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-682-    add(ConfigMapper(C2_PARAMKEY_TEMPORAL_LAYERING, C2_PARAMKEY_TEMPORAL_LAYERING, "")
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-683-        .limitTo(D::ENCODER & D::VIDEO & D::OUTPUT));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-684-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-685-    if (android::media::codec::provider_->temporal_layer_encoding()) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-686-        add(ConfigMapper(KEY_TEMPORAL_LAYER_ID, C2_PARAMKEY_LAYER_INDEX, "value")
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-687-                    .limitTo(D::ENCODER & D::VIDEO & D::OUTPUT & D::READ));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-688-        add(ConfigMapper(C2_PARAMKEY_LAYERING_SCHEME, C2_PARAMKEY_LAYERING_SCHEME, "")
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-689-                    .limitTo(D::ENCODER & D::VIDEO & D::OUTPUT));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-690-    }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-691-
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1183-            addLocalParam<C2StreamDataSpaceInfo::output>(C2_PARAMKEY_DATA_SPACE);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1184-            addLocalParam<C2StreamHdrStaticInfo::output>(C2_PARAMKEY_HDR_STATIC_INFO);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1185-            addLocalParam(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1186-                    new C2StreamSurfaceScalingInfo::output(0u, VIDEO_SCALING_MODE_SCALE_TO_FIT),
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1187-                    C2_PARAMKEY_SURFACE_SCALING_MODE);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1188-            if (android::media::codec::provider_->agtm_metadata()) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1189-                // Need to register both input and output params as local params
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1190-                // so that both container params and bitstream params are able to go through
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1191-                // CCodecConfig utilities like mapping from sdkParam to C2Param.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1192-                addLocalParam(C2StreamHdrDynamicMetadataInfo::input::AllocUnique(0u, 0u),
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1193-                              C2_PARAMKEY_INPUT_HDR_DYNAMIC_INFO);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1194-                addLocalParam(C2StreamHdrDynamicMetadataInfo::output::AllocUnique(0u, 0u),
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp:1195:                              C2_PARAMKEY_OUTPUT_HDR_DYNAMIC_INFO);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1196-            }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1197-        } else {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1198-            addLocalParam(new C2StreamColorAspectsInfo::input(0u), C2_PARAMKEY_COLOR_ASPECTS);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1199-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1200-            if (domain.value == C2Component::DOMAIN_VIDEO) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1201-                addLocalParam(new C2AndroidStreamAverageBlockQuantizationInfo::output(0u, 0),
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1202-                              C2_PARAMKEY_AVERAGE_QP);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1203-                addLocalParam(new C2StreamPictureTypeInfo::output(0u, 0),
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1204-                              C2_PARAMKEY_PICTURE_TYPE);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1205-                if (android::media::codec::provider_->temporal_layer_encoding()) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1206-                    addLocalParam(new C2StreamLayerIndexInfo::output(0u, 0),
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1207-                                  C2_PARAMKEY_LAYER_INDEX);
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1716-            msg->removeEntryAt(msg->findEntryByName("smpte2086.blue.x"));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1717-            msg->removeEntryAt(msg->findEntryByName("smpte2086.blue.y"));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1718-            msg->removeEntryAt(msg->findEntryByName("smpte2086.white.x"));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1719-            msg->removeEntryAt(msg->findEntryByName("smpte2086.white.y"));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1720-            msg->removeEntryAt(msg->findEntryByName("smpte2086.max-luminance"));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1721-            msg->removeEntryAt(msg->findEntryByName("smpte2086.min-luminance"));
+=== HDR_DYNAMIC_METADATA_TYPE_SMPTE_2094_40 usages ===
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/vndk/C2AllocatorGralloc.cpp-1094-        if (status != OK || !vec) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/vndk/C2AllocatorGralloc.cpp-1095-            dynamicInfo->reset();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/vndk/C2AllocatorGralloc.cpp-1096-            err = C2_CORRUPTED;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/vndk/C2AllocatorGralloc.cpp-1097-        } else {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/vndk/C2AllocatorGralloc.cpp-1098-            if (vec) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/vndk/C2AllocatorGralloc.cpp-1099-                *dynamicInfo = C2StreamHdrDynamicMetadataInfo::input::AllocShared(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/vndk/C2AllocatorGralloc.cpp:1100:                      vec->size(), 0u, C2Config::HDR_DYNAMIC_METADATA_TYPE_SMPTE_2094_40);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/vndk/C2AllocatorGralloc.cpp-1101-                memcpy((*dynamicInfo)->m.data, vec->data(), vec->size());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/vndk/C2AllocatorGralloc.cpp-1102-            }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/vndk/C2AllocatorGralloc.cpp-1103-        }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/vndk/C2AllocatorGralloc.cpp-1104-    }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/vndk/C2AllocatorGralloc.cpp-1105-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/vndk/C2AllocatorGralloc.cpp-1106-    return err;
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/vndk/C2AllocatorGralloc.cpp-1167-    }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/vndk/C2AllocatorGralloc.cpp-1168-    if (dynamicInfo && *dynamicInfo && dynamicInfo->flexCount() > 0) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/vndk/C2AllocatorGralloc.cpp-1169-        ALOGV("Setting dynamic HDR info as gralloc metadata");
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/vndk/C2AllocatorGralloc.cpp-1170-        std::optional<std::vector<uint8_t>> t35 = std::vector<uint8_t>();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/vndk/C2AllocatorGralloc.cpp-1171-        t35->resize(dynamicInfo->flexCount());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/vndk/C2AllocatorGralloc.cpp-1172-        memcpy(t35->data(), dynamicInfo->m.data, dynamicInfo->flexCount());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/vndk/C2AllocatorGralloc.cpp:1173:        if (dynamicInfo->m.type_ == C2Config::HDR_DYNAMIC_METADATA_TYPE_SMPTE_2094_40) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/vndk/C2AllocatorGralloc.cpp-1174-            status = mapper.setSmpte2094_40(bufferHandle, t35);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/vndk/C2AllocatorGralloc.cpp-1175-            err = status == OK ? err : C2_CORRUPTED;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/vndk/C2AllocatorGralloc.cpp-1176-        } else if (dynamicInfo->m.type_ == C2Config::HDR_DYNAMIC_METADATA_TYPE_SMPTE_2094_50) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/vndk/C2AllocatorGralloc.cpp-1177-            status = mapper.setSmpte2094_50(bufferHandle, t35);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/vndk/C2AllocatorGralloc.cpp-1178-            err = status == OK ? err : C2_CORRUPTED;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/vndk/C2AllocatorGralloc.cpp-1179-        } else {
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2087-constexpr char C2_PARAMKEY_HDR_STATIC_INFO[] = "raw.hdr-static-info";
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2088-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2089-/**
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2090- * HDR10+ Metadata Info.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2091- *
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2092- * Deprecated. Use C2StreamHdrDynamicMetadataInfo with
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h:2093: * HDR_DYNAMIC_METADATA_TYPE_SMPTE_2094_40
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2094- */
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2095-typedef C2StreamParam<C2Info, C2BlobValue, kParamIndexHdr10PlusMetadata>
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2096-        C2StreamHdr10PlusInfo;  // deprecated
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2097-constexpr char C2_PARAMKEY_INPUT_HDR10_PLUS_INFO[] = "input.hdr10-plus-info";  // deprecated
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2098-constexpr char C2_PARAMKEY_OUTPUT_HDR10_PLUS_INFO[] = "output.hdr10-plus-info";  // deprecated
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2099-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2100-/**
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2101- * HDR dynamic metadata types
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2102- */
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2103-C2ENUM(C2Config::hdr_dynamic_metadata_type_t, uint32_t,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2104-    HDR_DYNAMIC_METADATA_TYPE_SMPTE_2094_10,  ///< SMPTE ST 2094-10
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h:2105:    HDR_DYNAMIC_METADATA_TYPE_SMPTE_2094_40,  ///< SMPTE ST 2094-40
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2106-    HDR_DYNAMIC_METADATA_TYPE_SMPTE_2094_50,  ///< SMPTE ST 2094-50
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2107-)
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2108-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2109-struct C2HdrDynamicMetadataStruct {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2110-    inline C2HdrDynamicMetadataStruct() { memset(this, 0, sizeof(*this)); }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/core/include/C2Config.h-2111-
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1733-        if (msg->findInt32(typeKey.c_str(), &type)
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1734-                && msg->findBuffer(dataKey.c_str(), &data)) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1735-            std::string hdrKey;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1736-            if (android::media::codec::provider_->agtm_metadata()
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1737-                    && type == HDR_DYNAMIC_METADATA_TYPE_SMPTE_2094_50) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1738-                hdrKey = KEY_HDR_ST2094_50_INFO;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp:1739:            } else if (type == HDR_DYNAMIC_METADATA_TYPE_SMPTE_2094_40) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1740-                hdrKey = KEY_HDR10_PLUS_INFO;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1741-            }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1742-            if (!hdrKey.empty()) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1743-                msg->setBuffer(hdrKey.c_str(), data);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1744-            }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1745-            // Remove entry for valid/ invalid hdrKey.
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-2032-        uint32_t hdrKey = 0;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-2033-        sp<ABuffer> hdrDynamicInfo;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-2034-        if (android::media::codec::provider_->agtm_metadata()
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-2035-                && params->findBuffer(KEY_HDR_ST2094_50_INFO, &hdrDynamicInfo)) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-2036-            hdrKey = HDR_DYNAMIC_METADATA_TYPE_SMPTE_2094_50;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-2037-        } else if (params->findBuffer(KEY_HDR10_PLUS_INFO, &hdrDynamicInfo)) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp:2038:            hdrKey = HDR_DYNAMIC_METADATA_TYPE_SMPTE_2094_40;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-2039-        }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-2040-        if (hdrKey != 0) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-2041-            // Only map it to input port C2Param as components only accept input params.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-2042-            // If the component supports it, the framework will receive output param.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-2043-            // If the component does not support it, it will be converted to output params
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-2044-            // by CCodecBufferChannel and kept as local params.
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecBufferChannel.cpp-1733-            // TODO: #metric
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecBufferChannel.cpp-1734-        } else {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecBufferChannel.cpp-1735-            std::shared_ptr<C2StreamHdrDynamicMetadataInfo::output> info =
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecBufferChannel.cpp-1736-                    C2StreamHdrDynamicMetadataInfo::output::AllocShared(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecBufferChannel.cpp-1737-                            hdr10PlusInfo->flexCount(),
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecBufferChannel.cpp-1738-                            0u,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecBufferChannel.cpp:1739:                            C2Config::HDR_DYNAMIC_METADATA_TYPE_SMPTE_2094_40);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecBufferChannel.cpp-1740-            memcpy(info->m.data, hdr10PlusInfo->m.value, hdr10PlusInfo->flexCount());
+=== C2SoftHevcDec / Hdr10Plus in components ===
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.h-74-    bool mSignalledError;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.h-75-    // Used during 10-bit I444/I422 to 10-bit P010 & 8-bit I420 conversions.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.h-76-    std::unique_ptr<uint16_t[]> mTmpFrameBuffer;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.h-77-    size_t mTmpFrameBufferSize = 0;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.h-78-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.h-79-    C2StreamHdrStaticMetadataInfo::output mHdrStaticMetadataInfo;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.h:80:    std::unique_ptr<C2StreamHdr10PlusInfo::output> mHdr10PlusInfo = nullptr;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.h-81-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.h-82-    // Color aspects. These are ISO values and are meant to detect changes in aspects to avoid
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.h-83-    // converting them to C2 values for each frame
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.h-84-    struct VuiColorAspects {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.h-85-        uint8_t primaries;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.h-86-        uint8_t transfer;
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp-112-                                                          C2Config::LEVEL_AV1_5_2,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp-113-                                                          C2Config::LEVEL_AV1_5_3,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp-114-                                                  })})
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp-115-                             .withSetter(ProfileLevelSetter, mSize)
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp-116-                             .build());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp-117-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp:118:        mHdr10PlusInfoInput = C2StreamHdr10PlusInfo::input::AllocShared(0);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp:119:        addParameter(DefineParam(mHdr10PlusInfoInput, C2_PARAMKEY_INPUT_HDR10_PLUS_INFO)
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp:120:                             .withDefault(mHdr10PlusInfoInput)
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp-121-                             .withFields({
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp:122:                                     C2F(mHdr10PlusInfoInput, m.value).any(),
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp-123-                             })
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp:124:                             .withSetter(Hdr10PlusInfoInputSetter)
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp-125-                             .build());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp-126-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp:127:        mHdr10PlusInfoOutput = C2StreamHdr10PlusInfo::output::AllocShared(0);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp:128:        addParameter(DefineParam(mHdr10PlusInfoOutput, C2_PARAMKEY_OUTPUT_HDR10_PLUS_INFO)
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp:129:                             .withDefault(mHdr10PlusInfoOutput)
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp-130-                             .withFields({
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp:131:                                     C2F(mHdr10PlusInfoOutput, m.value).any(),
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp-132-                             })
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp:133:                             .withSetter(Hdr10PlusInfoOutputSetter)
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp-134-                             .build());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp-135-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp-136-        // default static info
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp-137-        C2HdrStaticMetadataStruct defaultStaticInfo{};
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp-138-        helper->addStructDescriptors<C2MasteringDisplayColorVolumeStruct, C2ColorXyStruct>();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp-139-        addParameter(
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp-370-    std::shared_ptr<C2StreamColorAspectsTuning::output> getDefaultColorAspects_l() {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp-371-        return mDefaultColorAspects;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp-372-    }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp-373-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp-374-    std::shared_ptr<C2StreamColorAspectsInfo::output> getColorAspects_l() { return mColorAspects; }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp-375-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp:376:    static C2R Hdr10PlusInfoInputSetter(bool mayBlock, C2P<C2StreamHdr10PlusInfo::input>& me) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp-377-        (void)mayBlock;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp-378-        (void)me;  // TODO: validate
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp-379-        return C2R::Ok();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp-380-    }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp-381-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp:382:    static C2R Hdr10PlusInfoOutputSetter(bool mayBlock, C2P<C2StreamHdr10PlusInfo::output>& me) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp-383-        (void)mayBlock;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp-384-        (void)me;  // TODO: validate
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp-385-        return C2R::Ok();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/components/dav1d/C2SoftDav1dDec.cpp-386-    }
+=== aidlaudioeffectservice_defaults full ===
+cc_defaults {
+    name: "aidlaudioeffectservice_defaults",
+    defaults: [
+        "latest_android_media_audio_common_types_ndk_shared",
+        "latest_android_hardware_audio_effect_ndk_shared",
+    ],
+    vendor: true,
+    shared_libs: [
+        "libaudio_aidl_conversion_common_ndk",
+        "libaudioaidlcommon",
+        "libaudioutils",
+        "libbase",
+        "libbinder_ndk",
+        "libcutils",
+        "libfmq",
+        "liblog",
+        "libutils",
+        "android.hardware.common-V2-ndk",
+        "android.hardware.common.fmq-V1-ndk",
+    ],
+    static_libs: [
+        "libaudioeffectaidlcommon",
+    ],
+    header_libs: [
+        "libaudioaidl_headers",
+        "libaudio_system_headers",
+        "libsystem_headers",
+    ],
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wthread-safety",
+        "-DBACKEND_NDK",
+    ],
+}
+
+cc_defaults {
+    name: "libaudioeffectaidlcommon_common_defaults",
+    srcs: [
+        "EffectContext.cpp",
+        "EffectImpl.cpp",
+        "EffectThread.cpp",
+=== device/lenovo/tb371fc/audio ===
+total 80
+drwxr-xr-x  2 1000 1000  4096 Dec 20 18:33 .
+drwxr-xr-x 23 1000 1000  4096 Dec 21 02:41 ..
+-rwxr-xr-x  1 1000 1000   175 Dec 20 18:33 Android.bp
+-rwxr-xr-x  1 1000 1000  1155 Dec 20 18:33 README.md
+-rwxr-xr-x  1 1000 1000   847 Dec 20 18:33 audio.mk
+-rwxr-xr-x  1 1000 1000   673 Dec 20 18:33 audio_policy_configuration.xml
+-rwxr-xr-x  1 1000 1000 13582 Dec 20 18:33 audio_policy_volumes.xml
+-rwxr-xr-x  1 1000 1000  2067 Dec 20 18:33 bluetooth_audio_policy_configuration_7_0.xml
+-rwxr-xr-x  1 1000 1000  5643 Dec 20 18:33 default_volume_tables.xml
+-rwxr-xr-x  1 1000 1000   371 Dec 20 18:33 init.tb371fc.audio.rc
+-rwxr-xr-x  1 1000 1000   716 Dec 20 18:33 mixer_paths_tb371fc.xml
+-rwxr-xr-x  1 1000 1000  1282 Dec 20 18:33 primary_audio_policy_configuration.xml
+-rwxr-xr-x  1 1000 1000  2073 Dec 20 18:33 r_submix_audio_policy_configuration.xml
+-rwxr-xr-x  1 1000 1000  1590 Dec 20 18:33 surround_sound_configuration_5_0.xml
+-rwxr-xr-x  1 1000 1000   201 Dec 20 18:33 tb371fc-audio-usb-vintf.xml
+-rwxr-xr-x  1 1000 1000  2221 Dec 20 18:33 usb_audio_policy_configuration.xml
+$(call soong_config_set,tb371fc_audio,board_routes,true)
+$(call inherit-product, hardware/interfaces/audio/aidl/default/audio_effects.mk)
+PRODUCT_PACKAGES += com.android.hardware.audio
+PRODUCT_VENDOR_PROPERTIES += ro.audio.monitorRotation=true
+
+tb371fc_audio_files := \
+    audio_policy_configuration.xml \
+    primary_audio_policy_configuration.xml \
+    bluetooth_audio_policy_configuration_7_0.xml \
+    usb_audio_policy_configuration.xml \
+    r_submix_audio_policy_configuration.xml \
+    audio_policy_volumes.xml \
+    default_volume_tables.xml \
+    surround_sound_configuration_5_0.xml \
+    mixer_paths_tb371fc.xml \
+    init/init.tb371fc.audio.rc
+
+PRODUCT_COPY_FILES += $(foreach f,$(tb371fc_audio_files),\
+    device/lenovo/tb371fc/audio/$(notdir $(f)):$(TARGET_COPY_OUT_VENDOR)/etc/$(f))
+PRODUCT_PACKAGES += tb371fc.audio.usb.manifest
+=== vendor apex / libv4l2 in all_modules ===
+com.android.hardware.audio
+libspatializersw
+libv4l2_codec2_components
+=== CCodec.cpp HDR10Plus / DynamicMetadata mapping ===
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-648-    add(ConfigMapper(KEY_MAX_WIDTH,     C2_PARAMKEY_MAX_PICTURE_SIZE,    "width")
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-649-        .limitTo((D::VIDEO | D::IMAGE) & D::RAW));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-650-    add(ConfigMapper(KEY_MAX_HEIGHT,    C2_PARAMKEY_MAX_PICTURE_SIZE,    "height")
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-651-        .limitTo((D::VIDEO | D::IMAGE) & D::RAW));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-652-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-653-    add(ConfigMapper("csd-0",           C2_PARAMKEY_INIT_DATA,       "value")
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-654-        .limitTo(D::OUTPUT & D::READ));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-655-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp:656:    deprecated(ConfigMapper(KEY_HDR10_PLUS_INFO, C2_PARAMKEY_INPUT_HDR10_PLUS_INFO, "value")
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-657-        .limitTo(D::VIDEO & D::PARAM & D::INPUT & (D::CONFIG | D::PARAM)));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-658-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp:659:    deprecated(ConfigMapper(KEY_HDR10_PLUS_INFO, C2_PARAMKEY_OUTPUT_HDR10_PLUS_INFO, "value")
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-660-        .limitTo(D::VIDEO & D::OUTPUT & D::READ));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-661-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-662-    add(ConfigMapper(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-663-            std::string(C2_PARAMKEY_INPUT_HDR_DYNAMIC_INFO) + ".type",
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-664-            C2_PARAMKEY_INPUT_HDR_DYNAMIC_INFO, "type")
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-665-        .limitTo(D::VIDEO & D::PARAM & D::INPUT & (D::CONFIG | D::PARAM)));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-666-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-667-    add(ConfigMapper(
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1732-        sp<ABuffer> data;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1733-        if (msg->findInt32(typeKey.c_str(), &type)
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1734-                && msg->findBuffer(dataKey.c_str(), &data)) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1735-            std::string hdrKey;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1736-            if (android::media::codec::provider_->agtm_metadata()
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1737-                    && type == HDR_DYNAMIC_METADATA_TYPE_SMPTE_2094_50) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1738-                hdrKey = KEY_HDR_ST2094_50_INFO;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1739-            } else if (type == HDR_DYNAMIC_METADATA_TYPE_SMPTE_2094_40) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp:1740:                hdrKey = KEY_HDR10_PLUS_INFO;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1741-            }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1742-            if (!hdrKey.empty()) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1743-                msg->setBuffer(hdrKey.c_str(), data);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1744-            }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1745-            // Remove entry for valid/ invalid hdrKey.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1746-            msg->removeEntryAt(msg->findEntryByName(typeKey.c_str()));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1747-            msg->removeEntryAt(msg->findEntryByName(dataKey.c_str()));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-1748-        }
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-2029-            }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-2030-        }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-2031-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-2032-        uint32_t hdrKey = 0;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-2033-        sp<ABuffer> hdrDynamicInfo;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-2034-        if (android::media::codec::provider_->agtm_metadata()
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-2035-                && params->findBuffer(KEY_HDR_ST2094_50_INFO, &hdrDynamicInfo)) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-2036-            hdrKey = HDR_DYNAMIC_METADATA_TYPE_SMPTE_2094_50;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp:2037:        } else if (params->findBuffer(KEY_HDR10_PLUS_INFO, &hdrDynamicInfo)) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-2038-            hdrKey = HDR_DYNAMIC_METADATA_TYPE_SMPTE_2094_40;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-2039-        }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-2040-        if (hdrKey != 0) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-2041-            // Only map it to input port C2Param as components only accept input params.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-2042-            // If the component supports it, the framework will receive output param.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-2043-            // If the component does not support it, it will be converted to output params
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-2044-            // by CCodecBufferChannel and kept as local params.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp-2045-            params->setInt32((std::string(C2_PARAMKEY_INPUT_HDR_DYNAMIC_INFO) + ".type").c_str(),
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/DESIGN_MD/CCodecConfig.md-40-    *   `KEY_OPERATING_RATE` -> `C2_PARAMKEY_OPERATING_RATE`: Affects the priority and CPU/Hardware resource allocation. A high operating rate signals fast-forward or batch processing.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/DESIGN_MD/CCodecConfig.md-41-4.  **Profile & Level**
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/DESIGN_MD/CCodecConfig.md-42-    *   `KEY_PROFILE` -> `C2_PARAMKEY_PROFILE_LEVEL` (Profile)
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/DESIGN_MD/CCodecConfig.md-43-    *   `KEY_LEVEL` -> `C2_PARAMKEY_PROFILE_LEVEL` (Level)
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/DESIGN_MD/CCodecConfig.md-44-    *   These map through `Codec2Mapper` to ensure the framework profile (e.g., AVCProfileHigh) matches the C2 enum.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/DESIGN_MD/CCodecConfig.md-45-5.  **Color Aspects & HDR Metadata**
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/DESIGN_MD/CCodecConfig.md-46-    *   `KEY_COLOR_RANGE`, `KEY_COLOR_STANDARD`, `KEY_COLOR_TRANSFER` -> `C2_PARAMKEY_COLOR_ASPECTS` and `C2_PARAMKEY_DEFAULT_COLOR_ASPECTS`. Crucial for video decoders to output correct YUV metadata for SurfaceFlinger.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/DESIGN_MD/CCodecConfig.md-47-    *   `KEY_HDR_STATIC_INFO` -> `C2_PARAMKEY_HDR_STATIC_INFO` (Mastering display data, MaxCLL, MaxFALL).
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/DESIGN_MD/CCodecConfig.md:48:    *   `KEY_HDR10_PLUS_INFO` -> `C2_PARAMKEY_HDR_DYNAMIC_INFO` (Dynamic metadata per frame).
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/DESIGN_MD/CCodecConfig.md-49-6.  **Video Cropping & Rotation**
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/DESIGN_MD/CCodecConfig.md-50-    *   `KEY_CROP_LEFT`, `KEY_CROP_RIGHT`, `KEY_CROP_TOP`, `KEY_CROP_BOTTOM` -> `C2_PARAMKEY_CROP_RECT`. Sets the active video region within the larger buffer stride.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/DESIGN_MD/CCodecConfig.md-51-    *   `KEY_ROTATION` -> `C2_PARAMKEY_VUI_ROTATION`. Passes rotation matrices down to the HAL or Surface.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/DESIGN_MD/CCodecConfig.md-52-7.  **Latency & Tuning**
+=== DONE3 ===

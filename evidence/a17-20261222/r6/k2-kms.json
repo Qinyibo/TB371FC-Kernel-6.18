@@ -1,0 +1,352 @@
+{
+  "boot": "AB30-DITHER-GC",
+  "vendor": "TU03-HWC01",
+  "file": "finalscan-1797829934227273800.json",
+  "dmesgErrors": "[    1.004777] msm_dsi ae96000.dsi: [drm:dsi_dev_probe] *ERROR* dsi_get_phy: phy driver is not ready",
+  "outputBpc": "Maximum: 8",
+  "crc": {
+    "lm": [
+      "0x0000040c 0xa71e6cd5 0xaae97240",
+      "\u00000x0000040d 0xa71e6cd5 0xaae97240",
+      "\u00000x0000040e 0xa71e6cd5 0xaae97240",
+      "\u00000x0000040f 0xa71e6cd5 0xaae97240"
+    ],
+    "encoder": [
+      "0x00000413 0xcae4721f 0x511b7d69",
+      "\u00000x00000414 0xcae4721f 0x511b7d69",
+      "\u00000x00000415 0xcae4721f 0x511b7d69",
+      "\u00000x00000416 0xcae4721f 0x511b7d69"
+    ]
+  },
+  "rows": [
+    {
+      "code": "40",
+      "ab30": 8,
+      "gamma": [
+        "KMS id=93 key=GAMMA_LUT value=0",
+        "KMS id=93 key=GAMMA_LUT_SIZE value=1024",
+        "KMS id=94 key=GAMMA_LUT value=0",
+        "KMS id=94 key=GAMMA_LUT_SIZE value=1024",
+        "KMS id=95 key=GAMMA_LUT value=0",
+        "KMS id=95 key=GAMMA_LUT_SIZE value=1024"
+      ],
+      "kms": [
+        "AB24",
+        "AB24"
+      ],
+      "output": [
+        "hdrOutputType=SDR"
+      ],
+      "mode": [
+        "mode: \"2944x1840\": 144 1030248 2944 3346 3370 3490 1840 1866 1868 2050 0x48 0x0"
+      ],
+      "crtc_props": [
+        "KMS id=93 key=ACTIVE value=1",
+        "KMS id=93 key=CTM value=99",
+        "KMS id=93 key=GAMMA_LUT value=0",
+        "KMS id=93 key=GAMMA_LUT_SIZE value=1024"
+      ]
+    },
+    {
+      "code": "43",
+      "ab30": 8,
+      "gamma": [
+        "KMS id=93 key=GAMMA_LUT value=0",
+        "KMS id=93 key=GAMMA_LUT_SIZE value=1024",
+        "KMS id=94 key=GAMMA_LUT value=0",
+        "KMS id=94 key=GAMMA_LUT_SIZE value=1024",
+        "KMS id=95 key=GAMMA_LUT value=0",
+        "KMS id=95 key=GAMMA_LUT_SIZE value=1024"
+      ],
+      "kms": [
+        "AB30"
+      ],
+      "output": [
+        "hdrOutputType=SDR"
+      ],
+      "mode": [
+        "mode: \"2944x1840\": 144 1030248 2944 3346 3370 3490 1840 1866 1868 2050 0x48 0x0"
+      ],
+      "crtc_props": [
+        "KMS id=93 key=ACTIVE value=1",
+        "KMS id=93 key=CTM value=100",
+        "KMS id=93 key=GAMMA_LUT value=0",
+        "KMS id=93 key=GAMMA_LUT_SIZE value=1024"
+      ]
+    },
+    {
+      "code": "44",
+      "ab30": 8,
+      "gamma": [
+        "KMS id=93 key=GAMMA_LUT value=0",
+        "KMS id=93 key=GAMMA_LUT_SIZE value=1024",
+        "KMS id=94 key=GAMMA_LUT value=0",
+        "KMS id=94 key=GAMMA_LUT_SIZE value=1024",
+        "KMS id=95 key=GAMMA_LUT value=0",
+        "KMS id=95 key=GAMMA_LUT_SIZE value=1024"
+      ],
+      "kms": [
+        "AB30"
+      ],
+      "output": [
+        "hdrOutputType=SDR"
+      ],
+      "mode": [
+        "mode: \"2944x1840\": 144 1030248 2944 3346 3370 3490 1840 1866 1868 2050 0x48 0x0"
+      ],
+      "crtc_props": [
+        "KMS id=93 key=ACTIVE value=1",
+        "KMS id=93 key=CTM value=100",
+        "KMS id=93 key=GAMMA_LUT value=0",
+        "KMS id=93 key=GAMMA_LUT_SIZE value=1024"
+      ]
+    },
+    {
+      "code": "45",
+      "ab30": 8,
+      "gamma": [
+        "KMS id=93 key=GAMMA_LUT value=0",
+        "KMS id=93 key=GAMMA_LUT_SIZE value=1024",
+        "KMS id=94 key=GAMMA_LUT value=0",
+        "KMS id=94 key=GAMMA_LUT_SIZE value=1024",
+        "KMS id=95 key=GAMMA_LUT value=0",
+        "KMS id=95 key=GAMMA_LUT_SIZE value=1024"
+      ],
+      "kms": [
+        "AB30"
+      ],
+      "output": [
+        "hdrOutputType=SDR"
+      ],
+      "mode": [
+        "mode: \"2944x1840\": 144 1030248 2944 3346 3370 3490 1840 1866 1868 2050 0x48 0x0"
+      ],
+      "crtc_props": [
+        "KMS id=93 key=ACTIVE value=1",
+        "KMS id=93 key=CTM value=100",
+        "KMS id=93 key=GAMMA_LUT value=0",
+        "KMS id=93 key=GAMMA_LUT_SIZE value=1024"
+      ]
+    },
+    {
+      "code": "40",
+      "ab30": 8,
+      "gamma": [
+        "KMS id=93 key=GAMMA_LUT value=0",
+        "KMS id=93 key=GAMMA_LUT_SIZE value=1024",
+        "KMS id=94 key=GAMMA_LUT value=0",
+        "KMS id=94 key=GAMMA_LUT_SIZE value=1024",
+        "KMS id=95 key=GAMMA_LUT value=0",
+        "KMS id=95 key=GAMMA_LUT_SIZE value=1024"
+      ],
+      "kms": [
+        "AB24",
+        "AB24"
+      ],
+      "output": [
+        "hdrOutputType=SDR"
+      ],
+      "mode": [
+        "mode: \"2944x1840\": 144 1030248 2944 3346 3370 3490 1840 1866 1868 2050 0x48 0x0"
+      ],
+      "crtc_props": [
+        "KMS id=93 key=ACTIVE value=1",
+        "KMS id=93 key=CTM value=99",
+        "KMS id=93 key=GAMMA_LUT value=0",
+        "KMS id=93 key=GAMMA_LUT_SIZE value=1024"
+      ]
+    },
+    {
+      "code": "30",
+      "ab30": 8,
+      "gamma": [
+        "KMS id=93 key=GAMMA_LUT value=0",
+        "KMS id=93 key=GAMMA_LUT_SIZE value=1024",
+        "KMS id=94 key=GAMMA_LUT value=0",
+        "KMS id=94 key=GAMMA_LUT_SIZE value=1024",
+        "KMS id=95 key=GAMMA_LUT value=0",
+        "KMS id=95 key=GAMMA_LUT_SIZE value=1024"
+      ],
+      "kms": [
+        "AB24",
+        "AB24"
+      ],
+      "output": [
+        "hdrOutputType=SDR"
+      ],
+      "mode": [
+        "mode: \"2944x1840\": 144 1030248 2944 3346 3370 3490 1840 1866 1868 2050 0x48 0x0"
+      ],
+      "crtc_props": [
+        "KMS id=93 key=ACTIVE value=1",
+        "KMS id=93 key=CTM value=99",
+        "KMS id=93 key=GAMMA_LUT value=0",
+        "KMS id=93 key=GAMMA_LUT_SIZE value=1024"
+      ]
+    },
+    {
+      "code": "31",
+      "ab30": 8,
+      "gamma": [
+        "KMS id=93 key=GAMMA_LUT value=0",
+        "KMS id=93 key=GAMMA_LUT_SIZE value=1024",
+        "KMS id=94 key=GAMMA_LUT value=0",
+        "KMS id=94 key=GAMMA_LUT_SIZE value=1024",
+        "KMS id=95 key=GAMMA_LUT value=0",
+        "KMS id=95 key=GAMMA_LUT_SIZE value=1024"
+      ],
+      "kms": [
+        "AB30",
+        "AB24"
+      ],
+      "output": [
+        "hdrOutputType=SDR"
+      ],
+      "mode": [
+        "mode: \"2944x1840\": 144 1030248 2944 3346 3370 3490 1840 1866 1868 2050 0x48 0x0"
+      ],
+      "crtc_props": [
+        "KMS id=93 key=ACTIVE value=1",
+        "KMS id=93 key=CTM value=99",
+        "KMS id=93 key=GAMMA_LUT value=0",
+        "KMS id=93 key=GAMMA_LUT_SIZE value=1024"
+      ]
+    },
+    {
+      "code": "32",
+      "ab30": 8,
+      "gamma": [
+        "KMS id=93 key=GAMMA_LUT value=0",
+        "KMS id=93 key=GAMMA_LUT_SIZE value=1024",
+        "KMS id=94 key=GAMMA_LUT value=0",
+        "KMS id=94 key=GAMMA_LUT_SIZE value=1024",
+        "KMS id=95 key=GAMMA_LUT value=0",
+        "KMS id=95 key=GAMMA_LUT_SIZE value=1024"
+      ],
+      "kms": [
+        "AB30"
+      ],
+      "output": [
+        "hdrOutputType=SDR"
+      ],
+      "mode": [
+        "mode: \"2944x1840\": 144 1030248 2944 3346 3370 3490 1840 1866 1868 2050 0x48 0x0"
+      ],
+      "crtc_props": [
+        "KMS id=93 key=ACTIVE value=1",
+        "KMS id=93 key=CTM value=99",
+        "KMS id=93 key=GAMMA_LUT value=0",
+        "KMS id=93 key=GAMMA_LUT_SIZE value=1024"
+      ]
+    },
+    {
+      "code": "33",
+      "ab30": 8,
+      "gamma": [
+        "KMS id=93 key=GAMMA_LUT value=0",
+        "KMS id=93 key=GAMMA_LUT_SIZE value=1024",
+        "KMS id=94 key=GAMMA_LUT value=0",
+        "KMS id=94 key=GAMMA_LUT_SIZE value=1024",
+        "KMS id=95 key=GAMMA_LUT value=0",
+        "KMS id=95 key=GAMMA_LUT_SIZE value=1024"
+      ],
+      "kms": [
+        "AB30"
+      ],
+      "output": [
+        "hdrOutputType=SDR"
+      ],
+      "mode": [
+        "mode: \"2944x1840\": 144 1030248 2944 3346 3370 3490 1840 1866 1868 2050 0x48 0x0"
+      ],
+      "crtc_props": [
+        "KMS id=93 key=ACTIVE value=1",
+        "KMS id=93 key=CTM value=99",
+        "KMS id=93 key=GAMMA_LUT value=0",
+        "KMS id=93 key=GAMMA_LUT_SIZE value=1024"
+      ]
+    },
+    {
+      "code": "35",
+      "ab30": 8,
+      "gamma": [
+        "KMS id=93 key=GAMMA_LUT value=0",
+        "KMS id=93 key=GAMMA_LUT_SIZE value=1024",
+        "KMS id=94 key=GAMMA_LUT value=0",
+        "KMS id=94 key=GAMMA_LUT_SIZE value=1024",
+        "KMS id=95 key=GAMMA_LUT value=0",
+        "KMS id=95 key=GAMMA_LUT_SIZE value=1024"
+      ],
+      "kms": [
+        "AB30"
+      ],
+      "output": [
+        "hdrOutputType=SDR"
+      ],
+      "mode": [
+        "mode: \"2944x1840\": 144 1030248 2944 3346 3370 3490 1840 1866 1868 2050 0x48 0x0"
+      ],
+      "crtc_props": [
+        "KMS id=93 key=ACTIVE value=1",
+        "KMS id=93 key=CTM value=99",
+        "KMS id=93 key=GAMMA_LUT value=0",
+        "KMS id=93 key=GAMMA_LUT_SIZE value=1024"
+      ]
+    },
+    {
+      "code": "36",
+      "ab30": 8,
+      "gamma": [
+        "KMS id=93 key=GAMMA_LUT value=0",
+        "KMS id=93 key=GAMMA_LUT_SIZE value=1024",
+        "KMS id=94 key=GAMMA_LUT value=0",
+        "KMS id=94 key=GAMMA_LUT_SIZE value=1024",
+        "KMS id=95 key=GAMMA_LUT value=0",
+        "KMS id=95 key=GAMMA_LUT_SIZE value=1024"
+      ],
+      "kms": [
+        "AB30"
+      ],
+      "output": [
+        "hdrOutputType=SDR"
+      ],
+      "mode": [
+        "mode: \"2944x1840\": 144 1030248 2944 3346 3370 3490 1840 1866 1868 2050 0x48 0x0"
+      ],
+      "crtc_props": [
+        "KMS id=93 key=ACTIVE value=1",
+        "KMS id=93 key=CTM value=99",
+        "KMS id=93 key=GAMMA_LUT value=0",
+        "KMS id=93 key=GAMMA_LUT_SIZE value=1024"
+      ]
+    },
+    {
+      "code": "30",
+      "ab30": 8,
+      "gamma": [
+        "KMS id=93 key=GAMMA_LUT value=0",
+        "KMS id=93 key=GAMMA_LUT_SIZE value=1024",
+        "KMS id=94 key=GAMMA_LUT value=0",
+        "KMS id=94 key=GAMMA_LUT_SIZE value=1024",
+        "KMS id=95 key=GAMMA_LUT value=0",
+        "KMS id=95 key=GAMMA_LUT_SIZE value=1024"
+      ],
+      "kms": [
+        "AB24",
+        "AB24"
+      ],
+      "output": [
+        "hdrOutputType=SDR"
+      ],
+      "mode": [
+        "mode: \"2944x1840\": 144 1030248 2944 3346 3370 3490 1840 1866 1868 2050 0x48 0x0"
+      ],
+      "crtc_props": [
+        "KMS id=93 key=ACTIVE value=1",
+        "KMS id=93 key=CTM value=99",
+        "KMS id=93 key=GAMMA_LUT value=0",
+        "KMS id=93 key=GAMMA_LUT_SIZE value=1024"
+      ]
+    }
+  ]
+}

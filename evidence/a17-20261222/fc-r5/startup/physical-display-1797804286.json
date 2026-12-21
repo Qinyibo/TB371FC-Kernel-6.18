@@ -1,0 +1,54 @@
+{
+  "build": {
+    "ro.build.version.release": "17",
+    "ro.build.version.sdk": "37",
+    "ro.build.version.sdk_full": "37.2",
+    "ro.build.version.codename": "DEV",
+    "ro.build.version.preview_sdk": "1",
+    "ro.build.id": "CP4A.261205.010",
+    "ro.product.cpu.abi": "arm64-v8a"
+  },
+  "metrics": [
+    "Physical size: 1840x2944",
+    "Physical density: 340",
+    "ignoreOrientationRequest true for displayId=0",
+    "display windowing mode=fullscreen for displayId=0",
+    "default",
+    "4096"
+  ],
+  "orientation": [
+    "1"
+  ],
+  "policy": [
+    "Aspect ratio: 0.0",
+    "Default min aspect ratio for unresizable apps: 0.0",
+    "Is using split screen aspect ratio as aspect ratio for unresizable apps: false",
+    "Is using display aspect ratio as aspect ratio for all letterboxed apps: false",
+    "Is the user aspect ratio settings enabled: false",
+    "Is the fullscreen option in user aspect ratio settings enabled: false"
+  ],
+  "retainedApp": [
+    "requestedOrientation=SCREEN_ORIENTATION_PORTRAIT",
+    "areBoundsLetterboxed=true",
+    "isLetterboxRunning=true",
+    "letterboxReason=FIXED_ORIENTATION",
+    "letterboxHorizontalPositionMultiplier=0.5",
+    "letterboxHorizontalPositionMultiplier=0.5"
+  ],
+  "coldTrial": false,
+  "gate": {
+    "time": "2026-12-21T06:04:46+08:00",
+    "bootTag": "a5f6819a782e",
+    "dual": true,
+    "adbd": 713,
+    "interactive": false,
+    "screenOn": false,
+    "unlocked": false,
+    "muted": false,
+    "displayCount": 1,
+    "orientation": [
+      "1"
+    ],
+    "playing": 0
+  }
+}

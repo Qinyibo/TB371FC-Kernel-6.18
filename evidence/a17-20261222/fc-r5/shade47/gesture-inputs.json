@@ -1,0 +1,30 @@
+{
+  "tar": "f4d1f2d9691d4acd594fd957e846b49d2e437e82f13d6d40b57e6a41b4dddbb4",
+  "worker": "e9d1c45b71aee43823bb30a415daeaf4bc42906539c64477a04812904fb50689",
+  "cases": {
+    "logger": {
+      "source": "packages/SystemUI/src/com/android/systemui/shade/TouchLogger.kt",
+      "before": "746dd2dd615e6d16d39d313dc029e479b4b88015704790063c90d67f2448eedc",
+      "after": "5240fa7d96aadd524a9322404a960617bd076d2eb275c4810ff4db2e01a57b20",
+      "patch": "133e5ec1187bf270c9a24d8d2a4e4341ac54e750553fb7509a4a0fed7db782c7"
+    },
+    "drag": {
+      "source": "packages/SystemUI/src/com/android/systemui/statusbar/pipeline/shared/ui/composable/StatusBarRoot.kt",
+      "before": "3a99d559ff69cf376a2f125a65f24f19fd75c53118b439591b8407af3670034d",
+      "after": "b135c9232bc8d2b9b7b2409985b609e4ad0e52b610d642c25b025ba16d81eecb",
+      "patch": "7b3cbd580d6578ff07ce08620ed39a8af54120a7a274b00ff2b9b1362c74e76e"
+    },
+    "terminal": {
+      "source": "packages/SystemUI/src/com/android/systemui/statusbar/pipeline/shared/ui/composable/StatusBarRoot.kt",
+      "before": "3a99d559ff69cf376a2f125a65f24f19fd75c53118b439591b8407af3670034d",
+      "after": "3d822f3975c77e9cbd4e6dd326564cb21795f14cf5c4cf9036b821b2d77f41e0",
+      "patch": "d9a633100a5ec77c706ab7fbb1cf0d59762b74e58a2d2bd52b44b7e520ccb9a4"
+    },
+    "joint": {
+      "source": "packages/SystemUI/src/com/android/systemui/statusbar/pipeline/shared/ui/composable/StatusBarRoot.kt",
+      "before": "3a99d559ff69cf376a2f125a65f24f19fd75c53118b439591b8407af3670034d",
+      "after": "459497ec44ade168ea1bae996af051982623af0448b4a434f9470744fb4e8fc9",
+      "patch": "b590eee17d5a08179b86cd691538a61eb31998e0ca48094a998e7b81a42f4153"
+    }
+  }
+}

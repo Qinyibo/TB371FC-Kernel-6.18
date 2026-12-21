@@ -1,0 +1,32 @@
+/dev/video0: driver=qcom-venus card=Qualcomm Venus video decoder bus=platform:qcom-venus caps=0x84204000 dev_caps=0x04204000
+  [OUTPUT_MPLANE]
+    0: H264 (0x34363248) flags=0x9 desc=H.264
+       stepwise 128x128..8192x8192 (step 1x1)
+    1: VP80 (0x30385056) flags=0x9 desc=VP8
+       stepwise 128x128..8192x8192 (step 1x1)
+    2: VP90 (0x30395056) flags=0x9 desc=VP9
+       stepwise 128x128..8192x8192 (step 1x1)
+    3: HEVC (0x43564548) flags=0x9 desc=HEVC
+       stepwise 128x128..8192x8192 (step 1x1)
+    4: MPG2 (0x3247504d) flags=0x9 desc=MPEG-2 ES
+       stepwise 128x128..8192x8192 (step 1x1)
+  [CAPTURE_MPLANE]
+    0: NV12 (0x3231564e) flags=0x0 desc=Y/UV 4:2:0
+       stepwise 128x128..8192x8192 (step 1x1)
+    1: Q08C (0x43383051) flags=0x1 desc=QCOM Compressed 8-bit Format
+       stepwise 128x128..8192x8192 (step 1x1)
+  CTRL H264_LEVEL: min=0 max=15 def=0
+/dev/video1: driver=qcom-venus card=Qualcomm Venus video encoder bus=platform:qcom-venus caps=0x84204000 dev_caps=0x04204000
+  [OUTPUT_MPLANE]
+    0: NV12 (0x3231564e) flags=0x0 desc=Y/UV 4:2:0
+       stepwise 128x128..8192x8192 (step 1x1)
+  [CAPTURE_MPLANE]
+    0: H264 (0x34363248) flags=0x1 desc=H.264
+       stepwise 128x128..8192x8192 (step 1x1)
+    1: VP80 (0x30385056) flags=0x1 desc=VP8
+       stepwise 128x128..8192x8192 (step 1x1)
+    2: HEVC (0x43564548) flags=0x1 desc=HEVC
+       stepwise 128x128..8192x8192 (step 1x1)
+  CTRL HEVC_PROFILE: min=0 max=2 def=0
+  CTRL HEVC_LEVEL: min=0 max=12 def=0
+  CTRL H264_LEVEL: min=0 max=15 def=0

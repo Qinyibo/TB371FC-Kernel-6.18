@@ -1,0 +1,199 @@
+{
+  "version": 4,
+  "sourceRecord": "media-codec-1797816418584402500.json",
+  "integrity": "aee02630b6289112c58487c6390acc1544d31f41a44a5314c1606236b604a04c",
+  "release": "7886c2e8359d07a23d072e48ebbe851cd59623062b8b205286e6de8345e41588",
+  "probeRemoved": true,
+  "records": [
+    {
+      "clip": "sdr8",
+      "route": 0,
+      "hwui": "Pipeline=Skia (Vulkan)",
+      "process": "13427",
+      "eos": true,
+      "copies": [
+        "MAGENTA mode=surface-default out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=0 black=128 opaque=8192 nonzeroRGB=8064 distinct=64 descents=0 min=0 max=253 total=8192",
+        "MAGENTA mode=surface-explicit out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=0 black=128 opaque=8192 nonzeroRGB=8064 distinct=64 descents=0 min=0 max=253 total=8192"
+      ],
+      "layout": [
+        "INPUT width=3840 height=2160 profile=1 color-format=-1 color-standard=1 color-transfer=3 color-range=2 stride=-1 slice-height=-1 staticBytes=0",
+        "OUTPUT width=3840 height=2160 profile=-1 color-format=2130708361 color-standard=1 color-transfer=3 color-range=2 stride=-1 slice-height=-1 staticBytes=25 maxCLL=0 avgCLL=0"
+      ]
+    },
+    {
+      "clip": "sdr10",
+      "route": 0,
+      "hwui": "Pipeline=Skia (Vulkan)",
+      "process": "13777",
+      "eos": true,
+      "copies": [
+        "MAGENTA mode=surface-default out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=8192 black=0 opaque=0 nonzeroRGB=0 distinct=1 descents=0 min=0 max=0 total=8192",
+        "MAGENTA mode=surface-explicit out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=8192 black=0 opaque=0 nonzeroRGB=0 distinct=1 descents=0 min=0 max=0 total=8192"
+      ],
+      "layout": [
+        "INPUT width=3840 height=2160 profile=2 color-format=-1 color-standard=1 color-transfer=3 color-range=2 stride=-1 slice-height=-1 staticBytes=0",
+        "OUTPUT width=3840 height=2160 profile=-1 color-format=2130708361 color-standard=1 color-transfer=3 color-range=2 stride=-1 slice-height=-1 staticBytes=25 maxCLL=0 avgCLL=0"
+      ]
+    },
+    {
+      "clip": "pq10",
+      "route": 0,
+      "hwui": "Pipeline=Skia (Vulkan)",
+      "process": "14126",
+      "eos": true,
+      "copies": [
+        "MAGENTA mode=surface-default out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=8192 black=0 opaque=0 nonzeroRGB=0 distinct=1 descents=0 min=0 max=0 total=8192",
+        "MAGENTA mode=surface-explicit out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=8192 black=0 opaque=0 nonzeroRGB=0 distinct=1 descents=0 min=0 max=0 total=8192"
+      ],
+      "layout": [
+        "INPUT width=3840 height=2160 profile=4096 color-format=-1 color-standard=6 color-transfer=6 color-range=2 stride=-1 slice-height=-1 staticBytes=0",
+        "OUTPUT width=3840 height=2160 profile=-1 color-format=2130708361 color-standard=6 color-transfer=6 color-range=2 stride=-1 slice-height=-1 staticBytes=25 maxCLL=100 avgCLL=30"
+      ]
+    },
+    {
+      "clip": "hlg10",
+      "route": 0,
+      "hwui": "Pipeline=Skia (Vulkan)",
+      "process": "14475",
+      "eos": true,
+      "copies": [
+        "MAGENTA mode=surface-default out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=8192 black=0 opaque=0 nonzeroRGB=0 distinct=1 descents=0 min=0 max=0 total=8192",
+        "MAGENTA mode=surface-explicit out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=8192 black=0 opaque=0 nonzeroRGB=0 distinct=1 descents=0 min=0 max=0 total=8192"
+      ],
+      "layout": [
+        "INPUT width=3840 height=2160 profile=2 color-format=-1 color-standard=6 color-transfer=7 color-range=2 stride=-1 slice-height=-1 staticBytes=0",
+        "OUTPUT width=3840 height=2160 profile=-1 color-format=2130708361 color-standard=6 color-transfer=7 color-range=2 stride=-1 slice-height=-1 staticBytes=25 maxCLL=0 avgCLL=0"
+      ]
+    },
+    {
+      "clip": "sdr8",
+      "route": 7,
+      "hwui": "Pipeline=Skia (Vulkan)",
+      "process": "14814",
+      "eos": true,
+      "copies": [
+        "MAGENTA mode=held-default out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=0 black=128 opaque=8192 nonzeroRGB=8064 distinct=64 descents=0 min=0 max=253 total=8192",
+        "MAGENTA mode=held-explicit out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=0 black=128 opaque=8192 nonzeroRGB=8064 distinct=64 descents=0 min=0 max=253 total=8192",
+        "MAGENTA mode=held-f16 out=RGBA_F16 pre=ffff00ff status=0 kept=0 zero=0 black=128 opaque=8192 nonzeroRGB=8064 distinct=64 descents=0 min=0 max=253 total=8192"
+      ],
+      "sameBuffer": true,
+      "properties": "VK_AHB dim=3840x2176 stridePx=3840 fmt=35 usage=0x400103 driver=\"Mesa 26.3.0-devel\" sampler=1 result=0 allocation=12546048 memBits=0x7 format=0 external=1000156003 features=0x8ff001 sampled=1 model=2 range=1 x=1 y=1 swizzle=0/0/0/0 result2=0 format2=0 external2=1000156003 features2=0x8ff001 typed=1000156003 linear=0x8ff001 optimal=0x8ff001",
+      "layout": [
+        "INPUT width=3840 height=2160 profile=1 color-format=-1 color-standard=1 color-transfer=3 color-range=2 stride=-1 slice-height=-1 staticBytes=0",
+        "OUTPUT width=3840 height=2160 profile=-1 color-format=2130708361 color-standard=1 color-transfer=3 color-range=2 stride=-1 slice-height=-1 staticBytes=25 maxCLL=0 avgCLL=0",
+        "SINGLE queued=1 fmt=35 usage=0x400103 size=3840x2176 crop=0,0,3840,2160 dataSpace=260",
+        "LAYOUT plane=0 rowBytes=3840 pixelBytes=1",
+        "LAYOUT plane=1 rowBytes=3840 pixelBytes=2",
+        "LAYOUT plane=2 rowBytes=3840 pixelBytes=2",
+        "LUMA8 min=16 max=235"
+      ]
+    },
+    {
+      "clip": "sdr10",
+      "route": 7,
+      "hwui": "Pipeline=Skia (Vulkan)",
+      "process": "15165",
+      "eos": true,
+      "copies": [
+        "MAGENTA mode=held-default out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=8192 black=0 opaque=0 nonzeroRGB=0 distinct=1 descents=0 min=0 max=0 total=8192",
+        "MAGENTA mode=held-explicit out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=8192 black=0 opaque=0 nonzeroRGB=0 distinct=1 descents=0 min=0 max=0 total=8192",
+        "MAGENTA mode=held-f16 out=RGBA_F16 pre=ffff00ff status=0 kept=0 zero=8192 black=0 opaque=0 nonzeroRGB=0 distinct=1 descents=0 min=0 max=0 total=8192"
+      ],
+      "sameBuffer": true,
+      "properties": "VK_AHB dim=3840x2176 stridePx=3840 fmt=54 usage=0x400103 driver=\"Mesa 26.3.0-devel\" sampler=1 result=0 allocation=25079808 memBits=0x7 format=0 external=1000156013 features=0x20000 sampled=0 model=2 range=1 x=1 y=1 swizzle=0/0/0/0 result2=0 format2=0 external2=1000156013 features2=0x20000 typed=1000156013 linear=0x0 optimal=0x0",
+      "layout": [
+        "INPUT width=3840 height=2160 profile=2 color-format=-1 color-standard=1 color-transfer=3 color-range=2 stride=-1 slice-height=-1 staticBytes=0",
+        "OUTPUT width=3840 height=2160 profile=-1 color-format=2130708361 color-standard=1 color-transfer=3 color-range=2 stride=-1 slice-height=-1 staticBytes=25 maxCLL=0 avgCLL=0",
+        "SINGLE queued=1 fmt=54 usage=0x400103 size=3840x2176 crop=0,0,3840,2160 dataSpace=260",
+        "LAYOUT plane=0 rowBytes=7680 pixelBytes=2",
+        "LAYOUT plane=1 rowBytes=7680 pixelBytes=4",
+        "LAYOUT plane=2 rowBytes=7680 pixelBytes=4",
+        "LUMA matches=64/64 min=64 max=940 lowBitsNonzero=0 maxDiff=0 row=7680 pixel=2"
+      ]
+    },
+    {
+      "clip": "pq10",
+      "route": 7,
+      "hwui": "Pipeline=Skia (Vulkan)",
+      "process": "15503",
+      "eos": true,
+      "copies": [
+        "MAGENTA mode=held-default out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=8192 black=0 opaque=0 nonzeroRGB=0 distinct=1 descents=0 min=0 max=0 total=8192",
+        "MAGENTA mode=held-explicit out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=8192 black=0 opaque=0 nonzeroRGB=0 distinct=1 descents=0 min=0 max=0 total=8192",
+        "MAGENTA mode=held-f16 out=RGBA_F16 pre=ffff00ff status=0 kept=0 zero=8192 black=0 opaque=0 nonzeroRGB=0 distinct=1 descents=0 min=0 max=0 total=8192"
+      ],
+      "sameBuffer": true,
+      "properties": "VK_AHB dim=3840x2176 stridePx=3840 fmt=54 usage=0x400103 driver=\"Mesa 26.3.0-devel\" sampler=1 result=0 allocation=25079808 memBits=0x7 format=0 external=1000156013 features=0x20000 sampled=0 model=4 range=1 x=1 y=1 swizzle=0/0/0/0 result2=0 format2=0 external2=1000156013 features2=0x20000 typed=1000156013 linear=0x0 optimal=0x0",
+      "layout": [
+        "INPUT width=3840 height=2160 profile=4096 color-format=-1 color-standard=6 color-transfer=6 color-range=2 stride=-1 slice-height=-1 staticBytes=0",
+        "OUTPUT width=3840 height=2160 profile=-1 color-format=2130708361 color-standard=6 color-transfer=6 color-range=2 stride=-1 slice-height=-1 staticBytes=25 maxCLL=100 avgCLL=30",
+        "SINGLE queued=1 fmt=54 usage=0x400103 size=3840x2176 crop=0,0,3840,2160 dataSpace=298188800",
+        "LAYOUT plane=0 rowBytes=7680 pixelBytes=2",
+        "LAYOUT plane=1 rowBytes=7680 pixelBytes=4",
+        "LAYOUT plane=2 rowBytes=7680 pixelBytes=4",
+        "LUMA matches=64/64 min=64 max=509 lowBitsNonzero=0 maxDiff=0 row=7680 pixel=2"
+      ]
+    },
+    {
+      "clip": "hlg10",
+      "route": 7,
+      "hwui": "Pipeline=Skia (Vulkan)",
+      "process": "15838",
+      "eos": true,
+      "copies": [
+        "MAGENTA mode=held-default out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=8192 black=0 opaque=0 nonzeroRGB=0 distinct=1 descents=0 min=0 max=0 total=8192",
+        "MAGENTA mode=held-explicit out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=8192 black=0 opaque=0 nonzeroRGB=0 distinct=1 descents=0 min=0 max=0 total=8192",
+        "MAGENTA mode=held-f16 out=RGBA_F16 pre=ffff00ff status=0 kept=0 zero=8192 black=0 opaque=0 nonzeroRGB=0 distinct=1 descents=0 min=0 max=0 total=8192"
+      ],
+      "sameBuffer": true,
+      "properties": "VK_AHB dim=3840x2176 stridePx=3840 fmt=54 usage=0x400103 driver=\"Mesa 26.3.0-devel\" sampler=1 result=0 allocation=25079808 memBits=0x7 format=0 external=1000156013 features=0x20000 sampled=0 model=4 range=1 x=1 y=1 swizzle=0/0/0/0 result2=0 format2=0 external2=1000156013 features2=0x20000 typed=1000156013 linear=0x0 optimal=0x0",
+      "layout": [
+        "INPUT width=3840 height=2160 profile=2 color-format=-1 color-standard=6 color-transfer=7 color-range=2 stride=-1 slice-height=-1 staticBytes=0",
+        "OUTPUT width=3840 height=2160 profile=-1 color-format=2130708361 color-standard=6 color-transfer=7 color-range=2 stride=-1 slice-height=-1 staticBytes=25 maxCLL=0 avgCLL=0",
+        "SINGLE queued=1 fmt=54 usage=0x400103 size=3840x2176 crop=0,0,3840,2160 dataSpace=302383104",
+        "LAYOUT plane=0 rowBytes=7680 pixelBytes=2",
+        "LAYOUT plane=1 rowBytes=7680 pixelBytes=4",
+        "LAYOUT plane=2 rowBytes=7680 pixelBytes=4",
+        "LUMA matches=64/64 min=64 max=502 lowBitsNonzero=0 maxDiff=0 row=7680 pixel=2"
+      ]
+    },
+    {
+      "clip": "sdr8",
+      "route": 8,
+      "hwui": "Pipeline=Skia (Vulkan)",
+      "process": "16188",
+      "eos": true,
+      "copies": [
+        "MAGENTA mode=held-default out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=0 black=128 opaque=8192 nonzeroRGB=8064 distinct=64 descents=0 min=0 max=253 total=8192",
+        "MAGENTA mode=held-explicit out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=0 black=128 opaque=8192 nonzeroRGB=8064 distinct=64 descents=0 min=0 max=253 total=8192",
+        "MAGENTA mode=held-f16 out=RGBA_F16 pre=ffff00ff status=0 kept=0 zero=0 black=128 opaque=8192 nonzeroRGB=8064 distinct=64 descents=0 min=0 max=253 total=8192"
+      ],
+      "sameBuffer": true,
+      "properties": "VK_AHB dim=3840x2176 stridePx=3840 fmt=35 usage=0x400100 driver=\"Mesa 26.3.0-devel\" sampler=1 result=0 allocation=12546048 memBits=0x7 format=0 external=1000156003 features=0x8ff001 sampled=1 model=2 range=1 x=1 y=1 swizzle=0/0/0/0 result2=0 format2=0 external2=1000156003 features2=0x8ff001 typed=1000156003 linear=0x8ff001 optimal=0x8ff001",
+      "layout": [
+        "INPUT width=3840 height=2160 profile=1 color-format=-1 color-standard=1 color-transfer=3 color-range=2 stride=-1 slice-height=-1 staticBytes=0",
+        "OUTPUT width=3840 height=2160 profile=-1 color-format=2130708361 color-standard=1 color-transfer=3 color-range=2 stride=-1 slice-height=-1 staticBytes=25 maxCLL=0 avgCLL=0",
+        "SINGLE queued=1 fmt=35 usage=0x400100 size=3840x2176 crop=0,0,3840,2160 dataSpace=260"
+      ]
+    },
+    {
+      "clip": "pq10",
+      "route": 8,
+      "hwui": "Pipeline=Skia (Vulkan)",
+      "process": "16523",
+      "eos": true,
+      "copies": [
+        "MAGENTA mode=held-default out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=8192 black=0 opaque=0 nonzeroRGB=0 distinct=1 descents=0 min=0 max=0 total=8192",
+        "MAGENTA mode=held-explicit out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=8192 black=0 opaque=0 nonzeroRGB=0 distinct=1 descents=0 min=0 max=0 total=8192",
+        "MAGENTA mode=held-f16 out=RGBA_F16 pre=ffff00ff status=0 kept=0 zero=8192 black=0 opaque=0 nonzeroRGB=0 distinct=1 descents=0 min=0 max=0 total=8192"
+      ],
+      "sameBuffer": true,
+      "properties": "VK_AHB dim=3840x2176 stridePx=3840 fmt=54 usage=0x400100 driver=\"Mesa 26.3.0-devel\" sampler=1 result=0 allocation=25079808 memBits=0x7 format=0 external=1000156013 features=0x20000 sampled=0 model=4 range=1 x=1 y=1 swizzle=0/0/0/0 result2=0 format2=0 external2=1000156013 features2=0x20000 typed=1000156013 linear=0x0 optimal=0x0",
+      "layout": [
+        "INPUT width=3840 height=2160 profile=4096 color-format=-1 color-standard=6 color-transfer=6 color-range=2 stride=-1 slice-height=-1 staticBytes=0",
+        "OUTPUT width=3840 height=2160 profile=-1 color-format=2130708361 color-standard=6 color-transfer=6 color-range=2 stride=-1 slice-height=-1 staticBytes=25 maxCLL=100 avgCLL=30",
+        "SINGLE queued=1 fmt=54 usage=0x400100 size=3840x2176 crop=0,0,3840,2160 dataSpace=298188800"
+      ]
+    }
+  ]
+}

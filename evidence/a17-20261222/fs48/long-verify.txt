@@ -1,0 +1,42 @@
+host 2026-12-19T14:07:56
+20277.76 161155.27
+1
+21
+running
+running
+809
+695
+594
+reboot,shell
+boot 9b001f1006dc
+/dev/block/by-name/userdata /data f2fs noatime,nosuid,nodev,discard latemount,wait,check,fileencryption=aes-256-xts:aes-256-cts:v2,metadata_encryption=aes-256-xts,keydirectory=/metadata/vold/tb371fc/metadata_encryption
+
+=====[ partition info(dm-46). #0, RW, CP: Good]=====
+[SBI: fs_dirty quota_need_flush]
+[SB: 1] [CP: 2] [SIT: 4] [NAT: 116] [SSA: 105] [MAIN: 53258(OverProv:240 Resv:234)]
+
+Current Time Sec: 20277 / Mounted Time Sec: 5
+93
+143
+sb pair equal True ssa 62976 main 116736 sections 53258 stop4 0 0 flags 00000000000000000000000000000000
+ssa 145/146/147 [0, 0, 1]
+stop [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+dm /dev/block/dm-46 fs f2fs rw True gc status 0
+checkpoint 0x1b93dcee flags 0x46
+checkpoint 0x1b93dced flags 0x46
+scsi 0x3
+kernel alerts [    5.572068] F2FS-fs (dm-46): Mounted with checkpoint version = 1b93db2a
+
+=====[ partition info(dm-46). #0, RW, CP: Good]=====
+CP count: 452
+GC calls: 365 (gc_thread: 365)
+  - data segments : 241 (BG: 241)
+  - node segments : 123 (BG: 123)
+    - Normal : 314
+Try to move 105389 blocks (BG: 105389)
+140       0|0   1|0   4|0   4|0   4|0   0|0   0|0   4|0   2|0   4|482
+    State: RUNNING_UNLOCKED
+562
+1
+121 /proc/modules
+up

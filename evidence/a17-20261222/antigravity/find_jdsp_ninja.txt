@@ -1,0 +1,29 @@
+=== ninja target for libjamesdspaidl ===
+/var/tmp/role47-01a293b9/ubuntu/work/out/soong/build.tb371fc.6.ninja:5652627:        out/soong/.intermediates/hardware/interfaces/audio/aidl/default/jamesdsp/libjamesdspaidl/android_vendor_arm64_armv8-a_shared/before_final_validations/libjamesdspaidl.so: $
+/var/tmp/role47-01a293b9/ubuntu/work/out/soong/build.tb371fc.6.ninja:5652643:        out/soong/.intermediates/hardware/interfaces/audio/aidl/default/jamesdsp/libjamesdspaidl/android_vendor_arm64_armv8-a_shared/unstripped/libjamesdspaidl.so: $
+/var/tmp/role47-01a293b9/ubuntu/work/out/soong/build.tb371fc.6.ninja:5652701:        out/soong/.intermediates/hardware/interfaces/audio/aidl/default/jamesdsp/libjamesdspaidl/android_vendor_arm64_armv8-a_shared/libjamesdspaidl.so: $
+/var/tmp/role47-01a293b9/ubuntu/work/out/soong/build.tb371fc.6.ninja:5652712:        out/target/product/tb371fc/symbols/vendor/lib64/soundfx/libjamesdspaidl.so: $
+/var/tmp/role47-01a293b9/ubuntu/work/out/soong/build.tb371fc.6.ninja:5653230:        out/soong/.intermediates/hardware/interfaces/audio/aidl/default/jamesdsp/libjamesdspaidl/android_vendor_arm_armv7-a-neon_cortex-a15_shared/before_final_validations/libjamesdspaidl.so: $
+=== ninja binary ===
+-rwxr-xr-x 1 1000 1000  2586480 Dec 20 18:31 /var/tmp/role47-01a293b9/ubuntu/work/prebuilts/build-tools/linux-x86/bin/ninja
+-rwxr-xr-x 1 1000 1000 63678305 Dec 20 19:44 /var/tmp/role47-01a293b9/ubuntu/work/prebuilts/siso/linux-x86/siso
+=== libion.so duplicate ===
+
+out/target/product/tb371fc/vendor/lib64/libion.so: out/soong/.intermediates/system/memory/libion/libion/android_vendor_arm64_armv8-a_shared/libion.so | out/target/product/tb371fc/vendor/lib64/libc++.so
+	@echo "Install: $@"
+	rm -f $@ && cp -f -d $< $@
+
+out/target/product/tb371fc/vendor/lib/libion.so: out/soong/.intermediates/system/memory/libion/libion/android_vendor_arm_armv7-a-neon_cortex-a15_shared/libion.so | out/target/product/tb371fc/vendor/lib/libc++.so
+	@echo "Install: $@"
+	rm -f $@ && cp -f -d $< $@
+
+out/target/product/tb371fc/vendor/lib64/libion.so: out/soong/.intermediates/device/lenovo/tb371fc/fingerprint/libion.tb371fc/android_vendor_arm64_armv8-a_shared/libion.so | out/target/product/tb371fc/vendor/lib64/libc++.so
+	@echo "Install: $@"
+	rm -f $@ && cp -f -d $< $@
+
+out/target/product/tb371fc/system/lib64/libiovsock_host_jni.so: out/soong/.intermediates/packages/modules/Virtualization/tests/benchmark/src/jni/libiovsock_host_jni/android_arm64_armv8-a_shared/libiovsock_host_jni.so | out/target/product/tb371fc/system/lib64/libbase.so out/target/product/tb371fc/system/lib64/liblog.so out/target/product/tb371fc/system/lib64/libc++.so out/target/product/tb371fc/system/lib64/libm.so out/target/product/tb371fc/system/lib64/bootstrap/libm.so out/target/product/tb371fc/system/lib64/libc.so out/target/product/tb371fc/system/lib64/bootstrap/libc.so out/target/product/tb371fc/system/usr/share/zoneinfo/tzdata out/target/product/tb371fc/system/usr/share/zoneinfo/tz_version out/target/product/tb371fc/system/lib64/libdl.so out/target/product/tb371fc/system/lib64/bootstrap/libdl.so out/target/product/tb371fc/system/lib64/ld-android.so
+	@echo "Install: $@"
+=== check existing libjamesdspaidl ===
+ls: cannot access '/var/tmp/role47-01a293b9/ubuntu/work/out/target/product/tb371fc/vendor/lib64/soundfx/libjamesdspaidl.so': No such file or directory
+=== check signapk.jar ===
+-rw-r--r-- 1 1000 1000 3475419 Dec 20 22:34 /var/tmp/role47-01a293b9/ubuntu/work/out/host/linux-x86/framework/signapk.jar

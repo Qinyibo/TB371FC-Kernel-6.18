@@ -1,0 +1,8 @@
+# #04 force=true 失败时 init_count 所有权负例复核（仅静态核对 combo.c.txt / issue.md，未编译、未上机）
+
+裁定：确证。`qmp_combo_com_init(force=true)` 入口 `if (!force && qmp->init_count++)` 不递增计数，任何资源错误却落到 `err_decrement_count: qmp->init_count--`；force 路径只见于 `qmp_combo_typec_switch_set` 与 `qmp_combo_typec_mux_set` 的 `com_exit(true); com_init(true)` 强制重配段，两处都在 `if (qmp->init_count)` 内且忽略返回值，一次失败即把既有 owner 少计 1，后续 usb/dp exit 的 `com_exit(false)` 继续递减并叠加 clk/regulator 状态失配；非 force 的 usb_init/dp_init 失败递减与入口自增配对，无此问题。`force-init.patch` 仅修此失衡，不是首次超时修复，也不改其他路径。
+usb_init_count：纯软件引用数，`qmp_combo_usb_init` 成功后才++、`usb_exit` 成功后--；`mux_set` 切到 USB3*/USB3DP 时在计数为 0 时直接++，DP_ONLY 时--，且 `qmp_combo_usb_power_on` 的返回值（含 PHYSTATUS 超时）被忽略；`switch_set` 对同一计数直接成对调用 power_off/power_on 而不增减计数。它不等价于 PCS USB 侧硬件使能（`qmpphy_mode` 直接写 COM 模式寄存器，probe 默认 USB3DP 时计数仍为 0），故既会虚增也会虚减，不能拿它推断 pipe_clk/PHY 真实开关状态。
+phy_mutex：串行 usb/dp init/exit、dp_power/configure、typec_switch_set、typec_mux_set，保证 init_count/模式切换在这些回调间原子；不保护 runtime_suspend/resume（无锁读 init_count 并操作 pipe_clk/clks）、`qmp_combo_usb_set_mode`（无锁写 phy_mode）、probe/remove，也不阻止 tcpm 排队与 dwc3 角色工作队列在锁间隙穿插，PM 与 force 重配可并发。
+仅修计数≠解决 PHYSTATUS：超时发生在 `qmp_combo_usb_power_on` 启动 SERDES/PCS 后 `readl_poll_timeout(PHYSTATUS)` 未清零处；本补丁只恢复所有权账目，既不传播 `mux_set` 忽略的 power_on 返回值，也不改变 `already disabled/unprepared` 的 pipe_clk 二次关断来源，首次超时须另查启动序列、时钟与 PS5169/DWC3 切换时序。
+最强相反假设（可检验）：本轮 boot 若不存在 force 路径的资源失败，则该负例并未触发，观测到的 pipe_clk 重复关断完全来自 usb_init_count 与 power_on/off 配对脱钩；判据：ftrace/kprobe 抓 `qmp_combo_com_init(force=true)` 返回非 0 或 regulators/reset 错误日志则反证，若其恒为 0 且 power_off 发生在 pipe_clk 已关之后则支持该假设。
+限制：只读两份材料并与题面 3606/约 3697 行号对齐，未编译、未运行、未比对完整树或上游提交；hunk 行号须由 Codex 在本机完整文件上校正。

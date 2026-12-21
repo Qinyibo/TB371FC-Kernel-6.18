@@ -1,0 +1,32 @@
+{
+  "idle": {
+    "before": [
+      "9cf5c0e34fc58254a28756f1dc662edcd89369bfdf78dc5597c33c879fb00e27  packages/SystemUI/compose/features/src/com/android/systemui/scene/ui/composable/SceneContainer.kt"
+    ],
+    "after": [
+      "ecf07acb00d91f7a5bdfe12c9b642c4b3e569744c1f55923d8bc3c9fecd5812f  packages/SystemUI/compose/features/src/com/android/systemui/scene/ui/composable/SceneContainer.kt"
+    ]
+  },
+  "display": {
+    "before": [
+      "6812ccc76029e9a94ff44a262564205b691a822c4b4159d00e745b62a943da56  packages/SystemUI/src/com/android/systemui/display/ui/viewmodel/ConnectingDisplayViewModel.kt"
+    ],
+    "after": [
+      "31faf873c9e05ffe7416cf0edcbfb23ad1dfdc81bea562c20aca867fa7baff49  packages/SystemUI/src/com/android/systemui/display/ui/viewmodel/ConnectingDisplayViewModel.kt"
+    ]
+  },
+  "trace": {
+    "before": [
+      "9cf5c0e34fc58254a28756f1dc662edcd89369bfdf78dc5597c33c879fb00e27  packages/SystemUI/compose/features/src/com/android/systemui/scene/ui/composable/SceneContainer.kt",
+      "b84f9ef54a48724b795affb249f4210fff5ce99db67be5c21eab23278f83df5f  packages/SystemUI/src/com/android/systemui/scene/domain/interactor/DisabledContentInteractor.kt",
+      "843ee4a64edcaa42e9aceaa9beee299aea7b24c8da55c2fbb3242f811892a570  packages/SystemUI/src/com/android/systemui/scene/ui/view/SceneWindowRootView.kt",
+      "6812ccc76029e9a94ff44a262564205b691a822c4b4159d00e745b62a943da56  packages/SystemUI/src/com/android/systemui/display/ui/viewmodel/ConnectingDisplayViewModel.kt"
+    ],
+    "after": [
+      "8713bd053e081a3e443bead8ad5e1fdc5689a7371ed7ed7650fd8b26441593ca  packages/SystemUI/compose/features/src/com/android/systemui/scene/ui/composable/SceneContainer.kt",
+      "f9455eb01373314bd411f10b6d659815a6f38e2628fd219656cb8e36ac6eb759  packages/SystemUI/src/com/android/systemui/scene/domain/interactor/DisabledContentInteractor.kt",
+      "7579f7a69825db425ff45c43ee6a24124332566f6ed929903ca9230bcd12ebe8  packages/SystemUI/src/com/android/systemui/scene/ui/view/SceneWindowRootView.kt",
+      "914d819bb6c1c4f1e48574b2ad9f6b7533fd836f4cb79966ae011633673743f0  packages/SystemUI/src/com/android/systemui/display/ui/viewmodel/ConnectingDisplayViewModel.kt"
+    ]
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "at": "2026-12-21T09:16:25+08:00",
+  "thermal": {
+    "at": "2026-12-21T09:16:25+08:00",
+    "reportedStatus": [
+      "0"
+    ],
+    "sensors": {
+      "cpu": {
+        "cpu0-thermal": [
+          28.8,
+          0
+        ],
+        "cpu1-thermal": [
+          28.8,
+          0
+        ],
+        "cpu2-thermal": [
+          28.4,
+          0
+        ],
+        "cpu3-thermal": [
+          30.0,
+          0
+        ],
+        "cpu4-bottom-thermal": [
+          28.4,
+          0
+        ],
+        "cpu4-top-thermal": [
+          28.8,
+          0
+        ],
+        "cpu5-bottom-thermal": [
+          28.8,
+          0
+        ],
+        "cpu5-top-thermal": [
+          28.4,
+          0
+        ],
+        "cpu6-bottom-thermal": [
+          28.8,
+          0
+        ],
+        "cpu6-top-thermal": [
+          29.2,
+          0
+        ],
+        "cpu7-bottom-thermal": [
+          28.4,
+          0
+        ],
+        "cpu7-top-thermal": [
+          29.2,
+          0
+        ]
+      },
+      "gpu": {
+        "gpu-bottom-thermal": [
+          25.9,
+          0
+        ],
+        "gpu-top-thermal": [
+          26.1,
+          0
+        ]
+      }
+    },
+    "battery": [
+      "USB powered: true",
+      "  level: 58",
+      "  voltage: 3835",
+      "  temperature: 183"
+    ]
+  },
+  "mode": [
+    "free",
+    "1",
+    "0",
+    "ignoreOrientationRequest true for displayId=0",
+    "Physical density: 340",
+    "Physical size: 1840x2944"
+  ],
+  "before": "ChangeId(357141415; name=UNIVERSAL_RESIZABLE_BY_DEFAULT; enableSinceTargetSdk=36; packageOverrides={com.luna.music=true}; rawOverrides={com.luna.music=true}; overridable)",
+  "propertyAbsent": true,
+  "trialCount": 5,
+  "rounds": [
+    {
+      "previous": "3962",
+      "pid": "8543",
+      "out": "auto_home_observed_tabs_not_yet_tested",
+      "cold": "cold-1797815791120741400.json",
+      "sha256": "7fe4822c419516758db567a1fd0b836ae44c0a81addc0eca0497cd0f181db1d0",
+      "window": "com.luna.music/com.luna.biz.main.main.MainActivity",
+      "ms": "673",
+      "tabs": false,
+      "home": true
+    },
+    {
+      "previous": "8543",
+      "pid": "11170",
+      "out": "auto_home_observed_tabs_not_yet_tested",
+      "cold": "cold-1797815799230233500.json",
+      "sha256": "e9a30d53d2892655af9efdc285c7c06f9ce43483d7cd6e923361a7720a1a59ce",
+      "window": "com.luna.music/com.luna.biz.main.main.MainActivity",
+      "ms": "603",
+      "tabs": false,
+      "home": true
+    },
+    {
+      "previous": "11170",
+      "pid": "13837",
+      "out": "no_stable_home_review",
+      "cold": "cold-1797815807292860800.json",
+      "sha256": "80db87daec456bfaff92a23f5efb20aa7601105143dd3964c827ff481b6454be",
+      "window": "com.luna.music/com.luna.biz.playing.landscape.LandscapeFeedActivity",
+      "ms": "734",
+      "tabs": false,
+      "home": false,
+      "secondary": true
+    },
+    {
+      "previous": "13837",
+      "pid": "18193",
+      "out": "auto_home_observed_tabs_not_yet_tested",
+      "cold": "cold-1797815834015935600.json",
+      "sha256": "3ff72a8cab0e71b6a963e9170439e0ddcad14eb25e506a8adc6991b3a1ade25c",
+      "window": "com.luna.music/com.luna.biz.main.main.MainActivity",
+      "ms": "631",
+      "tabs": false,
+      "home": true
+    },
+    {
+      "previous": "18193",
+      "pid": "20794",
+      "out": "no_stable_home_review",
+      "cold": "cold-1797815842251993300.json",
+      "sha256": "f8a98be297934baa82aa9ee67f44a4705774a641540c3ce831a5b852a2fc1576",
+      "window": "com.luna.music/com.luna.biz.playing.landscape.LandscapeFeedActivity",
+      "ms": "548",
+      "tabs": false,
+      "home": false,
+      "secondary": true
+    }
+  ],
+  "bootTag": "bddaddd01ad2",
+  "after": "ChangeId(357141415; name=UNIVERSAL_RESIZABLE_BY_DEFAULT; enableSinceTargetSdk=36; packageOverrides={com.luna.music=true}; rawOverrides={com.luna.music=true}; overridable)",
+  "end": "2026-12-21T09:17:44+08:00",
+  "endThermal": {
+    "at": "2026-12-21T09:17:44+08:00",
+    "reportedStatus": [
+      "0"
+    ],
+    "sensors": {
+      "cpu": {
+        "cpu0-thermal": [
+          38.1,
+          0
+        ],
+        "cpu1-thermal": [
+          37.7,
+          0
+        ],
+        "cpu2-thermal": [
+          37.0,
+          0
+        ],
+        "cpu3-thermal": [
+          38.1,
+          0
+        ],
+        "cpu4-bottom-thermal": [
+          37.0,
+          0
+        ],
+        "cpu4-top-thermal": [
+          37.4,
+          0
+        ],
+        "cpu5-bottom-thermal": [
+          37.4,
+          0
+        ],
+        "cpu5-top-thermal": [
+          37.4,
+          0
+        ],
+        "cpu6-bottom-thermal": [
+          37.4,
+          0
+        ],
+        "cpu6-top-thermal": [
+          38.1,
+          0
+        ],
+        "cpu7-bottom-thermal": [
+          37.4,
+          0
+        ],
+        "cpu7-top-thermal": [
+          37.7,
+          0
+        ]
+      },
+      "gpu": {
+        "gpu-bottom-thermal": [
+          34.1,
+          0
+        ],
+        "gpu-top-thermal": [
+          33.8,
+          0
+        ]
+      }
+    },
+    "battery": [
+      "USB powered: true",
+      "  level: 57",
+      "  voltage: 3802",
+      "  temperature: 184"
+    ]
+  },
+  "endPose": [
+    "free",
+    "1",
+    "0",
+    "ignoreOrientationRequest true for displayId=0",
+    "Physical density: 340",
+    "Physical size: 1840x2944"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "sourceSha256": {
+    "pass-passive-1797797080.json": "e39446d4f81a3b0e75e5f251724cb906e4ac40489ceb956b39884b11512ee7b5",
+    "dp-and-input.json": "9a9d090ab9199fc8dc4adb5d50f5c4f6746f1f7c43f5a8eff26febf64aeb8525"
+  },
+  "sameProcess": true,
+  "failedDownTimesMs": [
+    5216692,
+    5242012,
+    5371641
+  ],
+  "laterGoneToShade": [
+    {
+      "downTime": 6196204,
+      "moves": 4,
+      "windowMs": 101,
+      "upToSceneMs": 4,
+      "downTimeSinceLastFailureMs": 824563,
+      "minimumAfterRecordedDisconnectMs": 1075854
+    },
+    {
+      "downTime": 9514655,
+      "moves": 5,
+      "windowMs": 87,
+      "upToSceneMs": 1,
+      "downTimeSinceLastFailureMs": 4143014,
+      "minimumAfterRecordedDisconnectMs": 4394305
+    },
+    {
+      "downTime": 9655496,
+      "moves": 8,
+      "windowMs": 107,
+      "upToSceneMs": 1,
+      "downTimeSinceLastFailureMs": 4283855,
+      "minimumAfterRecordedDisconnectMs": 4535146
+    }
+  ],
+  "retainedMismatchAfterLastGoneToShadeMs": 500852,
+  "caveats": [
+    "same process and later retained transitions only",
+    "touch and scene do not share a unique identifier",
+    "elapsed time after disconnect is a lower bound because input uptime excludes suspend",
+    "a later mismatched disposal cannot explain an earlier failure, an earlier similar issue is not excluded",
+    "no inference about owner input, screen edge, physical display state, or visual success"
+  ]
+}

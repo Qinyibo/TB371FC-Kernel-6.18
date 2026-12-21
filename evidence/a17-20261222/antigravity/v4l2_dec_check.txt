@@ -1,0 +1,191 @@
+=== find V4L2Decoder ===
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/VideoDecoder.cpp
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2DecodeComponent.cpp
+=== grep Selected driver default output format ===
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-675-        ALOGE("Failed to get block pool with size: %s", toString(mCodedSize).c_str());
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-676-        return false;
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-677-    }
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-678-
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-679-    tryFetchVideoFrame();
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-680-    return true;
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-681-}
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-682-
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-683-bool V4L2Decoder::setupOutputFormat(const ui::Size& size) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-684-    // Prefer driver-selected default format (e.g. P010 for 10-bit HEVC streams).
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-685-    if (const auto defFmt = getFormatInfo()) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-686-        const uint32_t defPix = defFmt->fmt.pix_mp.pixelformat;
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-687-        if (std::find(kSupportedOutputFourccs.begin(), kSupportedOutputFourccs.end(), defPix) !=
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-688-            kSupportedOutputFourccs.end()) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-689-            if (mOutputQueue->setFormat(defPix, size, 0) != std::nullopt) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp:690:                ALOGI("Selected driver default output format: %s", fourccToString(defPix).c_str());
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-691-                return true;
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-692-            }
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-693-        }
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-694-    }
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-695-    for (const uint32_t& pixfmt :
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-696-         mDevice->enumerateSupportedPixelformats(V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE)) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-697-        if (std::find(kSupportedOutputFourccs.begin(), kSupportedOutputFourccs.end(), pixfmt) ==
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-698-            kSupportedOutputFourccs.end()) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-699-            ALOGD("Pixel format %s is not supported, skipping...", fourccToString(pixfmt).c_str());
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-700-            continue;
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-701-        }
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-702-
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-703-        if (mOutputQueue->setFormat(pixfmt, size, 0) != std::nullopt) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-704-            return true;
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-705-        }
+=== grep P010 / colorimetry in v4l2_codec2 ===
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/Fourcc.cpp-32-    case YM21:
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/Fourcc.cpp-33-    case YUYV:
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/Fourcc.cpp-34-    case NV12:
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/Fourcc.cpp:35:    case P010:
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/Fourcc.cpp-36-    case NV21:
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/Fourcc.cpp-37-    case NM12:
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/Fourcc.cpp-38-    case NM21:
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/Fourcc.cpp-162-        return VideoPixelFormat::YUY2;
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/Fourcc.cpp-163-    case NV12:
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/Fourcc.cpp-164-    case NM12:
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/Fourcc.cpp:165:    case P010:
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/Fourcc.cpp-166-        return VideoPixelFormat::NV12;
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/Fourcc.cpp-167-    case NV21:
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/Fourcc.cpp-168-    case NM21:
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/Fourcc.cpp-213-    case YV12:
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/Fourcc.cpp-214-    case YUYV:
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/Fourcc.cpp-215-    case NV12:
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/Fourcc.cpp:216:    case P010:
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/Fourcc.cpp-217-    case NV21:
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/Fourcc.cpp-218-        return Fourcc(mValue);
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/Fourcc.cpp-219-    case YM12:
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/Fourcc.cpp-247-    case YV12:
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/Fourcc.cpp-248-    case YUYV:
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/Fourcc.cpp-249-    case NV12:
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/Fourcc.cpp:250:    case P010:
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/Fourcc.cpp-251-    case NV21:
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/Fourcc.cpp-252-        return false;
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/Fourcc.cpp-253-    case YM12:
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h-36-    YV12 = static_cast<int32_t>(HPixelFormat::YV12),
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h-37-    // NV12 is not defined at PixelFormat, follow the convention to use fourcc value.
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h-38-    NV12 = 0x3231564e,
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h:39:    YCBCR_P010 = 0x36,
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h-40-};
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h-41-const char* HalPixelFormatToString(HalPixelFormat format);
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/include/v4l2_codec2/common/VideoTypes.h-42-
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/include/v4l2_codec2/common/Fourcc.h-83-        // Maps to PIXEL_FORMAT_NV12, V4L2_PIX_FMT_NV12, VA_FOURCC_NV12.
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/include/v4l2_codec2/common/Fourcc.h-84-        // 12bpp with Y plane followed by a 2x2 interleaved UV plane.
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/include/v4l2_codec2/common/Fourcc.h-85-        NV12 = composeFourcc('N', 'V', '1', '2'),
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/include/v4l2_codec2/common/Fourcc.h:86:        P010 = composeFourcc('P', '0', '1', '0'),
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/include/v4l2_codec2/common/Fourcc.h-87-        // Maps to PIXEL_FORMAT_NV21, V4L2_PIX_FMT_NV21, VA_FOURCC_NV21.
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/include/v4l2_codec2/common/Fourcc.h-88-        // 12bpp with Y plane followed by a 2x2 interleaved VU plane.
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/include/v4l2_codec2/common/Fourcc.h-89-        NV21 = composeFourcc('N', 'V', '2', '1'),
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/VideoTypes.cpp-95-        return "YV12";
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/VideoTypes.cpp-96-    case HalPixelFormat::NV12:
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/VideoTypes.cpp-97-        return "NV12";
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/VideoTypes.cpp:98:    case HalPixelFormat::YCBCR_P010:
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/VideoTypes.cpp:99:        return "YCBCR_P010";
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/VideoTypes.cpp-100-    }
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/VideoTypes.cpp-101-}
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/common/VideoTypes.cpp-102-
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-666-    mVideoFramePool.reset();
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-667-    HalPixelFormat halFmt = HalPixelFormat::YCBCR_420_888;
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-668-    if (const auto capFmt = getFormatInfo();
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp:669:        capFmt && capFmt->fmt.pix_mp.pixelformat == Fourcc::P010) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp:670:        halFmt = HalPixelFormat::YCBCR_P010;
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-671-    }
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-672-    mVideoFramePool = mGetPoolCb.Run(mCodedSize, halFmt,
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-673-                                     mOutputQueue->allocatedBuffersCount());
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-681-}
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-682-
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-683-bool V4L2Decoder::setupOutputFormat(const ui::Size& size) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp:684:    // Prefer driver-selected default format (e.g. P010 for 10-bit HEVC streams).
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-685-    if (const auto defFmt = getFormatInfo()) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-686-        const uint32_t defPix = defFmt->fmt.pix_mp.pixelformat;
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/V4L2Decoder.cpp-687-        if (std::find(kSupportedOutputFourccs.begin(), kSupportedOutputFourccs.end(), defPix) !=
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h-32-// Here is the list of flexible 420 format.
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h-33-constexpr std::initializer_list<uint32_t> kSupportedOutputFourccs = {
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h-34-        Fourcc::YU12, Fourcc::YV12, Fourcc::YM12, Fourcc::YM21,
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h:35:        Fourcc::P010, Fourcc::NV12, Fourcc::NV21, Fourcc::NM12, Fourcc::NM21,
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h-36-};
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h-37-
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/v4l2/include/v4l2_codec2/v4l2/V4L2Decoder.h-38-class V4L2Decoder : public VideoDecoder {
+=== Display.java isHdr / getSupportedHdrTypes ===
+1553-    }
+1554-
+1555-    /**
+1556-     * Returns the current display mode's HDR capabilities.
+1557-     *
+1558-     * @see #isHdr()
+1559-     */
+1560-    @Nullable
+1561:    public HdrCapabilities getHdrCapabilities() {
+1562-        synchronized (mLock) {
+1563-            updateDisplayInfoLocked();
+1564-            if (mDisplayInfo.hdrCapabilities == null || mDisplayInfo.isForceSdr) {
+1565-                return null;
+1566-            }
+1567-            int[] supportedHdrTypes;
+1568-            if (mDisplayInfo.userDisabledHdrTypes.length == 0) {
+1569:                int[] modeSupportedHdrTypes = getMode().getSupportedHdrTypes();
+1570-                supportedHdrTypes = Arrays.copyOf(modeSupportedHdrTypes,
+1571-                        modeSupportedHdrTypes.length);
+1572-            } else {
+1573-                ArraySet<Integer> enabledTypesSet = new ArraySet<>();
+1574:                for (int supportedType : getMode().getSupportedHdrTypes()) {
+1575-                    if (!contains(mDisplayInfo.userDisabledHdrTypes, supportedType)) {
+1576-                        enabledTypesSet.add(supportedType);
+1577-                    }
+1578-                }
+1579-
+1580-                supportedHdrTypes = new int[enabledTypesSet.size()];
+1581-                int index = 0;
+1582-                for (int enabledType : enabledTypesSet) {
+--
+1599-        }
+1600-        return false;
+1601-    }
+1602-
+1603-    /**
+1604-     * Returns the current mode's supported HDR types.
+1605-     *
+1606-     * @see #isHdr()
+1607:     * @see Mode#getSupportedHdrTypes()
+1608-     */
+1609-    @TestApi
+1610-    @NonNull
+1611-    public int[] getReportedHdrTypes() {
+1612-        synchronized (mLock) {
+1613-            updateDisplayInfoLocked();
+1614:            return mDisplayInfo.getMode().getSupportedHdrTypes();
+1615-        }
+1616-    }
+1617-
+1618-    /**
+1619-     * Returns whether this display supports any HDR type.
+1620-     *
+1621:     * @see #getHdrCapabilities()
+1622:     * @see HdrCapabilities#getSupportedHdrTypes()
+1623-     */
+1624:    public boolean isHdr() {
+1625-        synchronized (mLock) {
+1626-            updateDisplayInfoLocked();
+1627:            HdrCapabilities hdrCapabilities = getHdrCapabilities();
+1628-            if (hdrCapabilities == null) {
+1629-                return false;
+1630-            }
+1631:            return !(hdrCapabilities.getSupportedHdrTypes().length == 0);
+1632-        }
+1633-    }
+1634-
+1635-    /**
+1636-     * @return Whether the display supports reporting an hdr/sdr ratio. If this is false,
+1637-     *         {@link #getHdrSdrRatio()} will always be 1.0f

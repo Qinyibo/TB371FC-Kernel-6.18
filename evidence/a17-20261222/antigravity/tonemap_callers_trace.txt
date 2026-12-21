@@ -1,0 +1,746 @@
+=== CALLERS OF libtonemap ===
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/benchmark/Android.bp:42:        "libtonemap",
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/tests/Android.bp:55:        "libtonemap",
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/tests/Android.bp:58:        "libtonemap_headers",
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/Android.bp:55:        "libtonemap",
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/Android.bp:170:        "libtonemap_headers",
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/include/renderengine/DisplaySettings.h:95:        // Use a tonemapper defined by libtonemap. This may be OEM-defined as of Android 13, aka
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:69:    std::string generateTonemapGainShaderSkSL(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:78:                uniform float in_libtonemap_displayMaxLuminance;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:79:                uniform float in_libtonemap_inputMaxLuminance;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:87:                                    float libtonemap_ToneMapTargetNits(vec3 xyz) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:97:                                    float libtonemap_ToneMapTargetNits(vec3 xyz) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:108:                                        float libtonemap_applyBaseOOTFGain(float nits) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:114:                                        float libtonemap_applyBaseOOTFGain(float nits) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:122:                                    float libtonemap_ToneMapTargetNits(vec3 xyz) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:123:                                        float maxInLumi = in_libtonemap_inputMaxLuminance;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:124:                                        float maxOutLumi = in_libtonemap_displayMaxLuminance;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:126:                                        xyz = xyz * libtonemap_applyBaseOOTFGain(xyz.y);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:194:                                        float libtonemap_applyBaseOOTFGain(float nits) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:200:                                        float libtonemap_applyBaseOOTFGain(float nits) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:209:                                    float libtonemap_ToneMapTargetNits(vec3 xyz) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:214:                                        float x1 = in_libtonemap_displayMaxLuminance * 0.7;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:216:                                        float x2 = in_libtonemap_displayMaxLuminance * 0.9;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:218:                                        float x3 = in_libtonemap_displayMaxLuminance;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:248:                                        return nits * libtonemap_applyBaseOOTFGain(nits);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:256:                                    float libtonemap_ToneMapTargetNits(vec3 xyz) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:266:            float libtonemap_LookupTonemapGain(vec3 linearRGB, vec3 xyz) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:270:                return libtonemap_ToneMapTargetNits(xyz) / xyz.y;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:281:        uniforms.push_back({.name = "in_libtonemap_displayMaxLuminance",
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:283:        uniforms.push_back({.name = "in_libtonemap_inputMaxLuminance",
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:288:    std::vector<Gain> lookupTonemapGain(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:461:    std::string generateTonemapGainShaderSkSL(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:470:                uniform float in_libtonemap_displayMaxLuminance;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:471:                uniform float in_libtonemap_inputMaxLuminance;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:472:                uniform float in_libtonemap_hlgGamma;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:479:                                    float libtonemap_ToneMapTargetNits(float maxRGB) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:489:                                    float libtonemap_ToneMapTargetNits(float maxRGB) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:491:                                        float gamma = (1 - in_libtonemap_hlgGamma)
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:492:                                                / in_libtonemap_hlgGamma;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:500:                                float libtonemap_OETFTone(float channel) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:513:                                float libtonemap_ToneMapTargetNits(float maxRGB) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:514:                                    float maxInLumi = in_libtonemap_inputMaxLuminance;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:515:                                    float maxOutLumi = in_libtonemap_displayMaxLuminance;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:528:                                    float greyNorm1 = libtonemap_OETFTone(x1);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:529:                                    float greyNorm2 = libtonemap_OETFTone(x2);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:530:                                    float greyNorm3 = libtonemap_OETFTone(x3);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:544:                                    float greyNits = libtonemap_OETFTone(nits);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:565:                                    float libtonemap_ToneMapTargetNits(float maxRGB) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:567:                                                * pow(maxRGB / 1000.0, in_libtonemap_hlgGamma - 1);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:573:                                    float libtonemap_ToneMapTargetNits(float maxRGB) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:583:                                    float libtonemap_ToneMapTargetNits(float maxRGB) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:585:                                                * pow(maxRGB / 1000.0, in_libtonemap_hlgGamma - 1)
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:586:                                                * in_libtonemap_displayMaxLuminance / 1000.0;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:595:                            float libtonemap_ToneMapTargetNits(float maxRGB) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:603:            float libtonemap_LookupTonemapGain(vec3 linearRGB, vec3 xyz) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:608:                return libtonemap_ToneMapTargetNits(maxRGB) / maxRGB;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:619:        uniforms.push_back({.name = "in_libtonemap_displayMaxLuminance",
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:621:        uniforms.push_back({.name = "in_libtonemap_inputMaxLuminance",
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:623:        uniforms.push_back({.name = "in_libtonemap_hlgGamma",
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:629:    std::vector<Gain> lookupTonemapGain(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tonemap.cpp:733:ToneMapper* getToneMapper() {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tests/tonemap_test.cpp:31:    tonemap::Metadata metadata{.displayMaxLuminance = kDisplayMaxLuminance,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tests/tonemap_test.cpp:33:    const auto uniforms = tonemap::getToneMapper()->generateShaderSkSLUniforms(metadata);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tests/tonemap_test.cpp:36:                  return data.name == "in_libtonemap_displayMaxLuminance";
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tests/tonemap_test.cpp:39:                  return data.name == "in_libtonemap_inputMaxLuminance";
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tests/tonemap_test.cpp:46:                                 return data.name == "in_libtonemap_displayMaxLuminance";
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tests/tonemap_test.cpp:55:                                 return data.name == "in_libtonemap_inputMaxLuminance";
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tests/tonemap_test.cpp:64:TEST_F(TonemapTest, generateTonemapGainShaderSkSL_containsEntryPointForPQ) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tests/tonemap_test.cpp:66:            tonemap::getToneMapper()
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tests/tonemap_test.cpp:67:                    ->generateTonemapGainShaderSkSL(aidl::android::hardware::graphics::common::
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tests/tonemap_test.cpp:73:    EXPECT_THAT(shader, HasSubstr("float libtonemap_LookupTonemapGain(vec3 linearRGB, vec3 xyz)"));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tests/tonemap_test.cpp:76:TEST_F(TonemapTest, generateTonemapGainShaderSkSL_containsEntryPointForHLG) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tests/tonemap_test.cpp:78:            tonemap::getToneMapper()
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tests/tonemap_test.cpp:79:                    ->generateTonemapGainShaderSkSL(aidl::android::hardware::graphics::common::
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tests/tonemap_test.cpp:85:    EXPECT_THAT(shader, HasSubstr("float libtonemap_LookupTonemapGain(vec3 linearRGB, vec3 xyz)"));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tests/Android.bp:26:    name: "libtonemap_test",
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tests/Android.bp:39:        "libtonemap_headers",
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tests/Android.bp:49:        "libtonemap",
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/TEST_MAPPING:7:      "name": "libtonemap_test"
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/Android.bp:26:    name: "libtonemap",
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/Android.bp:51:    name: "libtonemap_headers",
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/include/tonemap/tonemap.h:94:    // float libtonemap_LookupTonemapGain(vec3 linearRGB, vec3 xyz);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/include/tonemap/tonemap.h:100:    // libtonemap_LookupTonemapGain() returns a float representing the amount by which to scale the
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/include/tonemap/tonemap.h:112:    // float gain = libtonemap_LookupTonemapGain(absoluteRGB, absoluteXYZ);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/include/tonemap/tonemap.h:119:    // Helper methods in this shader should be prefixed with "libtonemap_". Accordingly, libraries
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/include/tonemap/tonemap.h:120:    // which consume this shader must *not* contain any methods prefixed with "libtonemap_" to
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/include/tonemap/tonemap.h:122:    virtual std::string generateTonemapGainShaderSkSL(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/include/tonemap/tonemap.h:127:    // shader. Uniforms must be prefixed with "in_libtonemap_". Libraries which consume this shader
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/include/tonemap/tonemap.h:130:    // Downstream shaders may assume the existence of the uniform in_libtonemap_displayMaxLuminance
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/include/tonemap/tonemap.h:131:    // and in_libtonemap_inputMaxLuminance, in order to assist with scaling and normalizing
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/include/tonemap/tonemap.h:132:    // luminance as described in the documentation for generateTonemapGainShaderSkSL(). That is,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/include/tonemap/tonemap.h:133:    // shaders plugging in a tone-mapping shader returned by generateTonemapGainShaderSkSL() may
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/include/tonemap/tonemap.h:134:    // assume that there are predefined floats in_libtonemap_displayMaxLuminance and
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/include/tonemap/tonemap.h:135:    // in_libtonemap_inputMaxLuminance inside of the body of the tone-mapping shader.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/include/tonemap/tonemap.h:147:    virtual std::vector<Gain> lookupTonemapGain(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/include/tonemap/tonemap.h:155:ToneMapper* getToneMapper();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/shaders/shaders.cpp:119:                    // libtonemap outputs a range [0, in_libtonemap_displayMaxLuminance], so
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/shaders/shaders.cpp:123:                            return xyz / in_libtonemap_displayMaxLuminance;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/shaders/shaders.cpp:142:    shader.append(tonemap::getToneMapper()
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/shaders/shaders.cpp:143:                          ->generateTonemapGainShaderSkSL(toAidlDataspace(inputDataspace),
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/shaders/shaders.cpp:163:                float gain = libtonemap_LookupTonemapGain(scaledLinearRGB, scaledXYZ);
+=== SkiaRenderEngine.cpp lines 760-830 & 1825-1895 ===
+    const auto graphicBuffer = targetBuffer ? targetBuffer->getBuffer() : nullptr;
+
+    auto shader = parameters.shader;
+    if (graphicBuffer && parameters.shader) {
+        if (stretchEffect.hasEffect()) {
+            shader = mStretchShaderFactory.createSkShader(shader, stretchEffect);
+        }
+        // The given surface requires to be filled outside of its buffer bounds if the edge
+        // extension is required
+        const auto& edgeExtensionEffect = parameters.layer.edgeExtensionEffect;
+        if (edgeExtensionEffect.hasEffect()) {
+            shader = mEdgeExtensionShaderFactory.createSkShader(shader, parameters.layer,
+                                                                parameters.imageBounds);
+        }
+    }
+
+    bool usedAgtm = false;
+    if (graphicBuffer) {
+        if (parameters.layer.luts) {
+            shader = mLutShader.lutShader(shader, parameters.layer.luts,
+                                          parameters.layer.sourceDataspace);
+        } else if (parameters.agtm) {
+            SFTRACE_NAME("AGTM");
+            skhdr::Metadata metadata = skhdr::Metadata::MakeEmpty();
+            metadata.setAdaptiveGlobalToneMap(*parameters.agtm);
+            auto inputCS =
+                    toSkColorSpace(parameters.layer.sourceDataspace, parameters.colorSpaceOptions);
+            shader = shader->makeWithColorFilter(
+                    metadata.makeToneMapColorFilter(std::log2(parameters.display.targetHdrSdrRatio),
+                                                    inputCS.get()));
+            usedAgtm = true;
+        }
+    }
+
+    if (parameters.requiresLinearEffect) {
+        const auto format = targetBuffer != nullptr
+                ? std::optional<ui::PixelFormat>(
+                          static_cast<ui::PixelFormat>(targetBuffer->getPixelFormat()))
+                : std::nullopt;
+
+        ftl::Flags<HdrMetadataOptions> hdrOptions;
+        if (parameters.agtm.has_value()) {
+            hdrOptions |= HdrMetadataOptions::HasSmpte2094_50;
+        }
+
+        const auto hdrType = getHdrRenderType(parameters.layer.sourceDataspace, format,
+                                              parameters.layerDimmingRatio, hdrOptions);
+
+        const auto usingLocalTonemap =
+                parameters.display.tonemapStrategy == DisplaySettings::TonemapStrategy::Local &&
+                hdrType != HdrRenderType::SDR &&
+                shader->isAImage((SkMatrix*)nullptr, (SkTileMode*)nullptr) &&
+                (hdrType != HdrRenderType::DISPLAY_HDR ||
+                 parameters.display.targetHdrSdrRatio < parameters.layerDimmingRatio);
+        if (usingLocalTonemap) {
+            const float inputRatio =
+                    hdrType == HdrRenderType::GENERIC_HDR ? 1.0f : parameters.layerDimmingRatio;
+            shader = localTonemap(shader, inputRatio, parameters.display.targetHdrSdrRatio);
+        }
+
+        // disable tonemapping if we already locally tonemapped
+        // skip tonemapping if the luts is in use
+        // or if we used AGTM
+        auto inputDataspace =
+                usingLocalTonemap || (graphicBuffer && parameters.layer.luts) || usedAgtm
+                ? parameters.outputDataSpace
+                : parameters.layer.sourceDataspace;
+        auto effect =
+                shaders::LinearEffect{.inputDataspace = inputDataspace,
+                                      .outputDataspace = parameters.outputDataSpace,
+                                      .undoPremultipliedAlpha = parameters.undoPremultipliedAlpha,
+                                      .fakeOutputDataspace = parameters.fakeOutputDataspace};
+
+        sk_sp<SkRuntimeEffect> runtimeEffect =
+                mRuntimeEffectManager.getOrCreateLinearRuntimeEffect(effect);
+
+---
+        // The reason of tone shift here is because HDR layers manage white point
+        // luminance in linear space, which color pipelines request GAMMA_OETF break
+        // without a gamma 2.2 fixup.
+        const bool requiresLinearEffect = layer.colorTransform != mat4() ||
+                (needsToneMapping(layer.sourceDataspace, display.outputDataspace)) ||
+                (dimInLinearSpace && !equalsWithinMargin(1.f, layerDimmingRatio)) ||
+                useFakeOutputDataspaceForRuntimeEffect;
+
+        // quick abort from drawing the remaining portion of the layer
+        if (layer.skipContentDraw ||
+            (!layer.renderCommandBufferFrameId && layer.alpha == 0 && !requiresLinearEffect &&
+             !layer.disableBlending &&
+             (!displayColorTransform || displayColorTransform->isAlphaUnchanged()))) {
+            continue;
+        }
+
+        const ui::Dataspace layerDataspace = layer.sourceDataspace;
+
+        std::optional<skhdr::AdaptiveGlobalToneMap> agtm;
+        if (layer.source.buffer.buffer) {
+            std::optional<std::vector<uint8_t>> smpte2094_50;
+            if (layer.source.buffer.buffer->getBuffer()->getSmpte2094_50(&smpte2094_50) == OK &&
+                smpte2094_50) {
+                auto smpte2094_50Data =
+                        SkData::MakeWithoutCopy(smpte2094_50->data(), smpte2094_50->size());
+                skhdr::AdaptiveGlobalToneMap parsedAgtm;
+                if (parsedAgtm.parse(smpte2094_50Data.get())) {
+                    agtm = parsedAgtm;
+                }
+            }
+        }
+
+        const ftl::Flags<ColorSpaceOptions> colorSpaceOptions = (agtm.has_value() && !layer.luts)
+                ? ColorSpaceOptions::USE_HLG_OOTF
+                : ColorSpaceOptions::None;
+
+        SkPaint paint;
+        if (layer.source.buffer.buffer) {
+            SFTRACE_NAME("DrawImage");
+            validateInputBufferUsage(layer.source.buffer.buffer->getBuffer());
+            const auto& item = layer.source.buffer;
+            auto imageTextureRef = getOrCreateBackendTexture(item.buffer->getBuffer(), false);
+
+            // if the layer's buffer has a fence, then we must respect the fence prior to using
+            // the buffer.
+            if (layer.source.buffer.fence != nullptr) {
+                waitFence(context, layer.source.buffer.fence->get(), options);
+            }
+
+            // isOpaque means we need to ignore the alpha in the image,
+            // replacing it with the alpha specified by the LayerSettings. See
+            // https://developer.android.com/reference/android/view/SurfaceControl.Builder#setOpaque(boolean)
+            // Signal this with kUnknown_SkAlphaType, since kOpaque_SkAlphaType is a promise that
+            // the image's contents are already opaque.
+            SkAlphaType alphaType;
+            if (layer.isOpaqueWithClientRoundedCorners) {
+                alphaType = kUnknown_SkAlphaType;
+            } else {
+                alphaType = item.isOpaque            ? kUnknown_SkAlphaType
+                        : item.usePremultipliedAlpha ? kPremul_SkAlphaType
+                                                     : kUnpremul_SkAlphaType;
+            }
+            sk_sp<SkImage> image =
+                    imageTextureRef->makeImage(layerDataspace, alphaType, colorSpaceOptions);
+            // If the image could not be created in such a way to respect item.isOpaque, then we
+            // need to use a workaround where we treat the image as premultiplied and apply
+            // SkBlendMode::kPlus with opaque black.
+            bool useIsOpaqueWorkaround;
+            if (layer.isOpaqueWithClientRoundedCorners) {
+                useIsOpaqueWorkaround = image->alphaType() != kOpaque_SkAlphaType;
+            } else {
+=== LayerFE.cpp lines 260-320 ===
+            mSnapshot->externalTexture->getUsage() & GraphicBuffer::USAGE_HW_TEXTURE;
+    if (blackOutLayer || !bufferCanBeUsedAsHwTexture) {
+        ALOGE_IF(!bufferCanBeUsedAsHwTexture, "%s is blacked out as buffer is not gpu readable",
+                 mSnapshot->name.c_str());
+        prepareClearClientComposition(layerSettings, true /* blackout */);
+        return;
+    }
+
+    layerSettings.source.buffer.buffer = mSnapshot->externalTexture;
+    layerSettings.source.buffer.isOpaque = mSnapshot->contentOpaque.get();
+    layerSettings.source.buffer.fence = mSnapshot->acquireFence;
+    layerSettings.source.buffer.usePremultipliedAlpha = mSnapshot->premultipliedAlpha;
+    bool hasSmpte2086 = mSnapshot->hdrMetadata.validTypes & HdrMetadata::SMPTE2086;
+    bool hasCta861_3 = mSnapshot->hdrMetadata.validTypes & HdrMetadata::CTA861_3;
+    float maxLuminance = 0.f;
+    if (hasSmpte2086 && hasCta861_3) {
+        maxLuminance = std::min(mSnapshot->hdrMetadata.smpte2086.maxLuminance,
+                                mSnapshot->hdrMetadata.cta8613.maxContentLightLevel);
+    } else if (hasSmpte2086) {
+        maxLuminance = mSnapshot->hdrMetadata.smpte2086.maxLuminance;
+    } else if (hasCta861_3) {
+        maxLuminance = mSnapshot->hdrMetadata.cta8613.maxContentLightLevel;
+    } else {
+        switch (layerSettings.sourceDataspace & HAL_DATASPACE_TRANSFER_MASK) {
+            case HAL_DATASPACE_TRANSFER_ST2084:
+            case HAL_DATASPACE_TRANSFER_HLG:
+                // Behavior-match previous releases for HDR content
+                maxLuminance = defaultMaxLuminance;
+                break;
+        }
+    }
+    layerSettings.source.buffer.maxLuminanceNits = maxLuminance;
+    layerSettings.frameNumber = mSnapshot->frameNumber;
+    layerSettings.bufferId = mSnapshot->externalTexture->getId();
+    layerSettings.sequence = mSnapshot->sequence.get();
+
+    const bool useFiltering = targetSettings.needsFiltering ||
+            mSnapshot->geomLayerTransform.get().needsBilinearFiltering();
+
+    // Query the texture matrix given our current filtering mode.
+    float textureMatrix[16];
+    getDrawingTransformMatrix(layerSettings.source.buffer.buffer, mSnapshot->geomContentCrop,
+                              mSnapshot->geomBufferTransform, useFiltering,
+                              textureMatrix);
+
+    if (mSnapshot->geomBufferUsesDisplayInverseTransform) {
+        /*
+         * the code below applies the primary display's inverse transform to
+         * the texture transform
+         */
+        uint32_t transform = SurfaceFlinger::getFrontInternalDisplayRotationFlags();
+        mat4 tr = inverseOrientation(transform);
+
+        /**
+         * TODO(b/36727915): This is basically a hack.
+         *
+         * Ensure that regardless of the parent transformation,
+         * this buffer is always transformed from native display
+         * orientation to display orientation. For example, in the case
+         * of a camera where the buffer remains in native orientation,
+         * we want the pixels to always be upright.
+=== LayerSnapshot.cpp lines 520-650 ===
+        currentHdrSdrRatio = requested.currentHdrSdrRatio;
+        desiredHdrSdrRatio = requested.desiredHdrSdrRatio;
+    }
+    if (forceUpdate || requested.what & layer_state_t::eDesiredHdrHeadroomChanged) {
+        desiredHdrSdrRatio = requested.desiredHdrSdrRatio;
+    }
+    if (forceUpdate || requested.what & layer_state_t::eDesiredMaxHdrHeadroomChanged) {
+        maxDesiredHdrSdrRatio = requested.maxDesiredHdrSdrRatio;
+    }
+    if (forceUpdate || requested.what & layer_state_t::eCachingHintChanged) {
+        cachingHint = requested.cachingHint;
+    }
+    if (forceUpdate || requested.what & layer_state_t::eHdrMetadataChanged) {
+        hdrMetadata = requested.hdrMetadata;
+    }
+    if (forceUpdate || requested.what & layer_state_t::eSidebandStreamChanged) {
+        sidebandStream = requested.sidebandStream;
+    }
+    if (forceUpdate || requested.what & layer_state_t::eShadowRadiusChanged) {
+        shadowSettings.length = requested.shadowRadius;
+    }
+    if (forceUpdate || requested.what & layer_state_t::eBorderSettingsChanged) {
+        borderSettings = requested.borderSettings;
+    }
+    if (forceUpdate || requested.what & layer_state_t::eBoxShadowSettingsChanged) {
+        boxShadowSettings = requested.boxShadowSettings;
+    }
+    if (forceUpdate || requested.what & layer_state_t::eFrameRateSelectionPriority) {
+        frameRateSelectionPriority = requested.frameRateSelectionPriority;
+    }
+    if (forceUpdate || requested.what & layer_state_t::eColorSpaceAgnosticChanged) {
+        isColorspaceAgnostic = requested.colorSpaceAgnostic;
+    }
+    if (forceUpdate || requested.what & layer_state_t::eDimmingEnabledChanged) {
+        dimmingEnabled = requested.dimmingEnabled;
+    }
+    if (forceUpdate || requested.what & layer_state_t::eCropChanged) {
+        geomCrop = requested.crop;
+    }
+    if (forceUpdate || requested.what & layer_state_t::ePictureProfileHandleChanged) {
+        pictureProfileHandle = requested.pictureProfileHandle;
+    }
+    if (forceUpdate || requested.what & layer_state_t::eAppContentPriorityChanged) {
+        // TODO(b/337330263): Also consider the system-determined priority of the app
+        pictureProfilePriority = int64_t(requested.appContentPriority) + INT_MAX;
+    }
+
+    if (forceUpdate || requested.what & layer_state_t::eDefaultFrameRateCompatibilityChanged) {
+        const auto compatibility =
+                Layer::FrameRate::convertCompatibility(requested.defaultFrameRateCompatibility);
+        if (defaultFrameRateCompatibility != compatibility) {
+            clientChanges |= layer_state_t::eDefaultFrameRateCompatibilityChanged;
+        }
+        defaultFrameRateCompatibility = compatibility;
+    }
+
+    if (forceUpdate ||
+        requested.what &
+                (layer_state_t::eFlagsChanged | layer_state_t::eBufferChanged |
+                 layer_state_t::eSidebandStreamChanged)) {
+        compositionType = requested.getCompositionType();
+    }
+
+    if (forceUpdate || requested.what & layer_state_t::eInputInfoChanged) {
+        inputInfo = requested.getWindowInfo();
+        inputInfo.setId(static_cast<int32_t>(uniqueSequence));
+        touchCropId = requested.touchCropId;
+    }
+
+    if (forceUpdate ||
+        requested.what &
+                (layer_state_t::eColorChanged | layer_state_t::eBufferChanged |
+                 layer_state_t::eSidebandStreamChanged)) {
+        color.setRgb(requested.getColor().rgb);
+    }
+
+    if (forceUpdate || requested.what & layer_state_t::eBufferChanged) {
+        if (FlagManager::getInstance().optimize_signaled_fence() && requested.fenceSignaled) {
+            // TODO(b/505721421): Remove this check before ramping flag to nextfood
+            if (requested.bufferData && requested.bufferData->acquireFence &&
+                requested.bufferData->acquireFence->getStatus() == Fence::Status::Unsignaled) {
+                LOG_ALWAYS_FATAL("optimize_fence: fenceSignaled is true but fence is unsignaled!");
+            }
+            acquireFence = Fence::NO_FENCE;
+        } else {
+            acquireFence =
+                    (requested.externalTexture &&
+                     requested.bufferData->flags.test(BufferData::BufferDataChange::fenceChanged))
+                    ? requested.bufferData->acquireFence
+                    : Fence::NO_FENCE;
+        }
+        buffer = requested.externalTexture ? requested.externalTexture->getBuffer() : nullptr;
+        externalTexture = requested.externalTexture;
+        frameNumber = (requested.bufferData) ? requested.bufferData->frameNumber : 0;
+        hasProtectedContent = requested.externalTexture &&
+                requested.externalTexture->getUsage() & GRALLOC_USAGE_PROTECTED;
+        geomUsesSourceCrop = hasBufferOrSidebandStream();
+
+        if (buffer) {
+            auto& mapper = GraphicBufferMapper::get();
+            std::optional<std::vector<uint8_t>> smpte2094_50;
+            status_t err = OK;
+            {
+                SFTRACE_NAME("getSmpte2094_50");
+                err = mapper.getSmpte2094_50(buffer->handle, &smpte2094_50);
+            }
+
+            if (err == OK && smpte2094_50) {
+                SFTRACE_NAME("Found smpte2094-50 on a layer!");
+                auto smpte2094_50Data =
+                        SkData::MakeWithoutCopy(smpte2094_50->data(), smpte2094_50->size());
+                skhdr::AdaptiveGlobalToneMap agtm;
+                if (agtm.parse(smpte2094_50Data.get())) {
+                    this->agtm = agtm;
+                }
+            }
+        }
+    }
+
+    if (forceUpdate ||
+        requested.what &
+                (layer_state_t::eCropChanged | layer_state_t::eBufferCropChanged |
+                 layer_state_t::eBufferTransformChanged |
+                 layer_state_t::eTransformToDisplayInverseChanged |
+                 layer_state_t::eRenderCommandBufferFrameIdChanged) ||
+        requested.changes.test(RequestedLayerState::Changes::BufferSize) || displayChanges) {
+        bufferSize = requested.getBufferSize(displayRotationFlags);
+        geomBufferSize = bufferSize;
+        croppedBufferSize = requested.getCroppedBufferSize(bufferSize);
+        geomContentCrop = requested.getBufferCrop();
+    }
+=== HdrMetadata.h & LayerState / BufferQueue HDR10+ ===
+/*
+ * Copyright 2018 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#pragma once
+
+#include <stdint.h>
+#include <ui/GraphicTypes.h>
+#include <optional>
+#include <vector>
+
+#include <system/graphics.h>
+#include <utils/Flattenable.h>
+
+namespace android {
+
+struct HdrMetadata : public LightFlattenable<HdrMetadata> {
+    enum Type : uint32_t {
+        SMPTE2086 = 1 << 0,
+        CTA861_3 = 1 << 1,
+        HDR10PLUS = 1 << 2,
+    };
+
+    uint32_t validTypes{0};
+
+    android_smpte2086_metadata smpte2086{};
+    android_cta861_3_metadata cta8613{};
+    std::vector<uint8_t> hdr10plus{};
+
+    // LightFlattenable
+    bool isFixedSize() const { return false; }
+    size_t getFlattenedSize() const;
+    status_t flatten(void* buffer, size_t size) const;
+    status_t unflatten(void const* buffer, size_t size);
+
+    std::optional<ui::Smpte2086> getSmpte2086() const {
+        if (validTypes & Type::SMPTE2086) {
+            return ui::translate(smpte2086);
+        }
+        return {};
+    }
+
+    std::optional<ui::Cta861_3> getCta8613() const {
+        if (validTypes & Type::CTA861_3) {
+            return ui::translate(cta8613);
+        }
+        return {};
+    }
+
+    std::optional<std::vector<uint8_t>> getHdr10Plus() const {
+        if (validTypes & Type::HDR10PLUS) {
+            return hdr10plus;
+        }
+        return {};
+    }
+
+    bool operator==(const HdrMetadata& rhs) const;
+    bool operator!=(const HdrMetadata& rhs) const { return !(*this == rhs); }
+};
+
+} // namespace android
+--- BLASTBufferQueue / BufferItemConsumer / Layer handle hdrMetadata ---
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/gui/BLASTBufferQueue.cpp:871:    t->setHdrMetadata(surfaceControl, bufferItem.mHdrMetadata);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/SurfaceFlinger.cpp:4070:    ftl::Flags<HdrMetadataOptions> hdrOptions;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/SurfaceFlinger.cpp:4071:    if (snapshot.hdrMetadata.validTypes != 0) hdrOptions |= HdrMetadataOptions::HasHdrMetadata;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/SurfaceFlinger.cpp:4072:    if (snapshot.agtm.has_value()) hdrOptions |= HdrMetadataOptions::HasSmpte2094_50;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/FrontEnd/RequestedLayerState.cpp:115:    hdrMetadata.validTypes = 0;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/FrontEnd/RequestedLayerState.cpp:747:            layer_state_t::eDataspaceChanged | layer_state_t::eHdrMetadataChanged |
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/FrontEnd/Caching/MergeableHierarchyManager.cpp:49:    ftl::Flags<HdrMetadataOptions> hdrOptions;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/FrontEnd/Caching/MergeableHierarchyManager.cpp:50:    if (layer->hdrMetadata.validTypes != 0) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/FrontEnd/Caching/MergeableHierarchyManager.cpp:51:        hdrOptions |= HdrMetadataOptions::HasHdrMetadata;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/FrontEnd/Caching/MergeableHierarchyManager.cpp:58:            hdrOptions |= HdrMetadataOptions::HasSmpte2094_50;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/FrontEnd/LayerSnapshotBuilder.cpp:33:#include <include/private/SkHdrMetadata.h>
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/FrontEnd/LayerSnapshot.cpp:532:    if (forceUpdate || requested.what & layer_state_t::eHdrMetadataChanged) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/FrontEnd/LayerSnapshot.cpp:533:        hdrMetadata = requested.hdrMetadata;
+=== LayerSettings.h ===
+/*
+ * Copyright 2018 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#pragma once
+
+#include <SkRuntimeEffect.h>
+#include <android/gui/BorderSettings.h>
+#include <android/gui/BoxShadowSettings.h>
+#include <com_android_graphics_surfaceflinger_flags.h>
+#include <ftl/enum.h>
+#include <gui/CornerRadii.h>
+#include <gui/DisplayLuts.h>
+#include <gui/OoprQueue.h>
+#include <math/mat4.h>
+#include <math/vec3.h>
+#include <renderengine/ExternalTexture.h>
+#include <renderengine/PrintUtils.h>
+#include <ui/BlurRegion.h>
+#include <ui/DebugUtils.h>
+#include <ui/Fence.h>
+#include <ui/FloatRect.h>
+#include <ui/GraphicBuffer.h>
+#include <ui/GraphicTypes.h>
+#include <ui/Rect.h>
+#include <ui/Region.h>
+#include <ui/ShadowSettings.h>
+#include <ui/StretchEffect.h>
+#include <ui/Transform.h>
+#include "ui/EdgeExtensionEffect.h"
+
+#include <cstdint>
+#include <iosfwd>
+#include <memory>
+#include <optional>
+#include <vector>
+
+/**
+ * WARNING: do NOT change default values of existing types, as existing tests and benchmarks rely
+ * on default behavior.
+ */
+
+namespace android {
+struct OoprServerCache;
+
+namespace renderengine {
+
+// Metadata describing the input buffer to render from.
+struct Buffer {
+    // Buffer containing the image that we will render.
+    // If buffer == nullptr, then the rest of the fields in this struct will be
+    // ignored.
+    std::shared_ptr<ExternalTexture> buffer = nullptr;
+
+    // Fence that will fire when the buffer is ready to be bound.
+    sp<Fence> fence = nullptr;
+
+    // Whether to use filtering when rendering the texture.
+    bool useTextureFiltering = false;
+
+    // Transform matrix to apply to texture coordinates.
+    mat4 textureTransform = mat4();
+
+    // Whether to use pre-multiplied alpha.
+    bool usePremultipliedAlpha = true;
+
+    // Override flag that alpha for each pixel in the buffer *must* be 1.0.
+    // LayerSettings::alpha is still used if isOpaque==true - this flag only
+    // overrides the alpha channel of the buffer.
+    bool isOpaque = false;
+
+    float maxLuminanceNits = 0.0;
+};
+
+// Metadata describing the layer geometry.
+struct Geometry {
+    // Boundaries of the layer.
+    FloatRect boundaries = FloatRect();
+
+    // Boundaries of the layer before transparent region hint is subtracted.
+    // Effects like shadows and outline ignore the transparent region hint.
+    FloatRect originalBounds = FloatRect();
+
+    // Transform matrix to apply to mesh coordinates.
+    mat4 positionTransform = mat4();
+
+    // Radius of rounded corners, if greater than 0. Otherwise, this layer's
+    // corners are not rounded.
+    // Having corner radius will force GPU composition on the layer and its children, drawing it
+    // with a special shader. The shader will receive the radius and the crop rectangle as input,
+    // modifying the opacity of the destination texture, multiplying it by a number between 0 and 1.
+    // We query Layer#getRoundedCornerState() to retrieve the radius as well as the rounded crop
+    // rectangle to figure out how to apply the radius for this layer. The crop rectangle will be
+    // in local layer coordinate space, so we have to take the layer transform into account when
+    // walking up the tree.
+    gui::CornerRadii roundedCornersRadii = {};
+
+    // Rectangle within which corners will be rounded.
+    FloatRect roundedCornersCrop = FloatRect();
+
+    gui::CornerRadii clientDrawnCornersRadii = {};
+
+    // Crop geometry in local space, used for cropping outset rendering, e.g. shadows.
+    gui::CornerRadii otherRoundedCornersRadii = {};
+
+    FloatRect otherCrop = FloatRect();
+};
+
+// Descriptor of the source pixels for this layer.
+struct PixelSource {
+    // Source buffer
+    Buffer buffer = Buffer();
+
+    // The solid color with which to fill the layer.
+    // This should only be populated if we don't render from an application
+    // buffer.
+    half3 solidColor = half3(0.0f, 0.0f, 0.0f);
+};
+
+// The settings that RenderEngine requires for correctly rendering a Layer.
+struct LayerSettings {
+    // Geometry information
+    Geometry geometry = Geometry();
+
+    // Source pixels for this layer.
+    PixelSource source = PixelSource();
+
+    // Alpha option to blend with the source pixels
+    half alpha = half(0.0);
+
+    // Color space describing how the source pixels should be interpreted.
+    ui::Dataspace sourceDataspace = ui::Dataspace::UNKNOWN;
+
+    // Additional layer-specific color transform to be applied before the global
+    // transform.
+    mat4 colorTransform = mat4();
+
+    // True if blending will be forced to be disabled.
+    bool disableBlending = false;
+
+    // If true, then this layer casts a shadow and/or blurs behind it, but it does
+    // not otherwise draw any of the layer's other contents.
+    bool skipContentDraw = false;
+
+    ShadowSettings shadow;
+
+    gui::BorderSettings borderSettings;
+
+    gui::BoxShadowSettings boxShadowSettings;
+
+    int backgroundBlurRadius = 0;
+    int32_t blurThrottlingTargetFps = 0;
+    float backgroundBlurScale = 1.0f;
+
+    std::vector<BlurRegion> blurRegions;
+
+    // Transform matrix used to convert the blurRegions geometry into the same
+    // coordinate space as LayerSettings.geometry
+    mat4 blurRegionTransform = mat4();
+
+    StretchEffect stretchEffect;
+    EdgeExtensionEffect edgeExtensionEffect;
+
+    // Name associated with the layer for debugging purposes.
+    std::string name;
+
+    // Luminance of the white point for this layer. Used for linear dimming.
+    // Individual layers will be dimmed by (whitePointNits / maxWhitePoint).
+=== frameworks/native/libs/shaders tonemap ===
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/shaders/shaders.cpp:19:#include <tonemap/tonemap.h>
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/shaders/shaders.cpp:99:                    // tonemapping downstream.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/shaders/shaders.cpp:119:                    // libtonemap outputs a range [0, in_libtonemap_displayMaxLuminance], so
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/shaders/shaders.cpp:123:                            return xyz / in_libtonemap_displayMaxLuminance;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/shaders/shaders.cpp:142:    shader.append(tonemap::getToneMapper()
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/shaders/shaders.cpp:143:                          ->generateTonemapGainShaderSkSL(toAidlDataspace(inputDataspace),
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/shaders/shaders.cpp:150:    // Some tonemappers operate on CIE luminance, other tonemappers operate on linear rgb
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/shaders/shaders.cpp:163:                float gain = libtonemap_LookupTonemapGain(scaledLinearRGB, scaledXYZ);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/shaders/shaders.cpp:283:std::vector<tonemap::ShaderUniform> buildLinearEffectUniforms(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/shaders/shaders.cpp:287:    std::vector<tonemap::ShaderUniform> uniforms;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/shaders/shaders.cpp:318:    tonemap::Metadata metadata{.displayMaxLuminance = maxDisplayLuminance,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/shaders/shaders.cpp:330:    for (const auto& uniform : tonemap::getToneMapper()->generateShaderSkSLUniforms(metadata)) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/shaders/tests/shaders_test.cpp:21:#include <tonemap/tonemap.h>
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/shaders/tests/Android.bp:31:        // The zumapro tonemap library is missing BTI.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/shaders/tests/Android.bp:39:        "libtonemap_headers",
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/shaders/tests/Android.bp:52:        "libtonemap",
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/shaders/Android.bp:42:        "libtonemap",
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/shaders/Android.bp:47:        "libtonemap_headers",
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/shaders/include/shaders/shaders.h:20:#include <tonemap/tonemap.h>
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/shaders/include/shaders/shaders.h:105:std::vector<tonemap::ShaderUniform> buildLinearEffectUniforms(
+=== check existing out/target/product/tb371fc/system.img & build/make ===
+ls: cannot access '/var/tmp/role47-01a293b9/ubuntu/work/out/target/product/tb371fc/*.img': No such file or directory
+[100% 1/1] bootstrap blueprint
+Running globs...
+
+Globs changed, rerunning soong...
+One culprit glob (may be more): hardware/interfaces/audio/aidl/**/*.h
+ninja: 
+ninja: SISO_EXPERIMENTS=ignore-missing-out-in-depfile enabled
+
+ninja: ignore missing out error in depfile 
+

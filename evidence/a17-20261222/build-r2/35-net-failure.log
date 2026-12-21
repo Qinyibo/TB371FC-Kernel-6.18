@@ -1,0 +1,18 @@
+12-19 19:16:46.943   574  1134 E IptablesRestoreController: -A tetherctrl_raw_PREROUTING -i usb0 -m rpfilter --invert ! -s fe80::/64 -j DROP
+12-19 19:16:46.943   574  1134 E IptablesRestoreController: Warning: Extension rpfilter revision 0 not supported, missing kernel module?
+12-19 19:16:47.046   574  1134 E IptablesRestoreController: -A tetherctrl_raw_PREROUTING -p tcp --dport 21 -i usb0 -j CT --helper ftp
+12-19 19:16:47.046   574  1134 E IptablesRestoreController: -A tetherctrl_raw_PREROUTING -p tcp --dport 1723 -i usb0 -j CT --helper pptp
+12-19 19:16:47.046   574  1134 E IptablesRestoreController: Warning: Extension CT revision 0 not supported, missing kernel module?
+12-19 19:16:47.046   574  1134 E IptablesRestoreController: Warning: Extension CT is not supported, missing kernel module?
+12-19 19:16:47.046   574  1134 E IptablesRestoreController: iptables-restore: line 71 failed
+1
+Chain tetherctrl_FORWARD (1 references)
+    pkts      bytes target     prot opt in     out     source               destination         
+    2059   253892 bw_global_alert  all  --  *      *       0.0.0.0/0            0.0.0.0/0           
+    2059   253892 DROP       all  --  *      *       0.0.0.0/0            0.0.0.0/0           
+qdisc pfifo_fast 0: root refcnt 2 bands 3 priomap  1 2 2 2 1 2 0 0 1 1 1 1 1 1 1 1
+qdisc noqueue 0: root refcnt 2 
+12-19 19:16:46.838  1154  1244 E Tethering: [BpfCoordinator] ERROR Could not attach program: java.io.IOException: tc filter add dev (4[usb0]) ingress prio PRIO_TETHER4 protocol ip failure: java.io.IOException: com_android_net_module_util_TcUtils_tcFi
+12-19 19:16:46.839  1154  1244 E Tethering: [BpfCoordinator] ERROR Could not attach program: java.io.IOException: tc filter add dev (4[usb0]) ingress prio PRIO_TETHER6 protocol ipv6 failure: java.io.IOException: com_android_net_module_util_TcUtils_tc
+12-19 19:16:46.839  1154  1244 E Tethering: [BpfCoordinator] ERROR Could not attach program: java.io.IOException: tc filter add dev (2[wlan0]) ingress prio PRIO_TETHER4 protocol ip failure: java.io.IOException: com_android_net_module_util_TcUtils_tcF
+12-19 19:16:46.840  1154  1244 E Tethering: [BpfCoordinator] ERROR Could not attach program: java.io.IOException: tc filter add dev (2[wlan0]) ingress prio PRIO_TETHER6 protocol ipv6 failure: java.io.IOException: com_android_net_module_util_TcUtils_t

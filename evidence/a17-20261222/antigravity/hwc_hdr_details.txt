@@ -1,0 +1,418 @@
+=== HwcDisplay.cpp 195-230 ===
+   195	void HwcDisplay::SetHdrHeadroom() {
+   196	  float hdr_luminance[3]{kDefaultMaxLuminance, kDefaultMaxLuminance, 0.F};
+   197	  GetEdid()->GetHdrLuminance(&hdr_luminance[0], &hdr_luminance[1],
+   198	                             &hdr_luminance[2]);
+   199	  float max_lum = hdr_luminance[0] > 0.F ? hdr_luminance[0]
+   200	                                         : kDefaultMaxLuminance;
+   201	  hdr_headroom_ = max_lum / kHdrReferenceLuminance;
+   202	}
+   203	
+   204	void HwcDisplay::SetOutputType(OutputType hdr_output_type) {
+   205	  if (!has_hdr_support_) {
+   206	    hdr_headroom_ = {};
+   207	    hdr_metadata_ = std::make_shared<hdr_output_metadata>();
+   208	    min_bpc_ = 6;
+   209	    transfer_func_ = TransferFunction::kSrgb;
+   210	    colorspace_ = forced_color_mode_
+   211	                      ? ColorUtil::ToHwcColorspace(forced_color_mode_.value())
+   212	                      : ColorUtil::ToHwcColorspace(color_mode_);
+   213	    return;
+   214	  }
+   215	
+   216	  switch (hdr_output_type) {
+   217	    case OutputType::kHdr10: {
+   218	      SetHdrHeadroom();
+   219	      SetHdrOutputMetadata(kBt2020Gamut, TransferFunction::kPq);
+   220	      min_bpc_ = 8;
+   221	      colorspace_ = HwcColorspace::kBt2020;
+   222	      break;
+   223	    }
+   224	    case OutputType::kSystem: {
+   225	      std::vector<ui::Hdr> hdr_types;
+   226	      GetEdid()->GetSupportedHdrTypes(hdr_types);
+   227	      if (hdr_types.empty() && !forced_color_mode_) {
+   228	        SetHdrOutputMetadata(kBt2020Gamut, TransferFunction::kSrgb);
+   229	        min_bpc_ = 6;
+   230	        colorspace_ = HwcColorspace::kBt2020;
+=== HwcDisplay.cpp 380-415 ===
+   380	
+   381	  /* In current drm_hwc design in case previous frame layer was not validated as
+   382	   * a CLIENT, it is used by display controller (Front buffer). We have to store
+   383	   * this state to provide the CLIENT with the release fences for such buffers.
+   384	   */
+   385	  for (auto &l : layers_) {
+   386	    l.second.SetPriorBufferScanOutFlag(l.second.GetValidatedType() !=
+   387	                                       CompositionType::kClient);
+   388	  }
+   389	
+   390	  if (boot_animation_state_ == BootAnimationState::kCleanup) {
+   391	    boot_animation_state_ = BootAnimationState::kInactive;
+   392	    if (has_hdr_support_) {
+   393	      SetOutputType(OutputType::kSystem);
+   394	    }
+   395	  }
+   396	
+   397	  // Notify the flattening controller of a new frame.
+   398	  if (flatcon_) {
+   399	    if (layers_.size() <= 1) {
+   400	      flatcon_->DisableFlattening();
+   401	    } else {
+   402	      flatcon_->NewFrame();
+   403	    }
+   404	  }
+   405	
+   406	  auto [composition,
+   407	        short_circuited] = pipeline_->planner->ValidateDisplay(this);
+   408	  validated_composition_.emplace(std::move(composition));
+   409	  if (!short_circuited) {
+   410	    last_presented_composition_.SetRequestedContext(
+   411	        ValidationRequestContext(*this, GetOrderLayersByZPos()));
+   412	  }
+   413	
+   414	  // Iterate through the layers to find which layers actually changed.
+   415	  std::vector<ChangedLayer> changed_layers;
+=== HwcDisplay.cpp 860-915 ===
+   860	                     (!color_modes.empty() ||
+   861	                      (forced_color_mode_ &&
+   862	                       forced_color_mode_.value() != ColorMode::kNative));
+   863	}
+   864	
+   865	void HwcDisplay::InitHdrSupported() {
+   866	  if (IsInHeadlessMode()) {
+   867	    has_hdr_support_ = false;
+   868	    return;
+   869	  }
+   870	
+   871	  if (!GetPipe().connector || !GetPipe().connector->Get()) {
+   872	    has_hdr_support_ = false;
+   873	    return;
+   874	  }
+   875	
+   876	  const bool hdr_sysprop_enabled = GetPipe().connector->Get()->IsExternal()
+   877	                                       ? hwc_->GetResMan().ExternalHdrEnabled()
+   878	                                       : hwc_->GetResMan()
+   879	                                             .PersistentHdrEnabled();
+   880	  if (!hdr_sysprop_enabled) {
+   881	    has_hdr_support_ = false;
+   882	    return;
+   883	  }
+   884	
+   885	  if (pipeline_->capabilities) {
+   886	    auto override_types = pipeline_->capabilities->GetHdrTypesOverride();
+   887	    if (override_types.has_value()) {
+   888	      has_hdr_support_ = !override_types->empty();
+   889	      ALOGI("InitHdrSupported: using backend override: has_hdr_support_=%d",
+   890	            has_hdr_support_);
+   891	      return;
+   892	    }
+   893	  }
+   894	
+   895	  bool crtc_gamma = GetPipe().crtc && GetPipe().crtc->Get() &&
+   896	                    GetPipe().crtc->Get()->GetGammaLutProperty() &&
+   897	                    GetPipe().crtc->Get()->GetGammaLutSizeProperty();
+   898	  std::vector<ui::Hdr> hdr_types;
+   899	  GetEdid()->GetSupportedHdrTypes(hdr_types);
+   900	
+   901	  // TODO check for HDR types
+   902	  has_hdr_support_ = use_color_pipeline_ && crtc_gamma && has_wcg_support_ &&
+   903	                     GetPipe()
+   904	                         .connector->Get()
+   905	                         ->GetHdrOutputMetadataProperty() &&
+   906	                     GetPipe().connector->Get()->GetColorspaceProperty() &&
+   907	                     (!hdr_types.empty() ||
+   908	                      (forced_color_mode_ &&
+   909	                       forced_color_mode_.value() != ColorMode::kNative));
+   910	}
+   911	
+   912	bool HwcDisplay::Init() {
+   913	  boot_animation_state_ = BootAnimationState::kActive;
+   914	
+   915	  if (!is_virtual_) {
+=== HwcDisplay.cpp 1075-1120 ===
+  1075	  return count != 0;
+  1076	}
+  1077	
+  1078	auto HwcDisplay::GetColorModes() const -> std::vector<ColorMode> {
+  1079	  if (IsInHeadlessMode()) {
+  1080	    return {ColorMode::kNative};
+  1081	  }
+  1082	
+  1083	  // Return the backend overrides if they exist.
+  1084	  if (GetPipe().capabilities != nullptr) {
+  1085	    auto color_mode_overrides = GetPipe().capabilities->GetColorModeOverrides();
+  1086	    if (color_mode_overrides) {
+  1087	      ALOGI("Using backend ColorMode overrides");
+  1088	      return color_mode_overrides.value();
+  1089	    }
+  1090	  }
+  1091	
+  1092	  if (!hwc_->GetResMan().UseColorPipeline()) {
+  1093	    return {ColorMode::kNative};
+  1094	  }
+  1095	
+  1096	  // If forced_color_mode_ is set, override the color modes.
+  1097	  if (forced_color_mode_.has_value()) {
+  1098	    std::set<ColorMode> modes;
+  1099	    modes.emplace(ColorMode::kNative);
+  1100	    modes.emplace(ColorMode::kSrgb);
+  1101	    modes.emplace(forced_color_mode_.value());
+  1102	    return {modes.begin(), modes.end()};
+  1103	  }
+  1104	
+  1105	  if (!GetPipe().connector->Get()->GetColorspaceProperty()) {
+  1106	    return {ColorMode::kNative};
+  1107	  }
+  1108	
+  1109	  // TODO: refactor to use set instead of vector
+  1110	  std::vector<ColorMode> modes;
+  1111	  GetEdid()->GetColorModes(modes);
+  1112	
+  1113	  if (modes.empty()) {
+  1114	    return {ColorMode::kNative};
+  1115	  }
+  1116	
+  1117	  modes.emplace_back(ColorMode::kSrgb);
+  1118	  return modes;
+  1119	}
+  1120	
+=== HwcDisplay.cpp 1650-1675 ===
+  1650	  if (IsInHeadlessMode()) {
+  1651	    return false;
+  1652	  }
+  1653	  if (pipeline_ && pipeline_->capabilities) {
+  1654	    const auto ctm_override =
+  1655	        pipeline_->capabilities->GetHardwareColorTransformOverride();
+  1656	    if (ctm_override.has_value()) {
+  1657	      return *ctm_override;
+  1658	    }
+  1659	  }
+  1660	  return UseColorPipeline() && GetPipe().crtc && GetPipe().crtc->Get() &&
+  1661	         GetPipe().crtc->Get()->GetCtmProperty() &&
+  1662	         GetPipe().crtc->Get()->GetCtmOffsetProperty();
+  1663	}
+  1664	
+  1665	bool HwcDisplay::CtmByGpu() const {
+  1666	  if (client_color_matrix_ == GetIdentityCtmPtr())
+  1667	    return false;
+  1668	
+  1669	  if (HasHardwareColorTransform())
+  1670	    return false;
+  1671	
+  1672	  if (GetPipe().crtc->Get()->GetCtmProperty() && !client_ctm_has_offset_)
+  1673	    return false;
+  1674	
+  1675	  if (hwc_->GetResMan().GetCtmHandling() == CtmHandling::kDrmOrIgnore)
+=== HwcDisplay.cpp 1000-1045 ===
+  1000	      return false;
+  1001	    }
+  1002	
+  1003	    const HwcConfigParameters params = {
+  1004	        .use_color_pipeline = Properties::UseColorPipeline(),
+  1005	        .persistent_hdr_enabled = Properties::PersistentHdrEnabled(),
+  1006	        .external_hdr_enabled = Properties::ExternalHdrEnabled(),
+  1007	        .capabilities = pipeline_->capabilities.get(),
+  1008	        .min_refresh_rate = Properties::MinRefreshRate(),
+  1009	        .max_refresh_rate = Properties::MaxRefreshRate(),
+  1010	        .force_disable_mrr = Properties::ForceDisableMrr(),
+  1011	    };
+  1012	    auto configs = configs_generator_.GenerateDisplayConfigs(*connector,
+  1013	                                                             params);
+  1014	    if (!configs) {
+  1015	      return false;
+  1016	    }
+  1017	    configs_ = std::move(*configs);
+  1018	  }
+  1019	
+  1020	  InitForcedColorMode();
+  1021	  InitUseColorPipeline();
+  1022	  InitWcgSupported();
+  1023	  InitHdrSupported();
+  1024	
+  1025	  static constexpr ColorMode kDefaultColorMode = ColorMode::kSrgb;
+  1026	  SetColorMode(kDefaultColorMode, ui::RenderIntent::COLORIMETRIC);
+  1027	
+  1028	  if (SetConfig(configs_.preferred_config_id) !=
+  1029	      HwcDisplay::ConfigError::kNone) {
+  1030	    return false;
+  1031	  }
+  1032	
+  1033	  if (!IsInHeadlessMode() && GetPipe().connector->Get()->IsInternal()) {
+  1034	    SetConfigGroupsForActiveConfig();
+  1035	  }
+  1036	
+  1037	  return true;
+  1038	}
+  1039	
+  1040	std::optional<PanelOrientation> HwcDisplay::getDisplayPhysicalOrientation()
+  1041	    const {
+  1042	  if (IsInHeadlessMode()) {
+  1043	    // The pipeline can be nullptr in headless mode, so return the default
+  1044	    // "normal" mode.
+  1045	    return PanelOrientation::kModePanelOrientationNormal;
+=== SurfaceFlinger getHdrCapabilities / hdr10plus ===
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/SurfaceFlinger.cpp:1434:            filterHdrTypes(display->getHdrCapabilities().getSupportedHdrTypes(), outMode);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/SurfaceFlinger.cpp:1436:            excludeDolbyVisionIf4k30Present(display->getHdrCapabilities().getSupportedHdrTypes(),
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/SurfaceFlinger.cpp:1456:    info->hdrCapabilities = filterOut4k30(display->getHdrCapabilities());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/SurfaceFlinger.cpp:4832:        getHwComposer().getHdrCapabilities(*id, &creationArgs.hdrCapabilities);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.cpp:384:HdrCapabilities DisplayDevice::getHdrCapabilities() const {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.cpp:386:            mCompositionDisplay->getDisplayColorProfile()->getHdrCapabilities();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/tests/unittests/SurfaceFlinger_SetupNewDisplayDeviceInternalTest.cpp:69:        EXPECT_CALL(*test->mComposer, getHdrCapabilities(_, _, _, _, _))
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/tests/unittests/SurfaceFlinger_SetupNewDisplayDeviceInternalTest.cpp:87:        EXPECT_CALL(*test->mComposer, getHdrCapabilities(Display::HWC_DISPLAY_ID, _, _, _, _))
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/tests/unittests/SurfaceFlinger_SetupNewDisplayDeviceInternalTest.cpp:102:        EXPECT_CALL(*test->mComposer, getHdrCapabilities(Display::HWC_DISPLAY_ID, _, _, _, _))
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/tests/unittests/SurfaceFlinger_SetupNewDisplayDeviceInternalTest.cpp:117:        EXPECT_CALL(*test->mComposer, getHdrCapabilities(Display::HWC_DISPLAY_ID, _, _, _, _))
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/tests/unittests/AidlComposerHalTest.cpp:82:    MOCK_METHOD(ndk::ScopedAStatus, getHdrCapabilities, (int64_t, composer3::HdrCapabilities*),
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/tests/unittests/AidlComposerHalTest.cpp:247:TEST_F(AidlComposerHalTest, getHdrCapabilities_ReturnsUnsupported) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/tests/unittests/AidlComposerHalTest.cpp:252:    EXPECT_CALL(*mMockComposerClient, getHdrCapabilities(displayId, _))
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/tests/unittests/AidlComposerHalTest.cpp:261:    // Verifies that getHdrCapabilities correctly handles the UNSUPPORTED error
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/tests/unittests/AidlComposerHalTest.cpp:263:    auto error = mAidlComposer->getHdrCapabilities(display, &types, &maxLuminance,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/tests/unittests/DisplayTransactionTestHelpers.h:667:        EXPECT_CALL(*test->mComposer, getHdrCapabilities(_, _, _, _, _)).Times(0);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/tests/unittests/DisplayTransactionTestHelpers.h:680:        EXPECT_CALL(*test->mComposer, getHdrCapabilities(Display::HWC_DISPLAY_ID, _, _, _, _))
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/tests/unittests/mock/DisplayHardware/MockHWC2.h:63:    MOCK_METHOD(hal::Error, getHdrCapabilities, (android::HdrCapabilities *), (const, override));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/tests/unittests/mock/DisplayHardware/MockComposer.h:83:    MOCK_METHOD5(getHdrCapabilities, Error(Display, std::vector<Hdr>*, float*, float*, float*));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/tests/unittests/mock/DisplayHardware/MockHWComposer.h:72:    MOCK_METHOD(status_t, getHdrCapabilities, (HalDisplayId, HdrCapabilities*), (override));
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/tests/end2end/test_framework/hwc3/FakeComposer.cpp:457:    auto getHdrCapabilities(int64_t in_display,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/tests/end2end/test_framework/hwc3/delegators/ComposerClient.h:133:    auto getHdrCapabilities(int64_t in_display, ::aidl::android::hardware::graphics::composer3::HdrCapabilities* _aidl_return) -> ::ndk::ScopedAStatus override {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/tests/end2end/test_framework/hwc3/delegators/ComposerClient.h:134:        return delegator()->template operator()<&IComposerClient::getHdrCapabilities>(in_display, _aidl_return);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayDevice.h:190:    HdrCapabilities getHdrCapabilities() const;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:275:                  profile.getHdrCapabilities().getDesiredMaxLuminance());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:277:                  profile.getHdrCapabilities().getDesiredMaxAverageLuminance());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:279:                  profile.getHdrCapabilities().getDesiredMinLuminance());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:291:        EXPECT_EQ(1001.f, profile.getHdrCapabilities().getDesiredMaxLuminance());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:292:        EXPECT_EQ(1002.f, profile.getHdrCapabilities().getDesiredMaxAverageLuminance());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/DisplayColorProfileTest.cpp:293:        EXPECT_EQ(1003.f, profile.getHdrCapabilities().getDesiredMinLuminance());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/tests/OutputTest.cpp:3681:        EXPECT_CALL(*mDisplayColorProfile, getHdrCapabilities())
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/include/compositionengine/DisplayColorProfile.h:85:    virtual const HdrCapabilities& getHdrCapabilities() const = 0;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/include/compositionengine/impl/DisplayColorProfile.h:56:    const HdrCapabilities& getHdrCapabilities() const override;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/include/compositionengine/mock/DisplayColorProfile.h:44:    MOCK_CONST_METHOD0(getHdrCapabilities, const HdrCapabilities&());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/DisplayColorProfile.cpp:265:const HdrCapabilities& DisplayColorProfile::getHdrCapabilities() const {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/DisplayColorProfile.cpp:393:    dumpVal(out, "hdr10plus", hasHDR10PlusSupport());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp:1567:            : mDisplayColorProfile->getHdrCapabilities().getDesiredMaxLuminance();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/Output.cpp:1569:            mDisplayColorProfile->getHdrCapabilities().getDesiredMaxLuminance();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayHardware/ComposerHal.h:158:    virtual Error getHdrCapabilities(Display display, std::vector<Hdr>* outHdrTypes,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayHardware/HidlComposerHal.cpp:545:Error HidlComposer::getHdrCapabilities(Display display, std::vector<Hdr>* outHdrTypes,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayHardware/HidlComposerHal.cpp:550:        mClient_2_3->getHdrCapabilities_2_3(display,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayHardware/HidlComposerHal.cpp:566:        mClient->getHdrCapabilities(display,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayHardware/AidlComposerHal.h:100:    Error getHdrCapabilities(Display display, std::vector<Hdr>* outHdrTypes, float* outMaxLuminance,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayHardware/HWComposer.h:203:    virtual status_t getHdrCapabilities(HalDisplayId, HdrCapabilities* outCapabilities) = 0;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/DisplayHardware/HWComposer.h:428:    status_t getHdrCapabilities(HalDisplayId, HdrCapabilities* outCapabilities) override;
+=== ui::Hdr definition ===
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include_types/ui/HdrRenderTypeUtils.h:27:enum class HdrMetadataOptions : uint32_t {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include_types/ui/HdrRenderTypeUtils.h-28-    None = 0,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include_types/ui/HdrRenderTypeUtils.h-29-    HasHdrMetadata = 1 << 0,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include_types/ui/HdrRenderTypeUtils.h-30-    HasSmpte2094_50 = 1 << 1,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include_types/ui/HdrRenderTypeUtils.h-31-};
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include_types/ui/HdrRenderTypeUtils.h-32-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include_types/ui/HdrRenderTypeUtils.h:33:enum class HdrRenderType {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include_types/ui/HdrRenderTypeUtils.h-34-    SDR,         // just render to SDR
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include_types/ui/HdrRenderTypeUtils.h-35-    DISPLAY_HDR, // HDR by extended brightness
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include_types/ui/HdrRenderTypeUtils.h-36-    GENERIC_HDR  // tonemapped HDR
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include_types/ui/HdrRenderTypeUtils.h-37-};
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include_types/ui/HdrRenderTypeUtils.h-38-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include_types/ui/HdrRenderTypeUtils.h-39-/***
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include_types/ui/HdrRenderTypeUtils.h-40- * A helper function to classify how we treat the result based on params.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include_types/ui/HdrRenderTypeUtils.h-41- *
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include_types/ui/HdrRenderTypeUtils.h-42- * @param dataspace the dataspace
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include_types/ui/HdrRenderTypeUtils.h-43- * @param pixelFormat optional, in case there is no source buffer.
+=== TB371FC displayconfig / luminance ===
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/migration/first-stage/firmware.sha256:14:613dd6c2c9a606d32849231c14cc249d9dd9dac2d588e84206053ce6d1a4756a  lib/firmware/qcom/sm8250/cdsp.b03
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/rro/TB371FCFramework/res/xml/power_profile.xml:31:        <value>54.56</value> <!-- 1420800 kHz -->
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/power/diagnostics/MM8013-sync.csv:14:1151.68,26,3817000,-342000,Charging,2340000,201,26,3816,2,201,running
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/power/diagnostics/MM8013-sync.csv:17:1166.71,27,3817000,-348000,Charging,2342000,201,27,3817,2,201,running
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/power/diagnostics/MM8013-sync.csv:18:1171.71,27,3817000,-353000,Charging,2342000,201,27,3817,2,201,running
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/power/diagnostics/MM8013-sync.csv:25:1206.69,27,3818000,-342000,Charging,2346000,199,27,3817,2,201,running
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/power/diagnostics/MM8013-sync.csv:46:1311.69,27,3815000,-342000,Charging,2349000,199,27,3809,2,199,running
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/power/diagnostics/MM8013-sync.csv:51:1336.71,27,3816000,-342000,Charging,2351000,199,27,3809,2,199,running
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/power/diagnostics/USB-quiet.csv:13:1843.71,Charging,27,-342000,3820000,2386000,197,NA,NA,NA,NA,3444000,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,1,NA,NA,NA,Not charging,NA,NA,0,NA,NA,NA,NA,NA,0,0,NA,NA,NA,NA,0,5000000,NA,NA,NA,NA,NA,1,0,NA,[C] PD PD_PPS PD_SPR_AVS PD_PPS_SPR_AVS,0,2,27,3815,0.0,0.802
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/power/diagnostics/USB-quiet.csv:53:2043.73,Charging,27,-342000,3821000,2403000,196,NA,NA,NA,NA,3444000,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA,1,NA,NA,NA,Not charging,NA,NA,0,NA,NA,NA,NA,NA,0,0,NA,NA,NA,NA,0,5000000,NA,NA,NA,NA,NA,1,0,NA,[C] PD PD_PPS PD_SPR_AVS PD_PPS_SPR_AVS,0,2,27,3815,0.0,0.0
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/power/diagnostics/M1-power-attach.csv:16:10668.27,26,3804000,-342000,Charging,2328000,168,0,1,default,[C] PD PD_PPS PD_SPR_AVS PD_PPS_SPR_AVS,5000000,0,0,Not charging,5434,2722,0,5439,2726,2,26,3795,
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/power/diagnostics/M1-power-attach.csv:19:10683.23,26,3807000,-342000,Charging,2329000,168,0,1,default,[C] PD PD_PPS PD_SPR_AVS PD_PPS_SPR_AVS,5000000,0,0,Not charging,5434,2722,0,5439,2726,2,26,3795,
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/power/diagnostics/M1-power-attach.csv:38:10778.25,26,3808000,-342000,Charging,2337000,169,0,1,default,[C] PD PD_PPS PD_SPR_AVS PD_PPS_SPR_AVS,5000000,0,0,Not charging,5434,2722,0,5439,2726,2,26,3807,
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/power/diagnostics/M1-power-attach.csv:48:10828.24,27,3809000,-347000,Charging,2342000,169,0,1,default,[C] PD PD_PPS PD_SPR_AVS PD_PPS_SPR_AVS,5000000,0,0,Not charging,5434,2722,0,5439,2726,2,26,3807,
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/power/diagnostics/M1-power-attach.csv:49:10833.24,27,3806000,-344000,Charging,2342000,169,0,1,default,[C] PD PD_PPS PD_SPR_AVS PD_PPS_SPR_AVS,5000000,0,0,Not charging,5434,2722,0,5439,2726,2,27,3805,
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/power/diagnostics/M1-power-attach.csv:79:10983.27,27,3810000,-342000,Charging,2355000,170,0,1,default,[C] PD PD_PPS PD_SPR_AVS PD_PPS_SPR_AVS,5000000,0,0,Not charging,5434,2722,0,5439,2726,2,27,3805,
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/power/diagnostics/M1-power-attach.csv:83:11003.24,27,3810000,-342000,Charging,2357000,170,0,1,default,[C] PD PD_PPS PD_SPR_AVS PD_PPS_SPR_AVS,5000000,0,0,Not charging,5434,2722,0,5439,2726,2,27,3805,
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/power/diagnostics/M1-power-attach.csv:134:11258.33,27,3813000,-342000,Charging,2380000,172,0,1,default,[C] PD PD_PPS PD_SPR_AVS PD_PPS_SPR_AVS,5000000,0,0,Not charging,5434,2722,0,5439,2726,2,27,3805,
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/camera/rear/ReaderTest.cpp:58:    if (w != kWidthY || h != kHeightY || format != AIMAGE_FORMAT_YUV_420_888 ||
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/camera/rear/ReaderTest.cpp:169:    int rc = AImageReader_newWithUsage(kWidthY, kHeightY, AIMAGE_FORMAT_YUV_420_888,
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/camera/rear/RearPipeline.cpp:55:        s.format != HAL_PIXEL_FORMAT_YCBCR_420_888) return -EINVAL;
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/camera/rear/PreviewTest.cpp:126:    desc.format = AHARDWAREBUFFER_FORMAT_Y8Cb8Cr8_420;
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/camera/rear/PreviewTest.cpp:185:    puts("REAR_AHB_YUV420_PASS");
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/camera/rear/README.md:100:The production static library accepts YUV420 buffers already imported by
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/camera/rear/Mapper.cpp:26:        static_cast<int32_t>(format) != HAL_PIXEL_FORMAT_YCbCr_420_888)
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/camera/rear/RequestTest.cpp:48:        desc.format = AHARDWAREBUFFER_FORMAT_Y8Cb8Cr8_420;
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/camera/rear/RequestTest.cpp:265:    s.format = HAL_PIXEL_FORMAT_YCBCR_420_888;
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/camera/aidl/CameraProvider.cpp:167:        HAL_PIXEL_FORMAT_YCbCr_420_888,
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/camera/aidl/CameraProvider.cpp:174:        if (fmt == HAL_PIXEL_FORMAT_BLOB || fmt == HAL_PIXEL_FORMAT_YCbCr_420_888) {
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/camera/aidl/CameraProvider.cpp:419:            hs.overrideFormat = PixelFormat::YCBCR_420_888;
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/camera/aidl/CameraProvider.cpp:422:            info.format = HAL_PIXEL_FORMAT_YCbCr_420_888;
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/camera/aidl/CameraProvider.cpp:692:    static constexpr int kCoarsePos[] = {180, 260, 340, 420, 500, 580, 660, 740};
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/camera/aidl/CameraProvider.cpp:737:    // Use true full-resolution bilinear demosaic whenever a still JPEG or YUV_420_888
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/camera/aidl/CameraProvider.cpp:746:                 it->second.format == HAL_PIXEL_FORMAT_YCbCr_420_888)) {
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/camera/aidl/CameraProvider.cpp:906:                scaleRgbToYuv420(img, static_cast<uint8_t*>(ycbcr.y),
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/camera/aidl/CamssSensor.cpp:69:        .rawWidth = 4208,
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/camera/aidl/CamssSensor.cpp:789:void scaleRgbToYuv420(const RgbImage& src, uint8_t* yDst, uint32_t yStride,
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/camera/aidl/CamssSensor.h:115:// Scaling & encoding utilities (RGB24 -> YCbCr_420_888, RGBX_8888, JPEG BLOB).
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/camera/aidl/CamssSensor.h:116:void scaleRgbToYuv420(const RgbImage& src, uint8_t* yDst, uint32_t yStride,
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/audio/audio_policy_volumes.xml:27:        <point>0,-4200</point>
+=== shade47 scripts ===
+/mnt/e/TB371FC-Repair-1219/live-01a293b9-r4/shade47/native-build/:
+total 1224
+drwxrwxrwx 1 root root   4096 Dec 21 00:04 .
+drwxrwxrwx 1 root root   4096 Dec 20 18:23 ..
+-rwxrwxrwx 1 root root   4956 Dec 20 18:43 HANDOFF.md
+-rwxrwxrwx 1 root root  11940 Dec 20 18:28 apt.plan
+-rwxrwxrwx 1 root root     47 Dec 20 18:24 base-fetch.log
+drwxrwxrwx 1 root root   4096 Dec 20 18:24 base.git
+-rwxrwxrwx 1 root root    151 Dec 20 18:25 bootset.list
+-rwxrwxrwx 1 root root   3039 Dec 20 18:30 checkout.py
+-rwxrwxrwx 1 root root   3643 Dec 20 18:33 common-apps.list
+-rwxrwxrwx 1 root root  11022 Dec 20 18:31 external-core.list
+-rwxrwxrwx 1 root root   2685 Dec 20 18:25 fetch47.py
+-rwxrwxrwx 1 root root   4731 Dec 20 18:30 frameworks.list
+drwxrwxrwx 1 root root   4096 Dec 20 21:17 logs
+-rwxrwxrwx 1 root root 111632 Dec 20 18:22 manifest-a17.xml
+drwxrwxrwx 1 root root   4096 Dec 20 18:23 manifest.git
+drwxrwxrwx 1 root root   4096 Dec 20 21:18 meta
+-rwxrwxrwx 1 root root   1181 Dec 20 18:28 packages47.py
+drwxrwxrwx 1 root root   4096 Dec 20 21:18 packs
+-rwxrwxrwx 1 root root     78 Dec 20 18:35 priority.list
+-rwxrwxrwx 1 root root    648 Dec 20 21:15 r5-board-align-aidl.patch
+-rwxrwxrwx 1 root root 409600 Dec 20 20:37 r5-board-sources.tar
+-rwxrwxrwx 1 root root  30720 Dec 21 00:04 r5-gestures-2.tar
+-rwxrwxrwx 1 root root    474 Dec 20 23:14 r5-inputstudy-r1.sha256
+-rwxrwxrwx 1 root root  40960 Dec 20 23:14 r5-inputstudy-r1.tar
+-rwxrwxrwx 1 root root    627 Dec 20 23:27 r5-inputstudy-r2.sha256
+-rwxrwxrwx 1 root root  51200 Dec 20 23:27 r5-inputstudy-r2.tar
+-rwxrwxrwx 1 root root    627 Dec 20 23:48 r5-inputstudy-r3.sha256
+-rwxrwxrwx 1 root root  51200 Dec 20 23:48 r5-inputstudy-r3.tar
+-rwxrwxrwx 1 root root    627 Dec 20 23:53 r5-inputstudy-r4.sha256
+-rwxrwxrwx 1 root root  51200 Dec 20 23:53 r5-inputstudy-r4.tar
+-rwxrwxrwx 1 root root    627 Dec 21 00:02 r5-inputstudy-r5.sha256
+-rwxrwxrwx 1 root root  51200 Dec 21 00:02 r5-inputstudy-r5.tar
+-rwxrwxrwx 1 root root    443 Dec 20 22:58 r5-log-action.patch
+-rwxrwxrwx 1 root root    130 Dec 20 22:58 r5-log-after.txt
+-rwxrwxrwx 1 root root    130 Dec 20 22:58 r5-log-before.txt
+-rwxrwxrwx 1 root root 225280 Dec 20 20:34 r5-power-lib.tar
+-rwxrwxrwx 1 root root  30720 Dec 20 23:31 r5-scope-gestures.tar
+-rwxrwxrwx 1 root root    342 Dec 20 21:48 r5-systemui-only.patch
+-rwxrwxrwx 1 root root  51200 Dec 20 23:41 r5-systemui-tests.tar
+-rwxrwxrwx 1 root root    646 Dec 20 21:52 r5-ui-scope-2.patch
+-rwxrwxrwx 1 root root    957 Dec 20 22:44 r5-ui-scope-3.patch
+-rwxrwxrwx 1 root root  30720 Dec 20 21:28 r5-variants.tar
+-rwxrwxrwx 1 root root    790 Dec 20 18:37 retry47.py
+-rwxrwxrwx 1 root root    557 Dec 20 18:31 toolset2.list
+-rwxrwxrwx 1 root root    158 Dec 20 18:26 toolslinux.list
+drwxrwxrwx 1 root root   4096 Dec 20 18:28 ubuntu
+-rwxrwxrwx 1 root root    775 Dec 20 18:27 ui-base.list
+-rwxrwxrwx 1 root root   1242 Dec 20 18:36 vendor-verified.sha256
+
+/mnt/e/TB371FC-Repair-1219/live-1221-fc-r5/shade47/:
+total 1116
+drwxrwxrwx 1 root root  4096 Dec 21 00:51 .
+drwxrwxrwx 1 root root  4096 Dec 21 09:26 ..
+-rwxrwxrwx 1 root root   648 Dec 20 21:15 00-board-align-aidl-build.patch
+-rwxrwxrwx 1 root root   311 Dec 20 22:44 00-match-installed-resource-product.patch
+-rwxrwxrwx 1 root root   304 Dec 20 21:52 00-systemui-only-disable-sample-install.patch
+-rwxrwxrwx 1 root root   342 Dec 20 21:48 00-systemui-only-no-vendor-packaging.patch
+-rwxrwxrwx 1 root root   613 Dec 20 19:58 01-display-combine.patch

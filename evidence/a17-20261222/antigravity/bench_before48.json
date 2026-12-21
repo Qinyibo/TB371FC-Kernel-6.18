@@ -1,0 +1,115 @@
+{
+  "label": "before48",
+  "ts": 1797838054.7395763,
+  "before": "===TIME===\n1797838057.747593906\n===DISP===\n  mModeSwitchingType: SWITCHING_TYPE_WITHIN_GROUPS\n    mDefaultRefreshRate: 60.0\n    mDefaultPeakRefreshRate: 144.0\n===SF===\n    pacesetterDisplayId=0\n    touchTimer=200.000 ms\n           app phase:     20277776 ns\t         SF phase:     12333332 ns\n     early app phase:     20277776 ns\t   early SF phase:     12333332 ns\n  GL early app phase:     20277776 ns\tGL early SF phase:     12333332 ns\n    renderRate=48.00 Hz\n    activeMode={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}\n    Total missed frame count: 14\n    HWC missed frame count: 9\n    GPU missed frame count: 14\nmWorkDuration=12.89 mReadyDuration=8.50 last vsync time -823529.62ms relative to now\nVsyncSchedule for pacesetter 0:\n    renderRate=48.00 Hz\n    activeMode={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}\n===CPU===\npolicy0 gov=schedutil cur=1612800 max=1804800\npolicy4 gov=schedutil cur=2419200 max=2419200\npolicy7 gov=schedutil cur=844800 max=3187200\n===DEVFREQ===\n1d84000.ufshc gov=simple_ondemand cur=37500000 max=300000000\n3d00000.gpu gov=simple_ondemand cur=305000000 max=670000000\n===THERM===\ncpu0-thermal=20200\ncpu7-top-thermal=19800\ncpu4-bottom-thermal=21400\ncpu5-bottom-thermal=21400\ncpu6-bottom-thermal=19400\ncpu7-bottom-thermal=19400\ncpu1-thermal=20200\nmm8013=14500\ncpu2-thermal=19800\ncpu3-thermal=21000\ncpu4-top-thermal=24100\ncpu5-top-thermal=20600\ncpu6-top-thermal=20200\n===BAT===\ncapacity=\nvoltage_now=\ncurrent_now=\nstatus=\ntemp=\n===DMESG_ERR===\n[    0.769887] arm-smmu 15000000.iommu: probing hardware configuration...\n[    0.769895] arm-smmu 15000000.iommu: SMMUv2 with:\n[    0.769907] arm-smmu 15000000.iommu: \tstage 1 translation\n[    0.769912] arm-smmu 15000000.iommu: \tcoherent table walk\n[    0.769917] arm-smmu 15000000.iommu: \tstream matching with 87 register groups\n[    0.769927] arm-smmu 15000000.iommu: \t74 context banks (0 stage-2 only)\n[    0.770267] arm-smmu 15000000.iommu: \tSupported page sizes: 0x61311000\n[    0.770273] arm-smmu 15000000.iommu: \tStage-1: 36-bit VA -> 36-bit IPA\n[    0.770323] arm-smmu 15000000.iommu: \tpreserved 0 boot mappings\n[    0.947323] msm_dsi ae96000.dsi: [drm:dsi_dev_probe] *ERROR* dsi_get_phy: phy driver is not ready",
+  "wake_check": "mWakefulness=Awake\n      showing=false",
+  "settings_cold": {
+    "launch_state": "COLD",
+    "total_ms": 442,
+    "wait_ms": 443
+  },
+  "mid_sf_settings": "renderRate=48.00 Hz\n    activeMode={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}\n    Total missed frame count: 22\n    HWC missed frame count: 17\n    GPU missed frame count: 18\n    renderRate=48.00 Hz\n    activeMode={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}",
+  "scroll_elapsed_s": 7.34,
+  "active_render_rate": "renderRate=48.00 Hz\n    activeMode={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}\n    renderRate=48.00 Hz\n    activeMode={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}",
+  "settings_warm": [
+    {
+      "launch_state": "HOT",
+      "total_ms": 55,
+      "wait_ms": 60
+    },
+    {
+      "launch_state": "HOT",
+      "total_ms": 48,
+      "wait_ms": 56
+    },
+    {
+      "launch_state": "HOT",
+      "total_ms": 53,
+      "wait_ms": 56
+    },
+    {
+      "launch_state": "HOT",
+      "total_ms": 64,
+      "wait_ms": 67
+    }
+  ],
+  "gfxinfo": {
+    "com.android.settings": {
+      "total_frames": 470,
+      "janky_frames": 8,
+      "janky_pct": 1.7,
+      "janky_legacy": 4,
+      "janky_legacy_pct": 0.85,
+      "p50_ms": 6,
+      "p90_ms": 9,
+      "p95_ms": 11,
+      "p99_ms": 21,
+      "missed_vsync": 0,
+      "slow_ui": 4,
+      "slow_draw": 2,
+      "deadline_missed": 8,
+      "gpu_p50_ms": 4,
+      "gpu_p90_ms": 6,
+      "gpu_p95_ms": 6,
+      "gpu_p99_ms": 6,
+      "profile_valid_rows": 116,
+      "stale_fc_lt_sc": 0,
+      "stale_gc_lt_cs": 0,
+      "vsync_delta_count": 106,
+      "vsync_delta_med_ms": 20.833,
+      "vsync_delta_p10_ms": 20.831,
+      "vsync_delta_p90_ms": 20.836
+    },
+    "com.android.launcher3": {
+      "total_frames": 281,
+      "janky_frames": 1,
+      "janky_pct": 0.36,
+      "janky_legacy": 0,
+      "janky_legacy_pct": 0.0,
+      "p50_ms": 5,
+      "p90_ms": 8,
+      "p95_ms": 8,
+      "p99_ms": 17,
+      "missed_vsync": 0,
+      "slow_ui": 0,
+      "slow_draw": 0,
+      "deadline_missed": 1,
+      "gpu_p50_ms": 3,
+      "gpu_p90_ms": 4,
+      "gpu_p95_ms": 4,
+      "gpu_p99_ms": 7,
+      "profile_valid_rows": 120,
+      "stale_fc_lt_sc": 0,
+      "stale_gc_lt_cs": 0,
+      "vsync_delta_count": 114,
+      "vsync_delta_med_ms": 20.833,
+      "vsync_delta_p10_ms": 20.832,
+      "vsync_delta_p90_ms": 20.835
+    },
+    "com.android.systemui": {
+      "total_frames": 73,
+      "janky_frames": 1,
+      "janky_pct": 1.37,
+      "janky_legacy": 1,
+      "janky_legacy_pct": 1.37,
+      "p50_ms": 5,
+      "p90_ms": 5,
+      "p95_ms": 6,
+      "p99_ms": 23,
+      "missed_vsync": 0,
+      "slow_ui": 1,
+      "slow_draw": 0,
+      "deadline_missed": 1,
+      "gpu_p50_ms": 1,
+      "gpu_p90_ms": 2,
+      "gpu_p95_ms": 2,
+      "gpu_p99_ms": 3,
+      "profile_valid_rows": 0,
+      "stale_fc_lt_sc": 0,
+      "stale_gc_lt_cs": 0
+    }
+  },
+  "sf_frametimeline_tail": "",
+  "after": "===TIME===\n1797838083.834757334\n===DISP===\n  mModeSwitchingType: SWITCHING_TYPE_WITHIN_GROUPS\n    mDefaultRefreshRate: 60.0\n    mDefaultPeakRefreshRate: 144.0\n===SF===\n    pacesetterDisplayId=0\n    touchTimer=200.000 ms\n           app phase:     20277776 ns\t         SF phase:     12333332 ns\n     early app phase:     20277776 ns\t   early SF phase:     12333332 ns\n  GL early app phase:     20277776 ns\tGL early SF phase:     12333332 ns\n    renderRate=48.00 Hz\n    activeMode={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}\n    Total missed frame count: 75\n    HWC missed frame count: 70\n    GPU missed frame count: 70\nmWorkDuration=12.89 mReadyDuration=8.50 last vsync time -291.12ms relative to now\nVsyncSchedule for pacesetter 0:\n    renderRate=48.00 Hz\n    activeMode={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}\n===CPU===\npolicy0 gov=schedutil cur=1804800 max=1804800\npolicy4 gov=schedutil cur=710400 max=2419200\npolicy7 gov=schedutil cur=2073600 max=3187200\n===DEVFREQ===\n1d84000.ufshc gov=simple_ondemand cur=37500000 max=300000000\n3d00000.gpu gov=simple_ondemand cur=305000000 max=670000000\n===THERM===\ncpu0-thermal=26100\ncpu7-top-thermal=26100\ncpu4-bottom-thermal=24900\ncpu5-bottom-thermal=28000\ncpu6-bottom-thermal=25700\ncpu7-bottom-thermal=25700\ncpu1-thermal=26100\nmm8013=14600\ncpu2-thermal=25300\ncpu3-thermal=27200\ncpu4-top-thermal=31900\ncpu5-top-thermal=26800\ncpu6-top-thermal=29600\n===BAT===\ncapacity=\nvoltage_now=\ncurrent_now=\nstatus=\ntemp=\n===DMESG_ERR===\n[    0.769887] arm-smmu 15000000.iommu: probing hardware configuration...\n[    0.769895] arm-smmu 15000000.iommu: SMMUv2 with:\n[    0.769907] arm-smmu 15000000.iommu: \tstage 1 translation\n[    0.769912] arm-smmu 15000000.iommu: \tcoherent table walk\n[    0.769917] arm-smmu 15000000.iommu: \tstream matching with 87 register groups\n[    0.769927] arm-smmu 15000000.iommu: \t74 context banks (0 stage-2 only)\n[    0.770267] arm-smmu 15000000.iommu: \tSupported page sizes: 0x61311000\n[    0.770273] arm-smmu 15000000.iommu: \tStage-1: 36-bit VA -> 36-bit IPA\n[    0.770323] arm-smmu 15000000.iommu: \tpreserved 0 boot mappings\n[    0.947323] msm_dsi ae96000.dsi: [drm:dsi_dev_probe] *ERROR* dsi_get_phy: phy driver is not ready",
+  "restored_wake": "mWakefulness=Dozing"
+}

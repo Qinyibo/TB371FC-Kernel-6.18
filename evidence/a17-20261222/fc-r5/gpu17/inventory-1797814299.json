@@ -1,0 +1,1683 @@
+{
+  "begin": {
+    "time": "2026-12-21T08:51:37+08:00",
+    "bootTag": "a5f6819a782e",
+    "dual": true,
+    "adbd": 713,
+    "interactive": true,
+    "screenOn": true,
+    "unlocked": true,
+    "muted": true,
+    "displayCount": 1,
+    "orientation": [
+      "1"
+    ],
+    "playing": 0
+  },
+  "checked": "2026-12-21T08:51:39+08:00",
+  "matchingTransports": true,
+  "gpu": {
+    "loader": "1.4.0",
+    "api": "1.3.359",
+    "gpu": "Turnip Adreno (TM) 650",
+    "driver": "Mesa 26.3.0-devel",
+    "deviceExtensions": [
+      "VK_AMD_buffer_marker",
+      "VK_ANDROID_external_memory_android_hardware_buffer",
+      "VK_ARM_rasterization_order_attachment_access",
+      "VK_EXT_4444_formats",
+      "VK_EXT_attachment_feedback_loop_dynamic_state",
+      "VK_EXT_attachment_feedback_loop_layout",
+      "VK_EXT_border_color_swizzle",
+      "VK_EXT_color_write_enable",
+      "VK_EXT_conditional_rendering",
+      "VK_EXT_custom_border_color",
+      "VK_EXT_custom_resolve",
+      "VK_EXT_debug_marker",
+      "VK_EXT_depth_clamp_control",
+      "VK_EXT_depth_clamp_zero_one",
+      "VK_EXT_depth_clip_control",
+      "VK_EXT_depth_clip_enable",
+      "VK_EXT_descriptor_buffer",
+      "VK_EXT_descriptor_indexing",
+      "VK_EXT_device_address_binding_report",
+      "VK_EXT_device_memory_report",
+      "VK_EXT_dynamic_rendering_unused_attachments",
+      "VK_EXT_extended_dynamic_state",
+      "VK_EXT_extended_dynamic_state2",
+      "VK_EXT_extended_dynamic_state3",
+      "VK_EXT_external_memory_dma_buf",
+      "VK_EXT_filter_cubic",
+      "VK_EXT_fragment_density_map",
+      "VK_EXT_fragment_density_map_offset",
+      "VK_EXT_global_priority",
+      "VK_EXT_global_priority_query",
+      "VK_EXT_graphics_pipeline_library",
+      "VK_EXT_hdr_metadata",
+      "VK_EXT_host_image_copy",
+      "VK_EXT_host_query_reset",
+      "VK_EXT_image_2d_view_of_3d",
+      "VK_EXT_image_compression_control",
+      "VK_EXT_image_drm_format_modifier",
+      "VK_EXT_image_robustness",
+      "VK_EXT_image_view_min_lod",
+      "VK_EXT_index_type_uint8",
+      "VK_EXT_inline_uniform_block",
+      "VK_EXT_legacy_dithering",
+      "VK_EXT_legacy_vertex_attributes",
+      "VK_EXT_line_rasterization",
+      "VK_EXT_load_store_op_none",
+      "VK_EXT_map_memory_placed",
+      "VK_EXT_memory_budget",
+      "VK_EXT_multi_draw",
+      "VK_EXT_multisampled_render_to_single_sampled",
+      "VK_EXT_mutable_descriptor_type",
+      "VK_EXT_nested_command_buffer",
+      "VK_EXT_non_seamless_cube_map",
+      "VK_EXT_physical_device_drm",
+      "VK_EXT_pipeline_creation_cache_control",
+      "VK_EXT_pipeline_creation_feedback",
+      "VK_EXT_present_mode_fifo_latest_ready",
+      "VK_EXT_primitive_restart_index",
+      "VK_EXT_primitive_topology_list_restart",
+      "VK_EXT_primitives_generated_query",
+      "VK_EXT_private_data",
+      "VK_EXT_provoking_vertex",
+      "VK_EXT_queue_family_foreign",
+      "VK_EXT_rasterization_order_attachment_access",
+      "VK_EXT_robustness2",
+      "VK_EXT_sample_locations",
+      "VK_EXT_sampler_filter_minmax",
+      "VK_EXT_scalar_block_layout",
+      "VK_EXT_separate_stencil_usage",
+      "VK_EXT_shader_atomic_float",
+      "VK_EXT_shader_demote_to_helper_invocation",
+      "VK_EXT_shader_module_identifier",
+      "VK_EXT_shader_replicated_composites",
+      "VK_EXT_shader_stencil_export",
+      "VK_EXT_shader_uniform_buffer_unsized_array",
+      "VK_EXT_shader_viewport_index_layer",
+      "VK_EXT_subgroup_size_control",
+      "VK_EXT_swapchain_maintenance1",
+      "VK_EXT_texel_buffer_alignment",
+      "VK_EXT_texture_compression_astc_hdr",
+      "VK_EXT_tooling_info",
+      "VK_EXT_transform_feedback",
+      "VK_EXT_vertex_attribute_divisor",
+      "VK_EXT_vertex_input_dynamic_state",
+      "VK_EXT_zero_initialize_device_memory",
+      "VK_GOOGLE_decorate_string",
+      "VK_GOOGLE_display_timing",
+      "VK_GOOGLE_hlsl_functionality1",
+      "VK_GOOGLE_user_type",
+      "VK_IMG_filter_cubic",
+      "VK_KHR_16bit_storage",
+      "VK_KHR_bind_memory2",
+      "VK_KHR_buffer_device_address",
+      "VK_KHR_compute_shader_derivatives",
+      "VK_KHR_copy_commands2",
+      "VK_KHR_create_renderpass2",
+      "VK_KHR_dedicated_allocation",
+      "VK_KHR_deferred_host_operations",
+      "VK_KHR_depth_clamp_zero_one",
+      "VK_KHR_depth_stencil_resolve",
+      "VK_KHR_descriptor_update_template",
+      "VK_KHR_device_group",
+      "VK_KHR_draw_indirect_count",
+      "VK_KHR_driver_properties",
+      "VK_KHR_dynamic_rendering",
+      "VK_KHR_dynamic_rendering_local_read",
+      "VK_KHR_external_fence",
+      "VK_KHR_external_fence_fd",
+      "VK_KHR_external_memory",
+      "VK_KHR_external_memory_fd",
+      "VK_KHR_external_semaphore",
+      "VK_KHR_external_semaphore_fd",
+      "VK_KHR_format_feature_flags2",
+      "VK_KHR_get_memory_requirements2",
+      "VK_KHR_global_priority",
+      "VK_KHR_image_format_list",
+      "VK_KHR_imageless_framebuffer",
+      "VK_KHR_incremental_present",
+      "VK_KHR_index_type_uint8",
+      "VK_KHR_internally_synchronized_queues",
+      "VK_KHR_line_rasterization",
+      "VK_KHR_load_store_op_none",
+      "VK_KHR_maintenance1",
+      "VK_KHR_maintenance2",
+      "VK_KHR_maintenance3",
+      "VK_KHR_maintenance4",
+      "VK_KHR_maintenance5",
+      "VK_KHR_maintenance6",
+      "VK_KHR_maintenance7",
+      "VK_KHR_maintenance8",
+      "VK_KHR_maintenance9",
+      "VK_KHR_map_memory2",
+      "VK_KHR_multiview",
+      "VK_KHR_pipeline_executable_properties",
+      "VK_KHR_pipeline_library",
+      "VK_KHR_present_id",
+      "VK_KHR_present_id2",
+      "VK_KHR_present_wait2",
+      "VK_KHR_push_descriptor",
+      "VK_KHR_relaxed_block_layout",
+      "VK_KHR_robustness2",
+      "VK_KHR_sampler_mirror_clamp_to_edge",
+      "VK_KHR_sampler_ycbcr_conversion",
+      "VK_KHR_separate_depth_stencil_layouts",
+      "VK_KHR_shader_clock",
+      "VK_KHR_shader_draw_parameters",
+      "VK_KHR_shader_expect_assume",
+      "VK_KHR_shader_float16_int8",
+      "VK_KHR_shader_float_controls",
+      "VK_KHR_shader_float_controls2",
+      "VK_KHR_shader_integer_dot_product",
+      "VK_KHR_shader_non_semantic_info",
+      "VK_KHR_shader_relaxed_extended_instruction",
+      "VK_KHR_shader_subgroup_extended_types",
+      "VK_KHR_shader_subgroup_rotate",
+      "VK_KHR_shader_subgroup_uniform_control_flow",
+      "VK_KHR_shader_terminate_invocation",
+      "VK_KHR_shared_presentable_image",
+      "VK_KHR_spirv_1_4",
+      "VK_KHR_storage_buffer_storage_class",
+      "VK_KHR_swapchain",
+      "VK_KHR_swapchain_maintenance1",
+      "VK_KHR_swapchain_mutable_format",
+      "VK_KHR_synchronization2",
+      "VK_KHR_timeline_semaphore",
+      "VK_KHR_unified_image_layouts",
+      "VK_KHR_uniform_buffer_standard_layout",
+      "VK_KHR_variable_pointers",
+      "VK_KHR_vertex_attribute_divisor",
+      "VK_KHR_vulkan_memory_model",
+      "VK_KHR_workgroup_memory_explicit_layout",
+      "VK_KHR_zero_initialize_workgroup_memory",
+      "VK_NV_compute_shader_derivatives",
+      "VK_QCOM_fragment_density_map_offset",
+      "VK_QCOM_multiview_per_view_render_areas",
+      "VK_QCOM_multiview_per_view_viewports",
+      "VK_QCOM_render_pass_shader_resolve",
+      "VK_VALVE_fragment_density_map_layered",
+      "VK_VALVE_mutable_descriptor_type"
+    ],
+    "instanceExtensions": [
+      "VK_EXT_debug_report",
+      "VK_EXT_debug_utils",
+      "VK_EXT_headless_surface",
+      "VK_EXT_surface_maintenance1",
+      "VK_EXT_swapchain_colorspace",
+      "VK_GOOGLE_surfaceless_query",
+      "VK_KHR_android_surface",
+      "VK_KHR_device_group_creation",
+      "VK_KHR_external_fence_capabilities",
+      "VK_KHR_external_memory_capabilities",
+      "VK_KHR_external_semaphore_capabilities",
+      "VK_KHR_get_physical_device_properties2",
+      "VK_KHR_get_surface_capabilities2",
+      "VK_KHR_surface",
+      "VK_KHR_surface_maintenance1",
+      "VK_KHR_surface_protected_capabilities"
+    ],
+    "formats": {
+      "1": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "2": {
+        "bufferFeatures": 8,
+        "linearTilingFeatures": 130433,
+        "optimalTilingFeatures": 130433
+      },
+      "3": {
+        "bufferFeatures": 8,
+        "linearTilingFeatures": 130433,
+        "optimalTilingFeatures": 130433
+      },
+      "4": {
+        "bufferFeatures": 8,
+        "linearTilingFeatures": 130433,
+        "optimalTilingFeatures": 130433
+      },
+      "5": {
+        "bufferFeatures": 8,
+        "linearTilingFeatures": 130433,
+        "optimalTilingFeatures": 130433
+      },
+      "6": {
+        "bufferFeatures": 8,
+        "linearTilingFeatures": 130433,
+        "optimalTilingFeatures": 130433
+      },
+      "7": {
+        "bufferFeatures": 8,
+        "linearTilingFeatures": 130433,
+        "optimalTilingFeatures": 130433
+      },
+      "8": {
+        "bufferFeatures": 8,
+        "linearTilingFeatures": 130433,
+        "optimalTilingFeatures": 130433
+      },
+      "9": {
+        "bufferFeatures": 49240,
+        "linearTilingFeatures": 130435,
+        "optimalTilingFeatures": 130435
+      },
+      "10": {
+        "bufferFeatures": 49240,
+        "linearTilingFeatures": 130435,
+        "optimalTilingFeatures": 130435
+      },
+      "11": {
+        "bufferFeatures": 49216,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "12": {
+        "bufferFeatures": 49216,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "13": {
+        "bufferFeatures": 49240,
+        "linearTilingFeatures": 117891,
+        "optimalTilingFeatures": 1073859715
+      },
+      "14": {
+        "bufferFeatures": 49240,
+        "linearTilingFeatures": 117891,
+        "optimalTilingFeatures": 117891
+      },
+      "15": {
+        "bufferFeatures": 49176,
+        "linearTilingFeatures": 130435,
+        "optimalTilingFeatures": 130435
+      },
+      "16": {
+        "bufferFeatures": 536920152,
+        "linearTilingFeatures": 130435,
+        "optimalTilingFeatures": 130435
+      },
+      "17": {
+        "bufferFeatures": 536920152,
+        "linearTilingFeatures": 130435,
+        "optimalTilingFeatures": 130435
+      },
+      "18": {
+        "bufferFeatures": 49216,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "19": {
+        "bufferFeatures": 49216,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "20": {
+        "bufferFeatures": 49240,
+        "linearTilingFeatures": 117891,
+        "optimalTilingFeatures": 117891
+      },
+      "21": {
+        "bufferFeatures": 49240,
+        "linearTilingFeatures": 117891,
+        "optimalTilingFeatures": 117891
+      },
+      "22": {
+        "bufferFeatures": 49176,
+        "linearTilingFeatures": 130435,
+        "optimalTilingFeatures": 130435
+      },
+      "23": {
+        "bufferFeatures": 72,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "24": {
+        "bufferFeatures": 72,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "25": {
+        "bufferFeatures": 64,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "26": {
+        "bufferFeatures": 64,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "27": {
+        "bufferFeatures": 72,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "28": {
+        "bufferFeatures": 72,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "29": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "30": {
+        "bufferFeatures": 72,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "31": {
+        "bufferFeatures": 72,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "32": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "33": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "34": {
+        "bufferFeatures": 72,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "35": {
+        "bufferFeatures": 72,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "36": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "37": {
+        "bufferFeatures": 536920152,
+        "linearTilingFeatures": 130435,
+        "optimalTilingFeatures": 130435
+      },
+      "38": {
+        "bufferFeatures": 536920152,
+        "linearTilingFeatures": 130435,
+        "optimalTilingFeatures": 130435
+      },
+      "39": {
+        "bufferFeatures": 49216,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "40": {
+        "bufferFeatures": 49216,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "41": {
+        "bufferFeatures": 49240,
+        "linearTilingFeatures": 117891,
+        "optimalTilingFeatures": 117891
+      },
+      "42": {
+        "bufferFeatures": 49240,
+        "linearTilingFeatures": 117891,
+        "optimalTilingFeatures": 117891
+      },
+      "43": {
+        "bufferFeatures": 49176,
+        "linearTilingFeatures": 130435,
+        "optimalTilingFeatures": 130435
+      },
+      "44": {
+        "bufferFeatures": 49240,
+        "linearTilingFeatures": 130435,
+        "optimalTilingFeatures": 130435
+      },
+      "45": {
+        "bufferFeatures": 49240,
+        "linearTilingFeatures": 130435,
+        "optimalTilingFeatures": 130435
+      },
+      "46": {
+        "bufferFeatures": 49216,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "47": {
+        "bufferFeatures": 49216,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "48": {
+        "bufferFeatures": 49240,
+        "linearTilingFeatures": 117891,
+        "optimalTilingFeatures": 117891
+      },
+      "49": {
+        "bufferFeatures": 49240,
+        "linearTilingFeatures": 117891,
+        "optimalTilingFeatures": 117891
+      },
+      "50": {
+        "bufferFeatures": 49176,
+        "linearTilingFeatures": 130435,
+        "optimalTilingFeatures": 130435
+      },
+      "51": {
+        "bufferFeatures": 49240,
+        "linearTilingFeatures": 130435,
+        "optimalTilingFeatures": 130435
+      },
+      "52": {
+        "bufferFeatures": 49240,
+        "linearTilingFeatures": 130435,
+        "optimalTilingFeatures": 130435
+      },
+      "53": {
+        "bufferFeatures": 49216,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "54": {
+        "bufferFeatures": 49216,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "55": {
+        "bufferFeatures": 49240,
+        "linearTilingFeatures": 117891,
+        "optimalTilingFeatures": 117891
+      },
+      "56": {
+        "bufferFeatures": 49240,
+        "linearTilingFeatures": 117891,
+        "optimalTilingFeatures": 117891
+      },
+      "57": {
+        "bufferFeatures": 49176,
+        "linearTilingFeatures": 130435,
+        "optimalTilingFeatures": 130435
+      },
+      "58": {
+        "bufferFeatures": 49240,
+        "linearTilingFeatures": 130435,
+        "optimalTilingFeatures": 130435
+      },
+      "59": {
+        "bufferFeatures": 49216,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "60": {
+        "bufferFeatures": 49216,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "61": {
+        "bufferFeatures": 49216,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "62": {
+        "bufferFeatures": 49240,
+        "linearTilingFeatures": 117891,
+        "optimalTilingFeatures": 117891
+      },
+      "63": {
+        "bufferFeatures": 49216,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "64": {
+        "bufferFeatures": 536920152,
+        "linearTilingFeatures": 130435,
+        "optimalTilingFeatures": 130435
+      },
+      "65": {
+        "bufferFeatures": 49216,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "66": {
+        "bufferFeatures": 49216,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "67": {
+        "bufferFeatures": 49216,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "68": {
+        "bufferFeatures": 49240,
+        "linearTilingFeatures": 117891,
+        "optimalTilingFeatures": 117891
+      },
+      "69": {
+        "bufferFeatures": 49216,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "70": {
+        "bufferFeatures": 49240,
+        "linearTilingFeatures": 130435,
+        "optimalTilingFeatures": 130435
+      },
+      "71": {
+        "bufferFeatures": 49240,
+        "linearTilingFeatures": 130435,
+        "optimalTilingFeatures": 130435
+      },
+      "72": {
+        "bufferFeatures": 49216,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "73": {
+        "bufferFeatures": 49216,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "74": {
+        "bufferFeatures": 49240,
+        "linearTilingFeatures": 117891,
+        "optimalTilingFeatures": 117891
+      },
+      "75": {
+        "bufferFeatures": 49240,
+        "linearTilingFeatures": 117891,
+        "optimalTilingFeatures": 117891
+      },
+      "76": {
+        "bufferFeatures": 49240,
+        "linearTilingFeatures": 130435,
+        "optimalTilingFeatures": 130435
+      },
+      "77": {
+        "bufferFeatures": 536920152,
+        "linearTilingFeatures": 130435,
+        "optimalTilingFeatures": 130435
+      },
+      "78": {
+        "bufferFeatures": 536920152,
+        "linearTilingFeatures": 130435,
+        "optimalTilingFeatures": 130435
+      },
+      "79": {
+        "bufferFeatures": 49216,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "80": {
+        "bufferFeatures": 49216,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "81": {
+        "bufferFeatures": 49240,
+        "linearTilingFeatures": 117891,
+        "optimalTilingFeatures": 117891
+      },
+      "82": {
+        "bufferFeatures": 49240,
+        "linearTilingFeatures": 117891,
+        "optimalTilingFeatures": 117891
+      },
+      "83": {
+        "bufferFeatures": 536920152,
+        "linearTilingFeatures": 16907651,
+        "optimalTilingFeatures": 16907651
+      },
+      "84": {
+        "bufferFeatures": 72,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "85": {
+        "bufferFeatures": 72,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "86": {
+        "bufferFeatures": 64,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "87": {
+        "bufferFeatures": 64,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "88": {
+        "bufferFeatures": 72,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "89": {
+        "bufferFeatures": 72,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "90": {
+        "bufferFeatures": 536870984,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "91": {
+        "bufferFeatures": 536920152,
+        "linearTilingFeatures": 130435,
+        "optimalTilingFeatures": 130435
+      },
+      "92": {
+        "bufferFeatures": 536920152,
+        "linearTilingFeatures": 130435,
+        "optimalTilingFeatures": 130435
+      },
+      "93": {
+        "bufferFeatures": 49216,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "94": {
+        "bufferFeatures": 49216,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "95": {
+        "bufferFeatures": 49240,
+        "linearTilingFeatures": 117891,
+        "optimalTilingFeatures": 117891
+      },
+      "96": {
+        "bufferFeatures": 49240,
+        "linearTilingFeatures": 117891,
+        "optimalTilingFeatures": 117891
+      },
+      "97": {
+        "bufferFeatures": 536920152,
+        "linearTilingFeatures": 130435,
+        "optimalTilingFeatures": 130435
+      },
+      "98": {
+        "bufferFeatures": 49272,
+        "linearTilingFeatures": 117895,
+        "optimalTilingFeatures": 117895
+      },
+      "99": {
+        "bufferFeatures": 49272,
+        "linearTilingFeatures": 117895,
+        "optimalTilingFeatures": 117895
+      },
+      "100": {
+        "bufferFeatures": 49272,
+        "linearTilingFeatures": 130439,
+        "optimalTilingFeatures": 130439
+      },
+      "101": {
+        "bufferFeatures": 49240,
+        "linearTilingFeatures": 117891,
+        "optimalTilingFeatures": 117891
+      },
+      "102": {
+        "bufferFeatures": 49240,
+        "linearTilingFeatures": 117891,
+        "optimalTilingFeatures": 117891
+      },
+      "103": {
+        "bufferFeatures": 536920152,
+        "linearTilingFeatures": 16907651,
+        "optimalTilingFeatures": 16907651
+      },
+      "104": {
+        "bufferFeatures": 72,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "105": {
+        "bufferFeatures": 72,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "106": {
+        "bufferFeatures": 536870984,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "107": {
+        "bufferFeatures": 49240,
+        "linearTilingFeatures": 117891,
+        "optimalTilingFeatures": 117891
+      },
+      "108": {
+        "bufferFeatures": 49240,
+        "linearTilingFeatures": 117891,
+        "optimalTilingFeatures": 117891
+      },
+      "109": {
+        "bufferFeatures": 536920152,
+        "linearTilingFeatures": 130435,
+        "optimalTilingFeatures": 130435
+      },
+      "110": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "111": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "112": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "113": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "114": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "115": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "116": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "117": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "118": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "119": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "120": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "121": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "122": {
+        "bufferFeatures": 49240,
+        "linearTilingFeatures": 130435,
+        "optimalTilingFeatures": 130435
+      },
+      "123": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "124": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 130433,
+        "optimalTilingFeatures": 130945
+      },
+      "125": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 130433,
+        "optimalTilingFeatures": 130945
+      },
+      "126": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 130433,
+        "optimalTilingFeatures": 130945
+      },
+      "127": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 117889,
+        "optimalTilingFeatures": 118401
+      },
+      "128": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "129": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 130433,
+        "optimalTilingFeatures": 130945
+      },
+      "130": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 130945
+      },
+      "131": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "132": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "133": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "134": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "135": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "136": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "137": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "138": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "139": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "140": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "141": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "142": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "143": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "144": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "145": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "146": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "147": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "148": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "149": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "150": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "151": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "152": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "153": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "154": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "155": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "156": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "157": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "158": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "159": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "160": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "161": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "162": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "163": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "164": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "165": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "166": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "167": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "168": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "169": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "170": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "171": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "172": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "173": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "174": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "175": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "176": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "177": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "178": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "179": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "180": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "181": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "182": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "183": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "184": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "1000066000": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "1000066001": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "1000066002": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "1000066003": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "1000066004": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "1000066005": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "1000066006": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "1000066007": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "1000066008": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "1000066009": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "1000066010": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "1000066011": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "1000066012": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "1000066013": {
+        "bufferFeatures": 49160,
+        "linearTilingFeatures": 128001,
+        "optimalTilingFeatures": 128001
+      },
+      "1000156000": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 258049,
+        "optimalTilingFeatures": 0
+      },
+      "1000156001": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 258049,
+        "optimalTilingFeatures": 0
+      },
+      "1000156002": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 9433089,
+        "optimalTilingFeatures": 9433089
+      },
+      "1000156003": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 9433089,
+        "optimalTilingFeatures": 9433089
+      },
+      "1000156004": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "1000156005": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "1000156006": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "1000156007": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "1000156008": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "1000156009": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "1000156010": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "1000156011": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "1000156012": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "1000156013": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "1000156014": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "1000156015": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "1000156016": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "1000156017": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "1000156018": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "1000156019": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "1000156020": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "1000156021": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "1000156022": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "1000156023": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "1000156024": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "1000156025": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "1000156026": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "1000156027": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "1000156028": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "1000156029": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "1000156030": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "1000156031": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "1000156032": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "1000156033": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "1000330000": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "1000330001": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "1000330002": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "1000330003": {
+        "bufferFeatures": 0,
+        "linearTilingFeatures": 0,
+        "optimalTilingFeatures": 0
+      },
+      "1000340000": {
+        "bufferFeatures": 8,
+        "linearTilingFeatures": 130433,
+        "optimalTilingFeatures": 130433
+      },
+      "1000340001": {
+        "bufferFeatures": 8,
+        "linearTilingFeatures": 130433,
+        "optimalTilingFeatures": 130433
+      },
+      "1000470000": {
+        "bufferFeatures": 8,
+        "linearTilingFeatures": 130433,
+        "optimalTilingFeatures": 130433
+      },
+      "1000470001": {
+        "bufferFeatures": 49176,
+        "linearTilingFeatures": 130435,
+        "optimalTilingFeatures": 130435
+      }
+    },
+    "features": {
+      "storageBuffer8BitAccess": false,
+      "storagePushConstant8": false,
+      "uniformAndStorageBuffer8BitAccess": false,
+      "storageBuffer16BitAccess": true,
+      "storageInputOutput16": false,
+      "storagePushConstant16": false,
+      "uniformAndStorageBuffer16BitAccess": false,
+      "protectedMemory": false,
+      "shaderBufferInt64Atomics": false,
+      "shaderSharedInt64Atomics": false,
+      "wideLines": false
+    },
+    "properties": {
+      "optimalBufferCopyOffsetAlignment": 128,
+      "optimalBufferCopyRowPitchAlignment": 128,
+      "lineWidthGranularity": 0.0,
+      "subgroupSupportedStages": 32
+    }
+  },
+  "profiles": {
+    "VP_ANDROID_baseline_2021": {
+      "status": "SUPPORTED",
+      "api": "1.0.68",
+      "inherits": [],
+      "missingMandatoryExtensions": [],
+      "reportedAbsentExtensions": [],
+      "unmatchedManifestOnly": [],
+      "confirmedFailedConditions": [],
+      "alternativeBranchOnly": []
+    },
+    "VP_ANDROID_baseline_2021_cpu_only": {
+      "status": "SUPPORTED",
+      "api": "1.0.68",
+      "inherits": [],
+      "missingMandatoryExtensions": [],
+      "reportedAbsentExtensions": [],
+      "unmatchedManifestOnly": [],
+      "confirmedFailedConditions": [],
+      "alternativeBranchOnly": []
+    },
+    "VP_ANDROID_baseline_2022": {
+      "status": "SUPPORTED",
+      "api": "1.1.106",
+      "inherits": [],
+      "missingMandatoryExtensions": [],
+      "reportedAbsentExtensions": [],
+      "unmatchedManifestOnly": [],
+      "confirmedFailedConditions": [],
+      "alternativeBranchOnly": []
+    },
+    "VP_ANDROID_15_minimums": {
+      "status": "UNSUPPORTED",
+      "api": "1.3.273",
+      "inherits": [
+        "VP_ANDROID_baseline_2022"
+      ],
+      "missingMandatoryExtensions": [
+        "VK_ANDROID_external_format_resolve",
+        "VK_EXT_external_memory_acquire_unmodified"
+      ],
+      "reportedAbsentExtensions": [
+        "VK_ANDROID_external_format_resolve",
+        "VK_EXT_external_memory_acquire_unmodified"
+      ],
+      "unmatchedManifestOnly": [],
+      "confirmedFailedConditions": [
+        "Unsupported extension: VK_ANDROID_external_format_resolve",
+        "Unsupported extension: VK_EXT_external_memory_acquire_unmodified",
+        "Unsupported feature condition: VkPhysicalDevice8BitStorageFeatures::storageBuffer8BitAccess == VK_TRUE"
+      ],
+      "alternativeBranchOnly": []
+    },
+    "VP_ANDROID_16_minimums": {
+      "status": "UNSUPPORTED",
+      "api": "1.3.276",
+      "inherits": [
+        "VP_ANDROID_15_minimums"
+      ],
+      "missingMandatoryExtensions": [
+        "VK_ANDROID_external_format_resolve",
+        "VK_EXT_external_memory_acquire_unmodified",
+        "VK_EXT_pipeline_protected_access",
+        "VK_EXT_pipeline_robustness",
+        "VK_KHR_8bit_storage",
+        "VK_KHR_shader_maximal_reconvergence"
+      ],
+      "reportedAbsentExtensions": [
+        "VK_ANDROID_external_format_resolve",
+        "VK_EXT_external_memory_acquire_unmodified",
+        "VK_EXT_pipeline_protected_access",
+        "VK_EXT_pipeline_robustness",
+        "VK_KHR_8bit_storage",
+        "VK_KHR_shader_maximal_reconvergence"
+      ],
+      "unmatchedManifestOnly": [],
+      "confirmedFailedConditions": [
+        "Unsupported extension: VK_ANDROID_external_format_resolve",
+        "Unsupported extension: VK_EXT_external_memory_acquire_unmodified",
+        "Unsupported feature condition: VkPhysicalDevice8BitStorageFeatures::storageBuffer8BitAccess == VK_TRUE",
+        "Unsupported extension: VK_EXT_pipeline_protected_access",
+        "Unsupported extension: VK_EXT_pipeline_robustness",
+        "Unsupported extension: VK_KHR_8bit_storage",
+        "Unsupported extension: VK_KHR_shader_maximal_reconvergence",
+        "Unsupported feature condition: VkPhysicalDeviceProtectedMemoryFeatures::protectedMemory == VK_TRUE"
+      ],
+      "alternativeBranchOnly": [
+        "Unsupported feature condition: VkPhysicalDeviceFeatures2KHR::features.wideLines == VK_TRUE",
+        "Unsupported properties condition: isMultiple(0.5, prettify_VkPhysicalDeviceProperties2KHR->properties.limits.lineWidthGranularity)"
+      ]
+    },
+    "VP_ANDROID_17_requirements": {
+      "status": "UNSUPPORTED",
+      "api": "1.4.335",
+      "inherits": [
+        "VP_ANDROID_vulkan_profile_2025"
+      ],
+      "missingMandatoryExtensions": [
+        "VK_ANDROID_external_format_resolve",
+        "VK_EXT_calibrated_timestamps",
+        "VK_EXT_external_memory_acquire_unmodified",
+        "VK_EXT_image_compression_control_swapchain",
+        "VK_EXT_present_timing",
+        "VK_KHR_pipeline_binary",
+        "VK_KHR_shader_maximal_reconvergence",
+        "VK_KHR_shader_quad_control"
+      ],
+      "reportedAbsentExtensions": [
+        "VK_ANDROID_external_format_resolve",
+        "VK_EXT_calibrated_timestamps",
+        "VK_EXT_external_memory_acquire_unmodified",
+        "VK_EXT_image_compression_control_swapchain",
+        "VK_EXT_present_timing",
+        "VK_KHR_pipeline_binary",
+        "VK_KHR_shader_maximal_reconvergence",
+        "VK_KHR_shader_quad_control"
+      ],
+      "unmatchedManifestOnly": [],
+      "confirmedFailedConditions": [
+        "Unsupported properties condition: VkPhysicalDeviceProperties2KHR::properties.limits.optimalBufferCopyOffsetAlignment <= 64",
+        "Unsupported properties condition: VkPhysicalDeviceProperties2KHR::properties.limits.optimalBufferCopyRowPitchAlignment <= 64",
+        "Unsupported API version: 1.4.335",
+        "Unsupported extension: VK_ANDROID_external_format_resolve",
+        "Unsupported extension: VK_EXT_calibrated_timestamps",
+        "Unsupported extension: VK_EXT_external_memory_acquire_unmodified",
+        "Unsupported extension: VK_EXT_image_compression_control_swapchain",
+        "Unsupported extension: VK_EXT_present_timing",
+        "Unsupported extension: VK_KHR_pipeline_binary",
+        "Unsupported extension: VK_KHR_shader_maximal_reconvergence",
+        "Unsupported extension: VK_KHR_shader_quad_control",
+        "Unsupported feature condition: VkPhysicalDeviceShaderAtomicInt64Features::shaderBufferInt64Atomics == VK_TRUE",
+        "Unsupported feature condition: VkPhysicalDeviceProtectedMemoryFeatures::protectedMemory == VK_TRUE",
+        "Unsupported feature condition: VkPhysicalDevice16BitStorageFeatures::storageInputOutput16 == VK_TRUE",
+        "Unsupported feature condition: VkPhysicalDevice16BitStorageFeatures::uniformAndStorageBuffer16BitAccess == VK_TRUE",
+        "Unsupported properties condition: VkPhysicalDeviceVulkan11Properties::subgroupSupportedStages contains (VK_SHADER_STAGE_FRAGMENT_BIT)"
+      ],
+      "alternativeBranchOnly": []
+    },
+    "VP_ANDROID_vulkan_profile_2025": {
+      "status": "UNSUPPORTED",
+      "api": "1.1.128",
+      "inherits": [],
+      "missingMandatoryExtensions": [],
+      "reportedAbsentExtensions": [],
+      "unmatchedManifestOnly": [],
+      "confirmedFailedConditions": [
+        "Unsupported properties condition: VkPhysicalDeviceProperties2KHR::properties.limits.optimalBufferCopyOffsetAlignment <= 64",
+        "Unsupported properties condition: VkPhysicalDeviceProperties2KHR::properties.limits.optimalBufferCopyRowPitchAlignment <= 64"
+      ],
+      "alternativeBranchOnly": []
+    }
+  },
+  "source": [
+    {
+      "project": "frameworks/native",
+      "commit": "593e3052380a5890d9c5fcefcda1e7275f6a2c01",
+      "path": "vulkan/vkprofiles/profiles/VP_ANDROID_baseline_2021.json",
+      "sha256": "c6f39eec7d5f6a9147aa6f65247fa241dfd9e6dae0453b279653e8d03060b256"
+    },
+    {
+      "project": "frameworks/native",
+      "commit": "593e3052380a5890d9c5fcefcda1e7275f6a2c01",
+      "path": "vulkan/vkprofiles/profiles/VP_ANDROID_baseline_2021_cpu_only.json",
+      "sha256": "5a5a85590acacfea8ae6cc37365b0d24d00c6059a33fe1269c5e59820741acfa"
+    },
+    {
+      "project": "frameworks/native",
+      "commit": "593e3052380a5890d9c5fcefcda1e7275f6a2c01",
+      "path": "vulkan/vkprofiles/profiles/VP_ANDROID_baseline_2022.json",
+      "sha256": "eeca18d28b7c60af263e619870a7dcd2d83e555fd8d6b3a63afbb525fbbfa3d3"
+    },
+    {
+      "project": "frameworks/native",
+      "commit": "593e3052380a5890d9c5fcefcda1e7275f6a2c01",
+      "path": "vulkan/vkprofiles/profiles/VP_ANDROID_15_minimums.json",
+      "sha256": "2a32f8be389e0b9d340c7575233ae1f30ee1f4f0395b19564136ff161bd782ba"
+    },
+    {
+      "project": "frameworks/native",
+      "commit": "593e3052380a5890d9c5fcefcda1e7275f6a2c01",
+      "path": "vulkan/vkprofiles/profiles/VP_ANDROID_16_minimums.json",
+      "sha256": "78eeb53155a8aee1c70f517ed29f7b10dc871e9e07f8ff6247b47190fa50297f"
+    },
+    {
+      "project": "frameworks/native",
+      "commit": "593e3052380a5890d9c5fcefcda1e7275f6a2c01",
+      "path": "vulkan/vkprofiles/profiles/VP_ANDROID_17_requirements.json",
+      "sha256": "db25f00856b07008caa923e4fea0839e115c255a6ebbdfd7d1947d569a408e63"
+    },
+    {
+      "project": "frameworks/native",
+      "commit": "593e3052380a5890d9c5fcefcda1e7275f6a2c01",
+      "path": "vulkan/vkprofiles/profiles/VP_ANDROID_vulkan_profile_2025.json",
+      "sha256": "a7a5786ac836b19106faa3725b6b198d442e89319e1adc79a701dbe468e8992f"
+    },
+    {
+      "project": "frameworks/native",
+      "commit": "593e3052380a5890d9c5fcefcda1e7275f6a2c01",
+      "path": "vulkan/vkprofiles/vkprofiles.cpp",
+      "sha256": "923d8c2d6beefdd4f0c135535c6bca582688c3a14991022861199ce92aea730f"
+    },
+    {
+      "project": "frameworks/native",
+      "commit": "593e3052380a5890d9c5fcefcda1e7275f6a2c01",
+      "path": "vulkan/vkprofiles/generated/vulkan_profiles.cpp",
+      "sha256": "7d06fd669a372a1f0dc958d8a64e81f34a17833d3cce31cc98610972351b6eb1"
+    }
+  ],
+  "libs": {
+    "hashes": {
+      "/system/lib64/libvulkan.so": "8055f75d312218b9d5281d4c51e9058c31ea826213eaaa95091bd1397a272f76",
+      "/system/lib64/libEGL.so": "e753d9fd06adbdc5f08a12ce09a2a2870a6428f4b5eb1e986d853a45eea6d55b",
+      "/vendor/lib64/hw/vulkan.freedreno.so": "6d0f659073ab85599a95b020cb4e1a49d889373ce348f2bd40485fe2b57cb850",
+      "/vendor/lib64/egl/libEGL_mesa.so": "db15ad3ee500f830bd350f42a4448e77ab5cbdf98552b0e937fd00730d3e7337",
+      "/vendor/lib64/egl/libGLESv2_mesa.so": "789db2eee83306dcd78d376747dc791d5cdd4245d35dabbecfaeaf0524f5d348",
+      "/vendor/lib64/libgallium_dri.so": "b820d0bdf4f8603a0950699c163cb01a76fbfcf2dcfc72eb286647d0ed257404"
+    },
+    "mappings": {
+      "surfaceflinger": [
+        "/system/lib64/libEGL.so",
+        "/system/lib64/libvulkan.so",
+        "/vendor/lib64/egl/libEGL_mesa.so",
+        "/vendor/lib64/egl/libGLESv2_mesa.so",
+        "/vendor/lib64/libgallium_dri.so"
+      ],
+      "gpuservice": [
+        "/system/lib64/libvulkan.so",
+        "/vendor/lib64/hw/vulkan.freedreno.so"
+      ]
+    },
+    "properties": [
+      "freedreno",
+      "mesa",
+      "feature:reqGlEsVersion=0x30002",
+      "feature:android.hardware.vulkan.compute",
+      "feature:android.hardware.vulkan.level=1",
+      "feature:android.hardware.vulkan.version=4206592"
+    ]
+  }
+}

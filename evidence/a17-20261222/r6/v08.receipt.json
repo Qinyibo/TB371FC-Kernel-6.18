@@ -1,0 +1,14 @@
+{
+  "boot": "AB30-DITHER-GC",
+  "vendor": "TU03-HWC02-DC-AUD02-HDR10PB-JDSP01",
+  "finished": "2026-12-21T14:39:42+08:00",
+  "readback": true,
+  "transport": "USB + paired TLS",
+  "hash": "c5b196267e4dc54fbb8dc41bc15b1df584f9d18408b8f0e58de0e4b8022f6df2",
+  "rollback": "e39c8b713d2e6641d08a83c85d67adff8d808c52a314d4e174243b60e3dbdc64",
+  "extra": {
+    "/vendor/etc/audio_effects_config.xml": "9d2ff2e4041ecdbafdc63779f6cd0ff7f51637039d2d0848923dbc5d04ba506e",
+    "/vendor/lib64/libv4l2_codec2_components.so": "f2f653749ddb91a9cbaa3e99d09709fe06c328955a61bb7248ec3b164045c084",
+    "/vendor/lib64/libv4l2_codec2_v4l2.so": "932ed7f79c83bafc153ff4a8d224624fdd437d0b63fbed3e667aed5693673fb1"
+  }
+}

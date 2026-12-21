@@ -1,0 +1,29 @@
+{
+  "scope": "Unmodified CE4A.260930.018 AVD only. No real connector, DP permission, mirroring or physical acceptance.",
+  "baseline": {
+    "trials": 24,
+    "opened": 24,
+    "correlated": 23,
+    "completeSecondPair": 8
+  },
+  "timing": {
+    "trials": 24,
+    "opened": 24,
+    "correlated": 23,
+    "shifted": {
+      "before_1": 11,
+      "after_2": 12,
+      "before_0": 1
+    }
+  },
+  "release": {
+    "trials": 20,
+    "failures": 5,
+    "failurePattern": "before, first"
+  },
+  "interruption": {
+    "trials": 6,
+    "opened": 6,
+    "duplicate": 2
+  }
+}

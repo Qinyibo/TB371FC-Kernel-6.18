@@ -1,0 +1,2187 @@
+{
+  "source": "out/soong/soong-debug-info.json",
+  "graphSize": 1301444312,
+  "selected": {
+    "vulkan.freedreno": [
+      {
+        "name": "vulkan.freedreno",
+        "source_file": "external/mesa3d/src/freedreno/vulkan/Android.bp",
+        "source_line": 287,
+        "type": "cc_library_shared",
+        "variant": "linux_glibc_x86_64_shared",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "ArchType": {
+                "Field": "X86_64",
+                "Multilib": "lib64",
+                "Name": "x86_64"
+              },
+              "ArchVariant": "",
+              "CpuVariant": ""
+            },
+            "HostCross": false,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 2,
+              "DefaultDisabled": false,
+              "Field": "Linux_glibc",
+              "Name": "linux_glibc"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "_trial_c",
+            "_trial_soong_c",
+            "_trial_soong_cpp",
+            "aosp_mesa3d_c_link_args",
+            "aosp_mesa3d_c_project_args",
+            "aosp_mesa3d_cpp_link_args",
+            "aosp_mesa3d_cpp_project_args",
+            "computerator_cpp_args",
+            "ld_args_bsymbolic",
+            "ld_args_build_id",
+            "ld_args_gc_sections",
+            "no_override_init_args",
+            "tu_cpp_args",
+            "tu_flags",
+            "vulkan_freedreno_c_flags",
+            "vulkan_freedreno_cpp_flags",
+            "vulkan_wsi_list"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "SanitizerEnabled": false,
+          "SkipInstall": false,
+          "Target": {
+            "Host": {
+              "Compile_multilib": "<configurable value>",
+              "Enabled": "<configurable value>"
+            }
+          },
+          "UseTargetVariants": true,
+          "Vendor": true
+        }
+      }
+    ],
+    "nir": [
+      {
+        "name": "nir",
+        "source_file": "external/mesa3d/src/compiler/nir/Android.bp",
+        "source_line": 286,
+        "type": "cc_library_static",
+        "variant": "linux_glibc_x86_64_static",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "ArchType": {
+                "Field": "X86_64",
+                "Multilib": "lib64",
+                "Name": "x86_64"
+              },
+              "ArchVariant": "",
+              "CpuVariant": ""
+            },
+            "HostCross": false,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 2,
+              "DefaultDisabled": false,
+              "Field": "Linux_glibc",
+              "Name": "linux_glibc"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "_trial_msvc",
+            "_trial_soong_c",
+            "aosp_mesa3d_c_link_args",
+            "aosp_mesa3d_c_project_args",
+            "aosp_mesa3d_cpp_link_args",
+            "aosp_mesa3d_cpp_project_args",
+            "nir_c_flags",
+            "nir_cpp_flags",
+            "no_override_init_args"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "SanitizerEnabled": false,
+          "SkipInstall": false,
+          "Target": {
+            "Host": {
+              "Compile_multilib": "<configurable value>",
+              "Enabled": "<configurable value>"
+            }
+          },
+          "UseTargetVariants": true,
+          "Vendor": true
+        }
+      }
+    ],
+    "freedreno_layout": [
+      {
+        "name": "freedreno_layout",
+        "source_file": "external/mesa3d/src/freedreno/fdl/Android.bp",
+        "source_line": 91,
+        "type": "cc_library_static",
+        "variant": "linux_glibc_x86_64_static",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "ArchType": {
+                "Field": "X86_64",
+                "Multilib": "lib64",
+                "Name": "x86_64"
+              },
+              "ArchVariant": "",
+              "CpuVariant": ""
+            },
+            "HostCross": false,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 2,
+              "DefaultDisabled": false,
+              "Field": "Linux_glibc",
+              "Name": "linux_glibc"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "_trial_soong_c",
+            "aosp_mesa3d_c_link_args",
+            "aosp_mesa3d_c_project_args",
+            "aosp_mesa3d_cpp_link_args",
+            "aosp_mesa3d_cpp_project_args",
+            "freedreno_layout_c_flags",
+            "freedreno_layout_cpp_flags",
+            "no_override_init_args"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "SanitizerEnabled": false,
+          "SkipInstall": false,
+          "Target": {
+            "Host": {
+              "Compile_multilib": "<configurable value>",
+              "Enabled": "<configurable value>"
+            }
+          },
+          "UseTargetVariants": true,
+          "Vendor": true
+        }
+      }
+    ],
+    "vulkan_runtime": [
+      {
+        "name": "vulkan_runtime",
+        "source_file": "external/mesa3d/src/vulkan/runtime/Android.bp",
+        "source_line": 813,
+        "type": "cc_library_static",
+        "variant": "linux_glibc_x86_64_static",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "ArchType": {
+                "Field": "X86_64",
+                "Multilib": "lib64",
+                "Name": "x86_64"
+              },
+              "ArchVariant": "",
+              "CpuVariant": ""
+            },
+            "HostCross": false,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 2,
+              "DefaultDisabled": false,
+              "Field": "Linux_glibc",
+              "Name": "linux_glibc"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "_trial_msvc",
+            "_trial_soong_c",
+            "aosp_mesa3d_c_link_args",
+            "aosp_mesa3d_c_project_args",
+            "aosp_mesa3d_cpp_link_args",
+            "aosp_mesa3d_cpp_project_args",
+            "vulkan_runtime_c_flags",
+            "vulkan_runtime_cpp_flags",
+            "vulkan_wsi_list"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "SanitizerEnabled": false,
+          "SkipInstall": false,
+          "Target": {
+            "Host": {
+              "Compile_multilib": "<configurable value>",
+              "Enabled": "<configurable value>"
+            }
+          },
+          "UseTargetVariants": true,
+          "Vendor": true
+        }
+      }
+    ],
+    "mesa_util": [
+      {
+        "name": "mesa_util",
+        "source_file": "external/mesa3d/src/util/Android.bp",
+        "source_line": 231,
+        "type": "cc_library_static",
+        "variant": "linux_glibc_x86_64_static",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "ArchType": {
+                "Field": "X86_64",
+                "Multilib": "lib64",
+                "Name": "x86_64"
+              },
+              "ArchVariant": "",
+              "CpuVariant": ""
+            },
+            "HostCross": false,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 2,
+              "DefaultDisabled": false,
+              "Field": "Linux_glibc",
+              "Name": "linux_glibc"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "_trial_msvc",
+            "_trial_soong_c",
+            "aosp_mesa3d_c_link_args",
+            "aosp_mesa3d_c_project_args",
+            "aosp_mesa3d_cpp_link_args",
+            "aosp_mesa3d_cpp_project_args",
+            "mesa_util_c_flags",
+            "mesa_util_cpp_flags"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "SanitizerEnabled": false,
+          "SkipInstall": false,
+          "Target": {
+            "Host": {
+              "Compile_multilib": "<configurable value>",
+              "Enabled": "<configurable value>"
+            }
+          },
+          "UseTargetVariants": true,
+          "Vendor": true
+        }
+      },
+      {
+        "name": "mesa_util",
+        "source_file": "external/mesa3d/src/util/Android.bp",
+        "source_line": 231,
+        "type": "cc_library_static",
+        "variant": "android_vendor_arm64_armv8-a_static",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "Abi": [
+                "arm64-v8a"
+              ],
+              "ArchType": {
+                "Field": "Arm64",
+                "Multilib": "lib64",
+                "Name": "arm64"
+              },
+              "ArchVariant": "armv8-a",
+              "CpuVariant": ""
+            },
+            "HostCross": false,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 1,
+              "DefaultDisabled": false,
+              "Field": "Android",
+              "Name": "android"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "_trial_msvc",
+            "_trial_soong_c",
+            "aosp_mesa3d_c_link_args",
+            "aosp_mesa3d_c_project_args",
+            "aosp_mesa3d_cpp_link_args",
+            "aosp_mesa3d_cpp_project_args",
+            "mesa_util_c_flags",
+            "mesa_util_cpp_flags"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "LtoEnabled": true,
+          "SanitizerEnabled": false,
+          "SkipInstall": false,
+          "Target": {
+            "Host": {
+              "Compile_multilib": "<configurable value>",
+              "Enabled": "<configurable value>"
+            }
+          },
+          "UseTargetVariants": true,
+          "Vendor": true,
+          "VendorRamdiskVariantNeeded": false,
+          "VendorVariantNeeded": true
+        }
+      },
+      {
+        "name": "mesa_util",
+        "source_file": "external/mesa3d/src/util/Android.bp",
+        "source_line": 231,
+        "type": "cc_library_static",
+        "variant": "android_vendor_arm64_armv8-a_static_apex10000",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "Abi": [
+                "arm64-v8a"
+              ],
+              "ArchType": {
+                "Field": "Arm64",
+                "Multilib": "lib64",
+                "Name": "arm64"
+              },
+              "ArchVariant": "armv8-a",
+              "CpuVariant": ""
+            },
+            "HostCross": false,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 1,
+              "DefaultDisabled": false,
+              "Field": "Android",
+              "Name": "android"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "_trial_msvc",
+            "_trial_soong_c",
+            "aosp_mesa3d_c_link_args",
+            "aosp_mesa3d_c_project_args",
+            "aosp_mesa3d_cpp_link_args",
+            "aosp_mesa3d_cpp_project_args",
+            "mesa_util_c_flags",
+            "mesa_util_cpp_flags"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "LtoEnabled": true,
+          "SanitizerEnabled": false,
+          "SkipInstall": false,
+          "Target": {
+            "Host": {
+              "Compile_multilib": "<configurable value>",
+              "Enabled": "<configurable value>"
+            }
+          },
+          "UseTargetVariants": true,
+          "Vendor": true,
+          "VendorRamdiskVariantNeeded": false,
+          "VendorVariantNeeded": true
+        }
+      },
+      {
+        "name": "mesa_util",
+        "source_file": "external/mesa3d/src/util/Android.bp",
+        "source_line": 231,
+        "type": "cc_library_static",
+        "variant": "android_vendor_arm_armv7-a-neon_cortex-a15_static",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "Abi": [
+                "armeabi-v7a",
+                "armeabi"
+              ],
+              "ArchFeatures": [
+                "soft_ceil_floor"
+              ],
+              "ArchType": {
+                "Field": "Arm",
+                "Multilib": "lib32",
+                "Name": "arm"
+              },
+              "ArchVariant": "armv7-a-neon",
+              "CpuVariant": "cortex-a15"
+            },
+            "HostCross": false,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 1,
+              "DefaultDisabled": false,
+              "Field": "Android",
+              "Name": "android"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "_trial_msvc",
+            "_trial_soong_c",
+            "aosp_mesa3d_c_link_args",
+            "aosp_mesa3d_c_project_args",
+            "aosp_mesa3d_cpp_link_args",
+            "aosp_mesa3d_cpp_project_args",
+            "mesa_util_c_flags",
+            "mesa_util_cpp_flags"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "SanitizerEnabled": false,
+          "SkipInstall": false,
+          "Target": {
+            "Host": {
+              "Compile_multilib": "<configurable value>",
+              "Enabled": "<configurable value>"
+            }
+          },
+          "UseTargetVariants": true,
+          "Vendor": true,
+          "VendorRamdiskVariantNeeded": false,
+          "VendorVariantNeeded": true
+        }
+      },
+      {
+        "name": "mesa_util",
+        "source_file": "external/mesa3d/src/util/Android.bp",
+        "source_line": 231,
+        "type": "cc_library_static",
+        "variant": "android_vendor_arm_armv7-a-neon_cortex-a15_static_apex10000",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "Abi": [
+                "armeabi-v7a",
+                "armeabi"
+              ],
+              "ArchFeatures": [
+                "soft_ceil_floor"
+              ],
+              "ArchType": {
+                "Field": "Arm",
+                "Multilib": "lib32",
+                "Name": "arm"
+              },
+              "ArchVariant": "armv7-a-neon",
+              "CpuVariant": "cortex-a15"
+            },
+            "HostCross": false,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 1,
+              "DefaultDisabled": false,
+              "Field": "Android",
+              "Name": "android"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "_trial_msvc",
+            "_trial_soong_c",
+            "aosp_mesa3d_c_link_args",
+            "aosp_mesa3d_c_project_args",
+            "aosp_mesa3d_cpp_link_args",
+            "aosp_mesa3d_cpp_project_args",
+            "mesa_util_c_flags",
+            "mesa_util_cpp_flags"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "SanitizerEnabled": false,
+          "SkipInstall": false,
+          "Target": {
+            "Host": {
+              "Compile_multilib": "<configurable value>",
+              "Enabled": "<configurable value>"
+            }
+          },
+          "UseTargetVariants": true,
+          "Vendor": true,
+          "VendorRamdiskVariantNeeded": false,
+          "VendorVariantNeeded": true
+        }
+      }
+    ],
+    "libEGL_mesa": [
+      {
+        "name": "libEGL_mesa",
+        "source_file": "vendor/lenovo/tb371fc/graphics/Android.bp",
+        "source_line": 36,
+        "type": "cc_prebuilt_library_shared",
+        "variant": "android_vendor_arm64_armv8-a_shared",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "Abi": [
+                "arm64-v8a"
+              ],
+              "ArchType": {
+                "Field": "Arm64",
+                "Multilib": "lib64",
+                "Name": "arm64"
+              },
+              "ArchVariant": "armv8-a",
+              "CpuVariant": ""
+            },
+            "HostCross": false,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 1,
+              "DefaultDisabled": false,
+              "Field": "Android",
+              "Name": "android"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "tb371fc_mesa"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "LtoEnabled": true,
+          "SanitizerEnabled": false,
+          "SkipInstall": false,
+          "UseTargetVariants": true,
+          "Vendor": true,
+          "VendorRamdiskVariantNeeded": false,
+          "VendorVariantNeeded": true
+        }
+      }
+    ],
+    "libdrm": [
+      {
+        "name": "libdrm",
+        "source_file": "external/libdrm/Android.bp",
+        "source_line": 90,
+        "type": "cc_library",
+        "variant": "linux_glibc_x86_64_static",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "ArchType": {
+                "Field": "X86_64",
+                "Multilib": "lib64",
+                "Name": "x86_64"
+              },
+              "ArchVariant": "",
+              "CpuVariant": ""
+            },
+            "HostCross": false,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 2,
+              "DefaultDisabled": false,
+              "Field": "Linux_glibc",
+              "Name": "linux_glibc"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "libdrm_defaults",
+            "libdrm_sources"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "IsVendorPublicLibrary": false,
+          "SanitizerEnabled": false,
+          "SkipInstall": false,
+          "UseTargetVariants": true,
+          "VendorRamdiskVariantNeeded": false,
+          "VendorVariantNeeded": false,
+          "Vendor_available": true
+        }
+      },
+      {
+        "name": "libdrm",
+        "source_file": "external/libdrm/Android.bp",
+        "source_line": 90,
+        "type": "cc_library",
+        "variant": "linux_glibc_x86_64_shared",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "ArchType": {
+                "Field": "X86_64",
+                "Multilib": "lib64",
+                "Name": "x86_64"
+              },
+              "ArchVariant": "",
+              "CpuVariant": ""
+            },
+            "HostCross": false,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 2,
+              "DefaultDisabled": false,
+              "Field": "Linux_glibc",
+              "Name": "linux_glibc"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "libdrm_defaults",
+            "libdrm_sources"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "IsVendorPublicLibrary": false,
+          "SanitizerEnabled": false,
+          "SkipInstall": false,
+          "UseTargetVariants": true,
+          "VendorRamdiskVariantNeeded": false,
+          "VendorVariantNeeded": false,
+          "Vendor_available": true
+        }
+      },
+      {
+        "name": "libdrm",
+        "source_file": "external/libdrm/Android.bp",
+        "source_line": 90,
+        "type": "cc_library",
+        "variant": "linux_glibc_x86_static",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "ArchType": {
+                "Field": "X86",
+                "Multilib": "lib32",
+                "Name": "x86"
+              },
+              "ArchVariant": "",
+              "CpuVariant": ""
+            },
+            "HostCross": false,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 2,
+              "DefaultDisabled": false,
+              "Field": "Linux_glibc",
+              "Name": "linux_glibc"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "libdrm_defaults",
+            "libdrm_sources"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "IsVendorPublicLibrary": false,
+          "SanitizerEnabled": false,
+          "SkipInstall": false,
+          "UseTargetVariants": true,
+          "VendorRamdiskVariantNeeded": false,
+          "VendorVariantNeeded": false,
+          "Vendor_available": true
+        }
+      },
+      {
+        "name": "libdrm",
+        "source_file": "external/libdrm/Android.bp",
+        "source_line": 90,
+        "type": "cc_library",
+        "variant": "windows_x86_static",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "ArchType": {
+                "Field": "X86",
+                "Multilib": "lib32",
+                "Name": "x86"
+              },
+              "ArchVariant": "",
+              "CpuVariant": ""
+            },
+            "HostCross": true,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 2,
+              "DefaultDisabled": true,
+              "Field": "Windows",
+              "Name": "windows"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "libdrm_defaults",
+            "libdrm_sources"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "IsVendorPublicLibrary": false,
+          "SkipInstall": false,
+          "UseTargetVariants": true,
+          "VendorRamdiskVariantNeeded": false,
+          "VendorVariantNeeded": false,
+          "Vendor_available": true
+        }
+      },
+      {
+        "name": "libdrm",
+        "source_file": "external/libdrm/Android.bp",
+        "source_line": 90,
+        "type": "cc_library",
+        "variant": "windows_x86_64_static",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "ArchType": {
+                "Field": "X86_64",
+                "Multilib": "lib64",
+                "Name": "x86_64"
+              },
+              "ArchVariant": "",
+              "CpuVariant": ""
+            },
+            "HostCross": true,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 2,
+              "DefaultDisabled": true,
+              "Field": "Windows",
+              "Name": "windows"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "libdrm_defaults",
+            "libdrm_sources"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "IsVendorPublicLibrary": false,
+          "SkipInstall": false,
+          "UseTargetVariants": true,
+          "VendorRamdiskVariantNeeded": false,
+          "VendorVariantNeeded": false,
+          "Vendor_available": true
+        }
+      },
+      {
+        "name": "libdrm",
+        "source_file": "external/libdrm/Android.bp",
+        "source_line": 90,
+        "type": "cc_library",
+        "variant": "android_arm64_armv8-a_static",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "Abi": [
+                "arm64-v8a"
+              ],
+              "ArchType": {
+                "Field": "Arm64",
+                "Multilib": "lib64",
+                "Name": "arm64"
+              },
+              "ArchVariant": "armv8-a",
+              "CpuVariant": ""
+            },
+            "HostCross": false,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 1,
+              "DefaultDisabled": false,
+              "Field": "Android",
+              "Name": "android"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "libdrm_defaults",
+            "libdrm_sources"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "IsVendorPublicLibrary": false,
+          "LtoEnabled": true,
+          "SanitizerEnabled": false,
+          "SkipInstall": false,
+          "UseTargetVariants": true,
+          "VendorRamdiskVariantNeeded": false,
+          "VendorVariantNeeded": true,
+          "Vendor_available": true
+        }
+      },
+      {
+        "name": "libdrm",
+        "source_file": "external/libdrm/Android.bp",
+        "source_line": 90,
+        "type": "cc_library",
+        "variant": "android_arm64_armv8-a_static_lto-none",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "Abi": [
+                "arm64-v8a"
+              ],
+              "ArchType": {
+                "Field": "Arm64",
+                "Multilib": "lib64",
+                "Name": "arm64"
+              },
+              "ArchVariant": "armv8-a",
+              "CpuVariant": ""
+            },
+            "HostCross": false,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 1,
+              "DefaultDisabled": false,
+              "Field": "Android",
+              "Name": "android"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "libdrm_defaults",
+            "libdrm_sources"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "IsVendorPublicLibrary": false,
+          "LtoEnabled": false,
+          "SanitizerEnabled": false,
+          "SkipInstall": false,
+          "UseTargetVariants": true,
+          "VendorRamdiskVariantNeeded": false,
+          "VendorVariantNeeded": true,
+          "Vendor_available": true
+        }
+      },
+      {
+        "name": "libdrm",
+        "source_file": "external/libdrm/Android.bp",
+        "source_line": 90,
+        "type": "cc_library",
+        "variant": "android_arm64_armv8-a_static_fuzzer",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "Abi": [
+                "arm64-v8a"
+              ],
+              "ArchType": {
+                "Field": "Arm64",
+                "Multilib": "lib64",
+                "Name": "arm64"
+              },
+              "ArchVariant": "armv8-a",
+              "CpuVariant": ""
+            },
+            "HostCross": false,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 1,
+              "DefaultDisabled": false,
+              "Field": "Android",
+              "Name": "android"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "libdrm_defaults",
+            "libdrm_sources"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "IsVendorPublicLibrary": false,
+          "LtoEnabled": true,
+          "SanitizerEnabled": true,
+          "SkipInstall": false,
+          "UseTargetVariants": true,
+          "VendorRamdiskVariantNeeded": false,
+          "VendorVariantNeeded": true,
+          "Vendor_available": true
+        }
+      },
+      {
+        "name": "libdrm",
+        "source_file": "external/libdrm/Android.bp",
+        "source_line": 90,
+        "type": "cc_library",
+        "variant": "android_arm64_armv8-a_static_fuzzer_libfuzzer",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "Abi": [
+                "arm64-v8a"
+              ],
+              "ArchType": {
+                "Field": "Arm64",
+                "Multilib": "lib64",
+                "Name": "arm64"
+              },
+              "ArchVariant": "armv8-a",
+              "CpuVariant": ""
+            },
+            "HostCross": false,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 1,
+              "DefaultDisabled": false,
+              "Field": "Android",
+              "Name": "android"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "libdrm_defaults",
+            "libdrm_sources"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "IsVendorPublicLibrary": false,
+          "LtoEnabled": true,
+          "SanitizerEnabled": true,
+          "SkipInstall": false,
+          "UseTargetVariants": true,
+          "VendorRamdiskVariantNeeded": false,
+          "VendorVariantNeeded": true,
+          "Vendor_available": true
+        }
+      },
+      {
+        "name": "libdrm",
+        "source_file": "external/libdrm/Android.bp",
+        "source_line": 90,
+        "type": "cc_library",
+        "variant": "android_arm64_armv8-a_static_asan",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "Abi": [
+                "arm64-v8a"
+              ],
+              "ArchType": {
+                "Field": "Arm64",
+                "Multilib": "lib64",
+                "Name": "arm64"
+              },
+              "ArchVariant": "armv8-a",
+              "CpuVariant": ""
+            },
+            "HostCross": false,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 1,
+              "DefaultDisabled": false,
+              "Field": "Android",
+              "Name": "android"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "libdrm_defaults",
+            "libdrm_sources"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "IsVendorPublicLibrary": false,
+          "LtoEnabled": true,
+          "SanitizerEnabled": true,
+          "SkipInstall": false,
+          "UseTargetVariants": true,
+          "VendorRamdiskVariantNeeded": false,
+          "VendorVariantNeeded": true,
+          "Vendor_available": true
+        }
+      },
+      {
+        "name": "libdrm",
+        "source_file": "external/libdrm/Android.bp",
+        "source_line": 90,
+        "type": "cc_library",
+        "variant": "android_arm64_armv8-a_static_asan_fuzzer",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "Abi": [
+                "arm64-v8a"
+              ],
+              "ArchType": {
+                "Field": "Arm64",
+                "Multilib": "lib64",
+                "Name": "arm64"
+              },
+              "ArchVariant": "armv8-a",
+              "CpuVariant": ""
+            },
+            "HostCross": false,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 1,
+              "DefaultDisabled": false,
+              "Field": "Android",
+              "Name": "android"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "libdrm_defaults",
+            "libdrm_sources"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "IsVendorPublicLibrary": false,
+          "LtoEnabled": true,
+          "SanitizerEnabled": true,
+          "SkipInstall": false,
+          "UseTargetVariants": true,
+          "VendorRamdiskVariantNeeded": false,
+          "VendorVariantNeeded": true,
+          "Vendor_available": true
+        }
+      },
+      {
+        "name": "libdrm",
+        "source_file": "external/libdrm/Android.bp",
+        "source_line": 90,
+        "type": "cc_library",
+        "variant": "android_arm64_armv8-a_static_asan_fuzzer_libfuzzer",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "Abi": [
+                "arm64-v8a"
+              ],
+              "ArchType": {
+                "Field": "Arm64",
+                "Multilib": "lib64",
+                "Name": "arm64"
+              },
+              "ArchVariant": "armv8-a",
+              "CpuVariant": ""
+            },
+            "HostCross": false,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 1,
+              "DefaultDisabled": false,
+              "Field": "Android",
+              "Name": "android"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "libdrm_defaults",
+            "libdrm_sources"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "IsVendorPublicLibrary": false,
+          "LtoEnabled": true,
+          "SanitizerEnabled": true,
+          "SkipInstall": false,
+          "UseTargetVariants": true,
+          "VendorRamdiskVariantNeeded": false,
+          "VendorVariantNeeded": true,
+          "Vendor_available": true
+        }
+      },
+      {
+        "name": "libdrm",
+        "source_file": "external/libdrm/Android.bp",
+        "source_line": 90,
+        "type": "cc_library",
+        "variant": "android_arm64_armv8-a_shared",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "Abi": [
+                "arm64-v8a"
+              ],
+              "ArchType": {
+                "Field": "Arm64",
+                "Multilib": "lib64",
+                "Name": "arm64"
+              },
+              "ArchVariant": "armv8-a",
+              "CpuVariant": ""
+            },
+            "HostCross": false,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 1,
+              "DefaultDisabled": false,
+              "Field": "Android",
+              "Name": "android"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "libdrm_defaults",
+            "libdrm_sources"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "IsVendorPublicLibrary": false,
+          "LtoEnabled": true,
+          "SanitizerEnabled": false,
+          "SkipInstall": false,
+          "UseTargetVariants": true,
+          "VendorRamdiskVariantNeeded": false,
+          "VendorVariantNeeded": true,
+          "Vendor_available": true
+        }
+      },
+      {
+        "name": "libdrm",
+        "source_file": "external/libdrm/Android.bp",
+        "source_line": 90,
+        "type": "cc_library",
+        "variant": "android_arm_armv7-a-neon_cortex-a15_static",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "Abi": [
+                "armeabi-v7a",
+                "armeabi"
+              ],
+              "ArchFeatures": [
+                "soft_ceil_floor"
+              ],
+              "ArchType": {
+                "Field": "Arm",
+                "Multilib": "lib32",
+                "Name": "arm"
+              },
+              "ArchVariant": "armv7-a-neon",
+              "CpuVariant": "cortex-a15"
+            },
+            "HostCross": false,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 1,
+              "DefaultDisabled": false,
+              "Field": "Android",
+              "Name": "android"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "libdrm_defaults",
+            "libdrm_sources"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "IsVendorPublicLibrary": false,
+          "SanitizerEnabled": false,
+          "SkipInstall": false,
+          "UseTargetVariants": true,
+          "VendorRamdiskVariantNeeded": false,
+          "VendorVariantNeeded": true,
+          "Vendor_available": true
+        }
+      },
+      {
+        "name": "libdrm",
+        "source_file": "external/libdrm/Android.bp",
+        "source_line": 90,
+        "type": "cc_library",
+        "variant": "android_arm_armv7-a-neon_cortex-a15_shared",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "Abi": [
+                "armeabi-v7a",
+                "armeabi"
+              ],
+              "ArchFeatures": [
+                "soft_ceil_floor"
+              ],
+              "ArchType": {
+                "Field": "Arm",
+                "Multilib": "lib32",
+                "Name": "arm"
+              },
+              "ArchVariant": "armv7-a-neon",
+              "CpuVariant": "cortex-a15"
+            },
+            "HostCross": false,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 1,
+              "DefaultDisabled": false,
+              "Field": "Android",
+              "Name": "android"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "libdrm_defaults",
+            "libdrm_sources"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "IsVendorPublicLibrary": false,
+          "SanitizerEnabled": false,
+          "SkipInstall": false,
+          "UseTargetVariants": true,
+          "VendorRamdiskVariantNeeded": false,
+          "VendorVariantNeeded": true,
+          "Vendor_available": true
+        }
+      },
+      {
+        "name": "libdrm",
+        "source_file": "external/libdrm/Android.bp",
+        "source_line": 90,
+        "type": "cc_library",
+        "variant": "android_product_arm64_armv8-a_static",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "Abi": [
+                "arm64-v8a"
+              ],
+              "ArchType": {
+                "Field": "Arm64",
+                "Multilib": "lib64",
+                "Name": "arm64"
+              },
+              "ArchVariant": "armv8-a",
+              "CpuVariant": ""
+            },
+            "HostCross": false,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 1,
+              "DefaultDisabled": false,
+              "Field": "Android",
+              "Name": "android"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "libdrm_defaults",
+            "libdrm_sources"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "IsVendorPublicLibrary": false,
+          "LtoEnabled": true,
+          "SanitizerEnabled": false,
+          "SkipInstall": false,
+          "UseTargetVariants": true,
+          "VendorRamdiskVariantNeeded": false,
+          "VendorVariantNeeded": true,
+          "Vendor_available": true
+        }
+      },
+      {
+        "name": "libdrm",
+        "source_file": "external/libdrm/Android.bp",
+        "source_line": 90,
+        "type": "cc_library",
+        "variant": "android_product_arm64_armv8-a_static_apex35",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "Abi": [
+                "arm64-v8a"
+              ],
+              "ArchType": {
+                "Field": "Arm64",
+                "Multilib": "lib64",
+                "Name": "arm64"
+              },
+              "ArchVariant": "armv8-a",
+              "CpuVariant": ""
+            },
+            "HostCross": false,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 1,
+              "DefaultDisabled": false,
+              "Field": "Android",
+              "Name": "android"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "libdrm_defaults",
+            "libdrm_sources"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "IsVendorPublicLibrary": false,
+          "LtoEnabled": true,
+          "SanitizerEnabled": false,
+          "SkipInstall": false,
+          "UseTargetVariants": true,
+          "VendorRamdiskVariantNeeded": false,
+          "VendorVariantNeeded": true,
+          "Vendor_available": true
+        }
+      },
+      {
+        "name": "libdrm",
+        "source_file": "external/libdrm/Android.bp",
+        "source_line": 90,
+        "type": "cc_library",
+        "variant": "android_product_arm64_armv8-a_shared",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "Abi": [
+                "arm64-v8a"
+              ],
+              "ArchType": {
+                "Field": "Arm64",
+                "Multilib": "lib64",
+                "Name": "arm64"
+              },
+              "ArchVariant": "armv8-a",
+              "CpuVariant": ""
+            },
+            "HostCross": false,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 1,
+              "DefaultDisabled": false,
+              "Field": "Android",
+              "Name": "android"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "libdrm_defaults",
+            "libdrm_sources"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "IsVendorPublicLibrary": false,
+          "LtoEnabled": true,
+          "SanitizerEnabled": false,
+          "SkipInstall": false,
+          "UseTargetVariants": true,
+          "VendorRamdiskVariantNeeded": false,
+          "VendorVariantNeeded": true,
+          "Vendor_available": true
+        }
+      },
+      {
+        "name": "libdrm",
+        "source_file": "external/libdrm/Android.bp",
+        "source_line": 90,
+        "type": "cc_library",
+        "variant": "android_product_arm64_armv8-a_shared_apex35",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "Abi": [
+                "arm64-v8a"
+              ],
+              "ArchType": {
+                "Field": "Arm64",
+                "Multilib": "lib64",
+                "Name": "arm64"
+              },
+              "ArchVariant": "armv8-a",
+              "CpuVariant": ""
+            },
+            "HostCross": false,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 1,
+              "DefaultDisabled": false,
+              "Field": "Android",
+              "Name": "android"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "libdrm_defaults",
+            "libdrm_sources"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "IsVendorPublicLibrary": false,
+          "LtoEnabled": true,
+          "SanitizerEnabled": false,
+          "SkipInstall": false,
+          "UseTargetVariants": true,
+          "VendorRamdiskVariantNeeded": false,
+          "VendorVariantNeeded": true,
+          "Vendor_available": true
+        }
+      },
+      {
+        "name": "libdrm",
+        "source_file": "external/libdrm/Android.bp",
+        "source_line": 90,
+        "type": "cc_library",
+        "variant": "android_product_arm_armv7-a-neon_cortex-a15_static",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "Abi": [
+                "armeabi-v7a",
+                "armeabi"
+              ],
+              "ArchFeatures": [
+                "soft_ceil_floor"
+              ],
+              "ArchType": {
+                "Field": "Arm",
+                "Multilib": "lib32",
+                "Name": "arm"
+              },
+              "ArchVariant": "armv7-a-neon",
+              "CpuVariant": "cortex-a15"
+            },
+            "HostCross": false,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 1,
+              "DefaultDisabled": false,
+              "Field": "Android",
+              "Name": "android"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "libdrm_defaults",
+            "libdrm_sources"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "IsVendorPublicLibrary": false,
+          "SanitizerEnabled": false,
+          "SkipInstall": false,
+          "UseTargetVariants": true,
+          "VendorRamdiskVariantNeeded": false,
+          "VendorVariantNeeded": true,
+          "Vendor_available": true
+        }
+      },
+      {
+        "name": "libdrm",
+        "source_file": "external/libdrm/Android.bp",
+        "source_line": 90,
+        "type": "cc_library",
+        "variant": "android_product_arm_armv7-a-neon_cortex-a15_shared",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "Abi": [
+                "armeabi-v7a",
+                "armeabi"
+              ],
+              "ArchFeatures": [
+                "soft_ceil_floor"
+              ],
+              "ArchType": {
+                "Field": "Arm",
+                "Multilib": "lib32",
+                "Name": "arm"
+              },
+              "ArchVariant": "armv7-a-neon",
+              "CpuVariant": "cortex-a15"
+            },
+            "HostCross": false,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 1,
+              "DefaultDisabled": false,
+              "Field": "Android",
+              "Name": "android"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "libdrm_defaults",
+            "libdrm_sources"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "IsVendorPublicLibrary": false,
+          "SanitizerEnabled": false,
+          "SkipInstall": false,
+          "UseTargetVariants": true,
+          "VendorRamdiskVariantNeeded": false,
+          "VendorVariantNeeded": true,
+          "Vendor_available": true
+        }
+      },
+      {
+        "name": "libdrm",
+        "source_file": "external/libdrm/Android.bp",
+        "source_line": 90,
+        "type": "cc_library",
+        "variant": "android_vendor_arm64_armv8-a_static",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "Abi": [
+                "arm64-v8a"
+              ],
+              "ArchType": {
+                "Field": "Arm64",
+                "Multilib": "lib64",
+                "Name": "arm64"
+              },
+              "ArchVariant": "armv8-a",
+              "CpuVariant": ""
+            },
+            "HostCross": false,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 1,
+              "DefaultDisabled": false,
+              "Field": "Android",
+              "Name": "android"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "libdrm_defaults",
+            "libdrm_sources"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "IsVendorPublicLibrary": false,
+          "LtoEnabled": true,
+          "SanitizerEnabled": false,
+          "SkipInstall": false,
+          "UseTargetVariants": true,
+          "VendorRamdiskVariantNeeded": false,
+          "VendorVariantNeeded": true,
+          "Vendor_available": true
+        }
+      },
+      {
+        "name": "libdrm",
+        "source_file": "external/libdrm/Android.bp",
+        "source_line": 90,
+        "type": "cc_library",
+        "variant": "android_vendor_arm64_armv8-a_static_apex10000",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "Abi": [
+                "arm64-v8a"
+              ],
+              "ArchType": {
+                "Field": "Arm64",
+                "Multilib": "lib64",
+                "Name": "arm64"
+              },
+              "ArchVariant": "armv8-a",
+              "CpuVariant": ""
+            },
+            "HostCross": false,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 1,
+              "DefaultDisabled": false,
+              "Field": "Android",
+              "Name": "android"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "libdrm_defaults",
+            "libdrm_sources"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "IsVendorPublicLibrary": false,
+          "LtoEnabled": true,
+          "SanitizerEnabled": false,
+          "SkipInstall": false,
+          "UseTargetVariants": true,
+          "VendorRamdiskVariantNeeded": false,
+          "VendorVariantNeeded": true,
+          "Vendor_available": true
+        }
+      },
+      {
+        "name": "libdrm",
+        "source_file": "external/libdrm/Android.bp",
+        "source_line": 90,
+        "type": "cc_library",
+        "variant": "android_vendor_arm64_armv8-a_shared",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "Abi": [
+                "arm64-v8a"
+              ],
+              "ArchType": {
+                "Field": "Arm64",
+                "Multilib": "lib64",
+                "Name": "arm64"
+              },
+              "ArchVariant": "armv8-a",
+              "CpuVariant": ""
+            },
+            "HostCross": false,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 1,
+              "DefaultDisabled": false,
+              "Field": "Android",
+              "Name": "android"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "libdrm_defaults",
+            "libdrm_sources"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "IsVendorPublicLibrary": false,
+          "LtoEnabled": true,
+          "SanitizerEnabled": false,
+          "SkipInstall": false,
+          "UseTargetVariants": true,
+          "VendorRamdiskVariantNeeded": false,
+          "VendorVariantNeeded": true,
+          "Vendor_available": true
+        }
+      },
+      {
+        "name": "libdrm",
+        "source_file": "external/libdrm/Android.bp",
+        "source_line": 90,
+        "type": "cc_library",
+        "variant": "android_vendor_arm64_armv8-a_shared_apex10000",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "Abi": [
+                "arm64-v8a"
+              ],
+              "ArchType": {
+                "Field": "Arm64",
+                "Multilib": "lib64",
+                "Name": "arm64"
+              },
+              "ArchVariant": "armv8-a",
+              "CpuVariant": ""
+            },
+            "HostCross": false,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 1,
+              "DefaultDisabled": false,
+              "Field": "Android",
+              "Name": "android"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "libdrm_defaults",
+            "libdrm_sources"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "IsVendorPublicLibrary": false,
+          "LtoEnabled": true,
+          "SanitizerEnabled": false,
+          "SkipInstall": false,
+          "UseTargetVariants": true,
+          "VendorRamdiskVariantNeeded": false,
+          "VendorVariantNeeded": true,
+          "Vendor_available": true
+        }
+      },
+      {
+        "name": "libdrm",
+        "source_file": "external/libdrm/Android.bp",
+        "source_line": 90,
+        "type": "cc_library",
+        "variant": "android_vendor_arm_armv7-a-neon_cortex-a15_static",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "Abi": [
+                "armeabi-v7a",
+                "armeabi"
+              ],
+              "ArchFeatures": [
+                "soft_ceil_floor"
+              ],
+              "ArchType": {
+                "Field": "Arm",
+                "Multilib": "lib32",
+                "Name": "arm"
+              },
+              "ArchVariant": "armv7-a-neon",
+              "CpuVariant": "cortex-a15"
+            },
+            "HostCross": false,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 1,
+              "DefaultDisabled": false,
+              "Field": "Android",
+              "Name": "android"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "libdrm_defaults",
+            "libdrm_sources"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "IsVendorPublicLibrary": false,
+          "SanitizerEnabled": false,
+          "SkipInstall": false,
+          "UseTargetVariants": true,
+          "VendorRamdiskVariantNeeded": false,
+          "VendorVariantNeeded": true,
+          "Vendor_available": true
+        }
+      },
+      {
+        "name": "libdrm",
+        "source_file": "external/libdrm/Android.bp",
+        "source_line": 90,
+        "type": "cc_library",
+        "variant": "android_vendor_arm_armv7-a-neon_cortex-a15_static_apex10000",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "Abi": [
+                "armeabi-v7a",
+                "armeabi"
+              ],
+              "ArchFeatures": [
+                "soft_ceil_floor"
+              ],
+              "ArchType": {
+                "Field": "Arm",
+                "Multilib": "lib32",
+                "Name": "arm"
+              },
+              "ArchVariant": "armv7-a-neon",
+              "CpuVariant": "cortex-a15"
+            },
+            "HostCross": false,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 1,
+              "DefaultDisabled": false,
+              "Field": "Android",
+              "Name": "android"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "libdrm_defaults",
+            "libdrm_sources"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "IsVendorPublicLibrary": false,
+          "SanitizerEnabled": false,
+          "SkipInstall": false,
+          "UseTargetVariants": true,
+          "VendorRamdiskVariantNeeded": false,
+          "VendorVariantNeeded": true,
+          "Vendor_available": true
+        }
+      },
+      {
+        "name": "libdrm",
+        "source_file": "external/libdrm/Android.bp",
+        "source_line": 90,
+        "type": "cc_library",
+        "variant": "android_vendor_arm_armv7-a-neon_cortex-a15_shared",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "Abi": [
+                "armeabi-v7a",
+                "armeabi"
+              ],
+              "ArchFeatures": [
+                "soft_ceil_floor"
+              ],
+              "ArchType": {
+                "Field": "Arm",
+                "Multilib": "lib32",
+                "Name": "arm"
+              },
+              "ArchVariant": "armv7-a-neon",
+              "CpuVariant": "cortex-a15"
+            },
+            "HostCross": false,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 1,
+              "DefaultDisabled": false,
+              "Field": "Android",
+              "Name": "android"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "libdrm_defaults",
+            "libdrm_sources"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "IsVendorPublicLibrary": false,
+          "SanitizerEnabled": false,
+          "SkipInstall": false,
+          "UseTargetVariants": true,
+          "VendorRamdiskVariantNeeded": false,
+          "VendorVariantNeeded": true,
+          "Vendor_available": true
+        }
+      },
+      {
+        "name": "libdrm",
+        "source_file": "external/libdrm/Android.bp",
+        "source_line": 90,
+        "type": "cc_library",
+        "variant": "android_vendor_arm_armv7-a-neon_cortex-a15_shared_apex10000",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "Abi": [
+                "armeabi-v7a",
+                "armeabi"
+              ],
+              "ArchFeatures": [
+                "soft_ceil_floor"
+              ],
+              "ArchType": {
+                "Field": "Arm",
+                "Multilib": "lib32",
+                "Name": "arm"
+              },
+              "ArchVariant": "armv7-a-neon",
+              "CpuVariant": "cortex-a15"
+            },
+            "HostCross": false,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 1,
+              "DefaultDisabled": false,
+              "Field": "Android",
+              "Name": "android"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "libdrm_defaults",
+            "libdrm_sources"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "IsVendorPublicLibrary": false,
+          "SanitizerEnabled": false,
+          "SkipInstall": false,
+          "UseTargetVariants": true,
+          "VendorRamdiskVariantNeeded": false,
+          "VendorVariantNeeded": true,
+          "Vendor_available": true
+        }
+      },
+      {
+        "name": "libdrm",
+        "source_file": "external/libdrm/Android.bp",
+        "source_line": 90,
+        "type": "cc_library",
+        "variant": "android_recovery_arm64_armv8-a_static",
+        "selection": {
+          "CompileTarget": {
+            "Arch": {
+              "Abi": [
+                "arm64-v8a"
+              ],
+              "ArchType": {
+                "Field": "Arm64",
+                "Multilib": "lib64",
+                "Name": "arm64"
+              },
+              "ArchVariant": "armv8-a",
+              "CpuVariant": ""
+            },
+            "HostCross": false,
+            "LFI": false,
+            "NativeBridge": false,
+            "NativeBridgeHostArchName": "",
+            "NativeBridgeRelativePath": "",
+            "Os": {
+              "Class": 1,
+              "DefaultDisabled": false,
+              "Field": "Android",
+              "Name": "android"
+            }
+          },
+          "Compile_multilib": "<configurable value>",
+          "Default_multilib": "both",
+          "Defaults": [
+            "libdrm_defaults",
+            "libdrm_sources"
+          ],
+          "Device_first_generated_headers": "<configurable value>",
+          "Enabled": "<configurable value>",
+          "HostOrDeviceSupported": 23,
+          "Host_supported": true,
+          "IsVendorPublicLibrary": false,
+          "LtoEnabled": true,
+          "SanitizerEnabled": false,
+          "SkipInstall": false,
+          "Soc_specific": false,
+          "UseTargetVariants": true,
+          "Vendor": false,
+          "VendorRamdiskVariantNeeded": false,
+          "VendorVariantNeeded": true,
+          "Vendor_available": true
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,320 @@
+{
+  "scope": "prior process, not an acceptance run; callback end times relative to wm_create_activity; no user content",
+  "gate": {
+    "time": "2026-12-21T05:58:30+08:00",
+    "bootTag": "a5f6819a782e",
+    "dual": true,
+    "adbd": 713,
+    "interactive": false,
+    "screenOn": false,
+    "unlocked": false,
+    "muted": false,
+    "displayCount": 1,
+    "orientation": [
+      "1"
+    ],
+    "playing": 0
+  },
+  "visits": [
+    {
+      "record": 1,
+      "processGroup": 1,
+      "processStartInInterval": true,
+      "tokenMatched": true,
+      "requestMatchedByComponentAndWindowOnly": true,
+      "orientation": 1,
+      "firstConfigMask": "d00",
+      "requestToFirstCreateEndMs": 55.785,
+      "requestToRelaunchMs": 3942.672,
+      "relaunchToFirstCreateEndMs": -3886.887,
+      "launchReportToRelaunchMs": 3780.98,
+      "createCountWithin5s": 2,
+      "firstCreateDurationMs": 62,
+      "launchReportMs": 782,
+      "timeline": [
+        {
+          "atUs": 0,
+          "event": "wm_create_activity"
+        },
+        {
+          "atUs": 11898,
+          "event": "am_proc_start"
+        },
+        {
+          "atUs": 610180,
+          "event": "wm_set_requested_orientation",
+          "orientation": 1
+        },
+        {
+          "atUs": 665965,
+          "event": "wm_on_create_called",
+          "ms": 62
+        },
+        {
+          "atUs": 681347,
+          "event": "wm_on_start_called",
+          "ms": 13
+        },
+        {
+          "atUs": 694377,
+          "event": "wm_on_resume_called",
+          "ms": 8
+        },
+        {
+          "atUs": 708476,
+          "event": "wm_on_top_resumed_gained_called"
+        },
+        {
+          "atUs": 771872,
+          "event": "wm_activity_launch_time",
+          "ms": 782
+        },
+        {
+          "atUs": 3028896,
+          "event": "wm_on_top_resumed_lost_called"
+        },
+        {
+          "atUs": 3041842,
+          "event": "wm_on_paused_called",
+          "ms": 9
+        },
+        {
+          "atUs": 3078214,
+          "event": "wm_on_stop_called",
+          "ms": 26
+        },
+        {
+          "atUs": 4552852,
+          "event": "wm_relaunch_resume_activity",
+          "mask": "d00"
+        },
+        {
+          "atUs": 4578487,
+          "event": "wm_on_destroy_called",
+          "ms": 22
+        },
+        {
+          "atUs": 4616852,
+          "event": "wm_on_create_called",
+          "ms": 21
+        },
+        {
+          "atUs": 4622426,
+          "event": "wm_on_start_called",
+          "ms": 5
+        },
+        {
+          "atUs": 4633895,
+          "event": "wm_on_resume_called",
+          "ms": 10
+        },
+        {
+          "atUs": 4638812,
+          "event": "wm_on_top_resumed_gained_called"
+        }
+      ]
+    },
+    {
+      "record": 2,
+      "processGroup": 1,
+      "processStartInInterval": false,
+      "tokenMatched": true,
+      "requestMatchedByComponentAndWindowOnly": true,
+      "orientation": 1,
+      "firstConfigMask": "d80",
+      "requestToFirstCreateEndMs": 35.96,
+      "requestToRelaunchMs": 4.115,
+      "relaunchToFirstCreateEndMs": 31.845,
+      "launchReportToRelaunchMs": -128.894,
+      "createCountWithin5s": 2,
+      "firstCreateDurationMs": 41,
+      "launchReportMs": 182,
+      "timeline": [
+        {
+          "atUs": 0,
+          "event": "wm_create_activity"
+        },
+        {
+          "atUs": 42556,
+          "event": "wm_set_requested_orientation",
+          "orientation": 1
+        },
+        {
+          "atUs": 46671,
+          "event": "wm_relaunch_resume_activity",
+          "mask": "d80"
+        },
+        {
+          "atUs": 78516,
+          "event": "wm_on_create_called",
+          "ms": 41
+        },
+        {
+          "atUs": 84620,
+          "event": "wm_on_start_called",
+          "ms": 5
+        },
+        {
+          "atUs": 92698,
+          "event": "wm_on_resume_called",
+          "ms": 7
+        },
+        {
+          "atUs": 99324,
+          "event": "wm_on_top_resumed_gained_called"
+        },
+        {
+          "atUs": 102019,
+          "event": "wm_on_top_resumed_lost_called"
+        },
+        {
+          "atUs": 103230,
+          "event": "wm_on_paused_called",
+          "ms": 1
+        },
+        {
+          "atUs": 116038,
+          "event": "wm_on_stop_called",
+          "ms": 13
+        },
+        {
+          "atUs": 120602,
+          "event": "wm_on_destroy_called",
+          "ms": 4
+        },
+        {
+          "atUs": 145441,
+          "event": "wm_on_create_called",
+          "ms": 22
+        },
+        {
+          "atUs": 148820,
+          "event": "wm_on_start_called",
+          "ms": 3
+        },
+        {
+          "atUs": 154819,
+          "event": "wm_on_resume_called",
+          "ms": 6
+        },
+        {
+          "atUs": 154970,
+          "event": "wm_on_top_resumed_gained_called"
+        },
+        {
+          "atUs": 175565,
+          "event": "wm_activity_launch_time",
+          "ms": 182
+        },
+        {
+          "atUs": 824873,
+          "event": "wm_on_top_resumed_lost_called"
+        },
+        {
+          "atUs": 837266,
+          "event": "wm_on_paused_called",
+          "ms": 2
+        },
+        {
+          "atUs": 850998,
+          "event": "wm_on_stop_called",
+          "ms": 11
+        }
+      ]
+    },
+    {
+      "record": 3,
+      "processGroup": 1,
+      "processStartInInterval": false,
+      "tokenMatched": true,
+      "requestMatchedByComponentAndWindowOnly": true,
+      "orientation": 1,
+      "firstConfigMask": "d80",
+      "requestToFirstCreateEndMs": 33.56,
+      "requestToRelaunchMs": 7.328,
+      "relaunchToFirstCreateEndMs": 26.232,
+      "launchReportToRelaunchMs": -61.069,
+      "createCountWithin5s": 2,
+      "firstCreateDurationMs": 39,
+      "launchReportMs": 102,
+      "timeline": [
+        {
+          "atUs": 0,
+          "event": "wm_create_activity"
+        },
+        {
+          "atUs": 27612,
+          "event": "wm_set_requested_orientation",
+          "orientation": 1
+        },
+        {
+          "atUs": 34940,
+          "event": "wm_relaunch_resume_activity",
+          "mask": "d80"
+        },
+        {
+          "atUs": 61172,
+          "event": "wm_on_create_called",
+          "ms": 39
+        },
+        {
+          "atUs": 66953,
+          "event": "wm_on_start_called",
+          "ms": 5
+        },
+        {
+          "atUs": 73567,
+          "event": "wm_on_resume_called",
+          "ms": 5
+        },
+        {
+          "atUs": 93959,
+          "event": "wm_on_top_resumed_gained_called"
+        },
+        {
+          "atUs": 94895,
+          "event": "wm_on_top_resumed_lost_called"
+        },
+        {
+          "atUs": 95451,
+          "event": "wm_on_paused_called",
+          "ms": 1
+        },
+        {
+          "atUs": 96009,
+          "event": "wm_activity_launch_time",
+          "ms": 102
+        },
+        {
+          "atUs": 100187,
+          "event": "wm_on_stop_called",
+          "ms": 5
+        },
+        {
+          "atUs": 101930,
+          "event": "wm_on_destroy_called",
+          "ms": 1
+        },
+        {
+          "atUs": 116487,
+          "event": "wm_on_create_called",
+          "ms": 12
+        },
+        {
+          "atUs": 123362,
+          "event": "wm_on_start_called",
+          "ms": 6
+        },
+        {
+          "atUs": 126785,
+          "event": "wm_on_resume_called",
+          "ms": 2
+        },
+        {
+          "atUs": 126896,
+          "event": "wm_on_top_resumed_gained_called"
+        }
+      ]
+    }
+  ]
+}

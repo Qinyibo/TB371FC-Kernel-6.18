@@ -1,0 +1,247 @@
+=== 1. C2AllocatorGralloc / GraphicBufferMapper / ui 2094_40 vs 2094_50 ===
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/GraphicBufferMapper.cpp:375:status_t GraphicBufferMapper::getSmpte2094_40(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/GraphicBufferMapper.cpp:376:        buffer_handle_t bufferHandle, std::optional<std::vector<uint8_t>>* outSmpte2094_40) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/GraphicBufferMapper.cpp:377:    return mMapper->getSmpte2094_40(bufferHandle, outSmpte2094_40);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/GraphicBufferMapper.cpp:380:status_t GraphicBufferMapper::setSmpte2094_40(buffer_handle_t bufferHandle,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/GraphicBufferMapper.cpp:381:                                              std::optional<std::vector<uint8_t>> smpte2094_40) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/GraphicBufferMapper.cpp:382:    return mMapper->setSmpte2094_40(bufferHandle, smpte2094_40);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/GraphicBufferMapper.cpp:385:status_t GraphicBufferMapper::getSmpte2094_10(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/GraphicBufferMapper.cpp:386:        buffer_handle_t bufferHandle, std::optional<std::vector<uint8_t>>* outSmpte2094_10) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/GraphicBufferMapper.cpp:387:    return mMapper->getSmpte2094_10(bufferHandle, outSmpte2094_10);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/GraphicBufferMapper.cpp:390:status_t GraphicBufferMapper::setSmpte2094_10(buffer_handle_t bufferHandle,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/GraphicBufferMapper.cpp:392:    return mMapper->setSmpte2094_10(bufferHandle, smpte2094_10);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/GraphicBufferMapper.cpp:399:status_t GraphicBufferMapper::getSmpte2094_50(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/GraphicBufferMapper.cpp:400:        buffer_handle_t bufferHandle, std::optional<std::vector<uint8_t>>* outSmpte2094_50) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/GraphicBufferMapper.cpp:401:    return mMapper->getSmpte2094_50(bufferHandle, outSmpte2094_50);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/GraphicBufferMapper.cpp:404:status_t GraphicBufferMapper::setSmpte2094_50(buffer_handle_t bufferHandle,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/GraphicBufferMapper.cpp:405:                                              std::optional<std::vector<uint8_t>> smpte2094_50) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/GraphicBufferMapper.cpp:406:    return mMapper->setSmpte2094_50(bufferHandle, smpte2094_50);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include_types/ui/HdrRenderTypeUtils.h:30:    HasSmpte2094_50 = 1 << 1,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include_types/ui/HdrRenderTypeUtils.h:51:    if (options.test(HdrMetadataOptions::HasSmpte2094_50)) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc4.cpp:716:status_t Gralloc4Mapper::getSmpte2094_40(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc4.cpp:717:        buffer_handle_t bufferHandle, std::optional<std::vector<uint8_t>>* outSmpte2094_40) const {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc4.cpp:718:    return get(bufferHandle, gralloc4::MetadataType_Smpte2094_40, gralloc4::decodeSmpte2094_40,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc4.cpp:719:               outSmpte2094_40);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc4.cpp:722:status_t Gralloc4Mapper::setSmpte2094_40(buffer_handle_t bufferHandle,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc4.cpp:723:                                         std::optional<std::vector<uint8_t>> smpte2094_40) const {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc4.cpp:724:    return set(bufferHandle, gralloc4::MetadataType_Smpte2094_40, smpte2094_40,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc4.cpp:725:               gralloc4::encodeSmpte2094_40);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc4.cpp:728:status_t Gralloc4Mapper::getSmpte2094_10(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc4.cpp:729:        buffer_handle_t bufferHandle, std::optional<std::vector<uint8_t>>* outSmpte2094_10) const {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc4.cpp:730:    return get(bufferHandle, gralloc4::MetadataType_Smpte2094_10, gralloc4::decodeSmpte2094_10,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc4.cpp:731:               outSmpte2094_10);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc4.cpp:734:status_t Gralloc4Mapper::setSmpte2094_10(buffer_handle_t bufferHandle,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc4.cpp:736:    return set(bufferHandle, gralloc4::MetadataType_Smpte2094_10, smpte2094_10,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc4.cpp:737:               gralloc4::encodeSmpte2094_10);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/tests/HdrRenderTypeUtils_test.cpp:45:                               HdrMetadataOptions::HasSmpte2094_50),
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc5.cpp:1006:status_t Gralloc5Mapper::getSmpte2094_40(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc5.cpp:1007:        buffer_handle_t bufferHandle, std::optional<std::vector<uint8_t>> *outSmpte2094_40) const {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc5.cpp:1008:    auto value = getStandardMetadata<StandardMetadataType::SMPTE2094_40>(mMapper, bufferHandle);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc5.cpp:1010:        *outSmpte2094_40 = std::move(*value);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc5.cpp:1016:status_t Gralloc5Mapper::setSmpte2094_40(buffer_handle_t bufferHandle,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc5.cpp:1017:                                         std::optional<std::vector<uint8_t>> smpte2094_40) const {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc5.cpp:1018:    return setStandardMetadata<StandardMetadataType::SMPTE2094_40>(mMapper, bufferHandle,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc5.cpp:1019:                                                                   smpte2094_40);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc5.cpp:1022:status_t Gralloc5Mapper::getSmpte2094_10(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc5.cpp:1023:        buffer_handle_t bufferHandle, std::optional<std::vector<uint8_t>> *outSmpte2094_10) const {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc5.cpp:1024:    auto value = getStandardMetadata<StandardMetadataType::SMPTE2094_10>(mMapper, bufferHandle);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc5.cpp:1026:        *outSmpte2094_10 = std::move(*value);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc5.cpp:1032:status_t Gralloc5Mapper::setSmpte2094_10(buffer_handle_t bufferHandle,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc5.cpp:1034:    return setStandardMetadata<StandardMetadataType::SMPTE2094_10>(mMapper, bufferHandle,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc5.cpp:1047:status_t Gralloc5Mapper::getSmpte2094_50(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc5.cpp:1048:        buffer_handle_t bufferHandle, std::optional<std::vector<uint8_t>>* outSmpte2094_50) const {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc5.cpp:1049:    auto value = getStandardMetadata<StandardMetadataType::SMPTE2094_50>(mMapper, bufferHandle);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc5.cpp:1051:        *outSmpte2094_50 = std::move(*value);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc5.cpp:1057:status_t Gralloc5Mapper::setSmpte2094_50(buffer_handle_t bufferHandle,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc5.cpp:1058:                                         std::optional<std::vector<uint8_t>> smpte2094_50) const {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc5.cpp:1059:    return setStandardMetadata<StandardMetadataType::SMPTE2094_50>(mMapper, bufferHandle,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc5.cpp:1060:                                                                   smpte2094_50);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include_vndk/ui/GraphicBufferMapper.h:164:    status_t getSmpte2094_40(buffer_handle_t bufferHandle,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include_vndk/ui/GraphicBufferMapper.h:165:                             std::optional<std::vector<uint8_t>>* outSmpte2094_40);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include_vndk/ui/GraphicBufferMapper.h:166:    status_t setSmpte2094_40(buffer_handle_t bufferHandle,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include_vndk/ui/GraphicBufferMapper.h:167:                             std::optional<std::vector<uint8_t>> smpte2094_40);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include_vndk/ui/GraphicBufferMapper.h:168:    status_t getSmpte2094_10(buffer_handle_t bufferHandle,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include_vndk/ui/GraphicBufferMapper.h:169:                             std::optional<std::vector<uint8_t>>* outSmpte2094_10);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include_vndk/ui/GraphicBufferMapper.h:170:    status_t setSmpte2094_10(buffer_handle_t bufferHandle,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include_vndk/ui/GraphicBufferMapper.h:173:    status_t getSmpte2094_50(buffer_handle_t bufferHandle,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include_vndk/ui/GraphicBufferMapper.h:174:                             std::optional<std::vector<uint8_t>>* outSmpte2094_50);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include_vndk/ui/GraphicBufferMapper.h:175:    status_t setSmpte2094_50(buffer_handle_t bufferHandle,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include_vndk/ui/GraphicBufferMapper.h:176:                             std::optional<std::vector<uint8_t>> smpte2094_50);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include_vndk/ui/GraphicBuffer.h:177:    status_t getSmpte2094_50(std::optional<std::vector<uint8_t>>* outSmpte2094_50) const;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/Gralloc5.h:143:    [[nodiscard]] status_t getSmpte2094_40(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/Gralloc5.h:145:            std::optional<std::vector<uint8_t>> *outSmpte2094_40) const override;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/Gralloc5.h:147:    [[nodiscard]] status_t setSmpte2094_40(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/Gralloc5.h:149:            std::optional<std::vector<uint8_t>> smpte2094_40) const override;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/Gralloc5.h:151:    [[nodiscard]] status_t getSmpte2094_10(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/Gralloc5.h:153:            std::optional<std::vector<uint8_t>> *outSmpte2094_10) const override;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/Gralloc5.h:155:    [[nodiscard]] status_t setSmpte2094_10(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/Gralloc5.h:162:    [[nodiscard]] status_t getSmpte2094_50(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/Gralloc5.h:164:            std::optional<std::vector<uint8_t>>* outSmpte2094_50) const override;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/Gralloc5.h:166:    [[nodiscard]] status_t setSmpte2094_50(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/Gralloc5.h:168:            std::optional<std::vector<uint8_t>> smpte2094_50) const override;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/Gralloc4.h:115:    status_t getSmpte2094_40(buffer_handle_t bufferHandle,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/Gralloc4.h:116:                             std::optional<std::vector<uint8_t>>* outSmpte2094_40) const override;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/Gralloc4.h:117:    status_t setSmpte2094_40(buffer_handle_t bufferHandle,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/Gralloc4.h:118:                             std::optional<std::vector<uint8_t>> smpte2094_40) const override;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/Gralloc4.h:119:    status_t getSmpte2094_10(buffer_handle_t bufferHandle,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/Gralloc4.h:120:                             std::optional<std::vector<uint8_t>>* outSmpte2094_10) const override;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/Gralloc4.h:121:    status_t setSmpte2094_10(buffer_handle_t bufferHandle,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/GraphicBufferMapper.h:164:    status_t getSmpte2094_40(buffer_handle_t bufferHandle,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/GraphicBufferMapper.h:165:                             std::optional<std::vector<uint8_t>>* outSmpte2094_40);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/GraphicBufferMapper.h:166:    status_t setSmpte2094_40(buffer_handle_t bufferHandle,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/GraphicBufferMapper.h:167:                             std::optional<std::vector<uint8_t>> smpte2094_40);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/GraphicBufferMapper.h:168:    status_t getSmpte2094_10(buffer_handle_t bufferHandle,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/GraphicBufferMapper.h:169:                             std::optional<std::vector<uint8_t>>* outSmpte2094_10);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/GraphicBufferMapper.h:170:    status_t setSmpte2094_10(buffer_handle_t bufferHandle,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/GraphicBufferMapper.h:173:    status_t getSmpte2094_50(buffer_handle_t bufferHandle,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/GraphicBufferMapper.h:174:                             std::optional<std::vector<uint8_t>>* outSmpte2094_50);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/GraphicBufferMapper.h:175:    status_t setSmpte2094_50(buffer_handle_t bufferHandle,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/GraphicBufferMapper.h:176:                             std::optional<std::vector<uint8_t>> smpte2094_50);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/Gralloc.h:189:    virtual status_t getSmpte2094_40(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/Gralloc.h:191:            std::optional<std::vector<uint8_t>>* /*outSmpte2094_40*/) const {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/Gralloc.h:194:    virtual status_t setSmpte2094_40(buffer_handle_t /*bufferHandle*/,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/Gralloc.h:195:                                     std::optional<std::vector<uint8_t>> /*smpte2094_40*/) const {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/Gralloc.h:198:    virtual status_t getSmpte2094_10(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/Gralloc.h:200:            std::optional<std::vector<uint8_t>>* /*outSmpte2094_10*/) const {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/Gralloc.h:203:    virtual status_t setSmpte2094_10(buffer_handle_t /*bufferHandle*/,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/Gralloc.h:210:    virtual status_t getSmpte2094_50(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/Gralloc.h:212:            std::optional<std::vector<uint8_t>>* /*outSmpte2094_50*/) const {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/Gralloc.h:215:    virtual status_t setSmpte2094_50(buffer_handle_t /*bufferHandle*/,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/Gralloc.h:216:                                     std::optional<std::vector<uint8_t>> /*smpte2094_50*/) const {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/GraphicBuffer.h:177:    status_t getSmpte2094_50(std::optional<std::vector<uint8_t>>* outSmpte2094_50) const;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/GraphicBuffer.cpp:207:status_t GraphicBuffer::getSmpte2094_50(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/GraphicBuffer.cpp:208:        std::optional<std::vector<uint8_t>>* outSmpte2094_50) const {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/GraphicBuffer.cpp:209:    return mBufferMapper.getSmpte2094_50(handle, outSmpte2094_50);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/gui/Surface.cpp:1555:        mapper.setSmpte2094_40(buffer->handle, queueBufferInput.getHdrMetadata().getHdr10Plus());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp:802:            hdrOptions |= HdrMetadataOptions::HasSmpte2094_50;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp:1845:            std::optional<std::vector<uint8_t>> smpte2094_50;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp:1846:            if (layer.source.buffer.buffer->getBuffer()->getSmpte2094_50(&smpte2094_50) == OK &&
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp:1847:                smpte2094_50) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp:1848:                auto smpte2094_50Data =
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp:1849:                        SkData::MakeWithoutCopy(smpte2094_50->data(), smpte2094_50->size());
+=== 2. libtonemap files ===
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/:
+total 68
+drwxr-xr-x  4 1000 1000  4096 Dec 20 18:31 .
+drwxr-xr-x 42 1000 1000  4096 Dec 20 18:31 ..
+-rw-r--r--  1 1000 1000  1565 Dec 20 18:31 Android.bp
+-rw-r--r--  1 1000 1000    65 Dec 20 18:31 OWNERS
+-rw-r--r--  1 1000 1000   119 Dec 20 18:31 TEST_MAPPING
+drwxr-xr-x  3 1000 1000  4096 Dec 20 18:31 include
+drwxr-xr-x  2 1000 1000  4096 Dec 20 18:31 tests
+-rw-r--r--  1 1000 1000 37459 Dec 20 18:31 tonemap.cpp
+
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/include/tonemap/:
+total 16
+drwxr-xr-x 2 1000 1000 4096 Dec 20 18:31 .
+drwxr-xr-x 3 1000 1000 4096 Dec 20 18:31 ..
+-rw-r--r-- 1 1000 1000 7650 Dec 20 18:31 tonemap.h
+
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/tonemap/tests/:
+total 20
+drwxr-xr-x 2 1000 1000 4096 Dec 20 18:31 .
+drwxr-xr-x 4 1000 1000 4096 Dec 20 18:31 ..
+-rw-r--r-- 1 1000 1000 1582 Dec 20 18:31 Android.bp
+-rw-r--r-- 1 1000 1000 4107 Dec 20 18:31 tonemap_test.cpp
+=== 3. GraphicBuffer / BufferQueue / LayerState 2094 ===
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp:656:    deprecated(ConfigMapper(KEY_HDR10_PLUS_INFO, C2_PARAMKEY_INPUT_HDR10_PLUS_INFO, "value")
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp:659:    deprecated(ConfigMapper(KEY_HDR10_PLUS_INFO, C2_PARAMKEY_OUTPUT_HDR10_PLUS_INFO, "value")
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp:1740:                hdrKey = KEY_HDR10_PLUS_INFO;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecConfig.cpp:2037:        } else if (params->findBuffer(KEY_HDR10_PLUS_INFO, &hdrDynamicInfo)) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/DESIGN_MD/CCodecConfig.md:48:    *   `KEY_HDR10_PLUS_INFO` -> `C2_PARAMKEY_HDR_DYNAMIC_INFO` (Dynamic metadata per frame).
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecBuffers.cpp:532:        diff->removeEntryByName(KEY_HDR10_PLUS_INFO);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/utils/Codec2Mapper.cpp:285:    { C2Config::hdr_format_t::HDR10_PLUS, HEVCProfileMain10HDR10Plus },
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/utils/Codec2Mapper.cpp:384:    { C2Config::hdr_format_t::HDR10_PLUS, VP9Profile2HDR10Plus },
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/utils/Codec2Mapper.cpp:385:    { C2Config::hdr_format_t::HDR10_PLUS, VP9Profile3HDR10Plus },
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/utils/Codec2Mapper.cpp:438:    { C2Config::hdr_format_t::HDR10_PLUS, AV1ProfileMain10HDR10Plus },
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/utils/Codec2Mapper.cpp:503:    { C2Config::hdr_format_t::HDR10_PLUS, VVCProfileMain10HDR10Plus },
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/utils/Codec2Mapper.cpp:592:    { C2Config::hdr_format_t::HDR10_PLUS, APVProfile422_10HDR10Plus },
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/codec2/sfplugin/CCodecBufferChannel.cpp:1834:            hdr.hdr10plus.assign(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/gui/Surface.cpp:1927:    case NATIVE_WINDOW_SET_BUFFERS_HDR10_PLUS_METADATA:
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/gui/Surface.cpp:3070:        mHdrMetadata.hdr10plus.assign(metadata, metadata + size);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/gui/Surface.cpp:3074:        mHdrMetadata.hdr10plus.clear();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/gui/tests/Surface_test.cpp:589:    std::vector<uint8_t> hdr10plus;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/gui/tests/Surface_test.cpp:590:    hdr10plus.push_back(0xff);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/gui/tests/Surface_test.cpp:596:    error = native_window_set_buffers_hdr10_plus_metadata(window.get(), hdr10plus.size(),
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/gui/tests/Surface_test.cpp:597:                                                          hdr10plus.data());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/gui/HdrMetadata.cpp:32:        size += hdr10plus.size() * sizeof(hdr10plus[0]);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/gui/HdrMetadata.cpp:50:        uint32_t metadataSize = hdr10plus.size();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/gui/HdrMetadata.cpp:52:        size_t metadataSizeinByte = metadataSize * sizeof(hdr10plus[0]);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/gui/HdrMetadata.cpp:53:        memcpy(buffer, hdr10plus.data(), metadataSizeinByte);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/gui/HdrMetadata.cpp:85:        size_t metadataSizeinByte = metadataSize * sizeof(hdr10plus[0]);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/gui/HdrMetadata.cpp:90:        hdr10plus.resize(metadataSize);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/gui/HdrMetadata.cpp:91:        memcpy(hdr10plus.data(), buffer, metadataSizeinByte);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/gui/HdrMetadata.cpp:124:        if (hdr10plus != rhs.hdr10plus) return false;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/gui/include/gui/HdrMetadata.h:40:    std::vector<uint8_t> hdr10plus{};
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/gui/include/gui/HdrMetadata.h:64:            return hdr10plus;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/GraphicBufferMapper.cpp:381:                                              std::optional<std::vector<uint8_t>> smpte2094_40) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/GraphicBufferMapper.cpp:382:    return mMapper->setSmpte2094_40(bufferHandle, smpte2094_40);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/GraphicBufferMapper.cpp:391:                                              std::optional<std::vector<uint8_t>> smpte2094_10) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/GraphicBufferMapper.cpp:392:    return mMapper->setSmpte2094_10(bufferHandle, smpte2094_10);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/GraphicBufferMapper.cpp:405:                                              std::optional<std::vector<uint8_t>> smpte2094_50) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/GraphicBufferMapper.cpp:406:    return mMapper->setSmpte2094_50(bufferHandle, smpte2094_50);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc4.cpp:723:                                         std::optional<std::vector<uint8_t>> smpte2094_40) const {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc4.cpp:724:    return set(bufferHandle, gralloc4::MetadataType_Smpte2094_40, smpte2094_40,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc4.cpp:735:                                         std::optional<std::vector<uint8_t>> smpte2094_10) const {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc4.cpp:736:    return set(bufferHandle, gralloc4::MetadataType_Smpte2094_10, smpte2094_10,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc5.cpp:1008:    auto value = getStandardMetadata<StandardMetadataType::SMPTE2094_40>(mMapper, bufferHandle);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc5.cpp:1017:                                         std::optional<std::vector<uint8_t>> smpte2094_40) const {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc5.cpp:1018:    return setStandardMetadata<StandardMetadataType::SMPTE2094_40>(mMapper, bufferHandle,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc5.cpp:1019:                                                                   smpte2094_40);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc5.cpp:1024:    auto value = getStandardMetadata<StandardMetadataType::SMPTE2094_10>(mMapper, bufferHandle);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc5.cpp:1033:                                         std::optional<std::vector<uint8_t>> smpte2094_10) const {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc5.cpp:1034:    return setStandardMetadata<StandardMetadataType::SMPTE2094_10>(mMapper, bufferHandle,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc5.cpp:1035:                                                                   smpte2094_10);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc5.cpp:1049:    auto value = getStandardMetadata<StandardMetadataType::SMPTE2094_50>(mMapper, bufferHandle);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc5.cpp:1058:                                         std::optional<std::vector<uint8_t>> smpte2094_50) const {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc5.cpp:1059:    return setStandardMetadata<StandardMetadataType::SMPTE2094_50>(mMapper, bufferHandle,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/Gralloc5.cpp:1060:                                                                   smpte2094_50);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include_vndk/ui/GraphicBufferMapper.h:167:                             std::optional<std::vector<uint8_t>> smpte2094_40);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include_vndk/ui/GraphicBufferMapper.h:171:                             std::optional<std::vector<uint8_t>> smpte2094_10);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include_vndk/ui/GraphicBufferMapper.h:176:                             std::optional<std::vector<uint8_t>> smpte2094_50);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/Gralloc5.h:149:            std::optional<std::vector<uint8_t>> smpte2094_40) const override;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/Gralloc5.h:157:            std::optional<std::vector<uint8_t>> smpte2094_10) const override;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/Gralloc5.h:168:            std::optional<std::vector<uint8_t>> smpte2094_50) const override;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/Gralloc4.h:118:                             std::optional<std::vector<uint8_t>> smpte2094_40) const override;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/ui/include/ui/Gralloc4.h:122:                             std::optional<std::vector<uint8_t>> smpte2094_10) const override;
+=== 4. SurfaceFlinger / system libtonemap in out ===
+-rwxr-xr-x 1 1000 1000 10879608 Dec 21 03:31 /var/tmp/role47-01a293b9/ubuntu/work/out/target/product/tb371fc/system/bin/surfaceflinger
+com.android.hardware.audio
+librenderengine
+libtonemap
+libtonemap_test
+surfaceflinger
+=== 5. Check live system_a / media32 artifacts on /mnt/e ===
+total 392
+drwxrwxrwx 1 root root  4096 Dec 21 04:52 .
+drwxrwxrwx 1 root root  4096 Dec 21 05:52 ..
+-rwxrwxrwx 1 root root  1920 Dec 20 14:10 03-before.log
+-rwxrwxrwx 1 root root  3095 Dec 20 14:16 03-cc.log
+-rwxrwxrwx 1 root root  2986 Dec 20 14:17 03-cycle.log
+-rwxrwxrwx 1 root root   366 Dec 20 14:11 03-detach.log
+-rwxrwxrwx 1 root root   183 Dec 20 14:10 03-ep0.log
+-rwxrwxrwx 1 root root   124 Dec 20 14:10 03-link.log
+-rwxrwxrwx 1 root root   434 Dec 20 14:18 03-off.log
+-rwxrwxrwx 1 root root  7006 Dec 20 14:17 03-pd-events.log
+-rwxrwxrwx 1 root root 15955 Dec 20 14:17 03-pd-events2.log
+-rwxrwxrwx 1 root root  4805 Dec 20 14:17 03-powered.log
+-rwxrwxrwx 1 root root  4926 Dec 20 14:18 03-return.log
+-rwxrwxrwx 1 root root   865 Dec 20 14:16 03-role.log
+-rwxrwxrwx 1 root root  2566 Dec 20 14:28 03-switch-detail.log
+-rwxrwxrwx 1 root root  3971 Dec 20 14:16 03-tls-back.log
+-rwxrwxrwx 1 root root   778 Dec 20 14:20 19-client.log
+-rwxrwxrwx 1 root root   464 Dec 20 14:19 19-discovery.log
+-rwxrwxrwx 1 root root  1119 Dec 20 14:19 19-framework.log
+-rwxrwxrwx 1 root root   301 Dec 20 14:22 33-b64-normal.log
+-rwxrwxrwx 1 root root   274 Dec 20 14:21 33-bulk-reverse.log
+-rwxrwxrwx 1 root root   755 Dec 20 14:21 33-controller.log
+-rwxrwxrwx 1 root root   754 Dec 20 14:22 33-normal.log
+-rwxrwxrwx 1 root root   978 Dec 20 14:21 33-reverse.log
+-rwxrwxrwx 1 root root   312 Dec 20 14:22 33-stream-normal.log
+-rwxrwxrwx 1 root root   314 Dec 20 14:21 33-stream-reverse.log
+-rwxrwxrwx 1 root root  1395 Dec 20 14:20 36-drm.log
+-rwxrwxrwx 1 root root  6503 Dec 20 14:23 40-after.log
+-rwxrwxrwx 1 root root  1073 Dec 20 14:09 40-photo25.log
+=== 6. Check apexer / deapexer / avbtool / e2fsprogs in out/soong ===
+=== 7. Check libaudioeffectaidlcommon / soundfx apex deps ===
+=== TRACE_DONE ===

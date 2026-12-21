@@ -1,0 +1,70 @@
+{
+  "cold": "cold-1797813551138140500.json",
+  "sha256": "ee466cb2c95ff7f816abaac2f3742e49cb21f6251c27199912e25410bcb7de42",
+  "steps": [
+    {
+      "from": "play",
+      "to": "explore",
+      "before": {
+        "activityCount": 1,
+        "resumed": true,
+        "windowFocus": true,
+        "homeFragment": true,
+        "views": 881,
+        "visibleUnderBar": 437,
+        "childrenUnderBar": 1,
+        "underBarDescendants": 822,
+        "tabs": {
+          "explore": {
+            "rect": [
+              1034,
+              1519,
+              1209,
+              1655
+            ],
+            "visible": true,
+            "enabled": true,
+            "clickable": true,
+            "selected": false
+          },
+          "play": {
+            "rect": [
+              1384,
+              1519,
+              1559,
+              1655
+            ],
+            "visible": true,
+            "enabled": true,
+            "clickable": true,
+            "selected": false
+          }
+        },
+        "fragmentCount": 7,
+        "sw": 412,
+        "widthDp": 412,
+        "heightDp": 732,
+        "density": 340,
+        "config": "port",
+        "bounds": [
+          1034,
+          133,
+          1910,
+          1689
+        ],
+        "hasContainer": true,
+        "foreground": true,
+        "uptime": 31428.05,
+        "fragments": {
+          "home": 1,
+          "explore": 0,
+          "other": 2,
+          "addedHome": 1,
+          "hiddenHome": 0
+        }
+      },
+      "attemptTime": "2026-12-21T08:39:30+08:00"
+    }
+  ],
+  "status": "interrupted_or_not_proven"
+}

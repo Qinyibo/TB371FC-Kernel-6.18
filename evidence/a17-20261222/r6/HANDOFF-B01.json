@@ -1,0 +1,91 @@
+{
+  "asOf": "2026-12-21T12:46:30+08:00",
+  "phase": "B01",
+  "platform": "TB371FC / CP4A.261205.010 / ACK 6.18.65",
+  "boot_a": "AB30",
+  "vendor_a": "TU03",
+  "system_a": "MEDIA32",
+  "services": 17,
+  "driverCases": 10,
+  "pixelCopies": 26,
+  "panelOutput": "SDR",
+  "primaryAb30": [
+    "31"
+  ],
+  "pqHlgVideosAb24": [
+    "43",
+    "44",
+    "45"
+  ],
+  "cases": 13,
+  "planesSupportingAb30": 8,
+  "next": "TU03-HWC01",
+  "nextInstalled": false,
+  "nextRollback": "TU03",
+  "testAppsRemoved": true,
+  "hashes": {
+    "MASTER.md": "fd8ba24e2246b039029de3f02475a7e6b842b48e2fdde182dcbe86017bd27354",
+    "BASELINE.md": "50e7c37f8f8aba2380df3af95eaac06d59e3d17b3d451006d55b95e7e1c52239",
+    "live-1221-fc-r5/ANTIGRAVITY.md": "1a62361337d91ec262bbab05256ad3549f56852ec6648d8c861be952021b83a8",
+    "live-1221-fc-r5/ANTIGRAVITY-INDEX.md": "ba26f618391e49715aef40e2f6447c5b6c942a4954b80d1deb68508de64692f9",
+    "live-01a293b9-r4/NEXT-SESSION.md": "84fafa77fd471a797c3b144e2e7f63a9f156837c7be7b65ab19c146cf1f78cbb",
+    "live-1221-01a2965a-r6/TU03.md": "eb3d8e87990e6f8ccbcce6cd0e0def2e3d79dcf7f8b8135c7ff9f2f7febe1da6",
+    "live-1221-01a2965a-r6/install-01/plan.md": "e6fee7372b816c592efd2b18076024c1f9e537329136b3876ff00736ea0562e8",
+    "tasks/tb371fc-23-hdr-output/SKILL.md": "2582a22c13c53fd5fea44f09e47fef8b72f193c2200c6ed7878a7a4eac1e738a",
+    "NATIVE-HDR-AUDIO-MASTERPLAN.md": "f47cdd47bc64c71c50f08d98aedcffbf84580b335a5c9c427302af38cc52c8e6",
+    "live-1221-01a2965a-r6/install-01/stock-ROLE03B-TU03-1797828106645573200.json": "18ee1bc9a49030ae27ce534cfbcc299a6aff536ff8aa08c0ed575da4de746fad",
+    "live-1221-01a2965a-r6/install-01/b01-kms.json": "ba34c1d0ed0cb32d7893d51c7effd3256a98a4196ed85e482e12db76484d82ef",
+    "live-1221-01a2965a-r6/install-01/finalscan-1797828350333971200.json": "82eab3e131ad545154aba959034c53b810d60cb4e01be926a6dea281ada109cf",
+    "live-1221-01a2965a-r6/install-01/v01.receipt.json": "0d5676bafbe1b1c9565ce881aed01c8c8f8a109e3bb27a91420fe54830e3bad2",
+    "live-1221-01a2965a-r6/install-01/b01.receipt.json": "e1a91536cb01cd5788a8bd6b251b1c49e3930a616ec35308acb5718168db2cc2",
+    "live-1221-01a2965a-r6/install-01/vendor-gates.log": "b8aea66f3c41452e9db27e5145ed054e0bc5923346b813170500c2a7225e3f5b",
+    "live-1221-01a2965a-r6/target.patch": "6ed85984cf8426d0f0dbf02b2f04d3967015f67b26ae7223ad958dad60b3e8fe",
+    "live-1221-01a2965a-r6/hwc-original.patch": "52b31dd5638cee1e29c881d988fa1750211c0eb34cc37be10ae098c4a423a0a4",
+    "live-1221-01a2965a-r6/ab30/0001-dpu-linear-ab30.patch": "a6bd82deafb89f9cbf421f3ddb101a21e7f80ee8b42b97d196eaf2715455eb82",
+    "live-1221-01a2965a-r6/tu03-verified.json": "e94d7d0e2998aadd2379e3d716040dcd90538c2f1195974cea3cfa4cccb89927",
+    "live-1221-01a2965a-r6/patches/mesa/0003-turnip-p010.patch": "f8ba153499542239c16a0c5038356a6dd6af06ce1e36e7093374b63a49a5c4f7"
+  },
+  "pcTools": {
+    "site7.py": "a7ddc34f7d8f9367719255e0231dbbceca6966a080841c35806c5beb30b1f312",
+    "install7.py": "1a676ea9fb9a2597142635b385406e15d5a7b303580ab318cca7a64d80fd30a0",
+    "record7.py": "22a82a50187ed8c9f67d691dd7ff693aaf211c7ccf4e5ee4651dcda8160999b6",
+    "scan7.py": "3c3251c813f677c062ba4b3d474cfef69a11f118c43d22a19af76797ed2de352",
+    "stock7.py": "bf8727dd1fa130c699fb5744fa14035feef069a88c2e995c3c6499b7cfb3565b",
+    "scanlive.py": "89d6831f0b5f8e87aea103a213d96613b68094d7d8f9def9cbb657bd91f3cfb1",
+    "live.py": "032d6d539c29e1571e62f0923ac0486becfe774e9b4b4ec4a39f9c4d48c389f4",
+    "pad.py": "2cc1c7505570557b5f047de307416b303236a7421ee57cf892976b90f28de582",
+    "apk/finalscan/instrument.apk": "1a6cd5ddabb97386192c34d6f194d401cddebac36066b282898d0913407abe2b"
+  },
+  "images": {
+    "AB30": {
+      "bytes": 31666176,
+      "sha256": "14d8f4fce89a77e81f1d18ecb23e01081d4cd871d715312c7971f9952d486252",
+      "file": "boot-ab30-01.img"
+    },
+    "TU03": {
+      "bytes": 110546944,
+      "sha256": "67f179d5172b322f5aa762ae6ae416bb12aaac6b36125bf2f591a8ccc039a7ba",
+      "file": "vendor-TU03-67f179d5.img"
+    },
+    "MEDIA32": {
+      "bytes": 1330266112,
+      "sha256": "c1861cbf3741c8b14115235eb17f593832d35102734425c219599d6e8a2352bf",
+      "file": "system_a.img"
+    },
+    "TU03-HWC01": {
+      "bytes": 110546944,
+      "sha256": "2098e83b3f9aa11205d9c61ad6d85e66da57b6335bd12c6f6873487298ee2519",
+      "file": "vendor-TU03-HWC01-2098e83b.img"
+    },
+    "ROLE03B": {
+      "bytes": 31666176,
+      "sha256": "a9b5dd84cc888509646dd934cb44cdfd60912a0a025502aaa57ba63a1d75aff7",
+      "file": "ROLE03B-a9b5dd84.img"
+    },
+    "PHOTO25": {
+      "bytes": 110546944,
+      "sha256": "af1fdf659224e64e629b74c7c00233f29e1a9e31fdccccd307c10d9c639a6515",
+      "file": "vendor-PHOTO25-af1fdf65.img"
+    }
+  }
+}

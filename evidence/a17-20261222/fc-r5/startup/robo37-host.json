@@ -1,0 +1,147 @@
+{
+  "scope": "Host only: API 37, emulated configuration changes and public AndroidX, no real Luna app or device input",
+  "passed": 30,
+  "errors": 0,
+  "skipped": 0,
+  "failures": 0,
+  "tests": [
+    {
+      "variant": "testFlatDebugUnitTest",
+      "clazz": "org.example.tbaudit.BucketTest",
+      "timestamp": "2026-12-20T21:22:35",
+      "names": [
+        "realSizesWithAndWithoutReportedBuckets",
+        "independentThresholdsBothWaysAndSameBucket",
+        "rotationWithoutSwChangeAndRealOtherChanges"
+      ],
+      "log": [
+        "BUCKET raw=0xd80 null=0xd80 published=0xd80 unhandled=0x800"
+      ],
+      "xmlSha256": "695a2b784f1b3f1eb78114b5458cea5b60a09c9644dcd2197c5ca7c9eb8dc213"
+    },
+    {
+      "variant": "testFlatDebugUnitTest",
+      "clazz": "org.example.tbaudit.NavigationTest",
+      "timestamp": "2026-12-20T21:22:29",
+      "names": [
+        "nonemptyStackKeepsSelectedDestination",
+        "navigatorStateWithoutBackStackStillOpensHome",
+        "previouslyEmptiedGraphOpensHomeAfterRestore",
+        "freshGraphShowsHome",
+        "emptyControllerCanStillHaveAnAttachedPage"
+      ],
+      "log": [],
+      "xmlSha256": "50b423107cf7d1c773ab5a4bc5e1e972d0f5c5a0e5cba817ffd0100ac01cbcd6"
+    },
+    {
+      "variant": "testFlatDebugUnitTest",
+      "clazz": "org.example.tbaudit.RestoreTest",
+      "timestamp": "2026-12-20T21:22:35",
+      "names": [
+        "densityRebuildKeepsPage",
+        "existingPageSurvives",
+        "reconcileEmptyStackOnce",
+        "localeRebuildKeepsPage",
+        "explicitlyHandledDoesNotDuplicate",
+        "rtlRebuildKeepsPage",
+        "bundleOnlyIsInsufficient"
+      ],
+      "log": [
+        "RESTORE flavor=flat mode=control saved=1 viewModel=1 restored=true pages=1 buckets=base/base",
+        "RESTORE flavor=flat mode=reconcile saved=1 viewModel=1 restored=false pages=1 buckets=base/base",
+        "RESTORE flavor=flat mode=bundleOnly saved=1 viewModel=1 restored=false pages=0 buckets=base/base"
+      ],
+      "xmlSha256": "bd00a856fa42733dc369039036bba7bc0ac5f26454c1cfadbcf7ea28e61151c1"
+    },
+    {
+      "variant": "testSplitDebugUnitTest",
+      "clazz": "org.example.tbaudit.BucketTest",
+      "timestamp": "2026-12-20T21:22:43",
+      "names": [
+        "realSizesWithAndWithoutReportedBuckets",
+        "independentThresholdsBothWaysAndSameBucket",
+        "rotationWithoutSwChangeAndRealOtherChanges"
+      ],
+      "log": [
+        "BUCKET raw=0xd80 null=0xd80 published=0xd80 unhandled=0x800"
+      ],
+      "xmlSha256": "1647046a4d162f5604a826e80dbd9607b531086d8ad87dc3db238158a8cb1ebd"
+    },
+    {
+      "variant": "testSplitDebugUnitTest",
+      "clazz": "org.example.tbaudit.NavigationTest",
+      "timestamp": "2026-12-20T21:22:38",
+      "names": [
+        "nonemptyStackKeepsSelectedDestination",
+        "navigatorStateWithoutBackStackStillOpensHome",
+        "previouslyEmptiedGraphOpensHomeAfterRestore",
+        "freshGraphShowsHome",
+        "emptyControllerCanStillHaveAnAttachedPage"
+      ],
+      "log": [],
+      "xmlSha256": "e610e0dd369fbb9c5b922a23b5af61a555b9852228f711133a758019aef121e6"
+    },
+    {
+      "variant": "testSplitDebugUnitTest",
+      "clazz": "org.example.tbaudit.RestoreTest",
+      "timestamp": "2026-12-20T21:22:43",
+      "names": [
+        "densityRebuildKeepsPage",
+        "existingPageSurvives",
+        "reconcileEmptyStackOnce",
+        "localeRebuildKeepsPage",
+        "explicitlyHandledDoesNotDuplicate",
+        "rtlRebuildKeepsPage",
+        "bundleOnlyIsInsufficient"
+      ],
+      "log": [
+        "RESTORE flavor=split mode=control saved=1 viewModel=1 restored=true pages=1 buckets=sw600_land/base",
+        "RESTORE flavor=split mode=reconcile saved=1 viewModel=1 restored=false pages=1 buckets=sw600_land/base",
+        "RESTORE flavor=split mode=bundleOnly saved=1 viewModel=1 restored=false pages=0 buckets=sw600_land/base"
+      ],
+      "xmlSha256": "9c46199eb6e5881952c2ad7182b4069638fd538c05ab055238c86ab0f87cbe23"
+    }
+  ],
+  "dependencies": {
+    "deps/annotations-4.18.1.jar": "1ed14d1d099dd083042a70e70babc0f03874fd56167094e3f430527dc6035773",
+    "deps/asm-9.11.1.jar": "ae4e6e10d59d0a1500317764b21881ad883f8550e33c66e6142f7032c6fb566c",
+    "deps/asm-commons-9.11.1.jar": "6a5095ec53726156a78b2cd2efd45bc4e877754eca7c234f61224a53d6bfa661",
+    "deps/asm-tree-9.11.1.jar": "2b15c3c1b288a9fad3bb2cd6d988ba9521554914ed1f2a2029141fa3f483154a",
+    "deps/auto-value-annotations-1.11.1.jar": "6c61a11420a5cddf3313888e9d335d5eedfbeb9a8da26591470fbfe61f5bf859",
+    "deps/bcprov-jdk18on-1.86.jar": "2af190b300cbb0b35e248ccf5f4a06b6072030aeb3da7a98ec73abe5b4cb371f",
+    "deps/collection-ktx-1.1.0.jar": "2bfc54475c047131913361f56d0f7f019c6e5bee53eeb0eb7d94a7c499a05227",
+    "deps/conscrypt-openjdk-uber-2.8.0.jar": "4022024808c54211275c7d58ed81e4e13ed8ba170351588cba19f6b947478668",
+    "deps/error_prone_annotations-2.50.0.jar": "4667724877f1d37a689202da191e23efa7657c62eef93ccdac406eccfe5cdd0a",
+    "deps/espresso-idling-resource-3.7.0.aar": "5ff62326b49c308c1d060466ae3cf4aa0e3deaf9295f077a6886048dda3e9b14",
+    "deps/failureaccess-1.0.3.jar": "cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb",
+    "deps/guava-33.7.2-jre.jar": "b530942257fb935f8b2cfaa5f8eb5bd59c555fd8e8d01b8ce98912e077ea606c",
+    "deps/hamcrest-core-1.3.jar": "66fdef91e9739348df7a096aa384a5685f4e875584cce89386a7a47251c4d8e9",
+    "deps/icu4j-79.1.jar": "28b292e60d0d00c496bae88a15b2615f89f781be13670aeac9dc90f189570e07",
+    "deps/j2objc-annotations-3.1.jar": "84d3a150518485f8140ea99b8a985656749629f6433c92b80c75b36aba3b099b",
+    "deps/javax.annotation-api-1.3.2.jar": "e04ba5195bcd555dc95650f7cc614d151e4bcd52d29a10b8aa2197f3ab89ab9b",
+    "deps/javax.inject-1.jar": "91c77044a50c481636c32d916fd89c9118a72195390452c81065080f957de7ff",
+    "deps/jspecify-1.0.1.jar": "070d75f261fe4c5b8202508366715f7f2d4660f88c8ef7e6d3575e48c9683b66",
+    "deps/junit-4.13.2.jar": "8e495b634469d64fb8acfa3495a065cbacc8a0fff55ce1e31007be4c16dc57d3",
+    "deps/junit-4.18.1.jar": "6a0914eee6f23c7eed95890c325a74ca79743f7abfa72f5b2051255158bbee0d",
+    "deps/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar": "b372a037d4230aa57fbeffdef30fd6123f9c0c2db85d0aced00c91b974f33f99",
+    "deps/monitor-1.8.0.aar": "56cb7496a06d9f2dca7d3ff76c50a8a30bd18e00a24a3b267d5a31437b278e67",
+    "deps/nativeruntime-4.18.1.jar": "fc65221504669f0f3de0c646da026d0108b49689045763bfb71a26d9daa5ba6c",
+    "deps/nativeruntime-dist-compat-1.0.20.jar": "f25c88ce3a02c5f88cf2fb474c2e9c220ec5fa7ba3ac3deeef3d6d26d7861385",
+    "deps/navigation-common-2.5.3.aar": "841406807a7c2254c66460bfb71e65a112a95c84ecd6253302b3657f83332026",
+    "deps/navigation-fragment-2.5.3.aar": "8fd447ce032b1850bcded21855061d5dd209bf564dffb3a89451d0e642b26bec",
+    "deps/navigation-runtime-2.5.3.aar": "b57ffe10d3be3fc814ead4df2a40092069aad4741ac26f0a1e763c31144fe120",
+    "deps/pluginapi-4.18.1.jar": "10b0c220c058458b52387d30f2790a66c597ad3e47e7bfbcff32993d5f3fa81c",
+    "deps/plugins-maven-dependency-resolver-4.18.1.jar": "eab00f15e1a9215136590199ca103f867ff13c818b636da175c898b3772633af",
+    "deps/resources-4.18.1.jar": "7e89f0eb99c24ca0ecdd22e8930f71e7f133205f7fab8a33908fcaadd02997aa",
+    "deps/robolectric-4.18.1.jar": "218fcb25bc9629262c157ea44af196d33b963ef15966d28fc87513bcdd7fb8b4",
+    "deps/sandbox-4.18.1.jar": "5e883c877e04c48b155b2147ce1602e695c87be30b8e25d8687b9a3806f48bb5",
+    "deps/shadowapi-4.18.1.jar": "80bb9d40a46676943718c59a2d66e6244b334259a051941c4e94c7ad98f6cab6",
+    "deps/shadows-framework-4.18.1.jar": "61ff68ef6a7d067538839cb0fb47fda18f3d7755312462ab33107bbc5c82ec33",
+    "deps/snakeyaml-2.7.jar": "2e194eba45a67dee19a4e272f4a04b18de8054e9f598b094382f6dae0b0e4b5e",
+    "deps/sqlite4java-1.0.392.jar": "243a64470fda0e86a6fddeb0af4c7aa9426ce84e68cbfe18d75ee5da4b7e0b92",
+    "deps/test-parameter-injector-1.25.jar": "e1b347a1d40f16470e8b23107971f23ad797fe16b1b8eb4e2cf53792e96e2a51",
+    "deps/utils-4.18.1.jar": "88b0c34a5d1cd53fab538fd9c94208cf2361c960625a142726dfede05fea636b",
+    "deps/utils-reflector-4.18.1.jar": "f80de68e0f8538b6204576af42eeea9e6806426dcf313558d7df16d4cabc4f41",
+    "platform/android-all-instrumented-17-robolectric-16653203-i7.jar": "a0536dd688c5bd92c78f55c6f6e4e7565ada75534b196a62d9d3668485cdc4e9"
+  }
+}

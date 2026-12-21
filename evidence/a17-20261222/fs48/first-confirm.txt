@@ -1,0 +1,43 @@
+2026-12-19T08:29:33
+uptime,boot_completed,fsck_ms,system_server,zygote,media,sf,slot_success,ioerr,temp,battery,user ['148.56', '1087.12', '1', '5367', '814', '568', '700', '614', '1', '0x3', '197', '100', 'State:', 'RUNNING_LOCKED']
+=====[ partition info(dm-46). #0, RW, CP: Good]=====
+[SB: 1] [CP: 2] [SIT: 4] [NAT: 116] [SSA: 105] [MAIN: 53258(OverProv:240 Resv:234)]
+
+CP calls: 11 (BG: 4)
+CP count: 11
+GC calls: 1 (gc_thread: 1)
+  - data segments : 1 (BG: 1)
+  - node segments : 0 (BG: 0)
+    - Normal : 1
+Try to move 13 blocks (BG: 13)
+  - data blocks : 13 (13)
+  - node blocks : 0 (0)
+140       0|8   1|177 4|87  4|160 4|108 0|374 0|0   4|207 2|470 4|10
+id a442837c02bf
+14,1978,5576366,-;fsck.f2fs: Info: checkpoint stop reason: shutdown(171) corrupted_summary(4) 
+14,1985,5578195,-;fsck.f2fs: [update_superblock: 941] Info: Done to update superblock
+14,1989,6219214,-;fsck.f2fs: Info: checkpoint state = 45 :  crc compacted_summary unmount
+14,1995,8117719,-;fsck.f2fs: [ASSERT] (is_valid_ssa_data_blk: 322)  --> Summary footer indicates a data segment: 0x92
+14,2023,10663503,-;fsck.f2fs: [FSCK] Unreachable nat entries                        [Ok..] [0x0]
+14,2024,10664049,-;fsck.f2fs: [FSCK] SIT valid block bitmap checking                [Ok..]
+14,2025,10664079,-;fsck.f2fs: [FSCK] Hard link checking for regular file            [Ok..] [0x0]
+14,2026,10664101,-;fsck.f2fs: [FSCK] valid_block_count matching with CP             [Ok..] [0x5ecfa0]
+14,2027,10664123,-;fsck.f2fs: [FSCK] valid_node_count matching with CP (de lookup)  [Ok..] [0xb34a]
+14,2028,10664145,-;fsck.f2fs: [FSCK] valid_node_count matching with CP (nat lookup) [Ok..] [0xb34a]
+14,2029,10664167,-;fsck.f2fs: [FSCK] valid_inode_count matched with CP              [Ok..] [0x9ce0]
+14,2033,10664239,-;fsck.f2fs: [FSCK] other corrupted bugs                           [Fail]
+14,2039,10902969,-;fsck.f2fs: Info: fix_checkpoint() cur_cp:1
+14,2040,10903016,-;fsck.f2fs: [update_superblock: 941] Info: Done to update superblock
+14,2042,10923594,-;fsck.f2fs: Done: 5.348784 secs
+5,2048,10997101,-;F2FS-fs (dm-46): Mounted with checkpoint version = 1b93db18
+14,3689,17748486,-;init: processing action (sys.boot_completed=1) from (/system/etc/init/hw/init.rc:1212)
+14,3699,17786128,-;init: processing action (sys.boot_completed=1) from (/system/etc/init/aconfigd.rc:40)
+14,3701,17786315,-;init: processing action (sys.boot_completed=1) from (/system/etc/init/atrace.rc:330)
+14,3706,17794573,-;init: processing action (sys.boot_completed=1) from (/system/etc/init/dmesgd.rc:4)
+14,3707,17795108,-;init: processing action (sys.boot_completed=1) from (/system/etc/init/flags_health_check.rc:7)
+14,3710,17803221,-;init: processing action (sys.boot_completed=1) from (/system/etc/init/lmkd.rc:13)
+14,3714,17805038,-;init: processing action (sys.boot_completed=1) from (/system/etc/init/logd.rc:34)
+14,3718,17808891,-;init: processing action (sys.boot_completed=1) from (/system/etc/init/mmd.rc:20)
+14,3740,17894952,-;init: processing action (sys.boot_completed=1) from (/system/etc/init/profcollectd.rc:29)
+SSA 0x92 repairs: 13
+CP faults and I/O errors: 0

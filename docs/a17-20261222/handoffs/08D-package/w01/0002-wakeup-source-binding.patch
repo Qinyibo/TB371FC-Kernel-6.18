@@ -1,0 +1,11 @@
+--- a/Documentation/devicetree/bindings/net/wireless/qcom,ath11k-pci.yaml
++++ b/Documentation/devicetree/bindings/net/wireless/qcom,ath11k-pci.yaml
+@@ -21,6 +21,8 @@
+ 
+   reg:
+     maxItems: 1
++
++  wakeup-source: true
+ 
+   qcom,calibration-variant:
+     $ref: /schemas/types.yaml#/definitions/string

@@ -1,0 +1,30 @@
+{
+  "scope": "separate counterexample corpus; some assertions require a known false positive; no real device data",
+  "orderActivity": "cf4e4874b73f11c9a25c1a2c13148b575eaa183c080dca921e52f8cecc73e82d",
+  "source": "d3334b3be63d778c58f116ae07d4543fe634a06c1f420d87fe61a507b14593f6",
+  "init": "0a97ba1d5d65337344b5a120913c648da10694045f95f7b1b82f1849ab451d19",
+  "results": {
+    "testFlatDebugUnitTest": {
+      "names": [
+        "aPreviousAttemptCanOpenTheWrongRoute",
+        "inactiveDeliveryKeepsLastValueOnly",
+        "newOwnerSeesAnUndeliveredOldGrantEvenWithoutRecheck",
+        "previouslyPostedGrantMayArriveAfterItsInlineWithdrawal",
+        "separateRouteOwnersDoNotShareLastKnownGrant"
+      ],
+      "xml": "eb863fba50d14838af6ea35fbe405543e779a1956e59063fc1406c9fd6300b60",
+      "timestamp": "2026-12-20T22:02:10"
+    },
+    "testSplitDebugUnitTest": {
+      "names": [
+        "aPreviousAttemptCanOpenTheWrongRoute",
+        "inactiveDeliveryKeepsLastValueOnly",
+        "newOwnerSeesAnUndeliveredOldGrantEvenWithoutRecheck",
+        "previouslyPostedGrantMayArriveAfterItsInlineWithdrawal",
+        "separateRouteOwnersDoNotShareLastKnownGrant"
+      ],
+      "xml": "8e977c3eeb4328fe3d0f10d0bf87296d9d2539ca092bee89800a90f8525c6b0f",
+      "timestamp": "2026-12-20T22:02:19"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "before": {
+    "drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c": "86b928932ac86223e830a8ac57049c21761bea6d7c950d38584b402b9c254e2c",
+    "drivers/usb/typec/tcpm/tcpm.c": "43e26092665a367fd8cdf24ba3e2b3e9eb93c24294f28b784f8f9e031aee9d26"
+  },
+  "chain": [
+    {
+      "patch": "0001-tcpm-defer-partner-binding.patch",
+      "hash": "e027172811894e660523e8b991f9a360543ff1f572c24a2b27cd44beb978f71d",
+      "target": "drivers/usb/typec/tcpm/tcpm.c",
+      "before": "43e26092665a367fd8cdf24ba3e2b3e9eb93c24294f28b784f8f9e031aee9d26",
+      "after": "b31b11506763c20807e962f129c4e97ff297dffd08c43d732d46aeafa8568384",
+      "check": 0,
+      "apply": 0,
+      "reverseCheck": 0
+    },
+    {
+      "patch": "0002-tcpm-check-dr-swap.patch",
+      "hash": "9f21c20e4e5dca598f2962300d5f05592089a12ac9d05a956001d46c684944df",
+      "target": "drivers/usb/typec/tcpm/tcpm.c",
+      "before": "b31b11506763c20807e962f129c4e97ff297dffd08c43d732d46aeafa8568384",
+      "after": "03514a4cf22951eead4cbfdd0784c8e9554ca0e90aee1e54998639bd68e4fbc3",
+      "check": 0,
+      "apply": 0,
+      "reverseCheck": 0
+    },
+    {
+      "patch": "0003-tcpm-host-before-discovery.patch",
+      "hash": "8d1b3603de3576cb00f704374f6bf98655b1adfcf7433fc5adf81abf0d7cde79",
+      "target": "drivers/usb/typec/tcpm/tcpm.c",
+      "before": "03514a4cf22951eead4cbfdd0784c8e9554ca0e90aee1e54998639bd68e4fbc3",
+      "after": "25cd27bfbc61ba912180f438c9bc9472b73fa17ab417440fd8421d0069dcb634",
+      "check": 0,
+      "apply": 0,
+      "reverseCheck": 0
+    },
+    {
+      "patch": "0001-drm-msm-dpu-enable-8bpc-pingpong-dither.patch",
+      "hash": "f718f89dcd56316ad398d5a93f5ab8332587c92a21e1a0c84451848550c8af7d",
+      "target": "drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c",
+      "before": "86b928932ac86223e830a8ac57049c21761bea6d7c950d38584b402b9c254e2c",
+      "after": "5a15088365067dd0b1682ce920bfc59eb889ed1c58d9c1372ecdb03519ff9c6f",
+      "check": 0,
+      "apply": 0,
+      "reverseCheck": 0
+    }
+  ]
+}

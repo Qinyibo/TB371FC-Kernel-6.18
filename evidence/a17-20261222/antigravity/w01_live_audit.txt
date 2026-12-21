@@ -1,0 +1,74 @@
+=== WOWLAN CAPS ===
+	WoWLAN support:
+		 * wake up on disconnect
+		 * wake up on magic packet
+		 * wake up on pattern match, up to 22 patterns of 1-134 bytes,
+		   maximum packet offset 114 bytes
+		 * can do GTK rekeying
+		 * wake up on GTK rekey failure
+		 * wake up on network detection, up to 16 match sets
+	software interface modes (can always be added):
+=== PCI WAKEUP ===
+/sys/bus/pci/devices/0000:00:00.0: wakeup=disabled control=auto
+/sys/bus/pci/devices/0000:01:00.0: wakeup=disabled control=on
+/sys/devices/platform/soc@0/1c00000.pcie: wakeup= control=auto
+=== WPA_SUPPLICANT CMDLINE & CONFIG ===
+ 1050 wpa_supplicant -O/data/vendor/wifi/wpa/sockets -dd -g@android:wpa_wlan0
+ls: /vendor/etc/wifi/: No such file or directory
+total 13
+drwxrwx--- 3 wifi wifi 3452 2026-12-09 21:59 .
+drwxrwx--- 7 wifi wifi 3452 1969-12-31 13:01 ..
+drwxrwx--- 2 wifi wifi 3452 2026-12-09 21:59 sockets
+-rw-rw---- 1 wifi wifi  191 2026-12-09 21:59 wpa_supplicant.conf
+--- /data/vendor/wifi/wpa/wpa_supplicant.conf ---
+pmf=1
+wowlan_disconnect_on_deinit=1
+=== IEEE80211 LINK & POWERSAVE ===
+Connected to <MAC> (on wlan0)
+	SSID: <WIFI_SSID>
+	freq: 5745.0
+	RX: 746159 bytes (4369 packets)
+	TX: 150816 bytes (864 packets)
+	signal: -41 dBm
+	rx bitrate: 1200.9 MBit/s 80MHz HE-MCS 11 HE-NSS 2 HE-GI 0 HE-DCM 0
+	tx bitrate: 1200.9 MBit/s 80MHz HE-MCS 11 HE-NSS 2 HE-GI 0 HE-DCM 0
+	bss flags: short-preamble short-slot-time
+	dtim period: 1
+	beacon int: 100
+Power save: on
+=== SUSPENDS & SLEEP MODE ===
+success=0 fail=0 last_failed_dev=
+mem_sleep=[s2idle] state=freeze mem disk
+=== WAKEUP SOURCES (wifi/pcie/pm8xxx/dwc3/tcpm) ===
+tcpm-source-psy-c440000.spmi:pmic@2:typec@1500	9		13		0		0		0		1		0		7242		0
+mhi0        	0		0		0		0		0		0		0		0		0
+=== DMESG EARLY DISPLAY / BOOT / ATH11K / WOW ===
+[    1.003706] msm_dsi ae96000.dsi: [drm:dsi_dev_probe] *ERROR* dsi_get_phy: phy driver is not ready
+[    2.289215] init: Loading module /lib/modules/ath11k.ko with args ''
+[    2.290936] init: Loaded kernel module /lib/modules/ath11k.ko
+[    2.290980] init: Loading module /lib/modules/ath11k_pci.ko with args ''
+[    2.291747] ath11k_pci 0000:01:00.0: BAR 0 [mem 0x60400000-0x604fffff 64bit]: assigned
+[    2.291853] ath11k_pci 0000:01:00.0: enabling device (0000 -> 0002)
+[    2.292980] ath11k_pci 0000:01:00.0: MSI vectors: 32
+[    2.293017] ath11k_pci 0000:01:00.0: qca6390 hw2.0
+[    2.846548] init: Loaded kernel module /lib/modules/ath11k_pci.ko
+[    2.874468] ath11k_pci 0000:01:00.0: chip_id 0x0 chip_family 0xb board_id 0xff soc_id 0xffffffff
+[    2.874497] ath11k_pci 0000:01:00.0: fw_version 0x10121492 fw_build_timestamp 2021-11-04 11:23 fw_build_id 
+[    2.882041] Bluetooth: hci0: setting up ROME/QCA6390
+=== WIFI OVERLAYS / POWER_SAVE ===
+Wifi is enabled
+Wifi scanning is only available when wifi is enabled
+==== ClientModeManager instance: ConcreteClientModeManager{id=11665 iface=wlan0 role=ROLE_CLIENT_PRIMARY} ====
+Wifi is connected to "<WIFI_SSID>"
+WifiInfo: SSID: "<WIFI_SSID>", BSSID: <MAC>, MAC: <none>, IP: /<LAN_IP>, Security type: 2, Supplicant state: COMPLETED, Wi-Fi standard: 11ax, RSSI: -26, Link speed: 1200Mbps, Tx Link speed: 1200Mbps, Max Supported Tx Link speed: 1200Mbps, Calculated Tx : 0Mbps, Rx Link speed: 1020Mbps, Max Supported Rx Link speed: 1200Mbps, Calculated Rx : 0Mbps, Frequency: 5745MHz, Net ID: 0, Metered hint: false, score: 100, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"<WIFI_SSID>"wpa2-pskMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>
+successfulTxPackets: 95
+successfulTxPacketsPerSecond: 3.2778908144060535
+retriedTxPackets: 0
+retriedTxPacketsPerSecond: 0.0
+lostTxPackets: 0
+lostTxPacketsPerSecond: 0.0
+successfulRxPackets: 55
+successfulRxPacketsPerSecond: 2.235705783830097
+NetworkCapabilities: [ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED LinkUpBandwidth>=12000Kbps LinkDnBandwidth>=60000Kbps TransportInfo: <SSID: <unknown ssid>, BSSID: 02:00:00:00:00:00, MAC: 02:00:00:00:00:00, IP: /<LAN_IP>, Security type: 2, Supplicant state: COMPLETED, Wi-Fi standard: 11ax, RSSI: -25, Link speed: 1200Mbps, Tx Link speed: 1200Mbps, Max Supported Tx Link speed: 1200Mbps, Calculated Tx : 0Mbps, Rx Link speed: 1020Mbps, Max Supported Rx Link speed: 1200Mbps, Calculated Rx : 0Mbps, Frequency: 5745MHz, Net ID: -1, Metered hint: false, score: 100, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none><none>MLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>> SignalStrength: -25 AdminUids: [1000] SSID: "<WIFI_SSID>" UnderlyingNetworks: Null]
+=== CHECK V12overlay PATH ===
+ls: /vendor/etc/wifi/: No such file or directory

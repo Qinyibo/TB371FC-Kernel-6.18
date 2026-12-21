@@ -1,0 +1,535 @@
+=== grep has_hdr_support / InitHdr / GetHdr / UseColorPipeline / GetColorModes / GetPerFrameMetadata ===
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:100:  MOCK_METHOD(std::optional<std::vector<ui::Hdr>>, GetHdrTypesOverride, (),
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:205:  EXPECT_CALL(capabilities, GetHdrTypesOverride())
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigsGeneratorTest.cpp:236:  EXPECT_CALL(capabilities, GetHdrTypesOverride())
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.h:247:  auto GetColorModes() const -> std::vector<ColorMode>;
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.h:252:  void GetHdrCapabilities(std::vector<ui::Hdr> *types, float *max_luminance,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.h:296:  bool UseColorPipeline() const override {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.h:364:  void InitUseColorPipeline();
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.h:366:  void InitHdrSupported();
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.h:470:  bool has_hdr_support_ = false;
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigs.cpp:114:    auto override_types = params.capabilities->GetHdrTypesOverride();
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:205:  if (!has_hdr_support_) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:392:    if (has_hdr_support_) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:836:void HwcDisplay::InitUseColorPipeline() {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:842:  use_color_pipeline_ = hwc_->GetResMan().UseColorPipeline() &&
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:857:  GetEdid()->GetColorModes(color_modes);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:865:void HwcDisplay::InitHdrSupported() {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:867:    has_hdr_support_ = false;
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:872:    has_hdr_support_ = false;
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:881:    has_hdr_support_ = false;
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:886:    auto override_types = pipeline_->capabilities->GetHdrTypesOverride();
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:888:      has_hdr_support_ = !override_types->empty();
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:889:      ALOGI("InitHdrSupported: using backend override: has_hdr_support_=%d",
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:890:            has_hdr_support_);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:902:  has_hdr_support_ = use_color_pipeline_ && crtc_gamma && has_wcg_support_ &&
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:1004:        .use_color_pipeline = Properties::UseColorPipeline(),
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:1021:  InitUseColorPipeline();
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:1023:  InitHdrSupported();
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:1078:auto HwcDisplay::GetColorModes() const -> std::vector<ColorMode> {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:1092:  if (!hwc_->GetResMan().UseColorPipeline()) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:1111:  GetEdid()->GetColorModes(modes);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:1148:void HwcDisplay::GetHdrCapabilities(std::vector<ui::Hdr> *types,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:1152:  if (IsInHeadlessMode() || !has_hdr_support_) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:1157:    auto override_types = pipeline_->capabilities->GetHdrTypesOverride();
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:1168:  GetEdid()->GetHdrCapabilities(*types, max_luminance, max_average_luminance,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:1660:  return UseColorPipeline() && GetPipe().crtc && GetPipe().crtc->Get() &&
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:1790:  GetEdid()->GetHdrCapabilities(types, &hdr_luminance[0], &hdr_luminance[1],
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:1942:    edid_wrapper_->GetHdrCapabilities(hdr_types, &max_luminance,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:2041:  if (!UseColorPipeline()) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc3/ComposerClient.cpp:345:  for (const auto& mode : display->GetColorModes()) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc3/ComposerClient.cpp:611:  display->GetHdrCapabilities(&caps->types, &caps->maxLuminance,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/compositor/ICompositorDisplay.h:62:  virtual bool UseColorPipeline() const = 0;
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/compositor/GenericLayerMapperCompositionPlanner.cpp:201:  if (CompositionPlanner::LayersUseDifferentColorspaces(layers) && !display->UseColorPipeline()) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/compositor/CompositorTestUtils.h:60:  MOCK_METHOD(bool, UseColorPipeline, (), (const));
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/compositor/GenericCompositionPlanner.cpp:71:      !display->UseColorPipeline()) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/compositor/GenericLayerMapperCompositionPlannerTest.cpp:181:  // are unsupported (UseColorPipeline == false), mixed colorspaces across
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/compositor/GenericLayerMapperCompositionPlannerTest.cpp:197:  EXPECT_CALL(mock_display, UseColorPipeline()).WillRepeatedly(Return(false));
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/compositor/GenericLayerMapperCompositionPlannerTest.cpp:249:  EXPECT_CALL(mock_display, UseColorPipeline()).WillRepeatedly(Return(true));
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/backend/SdmBackend.cpp:114:    return state_manager_->GetColorModes();
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/backend/SdmBackend.cpp:122:  std::optional<std::vector<ui::Hdr>> GetHdrTypesOverride() const override;
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/backend/SdmBackend.cpp:131:SdmDisplayCapabilities::GetHdrTypesOverride() const {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/backend/SdmBackend.cpp:137:  auto error = caps_intf_->GetHdrCapabilities(sdm_display_id_, &count, nullptr,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/backend/SdmBackend.cpp:140:    ALOGE("GetHdrCapabilities failed for display %" PRIu64 ": %s",
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/backend/SdmBackend.cpp:148:    error = caps_intf_->GetHdrCapabilities(sdm_display_id_, &count,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/backend/SdmBackend.cpp:152:      ALOGE("GetHdrCapabilities failed for display %" PRIu64 ": %s",
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/backend/sdm/SdmAtomicStateManager.h:60:  std::vector<ColorMode> GetColorModes() const;
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/backend/sdm/SdmAtomicStateManager.cpp:114:  auto display_error = settings_intf_->GetColorModes(sdm_display_id_,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/backend/sdm/SdmAtomicStateManager.cpp:117:    ALOGE("GetColorModes failed: %s", ErrorToString(display_error).c_str());
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/backend/sdm/SdmAtomicStateManager.cpp:121:  display_error = settings_intf_->GetColorModes(sdm_display_id_, &out_num_modes,
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/backend/sdm/SdmAtomicStateManager.cpp:124:    ALOGE("GetColorModes failed: %s", ErrorToString(display_error).c_str());
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/backend/sdm/SdmAtomicStateManager.cpp:321:std::vector<ColorMode> SdmAtomicStateManager::GetColorModes() const {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/backend/BackendDisplayCapabilities.h:32:  virtual std::optional<std::vector<Hdr>> GetHdrTypesOverride() const {
+=== HwcDisplay.cpp 1120-1240 ===
+  1120	
+  1121	auto HwcDisplay::GetRenderIntents(ColorMode /*color_mode*/) const
+  1122	    -> std::vector<ui::RenderIntent> {
+  1123	  return {ui::RenderIntent::COLORIMETRIC,
+  1124	          ui::RenderIntent::TONE_MAP_COLORIMETRIC, kVendorBoostedRenderIntent};
+  1125	}
+  1126	
+  1127	void HwcDisplay::SetColorMode(ColorMode mode, ui::RenderIntent render_intent) {
+  1128	  color_mode_ = mode;
+  1129	
+  1130	  switch (render_intent) {
+  1131	    case ui::RenderIntent::COLORIMETRIC:
+  1132	    case ui::RenderIntent::TONE_MAP_COLORIMETRIC:
+  1133	      render_intent_matrix_ = GetIdentityCtmPtr();
+  1134	      break;
+  1135	    default:
+  1136	      if (render_intent == kVendorBoostedRenderIntent) {
+  1137	        render_intent_matrix_ = GetBoostedCTMPtr();
+  1138	      } else {
+  1139	        ALOGW("Unsupported render intent (%d). Fallback to identity CTM",
+  1140	              static_cast<int32_t>(render_intent));
+  1141	        render_intent_matrix_ = GetIdentityCtmPtr();
+  1142	      }
+  1143	  }
+  1144	
+  1145	  UpdateColorTransformMatrix();
+  1146	}
+  1147	
+  1148	void HwcDisplay::GetHdrCapabilities(std::vector<ui::Hdr> *types,
+  1149	                                    float *max_luminance,
+  1150	                                    float *max_average_luminance,
+  1151	                                    float *min_luminance) const {
+  1152	  if (IsInHeadlessMode() || !has_hdr_support_) {
+  1153	    return;
+  1154	  }
+  1155	
+  1156	  if (pipeline_->capabilities) {
+  1157	    auto override_types = pipeline_->capabilities->GetHdrTypesOverride();
+  1158	    if (override_types.has_value()) {
+  1159	      *types = *override_types;
+  1160	      if (GetEdid()) {
+  1161	        GetEdid()->GetHdrLuminance(max_luminance, max_average_luminance,
+  1162	                                   min_luminance);
+  1163	      }
+  1164	      return;
+  1165	    }
+  1166	  }
+  1167	
+  1168	  GetEdid()->GetHdrCapabilities(*types, max_luminance, max_average_luminance,
+  1169	                                min_luminance);
+  1170	  // TODO: pick appropriate HDR type
+  1171	  if (types->empty() && forced_color_mode_) {
+  1172	    types->emplace_back(ui::Hdr::HDR10);
+  1173	  }
+  1174	}
+  1175	
+  1176	auto HwcDisplay::IsHdcpPropertyPresent() -> bool {
+  1177	  if (IsInHeadlessMode()) {
+  1178	    return false;
+  1179	  }
+  1180	  if (!GetPipe().connector->Get()->GetContentProtectionProperty() ||
+  1181	      !GetPipe().connector->Get()->GetHdcpContentTypeProperty()) {
+  1182	    return false;
+  1183	  }
+  1184	  return true;
+  1185	}
+  1186	
+  1187	auto HwcDisplay::StartHdcp() -> bool {
+  1188	  if (hdcpcon_ == nullptr) {
+  1189	    const int forced_level = Properties::ForceHdcpLevel();
+  1190	    if (forced_level == 0) {
+  1191	      ALOGI("HDCP requested to start (forced kType0)");
+  1192	      hwc_->SendHdcpLevelsChangedEventToClient(handle_, HdcpContentType::kType0);
+  1193	      return true;
+  1194	    }
+  1195	    if (forced_level == 1) {
+  1196	      ALOGI("HDCP requested to start (forced kType1)");
+  1197	      hwc_->SendHdcpLevelsChangedEventToClient(handle_, HdcpContentType::kType1);
+  1198	      return true;
+  1199	    }
+  1200	    ALOGE(
+  1201	        "HDCP requested, but HDCP properties not available on that "
+  1202	        "display");
+  1203	    return false;
+  1204	  }
+  1205	  ALOGI("HDCP requested to start");
+  1206	  hdcpcon_->Start();
+  1207	  return true;
+  1208	}
+  1209	
+  1210	auto HwcDisplay::StopHdcp() -> bool {
+  1211	  /*
+  1212	   * Client or Kernel can Terminate Hdcp
+  1213	   * If Client or kernel requests to terminate hdcp, internal state is set to
+  1214	   * Undesired Since the HDCP Content and Content Protection prop are optional
+  1215	   * We need to make sure the connector has these properties else
+  1216	   * return a false to indicate that the request to start/stop
+  1217	   * HDCP cannot be completed.
+  1218	   */
+  1219	  if (hdcpcon_ == nullptr) {
+  1220	    ALOGE(
+  1221	        "Client requested HDCP, but HDCP properties not available on that "
+  1222	        "display");
+  1223	    return false;
+  1224	  }
+  1225	  // Client or Kernel requested HDCP termination. Only act if HDCP is currently
+  1226	  // enabled.
+  1227	  if (hdcpcon_ &&
+  1228	      hdcpcon_->GetHdcpState() == HdcpController::HdcpState::kEnabled) {
+  1229	    ALOGI(" Client or Kernel requested to terminate HDCP");
+  1230	    hdcpcon_->Terminate();
+  1231	  }
+  1232	  return true;
+  1233	}
+  1234	
+  1235	std::optional<AtomicCommitArgs> HwcDisplay::CreateModesetCommit(
+  1236	    ConfigId configId) {
+  1237	  ALOGW_IF(staged_mode_config_id_, "overriding staged_mode_config_id_");
+  1238	  staged_mode_config_id_ = configId;
+  1239	  const auto *config = GetConfig(configId);
+  1240	  if (config == nullptr) {
+=== HwcDisplay.cpp 1500-1565 (search InitHdr / SetColorMode) ===
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.h:248:  auto GetRenderIntents(ColorMode color_mode) const
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.h:250:  void SetColorMode(ColorMode color_mode, ui::RenderIntent render_intent);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:1026:  SetColorMode(kDefaultColorMode, ui::RenderIntent::COLORIMETRIC);
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:1121:auto HwcDisplay::GetRenderIntents(ColorMode /*color_mode*/) const
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:1127:void HwcDisplay::SetColorMode(ColorMode mode, ui::RenderIntent render_intent) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:1922:  if (display_type != HwcDisplay::DisplayType::kInternal &&
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:1977:         .display_type = display_type == HwcDisplay::DisplayType::kInternal
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:1978:                             ? AtomDisplayType::kInternal
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:2013:    case HwcDisplay::DisplayType::kInternal:
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:2014:      display_type = DisplayConfigurationResultReporter::DisplayType::kInternal;
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc3/ComposerClient.cpp:478:    case HwcDisplay::DisplayType::kInternal:
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc3/ComposerClient.cpp:704:    display_intents = display->GetRenderIntents(
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc3/ComposerClient.cpp:998:    display->SetColorMode(static_cast<::android::drm_hwcomposer::ColorMode>(
+=== ComposerClient.cpp 595-645 ===
+   595	            static_cast<int>(drm_orientation));
+   596	      return ToBinderStatus(hwc3::Error::kBadDisplay);
+   597	  }
+   598	
+   599	  return ndk::ScopedAStatus::ok();
+   600	}
+   601	
+   602	ndk::ScopedAStatus ComposerClient::getHdrCapabilities(int64_t display_handle,
+   603	                                                      HdrCapabilities* caps) {
+   604	  DEBUG_FUNC();
+   605	  std::scoped_lock lock(hwc_->GetResMan().GetMainLock());
+   606	  const HwcDisplay* display = GetDisplay(display_handle);
+   607	  if (display == nullptr) {
+   608	    return ToBinderStatus(hwc3::Error::kBadDisplay);
+   609	  }
+   610	
+   611	  display->GetHdrCapabilities(&caps->types, &caps->maxLuminance,
+   612	                              &caps->maxAverageLuminance, &caps->minLuminance);
+   613	
+   614	  return ndk::ScopedAStatus::ok();
+   615	}
+   616	
+   617	ndk::ScopedAStatus ComposerClient::getMaxVirtualDisplayCount(int32_t* count) {
+   618	  DEBUG_FUNC();
+   619	  std::scoped_lock lock(hwc_->GetResMan().GetMainLock());
+   620	  *count = static_cast<int32_t>(hwc_->GetMaxVirtualDisplayCount());
+   621	  return ndk::ScopedAStatus::ok();
+   622	}
+   623	
+   624	ndk::ScopedAStatus ComposerClient::getPerFrameMetadataKeys(
+   625	    int64_t /*display_handle*/, std::vector<PerFrameMetadataKey>* /*keys*/) {
+   626	  DEBUG_FUNC();
+   627	  return ToBinderStatus(hwc3::Error::kUnsupported);
+   628	}
+   629	
+   630	ndk::ScopedAStatus ComposerClient::getReadbackBufferAttributes(
+   631	    int64_t display_handle, ReadbackBufferAttributes* attrs) {
+   632	  DEBUG_FUNC();
+   633	  {
+   634	    std::scoped_lock lock(hwc_->GetResMan().GetMainLock());
+   635	
+   636	    const HwcDisplay* display = GetDisplay(display_handle);
+   637	    if (display == nullptr)
+   638	      return ToBinderStatus(hwc3::Error::kBadDisplay);
+   639	
+   640	    if (!display->IsWritebackSupported())
+   641	      return ToBinderStatus(hwc3::Error::kUnsupported);
+   642	  }
+   643	
+   644	  // TODO(markyacoub): Query the writeback connector to determine the supported
+   645	  // readback buffer attributes (format, dataspace, etc.) Currently, default
+=== HwcDisplay.cpp 1760-1820 ===
+  1760	  hdr_metadata_ = std::make_shared<hdr_output_metadata>();
+  1761	  hdr_metadata_->metadata_type = 0;
+  1762	  auto *m = &hdr_metadata_->hdmi_metadata_type1;
+  1763	  m->metadata_type = 0;
+  1764	
+  1765	  switch (transfer_function) {
+  1766	    case TransferFunction::kSmpte170M:
+  1767	      m->eotf = 1;
+  1768	      transfer_func_ = transfer_function;
+  1769	      break;
+  1770	    case TransferFunction::kPq:
+  1771	      m->eotf = 2;
+  1772	      transfer_func_ = transfer_function;
+  1773	      break;
+  1774	    case TransferFunction::kHlg:
+  1775	      m->eotf = 3;
+  1776	      transfer_func_ = transfer_function;
+  1777	      break;
+  1778	    case TransferFunction::kUnknown:
+  1779	      [[fallthrough]];
+  1780	    default:
+  1781	      ALOGW("Transfer function %d is not supported.", transfer_function);
+  1782	      transfer_func_ = TransferFunction::kUnknown;
+  1783	      return;
+  1784	  }
+  1785	
+  1786	  // Most luminance values are coded as an unsigned 16-bit value in units of 1
+  1787	  // cd/m2, where 0x0001 represents 1 cd/m2 and 0xFFFF represents 65535 cd/m2.
+  1788	  std::vector<ui::Hdr> types;
+  1789	  float hdr_luminance[3]{0.F, 0.F, 0.F};
+  1790	  GetEdid()->GetHdrCapabilities(types, &hdr_luminance[0], &hdr_luminance[1],
+  1791	                                &hdr_luminance[2]);
+  1792	  m->max_display_mastering_luminance = m->max_cll = static_cast<uint64_t>(
+  1793	      hdr_luminance[0]);
+  1794	  m->max_fall = static_cast<uint64_t>(hdr_luminance[1]);
+  1795	  // The min luminance value is coded as an unsigned 16-bit value in units of
+  1796	  // 0.0001 cd/m2, where 0x0001 represents 0.0001 cd/m2 and 0xFFFF
+  1797	  // represents 6.5535 cd/m2.
+  1798	  m->min_display_mastering_luminance = static_cast<uint64_t>(hdr_luminance[2] *
+  1799	                                                             10000.F);
+  1800	
+  1801	  auto primaries = color_gamut.getPrimaries();
+  1802	  m->display_primaries[0].x = ToU16ColorValue(primaries[0].x);
+  1803	  m->display_primaries[0].y = ToU16ColorValue(primaries[0].y);
+  1804	  m->display_primaries[1].x = ToU16ColorValue(primaries[1].x);
+  1805	  m->display_primaries[1].y = ToU16ColorValue(primaries[1].y);
+  1806	  m->display_primaries[2].x = ToU16ColorValue(primaries[2].x);
+  1807	  m->display_primaries[2].y = ToU16ColorValue(primaries[2].y);
+  1808	
+  1809	  auto whitePoint = color_gamut.getWhitePoint();
+  1810	  m->white_point.x = ToU16ColorValue(whitePoint.x);
+  1811	  m->white_point.y = ToU16ColorValue(whitePoint.y);
+  1812	}
+  1813	
+  1814	bool HwcDisplay::NeedsClientLayerUpdate() const {
+  1815	  return std::any_of(layers_.begin(), layers_.end(), [](const auto &pair) {
+  1816	    const auto &layer = pair.second;
+  1817	    return layer.GetSfType() == CompositionType::kClient ||
+  1818	           layer.GetValidatedType() == CompositionType::kClient;
+  1819	  });
+  1820	}
+=== HwcDisplay.cpp 1920-1985 ===
+  1920	
+  1921	  const HwcDisplay::DisplayType display_type = GetDisplayType();
+  1922	  if (display_type != HwcDisplay::DisplayType::kInternal &&
+  1923	      display_type != HwcDisplay::DisplayType::kExternal) {
+  1924	    return;
+  1925	  }
+  1926	
+  1927	  const uint32_t
+  1928	      connection_type = GetPipe().connector->Get()->GetConnectorType();
+  1929	  const bool is_mst = GetPipe().connector->Get()->IsMst();
+  1930	
+  1931	  auto vendor = EdidWrapper::VendorProductInfo{};
+  1932	  uint32_t vrr_range_min = 0;
+  1933	  uint32_t vrr_range_max = 0;
+  1934	  std::vector<ui::Hdr> hdr_types;
+  1935	  float max_luminance = 0.0F;
+  1936	  float max_average_luminance = 0.0F;
+  1937	  float min_luminance = 0.0F;
+  1938	  if (edid_wrapper_ != nullptr) {
+  1939	    vendor = edid_wrapper_->GetVendorProductInfo();
+  1940	    std::tie(vrr_range_min,
+  1941	             vrr_range_max) = edid_wrapper_->GetVerticalDisplayRangeLimits();
+  1942	    edid_wrapper_->GetHdrCapabilities(hdr_types, &max_luminance,
+  1943	                                      &max_average_luminance, &min_luminance);
+  1944	  }
+  1945	
+  1946	  using ModeAtom = DisplayHotplugConnectModeDetectedAtomReporter::Atom;
+  1947	  std::vector<ModeAtom> submitted_atoms;
+  1948	  for (const auto &[id, hwc_mode] : configs_.hwc_configs) {
+  1949	    const DrmMode &mode = hwc_mode.mode;
+  1950	    const drmModeModeInfo &raw_mode = mode.GetRawMode();
+  1951	    const bool is_preferred = (raw_mode.type & DRM_MODE_TYPE_PREFERRED) != 0;
+  1952	
+  1953	    constexpr float kMmPerInch = 25.4;
+  1954	    const auto [width_mm, height_mm] = GetDisplayBoundsMm();
+  1955	    int32_t dpi_x = -1;
+  1956	    if (width_mm > 0) {
+  1957	      dpi_x = static_cast<int32_t>(
+  1958	          lround((static_cast<float>(raw_mode.hdisplay) * kMmPerInch) /
+  1959	                 static_cast<float>(width_mm)));
+  1960	    }
+  1961	    int32_t dpi_y = dpi_x;
+  1962	    if (height_mm > 0) {
+  1963	      dpi_y = static_cast<int32_t>(
+  1964	          lround((static_cast<float>(raw_mode.vdisplay) * kMmPerInch) /
+  1965	                 static_cast<float>(height_mm)));
+  1966	    }
+  1967	
+  1968	    using AtomDisplayType = DisplayHotplugConnectModeDetectedAtomReporter::
+  1969	        DisplayType;
+  1970	    const ModeAtom atom =
+  1971	        {.display_handle = handle_,
+  1972	         .resolution_x = raw_mode.hdisplay,
+  1973	         .resolution_y = raw_mode.vdisplay,
+  1974	         .refresh_rate = static_cast<int32_t>(lround(mode.GetVRefresh())),
+  1975	         .dpi_x = dpi_x,
+  1976	         .dpi_y = dpi_y,
+  1977	         .display_type = display_type == HwcDisplay::DisplayType::kInternal
+  1978	                             ? AtomDisplayType::kInternal
+  1979	                             : AtomDisplayType::kExternal,
+  1980	         .is_preferred = is_preferred,
+  1981	         .make = vendor.make,
+  1982	         .model = vendor.model,
+  1983	         .year = vendor.year,
+  1984	         .hdr_types = hdr_types,
+  1985	         .max_luminance = max_luminance,
+=== Check DisplayType / IsInternal on DrmConnector ===
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/drm/DrmDevice.cpp:405:    if (kSkipInternalReset && conn->IsInternal()) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/drm/DrmConnector.h:75:  virtual bool IsInternal() const;
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/drm/ResourceManager.cpp:415:      if (conn->IsInternal()) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/drm/DrmHwc.cpp:238:      (pipeline.connector->Get()->IsInternal() ||
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/drm/DrmConnector.cpp:234:bool DrmConnector::IsInternal() const {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/drm/DrmConnector.cpp:267:  return IsInternal() || IsExternal() || IsWriteback();
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/drm/DrmTestUtils.h:56:  bool IsInternal() const override {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplayConfigs.cpp:142:    if (connector.IsInternal()) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:651:  if (GetPipe().connector->Get()->IsInternal())
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:965:    if (GetPipe().connector->Get()->IsInternal()) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:1033:  if (!IsInHeadlessMode() && GetPipe().connector->Get()->IsInternal()) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/drm_hwcomposer/hwc/HwcDisplay.cpp:1898:  if (brightness >= 0.0F && GetPipe().connector->Get()->IsInternal()) {
+=== Check ui::Hdr enum ===
+=== Check DPFrequency.cpp buffer allocation ===
+     1	/*
+     2	 * Copyright (C) 2018 The Android Open Source Project
+     3	 *
+     4	 * Licensed under the Apache License, Version 2.0 (the "License");
+     5	 * you may not use this file except in compliance with the License.
+     6	 * You may obtain a copy of the License at
+     7	 *
+     8	 *      http://www.apache.org/licenses/LICENSE-2.0
+     9	 *
+    10	 * Unless required by applicable law or agreed to in writing, software
+    11	 * distributed under the License is distributed on an "AS IS" BASIS,
+    12	 * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    13	 * See the License for the specific language governing permissions and
+    14	 * limitations under the License.
+    15	 */
+    16	
+    17	#define LOG_TAG "DPFrequency"
+    18	//#define LOG_NDEBUG 0
+    19	
+    20	#include <log/log.h>
+    21	#include "DPFrequency.h"
+    22	#include <algorithm>
+    23	#include <cmath>
+    24	#include <sys/param.h>
+    25	
+    26	namespace dp_fx {
+    27	
+    28	using Eigen::MatrixXd;
+    29	#define MAX_BLOCKSIZE 16384 //For this implementation
+    30	#define MIN_BLOCKSIZE 8
+    31	
+    32	#define CIRCULAR_BUFFER_UPSAMPLE 4  //4 times buffer size
+    33	
+    34	static constexpr float MIN_ENVELOPE = 1e-6f; //-120 dB
+    35	static constexpr float EPSILON = 0.0000001f;
+    36	
+    37	static inline bool isZero(float f) {
+    38	    return fabs(f) <= EPSILON;
+    39	}
+    40	
+    41	template <class T>
+    42	bool compareEquality(T a, T b) {
+    43	    return (a == b);
+    44	}
+    45	
+    46	template <> bool compareEquality<float>(float a, float b) {
+    47	    return isZero(a - b);
+    48	}
+    49	
+    50	//TODO: avoid using macro for estimating change and assignment.
+    51	#define IS_CHANGED(c, a, b) { c |= !compareEquality(a,b); \
+    52	    (a) = (b); }
+    53	
+    54	//ChannelBuffers helper
+    55	void ChannelBuffer::initBuffers(unsigned int blockSize, unsigned int overlapSize,
+    56	        unsigned int halfFftSize, unsigned int samplingRate, DPBase &dpBase) {
+    57	    ALOGV("ChannelBuffer::initBuffers blockSize %d, overlap %d, halfFft %d",
+    58	            blockSize, overlapSize, halfFftSize);
+    59	
+    60	    mSamplingRate = samplingRate;
+    61	    mBlockSize = blockSize;
+    62	
+    63	    cBInput.resize(mBlockSize * CIRCULAR_BUFFER_UPSAMPLE);
+    64	    cBOutput.resize(mBlockSize * CIRCULAR_BUFFER_UPSAMPLE);
+    65	
+    66	    //temp vectors
+    67	    input.resize(mBlockSize);
+    68	    output.resize(mBlockSize);
+    69	    outTail.resize(overlapSize);
+    70	
+    71	    //module vectors
+    72	    mPreEqFactorVector.resize(halfFftSize, 1.0);
+    73	    mPostEqFactorVector.resize(halfFftSize, 1.0);
+    74	
+    75	    mPreEqBands.resize(dpBase.getPreEqBandCount());
+    76	    mMbcBands.resize(dpBase.getMbcBandCount());
+    77	    mPostEqBands.resize(dpBase.getPostEqBandCount());
+    78	    ALOGV("mPreEqBands %zu, mMbcBands %zu, mPostEqBands %zu",mPreEqBands.size(),
+    79	            mMbcBands.size(), mPostEqBands.size());
+    80	
+    81	    DPChannel *pChannel = dpBase.getChannel(0);
+    82	    if (pChannel != nullptr) {
+    83	        mPreEqInUse = pChannel->getPreEq()->isInUse();
+    84	        mMbcInUse = pChannel->getMbc()->isInUse();
+    85	        mPostEqInUse = pChannel->getPostEq()->isInUse();
+    86	        mLimiterInUse = pChannel->getLimiter()->isInUse();
+    87	    }
+    88	
+    89	    mLimiterParams.linkGroup = -1; //no group.
+    90	}
+   130	void DPFrequency::reset() {
+   131	}
+   132	
+   133	size_t DPFrequency::getMinBockSize() {
+   134	    return MIN_BLOCKSIZE;
+   135	}
+   136	
+   137	size_t DPFrequency::getMaxBockSize() {
+   138	    return MAX_BLOCKSIZE;
+   139	}
+   140	
+   141	void DPFrequency::configure(size_t blockSize, size_t overlapSize,
+   142	        size_t samplingRate) {
+   143	    ALOGV("configure");
+   144	    mBlockSize = blockSize;
+   145	    if (mBlockSize > MAX_BLOCKSIZE) {
+   146	        mBlockSize = MAX_BLOCKSIZE;
+   147	    } else if (mBlockSize < MIN_BLOCKSIZE) {
+   148	        mBlockSize = MIN_BLOCKSIZE;
+   149	    } else {
+   150	        if (!powerof2(blockSize)) {
+   151	            //find next highest power of 2.
+   152	            mBlockSize = 1 << (32 - __builtin_clz(blockSize));
+   153	        }
+   154	    }
+   155	
+   156	    mHalfFFTSize = 1 + mBlockSize / 2; //including Nyquist bin
+   157	    mOverlapSize = std::min(overlapSize, mBlockSize/2);
+   158	
+   159	    int channelcount = getChannelCount();
+   160	    mSamplingRate = samplingRate;
+   161	    mChannelBuffers.resize(channelcount);
+   162	    for (int ch = 0; ch < channelcount; ch++) {
+   163	        mChannelBuffers[ch].initBuffers(mBlockSize, mOverlapSize, mHalfFFTSize,
+   164	                mSamplingRate, *this);
+   165	    }
+   166	
+   167	    //effective number of frames processed per second
+   168	    mBlocksPerSecond = (float)mSamplingRate / (mBlockSize - mOverlapSize);
+   169	
+   170	    fill_window(mVWindow, RDSP_WINDOW_HANNING_FLAT_TOP, mBlockSize, mOverlapSize);
+   171	
+   172	    //split window into analysis and synthesis. Both are the sqrt() of original
+   173	    //window
+   174	    Eigen::Map<Eigen::VectorXf> eWindow(&mVWindow[0], mVWindow.size());
+   175	    eWindow = eWindow.array().sqrt();
+   176	
+   177	    //compute window rms for energy compensation
+   178	    mWindowRms = 0;
+   179	    for (size_t i = 0; i < mVWindow.size(); i++) {
+   180	        mWindowRms += mVWindow[i] * mVWindow[i];

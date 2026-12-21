@@ -1,0 +1,228 @@
+=== v4l2_codec2 patches in /var/tmp ===
+/var/tmp/v06-37487d7c:
+total 116
+drwx------  3 root root   4096 Dec 21 05:58 .
+drwxrwxrwt 40 root root   4096 Dec 21 10:50 ..
+-rw-------  1 root root 105799 Dec 21 06:00 build.log
+drwxr-xr-x  2 root root   4096 Dec 21 05:58 in
+
+/var/tmp/v06-37487d7c/in:
+total 24
+drwxr-xr-x 2 root root  4096 Dec 21 05:58 .
+drwx------ 3 root root  4096 Dec 21 05:58 ..
+-rw-r--r-- 1 root root 15189 Dec 21 05:58 patch_v06.py
+
+/var/tmp/v06b-37487d7c:
+total 16
+drwx------  3 root root 4096 Dec 21 06:06 .
+drwxrwxrwt 40 root root 4096 Dec 21 10:50 ..
+-rw-------  1 root root 2588 Dec 21 06:06 build.log
+drwxr-xr-x  2 root root 4096 Dec 21 06:06 in
+
+/var/tmp/v06b-37487d7c/in:
+total 24
+drwxr-xr-x 2 root root  4096 Dec 21 06:06 .
+drwx------ 3 root root  4096 Dec 21 06:06 ..
+-rw-r--r-- 1 root root 15189 Dec 21 06:06 patch_v06.py
+=== V4L2Decoder.cpp format selection ===
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp-38-
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp-39-    // Enlarge the input buffer for 4k video
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp-40-    if (area > k1080pArea) return kInputBufferSizeFor4K;
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp-41-    return kInputBufferSizeFor1080p;
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp-42-}
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp-43-}  // namespace
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp-44-
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp-45-// static
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp:46:C2R DecodeInterface::HdrStaticSetter(bool, C2P<C2StreamHdrStaticMetadataInfo::output>& info) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp-47-    const auto& volume = info.v.mastering;
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp-48-    if (volume.minLuminance > volume.maxLuminance) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp-49-        return C2R(C2SettingResultBuilder::BadValue(info.F(volume.minLuminance)));
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp-50-    }
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp-51-    return C2R::Ok();
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp-52-}
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp-53-
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp-54-// static
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp-320-                    })
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp-321-                    .withSetter(InputSizeSetter)
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp-322-                    .calculatedAs(MaxInputBufferSizeCalculator, mSize)
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp-323-                    .build());
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp-324-
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp-325-    bool secureMode = name.find(".secure") != std::string::npos;
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp-326-    if (!secureMode && mVideoCodec == VideoCodec::HEVC) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp-327-        helper->addStructDescriptors<C2MasteringDisplayColorVolumeStruct, C2ColorXyStruct>();
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp:328:        addParameter(DefineParam(mHdrStatic, C2_PARAMKEY_HDR_STATIC_INFO)
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp:329:                    .withDefault(new C2StreamHdrStaticMetadataInfo::output(
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp:330:                            0u, C2HdrStaticMetadataStruct{}))
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp-331-                    .withFields({
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp:332:                            C2F(mHdrStatic, mastering.red.x).inRange(0, 1),
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp:333:                            C2F(mHdrStatic, mastering.red.y).inRange(0, 1),
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp:334:                            C2F(mHdrStatic, mastering.green.x).inRange(0, 1),
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp:335:                            C2F(mHdrStatic, mastering.green.y).inRange(0, 1),
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp:336:                            C2F(mHdrStatic, mastering.blue.x).inRange(0, 1),
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp:337:                            C2F(mHdrStatic, mastering.blue.y).inRange(0, 1),
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp:338:                            C2F(mHdrStatic, mastering.white.x).inRange(0, 1),
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp:339:                            C2F(mHdrStatic, mastering.white.y).inRange(0, 1),
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp:340:                            C2F(mHdrStatic, mastering.maxLuminance).inRange(0, 65535),
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp:341:                            C2F(mHdrStatic, mastering.minLuminance).inRange(0, 6.5535),
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp:342:                            C2F(mHdrStatic, maxCll).inRange(0, 65535),
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp:343:                            C2F(mHdrStatic, maxFall).inRange(0, 65535),
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp-344-                    })
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp:345:                    .withSetter(HdrStaticSetter)
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp-346-                    .build());
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp-347-    }
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp-348-
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp-349-    const C2Allocator::id_t inputAllocators[] = {secureMode ? V4L2AllocatorId::SECURE_LINEAR
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp-350-                                                            : C2AllocatorStore::DEFAULT_LINEAR};
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp-351-
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp-352-    const C2Allocator::id_t outputAllocators[] = {C2PlatformAllocatorStore::GRALLOC};
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeInterface.cpp-353-    const C2Allocator::id_t surfaceAllocator =
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-49-    *result = 0;
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-50-    do {
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-51-        if (!bits.getBitsGraceful(8, &byte) || *result > SIZE_MAX - byte) return false;
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-52-        *result += byte;
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-53-    } while (byte == 255);
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-54-    return true;
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-55-}
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-56-
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp:57:bool readHdrSei(const uint8_t* data, size_t size, C2HdrStaticMetadataStruct* metadata) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-58-    NALBitReader bits(data, size);
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-59-    bool found = false;
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-60-    while (bits.numBitsLeft() > 8) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-61-        size_t type, bytes;
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-62-        if (!readSeiField(bits, &type) || !readSeiField(bits, &bytes) ||
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-63-            bytes > bits.numBitsLeft() / 8) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-64-            return false;
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-65-        }
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-284-void DecodeComponent::stopTask() {
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-285-    ATRACE_CALL();
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-286-    ALOGV("%s()", __func__);
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-287-    ALOG_ASSERT(mDecoderTaskRunner->RunsTasksInCurrentSequence());
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-288-
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-289-    reportAbandonedWorks();
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-290-    mIsDraining = false;
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-291-    mLastReportedSize = {};
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp:292:    mHdrStatic.reset();
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-293-
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-294-    releaseTask();
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-295-}
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-296-
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-297-c2_status_t DecodeComponent::reset() {
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-298-    ALOGV("%s()", __func__);
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-299-    auto currentState = mComponentState.load();
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-300-
+--
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-523-    }
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-524-    if (!mIsSecure && mIntfImpl->getVideoCodec() == VideoCodec::HEVC) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-525-        C2ReadView view = linearBlock.map().get();
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-526-        if (view.error() != C2_OK) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-527-            reportError(view.error());
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-528-            return;
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-529-        }
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-530-        HEVCNalParser nal(view.data(), view.capacity());
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp:531:        C2HdrStaticMetadataStruct metadata{};
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-532-        bool updated = false;
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-533-        while (nal.locateNextNal()) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-534-            if (nal.length() < 2) continue;
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-535-            if (nal.type() < 32) break;  // first slice
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp:536:            if (nal.type() == HEVCNalParser::kSPSType) mHdrStatic.reset();
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-537-            if (nal.type() != 39) continue;
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-538-            auto parsed = metadata;
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-539-            if (readHdrSei(nal.data() + 2, nal.length() - 2, &parsed)) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-540-                metadata = parsed;
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-541-                updated = true;
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-542-            }
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-543-        }
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-544-        if (updated) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp:545:            mHdrStatic = std::make_shared<C2StreamHdrStaticMetadataInfo::output>(0u, metadata);
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-546-        }
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-547-        // Keep the metadata with its input work even when B frames are reordered.
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp:548:        if (mHdrStatic) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp:549:            auto info = C2Param::Copy(*mHdrStatic);
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-550-            if (!info) {
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-551-                reportError(C2_NO_MEMORY);
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-552-                return;
+/var/tmp/role47-01a293b9/ubuntu/work/external/v4l2_codec2/components/DecodeComponent.cpp-553-            }
+=== venus vdec.c output formats (ACK 6.18.65) ===
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-28- * - the MPLANE formats allow only one plane to be used
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-29- * - the downstream driver use MPLANE formats too
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-30- * - future firmware versions could add support for >1 planes
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-31- */
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-32-static const struct venus_format vdec_formats[] = {
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c:33:	[VENUS_FMT_NV12] = {
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c:34:		.pixfmt = V4L2_PIX_FMT_NV12,
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-35-		.num_planes = 1,
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-36-		.type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE,
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-37-	},
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-38-	[VENUS_FMT_QC08C] = {
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-39-		.pixfmt = V4L2_PIX_FMT_QC08C,
+--
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-43-	[VENUS_FMT_QC10C] = {
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-44-		.pixfmt = V4L2_PIX_FMT_QC10C,
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-45-		.num_planes = 1,
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-46-		.type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE,
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-47-	},
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c:48:	[VENUS_FMT_P010] = {
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c:49:		.pixfmt = V4L2_PIX_FMT_P010,
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-50-		.num_planes = 1,
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-51-		.type = V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE,
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-52-	},
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-53-	[VENUS_FMT_H264] = {
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-54-		.pixfmt = V4L2_PIX_FMT_H264,
+--
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-67-		.num_planes = 1,
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-68-		.type = V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE,
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-69-		.flags = V4L2_FMT_FLAG_DYN_RESOLUTION,
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-70-	},
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-71-	[VENUS_FMT_HEVC] = {
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c:72:		.pixfmt = V4L2_PIX_FMT_HEVC,
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-73-		.num_planes = 1,
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-74-		.type = V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE,
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-75-		.flags = V4L2_FMT_FLAG_DYN_RESOLUTION,
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-76-	},
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-77-	[VENUS_FMT_VC1_ANNEX_G] = {
+--
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-193-	memset(pixmp->reserved, 0, sizeof(pixmp->reserved));
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-194-
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-195-	fmt = find_format(inst, pixmp->pixelformat, f->type);
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-196-	if (!fmt) {
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-197-		if (f->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE)
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c:198:			pixmp->pixelformat = V4L2_PIX_FMT_NV12;
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-199-		else if (f->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE)
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-200-			pixmp->pixelformat = V4L2_PIX_FMT_H264;
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-201-		else
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-202-			return NULL;
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-203-		fmt = find_format(inst, pixmp->pixelformat, f->type);
+--
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-222-					   pixmp->height);
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-223-
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-224-	if (f->type == V4L2_BUF_TYPE_VIDEO_CAPTURE_MPLANE) {
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-225-		unsigned int stride = pixmp->width;
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-226-
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c:227:		if (pixmp->pixelformat == V4L2_PIX_FMT_P010)
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-228-			stride *= 2;
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-229-
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-230-		pfmt[0].sizeimage = szimage;
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-231-		pfmt[0].bytesperline = ALIGN(stride, 128);
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-232-	} else {
+--
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-738-
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-739-	return hfi_session_set_property(inst, ptype, &wr);
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-740-}
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-741-
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-742-#define is_ubwc_fmt(fmt) (!!((fmt) & HFI_COLOR_FORMAT_UBWC_BASE))
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c:743:#define is_10bit_ubwc_fmt(fmt) (!!((fmt) & HFI_COLOR_FORMAT_10_BIT_BASE & \
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-744-				 HFI_COLOR_FORMAT_UBWC_BASE))
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-745-
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-746-
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-747-static int vdec_output_conf(struct venus_inst *inst)
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-748-{
+--
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-1518-	inst->out_height = ev_data->height;
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-1519-
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-1520-	if (inst->bit_depth != ev_data->bit_depth) {
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-1521-		inst->bit_depth = ev_data->bit_depth;
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c-1522-		if (inst->bit_depth == VIDC_BITDEPTH_10)
+/root/ack61865/drivers/media/platform/qcom/venus/vdec.c:1523:			inst->fmt_cap = &vdec_formats[VENUS_FMT_P010];

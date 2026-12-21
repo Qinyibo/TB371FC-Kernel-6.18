@@ -1,0 +1,10 @@
+EGL 1.5 vendor=Android version=1.5 Android META-EGL
+  cfg[ 0] id= 1 rgba=8888 d=0 s=0 vis=1 st=0x1005 ct=0x308e cav=0x3038
+  cfg[ 1] id= 2 rgba=8888 d=16 s=0 vis=1 st=0x1005 ct=0x308e cav=0x3038
+  cfg[ 2] id= 3 rgba=8888 d=24 s=0 vis=1 st=0x1005 ct=0x308e cav=0x3038
+  cfg[ 3] id= 4 rgba=8888 d=24 s=8 vis=1 st=0x1005 ct=0x308e cav=0x3038
+  cfg[ 4] id= 5 rgba=8888 d=0 s=0 vis=1 st=0x1005 ct=0x308e cav=0x3038
+  cfg[ 5] id= 6 rgba=8888 d=0 s=0 vis=1 st=0x1005 ct=0x308e cav=0x3038
+SUMMARY total=36 rgba8=12 rgb565=12 rgb10a2=0 fp16=0
+CHOOSE8  n=1 rgba=8888 vis=1
+CHOOSE10 n=0 rgba=0000 vis=0

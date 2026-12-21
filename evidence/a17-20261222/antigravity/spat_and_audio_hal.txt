@@ -1,0 +1,326 @@
+=== getSpatializerOutputProfile ===
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h:1313:         * getSpatializerOutputProfile() will ignore the devices when looking for a match.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1314-         * Otherwise an output profile supporting a spatializer effect that can be routed
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1315-         * to the specified devices must exist.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1316-         * @param config audio configuration describing the audio format, channels, sample rate...
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1317-         * @param devices the sink audio device selected for playback
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1318-         * @return an IOProfile that canbe used to open a spatializer output.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1319-         */
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h:1320:        sp<IOProfile> getSpatializerOutputProfile(const audio_config_t *config,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1321-                                                  const AudioDeviceTypeAddrVector &devices) const;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1322-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1323-        void checkVirtualizerClientRoutes();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1324-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1325-        /**
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1326-         * @brief Returns true if at least one device can only be reached via the output passed
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1327-         * as argument. Always returns false for duplicated outputs.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1328-         * This can be used to decide if an output can be closed without forbidding
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1329-         * playback to any given device.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1330-         * @param outputDesc the output to consider
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1331-         * @return true if at least one device can only be reached via the output.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1332-         */
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1333-        bool isOutputOnlyAvailableRouteToSomeDevice(const sp<SwAudioOutputDescriptor>& outputDesc);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1334-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1335-        /**
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1336-         * @brief getInputForDevice selects an input handle for a given input device and
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1337-         * requester context
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1338-         * @param device to be used by requester, selected by policy mix rules or engine
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1339-         * @param session requester session id
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1340-         * @param uid requester uid
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1341-         * @param attributes requester audio attributes (e.g. input source and tags matter)
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1342-         * @param config requested audio configuration (e.g. sample rate, format, channel mask),
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1343-         *               will be updated if current configuration doesn't support but another
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1344-         *               one does
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1345-         * @param flags requester input flags
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1346-         * @param policyMix may be null, policy rules to be followed by the requester
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1347-         * @return input io handle aka unique input identifier selected for this device.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1348-         */
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1349-        audio_io_handle_t getInputForDevice(const sp<DeviceDescriptor> &device,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1350-                audio_session_t session,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1351-                const audio_attributes_t &attributes,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1352-                const audio_config_base_t &config,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1353-                audio_input_flags_t flags,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1354-                const sp<AudioPolicyMix> &policyMix);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1355-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1356-        // event is one of STARTING_OUTPUT, STARTING_BEACON, STOPPING_OUTPUT, STOPPING_BEACON
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1357-        // returns 0 if no mute/unmute event happened, the largest latency of the device where
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1358-        //   the mute/unmute happened
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1359-        uint32_t handleEventForBeacon(int event);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1360-        uint32_t setBeaconMute(bool mute);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1361-        bool     isValidAttributes(const audio_attributes_t *paa);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1362-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1363-        // Called by setDeviceConnectionState().
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1364-        status_t setDeviceConnectionStateInt(audio_policy_dev_state_t state,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.h-1365-                                             const android::media::audio::common::AudioPort& port,
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp:1359:sp<IOProfile> AudioPolicyManager::getSpatializerOutputProfile(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1360-        const audio_config_t *config __unused, const AudioDeviceTypeAddrVector &devices) const
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1361-{
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1362-    for (const auto& hwModule : mHwModules) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1363-        for (const auto& curProfile : hwModule->getOutputProfiles()) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1364-            if (curProfile->getFlags() != AUDIO_OUTPUT_FLAG_SPATIALIZER) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1365-                continue;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1366-            }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1367-            if (!devices.empty()) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1368-                // reject profiles not corresponding to a device currently available
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1369-                DeviceVector routableDevices = curProfile->getRoutableDevices();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1370-                if (!mAvailableOutputDevices.containsAtLeastOne(routableDevices)) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1371-                    continue;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1372-                }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1373-                if (routableDevices.getDevicesFromDeviceTypeAddrVec(devices).size()
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1374-                        != devices.size()) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1375-                    continue;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1376-                }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1377-            }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1378-            ALOGV("%s found profile %s", __func__, curProfile->getName().c_str());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1379-            return curProfile;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1380-        }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1381-    }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1382-    return nullptr;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1383-}
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1384-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1385-audio_io_handle_t AudioPolicyManager::getOutput(audio_stream_type_t stream)
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1386-{
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1387-    DeviceVector devices = mEngine->getOutputDevicesForStream(stream, false /*fromCache*/);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1388-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1389-    // Note that related method getOutputForAttr() uses getOutputForDevice() not selectOutput().
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1390-    // We use selectOutput() here since we don't have the desired AudioTrack sample rate,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1391-    // format, flags, etc. This may result in some discrepancy for functions that utilize
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1392-    // getOutput() solely on audio_stream_type such as AudioSystem::getOutputFrameCount()
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1393-    // and AudioSystem::getOutputSamplingRate().
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1394-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1395-    std::set<audio_io_handle_t> outputs = getOutputsForDevices(devices, mOutputs);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1396-    audio_output_flags_t flags = AUDIO_OUTPUT_FLAG_NONE;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1397-    if (stream == AUDIO_STREAM_MUSIC && mConfig->useDeepBufferForMedia()) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1398-        flags = AUDIO_OUTPUT_FLAG_DEEP_BUFFER;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1399-    }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1400-    const audio_io_handle_t output = selectOutput(outputs, flags);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1401-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1402-    ALOGV("getOutput() stream %d selected devices %s, output %d", stream,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1403-          devices.toString().c_str(), output);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-1404-    return output;
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp:7060:            getSpatializerOutputProfile(config, devices);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7061-    if (profile == nullptr) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7062-        return false;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7063-    }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7064-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7065-    return true;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7066-}
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7067-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7068-// The Spatializer output is compatible with Haptic use cases if:
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7069-// 1. the Spatializer output thread supports Haptic, and format/sampleRate are same
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7070-// with client if client haptic channel bits were set, or
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7071-// 2. the Spatializer output thread does not support Haptic, and client did not ask haptic by
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7072-// including the haptic bits or creating the HapticGenerator effect for same session.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7073-bool AudioPolicyManager::checkHapticCompatibilityOnSpatializerOutput(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7074-        const audio_config_t* config, audio_session_t sessionId) const {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7075-    const auto clientHapticChannel =
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7076-            audio_channel_count_from_out_mask(config->channel_mask & AUDIO_CHANNEL_HAPTIC_ALL);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7077-    const auto threadOutputHapticChannel = audio_channel_count_from_out_mask(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7078-            mSpatializerOutput->getChannelMask() & AUDIO_CHANNEL_HAPTIC_ALL);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7079-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7080-    if (threadOutputHapticChannel) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7081-        // check format and sampleRate match if client haptic channel mask exist
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7082-        if (clientHapticChannel) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7083-            return mSpatializerOutput->getFormat() == config->format &&
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7084-                   mSpatializerOutput->getSamplingRate() == config->sample_rate;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7085-        }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7086-        return true;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7087-    } else {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7088-        // in the case of the Spatializer output channel mask does not have haptic channel bits, it
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7089-        // means haptic use cases (either the client channelmask includes haptic bits, or created a
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7090-        // HapticGenerator effect for this session) are not supported.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7091-        return clientHapticChannel == 0 &&
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7092-               !mEffects.hasOrphansForSession(sessionId, FX_IID_HAPTICGENERATOR);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7093-    }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7094-}
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7095-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7096-void AudioPolicyManager::checkVirtualizerClientRoutes() {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7097-    PortHandleVector clientsToInvalidate;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7098-    for (size_t i = 0; i < mOutputs.size(); i++) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7099-        const sp<SwAudioOutputDescriptor>& desc = mOutputs[i];
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7100-        for (const sp<TrackClientDescriptor>& client : desc->getClientIterable()) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7101-            audio_attributes_t attr = client->attributes();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7102-            DeviceVector devices = getOutputDevicesForAttributes(attr, client->uid());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7103-            AudioDeviceTypeAddrVector devicesTypeAddress = devices.toTypeAddrVector();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7104-            audio_config_base_t clientConfig = client->config();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7105-            audio_config_t config = audio_config_initializer(&clientConfig);
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp:7160:            getSpatializerOutputProfile(configPtr, devicesTypeAddress);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7161-    if (profile == nullptr) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7162-        ALOGV("%s no suitable output profile for provided attributes or mixer config", __func__);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7163-        return BAD_VALUE;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7164-    }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7165-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7166-    std::vector<sp<SwAudioOutputDescriptor>> spatializerOutputs;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7167-    for (size_t i = 0; i < mOutputs.size(); i++) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7168-        sp<SwAudioOutputDescriptor> desc = mOutputs.valueAt(i);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7169-        if (!desc->isDuplicated()
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7170-                && (desc->mFlags & AUDIO_OUTPUT_FLAG_SPATIALIZER) != 0) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7171-            spatializerOutputs.push_back(desc);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7172-            ALOGV("%s adding opened spatializer Output %d", __func__, desc->mIoHandle);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7173-        }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7174-    }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7175-    mSpatializerOutput.clear();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7176-    bool outputsChanged = false;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7177-    for (const auto& desc : spatializerOutputs) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7178-        if (desc->mProfile == profile
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7179-                && (configPtr == nullptr
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7180-                   || configPtr->channel_mask == desc->mMixerChannelMask)) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7181-            mSpatializerOutput = desc;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7182-            ALOGV("%s reusing current spatializer output %d", __func__, desc->mIoHandle);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7183-        } else {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7184-            if (isOutputOnlyAvailableRouteToSomeDevice(desc)
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7185-                    && !desc->routesToAllDevices(devices)) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7186-                // If the output is only available to some devices and it is not the selected
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7187-                // device, do not close it.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7188-                continue;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7189-            }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7190-            ALOGV("%s closing spatializerOutput output %d to match channel mask %#x"
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7191-                    " and devices %s", __func__, desc->mIoHandle,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7192-                    configPtr != nullptr ? configPtr->channel_mask : 0,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7193-                    devices.toString().c_str());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7194-            closeOutput(desc->mIoHandle);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7195-            outputsChanged = true;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7196-        }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7197-    }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7198-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7199-    if (mSpatializerOutput == nullptr) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7200-        sp<SwAudioOutputDescriptor> desc =
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7201-                openOutputWithProfileAndDevice(profile, devices, mixerConfig);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7202-        if (desc != nullptr) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7203-            mSpatializerOutput = desc;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7204-            outputsChanged = true;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/managerdefault/AudioPolicyManager.cpp-7205-        }
+=== device/lenovo/tb371fc audio HAL files ===
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/audio
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/audio/r_submix_audio_policy_configuration.xml
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/audio/primary_audio_policy_configuration.xml
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/audio/bluetooth_audio_policy_configuration_7_0.xml
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/audio/audio_policy_configuration.xml
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/audio/audio_policy_volumes.xml
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/audio/init.tb371fc.audio.rc
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/audio/audio.mk
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/audio/usb_audio_policy_configuration.xml
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/audio/tb371fc-audio-usb-vintf.xml
+=== AudioPolicyEffects::loadDeviceProcessingChain / createEffect check ===
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1530-                }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1531-            } else if (sessionId == AUDIO_SESSION_OUTPUT_STAGE) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1532-                // only post processing on output stage session
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1533-                if ((desc->flags & EFFECT_FLAG_TYPE_MASK) != EFFECT_FLAG_TYPE_POST_PROC) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1534-                    ALOGW("%s: non post processing effect %s not allowed on output stage session",
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1535-                            __func__, desc->name);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1536-                    return BAD_VALUE;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1537-                }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp:1538:            } else if (sessionId == AUDIO_SESSION_DEVICE) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1539-                // only post processing on output stage session
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1540-                if ((desc->flags & EFFECT_FLAG_TYPE_MASK) != EFFECT_FLAG_TYPE_POST_PROC) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1541-                    ALOGW("%s: non post processing effect %s not allowed on device session",
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1542-                            __func__, desc->name);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1543-                    return BAD_VALUE;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1544-                }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1545-            } else {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1546-                // no restriction on effects applied on non fast tracks
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1581-            ALOGW("%s: HW tunneled effect %s on DUPLICATING thread %s",
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1582-                    __func__, desc->name, mThreadName);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1583-            return BAD_VALUE;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1584-        }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1585-        break;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1586-    case SPATIALIZER:
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1587-        // Global effects (AUDIO_SESSION_OUTPUT_MIX) are supported on spatializer mixer, but only
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1588-        // the spatialized track have global effects applied for now.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp:1589:        // Post processing effects (AUDIO_SESSION_OUTPUT_STAGE or AUDIO_SESSION_DEVICE)
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1590-        // are supported and added after the spatializer.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1591-        if (sessionId == AUDIO_SESSION_OUTPUT_MIX) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1592-            ALOGD("%s: global effect %s on spatializer thread %s", __func__, desc->name,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1593-                  mThreadName);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1594-        } else if (sessionId == AUDIO_SESSION_OUTPUT_STAGE) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1595-            // only post processing , downmixer or spatializer effects on output stage session
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1596-            if (IAfEffectModule::isSpatializer(&desc->type)
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1597-                    || memcmp(&desc->type, EFFECT_UIID_DOWNMIX, sizeof(effect_uuid_t)) == 0) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1598-                break;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1599-            }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1600-            if ((desc->flags & EFFECT_FLAG_TYPE_MASK) != EFFECT_FLAG_TYPE_POST_PROC) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1601-                ALOGW("%s: non post processing effect %s not allowed on output stage session",
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1602-                        __func__, desc->name);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1603-                return BAD_VALUE;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1604-            }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp:1605:        } else if (sessionId == AUDIO_SESSION_DEVICE) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1606-            // only post processing on output stage session
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1607-            if ((desc->flags & EFFECT_FLAG_TYPE_MASK) != EFFECT_FLAG_TYPE_POST_PROC) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1608-                ALOGW("%s: non post processing effect %s not allowed on device session",
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1609-                        __func__, desc->name);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1610-                return BAD_VALUE;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1611-            }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1612-        }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1613-        break;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1614-    case BIT_PERFECT:
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1615-        if ((desc->flags & EFFECT_FLAG_HW_ACC_TUNNEL) != 0) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1616-            // Allow HW accelerated effects of tunnel type
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1617-            break;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1618-        }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1619-        // As bit-perfect tracks will not be allowed to apply audio effect that will touch the audio
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1620-        // data, effects will not be allowed on 1) global effects (AUDIO_SESSION_OUTPUT_MIX),
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp:1621:        // 2) post-processing effects (AUDIO_SESSION_OUTPUT_STAGE or AUDIO_SESSION_DEVICE) and
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audioflinger/Threads.cpp-1622-        // 3) there is any bit-perfect track with the given session id.
+=== EffectsFactoryHalAidl mAidlProcessings ===
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-105-          std::copy_if(mHalDescList.begin(), mHalDescList.end(), std::back_inserter(list),
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-106-                       [](const Descriptor& desc) { return !desc.common.id.proxy.has_value(); });
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-107-          return list;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-108-      }()),
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-109-      mEffectCount(mNonProxyDescList.size() + mProxyDescList.size()),
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp:110:      mAidlProcessings([this]() -> std::vector<Processing> {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-111-          std::vector<Processing> processings;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-112-          if (!mFactory || !mFactory->queryProcessing(std::nullopt, &processings).isOk()) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-113-              ALOGE("%s queryProcessing failed", __func__);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-114-          }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-115-          return processings;
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-351-    static std::shared_ptr<const effectsConfig::Processings> processings(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-352-            [&]() -> std::shared_ptr<const effectsConfig::Processings> {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-353-                std::vector<effectsConfig::InputStream> preprocess;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-354-                std::vector<effectsConfig::OutputStream> postprocess;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-355-                std::vector<effectsConfig::DeviceEffects> deviceprocess;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp:356:                for (const auto& processing : mAidlProcessings) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-357-                    getConfigProcessingWithAidlProcessing(processing, preprocess, postprocess,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-358-                                                          deviceprocess);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-359-                }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-360-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-361-                if (0 == preprocess.size() && 0 == postprocess.size() &&
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.h-80-    // List of non-proxy effects
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.h-81-    const std::vector<Descriptor> mNonProxyDescList;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.h-82-    // total number of effects including proxy effects
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.h-83-    const size_t mEffectCount;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.h-84-    // Query result of pre and post processing from effect factory
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.h:85:    const std::vector<Processing> mAidlProcessings;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.h-86-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.h-87-    virtual ~EffectsFactoryHalAidl() = default;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.h-88-    status_t getHalDescriptorWithImplUuid(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.h-89-            const ::aidl::android::media::audio::common::AudioUuid& uuid,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.h-90-            effect_descriptor_t* pDescriptor);
+=== V08 swap & log ===
+              total        used        free      shared  buff/cache   available
+Mem:          43.1G       42.7G      297.2M      684.0K      144.2M       79.5M
+Swap:         32.0G       25.5G        6.5G
+ 4044  8:59   S    9028 soong_ui
+ 4286  8:58   SN    49m siso
+ 4300  8:58   SN   4468 siso
+ 4327  8:58   SN    36g soong_build
+OUT_DIR=out
+SOONG_ONLY=false
+SOONG_SISO_RACING=true
+SOONG_INCREMENTAL_ANALYSIS=true
+============================================
+[100% 1/1] bootstrap blueprint
+Running globs...
+
+Globs changed, rerunning soong...
+One culprit glob (may be more): hardware/interfaces/audio/aidl/**/*.h
+ninja: 
+ninja: SISO_EXPERIMENTS=ignore-missing-out-in-depfile enabled
+
+ninja: ignore missing out error in depfile 
+

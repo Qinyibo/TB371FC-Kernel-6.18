@@ -1,0 +1,146 @@
+=== MEDIA.PLAYER DECODER c2.v4l2.hevc.decoder ===
+  Decoder "c2.v4l2.hevc.decoder" supports
+    aliases: []
+    attributes: 0xa: [
+      encoder: 0,
+      vendor: 1,
+      software-only: 0,
+      hw-accelerated: 1 ]
+    owner: "codec2::default"
+    security model: Sandboxed
+    hal name: "c2.v4l2.hevc.decoder"
+    rank: 128
+    profile/levels: [
+          1/16777216 (Main/Main 6.2),
+          2/16777216 (Main10/Main 6.2),
+       4096/16777216 (Main10HDR10/Main 6.2),
+       8192/16777216 (Main10HDR10Plus/Main 6.2) ]
+    colors: [
+      0x7f000789 (Surface),
+      0x7f420888 (YUV420Flexible),
+      0x13 (YUV420Planar),
+      0x15 (YUV420SemiPlanar),
+      0x14 (YUV420PackedPlanar),
+      0x27 (YUV420PackedSemiPlanar) ]
+    details: AMessage(what = 0x00000000) = {
+        string alignment = "2x2"
+        string bitrate-range = "1-120000000"
+        string block-size = "16x16"
+        int32_t feature-adaptive-playback = 0
+        string frame-rate-range = "1-120"
+        string size-range = "128x128-3840x2160"
+        int32_t feature-detached-surface = 0
+      }
+  Decoder "c2.android.hevc.decoder" supports
+    aliases: [
+      "OMX.google.hevc.decoder" ]
+    attributes: 0x4: [
+      encoder: 0,
+      vendor: 0,
+      software-only: 1,
+      hw-accelerated: 0 ]
+    owner: "codec2::software"
+    security model: Sandboxed
+    hal name: "c2.android.hevc.decoder"
+    rank: 512
+    profile/levels: [
+          1/524288 (Main/High 5.2),
+          4/524288 (MainStill/High 5.2),
+          8/524288 (Main400/High 5.2) ]
+    colors: [
+      0x7f420888 (YUV420Flexible),
+      0x13 (YUV420Planar),
+=== BILI ALL ACTIVE CODECS IN DUMPSYS MEDIA.METRICS ===
+  12-21 00:05:06.551 result:0 { mediametrics_codec_reported:195 timestamp_nanos:1797851107000000000 package_name: package_version_code:0 media_apex_version:0 codec:c2.v4l2.hevc.decoder mime:video/hevc mode:video encoder:0 secure:-1 width:1920 height:1080 rotation:0 crypto:-1 profile:1 level:1 max_width:3840 max_height:2160 error_code:-1 error_state: latency_max:679025 latency_min:208424 latency_avg:531397 latency_count:762 latency_unknown:5246 queue_input_buffer_error:-1 queue_secure_input_buffer_error:-1 bitrate_mode: bitrate:-1 original_bitrate:-1 lifetime_millis:120000 playback_duration_seconds:-1 log_session_id: channel_count:-1 sample_rate:-1 encode_bytes:8 encode_frames:8 encode_duration_us:234000 color_format:-1 frame_rate:-1 capture_rate:-1 operating_rate:-1 priority:0 shaping_enhanced:-1 qp_i_min:-1 qp_i_max:-1 qp_p_min:-1 qp_p_max:-1 qp_b_min:-1 qp_b_max:-1 original_qp_i_min:-1 original_qp_i_max:-1 original_qp_p_min:-1 original_qp_p_max:-1 original_qp_b_min:-1 original_qp_b_max:-1 app_uid:10004 }
+  12-21 00:05:17.042 result:0 { mediametrics_codec_reported:195 timestamp_nanos:1797851117000000000 package_name: package_version_code:0 media_apex_version:0 codec:c2.v4l2.hevc.decoder mime:video/hevc mode:video encoder:0 secure:-1 width:1920 height:1080 rotation:0 crypto:-1 profile:1 level:1 max_width:3840 max_height:2160 error_code:-1 error_state: latency_max:1394035 latency_min:102918 latency_avg:1183102 latency_count:23 latency_unknown:277 queue_input_buffer_error:-1 queue_secure_input_buffer_error:-1 bitrate_mode: bitrate:-1 original_bitrate:-1 lifetime_millis:16000 playback_duration_seconds:-1 log_session_id: channel_count:-1 sample_rate:-1 encode_bytes:300 encode_frames:300 encode_duration_us:9977000 color_format:-1 frame_rate:-1 capture_rate:-1 operating_rate:-1 priority:-1 shaping_enhanced:-1 qp_i_min:-1 qp_i_max:-1 qp_p_min:-1 qp_p_max:-1 qp_b_min:-1 qp_b_max:-1 original_qp_i_min:-1 original_qp_i_max:-1 original_qp_p_min:-1 original_qp_p_max:-1 original_qp_b_min:-1 original_qp_b_max:-1 app_uid:10004 }
+=== LOGCAT C2 / V4L2 / VENUS ===
+12-21 00:05:06.518  2979  4678 D CCodecBufferChannel: [c2.v4l2.hevc.decoder#782] MediaCodec discarded an unknown buffer
+12-21 00:05:06.518  2979  4678 D CCodecBufferChannel: [c2.v4l2.hevc.decoder#782] MediaCodec discarded an unknown buffer
+12-21 00:05:06.518  2979  4678 D CCodecBufferChannel: [c2.v4l2.hevc.decoder#782] MediaCodec discarded an unknown buffer
+12-21 00:05:06.518  2979  4678 D CCodecBufferChannel: [c2.v4l2.hevc.decoder#782] MediaCodec discarded an unknown buffer
+12-21 00:05:06.519  2979  4678 D CCodecBufferChannel: [c2.v4l2.hevc.decoder#782] MediaCodec discarded an unknown buffer
+12-21 00:05:06.519  2979  4678 D CCodecBufferChannel: [c2.v4l2.hevc.decoder#782] MediaCodec discarded an unknown buffer
+12-21 00:05:06.519  2979  4678 D CCodecBufferChannel: [c2.v4l2.hevc.decoder#782] MediaCodec discarded an unknown buffer
+12-21 00:05:06.519  2979  4678 D CCodecBufferChannel: [c2.v4l2.hevc.decoder#782] MediaCodec discarded an unknown buffer
+12-21 00:05:06.519  2979  4678 D CCodecBufferChannel: [c2.v4l2.hevc.decoder#782] MediaCodec discarded an unknown buffer
+12-21 00:05:06.519  2979  4678 D CCodecBufferChannel: [c2.v4l2.hevc.decoder#782] MediaCodec discarded an unknown buffer
+12-21 00:05:06.519  2979  4678 D CCodecBufferChannel: [c2.v4l2.hevc.decoder#782] MediaCodec discarded an unknown buffer
+12-21 00:05:06.519  2979  4678 D CCodecBufferChannel: [c2.v4l2.hevc.decoder#782] MediaCodec discarded an unknown buffer
+12-21 00:05:06.519  2979  4678 D CCodecBufferChannel: [c2.v4l2.hevc.decoder#782] MediaCodec discarded an unknown buffer
+12-21 00:05:06.519  2979  4678 D CCodecBufferChannel: [c2.v4l2.hevc.decoder#782] MediaCodec discarded an unknown buffer
+12-21 00:05:06.519  2979  4678 D CCodecBufferChannel: [c2.v4l2.hevc.decoder#782] MediaCodec discarded an unknown buffer
+12-21 00:05:06.617  2979  5277 I MediaCodec: [c2.v4l2.hevc.decoder] setting surface generation to 3050498
+12-21 00:05:06.617  2979  5284 D CCodec  : [c2.v4l2.hevc.decoder] buffers are bound to CCodec for this session
+12-21 00:05:06.619  2979  5284 D CCodec  :   int32_t color-standard = 1
+12-21 00:05:06.619  2979  5284 D CCodec  :   int32_t color-range = 2
+12-21 00:05:06.619  2979  5284 D CCodec  :   int32_t color-transfer = 3
+12-21 00:05:06.619  2979  5284 D CCodec  :   Buffer hdr10-plus-info = {
+12-21 00:05:06.619  2979  5284 D CCodec  :   int32_t color-format = 2130708361
+12-21 00:05:06.621   578  5320 D V4L2Device: (OUTPUT_MPLANE)Requesting 16 buffers.
+12-21 00:05:06.621   578  5320 D V4L2Device: (OUTPUT_MPLANE)Queue 10: got 16 buffers.
+12-21 00:05:06.625  2979  5284 D CCodecBufferChannel: [c2.v4l2.hevc.decoder#193] Created input block pool with allocatorID 19 => poolID 18 - OK (0)
+12-21 00:05:06.625  2979  5284 I CCodecBufferChannel: [c2.v4l2.hevc.decoder#193] Created output block pool with allocatorID 18 => poolID 18 - OK
+12-21 00:05:06.626  2979  5284 D CCodecBufferChannel: [c2.v4l2.hevc.decoder#193] Configured output block pool ids 18 => OK
+12-21 00:05:06.632   578  5320 I V4L2Decoder: Set state Idle => Decoding
+12-21 00:05:06.974   578  5320 I V4L2Decoder: Selected driver default output format: NV12
+12-21 00:05:06.974   578  5320 I V4L2Decoder: Need 25 output buffers. coded size: 1920x1088, visible rect: (0,0) 1920x1080
+12-21 00:05:06.974   578  5320 D V4L2Device: (CAPTURE_MPLANE)Requesting 25 buffers.
+12-21 00:05:06.974   578  5320 D V4L2Device: (CAPTURE_MPLANE)Queue 9: got 25 buffers.
+12-21 00:05:07.023  2979  5284 D CCodecConfig: c2 config diff is   c2::u32 raw.color.matrix = 1
+12-21 00:05:07.023  2979  5284 D CCodecConfig:   c2::u32 raw.color.primaries = 1
+12-21 00:05:07.023  2979  5284 D CCodecConfig:   c2::u32 raw.color.transfer = 3
+12-21 00:05:16.399   578  5320 I V4L2Decoder: Selected driver default output format: NV12
+12-21 00:05:16.399   578  5320 I V4L2Decoder: Need 25 output buffers. coded size: 3840x2176, visible rect: (0,0) 3840x2160
+12-21 00:05:16.399   578  5320 D V4L2Device: (CAPTURE_MPLANE)Requesting 25 buffers.
+12-21 00:05:16.399   578  5320 D V4L2Device: (CAPTURE_MPLANE)Queue 9: got 25 buffers.
+12-21 00:05:16.522  2979  5284 D CCodecBuffers: [c2.v4l2.hevc.decoder#193:2D-Output] popFromStashAndRegister: at 205205000us, output format changed to AMessage(what = 0x00000000) = {
+12-21 00:05:16.522  2979  5284 D CCodecBuffers:   int32_t color-standard = 1
+12-21 00:05:16.522  2979  5284 D CCodecBuffers:   int32_t color-range = 2
+12-21 00:05:16.522  2979  5284 D CCodecBuffers:   int32_t color-transfer = 3
+12-21 00:05:16.522  2979  5284 D CCodecBuffers:   Buffer hdr10-plus-info = {
+12-21 00:05:16.522  2979  5284 D CCodecBuffers:   int32_t color-format = 2130708361
+=== UIAUTOMATOR TEXT (check Bilibili quality/HDR badge, no image) ===
+=== DMESG VENUS ===
+[    3.304976] init: Loading module /lib/modules/venus-core.ko with args ''
+[    3.308498] qcom-venus aa00000.video-codec: non legacy binding
+[    3.348299] init: Loaded kernel module /lib/modules/venus-core.ko
+[    3.348389] init: Loading module /lib/modules/venus-dec.ko with args ''
+[    3.354601] init: Loaded kernel module /lib/modules/venus-dec.ko
+[    3.354833] init: Loading module /lib/modules/venus-enc.ko with args ''
+[    3.360665] init: Loaded kernel module /lib/modules/venus-enc.ko
+[    4.384016] init: Parsing file /system/etc/init/hw/init.zygote64.rc...
+[    4.392517] init: Parsing file /vendor/etc/init/tb371fc-codec2-venus.rc...
+[    8.224046] tb_qseecom: app 'goodixfp' ion_hdr=7f454c46 ib_sz=7864320
+[    9.384012] type=1400 audit(4407856.055:398): avc:  denied  { open } for  comm="getprop" path="/dev/__properties__/u:object_r:device_config_netd_native_prop:s0" dev="tmpfs" ino=176 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_netd_native_prop:s0 tclass=file permissive=1
+[    9.384084] type=1400 audit(4407856.055:399): avc:  denied  { getattr } for  comm="getprop" path="/dev/__properties__/u:object_r:device_config_netd_native_prop:s0" dev="tmpfs" ino=176 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_netd_native_prop:s0 tclass=file permissive=1
+=== CHECK BILI RECENT SCREENSHOT / QUALITY LOG ===
+12-21 00:05:07.023  2979  5284 D CCodecConfig:   c2::u32 raw.crop.height = 1080
+12-21 00:05:07.023  2979  5284 D CCodecConfig:   c2::u32 raw.crop.left = 0
+12-21 00:05:07.023  2979  5284 D CCodecConfig:   c2::u32 raw.crop.top = 0
+12-21 00:05:07.023  2979  5284 D CCodecConfig:   c2::u32 raw.crop.width = 1920
+12-21 00:05:16.522  2979  5284 D CCodecConfig: c2 config diff is   c2::u32 raw.crop.height = 2160
+12-21 00:05:16.522  2979  5284 D CCodecConfig:   c2::u32 raw.crop.width = 3840
+12-21 00:05:16.522  2979  5284 D CCodecConfig:   c2::u32 raw.size.height = 2160
+12-21 00:05:16.522  2979  5284 D CCodecConfig:   c2::u32 raw.size.width = 3840
+12-21 00:05:16.522  2979  5284 D CCodecBuffers: [c2.v4l2.hevc.decoder#193:2D-Output] popFromStashAndRegister: at 205205000us, output format changed to AMessage(what = 0x00000000) = {
+12-21 00:05:16.522  2979  5284 D CCodecBuffers:   int32_t android._video-scaling = 1
+12-21 00:05:16.522  2979  5284 D CCodecBuffers:   int32_t android._dataspace = 260
+12-21 00:05:16.522  2979  5284 D CCodecBuffers:   int32_t color-standard = 1
+12-21 00:05:16.522  2979  5284 D CCodecBuffers:   int32_t color-range = 2
+12-21 00:05:16.522  2979  5284 D CCodecBuffers:   int32_t color-transfer = 3
+12-21 00:05:16.522  2979  5284 D CCodecBuffers:   int32_t sar-height = 1
+12-21 00:05:16.522  2979  5284 D CCodecBuffers:   int32_t rotation-degrees = 0
+12-21 00:05:16.522  2979  5284 D CCodecBuffers:   Buffer hdr-static-info = {
+12-21 00:05:16.522  2979  5284 D CCodecBuffers:     00000000:  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  ................
+12-21 00:05:16.522  2979  5284 D CCodecBuffers:     00000010:  00 00 00 00 00 00 00 00  00                       .........
+12-21 00:05:16.522  2979  5284 D CCodecBuffers:   }
+12-21 00:05:16.522  2979  5284 D CCodecBuffers:   int32_t sar-width = 1
+12-21 00:05:16.522  2979  5284 D CCodecBuffers:   Rect crop(0, 0, 3839, 2159)
+12-21 00:05:16.522  2979  5284 D CCodecBuffers:   int32_t width = 3840
+12-21 00:05:16.522  2979  5284 D CCodecBuffers:   int32_t height = 2160
+12-21 00:05:16.522  2979  5284 D CCodecBuffers:   int32_t horizontal-flip = 0
+12-21 00:05:16.522  2979  5284 D CCodecBuffers:   string mime = "video/raw"
+12-21 00:05:16.522  2979  5284 D CCodecBuffers:   Buffer hdr10-plus-info = {
+12-21 00:05:16.522  2979  5284 D CCodecBuffers:   }
+12-21 00:05:16.522  2979  5284 D CCodecBuffers:   int32_t color-format = 2130708361
+12-21 00:05:16.522  2979  5284 D CCodecBuffers: }

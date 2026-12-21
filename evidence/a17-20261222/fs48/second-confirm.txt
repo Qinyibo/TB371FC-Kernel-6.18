@@ -1,0 +1,29 @@
+2026-12-19T08:30:38
+uptime,boot_completed,fsck_ms,system_server,zygote,media,sf,slot_success,ioerr,temp,battery,user ['40.05', '275.83', '1', '21', '809', '562', '695', '594', '1', '0x3', '198', '100', 'State:', 'RUNNING_LOCKED']
+=====[ partition info(dm-46). #0, RW, CP: Good]=====
+[SBI: fs_dirty quota_need_flush]
+[SB: 1] [CP: 2] [SIT: 4] [NAT: 116] [SSA: 105] [MAIN: 53258(OverProv:240 Resv:234)]
+CP calls: 7 (BG: 0)
+CP count: 7
+GC calls: 0 (gc_thread: 0)
+  - data segments : 0 (BG: 0)
+  - node segments : 0 (BG: 0)
+    - Normal : 0
+Try to move 0 blocks (BG: 0)
+  - data blocks : 0 (0)
+  - node blocks : 0 (0)
+140       0|8   1|177 4|87  4|160 4|108 0|374 0|140 4|207 2|470 4|10
+id 9b001f1006dc
+14,1970,5487168,-;fsck.f2fs: Info: checkpoint state = 41 :  crc unmount
+5,1976,5572068,-;F2FS-fs (dm-46): Mounted with checkpoint version = 1b93db2a
+14,3598,12554301,-;init: processing action (sys.boot_completed=1) from (/system/etc/init/hw/init.rc:1212)
+14,3608,12584463,-;init: processing action (sys.boot_completed=1) from (/system/etc/init/aconfigd.rc:40)
+14,3610,12584609,-;init: processing action (sys.boot_completed=1) from (/system/etc/init/atrace.rc:330)
+14,3615,12591894,-;init: processing action (sys.boot_completed=1) from (/system/etc/init/dmesgd.rc:4)
+14,3616,12592476,-;init: processing action (sys.boot_completed=1) from (/system/etc/init/flags_health_check.rc:7)
+14,3619,12599944,-;init: processing action (sys.boot_completed=1) from (/system/etc/init/lmkd.rc:13)
+14,3623,12602000,-;init: processing action (sys.boot_completed=1) from (/system/etc/init/logd.rc:34)
+14,3627,12605898,-;init: processing action (sys.boot_completed=1) from (/system/etc/init/mmd.rc:20)
+14,3649,12674032,-;init: processing action (sys.boot_completed=1) from (/system/etc/init/profcollectd.rc:29)
+SSA 0x92 repairs: 0
+CP faults and I/O errors: 0

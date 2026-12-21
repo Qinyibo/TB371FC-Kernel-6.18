@@ -1,0 +1,552 @@
+=== canBeSpatializedInt ===
+7015:bool AudioPolicyManager::canBeSpatializedInt(const audio_attributes_t *attr,
+7016-                                      const audio_config_t *config,
+7017-                                      const AudioDeviceTypeAddrVector &devices)  const
+7018-{
+7019-    // The caller can have the audio attributes criteria ignored by either passing a null ptr or
+7020-    // the AUDIO_ATTRIBUTES_INITIALIZER value.
+7021-    // If attributes are specified, current policy is to only allow spatialization for media
+7022-    // and game usages.
+7023-    if (attr != nullptr && *attr != AUDIO_ATTRIBUTES_INITIALIZER) {
+7024-        if (attr->usage != AUDIO_USAGE_MEDIA && attr->usage != AUDIO_USAGE_GAME) {
+7025-            return false;
+7026-        }
+7027-        if ((attr->flags & (AUDIO_FLAG_CONTENT_SPATIALIZED | AUDIO_FLAG_NEVER_SPATIALIZE)) != 0) {
+7028-            return false;
+7029-        }
+7030-    }
+7031-
+7032-    // The caller can have the audio config criteria ignored by either passing a null ptr or
+7033-    // the AUDIO_CONFIG_INITIALIZER value.
+7034-    // If an audio config is specified, current policy is to only allow spatialization for
+7035-    // some positional channel masks and PCM format and for stereo if low latency performance
+7036-    // mode is not requested.
+7037-
+7038-    if (config != nullptr && *config != AUDIO_CONFIG_INITIALIZER) {
+7039-        const bool channel_mask_spatialized =
+7040-                SpatializerHelper::isStereoSpatializationFeatureEnabled(
+7041-                        getAudioDeviceTypes(devices))
+7042-                        ? audio_channel_mask_contains_stereo(config->channel_mask)
+7043-                        : audio_is_channel_mask_spatialized(config->channel_mask);
+7044-        if (!channel_mask_spatialized) {
+7045-            return false;
+7046-        }
+7047-        if (!audio_is_linear_pcm(config->format)) {
+7048-            return false;
+7049-        }
+7050-        if (config->channel_mask == AUDIO_CHANNEL_OUT_STEREO) {
+7051-            if (attr != nullptr &&
+7052-                (((attr->flags & AUDIO_FLAG_LOW_LATENCY) != 0) ||
+7053-                (attr->content_type == AUDIO_CONTENT_TYPE_SPEECH))) {
+7054-                return false;
+7055-            }
+7056-        }
+7057-    }
+7058-
+7059-    sp<IOProfile> profile =
+7060-            getSpatializerOutputProfile(config, devices);
+7061-    if (profile == nullptr) {
+7062-        return false;
+7063-    }
+7064-
+7065-    return true;
+7066-}
+7067-
+7068-// The Spatializer output is compatible with Haptic use cases if:
+7069-// 1. the Spatializer output thread supports Haptic, and format/sampleRate are same
+7070-// with client if client haptic channel bits were set, or
+7071-// 2. the Spatializer output thread does not support Haptic, and client did not ask haptic by
+7072-// including the haptic bits or creating the HapticGenerator effect for same session.
+7073-bool AudioPolicyManager::checkHapticCompatibilityOnSpatializerOutput(
+7074-        const audio_config_t* config, audio_session_t sessionId) const {
+7075-    const auto clientHapticChannel =
+--
+7107:                    && canBeSpatializedInt(&attr, &config, devicesTypeAddress)) {
+7108-                clientsToInvalidate.push_back(client->portId());
+7109-            }
+7110-        }
+7111-    }
+7112-    if (!clientsToInvalidate.empty()) {
+7113-        mpClientInterface->invalidateTracks(clientsToInvalidate);
+7114-    }
+7115-}
+7116-
+7117-
+7118-bool AudioPolicyManager::isOutputOnlyAvailableRouteToSomeDevice(
+7119-        const sp<SwAudioOutputDescriptor>& outputDesc) {
+7120-    if (outputDesc->isDuplicated()) {
+7121-        return false;
+7122-    }
+7123-    DeviceVector devices = outputDesc->routableDevices();
+7124-    for (size_t i = 0; i < mOutputs.size(); i++) {
+7125-        sp<SwAudioOutputDescriptor> desc = mOutputs.valueAt(i);
+7126-        if (desc == outputDesc || desc->isDuplicated()) {
+7127-            continue;
+7128-        }
+7129-        DeviceVector sharedDevices = desc->filterRoutableDevices(devices);
+7130-        if (!sharedDevices.isEmpty()
+7131-                && (desc->devicesSupportEncodedFormats(sharedDevices.types())
+7132-                    == outputDesc->devicesSupportEncodedFormats(sharedDevices.types()))) {
+7133-            return false;
+7134-        }
+7135-    }
+7136-    return true;
+7137-}
+7138-
+7139-
+7140-status_t AudioPolicyManager::getSpatializerOutput(const audio_config_base_t *mixerConfig,
+7141-                                                        const audio_attributes_t *attr,
+7142-                                                        audio_io_handle_t *output) {
+7143-    *output = AUDIO_IO_HANDLE_NONE;
+7144-
+7145-    DeviceVector devices = mEngine->getOutputDevicesForAttributes(*attr, /* uid */ 0, nullptr,
+7146-                                                                  false);
+7147-    AudioDeviceTypeAddrVector devicesTypeAddress = devices.toTypeAddrVector();
+7148-    audio_config_t *configPtr = nullptr;
+7149-    audio_config_t config;
+7150-    if (mixerConfig != nullptr) {
+7151-        config = audio_config_initializer(mixerConfig);
+7152-        configPtr = &config;
+7153-    }
+7154:    if (!canBeSpatializedInt(attr, configPtr, devicesTypeAddress)) {
+7155-        ALOGV("%s provided attributes or mixer config cannot be spatialized", __func__);
+7156-        return BAD_VALUE;
+7157-    }
+7158-
+7159-    sp<IOProfile> profile =
+7160-            getSpatializerOutputProfile(configPtr, devicesTypeAddress);
+7161-    if (profile == nullptr) {
+7162-        ALOGV("%s no suitable output profile for provided attributes or mixer config", __func__);
+7163-        return BAD_VALUE;
+7164-    }
+7165-
+7166-    std::vector<sp<SwAudioOutputDescriptor>> spatializerOutputs;
+7167-    for (size_t i = 0; i < mOutputs.size(); i++) {
+7168-        sp<SwAudioOutputDescriptor> desc = mOutputs.valueAt(i);
+7169-        if (!desc->isDuplicated()
+7170-                && (desc->mFlags & AUDIO_OUTPUT_FLAG_SPATIALIZER) != 0) {
+7171-            spatializerOutputs.push_back(desc);
+7172-            ALOGV("%s adding opened spatializer Output %d", __func__, desc->mIoHandle);
+7173-        }
+7174-    }
+7175-    mSpatializerOutput.clear();
+7176-    bool outputsChanged = false;
+7177-    for (const auto& desc : spatializerOutputs) {
+7178-        if (desc->mProfile == profile
+7179-                && (configPtr == nullptr
+7180-                   || configPtr->channel_mask == desc->mMixerChannelMask)) {
+7181-            mSpatializerOutput = desc;
+7182-            ALOGV("%s reusing current spatializer output %d", __func__, desc->mIoHandle);
+7183-        } else {
+7184-            if (isOutputOnlyAvailableRouteToSomeDevice(desc)
+7185-                    && !desc->routesToAllDevices(devices)) {
+7186-                // If the output is only available to some devices and it is not the selected
+7187-                // device, do not close it.
+7188-                continue;
+7189-            }
+7190-            ALOGV("%s closing spatializerOutput output %d to match channel mask %#x"
+7191-                    " and devices %s", __func__, desc->mIoHandle,
+7192-                    configPtr != nullptr ? configPtr->channel_mask : 0,
+7193-                    devices.toString().c_str());
+7194-            closeOutput(desc->mIoHandle);
+7195-            outputsChanged = true;
+7196-        }
+7197-    }
+7198-
+7199-    if (mSpatializerOutput == nullptr) {
+7200-        sp<SwAudioOutputDescriptor> desc =
+7201-                openOutputWithProfileAndDevice(profile, devices, mixerConfig);
+7202-        if (desc != nullptr) {
+7203-            mSpatializerOutput = desc;
+7204-            outputsChanged = true;
+7205-        }
+7206-    }
+7207-
+7208-    checkVirtualizerClientRoutes();
+7209-
+7210-    if (outputsChanged) {
+7211-        mPreviousOutputs = mOutputs;
+7212-        mpClientInterface->onAudioPortListUpdate(AUDIO_PORT_TYPE_MIX);
+7213-    }
+7214-
+--
+8904:    if (mSpatializerOutput != nullptr && canBeSpatializedInt(attr, config, devices)
+8905-            && ((flags & (AUDIO_OUTPUT_FLAG_COMPRESS_OFFLOAD | AUDIO_OUTPUT_FLAG_DIRECT)) == 0)
+8906-            && checkHapticCompatibilityOnSpatializerOutput(config, session)
+8907-            && mixConfInfo == nullptr) {
+8908-        return true;
+8909-    }
+8910-
+8911-    return false;
+8912-}
+8913-
+8914-status_t AudioPolicyManager::resetOutputDevice(const sp<AudioOutputDescriptor>& outputDesc,
+8915-                                               int delayMs,
+8916-                                               audio_patch_handle_t *patchHandle)
+8917-{
+8918-    ssize_t index;
+8919-    if (patchHandle == nullptr && !outputDesc->isRouted()) {
+8920-        return INVALID_OPERATION;
+8921-    }
+8922-    if (patchHandle) {
+8923-        index = mAudioPatches.indexOfKey(*patchHandle);
+8924-    } else {
+8925-        index = mAudioPatches.indexOfKey(outputDesc->getPatchHandle());
+8926-    }
+8927-    if (index < 0) {
+8928-        return INVALID_OPERATION;
+8929-    }
+8930-    sp< AudioPatch> patchDesc = mAudioPatches.valueAt(index);
+8931-    status_t status = mpClientInterface->releaseAudioPatch(patchDesc->getAfHandle(), delayMs);
+8932-    ALOGV("resetOutputDevice() releaseAudioPatch returned %d", status);
+8933-    outputDesc->setPatchHandle(AUDIO_PATCH_HANDLE_NONE);
+8934-    removeAudioPatch(patchDesc->getHandle());
+8935-    mAudioPatchGeneration = nextAudioPortGeneration();
+8936-    mpClientInterface->onAudioPatchListUpdate();
+8937-    return status;
+8938-}
+8939-
+8940-status_t AudioPolicyManager::setInputDevice(audio_io_handle_t input,
+8941-                                            const sp<DeviceDescriptor> &device,
+8942-                                            bool force,
+8943-                                            audio_patch_handle_t *patchHandle)
+8944-{
+8945-    status_t status = NO_ERROR;
+8946-
+8947-    sp<AudioInputDescriptor> inputDesc = mInputs.valueFor(input);
+8948-    if ((device != nullptr) && ((device != inputDesc->getDevice()) || force)) {
+8949-        inputDesc->setDevice(device);
+8950-
+8951-        if (mAvailableInputDevices.contains(device)) {
+8952-            PatchBuilder patchBuilder;
+8953-            patchBuilder.addSink(inputDesc,
+8954-            // AUDIO_SOURCE_HOTWORD is for internal use only:
+8955-            // handled as AUDIO_SOURCE_VOICE_RECOGNITION by the audio HAL
+8956-                    [inputDesc](const PatchBuilder::mix_usecase_t& usecase) {
+8957-                        auto result = usecase;
+8958-                        if (result.source == AUDIO_SOURCE_HOTWORD && !inputDesc->isSoundTrigger()) {
+8959-                            result.source = AUDIO_SOURCE_VOICE_RECOGNITION;
+8960-                        }
+8961-                        return result; });
+8962-            //only one input device for now
+8963-
+8964-            // Try to configure the source device to match the input stream parameters
+=== EffectConfig.cpp parseProcessing (250-340) ===
+        if (typeIter != sAudioStreamTypeTable.end()) {
+            return typeIter->second;
+        }
+    } else if (typeTag == Processing::Type::source) {
+        auto typeIter = sAudioSourceTable.find(type);
+        if (typeIter != sAudioSourceTable.end()) {
+            return typeIter->second;
+        }
+    } else if (typeTag == Processing::Type::device) {
+        audio_devices_t deviceType;
+        if (!audio_device_from_string(type.c_str(), &deviceType)) {
+            LOG(ERROR) << __func__ << "DeviceEffect: invalid type " << type;
+            return std::nullopt;
+        }
+        auto ret = ::aidl::android::legacy2aidl_audio_device_AudioDevice(deviceType, address);
+        if (!ret.has_value()) {
+            LOG(ERROR) << __func__ << "DeviceEffect: Failed to get AudioDevice from type "
+                    << deviceType << ", address " << address;
+            return std::nullopt;
+        }
+        return ret.value();
+    }
+
+    return std::nullopt;
+}
+
+bool EffectConfig::parseProcessing(Processing::Type::Tag typeTag, const tinyxml2::XMLElement& xml) {
+    LOG(VERBOSE) << __func__ << dump(xml);
+    const char* typeStr = xml.Attribute("type");
+    const char* addressStr = xml.Attribute("address");
+    // For device effect, device address is optional, match will be done for the given device type
+    // with empty address.
+    auto aidlType = stringToProcessingType(typeTag, typeStr, addressStr ? addressStr : "");
+    RETURN_VALUE_IF(!aidlType.has_value(), false, "illegalStreamType");
+    RETURN_VALUE_IF(0 != mProcessingMap.count(aidlType.value()), false, "duplicateStreamType");
+
+    for (auto& apply : getChildren(xml, "apply")) {
+        const char* name = apply.get().Attribute("effect");
+        if (mEffectsMap.find(name) == mEffectsMap.end()) {
+            LOG(ERROR) << __func__ << " effect " << name << " doesn't exist, skipping";
+            continue;
+        }
+        RETURN_VALUE_IF(!name, false, "noEffectAttribute");
+        mProcessingMap[aidlType.value()].emplace_back(mEffectsMap[name]);
+    }
+    return true;
+}
+
+const std::map<Processing::Type, std::vector<EffectConfig::EffectLibraries>>&
+EffectConfig::getProcessingMap() const {
+    return mProcessingMap;
+}
+
+bool EffectConfig::findUuid(const std::pair<std::string, struct EffectLibraries>& effectElem,
+                            AudioUuid* uuid) {
+// Difference from EFFECT_TYPE_LIST_DEF, there could be multiple name mapping to same Effect Type
+#define EFFECT_XML_TYPE_LIST_DEF(V)                        \
+    V("acoustic_echo_canceler", AcousticEchoCanceler)      \
+    V("automatic_gain_control_v1", AutomaticGainControlV1) \
+    V("automatic_gain_control_v2", AutomaticGainControlV2) \
+    V("bassboost", BassBoost)                              \
+    V("downmix", Downmix)                                  \
+    V("dynamics_processing", DynamicsProcessing)           \
+    V("equalizer", Equalizer)                              \
+    V("eraser", Eraser)                                    \
+    V("extensioneffect", Extension)                        \
+    V("haptic_generator", HapticGenerator)                 \
+    V("loudness_enhancer", LoudnessEnhancer)               \
+    V("env_reverb", EnvReverb)                             \
+    V("reverb_env_aux", EnvReverb)                         \
+    V("reverb_env_ins", EnvReverb)                         \
+    V("preset_reverb", PresetReverb)                       \
+    V("reverb_pre_aux", PresetReverb)                      \
+    V("reverb_pre_ins", PresetReverb)                      \
+    V("noise_suppression", NoiseSuppression)               \
+    V("spatializer", Spatializer)                          \
+    V("virtualizer", Virtualizer)                          \
+    V("visualizer", Visualizer)                            \
+    V("volume", Volume)
+
+#define GENERATE_MAP_ENTRY_V(s, symbol) {s, &getEffectTypeUuid##symbol},
+
+    const std::string xmlEffectName = effectElem.first;
+    typedef const AudioUuid& (*UuidGetter)(void);
+    static const std::map<std::string, UuidGetter> uuidMap{
+            // std::make_pair("s", &getEffectTypeUuidExtension)};
+            {EFFECT_XML_TYPE_LIST_DEF(GENERATE_MAP_ENTRY_V)}};
+    if (auto it = uuidMap.find(xmlEffectName); it != uuidMap.end()) {
+        *uuid = (*it->second)();
+        return true;
+    }
+=== EffectFactory.cpp 100-145 ===
+}
+
+ndk::ScopedAStatus Factory::queryProcessing(const std::optional<Processing::Type>& in_type,
+                                            std::vector<Processing>* _aidl_return) {
+    std::lock_guard lg(mMutex);
+    const auto& processings = mConfig.getProcessingMap();
+    // Processing stream type
+    for (const auto& procIter : processings) {
+        if (!in_type.has_value() || in_type.value() == procIter.first) {
+            Processing process = {.type = procIter.first /* Processing::Type */};
+            for (const auto& libs : procIter.second /* std::vector<struct EffectLibraries> */) {
+                for (const auto& lib : libs.libraries /* std::vector<struct Library> */) {
+                    Descriptor desc;
+                    if (libs.proxyLibrary.has_value()) {
+                        desc.common.id.proxy = libs.proxyLibrary.value().uuid;
+                    }
+                    RETURN_IF_ASTATUS_NOT_OK(getDescriptorWithUuid_l(lib.uuid, &desc),
+                                             "getDescriptorFailed");
+                    process.ids.emplace_back(desc);
+                }
+            }
+            _aidl_return->emplace_back(process);
+        }
+    }
+
+    return ndk::ScopedAStatus::ok();
+}
+
+ndk::ScopedAStatus Factory::createEffect(const AudioUuid& in_impl_uuid,
+                                         std::shared_ptr<IEffect>* _aidl_return) {
+    LOG(DEBUG) << __func__ << ": UUID " << ::android::audio::utils::toString(in_impl_uuid);
+    std::lock_guard lg(mMutex);
+    if (mEffectLibMap.count(in_impl_uuid)) {
+        auto& entry = mEffectLibMap[in_impl_uuid];
+        getDlSyms_l(entry);
+
+        auto& libInterface = std::get<kMapEntryInterfaceIndex>(entry);
+        RETURN_IF(!libInterface || !libInterface->createEffectFunc, EX_NULL_POINTER,
+                  "dlNullcreateEffectFunc");
+        std::shared_ptr<IEffect> effectSp;
+        RETURN_IF_BINDER_EXCEPTION(libInterface->createEffectFunc(&in_impl_uuid, &effectSp));
+        if (!effectSp) {
+            LOG(WARNING) << __func__ << ": library created null instance without return error!";
+            return ndk::ScopedAStatus::fromExceptionCode(EX_TRANSACTION_FAILED);
+        }
+        *_aidl_return = effectSp;
+=== IFactory.aidl ===
+/*
+ * Copyright (C) 2022 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package android.hardware.audio.effect;
+
+import android.hardware.audio.effect.Descriptor;
+import android.hardware.audio.effect.IEffect;
+import android.hardware.audio.effect.Processing;
+import android.media.audio.common.AudioUuid;
+
+/**
+ * Provides system-wide effect factory interfaces.
+ *
+ * An android.hardware.audio.effect.IFactory platform service is registered with ServiceManager, and
+ * is always available on the device.
+ *
+ */
+@VintfStability
+interface IFactory {
+    /**
+     * Return a list of effect descriptors supported by this device, with the optional filter by
+     * type and/or by instance UUID.
+     *
+     * @param type UUID identifying the effect type.
+     *        This is an optional parameter, pass in null if this parameter is not necessary; if non
+     *        null, used as a filter for effect type UUIDs.
+     * @param implementation Indicates the particular implementation of the effect in that type.
+     *        This is an optional parameter, pass in null if this parameter is not necessary; if
+     *        non null, used as a filter for effect implementation UUIDs.
+     * @param proxy Indicates the proxy UUID filter to query.
+     *        This is an optional parameter, pass in null if this parameter is not necessary; if
+     *        non null, used as a filter for effect proxy UUIDs.
+     * @return List of effect Descriptors supported and filtered by type/implementation/proxy UUID.
+     */
+    Descriptor[] queryEffects(in @nullable AudioUuid type,
+            in @nullable AudioUuid implementation, in @nullable AudioUuid proxy);
+
+    /**
+     * Return a list of defined processings, with the optional filter by Processing type.
+     * An effect can exist more than once in the returned list, which means this effect must be used
+     * in more than one processing type.
+     *
+     * @param type Type of processing to query, can be AudioStreamType, AudioSource, or null.
+     * @return list of processing defined with the optional filter by Processing.Type.
+     */
+    Processing[] queryProcessing(in @nullable Processing.Type type);
+
+    /**
+     * Called by the audio framework to create the effect (identified by the implementation UUID
+     * parameter).
+     *
+     * The effect instance should be able to maintain its own context and parameters after creation.
+     *
+     * @param implUuid UUID for the effect implementation which instance will be created based on.
+     * @return The effect instance handle created.
+     * @throws EX_ILLEGAL_ARGUMENT if the implUuid is not valid.
+     * @throws EX_TRANSACTION_FAILED if device capability/resource is not enough to create the
+     *         effect instance.
+     */
+    IEffect createEffect(in AudioUuid implUuid);
+
+    /**
+     * Called by the framework to destroy the effect and free up all currently allocated resources.
+     * This method can be called at any time to destroy an effect instance. It is recommended to
+     * destroy the effect from the client side as soon as it becomes unused to free up resources.
+     *
+     * The effect instance must handle any necessary cleanup and resource deallocation.
+     * If the effect is in the **PROCESSING** or **DRAINING** state, it must gracefully stop
+     * processing before destruction.
+     * The effect must ensure that all internal states are properly cleaned up to prevent resource
+     * leaks.
+     *
+     * @param handle The handle of effect instance to be destroyed.
+     * @throws EX_ILLEGAL_ARGUMENT if the effect handle is not valid.
+     * @throws EX_ILLEGAL_STATE if the effect instance can not be destroyed.
+     * @throws EX_NULL_POINTER As an alternative to `EX_ILLEGAL_ARGUMENT` when the effect reference
+     *                         is null (depending on the implementation backend).
+     */
+    void destroyEffect(in IEffect handle);
+}
+=== Check EffectsFactoryHalAidl ctor ===
+/*
+ * Copyright (C) 2022 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#include <algorithm>
+#include <cstddef>
+#include <cstdint>
+#include <iterator>
+#include <memory>
+#define LOG_TAG "EffectsFactoryHalAidl"
+//#define LOG_NDEBUG 0
+
+#include <error/expected_utils.h>
+#include <aidl/android/media/audio/common/AudioStreamType.h>
+#include <android/binder_manager.h>
+#include <com_android_media_audio.h>
+#include <media/AidlConversionCppNdk.h>
+#include <media/AidlConversionEffect.h>
+#include <system/audio.h>
+#include <system/audio_aidl_utils.h>
+#include <system/audio_effects/effect_uuid.h>
+#include <utils/Log.h>
+
+#include "AidlUtils.h"
+#include "EffectBufferHalAidl.h"
+#include "EffectHalAidl.h"
+#include "EffectProxy.h"
+#include "EffectsFactoryHalAidl.h"
+
+using ::aidl::android::legacy2aidl_audio_uuid_t_AudioUuid;
+using ::aidl::android::aidl_utils::statusTFromBinderStatus;
+using ::aidl::android::hardware::audio::effect::Descriptor;
+using ::aidl::android::hardware::audio::effect::IFactory;
+using ::aidl::android::hardware::audio::effect::Processing;
+using ::aidl::android::media::audio::common::AudioDevice;
+using ::aidl::android::media::audio::common::AudioDeviceAddress;
+using ::aidl::android::media::audio::common::AudioSource;
+using ::aidl::android::media::audio::common::AudioStreamType;
+using ::aidl::android::media::audio::common::AudioUuid;
+using ::android::base::unexpected;
+using ::android::detail::AudioHalVersionInfo;
+
+namespace android {
+namespace effect {
+
+EffectsFactoryHalAidl::EffectsFactoryHalAidl(std::shared_ptr<IFactory> effectsFactory)
+    : mFactory(effectsFactory),
+      mHalVersion(AudioHalVersionInfo(
+              AudioHalVersionInfo::Type::AIDL,
+              [this]() {
+                  int32_t majorVersion = 0;
+                  return (mFactory && mFactory->getInterfaceVersion(&majorVersion).isOk())
+                                 ? majorVersion
+                                 : 0;
+              }())),
+      mHalDescList([this]() {
+          std::vector<Descriptor> list;
+          if (mFactory) {
+              mFactory->queryEffects(std::nullopt, std::nullopt, std::nullopt, &list).isOk();
+              filterHalDescriptors(list);
+          }
+          return list;
+      }()),
+      mProxyUuidDescriptorMap([this]() {
+          std::map<AudioUuid, std::vector<Descriptor>> proxyUuidMap;
+          for (const auto& desc : mHalDescList) {
+              if (desc.common.id.proxy.has_value()) {
+                  const auto& uuid = desc.common.id.proxy.value();
+=== vmstat / V08 ===
+              total        used        free      shared  buff/cache   available
+Mem:          43.1G       42.7G      281.4M      772.0K      170.2M       76.3M
+Swap:         32.0G       23.9G        8.1G
+/tmp/check_canbespat.sh: line 23: vmstat: not found

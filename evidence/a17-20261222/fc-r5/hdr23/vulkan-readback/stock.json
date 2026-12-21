@@ -1,0 +1,156 @@
+{
+  "stockRoot": "%LOCALAPPDATA%/Temp/opencode/archive-check-20261217",
+  "relative": "archive-20261216/capture-text/test-241-smb5-board-audit/stock-twrp-live.dts",
+  "archive": "8a955ec8c354476c7721967bcf28fd2118ff7614",
+  "blob": "7b569ed0652494a86078ded8229b1fb5b30f76ad",
+  "blobSHA256": "24fe8dd64380cda102057a9054659ccf1a25549c2e2db9a40eda9a7c7fb445fb",
+  "workSHA256": "305e7947e9a9752b7fdb3bf3ec2f3ea1ac5bedd148ea12a454119f4faf4ab018",
+  "matchesIgnoringCRLF": true,
+  "selected": {
+    "21151": "qcom,mdss_mdp@ae00000 {",
+    "21152": "compatible = \"qcom,sde-kms\";",
+    "21153": "reg = <0xae00000 0x84208 0xaeb0000 0x2008 0xaeac000 0x214 0xae8f000 0x2c 0xaf50000 0x38>;",
+    "21164": "qcom,sde-off = <0x1000>;",
+    "21175": "qcom,sde-dspp-off = <0x55000 0x57000 0x59000 0x5b000>;",
+    "21176": "qcom,sde-dspp-size = <0x1800>;",
+    "21190": "qcom,sde-pp-off = <0x71000 0x71800 0x72000 0x72800 0x73000 0x73800>;",
+    "21192": "qcom,sde-pp-size = <0xd4>;",
+    "21203": "qcom,sde-dither-off = <0x30e0 0x30e0 0x30e0 0x30e0 0x30e0 0x30e0>;",
+    "21204": "qcom,sde-dither-version = <0x10000>;",
+    "21205": "qcom,sde-dither-size = <0x20>;",
+    "21314": "qcom,sde-dspp-igc = <0x00 0x30001>;",
+    "21320": "qcom,sde-dspp-gamut = <0x1000 0x40002>;",
+    "21321": "qcom,sde-dspp-pcc = <0x1700 0x40000>;",
+    "21322": "qcom,sde-dspp-gc = <0x17c0 0x10008>;",
+    "21323": "qcom,sde-dspp-dither = <0x82c 0x10007>;"
+  },
+  "konaHash": "34da2a1e2a741b0d41903ab371655ab0dd176833478bd2d47a5a3c5b98d3f639",
+  "ackCatalogSHA256": "c61392f6b3481acfb4545cfb97ebd21ff630c3016bd274067f7fe13f97f70d41",
+  "ackDtsiSHA256": "d8c9db336afa50e7ef80abc996899e626b9dece8015ddc33785d11af9564cfca",
+  "ackDtsiLines": [
+    4701,
+    4703
+  ],
+  "mdpReg": [
+    "0xae01000",
+    "0x8f000"
+  ],
+  "stockReg": "0xae00000",
+  "blocks": {
+    "GC": [
+      {
+        "idx": 0,
+        "originalBase": "0x55000",
+        "ackBase": "0x54000",
+        "blockLen": "0x1800",
+        "subOffset": "0x17c0",
+        "subLen": "0x40",
+        "relativeToMdp": "0x557c0",
+        "insideBaseLength": true,
+        "samePhysicalAddress": "0xae567c0"
+      },
+      {
+        "idx": 1,
+        "originalBase": "0x57000",
+        "ackBase": "0x56000",
+        "blockLen": "0x1800",
+        "subOffset": "0x17c0",
+        "subLen": "0x40",
+        "relativeToMdp": "0x577c0",
+        "insideBaseLength": true,
+        "samePhysicalAddress": "0xae587c0"
+      },
+      {
+        "idx": 2,
+        "originalBase": "0x59000",
+        "ackBase": "0x58000",
+        "blockLen": "0x1800",
+        "subOffset": "0x17c0",
+        "subLen": "0x40",
+        "relativeToMdp": "0x597c0",
+        "insideBaseLength": true,
+        "samePhysicalAddress": "0xae5a7c0"
+      },
+      {
+        "idx": 3,
+        "originalBase": "0x5b000",
+        "ackBase": "0x5a000",
+        "blockLen": "0x1800",
+        "subOffset": "0x17c0",
+        "subLen": "0x40",
+        "relativeToMdp": "0x5b7c0",
+        "insideBaseLength": true,
+        "samePhysicalAddress": "0xae5c7c0"
+      }
+    ],
+    "PP dither": [
+      {
+        "idx": 0,
+        "originalBase": "0x71000",
+        "ackBase": "0x70000",
+        "blockLen": "0xd4",
+        "subOffset": "0x30e0",
+        "subLen": "0x20",
+        "relativeToMdp": "0x730e0",
+        "insideBaseLength": false,
+        "samePhysicalAddress": "0xae740e0"
+      },
+      {
+        "idx": 1,
+        "originalBase": "0x71800",
+        "ackBase": "0x70800",
+        "blockLen": "0xd4",
+        "subOffset": "0x30e0",
+        "subLen": "0x20",
+        "relativeToMdp": "0x738e0",
+        "insideBaseLength": false,
+        "samePhysicalAddress": "0xae748e0"
+      },
+      {
+        "idx": 2,
+        "originalBase": "0x72000",
+        "ackBase": "0x71000",
+        "blockLen": "0xd4",
+        "subOffset": "0x30e0",
+        "subLen": "0x20",
+        "relativeToMdp": "0x740e0",
+        "insideBaseLength": false,
+        "samePhysicalAddress": "0xae750e0"
+      },
+      {
+        "idx": 3,
+        "originalBase": "0x72800",
+        "ackBase": "0x71800",
+        "blockLen": "0xd4",
+        "subOffset": "0x30e0",
+        "subLen": "0x20",
+        "relativeToMdp": "0x748e0",
+        "insideBaseLength": false,
+        "samePhysicalAddress": "0xae758e0"
+      },
+      {
+        "idx": 4,
+        "originalBase": "0x73000",
+        "ackBase": "0x72000",
+        "blockLen": "0xd4",
+        "subOffset": "0x30e0",
+        "subLen": "0x20",
+        "relativeToMdp": "0x750e0",
+        "insideBaseLength": false,
+        "samePhysicalAddress": "0xae760e0"
+      },
+      {
+        "idx": 5,
+        "originalBase": "0x73800",
+        "ackBase": "0x72800",
+        "blockLen": "0xd4",
+        "subOffset": "0x30e0",
+        "subLen": "0x20",
+        "relativeToMdp": "0x758e0",
+        "insideBaseLength": false,
+        "samePhysicalAddress": "0xae768e0"
+      }
+    ]
+  },
+  "scope": "documented address calculations only, no register reads/writes"
+}

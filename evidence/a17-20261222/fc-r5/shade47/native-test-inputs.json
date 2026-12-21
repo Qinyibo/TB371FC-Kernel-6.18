@@ -1,0 +1,35 @@
+{
+  "archive": "a9c03f20ebb524d2c46fd0a90303971960941ed5f619d2ea7cd9c7a1661b0436",
+  "worker": "a654cd88f8a2e92313d7b4a6b34ac3104b8ef45520cfecbf73d5cc44ccb6e34f",
+  "modes": {
+    "roboBase": {
+      "patch": "42205f9946f4f85b55b104fdae87221edfb18a03ab9ea97c4adec9ba655489e4",
+      "files": [
+        "packages/SystemUI/multivalentTests/src/com/android/systemui/display/ui/view/ConnectingDisplayViewModelTest.kt",
+        "packages/SystemUI/multivalentTests/src/com/android/systemui/statusbar/pipeline/shared/ui/composable/ForwardDragAndSwipeToShadeRootViewTest.kt"
+      ],
+      "before": "b8f8ea601453eb16842541cb976c683ba821ec57ac3d090eb9a5a87fb1ec2228",
+      "after": "18698ace1e122db6dd62509bfca0b9071f936b1fd00b381497dbcb95c69d935d"
+    },
+    "roboDisplay": {
+      "patch": "de5046db5542ee713cb372b5156dc200b911a32b39237869d9b363cc9675ef76",
+      "files": [
+        "packages/SystemUI/multivalentTests/src/com/android/systemui/display/ui/view/ConnectingDisplayViewModelTest.kt",
+        "packages/SystemUI/multivalentTests/src/com/android/systemui/statusbar/pipeline/shared/ui/composable/ForwardDragAndSwipeToShadeRootViewTest.kt",
+        "packages/SystemUI/src/com/android/systemui/display/ui/viewmodel/ConnectingDisplayViewModel.kt"
+      ],
+      "before": "b8f8ea601453eb16842541cb976c683ba821ec57ac3d090eb9a5a87fb1ec2228",
+      "after": "83bd30e2d02d5536c9425ad6a6a4c37a31df275db161b124cbd946888b780a9a"
+    },
+    "roboTouch": {
+      "patch": "06837d81a15cc5f3393f74e0a9be70f59cc7c398621a2261c79386ce16196c99",
+      "files": [
+        "packages/SystemUI/multivalentTests/src/com/android/systemui/display/ui/view/ConnectingDisplayViewModelTest.kt",
+        "packages/SystemUI/multivalentTests/src/com/android/systemui/statusbar/pipeline/shared/ui/composable/ForwardDragAndSwipeToShadeRootViewTest.kt",
+        "packages/SystemUI/src/com/android/systemui/statusbar/pipeline/shared/ui/composable/StatusBarRoot.kt"
+      ],
+      "before": "b8f8ea601453eb16842541cb976c683ba821ec57ac3d090eb9a5a87fb1ec2228",
+      "after": "8cccb4c294a50efd1281f5a53df99bc595ab14d0720c79500f5ba860e8792e47"
+    }
+  }
+}

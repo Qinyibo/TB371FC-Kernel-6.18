@@ -1,0 +1,139 @@
+{
+  "scope": "historical alignment only; sample 1 started in portrait. No new acceptance trial.",
+  "timeBase": "WindowManager rotation wall clock compared to event log epoch at millisecond precision; six later matched rotations check local time conversion.",
+  "visits": [
+    {
+      "record": 1,
+      "processGroup": 1,
+      "newProcessEvent": true,
+      "initialRotation": 0,
+      "requestRotation": 0,
+      "launchReportRotation": 0,
+      "rotationsThroughLaterOfReportAndInitialCreateWindow": 0,
+      "firstConfigMaskWithin5s": "d00",
+      "afterAnchorMs": 0
+    },
+    {
+      "record": 2,
+      "processGroup": 1,
+      "newProcessEvent": false,
+      "initialRotation": 1,
+      "requestRotation": 1,
+      "launchReportRotation": 1,
+      "rotationsThroughLaterOfReportAndInitialCreateWindow": 0,
+      "firstConfigMaskWithin5s": "d80",
+      "afterAnchorMs": 75243
+    },
+    {
+      "record": 3,
+      "processGroup": 1,
+      "newProcessEvent": false,
+      "initialRotation": 1,
+      "requestRotation": 1,
+      "launchReportRotation": 1,
+      "rotationsThroughLaterOfReportAndInitialCreateWindow": 0,
+      "firstConfigMaskWithin5s": "d80",
+      "afterAnchorMs": 197667
+    }
+  ],
+  "rotationHistory": [
+    {
+      "atMs": -485509,
+      "old": 1,
+      "new": 0
+    },
+    {
+      "atMs": 3536,
+      "old": 0,
+      "new": 1
+    },
+    {
+      "atMs": 1602374,
+      "old": 1,
+      "new": 0
+    },
+    {
+      "atMs": 1602830,
+      "old": 0,
+      "new": 1
+    },
+    {
+      "atMs": 1654004,
+      "old": 1,
+      "new": 0
+    },
+    {
+      "atMs": 1654472,
+      "old": 0,
+      "new": 1
+    },
+    {
+      "atMs": 1677985,
+      "old": 1,
+      "new": 0
+    },
+    {
+      "atMs": 1679486,
+      "old": 0,
+      "new": 1
+    }
+  ],
+  "relaunches": [
+    {
+      "atMs": 4553,
+      "mask": "d00",
+      "rotation": 1,
+      "sinceLastRotationMs": 1017
+    },
+    {
+      "atMs": 75289,
+      "mask": "d80",
+      "rotation": 1,
+      "sinceLastRotationMs": 71753
+    },
+    {
+      "atMs": 197702,
+      "mask": "d80",
+      "rotation": 1,
+      "sinceLastRotationMs": 194166
+    },
+    {
+      "atMs": 1602391,
+      "mask": "d00",
+      "rotation": 0,
+      "sinceLastRotationMs": 17
+    },
+    {
+      "atMs": 1602841,
+      "mask": "d00",
+      "rotation": 1,
+      "sinceLastRotationMs": 11
+    },
+    {
+      "atMs": 1654016,
+      "mask": "d00",
+      "rotation": 0,
+      "sinceLastRotationMs": 12
+    },
+    {
+      "atMs": 1654484,
+      "mask": "d00",
+      "rotation": 1,
+      "sinceLastRotationMs": 12
+    },
+    {
+      "atMs": 1677997,
+      "mask": "d00",
+      "rotation": 0,
+      "sinceLastRotationMs": 12
+    },
+    {
+      "atMs": 1679500,
+      "mask": "d00",
+      "rotation": 1,
+      "sinceLastRotationMs": 14
+    }
+  ],
+  "transportAgreement": true,
+  "classification": "natural portrait when rotation=0, landscape when rotation=1. No visual outcome inferred."
+}

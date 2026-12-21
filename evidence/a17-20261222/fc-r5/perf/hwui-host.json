@@ -1,0 +1,19 @@
+{
+  "ref": "008444ab4b0b846a884dcbe6de97d8d5cd4e7451",
+  "sha256": {
+    "FrameInfo.cpp": "80701968703012ab5752fd2f09c9a128e636732b845038a89941b81c1c7b2e76",
+    "FrameInfo.h": "b3e5dcd4c9c5f03275b856cfd0f2f1099e3d0b6ee084dc965770450e19d150fc",
+    "utils/RingBuffer.h": "30a8496e9d4a209aa238a0a84315c0696eff839391b5c903cd99d46dae16836b",
+    "utils/Macros.h": "01e03fbcb56be31648ade38f13a297c630fd1fe883d55fd72ad59d386c66e3b9",
+    "SkippedFrameInfo.h": "e8d75af4acce6e67353c1211a32d8cbebe7af1f4a19ef8141cf948cabcd388aa",
+    "tests/unit/JankTrackerTests.cpp": "cae8e6fcd0665ce3e7c8338e1cdfba1d5ee6076f791019d2b1ea5813a0bab0da"
+  },
+  "patchSHA": "00c72638ededea8cd39da8409e51fb208d1ba6a3c9476f9ad2a34a9a304bef5e",
+  "gitApplyAndReverse": true,
+  "control": [
+    "imports=528 staleCompleted=528 oldTailFields=5280 uiFailures=0 freshFailures=0"
+  ],
+  "after": [
+    "imports=528 staleCompleted=0 oldTailFields=0 uiFailures=0 freshFailures=0"
+  ]
+}

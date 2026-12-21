@@ -1,0 +1,43 @@
+{
+  "start": "2026-12-21T08:48:39+08:00",
+  "rounds": [
+    {
+      "cold": "cold-1797814122117821800.json",
+      "pid": "23448",
+      "oldPid": "19404",
+      "fullScreen": true,
+      "ms": 622,
+      "firstHomeObservationMs": 2094,
+      "visible": 237,
+      "views": 654,
+      "actual": "land",
+      "rotation": 1,
+      "tabs": false,
+      "sha256": "164346b1d49b7c2ee0920cc31c7ec9062112628bfcc64ab273b3109b114812ff"
+    },
+    {
+      "cold": "cold-1797814129772343900.json",
+      "pid": "25884",
+      "oldPid": "23448",
+      "fullScreen": true,
+      "ms": 644,
+      "firstHomeObservationMs": 2250,
+      "visible": 218,
+      "views": 635,
+      "actual": "land",
+      "rotation": 1,
+      "tabs": false,
+      "sha256": "1fce39dace428cc2f7ab97540437ce37d623d1ce7447e1410116f19d27978e51"
+    }
+  ],
+  "requested": 5,
+  "boot": "a5f6819a782e",
+  "before": "ChangeId(357141415; name=UNIVERSAL_RESIZABLE_BY_DEFAULT; enableSinceTargetSdk=36; packageOverrides={com.luna.music=true}; rawOverrides={com.luna.music=true}; overridable)",
+  "identityProbe": "tablet",
+  "order": "landscape 2944x1840",
+  "complete": false,
+  "end": "2026-12-21T08:49:19+08:00",
+  "after": "ChangeId(357141415; name=UNIVERSAL_RESIZABLE_BY_DEFAULT; enableSinceTargetSdk=36; packageOverrides={com.luna.music=true}; rawOverrides={com.luna.music=true}; overridable)",
+  "front": "com.luna.music/com.luna.biz.playing.landscape.LandscapeFeedActivity",
+  "lastPid": "28483"
+}

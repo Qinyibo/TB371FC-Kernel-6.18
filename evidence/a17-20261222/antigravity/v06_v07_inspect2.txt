@@ -1,0 +1,338 @@
+=== C2SoftHevcDec dynamic HDR ===
+=== CCodec.cpp 3260-3336 ===
+                    size_t localParamsSize = localParams.size();
+                    std::vector<std::unique_ptr<C2Param>> updates = std::move(localParams);
+
+                    // WORKAROUND: Remove certain invalid HDR infos received.
+                    // Some codecs output invalid HDR infos if it is not in the bitstream.
+                    // E.g. A 72 bytes param with a 8 bytes header and a 64 bytes
+                    // zeroed buffer.
+                    // Note this does not prohibit components from outputting an HDR info
+                    // with a valid type and 0 flexCount to clear sticky HDR infos.
+                    auto isInvalidHdrInfo = [](const C2Param *param) -> bool {
+                        if (!param) {
+                            return false;
+                        }
+                        if (param->index() == C2StreamHdrDynamicMetadataInfo::output::PARAM_TYPE) {
+                            const C2StreamHdrDynamicMetadataInfo::output *hdr =
+                                    C2StreamHdrDynamicMetadataInfo::output::From(param);
+                            if (!hdr || !*hdr) {
+                                return true;
+                            }
+                            if (hdr->flexCount() >= 1 && hdr->m.type_ == 0 && hdr->m.data[0] == 0 &&
+                                    memcmp(&hdr->m.data[1], &hdr->m.data[0], hdr->flexCount() - 1)
+                                            == 0) {
+                                return true;
+                            }
+                        }
+                        return false;
+                    };
+
+                    // 2. Retrieve configUpdates and infos.
+                    // copy buffer info to config
+                    for (const std::unique_ptr<C2Param> &param
+                            : work->worklets.front()->output.configUpdate) {
+                        if (!param || !(*param)) {
+                            continue;
+                        }
+                        if (isInvalidHdrInfo(param.get())) {
+                            continue;
+                        }
+                        updates.push_back(C2Param::Copy(*param));
+                    }
+                    // Check for change in resources required.
+                    if (!updates.empty()) {
+                        for (const std::unique_ptr<C2Param>& param : updates) {
+                            if (param->index() == C2ResourcesNeededTuning::PARAM_TYPE) {
+                                // Update the required resources.
+                                if (mCodecResources) {
+                                    mCodecResources->updateRequiredResources(
+                                            C2ResourcesNeededTuning::From(param.get()));
+                                }
+                                // Report to MediaCodec
+                                mCallback->onRequiredResourcesChanged();
+                                break;
+                            }
+                        }
+                    }
+                    unsigned stream = 0;
+                    std::vector<std::shared_ptr<C2Buffer>> &outputBuffers =
+                        work->worklets.front()->output.buffers;
+                    for (const std::shared_ptr<C2Buffer> &buf : outputBuffers) {
+                        // Remove invalid HDR info.
+                        bool invalidHdrInfo = false;
+                        for (const std::shared_ptr<const C2Info> &info : buf->info()) {
+                            // move all info into output-stream #0 domain
+                            if (!info || info->size() == 0) {
+                                continue;
+                            }
+                            if (isInvalidHdrInfo(info.get())) {
+                                invalidHdrInfo = true;
+                                continue;
+                            }
+                            updates.emplace_back(
+                                    C2Param::CopyAsStream(*info, true /* output */, stream));
+                        }
+                        if (invalidHdrInfo) {
+                            buf->removeInfo(C2StreamHdrDynamicMetadataInfo::output::PARAM_TYPE);
+                        }
+
+=== renderengine 2094/smpte/agtm ===
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.h:318:        std::optional<skhdr::AdaptiveGlobalToneMap> agtm;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp:781:        } else if (parameters.agtm) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp:782:            SFTRACE_NAME("AGTM");
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp:784:            metadata.setAdaptiveGlobalToneMap(*parameters.agtm);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp:801:        if (parameters.agtm.has_value()) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp:802:            hdrOptions |= HdrMetadataOptions::HasSmpte2094_50;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp:822:        // or if we used AGTM
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp:845:            // Output range of the agtm shader is expected to be between 0 and targetHdrSdrRatio
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp:1843:        std::optional<skhdr::AdaptiveGlobalToneMap> agtm;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp:1845:            std::optional<std::vector<uint8_t>> smpte2094_50;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp:1846:            if (layer.source.buffer.buffer->getBuffer()->getSmpte2094_50(&smpte2094_50) == OK &&
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp:1847:                smpte2094_50) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp:1848:                auto smpte2094_50Data =
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp:1849:                        SkData::MakeWithoutCopy(smpte2094_50->data(), smpte2094_50->size());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp:1851:                if (parsedAgtm.parse(smpte2094_50Data.get())) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp:1852:                    agtm = parsedAgtm;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp:1857:        const ftl::Flags<ColorSpaceOptions> colorSpaceOptions = (agtm.has_value() && !layer.luts)
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp:1946:                    .agtm = agtm,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp:1957:            if (agtm.has_value()) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp:1958:                hdrOptions |= HdrMetadataOptions::HasSmpte2094_50;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp:2026:                                                  .agtm = agtm,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/FrontEnd/Caching/MergeableHierarchyManager.cpp:55:        std::optional<std::vector<uint8_t>> smpte2094_50;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/FrontEnd/Caching/MergeableHierarchyManager.cpp:56:        if (layer->externalTexture->getBuffer()->getSmpte2094_50(&smpte2094_50) == OK &&
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/FrontEnd/Caching/MergeableHierarchyManager.cpp:57:            smpte2094_50) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/FrontEnd/Caching/MergeableHierarchyManager.cpp:58:            hdrOptions |= HdrMetadataOptions::HasSmpte2094_50;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/FrontEnd/LayerSnapshotBuilder.cpp:1525:        std::optional<std::vector<uint8_t>> smpte2094_50;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/FrontEnd/LayerSnapshotBuilder.cpp:1528:            SFTRACE_NAME("getSmpte2094_50");
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/FrontEnd/LayerSnapshotBuilder.cpp:1529:            err = snapshot.buffer->getSmpte2094_50(&smpte2094_50);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/FrontEnd/LayerSnapshotBuilder.cpp:1532:        if (err == OK && smpte2094_50) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/FrontEnd/LayerSnapshotBuilder.cpp:1533:            SFTRACE_NAME("Found smpte2094-50 on a layer!");
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/FrontEnd/LayerSnapshotBuilder.cpp:1534:            auto smpte2094_50Data =
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/FrontEnd/LayerSnapshotBuilder.cpp:1535:                    SkData::MakeWithoutCopy(smpte2094_50->data(), smpte2094_50->size());
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/FrontEnd/LayerSnapshotBuilder.cpp:1536:            skhdr::AdaptiveGlobalToneMap agtm;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/FrontEnd/LayerSnapshotBuilder.cpp:1537:            if (agtm.parse(smpte2094_50Data.get())) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/FrontEnd/LayerSnapshotBuilder.cpp:1538:                float agtmRatio = renderengine::getMaxHeadroom(agtm);
+=== tonemap.cpp check ===
+78:                uniform float in_libtonemap_displayMaxLuminance;
+119:                        // Here we're mapping from HDR to SDR content, so interpolate using a
+124:                                        float maxOutLumi = in_libtonemap_displayMaxLuminance;
+205:                        // Map from SDR onto an HDR output buffer
+206:                        // Here we use a polynomial curve to map from [0, displayMaxLuminance] onto
+214:                                        float x1 = in_libtonemap_displayMaxLuminance * 0.7;
+216:                                        float x2 = in_libtonemap_displayMaxLuminance * 0.9;
+218:                                        float x3 = in_libtonemap_displayMaxLuminance;
+281:        uniforms.push_back({.name = "in_libtonemap_displayMaxLuminance",
+282:                            .value = buildUniformValue<float>(metadata.displayMaxLuminance)});
+284:                            .value = buildUniformValue<float>(metadata.contentMaxLuminance)});
+319:                            // Here we're mapping from HDR to SDR content, so interpolate using a
+329:                            if (metadata.contentMaxLuminance > metadata.displayMaxLuminance) {
+333:                                double x1 = metadata.displayMaxLuminance * 0.75;
+335:                                double x2 = x1 + (metadata.contentMaxLuminance - x1) / 2.0;
+336:                                double y2 = y1 + (metadata.displayMaxLuminance - y1) * 0.75;
+340:                                double h23 = metadata.contentMaxLuminance - x2;
+343:                                double m3 = (metadata.displayMaxLuminance - y2) / h23;
+366:                                            (metadata.displayMaxLuminance * (3.0 - 2.0 * t) +
+379:                            // Map from SDR onto an HDR output buffer
+380:                            // Here we use a polynomial curve to map from [0, displayMaxLuminance]
+386:                            double x1 = metadata.displayMaxLuminance * 0.7;
+388:                            double x2 = metadata.displayMaxLuminance * 0.9;
+390:                            double x3 = metadata.displayMaxLuminance;
+470:                uniform float in_libtonemap_displayMaxLuminance;
+515:                                    float maxOutLumi = in_libtonemap_displayMaxLuminance;
+586:                                                * in_libtonemap_displayMaxLuminance / 1000.0;
+619:        uniforms.push_back({.name = "in_libtonemap_displayMaxLuminance",
+620:                            .value = buildUniformValue<float>(metadata.displayMaxLuminance)});
+636:        // Precompute constants for HDR->SDR tonemapping parameters
+=== libv4l2_codec2_components Android.bp ===
+package {
+    // See: http://go/android-license-faq
+    // A large-scale-change added 'default_applicable_licenses' to import
+    // all of the 'license_kinds' from "external_v4l2_codec2_license"
+    // to get the below license kinds:
+    //   SPDX-license-identifier-BSD
+    default_applicable_licenses: ["external_v4l2_codec2_license"],
+}
+
+cc_library {
+    name: "libv4l2_codec2_components",
+    vendor: true,
+
+    defaults: [
+        "libcodec2-hidl-defaults",
+    ],
+
+    srcs: [
+        "VideoFrame.cpp",
+        "VideoFramePool.cpp",
+        "ComponentStore.cpp",
+        "DecodeComponent.cpp",
+        "DecodeInterface.cpp",
+        "EncodeComponent.cpp",
+        "EncodeInterface.cpp",
+        "VideoDecoder.cpp",
+        "VideoEncoder.cpp",
+    ],
+    export_include_dirs: [
+        "include",
+    ],
+
+    header_libs: [
+        "libcodec2_internal",
+    ],
+    shared_libs: [
+        "android.hardware.graphics.common@1.0",
+        "libc2plugin_store",
+        "libchrome",
+        "libcodec2_soft_common",
+        "libcutils",
+        "liblog",
+        "libsfplugin_ccodec_utils",
+        "libstagefright_bufferqueue_helper",
+        "libstagefright_foundation",
+        "libstagefright_aidl_bufferpool2",
+        "libui",
+        "libv4l2_codec2_common",
+    ],
+
+    cflags: [
+      "-Werror",
+      "-Wall",
+      "-Wno-unused-parameter",  // needed for libchrome/base codes
+      "-Wthread-safety",
+    ],
+}
+=== DecodeComponent.cpp 640-675 ===
+            return;
+        }
+        auto update = C2Param::Copy(actual);
+        if (!update) {
+            reportError(C2_NO_MEMORY);
+            return;
+        }
+        work->worklets.front()->output.configUpdate.push_back(std::move(update));
+        mLastReportedSize = size;
+    }
+
+    C2ConstGraphicBlock constBlock = std::move(frame)->getGraphicBlock();
+    std::shared_ptr<C2Buffer> buffer = C2Buffer::CreateGraphicBuffer(std::move(constBlock));
+    if (mPendingColorAspectsChange &&
+        work->input.ordinal.frameIndex.peeku() >= mPendingColorAspectsChangeFrameIndex) {
+        mIntfImpl->queryColorAspects(&mCurrentColorAspects);
+        mPendingColorAspectsChange = false;
+    }
+    if (mCurrentColorAspects) {
+        buffer->setInfo(mCurrentColorAspects);
+    }
+    for (const auto& update : work->worklets.front()->output.configUpdate) {
+        if (auto* hdr = C2StreamHdrStaticMetadataInfo::output::From(update.get())) {
+            buffer->setInfo(std::make_shared<C2StreamHdrStaticMetadataInfo::output>(*hdr));
+        }
+    }
+    work->worklets.front()->output.buffers.emplace_back(std::move(buffer));
+
+    // Check no-show frame by timestamps for VP8/VP9 cases before reporting the current work.
+    if (mIntfImpl->getVideoCodec() == VideoCodec::VP8 ||
+        mIntfImpl->getVideoCodec() == VideoCodec::VP9) {
+        detectNoShowFrameWorksAndReportIfFinished(work->input.ordinal);
+    }
+
+    mOutputBitstreamIds.push(bitstreamId);
+    pumpReportWork();
+=== EffectImpl.cpp effectProcessImpl ===
+388-                       << " skip process in state: " << toString(mState);
+389-            return;
+390-        }
+391-        RETURN_VALUE_IF(!mImplContext, void(), "nullContext");
+392-        auto statusMQ = mImplContext->getStatusFmq();
+393-        auto inputMQ = mImplContext->getInputDataFmq();
+394-        auto outputMQ = mImplContext->getOutputDataFmq();
+395-        auto buffer = mImplContext->getWorkBuffer();
+396-        if (!inputMQ || !outputMQ) {
+397-            LOG(WARNING) << __func__ << " skip processing with empty FMQs";
+398-            return;
+399-        }
+400-
+401-        assert(mImplContext->getWorkBufferSize() >=
+402-               std::max(inputMQ->availableToRead(), outputMQ->availableToWrite()));
+403-        auto processSamples = std::min(inputMQ->availableToRead(), outputMQ->availableToWrite());
+404-        if (processSamples) {
+405-            inputMQ->read(buffer, processSamples);
+406:            IEffect::Status status = effectProcessImpl(buffer, buffer, processSamples);
+407-            outputMQ->write(buffer, status.fmqProduced);
+408-            statusMQ->writeBlocking(&status, 1);
+409-        } else {
+410-            drainingComplete_l();
+411-        }
+412-    }
+413-}
+414-
+415-// A placeholder processing implementation to copy samples from input to output
+416:IEffect::Status EffectImpl::effectProcessImpl(float* in, float* out, int samples) {
+417-    for (int i = 0; i < samples; i++) {
+418-        *out++ = *in++;
+419-    }
+420-    return {STATUS_OK, samples, samples};
+421-}
+422-
+423-void EffectImpl::drainingComplete_l() {
+424-    if (mState != State::DRAINING) return;
+425-
+426-    finishDraining();
+427-    if (mImplContext) {
+428-        mImplContext->finishDraining();
+429-    }
+430-    mState = State::IDLE;
+431-}
+432-
+433-}  // namespace aidl::android::hardware::audio::effect
+=== libspatializersw / libdynamicsprocessingaidl Android.bp ===
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/dynamicProcessing/Android.bp:50:    name: "libdynamicsprocessingaidl",
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/dynamicProcessing/Android.bp-51-    srcs: [
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/dynamicProcessing/Android.bp-52-        "DynamicsProcessing.cpp",
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/dynamicProcessing/Android.bp-53-        "DynamicsProcessingContext.cpp",
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/dynamicProcessing/Android.bp-54-    ],
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/dynamicProcessing/Android.bp-55-    defaults: [
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/dynamicProcessing/Android.bp-56-        "aidlaudioeffectservice_defaults",
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/dynamicProcessing/Android.bp-57-        "dynamicsprocessingaidl_defaults",
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/dynamicProcessing/Android.bp-58-    ],
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/dynamicProcessing/Android.bp-59-    static_libs: [
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/dynamicProcessing/Android.bp-60-        "libaudioaidlranges",
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/dynamicProcessing/Android.bp-61-    ],
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/dynamicProcessing/Android.bp-62-    visibility: [
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/dynamicProcessing/Android.bp-63-        "//hardware/interfaces/audio/aidl/default:__subpackages__",
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/dynamicProcessing/Android.bp-64-        "//vendor:__subpackages__",
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/dynamicProcessing/Android.bp-65-    ],
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/dynamicProcessing/Android.bp-66-}
+--
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/Android.bp:28:    name: "libspatializersw",
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/Android.bp-29-    defaults: [
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/Android.bp-30-        "aidlaudioeffectservice_defaults",
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/Android.bp-31-    ],
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/Android.bp-32-    srcs: [
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/Android.bp-33-        "SpatializerSw.cpp",
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/Android.bp-34-    ],
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/Android.bp-35-    relative_install_path: "soundfx",
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/Android.bp-36-    visibility: [
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/Android.bp-37-        "//hardware/interfaces/audio/aidl/default:__subpackages__",
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/Android.bp-38-    ],
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/spatializer/Android.bp-39-}
+=== device/vendor tb371fc audio apex refs ===
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/sepolicy/README.md:26:The audio executable inside com.android.hardware.audio uses APEX labels.
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/audio/audio.mk:3:PRODUCT_PACKAGES += com.android.hardware.audio
+total 48
+drwxr-xr-x 7 1000 1000  4096 Dec 20 20:39 .
+drwxr-xr-x 3 1000 1000  4096 Dec 20 18:36 ..
+-rw-r--r-- 1 1000 1000 14466 Jan  1  1970 Android.bp
+drwxr-xr-x 4 1000 1000  4096 Dec 20 20:39 caf
+-rw-r--r-- 1 1000 1000   669 Jan  1  1970 caf.sha256
+drwxr-xr-x 3 1000 1000  4096 Dec 20 20:39 graphics
+drwxr-xr-x 2 1000 1000  4096 Dec 20 18:36 kernel
+drwxr-xr-x 6 1000 1000  4096 Dec 20 20:39 proprietary
+drwxr-xr-x 3 1000 1000  4096 Dec 20 20:39 sensors
+=== com.android.hardware.audio manifest.json ===
+{
+    "name": "com.android.hardware.audio",
+    "version": 1
+}
+=== DONE2 ===

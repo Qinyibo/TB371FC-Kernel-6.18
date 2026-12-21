@@ -1,0 +1,131 @@
+=== V08 BUILD TAIL ===
+
+Globs changed, rerunning soong...
+One culprit glob (may be more): hardware/interfaces/audio/aidl/**/*.h
+ninja: 
+ninja: SISO_EXPERIMENTS=ignore-missing-out-in-depfile enabled
+
+ninja: ignore missing out error in depfile 
+
+[ 66% 2/3] analyzing Android.bp files and generating ninja file at out/soong/build.tb371fc.ninja
+ninja: 
+14m27.82s Build Succeeded: 1 steps - 0.00/s
+
+device/lenovo/tb371fc/device.mk was modified, regenerating...
+out/build-tb371fc.ninja is missing, regenerating...
+[100% 3/3] initializing Make module parser
+[ 30% 4/13] including out/soong/installs-tb371fc.mk
+[ 38% 5/13] including out/soong/Android-tb371fc.mk
+[ 46% 6/13] including build/make/target/board/android-info.mk
+[ 53% 7/13] including device/lenovo/tb371fc/Android.mk
+[ 61% 8/13] including hardware/broadcom/libbt/Android.mk
+[ 69% 9/13] including hardware/broadcom/wlan/bcmdhd/Android.mk
+[ 76% 10/13] including hardware/invensense/Android.mk
+[ 84% 11/13] including hardware/qcom/wlan/Android.mk
+[ 92% 12/13] including hardware/synaptics/wlan/synadhd/Android.mk
+[100% 13/13] including out/soong/late-tb371fc.mk
+ 4044 15:51   S     20m soong_ui
+ 4802  1:21   RN    10g ckati
+=== CCodecBufferChannel.cpp 1820-1855 ===
+                    .maxFrameAverageLightLevel = hdrStaticInfo->maxFall,
+                };
+                hdr.validTypes |= HdrMetadata::CTA861_3;
+                hdr.cta8613 = cta861_meta;
+            }
+
+            // does not have valid info
+            if (!(hdr.validTypes & (HdrMetadata::SMPTE2086 | HdrMetadata::CTA861_3))) {
+                hdrStaticInfo.reset();
+            }
+        }
+        if (hdrDynamicInfo
+                && hdrDynamicInfo->m.type_ == C2Config::HDR_DYNAMIC_METADATA_TYPE_SMPTE_2094_40) {
+            hdr.validTypes |= HdrMetadata::HDR10PLUS;
+            hdr.hdr10plus.assign(
+                    hdrDynamicInfo->m.data,
+                    hdrDynamicInfo->m.data + hdrDynamicInfo->flexCount());
+        }
+        qbi.hdrMetadata = hdr;
+    }
+    SetMetadataToGralloc4Handle(dataSpace, hdrStaticInfo, hdrDynamicInfo, block);
+
+    qbi.surfaceDamage = Region::INVALID_REGION;  // we don't have dirty regions
+    qbi.getFrameTimestamps = true; // we need to know when a frame is rendered
+
+    int64_t pictureProfileHandle;
+    if (android::media::tv::flags::apply_picture_profiles() &&
+                buffer->format()->findInt64(KEY_PICTURE_PROFILE_HANDLE, &pictureProfileHandle)) {
+        PictureProfileHandle handle(static_cast<PictureProfileId>(pictureProfileHandle));
+        qbi.pictureProfileHandle = handle;
+    }
+
+#if COM_ANDROID_GRAPHICS_LIBGUI_FLAGS(WB_MEDIA_MIGRATION)
+    SurfaceQueueBufferOutput qbo;
+#else
+    IGraphicBufferProducer::QueueBufferOutput qbo;
+=== Surface.cpp 3060-3090 ===
+        mHdrMetadata.validTypes &= ~HdrMetadata::CTA861_3;
+    }
+    return NO_ERROR;
+}
+
+int Surface::setBuffersHdr10PlusMetadata(const size_t size, const uint8_t* metadata) {
+    SURF_LOGV("Surface::setBuffersBlobMetadata");
+    Mutex::Autolock lock(mMutex);
+    mHdrMetadataIsSet |= HdrMetadata::HDR10PLUS;
+    if (size > 0) {
+        mHdrMetadata.hdr10plus.assign(metadata, metadata + size);
+        mHdrMetadata.validTypes |= HdrMetadata::HDR10PLUS;
+    } else {
+        mHdrMetadata.validTypes &= ~HdrMetadata::HDR10PLUS;
+        mHdrMetadata.hdr10plus.clear();
+    }
+    return NO_ERROR;
+}
+
+Dataspace Surface::getBuffersDataSpace() {
+    SURF_LOGV("Surface::getBuffersDataSpace");
+    Mutex::Autolock lock(mMutex);
+    return mDataSpace;
+}
+
+void Surface::freeUndequeuedBuffersLocked() {
+    ATRACE_CALL();
+    SURF_LOGV("Surface::releaseUndequeuedBuffers");
+
+    for (int i = 0; i < (int)mSlots.size(); i++) {
+        if (mDequeuedSlots.contains(i)) {
+=== Check shared libs depending on LayerSettings / librenderengine / libshaders / libtonemap ===
+=== Check SurfaceFlinger / hwui / other callers of buildLinearEffectUniforms ===
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.cpp:222:sk_sp<SkShader> RuntimeEffectManager::createLinearEffectShader(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.cpp:234:            shaders::buildLinearEffectUniforms(linearEffect, colorTransform, maxDisplayLuminance,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.h:96:    static sk_sp<SkShader> createLinearEffectShader(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp:852:        shader = RuntimeEffectManager::createLinearEffectShader(shader, effect, runtimeEffect,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/shaders/shaders.cpp:283:std::vector<tonemap::ShaderUniform> buildLinearEffectUniforms(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/shaders/tests/shaders_test.cpp:52:TEST_F(ShadersTest, buildLinearEffectUniforms_selectsNoOpGamutMatrices) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/shaders/tests/shaders_test.cpp:60:            shaders::buildLinearEffectUniforms(effect, colorTransform, 1.f, 1.f, 1.f, nullptr,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/shaders/tests/shaders_test.cpp:71:TEST_F(ShadersTest, buildLinearEffectUniforms_selectsGamutTransformMatrices) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/shaders/tests/shaders_test.cpp:79:            shaders::buildLinearEffectUniforms(effect, mat4(), 1.f, 1.f, 1.f, nullptr,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/shaders/include/shaders/shaders.h:105:std::vector<tonemap::ShaderUniform> buildLinearEffectUniforms(
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/base/libs/hwui/Tonemapper.cpp:67:            shaders::buildLinearEffectUniforms(linearEffect, colorTransform, maxDisplayLuminance,
+=== Check LayerSettings::Buffer equality / print / copy sites ===
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/Cache.cpp:245:                                                  .maxLuminanceNits = 1000.f,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/Cache.cpp:333:                                     .maxLuminanceNits = 1000.f,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/Cache.cpp:338:                                     .maxLuminanceNits = 1000.f,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/Cache.cpp:391:                                                  .maxLuminanceNits = 1000.f,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/Cache.cpp:449:                                                   .maxLuminanceNits = 1000.f}},
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/Cache.cpp:481:                                                  .maxLuminanceNits = 1000.f,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/Cache.cpp:533:                                                  .maxLuminanceNits = 1000.f,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/Cache.cpp:600:                                                   .maxLuminanceNits = 1000.f}},
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/Cache.cpp:638:                                                  .maxLuminanceNits = 1000.f,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/Cache.cpp:667:                                                   .maxLuminanceNits = 1000.f}},
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/Cache.cpp:705:                                                   .maxLuminanceNits = 1000.f}},
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/Cache.cpp:767:                                                   .maxLuminanceNits = 0.f}},
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/Cache.cpp:808:                                                   .maxLuminanceNits = 0.f}},
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/Cache.cpp:823:                                                   .maxLuminanceNits = 0.f}},
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp:858:                                                                        .maxLuminanceNits,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/include/renderengine/LayerSettings.h:84:    float maxLuminanceNits = 0.0;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/include/renderengine/LayerSettings.h:215:            lhs.isOpaque == rhs.isOpaque && lhs.maxLuminanceNits == rhs.maxLuminanceNits;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/libs/renderengine/include/renderengine/LayerSettings.h:265:    *os << newline << ".maxLuminanceNits = " << settings.maxLuminanceNits;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/LayerFE.cpp:291:    layerSettings.source.buffer.maxLuminanceNits = maxLuminance;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/ClientCompositionRequestCache.cpp:50:            lhs.isOpaque == rhs.isOpaque && lhs.maxLuminanceNits == rhs.maxLuminanceNits;

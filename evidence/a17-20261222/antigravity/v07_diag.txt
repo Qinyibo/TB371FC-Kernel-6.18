@@ -1,0 +1,158 @@
+=== /vendor/etc/audio* ===
+-rw-r--r-- 1 root root u:object_r:vendor_configs_file:s0   4140 2026-12-10 17:34 /vendor/etc/audio_effects_config.xml
+-rw-r--r-- 1 root root u:object_r:vendor_configs_file:s0   4140 2026-12-10 17:34 /vendor/etc/audio_effects_config.xml
+-rw-r--r-- 1 root root u:object_r:vendor_configs_file:s0    673 2008-12-31 13:00 /vendor/etc/audio_policy_configuration.xml
+-rw-r--r-- 1 root root u:object_r:vendor_configs_file:s0  13582 2008-12-31 13:00 /vendor/etc/audio_policy_volumes.xml
+=== /system/etc/audio* ===
+-rw-r--r-- 1 root root 7544 2026-12-09 03:52 /system/etc/audio_effects.xml
+-rw-r--r-- 1 root root 7544 2026-12-09 03:52 /system/etc/audio_effects.xml
+=== audioserver / audio_policy / effectconfig logcat (early) ===
+02-20 08:35:13.538     0     0 I init    : starting service 'vendor.audio-effect-hal-aidl'...
+02-20 08:35:13.540     0     0 I init    : ... started service 'vendor.audio-effect-hal-aidl' has pid 613
+02-20 08:35:13.659     0     0 I servicemanager: Caller(pid=615,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+02-20 08:35:13.723     0     0 I servicemanager: Caller(pid=615,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+02-20 08:35:13.724     0     0 I servicemanager: Caller(pid=615,uid=1041,sid=u:r:audioserver:s0) Since 'android.hardware.audio.effect.IFactory/default' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+02-20 08:35:13.724     0     0 E init    : Control message: Could not find 'aidl/android.hardware.audio.effect.IFactory/default' for ctl.interface_start from pid: 357 (/system/bin/servicemanager)
+02-20 08:35:13.724     0     0 I servicemanager: Caller(pid=615,uid=1041,sid=u:r:audioserver:s0) Tried to start aidl service android.hardware.audio.effect.IFactory/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+02-20 08:35:13.732     0     0 I servicemanager: Caller(pid=613,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+02-20 08:35:13.749     0     0 I servicemanager: Caller(pid=615,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+02-20 08:35:13.762     0     0 I init    : service 'vendor.audio-effect-hal-aidl' requested start, but it is already running (flags: 4, pid: 613, started 223ms ago)
+02-20 08:35:13.820     0     0 I servicemanager: Caller(pid=615,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
+02-20 08:35:16.054   615   615 I audioserver_main: main: AudioPolicy created
+02-20 08:35:16.284   778   778 D SystemServerTiming: StartDynamicSystemService
+02-20 08:35:16.284   778   778 V SystemServerTiming: StartDynamicSystemService took to complete: 0ms
+12-09 21:59:24.403   778  1024 I AudioSvc.DevBroker: reading AdiDeviceState from legacy keyspatial_audio_enabled
+12-09 21:59:24.403   778  1024 I AudioSvc.Spatializer: init effectExpected=true
+12-09 21:59:24.404   778  1024 I AudioSvc.Spatializer: init(): No Spatializer found
+12-09 21:59:24.404   778  1024 I AudioSvc.Spatializer: setFeatureEnabled(true) was featureEnabled:false
+12-09 21:59:24.404   778  1024 E AudioSvc.Spatializer: Can't enabled Spatial Audio, unsupported
+12-09 21:59:25.378  1103  1139 D ShellSplitScreen: onTaskAppeared: task=TaskInfo{userId=0 taskId=4 effectiveUid=0 seqId=0 displayId=0 isRunning=false baseIntent=Intent {  } baseActivity=null topActivity=null origActivity=null realActivity=null realActivityIsAppLockEnabled=false numActivities=0 lastActiveTime=12019 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=2 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@6fe604b} topActivityType=0 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=null launchCookies=[android.os.Binder@1c8f02f] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isInteractive=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=true lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 0, 0) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0 idealTaskOrientation=-1} topActivityMainWindowFrame=null}
+12-09 21:59:25.379  1103  1139 D ShellSplitScreen: onRootTaskAppeared: rootTask=TaskInfo{userId=0 taskId=4 effectiveUid=0 seqId=0 displayId=0 isRunning=false baseIntent=Intent {  } baseActivity=null topActivity=null origActivity=null realActivity=null realActivityIsAppLockEnabled=false numActivities=0 lastActiveTime=12019 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=2 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@6fe604b} topActivityType=0 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=null launchCookies=[android.os.Binder@1c8f02f] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isInteractive=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=true lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 0, 0) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0 idealTaskOrientation=-1} topActivityMainWindowFrame=null} mainRoot=false sideRoot=false
+12-09 21:59:25.379  1103  1139 D ShellSplitScreen: onRootTaskAppeared: rootTask=TaskInfo{userId=0 taskId=4 effectiveUid=0 seqId=0 displayId=0 isRunning=false baseIntent=Intent {  } baseActivity=null topActivity=null origActivity=null realActivity=null realActivityIsAppLockEnabled=false numActivities=0 lastActiveTime=12019 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=2 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@6fe604b} topActivityType=0 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=null launchCookies=[android.os.Binder@1c8f02f] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isInteractive=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=true lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 0, 0) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0 idealTaskOrientation=-1} topActivityMainWindowFrame=null} mainRoot=true sideRoot=false
+12-09 21:59:25.379  1103  1139 D ShellSplitScreen: onRootTaskAppeared: rootTask=TaskInfo{userId=0 taskId=4 effectiveUid=0 seqId=0 displayId=0 isRunning=false baseIntent=Intent {  } baseActivity=null topActivity=null origActivity=null realActivity=null realActivityIsAppLockEnabled=false numActivities=0 lastActiveTime=12019 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=2 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@6fe604b} topActivityType=0 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=null launchCookies=[android.os.Binder@1c8f02f] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isInteractive=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=true lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 0, 0) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0 idealTaskOrientation=-1} topActivityMainWindowFrame=null} mainRoot=true sideRoot=true
+12-09 21:59:25.561  1103  1103 V SystemUIBootTiming: StartServices com.android.systemui.topwindoweffects.TopLevelWindowEffects took to complete: 0ms
+12-09 21:59:26.041  1103  1139 V WindowManagerShell: Transition requested (#6): android.os.BinderProxy@c9a724e TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=2 effectiveUid=1000 seqId=0 displayId=0 isRunning=false baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10800100 cmp=com.android.settings/.FallbackHome } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.android.settings/com.android.settings.FallbackHome} realActivityIsAppLockEnabled=false numActivities=0 lastActiveTime=12180 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=0 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@babc38b} topActivityType=2 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isInteractive=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=true locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=true lastNonFullscreenBounds=Rect(482, 694 - 1358, 2250) leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 0, 0) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0 idealTaskOrientation=-1} topActivityMainWindowFrame=null}, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 6 }
+12-09 21:59:26.087  1354  1354 D TopTaskTracker: handleTaskMovedToFront: TaskInfo{userId=0 taskId=160 effectiveUid=10167 seqId=0 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.android.launcher3/.uioverrides.QuickstepLauncher } baseActivity=ComponentInfo{com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher} topActivity=ComponentInfo{com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher} origActivity=null realActivity=ComponentInfo{com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=12732 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=2 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@c7a2bb3} topActivityType=2 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{8c75570 com.android.launcher3.uioverrides.QuickstepLauncher} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isInteractive=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=true locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(1034, 133 - 1910, 1689) leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 2944, 1840) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0 idealTaskOrientation=-1} topActivityMainWindowFrame=null}
+12-09 21:59:26.087  1354  1354 D TopTaskTracker: handleTaskMovedToFront: TaskInfo{userId=0 taskId=160 effectiveUid=10167 seqId=0 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.android.launcher3/.uioverrides.QuickstepLauncher } baseActivity=ComponentInfo{com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher} topActivity=ComponentInfo{com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher} origActivity=null realActivity=ComponentInfo{com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=12732 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=2 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@c7a2bb3} topActivityType=2 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=ActivityInfo{8c75570 com.android.launcher3.uioverrides.QuickstepLauncher} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isInteractive=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=true locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=Rect(1034, 133 - 1910, 1689) leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 2944, 1840) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0 idealTaskOrientation=-1} topActivityMainWindowFrame=null}
+12-09 21:59:26.372   778   823 V WindowManager: Sent Transition (#6) createdAt=12-09 21:59:26.040 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=2 effectiveUid=1000 seqId=0 displayId=0 isRunning=false baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10800100 cmp=com.android.settings/.FallbackHome } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.android.settings/com.android.settings.FallbackHome} realActivityIsAppLockEnabled=false numActivities=0 lastActiveTime=12180 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=0 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{f647153 Task{a5fb4d6 #2 type=home A=1000:com.android.settings.FallbackHome nonResizable}}} topActivityType=2 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isInteractive=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=true locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=true lastNonFullscreenBounds=Rect(482, 694 - 1358, 2250) leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 0, 0) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0 idealTaskOrientation=-1} topActivityMainWindowFrame=null}, pipChange = null, remoteTransitionInfo = null, displayChanges = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 6 }
+12-09 21:59:26.993  1860  1860 D nativeloader: Configuring clns-shared-9 for other apk /system/priv-app/DynamicSystemInstallationService/DynamicSystemInstallationService.apk. target_sdk_version=10000, uses_libraries=, library_path=/system/priv-app/DynamicSystemInstallationService/lib/arm64:/system/priv-app/DynamicSystemInstallationService/DynamicSystemInstallationService.apk!/lib/arm64-v8a:/system/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.dynsystem:/system/priv-app/DynamicSystemInstallationService:/system/lib64
+12-09 21:59:27.011   778   834 I am_proc_start: [0,1877,1000,com.android.dynsystem:dynsystem,started-service,{com.android.dynsystem/com.android.dynsystem.DynamicSystemInstallationService}]
+12-09 21:59:27.011   778   834 I ActivityManager: Start proc 1877:com.android.dynsystem:dynsystem/1000 for started-service {com.android.dynsystem/com.android.dynsystem.DynamicSystemInstallationService}
+12-09 21:59:27.046  1877  1877 D nativeloader: Configuring clns-shared-9 for other apk /system/priv-app/DynamicSystemInstallationService/DynamicSystemInstallationService.apk. target_sdk_version=10000, uses_libraries=, library_path=/system/priv-app/DynamicSystemInstallationService/lib/arm64:/system/priv-app/DynamicSystemInstallationService/DynamicSystemInstallationService.apk!/lib/arm64-v8a:/system/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.android.dynsystem:/system/priv-app/DynamicSystemInstallationService:/system/lib64
+12-09 21:59:27.059  1877  1877 D DynamicSystemInstallationService: onStartCommand(): action=android.os.image.action.NOTIFY_IF_IN_USE
+12-09 21:59:27.059   778  1227 I DynamicSystemService: isInstalled(): false
+12-09 21:59:27.810  2037  2048 W JobInfo : Requested important-while-foreground flag for job1376 is ignored and takes no effect
+12-09 21:59:27.823  2037  2048 W JobInfo : Requested important-while-foreground flag for job1377 is ignored and takes no effect
+12-09 21:59:27.953  2074  2086 W JobInfo : Requested important-while-foreground flag for job388 is ignored and takes no effect
+12-09 21:59:31.441   729   729 I adbd    : adbd service requested 'shell,v2,TERM=dumb,raw:su 0 sh -c 'set -e; set -o pipefail; sha256sum /vendor/lib64/hw/vulkan.freedreno.so /vendor/bin/hw/android.hardware.composer.hwc3-service.drm /system/bin/surfaceflinger /vendor/bin/hw/android.hardware.camera.provider-service.tb371fc /vendor/bin/hw/android.hardware.usb.gadget-service.tb371fc /vendor/etc/audio_effects_config.xml /vendor/lib64/libv4l2_codec2_components.so /vendor/lib64/libv4l2_codec2_v4l2.so''
+12-09 21:59:34.388  2517  2517 W libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: android.hardware.audio.effect.IFactory/default
+12-20 19:14:55.511   729   729 I adbd    : adbd service requested 'shell,v2,TERM=dumb,raw:getprop ro.audio.spatializer_enabled; getprop ro.audio.monitorRotation'
+12-20 19:14:55.568   729   729 I adbd    : adbd service requested 'shell,v2,TERM=dumb,raw:ps -A -o PID,NAME | grep -E 'audioserver|audio\.effect|audio\.service|media\.codec|surfaceflinger' || true'
+12-20 19:14:55.635   729   729 I adbd    : adbd service requested 'shell,v2,TERM=dumb,raw:dumpsys audio | grep -i -A 22 -E 'Spatializer|mHasSpatializer|Device Effects' || true'
+12-20 19:14:55.677   615   649 I APM::AudioPolicyEngine: getDevicesForStrategyInt no device found for strategy 8
+12-20 19:14:55.712   729   729 I adbd    : adbd service requested 'shell,v2,TERM=dumb,raw:dumpsys media.audio_flinger | grep -i -A 25 -E 'Device Effects|Effect chain|dynamics_processing|Spatializer' || true'
+12-20 19:14:55.788   729   729 I adbd    : adbd service requested 'shell,v2,TERM=dumb,raw:dumpsys media.audio_policy | grep -i -C 6 -E 'spatializ|CARD_0_DEV_0|dynamics' || true'
+12-20 19:14:56.007   729   729 I adbd    : adbd service requested 'shell,v2,TERM=dumb,raw:logcat -d | grep -i -E 'spatializer|dynamics_processing|audio_effects|EffectConfig|AudioPolicyEffects' | tail -n 60 || true'
+12-20 19:15:31.753   729   729 I adbd    : adbd service requested 'shell,v2,TERM=dumb,raw:su 0 sh -c 'set -e; set -o pipefail; ls -laZ /vendor/etc/audio* /vendor/etc/*effect* 2>&1 || true''
+12-20 19:15:31.814   729   729 I adbd    : adbd service requested 'shell,v2,TERM=dumb,raw:su 0 sh -c 'set -e; set -o pipefail; ls -la /system/etc/audio* /system/etc/*effect* 2>&1 || true''
+12-20 19:15:31.876   729   729 I adbd    : adbd service requested 'shell,v2,TERM=dumb,raw:su 0 sh -c 'set -e; set -o pipefail; logcat -b all -d | grep -i -E '"'"'effect|spatial|deviceEffects|audio_effects|dynamics|libeffectconfig|AudioFlinger|AudioPolicy'"'"' | head -n 120 || true''
+=== audio_policy_configuration.xml ===
+<?xml version="1.0" encoding="UTF-8"?>
+<audioPolicyConfiguration version="7.1" xmlns:xi="http://www.w3.org/2001/XInclude">
+    <globalConfiguration speaker_drc_enabled="false"/>
+    <modules>
+        <xi:include href="primary_audio_policy_configuration.xml"/>
+        <xi:include href="r_submix_audio_policy_configuration.xml"/>
+        <xi:include href="bluetooth_audio_policy_configuration_7_0.xml"/>
+        <xi:include href="usb_audio_policy_configuration.xml"/>
+    </modules>
+    <xi:include href="audio_policy_volumes.xml"/>
+    <xi:include href="default_volume_tables.xml"/>
+    <xi:include href="surround_sound_configuration_5_0.xml"/>
+</audioPolicyConfiguration>
+=== audio_module_config_primary.xml ===
+ls: /vendor/etc/audio/: No such file or directory
+-rw-r--r-- 1 root root  4140 2026-12-10 17:34 /vendor/etc/audio_effects_config.xml
+-rw-r--r-- 1 root root   673 2008-12-31 13:00 /vendor/etc/audio_policy_configuration.xml
+-rw-r--r-- 1 root root 13582 2008-12-31 13:00 /vendor/etc/audio_policy_volumes.xml
+=== SurfaceFlinger HDR & ColorMode ===
+Display 0 color modes:
+    ColorMode::NATIVE (0)
+    Current color mode: ColorMode::NATIVE (0)
+
+Sync configuration: [using: EGL_ANDROID_native_fence_sync EGL_KHR_wait_sync]
+
+Scheduler:
+Features
+    PresentFences=true
+    KernelIdleTimer=false
+    ContentDetection=true
+
+Policy
+    pacesetterDisplayId=0
+    forcedPacesetterDisplayId=nullopt
+    layerHistory={size=77, active=0}
+	displayArea=5416960
+	GameFrameRateOverrides=
+		(uid, gameModeOverride, gameDefaultOverride)=
+    touchTimer=200.000 ms
+
+FrameRateOverrides=none
+
+           app phase:     20277776 ns	         SF phase:     12333332 ns
+           app duration:  12888888 ns	         SF duration:   8500000 ns
+     early app phase:     20277776 ns	   early SF phase:     12333332 ns
+     early app duration:  12888888 ns	   early SF duration:   8500000 ns
+  GL early app phase:     20277776 ns	GL early SF phase:     12333332 ns
+--
+    activeMode={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}
+    displayModes=
+        {id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}
+        {id=1, hwcId=3, resolution=2944x1840, vsyncRate=120.00 Hz, dpi=272.91x272.91, group=2, vrrConfig=N/A, hdrOutputType=SDR}
+        {id=2, hwcId=4, resolution=2944x1840, vsyncRate=60.00 Hz, dpi=272.91x272.91, group=3, vrrConfig=N/A, hdrOutputType=SDR}
+    displayManagerPolicy={defaultModeId=0, allowGroupSwitching=false, primaryRanges={physical=[0.00 Hz, 144.00 Hz], render=[0.00 Hz, 60.00 Hz]}, appRequestRanges={physical=[0.00 Hz, 144.00 Hz], render=[0.00 Hz, 144.00 Hz]} idleScreenConfig=nullptr}
+    enableFrameRateOverride=true
+    idleTimer=
+        interval=nullopt
+        controller=Platform
+    Total missed frame count: 4
+    HWC missed frame count: 2
+    GPU missed frame count: 4
+    isModeChangePending=false
+    displayPowerTimer=nullopt
+
+
+debugDisplayModeSetByBackdoor=false
+
+app: state=SyntheticVSync VSyncState={displayId=0, count=1879, synthetic}
+mWorkDuration=12.89 mReadyDuration=8.50 last vsync time -76886.08ms relative to now
+ with vsync committed at 24.25ms  pending events (count=0):
+  connections (count=20):
+    Connection{0xb400ee824ac2d090, VSyncRequest::None, owned by (pid=778, uid=1000)}
+    Connection{0xb400ee824ac2d750, VSyncRequest::None, owned by (pid=778, uid=1000)}
+    Connection{0xb400ee824ac2c490, VSyncRequest::None, owned by (pid=778, uid=1000)}
+    Connection{0xb400ee824ac2f850, VSyncRequest::None, owned by (pid=778, uid=1000)}
+    Connection{0xb400ee824ac2eb90, VSyncRequest::None, owned by (pid=778, uid=1000)}
+    Connection{0xb400ee824ac2df90, VSyncRequest::None, owned by (pid=778, uid=1000)}
+    Connection{0xb400ee824ac2fc10, VSyncRequest::None, owned by (pid=778, uid=1000)}
+--
+	mDisplayModePtr={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}
+	Refresh Rate Map:
+		For ideal period 6.94ms: period = 6.94ms, intercept = -758
+	mTimelines.size()=1
+VsyncDispatch:
+	Timer:
+		DebugState: Waiting
+	mTimerSlack: 0.50ms mMinVsyncDistance: 3.00ms
+	mIntendedWakeupTime: 9223372013568.00ms from now
+	mLastTimerCallback: 73908.46ms ago mLastTimerSchedule: 73913.84ms ago
+	Callbacks:
+		sf:  
+			workDuration: 8.50ms readyDuration: 0.00ms lastVsync: -73920.81ms relative to now committedVsync: -73920.81ms relative to now
+			mLastDispatchTime: 73899.98ms ago
+		app:  
+			workDuration: 12.89ms readyDuration: 8.50ms lastVsync: -76886.12ms relative to now committedVsync: -76886.12ms relative to now
+			mLastDispatchTime: 76886.12ms ago
+ Early Wakeup Requests (count=0):
+
+Active Layers - layers with client handles (count = 77)

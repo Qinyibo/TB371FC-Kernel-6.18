@@ -1,0 +1,147 @@
+=== C2 PID 578 LOG ===
+--------- beginning of main
+12-21 00:03:25.705   578   578 E DecodeInterface: No supported levels for H264 codec
+12-21 00:03:25.817   578  4711 D V4L2Device: (OUTPUT_MPLANE)Requesting 16 buffers.
+12-21 00:03:25.821   578  4711 D V4L2Device: (OUTPUT_MPLANE)Queue 10: got 16 buffers.
+12-21 00:03:25.831   578  4711 D C2Store : debug.c2.use_dmabufheaps set, forcing DMABUF Heaps
+12-21 00:03:25.831   578  4711 D C2Store : Using DMABUF Heaps
+12-21 00:03:25.835   578  4711 I V4L2Decoder: Set state Idle => Decoding
+12-21 00:03:26.009   578  4711 I V4L2Decoder: Selected driver default output format: NV12
+12-21 00:03:26.009   578  4711 I V4L2Decoder: Need 25 output buffers. coded size: 1920x1088, visible rect: (0,0) 1920x1080
+12-21 00:03:26.009   578  4711 D V4L2Device: (CAPTURE_MPLANE)Requesting 25 buffers.
+12-21 00:03:26.009   578  4711 D V4L2Device: (CAPTURE_MPLANE)Queue 9: got 25 buffers.
+12-21 00:03:26.184   578  4711 I DecodeComponent: Using C2BlockPool ID = 17 for allocating output buffers
+12-21 00:03:30.821   578  4711 I V4L2Decoder: Selected driver default output format: NV12
+12-21 00:03:30.821   578  4711 I V4L2Decoder: Need 25 output buffers. coded size: 3840x2176, visible rect: (0,0) 3840x2160
+12-21 00:03:30.821   578  4711 D V4L2Device: (CAPTURE_MPLANE)Requesting 25 buffers.
+12-21 00:03:30.821   578  4711 D V4L2Device: (CAPTURE_MPLANE)Queue 9: got 25 buffers.
+12-21 00:03:31.120   578  4711 I DecodeComponent: Using C2BlockPool ID = 17 for allocating output buffers
+12-21 00:05:05.926   578  4711 I V4L2Decoder: Selected driver default output format: NV12
+12-21 00:05:05.926   578  4711 I V4L2Decoder: Need 25 output buffers. coded size: 1920x1088, visible rect: (0,0) 1920x1080
+12-21 00:05:05.926   578  4711 D V4L2Device: (CAPTURE_MPLANE)Requesting 25 buffers.
+12-21 00:05:05.926   578  4711 D V4L2Device: (CAPTURE_MPLANE)Queue 9: got 25 buffers.
+12-21 00:05:05.965   578  4711 I DecodeComponent: Using C2BlockPool ID = 17 for allocating output buffers
+12-21 00:05:06.468   578  5257 W C2IgbaBuffer: igba::allocate transaction failed
+12-21 00:05:06.468   578  5257 E VideoFramePool: getVideoFrameTask(): Failed to fetch block, err=14
+12-21 00:05:06.475   578   662 E DecodeInterface: No supported levels for H264 codec
+12-21 00:05:06.621   578  5320 D V4L2Device: (OUTPUT_MPLANE)Requesting 16 buffers.
+12-21 00:05:06.621   578  5320 D V4L2Device: (OUTPUT_MPLANE)Queue 10: got 16 buffers.
+12-21 00:05:06.631   578   662 W android.hardware.media.c2-default-service: AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. Use AIBinder_DeathRecipient_setOnUnlinked to manage the lifetime of the cookie. This will become an abort.
+12-21 00:05:06.632   578  5320 I V4L2Decoder: Set state Idle => Decoding
+12-21 00:05:06.974   578  5320 I V4L2Decoder: Selected driver default output format: NV12
+12-21 00:05:06.974   578  5320 I V4L2Decoder: Need 25 output buffers. coded size: 1920x1088, visible rect: (0,0) 1920x1080
+12-21 00:05:06.974   578  5320 D V4L2Device: (CAPTURE_MPLANE)Requesting 25 buffers.
+12-21 00:05:06.974   578  5320 D V4L2Device: (CAPTURE_MPLANE)Queue 9: got 25 buffers.
+12-21 00:05:07.002   578  5320 I DecodeComponent: Using C2BlockPool ID = 18 for allocating output buffers
+12-21 00:05:16.399   578  5320 I V4L2Decoder: Selected driver default output format: NV12
+12-21 00:05:16.399   578  5320 I V4L2Decoder: Need 25 output buffers. coded size: 3840x2176, visible rect: (0,0) 3840x2160
+12-21 00:05:16.399   578  5320 D V4L2Device: (CAPTURE_MPLANE)Requesting 25 buffers.
+12-21 00:05:16.399   578  5320 D V4L2Device: (CAPTURE_MPLANE)Queue 9: got 25 buffers.
+12-21 00:05:16.466   578  5320 I DecodeComponent: Using C2BlockPool ID = 18 for allocating output buffers
+=== BILI 00:05:06 ===
+12-21 00:05:06.008  2979  4682 D CCodecConfig: c2 config diff is   c2::u32 raw.crop.height = 1080
+12-21 00:05:06.008  2979  4682 D CCodecConfig:   c2::u32 raw.crop.width = 1920
+12-21 00:05:06.008  2979  4682 D CCodecConfig:   c2::u32 raw.size.height = 1080
+12-21 00:05:06.008  2979  4682 D CCodecConfig:   c2::u32 raw.size.width = 1920
+12-21 00:05:06.009  2979  4682 D CCodecBuffers: [c2.v4l2.hevc.decoder#782:2D-Output] popFromStashAndRegister: at 260269000us, output format changed to AMessage(what = 0x00000000) = {
+12-21 00:05:06.009  2979  4682 D CCodecBuffers:   int32_t android._video-scaling = 1
+12-21 00:05:06.009  2979  4682 D CCodecBuffers:   int32_t android._dataspace = 260
+12-21 00:05:06.009  2979  4682 D CCodecBuffers:   int32_t color-standard = 1
+12-21 00:05:06.009  2979  4682 D CCodecBuffers:   int32_t color-range = 2
+12-21 00:05:06.009  2979  4682 D CCodecBuffers:   int32_t color-transfer = 3
+12-21 00:05:06.009  2979  4682 D CCodecBuffers:   int32_t sar-height = 1
+12-21 00:05:06.009  2979  4682 D CCodecBuffers:   int32_t rotation-degrees = 0
+12-21 00:05:06.009  2979  4682 D CCodecBuffers:   Buffer hdr-static-info = {
+12-21 00:05:06.009  2979  4682 D CCodecBuffers:     00000000:  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  ................
+12-21 00:05:06.009  2979  4682 D CCodecBuffers:     00000010:  00 00 00 00 00 00 00 00  00                       .........
+12-21 00:05:06.009  2979  4682 D CCodecBuffers:   }
+12-21 00:05:06.009  2979  4682 D CCodecBuffers:   int32_t sar-width = 1
+12-21 00:05:06.009  2979  4682 D CCodecBuffers:   Rect crop(0, 0, 1919, 1079)
+12-21 00:05:06.009  2979  4682 D CCodecBuffers:   int32_t width = 1920
+12-21 00:05:06.009  2979  4682 D CCodecBuffers:   int32_t height = 1080
+12-21 00:05:06.009  2979  4682 D CCodecBuffers:   int32_t horizontal-flip = 0
+12-21 00:05:06.009  2979  4682 D CCodecBuffers:   string mime = "video/raw"
+12-21 00:05:06.009  2979  4682 D CCodecBuffers:   Buffer hdr10-plus-info = {
+12-21 00:05:06.009  2979  4682 D CCodecBuffers:   }
+12-21 00:05:06.009  2979  4682 D CCodecBuffers:   int32_t color-format = 2130708361
+12-21 00:05:06.009  2979  4682 D CCodecBuffers: }
+12-21 00:05:06.229  2979  4705 W System.err: java.lang.NullPointerException: Attempt to invoke virtual method 'int java.lang.Integer.intValue()' on a null object reference
+12-21 00:05:06.229  2979  4705 W System.err: 	at android.media.MediaFormat.getInteger(MediaFormat.java:2109)
+12-21 00:05:06.229  2979  4705 W System.err: java.lang.NullPointerException: Attempt to invoke virtual method 'int java.lang.Integer.intValue()' on a null object reference
+12-21 00:05:06.229  2979  4705 W System.err: 	at android.media.MediaFormat.getInteger(MediaFormat.java:2109)
+12-21 00:05:06.229  2979  4705 E IJKMEDIA: SDL_AMediaFormatJava_getInt32: CallIntMethod: failed, name=stride
+12-21 00:05:06.229  2979  4705 W System.err: java.lang.NullPointerException: Attempt to invoke virtual method 'int java.lang.Integer.intValue()' on a null object reference
+12-21 00:05:06.229  2979  4705 W System.err: 	at android.media.MediaFormat.getInteger(MediaFormat.java:2109)
+12-21 00:05:06.229  2979  4705 W System.err: java.lang.NullPointerException: Attempt to invoke virtual method 'int java.lang.Integer.intValue()' on a null object reference
+12-21 00:05:06.229  2979  4705 W System.err: 	at android.media.MediaFormat.getInteger(MediaFormat.java:2109)
+12-21 00:05:06.229  2979  4705 E IJKMEDIA: SDL_AMediaFormatJava_getInt32: CallIntMethod: failed, name=slice-height
+12-21 00:05:06.303  2979  2979 I GripperExecute: gripper get interface com.bilibili.lib.settings2.ISettings 0
+12-21 00:05:06.305  2979  2979 E IPCActivityStateProvider: updateCount error, result is null
+12-21 00:05:06.321  2979  2979 I GripperExecute: onActivityInit: com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity
+12-21 00:05:06.325  2979  2979 E UnitedBizDetailsActivity: component is null
+12-21 00:05:06.331  2979  2979 I AppCompatViewInflater: app:theme is now deprecated. Please move to using android:theme instead.
+12-21 00:05:06.348  2979  2979 I TimingReminderManager: pauseTiming, not timing
+12-21 00:05:06.348  2979  2979 I TimingReminderManager: pauseTiming, not timing
+12-21 00:05:06.349  2979  2979 E BiliPlayerV2: ControlContainerService-control service switch to HALF_SCREEN
+12-21 00:05:06.351  2979  2979 E Oaid    : requestDirect oaid
+12-21 00:05:06.390  2979  2979 D nativeloader: Load /data/app/~~a0Em9TdHHmBVoBLNVxBeew==/tv.danmaku.bili-uPiDIsYClRwstEXeoDcNSg==/lib/arm64/libmsaoaidsec.so using class loader ns clns-10 (caller=/data/app/~~a0Em9TdHHmBVoBLNVxBeew==/tv.danmaku.bili-uPiDIsYClRwstEXeoDcNSg==/base.apk!20): ok
+12-21 00:05:06.414  2979  2979 D nativeloader: Load /data/app/~~a0Em9TdHHmBVoBLNVxBeew==/tv.danmaku.bili-uPiDIsYClRwstEXeoDcNSg==/lib/arm64/libmsaoaidauth.so using class loader ns clns-10 (caller=/data/app/~~a0Em9TdHHmBVoBLNVxBeew==/tv.danmaku.bili-uPiDIsYClRwstEXeoDcNSg==/base.apk!20): ok
+12-21 00:05:06.433  2979  2979 E DefaultFlashMediaResourceResolveInterceptorV2: variableResolutionRatio：false
+12-21 00:05:06.438  2979  2979 I GripperExecute: gripper get interface com.bilibili.lib.settings2.ISettings 0
+12-21 00:05:06.443  2979  5265 I Surface : Creating surface for consumer unnamed-2979-12 with slotExpansion=1 for 64 slots
+=== MEDIA.METRICS ALL C2 ===
+=== FOCUS & ACTIVE MEDIA ===
+  mCurrentFocus=Window{648b4fb u0 tv.danmaku.bili/com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity}
+  mFocusedApp=ActivityRecord{265925863 u0 tv.danmaku.bili/com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity t180}
+=== CHECK CURRENT SCREEN HDR/AB30/PLANES ===
+   usesClientComposition=false flipClientTarget=false reusedClientComposition=false 
+   colorMode=NATIVE (0) renderIntent=COLORIMETRIC (0) dataspace=UNKNOWN (0) 
+   HWC Support: wideColorGamut=false hdr10plus=true hdr10=true hlg=true dv=false metadata=0 
+      forceClientComposition=false clearClientTarget=false displayFrame=[0 0 2944 1840] sourceCrop=[0.000000 0.000000 2944.000000 1840.000000] bufferTransform=0 (0) dataspace=V0_SRGB (142671872) whitePointNits=256.020020 dimmingRatio=1.000000 override buffer=0x0 override acquire fence=0x0 override display frame=[0 0 -1 -1] override dataspace=UNKNOWN (0) override display space=ProjectionSpace{bounds=Rect(0, 0, -1, -1), content=Rect(0, 0, -1, -1), orientation=ROTATION_0} override damage region=  Region  (this=0xb400fb6ea0964d00, count=1)
+      forceClientComposition=false clearClientTarget=false displayFrame=[0 0 2944 1840] sourceCrop=[0.000000 0.000000 2944.000000 1840.000000] bufferTransform=0 (0) dataspace=V0_SRGB (142671872) whitePointNits=256.020020 dimmingRatio=1.000000 override buffer=0x0 override acquire fence=0x0 override display frame=[0 0 -1 -1] override dataspace=UNKNOWN (0) override display space=ProjectionSpace{bounds=Rect(0, 0, -1, -1), content=Rect(0, 0, -1, -1), orientation=ROTATION_0} override damage region=  Region  (this=0xb400fb6ea094fe40, count=1)
+      forceClientComposition=false clearClientTarget=false displayFrame=[0 0 2944 1840] sourceCrop=[0.000000 0.000000 2944.000000 1840.000000] bufferTransform=0 (0) dataspace=V0_SRGB (142671872) whitePointNits=256.020020 dimmingRatio=1.000000 override buffer=0x0 override acquire fence=0x0 override display frame=[0 0 -1 -1] override dataspace=UNKNOWN (0) override display space=ProjectionSpace{bounds=Rect(0, 0, -1, -1), content=Rect(0, 0, -1, -1), orientation=ROTATION_0} override damage region=  Region  (this=0xb400fb6ea0930e90, count=1)
+plane[45]: plane-0
+	fb=114
+		format=AB24 little-endian (0x34324241)
+plane[51]: plane-1
+	fb=0
+plane[57]: plane-2
+	fb=0
+plane[63]: plane-3
+	fb=110
+		format=AB24 little-endian (0x34324241)
+plane[69]: plane-4
+	fb=109
+		format=AB24 little-endian (0x34324241)
+plane[75]: plane-5
+	fb=0
+plane[81]: plane-6
+	fb=0
+plane[87]: plane-7
+	fb=0
+=== CHECK DUMPSYS DISPLAY MODE HDR ===
+  DisplayDeviceInfo{"内置屏幕": uniqueId="local:0", 1840 x 2944, modeId 1, modeIdForSizeOverride -1, renderFrameRate 144.00002, hasArrSupport false, frameRateCategoryRate FrameRateCategoryRate {normal=60.0, high=90.0}, supportedRefreshRates [144.00002, 120.00001, 72.00001, 60.0, 48.000004, 36.000004, 28.800001, 24.000002, 20.57143], defaultModeId 1, userPreferredModeId -1, supportedModes [{id=1, parentModeId=-1, sfModeId=0, flags=, width=1840, height=2944, fps=144.00002, vsync=144.00002, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=2, parentModeId=-1, sfModeId=1, flags=, width=1840, height=2944, fps=120.00001, vsync=120.00001, alternativeRefreshRates=[], supportedHdrTypes=[]}, {id=3, parentModeId=-1, sfModeId=2, flags=, width=1840, height=2944, fps=60.0, vsync=60.0, alternativeRefreshRates=[], supportedHdrTypes=[]}], colorMode 0, supportedColorModes [0], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[2, 3, 4], mMaxLuminance=420.0, mMaxAverageLuminance=420.0, mMinLuminance=0.323}, allmSupported false, gameContentTypeSupported false, density 340, 272.91095 x 272.91095 dpi, appVsyncOff 6388888, presDeadline 9500000, touch INTERNAL, rotation 0, type INTERNAL, address StablePhysical{id=0, port=0}, deviceProductInfo null, state ON, committedState ON, frameRateOverride , brightnessMinimum 0.0, brightnessMaximum 1.0, brightnessDefault 0.39763778, brightnessDim 0.05, hdrSdrRatio NaN, FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY, FLAG_ROTATES_WITH_CONTENT, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, installOrientation 3, displayShape DisplayShape{type=2, displayWidth=1840, displayHeight=2944, physicalPixelDisplaySizeRatio=1.0, rotation=0, offsetX=0, offsetY=0, scale=1.0}}
+adb.exe : Failed to write while dumping service display: Broken pipe
+At line:2 char:131
++ ... 2_bili.sh | & E:\android-sdk\platform-tools\adb.exe -s <DEVICE_SERIAL> shell ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Failed to write...ay: Broken pipe:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+=== CHECK V4L2 FMT ON /dev/video* (read-only) ===
+crw-rw---- 1 system camera 81,   0 1970-02-20 13:24 /dev/video0
+crw-rw---- 1 system camera 81,   1 1970-02-20 13:24 /dev/video1
+crw-rw---- 1 system camera 81,  11 1970-02-20 13:24 /dev/video10
+crw-rw---- 1 system camera 81,  12 1970-02-20 13:24 /dev/video11
+crw-rw---- 1 system camera 81,  13 1970-02-20 13:24 /dev/video12
+crw-rw---- 1 system camera 81,  14 1970-02-20 13:24 /dev/video13
+crw-rw---- 1 system camera 81,  15 1970-02-20 13:24 /dev/video14
+crw-rw---- 1 system camera 81,  16 1970-02-20 13:24 /dev/video15
+crw-rw---- 1 system camera 81,   3 1970-02-20 13:24 /dev/video2
+crw-rw---- 1 system camera 81,   4 1970-02-20 13:24 /dev/video3
+crw-rw---- 1 system camera 81,   5 1970-02-20 13:24 /dev/video4
+crw-rw---- 1 system camera 81,   6 1970-02-20 13:24 /dev/video5
+crw-rw---- 1 system camera 81,   7 1970-02-20 13:24 /dev/video6
+crw-rw---- 1 system camera 81,   8 1970-02-20 13:24 /dev/video7
+crw-rw---- 1 system camera 81,   9 1970-02-20 13:24 /dev/video8
+crw-rw---- 1 system camera 81,  10 1970-02-20 13:24 /dev/video9

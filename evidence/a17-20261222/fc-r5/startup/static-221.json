@@ -1,0 +1,25 @@
+{
+  "scope": "static only, no assertion of runtime path",
+  "apkSHA256": "12dfe2b073a4ba346439fcb56907254db0ecf8e32e3be2086d81cd822c24f5cb",
+  "checks": {
+    "bundle_nonnull_sets_restore_marker": true,
+    "marker_accessor": true,
+    "pre_navigation_skips_restored": true,
+    "separate_late_route_exists": true,
+    "persists_router_bundle": true,
+    "consumes_router_bundle": true,
+    "navigator_registered": true,
+    "save_navigator_data_before_testing_stack": true,
+    "navigator_serializes_empty_array": true,
+    "two_independent_inputs": true,
+    "restored_navigator_short_circuit": true,
+    "current_destination_reads_stack": true,
+    "conditional_saved_state_clear": true,
+    "alternate_dispatch_possible": true,
+    "manifest_configChanges": true,
+    "manifest_screenOrientation": true,
+    "manifest_launchMode": true
+  },
+  "passCount": 17,
+  "total": 17
+}

@@ -1,0 +1,933 @@
+{
+  "at": "2026-12-21T09:26:58+08:00",
+  "gate": {
+    "time": "2026-12-21T09:26:58+08:00",
+    "bootTag": "bddaddd01ad2",
+    "dual": true,
+    "adbd": 715,
+    "interactive": true,
+    "screenOn": true,
+    "unlocked": true,
+    "muted": true,
+    "displayCount": 1,
+    "orientation": [
+      "1"
+    ],
+    "playing": 0
+  },
+  "thermal": {
+    "at": "2026-12-21T09:26:58+08:00",
+    "reportedStatus": [
+      "0"
+    ],
+    "sensors": {
+      "cpu": {
+        "cpu0-thermal": [
+          27.2,
+          0
+        ],
+        "cpu1-thermal": [
+          26.8,
+          0
+        ],
+        "cpu2-thermal": [
+          26.1,
+          0
+        ],
+        "cpu3-thermal": [
+          28.4,
+          0
+        ],
+        "cpu4-bottom-thermal": [
+          26.8,
+          0
+        ],
+        "cpu4-top-thermal": [
+          27.2,
+          0
+        ],
+        "cpu5-bottom-thermal": [
+          26.8,
+          0
+        ],
+        "cpu5-top-thermal": [
+          27.2,
+          0
+        ],
+        "cpu6-bottom-thermal": [
+          28.4,
+          0
+        ],
+        "cpu6-top-thermal": [
+          28.8,
+          0
+        ],
+        "cpu7-bottom-thermal": [
+          27.2,
+          0
+        ],
+        "cpu7-top-thermal": [
+          28.0,
+          0
+        ]
+      },
+      "gpu": {
+        "gpu-bottom-thermal": [
+          24.0,
+          0
+        ],
+        "gpu-top-thermal": [
+          24.1,
+          0
+        ]
+      }
+    },
+    "battery": [
+      "USB powered: true",
+      "  level: 57",
+      "  voltage: 3844",
+      "  temperature: 170"
+    ]
+  },
+  "sha": "7886c2e8359d07a23d072e48ebbe851cd59623062b8b205286e6de8345e41588",
+  "sequences": [
+    {
+      "hwc": [
+        "Current color mode: ColorMode::NATIVE (0)",
+        "    activeMode={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}",
+        "   HWC Support: wideColorGamut=false hdr10plus=false hdr10=false hlg=false dv=false metadata=0"
+      ],
+      "drm": [
+        "enabled",
+        "Maximum: 8"
+      ],
+      "errors": [],
+      "route": 0,
+      "clip": 3,
+      "lines": [
+        "--------- beginning of main",
+        "START clip=sdr8 route=0 visible=2944x1840 hdr=[]",
+        "INPUT width=3840 height=2160 profile=1 color-format=-1 color-standard=1 color-transfer=3 color-range=2 stride=-1 slice-height=-1 staticBytes=0",
+        "CHOICE regular=c2.v4l2.hevc.decoder",
+        "CODEC name=c2.v4l2.hevc.decoder hw=true supported=true colors=[2130708361, 2135033992, 19, 21, 20, 39]",
+        "OUTPUT width=3840 height=2160 profile=-1 color-format=2130708361 color-standard=1 color-transfer=3 color-range=2 stride=-1 slice-height=-1 staticBytes=25 maxCLL=0 avgCLL=0",
+        "PRESENTED pts=0",
+        "PRESENTED pts=41666",
+        "PRESENTED pts=83333",
+        "PRESENTED pts=125000",
+        "PRESENTED pts=166666",
+        "PRESENTED pts=208333",
+        "PRESENTED pts=250000",
+        "PRESENTED pts=291666",
+        "PRESENTED pts=333333",
+        "PRESENTED pts=375000",
+        "PRESENTED pts=416666",
+        "PRESENTED pts=458333",
+        "DRAIN inputs=12 pictures=12 eos=true inspected=false",
+        "LAST_CALLBACK=true",
+        "MAGENTA mode=surface-default out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=0 black=128 opaque=8192 nonzeroRGB=8064 distinct=64 descents=0 min=0 max=253 total=8192",
+        "MAGENTA mode=surface-explicit out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=0 black=128 opaque=8192 nonzeroRGB=8064 distinct=64 descents=0 min=0 max=253 total=8192",
+        "PIXELCOPY alphaPositive=64 hasGB=63 status=0 distinct=64 descents=0 min=0 max=253",
+        "FINISHED"
+      ],
+      "pid": "13427",
+      "planes": {
+        "active": [
+          {
+            "plane": 45,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x1840+0+0"
+          },
+          {
+            "plane": 63,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "213x51+1365+0"
+          },
+          {
+            "plane": 69,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x51+0+0"
+          },
+          {
+            "plane": 75,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x360+0+1480"
+          }
+        ],
+        "mode": [
+          [
+            "2944x1840",
+            "144"
+          ]
+        ]
+      },
+      "layer": [
+        "1 0x10",
+        "      1 0x400900",
+        "      1 3840x2176",
+        "      7 SurfaceView"
+      ],
+      "hwui": [
+        "Pipeline=Skia (Vulkan)"
+      ]
+    },
+    {
+      "hwc": [
+        "Current color mode: ColorMode::NATIVE (0)",
+        "    activeMode={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}",
+        "   HWC Support: wideColorGamut=false hdr10plus=false hdr10=false hlg=false dv=false metadata=0"
+      ],
+      "drm": [
+        "enabled",
+        "Maximum: 8"
+      ],
+      "errors": [],
+      "route": 0,
+      "clip": 0,
+      "lines": [
+        "--------- beginning of main",
+        "START clip=sdr route=0 visible=2944x1840 hdr=[]",
+        "INPUT width=3840 height=2160 profile=2 color-format=-1 color-standard=1 color-transfer=3 color-range=2 stride=-1 slice-height=-1 staticBytes=0",
+        "CHOICE regular=c2.v4l2.hevc.decoder",
+        "CODEC name=c2.v4l2.hevc.decoder hw=true supported=true colors=[2130708361, 2135033992, 19, 21, 20, 39]",
+        "OUTPUT width=3840 height=2160 profile=-1 color-format=2130708361 color-standard=1 color-transfer=3 color-range=2 stride=-1 slice-height=-1 staticBytes=25 maxCLL=0 avgCLL=0",
+        "PRESENTED pts=0",
+        "PRESENTED pts=41666",
+        "PRESENTED pts=83333",
+        "PRESENTED pts=125000",
+        "PRESENTED pts=166666",
+        "PRESENTED pts=208333",
+        "PRESENTED pts=250000",
+        "PRESENTED pts=291666",
+        "PRESENTED pts=333333",
+        "PRESENTED pts=375000",
+        "PRESENTED pts=416666",
+        "DRAIN inputs=12 pictures=12 eos=true inspected=false",
+        "PRESENTED pts=458333",
+        "LAST_CALLBACK=true",
+        "MAGENTA mode=surface-default out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=8192 black=0 opaque=0 nonzeroRGB=0 distinct=1 descents=0 min=0 max=0 total=8192",
+        "MAGENTA mode=surface-explicit out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=8192 black=0 opaque=0 nonzeroRGB=0 distinct=1 descents=0 min=0 max=0 total=8192",
+        "PIXELCOPY alphaPositive=0 hasGB=0 status=0 distinct=1 descents=0 min=0 max=0",
+        "FINISHED"
+      ],
+      "pid": "13777",
+      "planes": {
+        "active": [
+          {
+            "plane": 45,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x1840+0+0"
+          },
+          {
+            "plane": 63,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "213x51+1365+0"
+          },
+          {
+            "plane": 69,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x51+0+0"
+          },
+          {
+            "plane": 75,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x360+0+1480"
+          }
+        ],
+        "mode": [
+          [
+            "2944x1840",
+            "144"
+          ]
+        ]
+      },
+      "layer": [
+        "1 0x10",
+        "      1 0x400900",
+        "      1 3840x2176",
+        "      7 SurfaceView"
+      ],
+      "hwui": [
+        "Pipeline=Skia (Vulkan)"
+      ]
+    },
+    {
+      "hwc": [
+        "Current color mode: ColorMode::NATIVE (0)",
+        "    activeMode={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}",
+        "   HWC Support: wideColorGamut=false hdr10plus=false hdr10=false hlg=false dv=false metadata=0"
+      ],
+      "drm": [
+        "enabled",
+        "Maximum: 8"
+      ],
+      "errors": [],
+      "route": 0,
+      "clip": 1,
+      "lines": [
+        "--------- beginning of main",
+        "START clip=pq route=0 visible=2944x1840 hdr=[]",
+        "INPUT width=3840 height=2160 profile=4096 color-format=-1 color-standard=6 color-transfer=6 color-range=2 stride=-1 slice-height=-1 staticBytes=0",
+        "CHOICE regular=c2.v4l2.hevc.decoder",
+        "CODEC name=c2.v4l2.hevc.decoder hw=true supported=true colors=[2130708361, 2135033992, 19, 21, 20, 39]",
+        "OUTPUT width=3840 height=2160 profile=-1 color-format=2130708361 color-standard=6 color-transfer=6 color-range=2 stride=-1 slice-height=-1 staticBytes=25 maxCLL=100 avgCLL=30",
+        "PRESENTED pts=0",
+        "PRESENTED pts=41666",
+        "PRESENTED pts=83333",
+        "PRESENTED pts=125000",
+        "PRESENTED pts=166666",
+        "PRESENTED pts=208333",
+        "PRESENTED pts=250000",
+        "PRESENTED pts=291666",
+        "PRESENTED pts=333333",
+        "PRESENTED pts=375000",
+        "PRESENTED pts=416666",
+        "PRESENTED pts=458333",
+        "DRAIN inputs=12 pictures=12 eos=true inspected=false",
+        "LAST_CALLBACK=true",
+        "MAGENTA mode=surface-default out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=8192 black=0 opaque=0 nonzeroRGB=0 distinct=1 descents=0 min=0 max=0 total=8192",
+        "MAGENTA mode=surface-explicit out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=8192 black=0 opaque=0 nonzeroRGB=0 distinct=1 descents=0 min=0 max=0 total=8192",
+        "PIXELCOPY alphaPositive=0 hasGB=0 status=0 distinct=1 descents=0 min=0 max=0",
+        "FINISHED"
+      ],
+      "pid": "14126",
+      "planes": {
+        "active": [
+          {
+            "plane": 45,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x1840+0+0"
+          }
+        ],
+        "mode": [
+          [
+            "2944x1840",
+            "144"
+          ]
+        ]
+      },
+      "layer": [
+        "1 0x11",
+        "      1 0x400900",
+        "      1 3840x2176",
+        "      7 SurfaceView"
+      ],
+      "hwui": [
+        "Pipeline=Skia (Vulkan)"
+      ]
+    },
+    {
+      "hwc": [
+        "Current color mode: ColorMode::NATIVE (0)",
+        "    activeMode={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}",
+        "   HWC Support: wideColorGamut=false hdr10plus=false hdr10=false hlg=false dv=false metadata=0"
+      ],
+      "drm": [
+        "enabled",
+        "Maximum: 8"
+      ],
+      "errors": [],
+      "route": 0,
+      "clip": 2,
+      "lines": [
+        "--------- beginning of main",
+        "START clip=hlg route=0 visible=2944x1840 hdr=[]",
+        "INPUT width=3840 height=2160 profile=2 color-format=-1 color-standard=6 color-transfer=7 color-range=2 stride=-1 slice-height=-1 staticBytes=0",
+        "CHOICE regular=c2.v4l2.hevc.decoder",
+        "CODEC name=c2.v4l2.hevc.decoder hw=true supported=true colors=[2130708361, 2135033992, 19, 21, 20, 39]",
+        "OUTPUT width=3840 height=2160 profile=-1 color-format=2130708361 color-standard=6 color-transfer=7 color-range=2 stride=-1 slice-height=-1 staticBytes=25 maxCLL=0 avgCLL=0",
+        "PRESENTED pts=0",
+        "PRESENTED pts=41666",
+        "PRESENTED pts=83333",
+        "PRESENTED pts=125000",
+        "PRESENTED pts=166666",
+        "PRESENTED pts=208333",
+        "PRESENTED pts=250000",
+        "PRESENTED pts=291666",
+        "PRESENTED pts=333333",
+        "PRESENTED pts=375000",
+        "PRESENTED pts=416666",
+        "DRAIN inputs=12 pictures=12 eos=true inspected=false",
+        "PRESENTED pts=458333",
+        "LAST_CALLBACK=true",
+        "MAGENTA mode=surface-default out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=8192 black=0 opaque=0 nonzeroRGB=0 distinct=1 descents=0 min=0 max=0 total=8192",
+        "MAGENTA mode=surface-explicit out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=8192 black=0 opaque=0 nonzeroRGB=0 distinct=1 descents=0 min=0 max=0 total=8192",
+        "PIXELCOPY alphaPositive=0 hasGB=0 status=0 distinct=1 descents=0 min=0 max=0",
+        "FINISHED"
+      ],
+      "pid": "14475",
+      "planes": {
+        "active": [
+          {
+            "plane": 45,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x1840+0+0"
+          }
+        ],
+        "mode": [
+          [
+            "2944x1840",
+            "144"
+          ]
+        ]
+      },
+      "layer": [
+        "1 0x12060000",
+        "      1 0x400900",
+        "      1 3840x2176",
+        "      7 SurfaceView"
+      ],
+      "hwui": [
+        "Pipeline=Skia (Vulkan)"
+      ]
+    },
+    {
+      "hwc": [
+        "Current color mode: ColorMode::NATIVE (0)",
+        "    activeMode={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}",
+        "   HWC Support: wideColorGamut=false hdr10plus=false hdr10=false hlg=false dv=false metadata=0"
+      ],
+      "drm": [
+        "enabled",
+        "Maximum: 8"
+      ],
+      "errors": [],
+      "route": 7,
+      "clip": 3,
+      "lines": [
+        "--------- beginning of main",
+        "START clip=sdr8 route=7 visible=2944x1840 hdr=[]",
+        "INPUT width=3840 height=2160 profile=1 color-format=-1 color-standard=1 color-transfer=3 color-range=2 stride=-1 slice-height=-1 staticBytes=0",
+        "CHOICE regular=c2.v4l2.hevc.decoder",
+        "CODEC name=c2.v4l2.hevc.decoder hw=true supported=true colors=[2130708361, 2135033992, 19, 21, 20, 39]",
+        "OUTPUT width=3840 height=2160 profile=-1 color-format=2130708361 color-standard=1 color-transfer=3 color-range=2 stride=-1 slice-height=-1 staticBytes=25 maxCLL=0 avgCLL=0",
+        "SINGLE queued=1 id=63625645522946 fmt=35 usage=0x400103 size=3840x2176 crop=0,0,3840,2160 dataSpace=260",
+        "VK_AHB id=63625645522946 dim=3840x2176 stridePx=3840 fmt=35 usage=0x400103 driver=\"Mesa 26.3.0-devel\" sampler=1 result=0 allocation=12546048 memBits=0x7 format=0 external=1000156003 features=0x8ff001 sampled=1 model=2 range=1 x=1 y=1 swizzle=0/0/0/0 result2=0 format2=0 external2=1000156003 features2=0x8ff001 typed=1000156003 linear=0x8ff001 optimal=0x8ff001",
+        "MAGENTA mode=held-default out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=0 black=128 opaque=8192 nonzeroRGB=8064 distinct=64 descents=0 min=0 max=253 total=8192",
+        "MAGENTA mode=held-explicit out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=0 black=128 opaque=8192 nonzeroRGB=8064 distinct=64 descents=0 min=0 max=253 total=8192",
+        "MAGENTA mode=held-f16 out=RGBA_F16 pre=ffff00ff status=0 kept=0 zero=0 black=128 opaque=8192 nonzeroRGB=8064 distinct=64 descents=0 min=0 max=253 total=8192",
+        "LAYOUT plane=0 rowBytes=3840 pixelBytes=1",
+        "LAYOUT plane=1 rowBytes=3840 pixelBytes=2",
+        "LAYOUT plane=2 rowBytes=3840 pixelBytes=2",
+        "END_ID stable=true id=63625645522946",
+        "IMAGE format=35 planes=3 width=3840 height=2160 dataSpace=260",
+        "LUMA8 min=16 max=235",
+        "DRAIN inputs=12 pictures=12 eos=true inspected=true",
+        "FINISHED"
+      ],
+      "pid": "14814",
+      "planes": {
+        "active": [
+          {
+            "plane": 45,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x1840+0+0"
+          },
+          {
+            "plane": 63,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "213x51+1365+0"
+          },
+          {
+            "plane": 69,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x51+0+0"
+          },
+          {
+            "plane": 75,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x360+0+1480"
+          }
+        ],
+        "mode": [
+          [
+            "2944x1840",
+            "144"
+          ]
+        ]
+      },
+      "layer": [
+        "4 SurfaceView"
+      ],
+      "hwui": [
+        "Pipeline=Skia (Vulkan)"
+      ]
+    },
+    {
+      "hwc": [
+        "Current color mode: ColorMode::NATIVE (0)",
+        "    activeMode={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}",
+        "   HWC Support: wideColorGamut=false hdr10plus=false hdr10=false hlg=false dv=false metadata=0"
+      ],
+      "drm": [
+        "enabled",
+        "Maximum: 8"
+      ],
+      "errors": [],
+      "route": 7,
+      "clip": 0,
+      "lines": [
+        "--------- beginning of main",
+        "START clip=sdr route=7 visible=2944x1840 hdr=[]",
+        "INPUT width=3840 height=2160 profile=2 color-format=-1 color-standard=1 color-transfer=3 color-range=2 stride=-1 slice-height=-1 staticBytes=0",
+        "CHOICE regular=c2.v4l2.hevc.decoder",
+        "CODEC name=c2.v4l2.hevc.decoder hw=true supported=true colors=[2130708361, 2135033992, 19, 21, 20, 39]",
+        "OUTPUT width=3840 height=2160 profile=-1 color-format=2130708361 color-standard=1 color-transfer=3 color-range=2 stride=-1 slice-height=-1 staticBytes=25 maxCLL=0 avgCLL=0",
+        "SINGLE queued=1 id=65133179043842 fmt=54 usage=0x400103 size=3840x2176 crop=0,0,3840,2160 dataSpace=260",
+        "VK_AHB id=65133179043842 dim=3840x2176 stridePx=3840 fmt=54 usage=0x400103 driver=\"Mesa 26.3.0-devel\" sampler=1 result=0 allocation=25079808 memBits=0x7 format=0 external=1000156013 features=0x20000 sampled=0 model=2 range=1 x=1 y=1 swizzle=0/0/0/0 result2=0 format2=0 external2=1000156013 features2=0x20000 typed=1000156013 linear=0x0 optimal=0x0",
+        "MAGENTA mode=held-default out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=8192 black=0 opaque=0 nonzeroRGB=0 distinct=1 descents=0 min=0 max=0 total=8192",
+        "MAGENTA mode=held-explicit out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=8192 black=0 opaque=0 nonzeroRGB=0 distinct=1 descents=0 min=0 max=0 total=8192",
+        "MAGENTA mode=held-f16 out=RGBA_F16 pre=ffff00ff status=0 kept=0 zero=8192 black=0 opaque=0 nonzeroRGB=0 distinct=1 descents=0 min=0 max=0 total=8192",
+        "LAYOUT plane=0 rowBytes=7680 pixelBytes=2",
+        "LAYOUT plane=1 rowBytes=7680 pixelBytes=4",
+        "LAYOUT plane=2 rowBytes=7680 pixelBytes=4",
+        "END_ID stable=true id=65133179043842",
+        "IMAGE format=54 planes=3 width=3840 height=2160 dataSpace=260",
+        "LUMA matches=64/64 min=64 max=940 lowBitsNonzero=0 maxDiff=0 row=7680 pixel=2",
+        "DRAIN inputs=12 pictures=12 eos=true inspected=true",
+        "FINISHED"
+      ],
+      "pid": "15165",
+      "planes": {
+        "active": [
+          {
+            "plane": 45,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x1840+0+0"
+          },
+          {
+            "plane": 63,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "213x51+1365+0"
+          },
+          {
+            "plane": 69,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x51+0+0"
+          },
+          {
+            "plane": 75,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x360+0+1480"
+          }
+        ],
+        "mode": [
+          [
+            "2944x1840",
+            "144"
+          ]
+        ]
+      },
+      "layer": [
+        "4 SurfaceView"
+      ],
+      "hwui": [
+        "Pipeline=Skia (Vulkan)"
+      ]
+    },
+    {
+      "hwc": [
+        "Current color mode: ColorMode::NATIVE (0)",
+        "    activeMode={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}",
+        "   HWC Support: wideColorGamut=false hdr10plus=false hdr10=false hlg=false dv=false metadata=0"
+      ],
+      "drm": [
+        "enabled",
+        "Maximum: 8"
+      ],
+      "errors": [],
+      "route": 7,
+      "clip": 1,
+      "lines": [
+        "--------- beginning of main",
+        "START clip=pq route=7 visible=2944x1840 hdr=[]",
+        "INPUT width=3840 height=2160 profile=4096 color-format=-1 color-standard=6 color-transfer=6 color-range=2 stride=-1 slice-height=-1 staticBytes=0",
+        "CHOICE regular=c2.v4l2.hevc.decoder",
+        "CODEC name=c2.v4l2.hevc.decoder hw=true supported=true colors=[2130708361, 2135033992, 19, 21, 20, 39]",
+        "OUTPUT width=3840 height=2160 profile=-1 color-format=2130708361 color-standard=6 color-transfer=6 color-range=2 stride=-1 slice-height=-1 staticBytes=25 maxCLL=100 avgCLL=30",
+        "SINGLE queued=1 id=66584877989890 fmt=54 usage=0x400103 size=3840x2176 crop=0,0,3840,2160 dataSpace=298188800",
+        "VK_AHB id=66584877989890 dim=3840x2176 stridePx=3840 fmt=54 usage=0x400103 driver=\"Mesa 26.3.0-devel\" sampler=1 result=0 allocation=25079808 memBits=0x7 format=0 external=1000156013 features=0x20000 sampled=0 model=4 range=1 x=1 y=1 swizzle=0/0/0/0 result2=0 format2=0 external2=1000156013 features2=0x20000 typed=1000156013 linear=0x0 optimal=0x0",
+        "MAGENTA mode=held-default out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=8192 black=0 opaque=0 nonzeroRGB=0 distinct=1 descents=0 min=0 max=0 total=8192",
+        "MAGENTA mode=held-explicit out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=8192 black=0 opaque=0 nonzeroRGB=0 distinct=1 descents=0 min=0 max=0 total=8192",
+        "MAGENTA mode=held-f16 out=RGBA_F16 pre=ffff00ff status=0 kept=0 zero=8192 black=0 opaque=0 nonzeroRGB=0 distinct=1 descents=0 min=0 max=0 total=8192",
+        "LAYOUT plane=0 rowBytes=7680 pixelBytes=2",
+        "LAYOUT plane=1 rowBytes=7680 pixelBytes=4",
+        "LAYOUT plane=2 rowBytes=7680 pixelBytes=4",
+        "END_ID stable=true id=66584877989890",
+        "IMAGE format=54 planes=3 width=3840 height=2160 dataSpace=298188800",
+        "LUMA matches=64/64 min=64 max=509 lowBitsNonzero=0 maxDiff=0 row=7680 pixel=2",
+        "DRAIN inputs=12 pictures=12 eos=true inspected=true",
+        "FINISHED"
+      ],
+      "pid": "15503",
+      "planes": {
+        "active": [
+          {
+            "plane": 45,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x1840+0+0"
+          },
+          {
+            "plane": 63,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "213x51+1365+0"
+          },
+          {
+            "plane": 69,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x51+0+0"
+          },
+          {
+            "plane": 75,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x360+0+1480"
+          }
+        ],
+        "mode": [
+          [
+            "2944x1840",
+            "144"
+          ]
+        ]
+      },
+      "layer": [
+        "4 SurfaceView"
+      ],
+      "hwui": [
+        "Pipeline=Skia (Vulkan)"
+      ]
+    },
+    {
+      "hwc": [
+        "Current color mode: ColorMode::NATIVE (0)",
+        "    activeMode={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}",
+        "   HWC Support: wideColorGamut=false hdr10plus=false hdr10=false hlg=false dv=false metadata=0"
+      ],
+      "drm": [
+        "enabled",
+        "Maximum: 8"
+      ],
+      "errors": [],
+      "route": 7,
+      "clip": 2,
+      "lines": [
+        "--------- beginning of main",
+        "START clip=hlg route=7 visible=2944x1840 hdr=[]",
+        "INPUT width=3840 height=2160 profile=2 color-format=-1 color-standard=6 color-transfer=7 color-range=2 stride=-1 slice-height=-1 staticBytes=0",
+        "CHOICE regular=c2.v4l2.hevc.decoder",
+        "CODEC name=c2.v4l2.hevc.decoder hw=true supported=true colors=[2130708361, 2135033992, 19, 21, 20, 39]",
+        "OUTPUT width=3840 height=2160 profile=-1 color-format=2130708361 color-standard=6 color-transfer=7 color-range=2 stride=-1 slice-height=-1 staticBytes=25 maxCLL=0 avgCLL=0",
+        "SINGLE queued=1 id=68023692034050 fmt=54 usage=0x400103 size=3840x2176 crop=0,0,3840,2160 dataSpace=302383104",
+        "VK_AHB id=68023692034050 dim=3840x2176 stridePx=3840 fmt=54 usage=0x400103 driver=\"Mesa 26.3.0-devel\" sampler=1 result=0 allocation=25079808 memBits=0x7 format=0 external=1000156013 features=0x20000 sampled=0 model=4 range=1 x=1 y=1 swizzle=0/0/0/0 result2=0 format2=0 external2=1000156013 features2=0x20000 typed=1000156013 linear=0x0 optimal=0x0",
+        "MAGENTA mode=held-default out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=8192 black=0 opaque=0 nonzeroRGB=0 distinct=1 descents=0 min=0 max=0 total=8192",
+        "MAGENTA mode=held-explicit out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=8192 black=0 opaque=0 nonzeroRGB=0 distinct=1 descents=0 min=0 max=0 total=8192",
+        "MAGENTA mode=held-f16 out=RGBA_F16 pre=ffff00ff status=0 kept=0 zero=8192 black=0 opaque=0 nonzeroRGB=0 distinct=1 descents=0 min=0 max=0 total=8192",
+        "LAYOUT plane=0 rowBytes=7680 pixelBytes=2",
+        "LAYOUT plane=1 rowBytes=7680 pixelBytes=4",
+        "LAYOUT plane=2 rowBytes=7680 pixelBytes=4",
+        "END_ID stable=true id=68023692034050",
+        "IMAGE format=54 planes=3 width=3840 height=2160 dataSpace=302383104",
+        "LUMA matches=64/64 min=64 max=502 lowBitsNonzero=0 maxDiff=0 row=7680 pixel=2",
+        "DRAIN inputs=12 pictures=12 eos=true inspected=true",
+        "FINISHED"
+      ],
+      "pid": "15838",
+      "planes": {
+        "active": [
+          {
+            "plane": 45,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x1840+0+0"
+          },
+          {
+            "plane": 63,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "213x51+1365+0"
+          },
+          {
+            "plane": 69,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x51+0+0"
+          },
+          {
+            "plane": 75,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x360+0+1480"
+          }
+        ],
+        "mode": [
+          [
+            "2944x1840",
+            "144"
+          ]
+        ]
+      },
+      "layer": [
+        "4 SurfaceView"
+      ],
+      "hwui": [
+        "Pipeline=Skia (Vulkan)"
+      ]
+    },
+    {
+      "hwc": [
+        "Current color mode: ColorMode::NATIVE (0)",
+        "    activeMode={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}",
+        "   HWC Support: wideColorGamut=false hdr10plus=false hdr10=false hlg=false dv=false metadata=0"
+      ],
+      "drm": [
+        "enabled",
+        "Maximum: 8"
+      ],
+      "errors": [],
+      "route": 8,
+      "clip": 3,
+      "lines": [
+        "--------- beginning of main",
+        "START clip=sdr8 route=8 visible=2944x1840 hdr=[]",
+        "INPUT width=3840 height=2160 profile=1 color-format=-1 color-standard=1 color-transfer=3 color-range=2 stride=-1 slice-height=-1 staticBytes=0",
+        "CHOICE regular=c2.v4l2.hevc.decoder",
+        "CODEC name=c2.v4l2.hevc.decoder hw=true supported=true colors=[2130708361, 2135033992, 19, 21, 20, 39]",
+        "OUTPUT width=3840 height=2160 profile=-1 color-format=2130708361 color-standard=1 color-transfer=3 color-range=2 stride=-1 slice-height=-1 staticBytes=25 maxCLL=0 avgCLL=0",
+        "SINGLE queued=1 id=69526930587650 fmt=35 usage=0x400100 size=3840x2176 crop=0,0,3840,2160 dataSpace=260",
+        "VK_AHB id=69526930587650 dim=3840x2176 stridePx=3840 fmt=35 usage=0x400100 driver=\"Mesa 26.3.0-devel\" sampler=1 result=0 allocation=12546048 memBits=0x7 format=0 external=1000156003 features=0x8ff001 sampled=1 model=2 range=1 x=1 y=1 swizzle=0/0/0/0 result2=0 format2=0 external2=1000156003 features2=0x8ff001 typed=1000156003 linear=0x8ff001 optimal=0x8ff001",
+        "MAGENTA mode=held-default out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=0 black=128 opaque=8192 nonzeroRGB=8064 distinct=64 descents=0 min=0 max=253 total=8192",
+        "MAGENTA mode=held-explicit out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=0 black=128 opaque=8192 nonzeroRGB=8064 distinct=64 descents=0 min=0 max=253 total=8192",
+        "MAGENTA mode=held-f16 out=RGBA_F16 pre=ffff00ff status=0 kept=0 zero=0 black=128 opaque=8192 nonzeroRGB=8064 distinct=64 descents=0 min=0 max=253 total=8192",
+        "END_ID stable=true id=69526930587650",
+        "DRAIN inputs=12 pictures=12 eos=true inspected=true",
+        "FINISHED"
+      ],
+      "pid": "16188",
+      "planes": {
+        "active": [
+          {
+            "plane": 45,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x1840+0+0"
+          },
+          {
+            "plane": 63,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "213x51+1365+0"
+          },
+          {
+            "plane": 69,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x51+0+0"
+          },
+          {
+            "plane": 75,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x360+0+1480"
+          }
+        ],
+        "mode": [
+          [
+            "2944x1840",
+            "144"
+          ]
+        ]
+      },
+      "layer": [
+        "4 SurfaceView"
+      ],
+      "hwui": [
+        "Pipeline=Skia (Vulkan)"
+      ]
+    },
+    {
+      "hwc": [
+        "Current color mode: ColorMode::NATIVE (0)",
+        "    activeMode={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}",
+        "   HWC Support: wideColorGamut=false hdr10plus=false hdr10=false hlg=false dv=false metadata=0"
+      ],
+      "drm": [
+        "enabled",
+        "Maximum: 8"
+      ],
+      "errors": [],
+      "route": 8,
+      "clip": 1,
+      "lines": [
+        "--------- beginning of main",
+        "START clip=pq route=8 visible=2944x1840 hdr=[]",
+        "INPUT width=3840 height=2160 profile=4096 color-format=-1 color-standard=6 color-transfer=6 color-range=2 stride=-1 slice-height=-1 staticBytes=0",
+        "CHOICE regular=c2.v4l2.hevc.decoder",
+        "CODEC name=c2.v4l2.hevc.decoder hw=true supported=true colors=[2130708361, 2135033992, 19, 21, 20, 39]",
+        "OUTPUT width=3840 height=2160 profile=-1 color-format=2130708361 color-standard=6 color-transfer=6 color-range=2 stride=-1 slice-height=-1 staticBytes=25 maxCLL=100 avgCLL=30",
+        "SINGLE queued=1 id=70965744631810 fmt=54 usage=0x400100 size=3840x2176 crop=0,0,3840,2160 dataSpace=298188800",
+        "VK_AHB id=70965744631810 dim=3840x2176 stridePx=3840 fmt=54 usage=0x400100 driver=\"Mesa 26.3.0-devel\" sampler=1 result=0 allocation=25079808 memBits=0x7 format=0 external=1000156013 features=0x20000 sampled=0 model=4 range=1 x=1 y=1 swizzle=0/0/0/0 result2=0 format2=0 external2=1000156013 features2=0x20000 typed=1000156013 linear=0x0 optimal=0x0",
+        "MAGENTA mode=held-default out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=8192 black=0 opaque=0 nonzeroRGB=0 distinct=1 descents=0 min=0 max=0 total=8192",
+        "MAGENTA mode=held-explicit out=ARGB_8888 pre=ffff00ff status=0 kept=0 zero=8192 black=0 opaque=0 nonzeroRGB=0 distinct=1 descents=0 min=0 max=0 total=8192",
+        "MAGENTA mode=held-f16 out=RGBA_F16 pre=ffff00ff status=0 kept=0 zero=8192 black=0 opaque=0 nonzeroRGB=0 distinct=1 descents=0 min=0 max=0 total=8192",
+        "END_ID stable=true id=70965744631810",
+        "DRAIN inputs=12 pictures=12 eos=true inspected=true",
+        "FINISHED"
+      ],
+      "pid": "16523",
+      "planes": {
+        "active": [
+          {
+            "plane": 45,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x1840+0+0"
+          },
+          {
+            "plane": 63,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "213x51+1365+0"
+          },
+          {
+            "plane": 69,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x51+0+0"
+          },
+          {
+            "plane": 75,
+            "crtc": "crtc-0",
+            "format": "AB24",
+            "crtc-pos": "2944x360+0+1480"
+          }
+        ],
+        "mode": [
+          [
+            "2944x1840",
+            "144"
+          ]
+        ]
+      },
+      "layer": [
+        "4 SurfaceView"
+      ],
+      "hwui": [
+        "Pipeline=Skia (Vulkan)"
+      ]
+    }
+  ],
+  "end": "2026-12-21T09:27:35+08:00",
+  "thermalEnd": {
+    "at": "2026-12-21T09:27:35+08:00",
+    "reportedStatus": [
+      "0"
+    ],
+    "sensors": {
+      "cpu": {
+        "cpu0-thermal": [
+          32.7,
+          0
+        ],
+        "cpu1-thermal": [
+          33.1,
+          0
+        ],
+        "cpu2-thermal": [
+          31.5,
+          0
+        ],
+        "cpu3-thermal": [
+          33.5,
+          0
+        ],
+        "cpu4-bottom-thermal": [
+          33.1,
+          0
+        ],
+        "cpu4-top-thermal": [
+          33.8,
+          0
+        ],
+        "cpu5-bottom-thermal": [
+          32.7,
+          0
+        ],
+        "cpu5-top-thermal": [
+          32.3,
+          0
+        ],
+        "cpu6-bottom-thermal": [
+          32.7,
+          0
+        ],
+        "cpu6-top-thermal": [
+          33.1,
+          0
+        ],
+        "cpu7-bottom-thermal": [
+          32.7,
+          0
+        ],
+        "cpu7-top-thermal": [
+          33.1,
+          0
+        ]
+      },
+      "gpu": {
+        "gpu-bottom-thermal": [
+          28.7,
+          0
+        ],
+        "gpu-top-thermal": [
+          28.8,
+          0
+        ]
+      }
+    },
+    "battery": [
+      "USB powered: true",
+      "  level: 57",
+      "  voltage: 3815",
+      "  temperature: 170"
+    ]
+  },
+  "uninstalled": true,
+  "gateAfter": {
+    "time": "2026-12-21T09:27:36+08:00",
+    "bootTag": "bddaddd01ad2",
+    "dual": true,
+    "adbd": 715,
+    "interactive": true,
+    "screenOn": true,
+    "unlocked": true,
+    "muted": true,
+    "displayCount": 1,
+    "orientation": [
+      "1"
+    ],
+    "playing": 0
+  },
+  "rule": true
+}

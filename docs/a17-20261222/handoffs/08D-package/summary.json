@@ -1,0 +1,302 @@
+{
+  "reference": "37487d7c-c346-4d02-af34-43bcbcd80cd7",
+  "timezone": "Asia/Shanghai",
+  "base": "K2 + V11 + S03",
+  "lastVerifiedBeforeFlash": "2026-12-21T17:07:50+08:00",
+  "bootW01": {
+    "writeToolOK": true,
+    "rebootRequested": true,
+    "readbackVerified": false,
+    "bootVerified": false,
+    "rollbackPerformed": false
+  },
+  "vendorV12Written": false,
+  "images": {
+    "K2": {
+      "file": "live-1221-01a2965a-r6/ab30-dither-gc-pack/boot-ab30-dither-gc-01.img",
+      "bytes": 31666176,
+      "sha256": "df6d1f83b789e00a1acb04c98e7ee8366a2be8e8093ef48ca239661ac6be9594",
+      "status": "最后已验 boot_a，W01 的回退件"
+    },
+    "W01": {
+      "file": "live-1221-01a2965a-w08/w01/boot-K2-W01-e10d2031.img",
+      "bytes": 31670272,
+      "sha256": "e10d20310f07256bd2d9ddf6fe594c9600bdbaebc801e1437349f1ef3361c5db",
+      "status": "boot_a 写入工具返回成功，待回读"
+    },
+    "V11": {
+      "file": "live-1221-01a2965a-r6/vendor-tu03-hwc02-dc-aud02-hdr10pb-jdsp01-hz144l-egl10-hevcenc/vendor-TU03-HWC02-DC-AUD02-HDR10PB-JDSP01-HZ144L-EGL10-HEVCENC-7d86cd25.img",
+      "bytes": 111747072,
+      "sha256": "7d86cd25c4ce3360706fab47b38637c5f6e5c6b32187c32ad87096a5fa529a0a",
+      "status": "最后已验 vendor_a，本轮未写"
+    },
+    "S03": {
+      "file": "live-1221-01a2965a-r6/system-media32-hdr10p2-sf10/system-MEDIA32-HDR10P2-SF10-28978187.img",
+      "bytes": 1329352704,
+      "sha256": "289781872df1b479f399ab9c67202085c951a7bc91f76b5f7bc6620890c37bb9",
+      "status": "最后已验 system_a，本轮未写"
+    },
+    "V12": {
+      "file": "live-1221-01a2965a-w08/v12e/vendor-V12-WOW-aa429701.img",
+      "bytes": 111751168,
+      "sha256": "aa4297019b605f5e32cde3be6e6e7be8569ec4584e868ddc05490428aae5578d",
+      "status": "仅离线候选，未写"
+    }
+  },
+  "oldStackExperiments": [
+    {
+      "time": "2026-12-21T16:45:26+08:00",
+      "file": "usbtest-none-1797842742090030300.json",
+      "sha256": "a5c862f69a0c9cb0b1d812b0f5c58484e25307f0ad692afab6e7c04d4c3553de",
+      "mode": "disabled",
+      "suspend_s": 9.659490309,
+      "wake": "227 pm8xxx_rtc_alarm",
+      "usbPower": true,
+      "auto": false,
+      "requested": "none",
+      "eventSent": false,
+      "event": null,
+      "eventAt_s": null,
+      "sameAdbd": true,
+      "sameIp": true,
+      "samePort": false,
+      "oldWirelessAfter": false,
+      "sameTransport": false,
+      "wifiDelta": {
+        "assoc": 1,
+        "deauth": 1,
+        "fw": 1,
+        "changes": 2,
+        "success": 1,
+        "fail": 1
+      }
+    },
+    {
+      "time": "2026-12-21T16:46:44+08:00",
+      "file": "usbtest-adb-1797842809885565000.json",
+      "sha256": "bfef6df64ccabe140344db0568230c8a111d8cef412a6a0f49238dfc7b11b02e",
+      "mode": "unicast",
+      "suspend_s": 0.416246041,
+      "wake": "193 PCIe PME",
+      "usbPower": true,
+      "auto": false,
+      "requested": "adb",
+      "eventSent": false,
+      "event": null,
+      "eventAt_s": null,
+      "sameAdbd": true,
+      "sameIp": true,
+      "samePort": true,
+      "oldWirelessAfter": true,
+      "sameTransport": true,
+      "wifiDelta": {
+        "assoc": 0,
+        "deauth": 0,
+        "fw": 0,
+        "changes": 0,
+        "success": 1,
+        "fail": 1
+      }
+    },
+    {
+      "time": "2026-12-21T16:47:03+08:00",
+      "file": "usbtest-adb-1797842845255047600.json",
+      "sha256": "dff39f0ba4dcf15bbcdfd61cc9888413679fbcb5e20a0edd6b17f49ad9affa82",
+      "mode": "disconnect",
+      "suspend_s": 15.656535827,
+      "wake": "227 pm8xxx_rtc_alarm",
+      "usbPower": true,
+      "auto": false,
+      "requested": "adb",
+      "eventSent": true,
+      "event": {
+        "ok": false,
+        "error": "RuntimeError",
+        "elapsed": 5.938
+      },
+      "eventAt_s": 5.203,
+      "sameAdbd": true,
+      "sameIp": true,
+      "samePort": true,
+      "oldWirelessAfter": true,
+      "sameTransport": true,
+      "wifiDelta": {
+        "assoc": 0,
+        "deauth": 0,
+        "fw": 0,
+        "changes": 0,
+        "success": 1,
+        "fail": 1
+      }
+    },
+    {
+      "time": "2026-12-21T16:51:51+08:00",
+      "file": "usbtest-adb-1797843117100092700.json",
+      "sha256": "f2e9570b5b9cefe145305769ee3515b43a6688604a3483f94ee425b65b6f5dee",
+      "mode": "l3",
+      "suspend_s": 0.023003073,
+      "wake": "193 PCIe PME",
+      "usbPower": true,
+      "auto": false,
+      "requested": "adb",
+      "eventSent": false,
+      "event": null,
+      "eventAt_s": null,
+      "sameAdbd": true,
+      "sameIp": true,
+      "samePort": true,
+      "oldWirelessAfter": true,
+      "sameTransport": true,
+      "wifiDelta": {
+        "assoc": 0,
+        "deauth": 0,
+        "fw": 0,
+        "changes": 0,
+        "success": 1,
+        "fail": 1
+      }
+    },
+    {
+      "time": "2026-12-21T16:52:21+08:00",
+      "file": "usbtest-adb-1797843147125041800.json",
+      "sha256": "ec22c3c84595ef5e4c551b24175de70c986ab22438cbfbb8dc46241845263d05",
+      "mode": "data",
+      "suspend_s": 0.0,
+      "wake": "193 PCIe PME",
+      "usbPower": true,
+      "auto": false,
+      "requested": "adb",
+      "eventSent": false,
+      "event": null,
+      "eventAt_s": null,
+      "sameAdbd": true,
+      "sameIp": true,
+      "samePort": true,
+      "oldWirelessAfter": true,
+      "sameTransport": true,
+      "wifiDelta": {
+        "assoc": 0,
+        "deauth": 0,
+        "fw": 0,
+        "changes": 0,
+        "success": 1,
+        "fail": 1
+      }
+    },
+    {
+      "time": "2026-12-21T16:52:53+08:00",
+      "file": "usbtest-adb-1797843179325712900.json",
+      "sha256": "9e06d6fd96ab09699da2ae9c1104f097e6c013fd5eb59ac49111d64e76fda374",
+      "mode": "unicastip",
+      "suspend_s": 0.073627343,
+      "wake": "193 PCIe PME",
+      "usbPower": true,
+      "auto": true,
+      "requested": "adb",
+      "eventSent": false,
+      "event": null,
+      "eventAt_s": null,
+      "sameAdbd": true,
+      "sameIp": true,
+      "samePort": true,
+      "oldWirelessAfter": true,
+      "sameTransport": true,
+      "wifiDelta": {
+        "assoc": 0,
+        "deauth": 0,
+        "fw": 0,
+        "changes": 0,
+        "success": 1,
+        "fail": 0
+      }
+    },
+    {
+      "time": "2026-12-21T16:53:23+08:00",
+      "file": "usbtest-ping-1797843216875647300.json",
+      "sha256": "92ee0dd0551e525b004910544050c328a84cfb61bb04f54eba72dcaf16476170",
+      "mode": "icmp",
+      "suspend_s": 6.903451248,
+      "wake": "193 PCIe PME",
+      "usbPower": true,
+      "auto": true,
+      "requested": "ping",
+      "eventSent": true,
+      "event": {
+        "ok": true,
+        "elapsed": 0.1870000000053551
+      },
+      "eventAt_s": 7.031,
+      "sameAdbd": true,
+      "sameIp": true,
+      "samePort": true,
+      "oldWirelessAfter": true,
+      "sameTransport": true,
+      "wifiDelta": {
+        "assoc": 0,
+        "deauth": 0,
+        "fw": 0,
+        "changes": 0,
+        "success": 1,
+        "fail": 0
+      }
+    },
+    {
+      "time": "2026-12-21T16:53:42+08:00",
+      "file": "usbtest-adb-1797843227559705800.json",
+      "sha256": "d05b5287866e2e2ef17bc386af4c35be30c0b8e7d55db5b1ed56f24e562ae839",
+      "mode": "tcp",
+      "suspend_s": 0.032085625,
+      "wake": "193 PCIe PME",
+      "usbPower": true,
+      "auto": true,
+      "requested": "adb",
+      "eventSent": false,
+      "event": null,
+      "eventAt_s": null,
+      "sameAdbd": true,
+      "sameIp": true,
+      "samePort": true,
+      "oldWirelessAfter": true,
+      "sameTransport": true,
+      "wifiDelta": {
+        "assoc": 0,
+        "deauth": 0,
+        "fw": 0,
+        "changes": 0,
+        "success": 1,
+        "fail": 0
+      }
+    },
+    {
+      "time": "2026-12-21T16:54:16+08:00",
+      "file": "usbtest-adb-1797843263999657200.json",
+      "sha256": "1be14a875e9351222c1dfb121dae6224fc4be171a01e53776771ecf21dae017b",
+      "mode": "data",
+      "suspend_s": 0.0,
+      "wake": "193 PCIe PME",
+      "usbPower": true,
+      "auto": true,
+      "requested": "adb",
+      "eventSent": false,
+      "event": null,
+      "eventAt_s": null,
+      "sameAdbd": true,
+      "sameIp": true,
+      "samePort": true,
+      "oldWirelessAfter": true,
+      "sameTransport": true,
+      "wifiDelta": {
+        "assoc": 0,
+        "deauth": 0,
+        "fw": 0,
+        "changes": 0,
+        "success": 1,
+        "fail": 0
+      }
+    }
+  ],
+  "externalChecklistOnly": {
+    "job_id": "263e0f7d2fe353844f340cf51c794ce1",
+    "files": []
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "start": {
+    "time": "2026-12-21T03:31:41+08:00",
+    "bootTag": "a5f6819a782e",
+    "dual": true,
+    "adbd": 713,
+    "interactive": false,
+    "screenOn": false,
+    "unlocked": false,
+    "muted": false,
+    "displayCount": 1,
+    "orientation": [
+      "1"
+    ],
+    "playing": 0
+  },
+  "version": [
+    "6.18.65-tb371fc-android16-firststage",
+    "CP4A.261205.010"
+  ],
+  "runningModules": {
+    "tcpm": "480161bf5934e429c36a32caeffb575abcfb5a4a",
+    "panel_novatek_nt36523": "c0518c2bf3b810ab9d281f4d3e4e9a8945a560c5",
+    "qcom_pmic_tcpm": "3e43d4feca485722073d186556396969d7767242",
+    "phy_qcom_qmp_combo": "8771b94ada2f8f93e577533517d1f1fa1c779941",
+    "ps5169": "1f37d416b7ee6221d65cc4899a2454c73ca6b4e3",
+    "typec": "9214a6f65be2b9d45d37304f867107941edc46ac"
+  },
+  "kernelBuildID": "6d796a725c9275a926b50edfbbf6e5ea2dc2e498",
+  "vendorModules": {
+    "camcc-sm8250.ko": "cf366da91946bbe98edf09da9c351f01e28f5ebae96591dfcbb0dd1b3c83f683",
+    "fuse.ko": "b17570369460a22f93691ee92a3d9e104823101e3c5cbb8e71fc5f712fdcc842",
+    "hi1339_raw.ko": "cac832993c999297dee63c942679d43f03333075ad67047f9d227687d4657928",
+    "i2c-qcom-cci.ko": "854624b6a18e645dd3467f7e119df131c297e101e7748dd58e457b740a1bfd46",
+    "qcom-camss.ko": "9c1ecf698466f23fee2e33c4660610d949c7c9203aba787bf7a0525dbe364990",
+    "qcom_pd_mapper.ko": "400e892d106cabc2b1b998a6eaec19ae030ff2a60be822da2e530d203faf6b3c",
+    "qcom_q6v5_pas.ko": "c870baa34d14663726798df72080879e7c8f91a7a0344b55d66b45cb6d1dae79",
+    "s5k4h7.ko": "0e7b7530091cf81dbfa0eb2ffe94d65fc9ef587356b72e8b5c5137af00bd0e87",
+    "sdhci-msm.ko": "409da354820c96b49e7a0179ad1bcd299a40f85ca222376a547e846820482de8",
+    "snd-soc-tfa98xx.ko": "490108bd2ceec3c9d32fc1d554e01171c3f39a395278cbaf463dc69e64891f7f",
+    "tb371fc_ctn730.ko": "5bc2a21ea49875449b116ec88c5ec6daec6e7584719f5a566aad48f827d85768",
+    "tb371fc_firstcard_listen.ko": "c577a10e140ef231affcd477cc27478ea0058ffe0c95a0b7ddeae0e8b7780e79",
+    "tb371fc_gt9772.ko": "61435fcddd83d4807c3f71f50a8c2213b00134bce1073cc5fd1bcbfe8e6eb05b",
+    "tb371fc_smb1396_pps.ko": "f4ddc7889c62ef633a3816809a43a0b67dcd43ffff859cca2f56af9a6d9f168c",
+    "videobuf2-dma-sg.ko": "2fe21887cde524023735311a176033ca151899180e4bad3227e77095e06c6c12"
+  },
+  "panelCompatible": [
+    "lenovo,tb371fc-tianma-nt36532",
+    "novatek,nt36523"
+  ],
+  "panelDriver": "panel-novatek-nt36523",
+  "DSI": [
+    "connected",
+    "disabled",
+    "Maximum: 8",
+    "2944x1840",
+    "2944x1840",
+    "2944x1840"
+  ],
+  "sf": [
+    "mDisplayModePtr={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}",
+    "        ColorMode::NATIVE",
+    "        {id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}",
+    "        {id=1, hwcId=3, resolution=2944x1840, vsyncRate=120.00 Hz, dpi=272.91x272.91, group=2, vrrConfig=N/A, hdrOutputType=SDR}",
+    "        {id=2, hwcId=4, resolution=2944x1840, vsyncRate=60.00 Hz, dpi=272.91x272.91, group=3, vrrConfig=N/A, hdrOutputType=SDR}",
+    "    ColorMode::NATIVE (0)",
+    "    Current color mode: ColorMode::NATIVE (0)",
+    "    activeMode={id=0, hwcId=2, resolution=2944x1840, vsyncRate=144.00 Hz, dpi=272.91x272.91, group=1, vrrConfig=N/A, hdrOutputType=SDR}",
+    "   HWC Support: wideColorGamut=false hdr10plus=false hdr10=false hlg=false dv=false metadata=0"
+  ],
+  "display": [
+    "mCurrentOrientation=1",
+    "    mActiveModeId=1",
+    "      DisplayModeRecord{mMode={id=1, parentModeId=-1, sfModeId=0, flags=, width=1840, height=2944, fps=144.00002, vsync=144.00002, alternativeRefreshRates=[], supportedHdrTypes=[]}}",
+    "      DisplayModeRecord{mMode={id=2, parentModeId=-1, sfModeId=1, flags=, width=1840, height=2944, fps=120.00001, vsync=120.00001, alternativeRefreshRates=[], supportedHdrTypes=[]}}",
+    "      DisplayModeRecord{mMode={id=3, parentModeId=-1, sfModeId=2, flags=, width=1840, height=2944, fps=60.0, vsync=60.0, alternativeRefreshRates=[], supportedHdrTypes=[]}}",
+    "    mSupportedColorModes=[0]"
+  ],
+  "hdr": [
+    "HdrCapabilities{mSupportedHdrTypes=[], mMaxLuminance=500.0, mMaxAverageLuminance=500.0, mMinLuminance=0.0}"
+  ],
+  "hwc": "93957620c834de35b5f8eba78b1e71acec5c4820e6ff0edbffcb8bbaaca587a7  /vendor/bin/hw/android.hardware.composer.hwc3-service.drm",
+  "kernelConfigSHA": "9b1d2bcd46ddba3faf56282838d068d6f78be115c7b30374ed54051fec92a1c3",
+  "end": "2026-12-21T03:31:42+08:00"
+}

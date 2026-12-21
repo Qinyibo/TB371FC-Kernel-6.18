@@ -1,0 +1,101 @@
+=== 1. HEALTH & DUAL ADB ===
+BOOT_ID=cf31930b-9633-4b95-a2f4-3fd3079750d1
+WAKE=  mWakefulness=Asleep
+VOL=[V] volume is 1 in range [0..15]
+TLS=1
+=== 2. TOMBSTONES ===
+total 12252
+drwxrwxr-x  2 system     system   4096 2026-12-20 06:26:11.770997934 -1100 .
+drwxrwx--x 54 system     system   4096 2026-12-09 21:59:25.696174218 -1100 ..
+-rw-rw-r--  1 tombstoned system 253964 2026-12-15 16:21:40.159999995 -1100 tombstone_00
+-rw-rw-r--  1 tombstoned system 154667 2026-12-15 16:21:40.151999995 -1100 tombstone_00.pb
+-rw-rw-r--  1 tombstoned system 255610 2026-12-15 17:14:25.003998788 -1100 tombstone_01
+-rw-rw-r--  1 tombstoned system 155700 2026-12-15 17:14:24.995998788 -1100 tombstone_01.pb
+-rw-rw-r--  1 tombstoned system 256172 2026-12-15 17:41:47.511999958 -1100 tombstone_02
+-rw-rw-r--  1 tombstoned system 156049 2026-12-15 17:41:47.499999958 -1100 tombstone_02.pb
+-rw-rw-r--  1 tombstoned system  61906 2026-12-20 04:27:15.793670386 -1100 tombstone_03
+-rw-rw-r--  1 tombstoned system  21640 2026-12-20 04:27:15.793670386 -1100 tombstone_03.pb
+-rw-rw-r--  1 tombstoned system  61799 2026-12-20 06:26:11.642997934 -1100 tombstone_04
+-rw-rw-r--  1 tombstoned system  21623 2026-12-20 06:26:11.638997934 -1100 tombstone_04.pb
+-rw-rw-r--  1 tombstoned system 249697 2026-12-15 06:33:33.490666559 -1100 tombstone_05
+-rw-rw-r--  1 tombstoned system 152300 2026-12-15 06:33:33.482666559 -1100 tombstone_05.pb
+-rw-rw-r--  1 tombstoned system 249839 2026-12-15 06:34:07.238666546 -1100 tombstone_06
+-rw-rw-r--  1 tombstoned system 152399 2026-12-15 06:34:07.230666546 -1100 tombstone_06.pb
+-rw-rw-r--  1 tombstoned system 256209 2026-12-15 06:37:42.366999996 -1100 tombstone_07
+-rw-rw-r--  1 tombstoned system 156151 2026-12-15 06:37:42.354999996 -1100 tombstone_07.pb
+-rw-rw-r--  1 tombstoned system 260897 2026-12-15 06:47:31.622999771 -1100 tombstone_08
+=== 3. DROPBOX (SYSTEM_SERVER / CRASH / BOOT / WATCHDOG) ===
+total 16
+drwx------  2 system system 249856 2026-12-20 20:56:42.219517291 -1100 .
+drwxrwxr-x 37 system system   8192 2026-12-20 20:56:44.484999999 -1100 ..
+-rw-------  1 system system   2503 2026-12-20 20:56:42.219517291 -1100 system_app_strictmode@1797839802219.txt
+=== 4. ANR & MISC RECOVERY ===
+/data/anr:
+total 824
+drwxrwxr-x  2 system system   8192 2026-12-14 21:32:49.761444508 -1100 .
+drwxrwx--x 54 system system   4096 2026-12-09 21:59:25.696174218 -1100 ..
+-rw-------  1 system system 824537 2026-12-14 21:32:49.761444508 -1100 anr_2026-12-14-21-32-47-259
+-rw-------  1 system system    126 2026-12-14 00:19:09.471620786 -1100 temp_anr_1653206505408169164.txt
+
+/data/misc/recovery:
+total 17
+drwxrwx---  3 system log  3452 1969-12-31 13:00:16.519716452 -1100 .
+drwxrwx--t 68 system misc 3452 1969-12-31 13:01:41.651999961 -1100 ..
+drwxrwx---  2 system log  3452 1969-12-31 13:00:16.521140879 -1100 proc
+-r--r-----  1 system log    66 1970-02-20 10:17:35.951999998 -1100 ro.build.fingerprint
+-r--r-----  1 system log    66 1970-02-20 10:17:35.951999998 -1100 ro.build.fingerprint.1
+=== 5. RESOURCE CACHE ===
+-rw-r--r--  1 root   root     712 1969-12-31 13:00:36.733108215 -1100 system@product@overlay@framework-res__lineage_arm64_bvN4__auto_generated_rro_product.apk@idmap
+-rw-r--r--  1 root   root     204 1969-12-31 13:20:39.247062183 -1100 system@product@overlay@framework-res__tb371fc__auto_generated_rro_product.apk@idmap
+-rw-r--r--  1 root   root     176 1970-02-14 12:18:16.537414685 -1100 vendor@overlay@TB371FCFramework.apk@idmap
+-rw-r--r--  1 system system   188 1970-02-14 08:42:15.046514476 -1100 vendor@overlay@TB371FCLauncher.apk@idmap
+-rw-r--r--  1 system system   168 1970-02-12 19:15:24.997233486 -1100 vendor@overlay@TB371FCSettings.apk@idmap
+-rw-r--r--  1 system system   208 1970-02-14 22:51:15.783982497 -1100 vendor@overlay@TB371FCWifi.apk@idmap
+=== 6. CHECK LAST DROPBOX CRASH IF ANY FROM TODAY ===
+--- DROPBOX: /data/system/dropbox/system_app_strictmode@1797839802219.txt ---
+SystemUptimeMs: 24839
+Process: com.android.calendar
+PID: 1716
+UID: 10221
+Frozen: false
+Flags: 0x3089be45
+Package: com.android.calendar v37 (DEV)
+Build: lenovo/tb371fc/tb371fc:DEV/CP4A.261205.010/eng:userdebug/test-keys
+System-App: true
+Uptime-Millis: 24814
+
+android.os.strictmode.ContentUriWithoutPermissionViolation: content://com.android.calendar exposed beyond app through Intent.getData() without permission grant flags; did you forget FLAG_GRANT_READ_URI_PERMISSION?
+	at android.os.StrictMode.onContentUriWithoutPermission(StrictMode.java:2669)
+	at android.net.Uri.checkContentUriWithoutPermission(Uri.java:2410)
+	at android.content.Intent.prepareToLeaveProcess(Intent.java:13284)
+	at android.content.Intent.prepareToLeaveProcess(Intent.java:13225)
+	at android.content.Intent.prepareToLeaveProcess(Intent.java:13216)
+	at android.app.PendingIntent.getBroadcastAsUser(PendingIntent.java:768)
+	at android.app.PendingIntent.getBroadcast(PendingIntent.java:753)
+	at com.android.calendar.widget.CalendarAppWidgetProvider$Companion.getUpdateIntent(CalendarAppWidgetProvider.kt:189)
+	at com.android.calendar.widget.CalendarAppWidgetService$CalendarFactory.onLoadComplete(CalendarAppWidgetService.kt:527)
+	at com.android.calendar.widget.CalendarAppWidgetService$CalendarFactory.onLoadComplete(CalendarAppWidgetService.kt:134)
+	at android.content.Loader.deliverResult(Loader.java:157)
+	at android.content.CursorLoader.deliverResult(CursorLoader.java:117)
+	at android.content.CursorLoader.deliverResult(CursorLoader.java:47)
+=== 7. CHECK LOGCAT RECOVERY/RESCUE/IDMAP ===
+02-20 10:17:34.819     0     0 I init    : Parsing file /system/etc/init/idmap2d.rc...
+02-20 10:17:38.482     0     0 I init    : starting service 'idmap2d'...
+02-20 10:17:38.488     0     0 I init    : ... started service 'idmap2d' has pid 698
+02-20 10:17:40.587   795   795 D OverlayManager: splitting 13 IdmapParams using max size of 65536
+02-20 10:17:40.587   795   795 D OverlayManager: 0: 13 IdmapParams
+02-20 10:17:40.587   795   795 I Watchdog: Pausing HandlerChecker: main thread for reason: idmap creation may be slow. Pause count: 1
+02-20 10:17:40.619   795   795 I Watchdog: Resuming HandlerChecker: main thread for reason: idmap creation may be slow. Pause count: 0
+12-09 21:59:24.524   795   795 I RescueParty: Factory reset disabled status: false
+12-09 21:59:25.816  1072  1072 D NavigationModeController:     /vendor/overlay/TB371FCFramework.apk
+12-09 21:59:25.822  1072  1072 D NavigationModeController:     /vendor/overlay/TB371FCFramework.apk
+12-09 21:59:35.554     0     0 I init    : Sending SIGKILL to service 'idmap2d' (pid 698) process group...
+12-09 21:59:35.551   795  1135 W OverlayManager: service 'idmap' died
+12-09 21:59:35.560     0     0 I init    : Control message: Processed ctl.stop for 'idmap2d' from pid: 795 (system_server)
+12-09 21:59:35.561     0     0 I init    : Service 'idmap2d' (pid 698) received SIGKILL
+12-20 20:56:45.391   722   722 I adbd    : echo "=== 3. DROPBOX (SYSTEM_SERVER / CRASH / BOOT / WATCHDOG) ==="
+12-20 20:56:45.391   722   722 I adbd    : echo "=== 7. CHECK LOGCAT RECOVERY/RESCUE/IDMAP ==="
+12-20 20:56:45.391   722   722 I adbd    : logcat -d -b all | grep -iE '"'"'TB371FCFramework|idmap|RescueParty|apexd.*fail|system_server.*crash'"'"' | tail -n 20 || true
+=== 8. CHECK DISPLAY SETTINGS & CURRENT REFRESH RATE ===
+    mDefaultRefreshRate: 60.0
+    mDefaultPeakRefreshRate: 144.0

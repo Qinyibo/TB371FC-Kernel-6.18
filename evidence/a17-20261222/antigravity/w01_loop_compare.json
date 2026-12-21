@@ -1,0 +1,125 @@
+[
+  {
+    "name": "tcp_port_quiet_20s",
+    "usbAt": 13.5,
+    "triggerAt": null,
+    "event": null,
+    "success_delta": 2,
+    "fw_delta": 0,
+    "deauth_delta": 0,
+    "assoc_delta": 0,
+    "same_adbd": true,
+    "same_ip": true,
+    "same_port": true,
+    "tls_after": {
+      "ok": true,
+      "elapsed": 0.172
+    },
+    "log": [
+      "wakeup using \"no\" from /dev/rtc0 at Fri Feb 20 12:34:12 1970",
+      "ITER=1 ENTER 1797847959.097981017",
+      "MEM_ERR=1",
+      "ITER=1 EXIT dur=[0.595970938 0.000000000] rsn=[193 PCIe PME] 1797847959.727392058",
+      "ITER=2 ENTER 1797847959.735889350",
+      "ITER=2 EXIT dur=[0.741540781 11.119167496] rsn=[193 PCIe PME] 1797847971.638716012",
+      "ITER=3 ENTER 1797847971.647524241",
+      "MEM_ERR=1",
+      "ITER=3 EXIT dur=[0.158659375 0.000000000] rsn=[Abort: Device a600000.usb failed to suspend: error -16] 1797847971.836699137",
+      "ITER=4 ENTER 1797847971.844430804",
+      "MEM_ERR=1",
+      "ITER=4 EXIT dur=[0.184225417 0.000000000] rsn=[Abort: Device a600000.usb failed to suspend: error -16] 1797847972.088617314",
+      "ITER=5 ENTER 1797847972.101206689",
+      "MEM_ERR=1",
+      "ITER=5 EXIT dur=[0.147288177 0.000000000] rsn=[Abort: Device a600000.usb failed to suspend: error -16] 1797847972.285904918",
+      "ITER=6 ENTER 1797847972.309788772",
+      "MEM_ERR=1",
+      "ITER=6 EXIT dur=[0.164309792 0.000000000] rsn=[Abort: Device a600000.usb failed to suspend: error -16] 1797847972.518569866",
+      "RESTORED"
+    ]
+  },
+  {
+    "name": "tcp_any_quiet_20s",
+    "usbAt": 19.625,
+    "triggerAt": null,
+    "event": null,
+    "success_delta": 3,
+    "fw_delta": 0,
+    "deauth_delta": 0,
+    "assoc_delta": 0,
+    "same_adbd": true,
+    "same_ip": true,
+    "same_port": true,
+    "tls_after": {
+      "ok": true,
+      "elapsed": 0.078
+    },
+    "log": [
+      "wakeup using \"no\" from /dev/rtc0 at Fri Feb 20 12:34:28 1970",
+      "ITER=1 ENTER 1797847975.996417208",
+      "ITER=1 EXIT dur=[0.587856458 0.171370364] rsn=[193 PCIe PME] 1797847976.785533614",
+      "ITER=2 ENTER 1797847976.793400437",
+      "ITER=2 EXIT dur=[0.767151771 11.137647496] rsn=[193 PCIe PME] 1797847988.726754703",
+      "ITER=3 ENTER 1797847988.734728349",
+      "ITER=3 EXIT dur=[0.737572656 5.051321196] rsn=[227 pm8xxx_rtc_alarm] 1797847994.585365742",
+      "RESTORED"
+    ]
+  },
+  {
+    "name": "w01_default_mac_quiet_20s",
+    "usbAt": 2.859,
+    "triggerAt": null,
+    "event": null,
+    "success_delta": 2,
+    "fw_delta": 0,
+    "deauth_delta": 0,
+    "assoc_delta": 0,
+    "same_adbd": true,
+    "same_ip": true,
+    "same_port": true,
+    "tls_after": {
+      "ok": true,
+      "elapsed": 0.141
+    },
+    "log": [
+      "wakeup using \"no\" from /dev/rtc0 at Fri Feb 20 12:34:51 1970",
+      "ITER=1 ENTER 1797847999.063570324",
+      "ITER=1 EXIT dur=[0.530448281 0.000000000] rsn=[193 PCIe PME] 1797847999.643612407",
+      "ITER=2 ENTER 1797847999.651856938",
+      "ITER=2 EXIT dur=[0.724784322 0.808982343] rsn=[193 PCIe PME] 1797848001.218785374",
+      "ITER=3 ENTER 1797848001.226169853",
+      "MEM_ERR=1",
+      "ITER=3 EXIT dur=[0.184819844 0.000000000] rsn=[Abort: Device a600000.usb failed to suspend: error -16] 1797848001.444179541",
+      "ITER=4 ENTER 1797848001.453104749",
+      "MEM_ERR=1",
+      "ITER=4 EXIT dur=[0.164229844 0.000000000] rsn=[Abort: Device a600000.usb failed to suspend: error -16] 1797848001.682889124",
+      "ITER=5 ENTER 1797848001.691696364",
+      "MEM_ERR=1"
+    ]
+  },
+  {
+    "name": "tcp_any_wake_adb_at_10s",
+    "usbAt": 27.422,
+    "triggerAt": 10.032,
+    "event": {
+      "ok": false,
+      "elapsed": 1.032
+    },
+    "success_delta": 1,
+    "fw_delta": 0,
+    "deauth_delta": 0,
+    "assoc_delta": 0,
+    "same_adbd": true,
+    "same_ip": true,
+    "same_port": true,
+    "tls_after": {
+      "ok": true,
+      "elapsed": 0.063
+    },
+    "log": [
+      "wakeup using \"no\" from /dev/rtc0 at Fri Feb 20 12:35:02 1970",
+      "ITER=1 ENTER 1797848005.601008393",
+      "ITER=1 EXIT dur=[0.587576302 25.282689417] rsn=[227 pm8xxx_rtc_alarm] 1797848031.512252081",
+      "RESTORED"
+    ]
+  }
+]

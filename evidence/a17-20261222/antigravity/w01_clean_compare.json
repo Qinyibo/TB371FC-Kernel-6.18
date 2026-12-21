@@ -1,0 +1,98 @@
+[
+  {
+    "name": "tcp_any_quiet_18s",
+    "probe": "none",
+    "usbAt": 1.313,
+    "triggerAt": null,
+    "event": null,
+    "success_delta": 0,
+    "fail_delta": 0,
+    "fw_delta": 0,
+    "deauth_delta": 0,
+    "assoc_delta": 0,
+    "same_adbd": true,
+    "same_ip": true,
+    "same_port": true,
+    "duration": "0.044027292 0.000000000",
+    "reason": "Abort: Device a600000.usb failed to suspend: error -16",
+    "wake_lock": "w01cmp",
+    "tls_after": {
+      "ok": true,
+      "elapsed": 0.109
+    },
+    "trace": [
+      "[ 2121.349374] PM: suspend exit",
+      "[ 2121.360901] init: Untracked process (pid: 4281 name: (sh) ppid: 1 pgrp: 4281 state: Z) did not have an associated service entry and will not be reaped",
+      "[ 2125.769234] PM: suspend entry (s2idle)",
+      "[ 2125.811832] PM: suspend exit",
+      "[ 2125.826663] init: Untracked process (pid: 4394 name: (sh) ppid: 1 pgrp: 4394 state: Z) did not have an associated service entry and will not be reaped",
+      "[ 2130.948406] PM: suspend entry (s2idle)",
+      "[ 2131.000133] PM: suspend exit",
+      "[ 2131.012418] init: Untracked process (pid: 4505 name: (sh) ppid: 1 pgrp: 4505 state: Z) did not have an associated service entry and will not be reaped"
+    ]
+  },
+  {
+    "name": "tcp_any_wake_adb_7s",
+    "probe": "adb",
+    "usbAt": 1.328,
+    "triggerAt": null,
+    "event": null,
+    "success_delta": 0,
+    "fail_delta": 0,
+    "fw_delta": 0,
+    "deauth_delta": 0,
+    "assoc_delta": 0,
+    "same_adbd": true,
+    "same_ip": true,
+    "same_port": true,
+    "duration": "0.061197187 0.000000000",
+    "reason": "Abort: Device a600000.usb failed to suspend: error -16",
+    "wake_lock": "w01cmp",
+    "tls_after": {
+      "ok": true,
+      "elapsed": 0.11
+    },
+    "trace": [
+      "[ 2125.811832] PM: suspend exit",
+      "[ 2125.826663] init: Untracked process (pid: 4394 name: (sh) ppid: 1 pgrp: 4394 state: Z) did not have an associated service entry and will not be reaped",
+      "[ 2130.948406] PM: suspend entry (s2idle)",
+      "[ 2131.000133] PM: suspend exit",
+      "[ 2131.012418] init: Untracked process (pid: 4505 name: (sh) ppid: 1 pgrp: 4505 state: Z) did not have an associated service entry and will not be reaped",
+      "[ 2162.590847] PM: suspend entry (s2idle)",
+      "[ 2162.665048] PM: suspend exit",
+      "[ 2162.678862] init: Untracked process (pid: 4628 name: (sh) ppid: 1 pgrp: 4628 state: Z) did not have an associated service entry and will not be reaped"
+    ]
+  },
+  {
+    "name": "w01_default_mac_quiet_18s",
+    "probe": "none",
+    "usbAt": 1.547,
+    "triggerAt": null,
+    "event": null,
+    "success_delta": 0,
+    "fail_delta": 0,
+    "fw_delta": 0,
+    "deauth_delta": 0,
+    "assoc_delta": 0,
+    "same_adbd": true,
+    "same_ip": true,
+    "same_port": true,
+    "duration": "0.037399062 0.000000000",
+    "reason": "Abort: Device a600000.usb failed to suspend: error -16",
+    "wake_lock": "w01cmp",
+    "tls_after": {
+      "ok": true,
+      "elapsed": 0.156
+    },
+    "trace": [
+      "[ 2131.000133] PM: suspend exit",
+      "[ 2131.012418] init: Untracked process (pid: 4505 name: (sh) ppid: 1 pgrp: 4505 state: Z) did not have an associated service entry and will not be reaped",
+      "[ 2162.590847] PM: suspend entry (s2idle)",
+      "[ 2162.665048] PM: suspend exit",
+      "[ 2162.678862] init: Untracked process (pid: 4628 name: (sh) ppid: 1 pgrp: 4628 state: Z) did not have an associated service entry and will not be reaped",
+      "[ 2167.527879] PM: suspend entry (s2idle)",
+      "[ 2167.574593] PM: suspend exit",
+      "[ 2167.590122] init: Untracked process (pid: 4744 name: (sh) ppid: 1 pgrp: 4744 state: Z) did not have an associated service entry and will not be reaped"
+    ]
+  }
+]

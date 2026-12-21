@@ -1,0 +1,30 @@
+{
+  "worker": "bfa548f16a814d6892cb52c7a9f8467f59429934a18a3ecb5441e096784eac81",
+  "archive": "cda26b39dbe51f2fed139860d0e913df6803e7ffbbc7c9e53b696e9dfd979e63",
+  "variants": {
+    "terminalB": {
+      "path": "packages/SystemUI/src/com/android/systemui/statusbar/pipeline/shared/ui/composable/StatusBarRoot.kt",
+      "before": "3a99d559ff69cf376a2f125a65f24f19fd75c53118b439591b8407af3670034d",
+      "after": "0d99ded0afa59b917ab42c3fdd39fe4514a7e132531b765160c5ba1a82076f0a",
+      "patch": "9a88144715738353ab105ba1730a1f85338409a9d563bfc8405fd24cd5d6c896"
+    },
+    "travel": {
+      "path": "packages/SystemUI/src/com/android/systemui/statusbar/pipeline/shared/ui/composable/StatusBarRoot.kt",
+      "before": "3a99d559ff69cf376a2f125a65f24f19fd75c53118b439591b8407af3670034d",
+      "after": "e826b19277c301da7495fd4fa9e4b50a99444f5d23d59e018ffa2ce08b0f85c5",
+      "patch": "5a11352d2342687bbf3243f773bf6165c05d126477ed4238a24dff4ce7da62db"
+    },
+    "jointB": {
+      "path": "packages/SystemUI/src/com/android/systemui/statusbar/pipeline/shared/ui/composable/StatusBarRoot.kt",
+      "before": "3a99d559ff69cf376a2f125a65f24f19fd75c53118b439591b8407af3670034d",
+      "after": "745acaf2b5a863eb19da72d47adfa7ee42b05fce513fae4b90b32233c9d58f6a",
+      "patch": "a665941d9541e87546ef052a9f91cf5f91f1088704832e0ec8b38c1594a0cbdd"
+    },
+    "group": {
+      "path": "packages/SystemUI/src/com/android/systemui/statusbar/pipeline/shared/ui/composable/StatusBarRoot.kt",
+      "before": "3a99d559ff69cf376a2f125a65f24f19fd75c53118b439591b8407af3670034d",
+      "after": "0067cfdc8ab1f9ecff6c82c3a12136578e6febfe84682d3f35a59bf1ec2593e2",
+      "patch": "c710a4d0e03fff769ef115e892756b5adc08133b9d3c9a6b4735e8a1c583cbd5"
+    }
+  }
+}

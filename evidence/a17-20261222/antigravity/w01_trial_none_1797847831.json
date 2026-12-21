@@ -1,0 +1,151 @@
+{
+  "mode": "enable_tcp14_psh_only",
+  "probe": "none",
+  "delay": 0.0,
+  "rtc": 20,
+  "auto": false,
+  "usbDetached": true,
+  "usbAt": 1.75,
+  "triggerAt": null,
+  "event": null,
+  "before": {
+    "uptime": "2125.21",
+    "screen": "Asleep",
+    "mem": "[s2idle]",
+    "success": "7",
+    "fail": "0",
+    "reason": "193 PCIe PME;",
+    "duration": "0.620358906 0.002696926",
+    "rtc": "",
+    "usb": "configured",
+    "level": "81",
+    "volt": "4180000",
+    "temp": "148",
+    "wake": "enabled",
+    "wow": "1",
+    "wow_line": "WoWLAN is enabled:| * wake up on disconnect| * wake up on GTK rekeying failure| * wake up on packet offset: 14 pattern: 45:--:--:--:--:--:--:--:--:06:--:--:--:--:--:--:--:--:--:--:--:--:8c:cb:--:--:--:--:--:--:--:--:--:18|",
+    "changes": "2",
+    "link": "up",
+    "addr": "1",
+    "route": "1",
+    "deauth": "0",
+    "assoc": "1",
+    "fw": "1",
+    "err": "0",
+    "pme": "0",
+    "tls_port": "36043",
+    "ip": "<LAN_IP>",
+    "adbd": "724",
+    "supp": "1050",
+    "power_off": "N",
+    "last_dev": "",
+    "last_step": "",
+    "rx_pkts": "4060",
+    "tx_pkts": "2524",
+    "rx_bytes": "454781"
+  },
+  "after": {
+    "uptime": "2127.79",
+    "screen": "Asleep",
+    "mem": "[s2idle]",
+    "success": "8",
+    "fail": "0",
+    "reason": "193 PCIe PME;",
+    "duration": "0.542942396 0.081439582",
+    "rtc": "4404724",
+    "usb": "configured",
+    "level": "81",
+    "volt": "4168000",
+    "temp": "148",
+    "wake": "enabled",
+    "wow": "1",
+    "wow_line": "WoWLAN is enabled:| * wake up on disconnect| * wake up on GTK rekeying failure| * wake up on packet offset: 14 pattern: 45:--:--:--:--:--:--:--:--:06:--:--:--:--:--:--:--:--:--:--:--:--:8c:cb:--:--:--:--:--:--:--:--:--:18|",
+    "changes": "2",
+    "link": "up",
+    "addr": "1",
+    "route": "1",
+    "deauth": "0",
+    "assoc": "1",
+    "fw": "1",
+    "err": "0",
+    "pme": "0",
+    "tls_port": "36043",
+    "ip": "<LAN_IP>",
+    "adbd": "724",
+    "supp": "1050",
+    "power_off": "N",
+    "last_dev": "",
+    "last_step": "",
+    "rx_pkts": "4118",
+    "tx_pkts": "2642",
+    "rx_bytes": "459834"
+  },
+  "delta": {
+    "uptime": [
+      "2125.21",
+      "2127.79"
+    ],
+    "success": [
+      "7",
+      "8"
+    ],
+    "duration": [
+      "0.620358906 0.002696926",
+      "0.542942396 0.081439582"
+    ],
+    "rtc": [
+      "",
+      "4404724"
+    ],
+    "volt": [
+      "4180000",
+      "4168000"
+    ],
+    "rx_pkts": [
+      "4060",
+      "4118"
+    ],
+    "tx_pkts": [
+      "2524",
+      "2642"
+    ],
+    "rx_bytes": [
+      "454781",
+      "459834"
+    ]
+  },
+  "sameAdbd": true,
+  "sameIp": true,
+  "samePort": true,
+  "originalTlsAfter": {
+    "ok": true,
+    "elapsed": 0.172
+  },
+  "trace": [
+    "[ 1909.325590] PM: suspend exit",
+    "[ 1938.511830] PM: suspend entry (s2idle)",
+    "[ 1938.644332] PM: pm_system_irq_wakeup: 193 triggered PCIe PME",
+    "[ 1939.060729] Resume caused by IRQ 193, PCIe PME",
+    "[ 1939.060770] PM: suspend exit",
+    "[ 1962.497760] PM: suspend entry (s2idle)",
+    "[ 1962.633033] PM: pm_system_irq_wakeup: 227 triggered pm8xxx_rtc_alarm",
+    "[ 1963.045873] Resume caused by IRQ 227, pm8xxx_rtc_alarm",
+    "[ 1963.046250] PM: suspend exit",
+    "[ 2002.546344] PM: suspend entry (s2idle)",
+    "[ 2002.672256] PM: pm_system_irq_wakeup: 193 triggered PCIe PME",
+    "[ 2003.085668] Resume caused by IRQ 193, PCIe PME",
+    "[ 2003.085764] PM: suspend exit",
+    "[ 2031.861067] PM: suspend entry (s2idle)",
+    "[ 2032.013526] PM: pm_system_irq_wakeup: 227 triggered pm8xxx_rtc_alarm",
+    "[ 2032.432183] Resume caused by IRQ 227, pm8xxx_rtc_alarm",
+    "[ 2032.432272] PM: suspend exit",
+    "[ 2047.448263] PM: suspend entry (s2idle)",
+    "[ 2047.654046] PM: pm_system_irq_wakeup: 193 triggered PCIe PME",
+    "[ 2048.073629] Resume caused by IRQ 193, PCIe PME",
+    "[ 2048.073680] PM: suspend exit",
+    "[ 2092.591326] PM: suspend entry (s2idle)",
+    "[ 2092.731556] PM: pm_system_irq_wakeup: 193 triggered PCIe PME",
+    "[ 2093.141037] Resume caused by IRQ 193, PCIe PME",
+    "[ 2093.142339] PM: suspend exit"
+  ]
+}

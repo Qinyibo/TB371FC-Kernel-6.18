@@ -1,0 +1,123 @@
+=== grep tb371fc audio service ===
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/sepolicy/file_contexts_test:3:/vendor/bin/hw/android.hardware.audio.service-aidl.tb371fc hal_audio_default_exec
+=== find apexkey ===
+total 32
+drwxr-xr-x  2 1000 1000 4096 Dec 20 18:31 .
+drwxr-xr-x 58 1000 1000 4096 Dec 20 18:31 ..
+-rw-r--r--  1 1000 1000 1230 Dec 20 18:31 Android.bp
+-rw-r--r--  1 1000 1000   47 Dec 20 18:31 OWNERS
+-rw-r--r--  1 1000 1000 1032 Dec 20 18:31 com.android.hardware.avbpubkey
+-rw-r--r--  1 1000 1000 3272 Dec 20 18:31 com.android.hardware.pem
+-rw-r--r--  1 1000 1000 2375 Dec 20 18:31 com.android.hardware.pk8
+-rw-r--r--  1 1000 1000 2110 Dec 20 18:31 com.android.hardware.x509.pem
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/apexkey/com.android.hardware.pem
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/apexkey/com.android.hardware.pk8
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/apexkey/com.android.hardware.avbpubkey
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/apexkey/com.android.hardware.x509.pem
+=== check apexer/deapexer/debugfs/avbtool in prebuilts or system ===
+/var/tmp/role47-01a293b9/ubuntu/work/system/apex/tools/apexer_with_trim_preprocessing.py
+/var/tmp/role47-01a293b9/ubuntu/work/system/apex/tools/deapexer.py
+/var/tmp/role47-01a293b9/ubuntu/work/system/apex/tools/apexer_wrapper_utils.py
+/var/tmp/role47-01a293b9/ubuntu/work/system/apex/apexer
+/var/tmp/role47-01a293b9/ubuntu/work/system/apex/apexer/apexer_test.py
+/var/tmp/role47-01a293b9/ubuntu/work/system/apex/apexer/apexer.py
+=== check out/soong host tools ===
+total 13020016
+drwxr-xr-x  19 1000 1000      12288 Dec 21 02:41 .
+drwxr-xr-x  18 1000 1000       4096 Dec 21 02:41 ..
+drwxr-xr-x  20 1000 1000       4096 Dec 21 04:32 .intermediates
+-rw-r--r--   1 1000 1000     172393 Dec 21 02:35 .kati_stamp.preconfig.tb371fc
+-rw-r--r--   1 1000 1000     518576 Dec 21 02:35 .kati_stamp.productconfig.tb371fc
+-rw-r--r--   1 1000 1000     175522 Dec 20 19:47 .kati_stamp.user_09ce8afcada43afaf9a516040498857d.tb371fc
+-rw-r--r--   1 1000 1000       1734 Dec 20 21:01 .siso_config
+-rw-r--r--   1 1000 1000         16 Dec 20 21:01 .siso_deps
+-rw-r--r--   1 1000 1000         88 Dec 20 21:01 .siso_failed_targets
+-rw-r--r--   1 1000 1000         35 Dec 20 21:01 .siso_filegroups
+-rw-------   1 1000 1000     175457 Dec 20 19:51 .siso_fs_state
+-rw-------   1 1000 1000     174700 Dec 20 19:50 .siso_fs_state.0
+-rw-r--r--   1 1000 1000         25 Dec 20 21:01 .siso_fs_state.journal
+-rw-r--r--   1 1000 1000          5 Dec 20 21:01 .siso_lock
+-rw-r--r--   1 1000 1000          0 Dec 20 19:48 .soong.bootstrap.epoch.1
+drwxr-xr-x   3 1000 1000       4096 Dec 21 03:07 .temp
+-rw-r--r--   1 1000 1000  883487357 Dec 20 21:26 Android-tb371fc.mk
+drwxr-xr-x   2 1000 1000       4096 Dec 20 18:36 action_sandboxing_workdir
+drwxr-xr-x   2 1000 1000       4096 Dec 20 22:16 aidl
+-rw-r--r--   1 1000 1000        261 Dec 21 02:17 api_levels.json
+-rw-r--r--   1 1000 1000   11442010 Dec 21 02:35 bootstrap.ninja
+-rw-r--r--   1 1000 1000        382 Dec 21 02:35 build.preconfig.tb371fc.ninja
+-rw-r--r--   1 1000 1000       7034 Dec 21 02:35 build.productconfig.tb371fc.ninja
+-rw-r--r--   1 1000 1000  600882487 Dec 21 02:39 build.tb371fc.0.ninja
+-rw-r--r--   1 1000 1000 1459911201 Dec 21 02:39 build.tb371fc.1.ninja
+-rw-r--r--   1 1000 1000  541994835 Dec 21 02:39 build.tb371fc.2.ninja
+-rw-r--r--   1 1000 1000  773133016 Dec 21 02:39 build.tb371fc.3.ninja
+-rw-r--r--   1 1000 1000  480963512 Dec 21 02:39 build.tb371fc.4.ninja
+-rw-r--r--   1 1000 1000  911798852 Dec 21 02:39 build.tb371fc.5.ninja
+=== check out/soong/build.tb371fc.ninja apex modules (quick grep apexer) ===
+total 425824
+drwxr-xr-x 2 1000 1000     4096 Dec 21 04:32 .
+drwxr-xr-x 8 1000 1000     4096 Dec 21 01:34 ..
+-rwxr-xr-x 1 1000 1000 25685752 Dec 20 22:10 aapt2
+-rwxr-xr-x 1 1000 1000  8557192 Dec 20 22:01 aconfig
+-rwxr-xr-x 1 1000 1000 23672637 Dec 20 22:01 aconfig-to-metalava-flags
+-rwxr-xr-x 1 1000 1000 10972264 Dec 20 22:08 aidl
+-rwxr-xr-x 1 1000 1000 10972264 Dec 21 03:05 aidl-cpp
+-rwxr-xr-x 1 1000 1000  2891842 Dec 20 22:08 aidl_hash_tool
+-rwxr-xr-x 1 1000 1000 37181832 Dec 20 22:00 aprotoc
+-rwxr-xr-x 1 1000 1000  3386648 Dec 21 03:06 bssl_inject_hash
+-rwx------ 1 1000 1000  6300216 Dec 21 04:32 checkvintf
+-rwxr-xr-x 1 1000 1000  2599996 Dec 20 22:01 cp_if_changed
+-rwxr-xr-x 1 1000 1000     2678 Dec 20 23:17 d8
+-rwxr-xr-x 1 1000 1000  2751266 Dec 20 22:00 dep_fixer
+-rwxr-xr-x 1 1000 1000  2745803 Dec 20 21:55 depfile_verifier
+-rwxr-xr-x 1 1000 1000     1646 Dec 20 22:31 extract-r8-rules
+-rwxr-xr-x 1 1000 1000  7548655 Dec 20 21:55 find_input_delta
+-rwxr-xr-x 1 1000 1000 23348819 Dec 20 21:56 gen-kotlin-build-file
+-rwxr-xr-x 1 1000 1000  4976580 Dec 20 21:13 gob_gen
+-rwxr-xr-x 1 1000 1000  9975232 Dec 20 22:02 hidl-gen
+-rwx------ 1 1000 1000  3565400 Dec 21 04:32 host_init_verifier
+-rwxr-xr-x 1 1000 1000 23350939 Dec 20 22:13 java-event-log-tags
+-rwxr-xr-x 1 1000 1000     1646 Dec 20 22:16 kotlin-ksp-client
+-rwxr-xr-x 1 1000 1000  4206879 Dec 20 21:13 loadplugins
+-rwxr-xr-x 1 1000 1000     1646 Dec 20 22:14 manifest-merger
+-rwxr-xr-x 1 1000 1000 23354870 Dec 20 22:34 manifest_check
+-rwxr-xr-x 1 1000 1000 23354300 Dec 20 22:13 manifest_fixer
+-rwxr-xr-x 1 1000 1000  3119837 Dec 20 21:55 merge_zips
+-rwxr-xr-x 1 1000 1000     1646 Dec 20 22:01 metalava
+-rwxr-xr-x 1 1000 1000 23360576 Dec 21 02:17 ndkstubgen
+-rwxr-xr-x 1 1000 1000 14674864 Dec 20 22:03 protoc-gen-javanano
+-rwxr-xr-x 1 1000 1000 11825336 Dec 20 22:08 protoc-gen-javastream
+-rwxr-xr-x 1 1000 1000 11172616 Dec 20 22:01 protoc-gen-rs
+-rwxr-xr-x 1 1000 1000     1646 Dec 20 22:34 r8
+-rwxr-xr-x 1 1000 1000  2813731 Dec 20 21:55 rustc_linker
+-rwxr-xr-x 1 1000 1000  2836908 Dec 20 21:55 rustc_wrapper
+-rwxr-xr-x 1 1000 1000  7055891 Dec 20 21:55 sbox
+-rwxr-xr-x 1 1000 1000     1646 Dec 20 22:08 sdkparcelables
+-rwxr-xr-x 1 1000 1000 66239780 Dec 21 02:35 soong_build
+=== check vendor/lenovo/tb371fc/Android.bp ===
+=== check out/target/product/tb371fc/vendor/lib64 ===
+total 16432
+drwxr-xr-x 3 1000 1000    4096 Dec 21 06:00 .
+drwxr-xr-x 4 1000 1000    4096 Dec 21 03:26 ..
+-rwxr-xr-x 1 1000 1000   51624 Dec 21 03:24 android.hardware.common-V2-ndk.so
+-rwxr-xr-x 1 1000 1000   51312 Dec 21 05:58 android.hardware.common.fmq-V1-ndk.so
+-rwxr-xr-x 1 1000 1000   51312 Dec 21 03:24 android.hardware.drm.common-V1-ndk.so
+-rwxr-xr-x 1 1000 1000   69056 Dec 21 03:24 android.hardware.graphics.allocator-V2-ndk.so
+-rwxr-xr-x 1 1000 1000  119088 Dec 21 03:25 android.hardware.graphics.allocator@2.0.so
+-rwxr-xr-x 1 1000 1000  119088 Dec 21 03:25 android.hardware.graphics.allocator@3.0.so
+-rwxr-xr-x 1 1000 1000  118960 Dec 21 03:25 android.hardware.graphics.allocator@4.0.so
+-rwxr-xr-x 1 1000 1000  269856 Dec 21 05:58 android.hardware.graphics.bufferqueue@1.0.so
+-rwxr-xr-x 1 1000 1000  219960 Dec 21 05:58 android.hardware.graphics.bufferqueue@2.0.so
+-rwxr-xr-x 1 1000 1000   52000 Dec 21 03:24 android.hardware.graphics.common-V7-ndk.so
+-rwxr-xr-x 1 1000 1000   35296 Dec 21 03:25 android.hardware.graphics.common@1.0.so
+-rwxr-xr-x 1 1000 1000   35312 Dec 21 03:25 android.hardware.graphics.common@1.1.so
+-rwxr-xr-x 1 1000 1000   35344 Dec 21 03:25 android.hardware.graphics.common@1.2.so
+-rwxr-xr-x 1 1000 1000  252448 Dec 21 03:24 android.hardware.graphics.composer3-V5-ndk.so
+-rwxr-xr-x 1 1000 1000  119304 Dec 21 03:25 android.hardware.graphics.mapper@2.0.so
+-rwxr-xr-x 1 1000 1000  119416 Dec 21 03:25 android.hardware.graphics.mapper@2.1.so
+-rwxr-xr-x 1 1000 1000  135936 Dec 21 03:25 android.hardware.graphics.mapper@3.0.so
+-rwxr-xr-x 1 1000 1000  169432 Dec 21 03:25 android.hardware.graphics.mapper@4.0.so
+-rwxr-xr-x 1 1000 1000  102424 Dec 21 05:58 android.hardware.media.bufferpool2-V2-ndk.so
+-rwxr-xr-x 1 1000 1000  202536 Dec 21 05:58 android.hardware.media.bufferpool@1.0.so
+-rwxr-xr-x 1 1000 1000  252224 Dec 21 05:58 android.hardware.media.bufferpool@2.0.so
+-rwxr-xr-x 1 1000 1000  635192 Dec 21 05:58 android.hardware.media.c2@1.0.so
+=== DONE_ORIGIN ===

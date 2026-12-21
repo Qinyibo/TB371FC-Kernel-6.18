@@ -1,0 +1,352 @@
+=== SpatializerSw.cpp process body ===
+    }
+    return ndk::ScopedAStatus::ok();
+}
+
+std::shared_ptr<EffectContext> SpatializerSw::createContext(const Parameter::Common& common) {
+    if (common.input.base.channelMask != kSupportedChannelMask) {
+        LOG(ERROR) << __func__
+                   << " channelMask not supported: " << common.input.base.channelMask.toString();
+        return nullptr;
+    }
+    if (mContext) {
+        LOG(DEBUG) << __func__ << " context already exist";
+    } else {
+        mContext = std::make_shared<SpatializerSwContext>(1 /* statusFmqDepth */, common);
+    }
+    return mContext;
+}
+
+RetCode SpatializerSw::releaseContext() {
+    if (mContext) {
+        mContext.reset();
+    }
+    return RetCode::SUCCESS;
+}
+
+SpatializerSw::~SpatializerSw() {
+    cleanUp();
+    LOG(DEBUG) << __func__;
+}
+
+// Processing method running in EffectWorker thread.
+IEffect::Status SpatializerSw::effectProcessImpl(float* in, float* out, int samples) {
+    RETURN_VALUE_IF(!mContext, (IEffect::Status{EX_NULL_POINTER, 0, 0}), "nullContext");
+    return mContext->process(in, out, samples);
+}
+
+SpatializerSwContext::SpatializerSwContext(int statusDepth, const Parameter::Common& common)
+    : EffectContext(statusDepth, common) {
+    LOG(DEBUG) << __func__;
+}
+
+SpatializerSwContext::~SpatializerSwContext() {
+    LOG(DEBUG) << __func__;
+}
+
+template <typename TAG>
+std::optional<Spatializer> SpatializerSwContext::getParam(TAG tag) {
+    if (mParamsMap.find(tag) != mParamsMap.end()) {
+        return mParamsMap.at(tag);
+    }
+    if (tag == Spatializer::supportedChannelLayout) {
+        return Spatializer::make<Spatializer::supportedChannelLayout>(
+                {AudioChannelLayout::make<AudioChannelLayout::layoutMask>(
+                        AudioChannelLayout::LAYOUT_5POINT1)});
+    }
+    return std::nullopt;
+}
+
+template <typename TAG>
+ndk::ScopedAStatus SpatializerSwContext::setParam(TAG tag, Spatializer spatializer) {
+    RETURN_IF(tag == Spatializer::supportedChannelLayout, EX_ILLEGAL_ARGUMENT,
+              "supportedChannelLayoutGetOnly");
+
+    mParamsMap[tag] = spatializer;
+    return ndk::ScopedAStatus::ok();
+}
+
+IEffect::Status SpatializerSwContext::process(float* in, float* out, int samples) {
+    LOG(DEBUG) << __func__ << " in " << in << " out " << out << " samples " << samples;
+    IEffect::Status status = {EX_ILLEGAL_ARGUMENT, 0, 0};
+
+    const auto inputChannelCount = getChannelCount(mCommon.input.base.channelMask);
+    const auto outputChannelCount = getChannelCount(mCommon.output.base.channelMask);
+    if (outputChannelCount < 2 || inputChannelCount < outputChannelCount) {
+        LOG(ERROR) << __func__ << " invalid channel count, in: " << inputChannelCount
+                   << " out: " << outputChannelCount;
+        return status;
+    }
+
+    int iFrames = samples / inputChannelCount;
+    for (int i = 0; i < iFrames; i++) {
+        std::memcpy(out, in, outputChannelCount);
+        in += inputChannelCount;
+        out += outputChannelCount;
+    }
+    return {STATUS_OK, static_cast<int32_t>(iFrames * inputChannelCount),
+            static_cast<int32_t>(iFrames * outputChannelCount)};
+}
+
+}  // namespace aidl::android::hardware::audio::effect
+=== DynamicsProcessing AIDL flags ===
+DP_DIR=/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/dynamicProcessing/DynamicsProcessingContext.cpp
+=== DeviceEffectManager.cpp 1-160 ===
+/*
+**
+** Copyright 2019, The Android Open Source Project
+**
+** Licensed under the Apache License, Version 2.0 (the "License");
+** you may not use this file except in compliance with the License.
+** You may obtain a copy of the License at
+**
+**     http://www.apache.org/licenses/LICENSE-2.0
+**
+** Unless required by applicable law or agreed to in writing, software
+** distributed under the License is distributed on an "AS IS" BASIS,
+** WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+** See the License for the specific language governing permissions and
+** limitations under the License.
+*/
+
+#define LOG_TAG "DeviceEffectManager"
+//#define LOG_NDEBUG 0
+
+#include "DeviceEffectManager.h"
+
+#include "EffectConfiguration.h"
+
+#include <afutils/FallibleLockGuard.h>
+#include <audio_utils/primitives.h>
+#include <media/audiohal/EffectsFactoryHalInterface.h>
+#include <utils/Log.h>
+
+// ----------------------------------------------------------------------------
+
+
+namespace android {
+
+using detail::AudioHalVersionInfo;
+using media::IEffectClient;
+
+DeviceEffectManager::DeviceEffectManager(
+        const sp<IAfDeviceEffectManagerCallback>& afDeviceEffectManagerCallback)
+    : mAfDeviceEffectManagerCallback(afDeviceEffectManagerCallback),
+      mMyCallback(sp<DeviceEffectManagerCallback>::make(*this)) {}
+
+void DeviceEffectManager::onFirstRef() {
+    mAfDeviceEffectManagerCallback->getPatchCommandThread()->addListener(this);
+}
+
+status_t DeviceEffectManager::addEffectToHal(const struct audio_port_config* device,
+        const sp<EffectHalInterface>& effect) {
+    return mAfDeviceEffectManagerCallback->addEffectToHal(device, effect);
+};
+
+status_t DeviceEffectManager::removeEffectFromHal(const struct audio_port_config* device,
+        const sp<EffectHalInterface>& effect) {
+    return mAfDeviceEffectManagerCallback->removeEffectFromHal(device, effect);
+};
+
+void DeviceEffectManager::onCreateAudioPatch(audio_patch_handle_t handle,
+        const IAfPatchPanel::Patch& patch) {
+    ALOGV("%s handle %d mHalHandle %d device sink %08x",
+            __func__, handle, patch.mHalHandle,
+            patch.mAudioPatch.num_sinks > 0 ? patch.mAudioPatch.sinks[0].ext.device.type : 0);
+    audio_utils::lock_guard _l(mutex());
+    for (auto& effectProxies : mDeviceEffects) {
+        for (auto& effect : effectProxies.second) {
+            const status_t status = effect->onCreatePatch(handle, patch);
+            ALOGV("%s Effect onCreatePatch status %d", __func__, status);
+            ALOGW_IF(status == BAD_VALUE, "%s onCreatePatch error %d", __func__, status);
+        }
+    }
+}
+
+void DeviceEffectManager::onReleaseAudioPatch(audio_patch_handle_t handle) {
+    ALOGV("%s", __func__);
+    // Keep a reference on disconnected handle to delay destruction without lock held.
+    std::vector<sp<IAfEffectHandle>> disconnectedHandles{};
+    audio_utils::lock_guard _l(mutex());
+    for (auto& effectProxies : mDeviceEffects) {
+        for (auto& effect : effectProxies.second) {
+            sp<IAfEffectHandle> disconnectedHandle = effect->onReleasePatch(handle);
+            if (disconnectedHandle != nullptr) {
+                disconnectedHandles.push_back(std::move(disconnectedHandle));
+            }
+        }
+    }
+}
+
+void DeviceEffectManager::onUpdateAudioPatch(audio_patch_handle_t oldHandle,
+        audio_patch_handle_t newHandle, const IAfPatchPanel::Patch& patch) {
+    ALOGV("%s oldhandle %d newHandle %d mHalHandle %d device sink %08x",
+            __func__, oldHandle, newHandle, patch.mHalHandle,
+            patch.mAudioPatch.num_sinks > 0 ? patch.mAudioPatch.sinks[0].ext.device.type : 0);
+    audio_utils::lock_guard _l(mutex());
+    for (auto& effectProxies : mDeviceEffects) {
+        for (auto& effect : effectProxies.second) {
+            const status_t status = effect->onUpdatePatch(oldHandle, newHandle, patch);
+            ALOGV("%s Effect onUpdatePatch status %d", __func__, status);
+            ALOGW_IF(status != NO_ERROR, "%s onUpdatePatch error %d", __func__, status);
+        }
+    }
+}
+
+// DeviceEffectManager::createEffect_l() must be called with AudioFlinger::mutex() held
+sp<IAfEffectHandle> DeviceEffectManager::createEffect_l(
+        effect_descriptor_t *descriptor,
+        const AudioDeviceTypeAddr& device,
+        const sp<Client>& client,
+        const sp<IEffectClient>& effectClient,
+        const std::map<audio_patch_handle_t, IAfPatchPanel::Patch>& patches,
+        int *enabled,
+        status_t *status,
+        bool probe,
+        bool notifyFramesProcessed) {
+    sp<IAfDeviceEffectProxy> effect;
+    std::vector<sp<IAfDeviceEffectProxy>> effectsForDevice = {};
+    sp<IAfEffectHandle> handle;
+    status_t lStatus;
+
+    lStatus = checkEffectCompatibility(descriptor);
+    if (probe || lStatus != NO_ERROR) {
+       *status = lStatus;
+       return handle;
+    }
+
+    {
+        audio_utils::lock_guard _l(mutex());
+        auto iter = mDeviceEffects.find(device);
+        if (iter != mDeviceEffects.end()) {
+            effectsForDevice = iter->second;
+            for (const auto& iterEffect : effectsForDevice) {
+                if (memcmp(&iterEffect->desc().uuid, &descriptor->uuid, sizeof(effect_uuid_t)) ==
+                    0) {
+                    effect = iterEffect;
+                    break;
+                }
+            }
+        }
+        if (effect == nullptr) {
+            effect = IAfDeviceEffectProxy::create(device, mMyCallback,
+                    descriptor,
+                    mAfDeviceEffectManagerCallback->nextUniqueId(AUDIO_UNIQUE_ID_USE_EFFECT),
+                    notifyFramesProcessed);
+            effectsForDevice.push_back(effect);
+        }
+        // create effect handle and connect it to effect module
+        handle = IAfEffectHandle::create(
+                effect, client, effectClient, 0 /*priority*/, notifyFramesProcessed);
+        lStatus = handle->initCheck();
+        if (lStatus == NO_ERROR) {
+            lStatus = effect->addHandle(handle.get());
+            if (lStatus == NO_ERROR) {
+                lStatus = effect->init_l(patches);
+                if (lStatus == NAME_NOT_FOUND) {
+                    lStatus = NO_ERROR;
+                }
+                if (lStatus == NO_ERROR || lStatus == ALREADY_EXISTS) {
+                    mDeviceEffects.erase(device);
+                    mDeviceEffects.emplace(device, effectsForDevice);
+                }
+            }
+        }
+=== Check AudioFlinger::createEffect for AUDIO_SESSION_DEVICE ===
+336-    // Notify that we have started (also called when audioserver service restarts)
+337-    mediametrics::LogItem(mMetricsId)
+338-        .set(AMEDIAMETRICS_PROP_EVENT, AMEDIAMETRICS_PROP_EVENT_VALUE_CTOR)
+339-        .record();
+340-}
+341-
+342-void AudioFlinger::onFirstRef()
+343-{
+344-    audio_utils::lock_guard _l(mutex());
+345-
+346-    mMode = AUDIO_MODE_NORMAL;
+347-
+348:    mDeviceEffectManager = sp<DeviceEffectManager>::make(
+349-            sp<IAfDeviceEffectManagerCallback>::fromExisting(this)),
+350-    mDevicesFactoryHalCallback = new DevicesFactoryHalCallbackImpl;
+351-    mDevicesFactoryHal->setCallbackOnce(mDevicesFactoryHalCallback);
+352-
+353-    if (mDevicesFactoryHal->getHalVersion() <= kMaxAAudioPropertyDeviceHalVersion) {
+354-        mAAudioBurstsPerBuffer = getAAudioMixerBurstCountFromSystemProperty();
+355-        mAAudioHwBurstMinMicros = getAAudioHardwareBurstMinUsecFromSystemProperty();
+356-    }
+357-
+358-    mPatchPanel = IAfPatchPanel::create(sp<IAfPatchPanelCallback>::fromExisting(this));
+359-    mMelReporter = sp<MelReporter>::make(sp<IAfMelReporterCallback>::fromExisting(this),
+360-                                         mPatchPanel);
+--
+975-        dprintf(fd, "\n ## BEGIN setParameters dump \n");
+976-        auto dumpLogger = [fd](SimpleLog& logger, const char* name) {
+977-            dprintf(fd, "\n  %s setParameters:\n", name);
+978-            logger.dump(fd, "    " /* prefix */);
+979-        };
+980-        dumpLogger(mRejectedSetParameterLog, "Rejected");
+981-        dumpLogger(mAppSetParameterLog, "App");
+982-        dumpLogger(mSystemSetParameterLog, "System");
+983-
+984-
+985-        dprintf(fd, "\n ## BEGIN misc af dump \n");
+986-        mPatchPanel->dump(fd);
+987:        mDeviceEffectManager->dump(fd);
+988-        writeStr(fd, mMelReporter->dump());
+989-
+990-        dprintf(fd, "\n ## BEGIN power dump\n");
+991-        char value[PROPERTY_VALUE_MAX];
+992-        property_get("ro.build.display.id", value, "Unknown build");
+993-        std::string build(value);
+994-        writeStr(fd, build + "\n");
+995-        writeStr(fd, media::psh_utils::AudioPowerManager::getAudioPowerManager().toString());
+996-
+997-        if (parsedArgs.shouldDumpEffects) {
+998-            dprintf(fd, "\n ## BEGIN effects dump \n");
+999-            if (mEffectsFactoryHal != 0) {
+--
+4637-            // if the output returned by getOutputForEffect() is removed before we lock the
+4638-            // mutex below, the call to checkPlaybackThread_l(io) below will detect it
+4639-            // and we will exit safely
+4640-            io = AudioSystem::getOutputForEffect(&descOut);
+4641-            ALOGV("createEffect got output %d", io);
+4642-        }
+4643-
+4644-        audio_utils::lock_guard _l(mutex());
+=== Check tb371fc audio service source (where does android.hardware.audio.service-aidl.tb371fc come from?) ===
+/var/tmp/role47-01a293b9/ubuntu/work/device/lenovo/tb371fc/sepolicy/file_contexts_test:3:/vendor/bin/hw/android.hardware.audio.service-aidl.tb371fc hal_audio_default_exec
+=== Check AudioPolicyEffects::initDefaultDeviceEffects call site ===
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.h:383:    void onAudioSystemReady();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.cpp:935:void AudioPolicyEffects::initDefaultDeviceEffects()
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp:382:void AudioPolicyService::onAudioSystemReady() {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyService.cpp:389:    audioPolicyEffects->initDefaultDeviceEffects();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/services/audiopolicy/service/AudioPolicyEffects.h:120:    void initDefaultDeviceEffects() EXCLUDES(mDeviceEffectsMutex) EXCLUDES_EffectHandle_Mutex;
+=== Check V08 build RAM/Swap/log ===
+              total        used        free      shared  buff/cache   available
+Mem:          43.1G       42.7G      258.3M      636.0K      187.2M       62.4M
+Swap:         32.0G       27.8G        4.2G
+ 4044 10:11   S    9.9m soong_ui
+ 4286 10:10   SN    50m siso
+ 4300 10:10   SN   4936 siso
+ 4327 10:10   SN    35g soong_build
+34 /var/tmp/v08-jdsp-37487d7c/build.log
+TARGET_2ND_CPU_VARIANT=cortex-a15
+HOST_OS=linux
+HOST_OS_EXTRA=Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-Ubuntu-24.04-LTS
+HOST_CROSS_OS=windows
+BUILD_ID=CP4A.261205.010
+OUT_DIR=out
+SOONG_ONLY=false
+SOONG_SISO_RACING=true
+SOONG_INCREMENTAL_ANALYSIS=true
+============================================
+[100% 1/1] bootstrap blueprint
+Running globs...
+
+Globs changed, rerunning soong...
+One culprit glob (may be more): hardware/interfaces/audio/aidl/**/*.h
+ninja: 
+ninja: SISO_EXPERIMENTS=ignore-missing-out-in-depfile enabled
+
+ninja: ignore missing out error in depfile 
+

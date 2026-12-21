@@ -1,0 +1,340 @@
+=== free -h & V08 ===
+              total        used        free      shared  buff/cache   available
+Mem:          43.1G       42.7G      289.7M      716.0K      149.8M       74.8M
+Swap:         32.0G       28.7G        3.3G
+34 /var/tmp/v08-jdsp-37487d7c/build.log
+SOONG_INCREMENTAL_ANALYSIS=true
+============================================
+[100% 1/1] bootstrap blueprint
+Running globs...
+
+Globs changed, rerunning soong...
+One culprit glob (may be more): hardware/interfaces/audio/aidl/**/*.h
+ninja: 
+ninja: SISO_EXPERIMENTS=ignore-missing-out-in-depfile enabled
+
+ninja: ignore missing out error in depfile 
+
+=== DynamicsProcessing.cpp flags ===
+46-        LOG(ERROR) << __func__ << " invalid input parameter!";
+47-        return EX_ILLEGAL_ARGUMENT;
+48-    }
+49-}
+50-
+51-extern "C" binder_exception_t queryEffect(const AudioUuid* in_impl_uuid, Descriptor* _aidl_return) {
+52-    if (!in_impl_uuid || *in_impl_uuid != getEffectImplUuidDynamicsProcessing()) {
+53-        LOG(ERROR) << __func__ << "uuid not supported";
+54-        return EX_ILLEGAL_ARGUMENT;
+55-    }
+56:    *_aidl_return = DynamicsProcessingImpl::kDescriptor;
+57-    return EX_NONE;
+58-}
+59-
+60-namespace aidl::android::hardware::audio::effect {
+61-
+62-const std::string DynamicsProcessingImpl::kEffectName = "DynamicsProcessing";
+63-
+64-static const Range::DynamicsProcessingRange kEngineConfigRange = {
+65-        .min = DynamicsProcessing::make<
+66-                DynamicsProcessing::engineArchitecture>(DynamicsProcessing::EngineArchitecture(
+--
+175-                                                    .thresholdDb = 200,
+176-                                                    .postGainDb = 200})})};
+177-
+178-const std::vector<Range::DynamicsProcessingRange> kRanges = {
+179-        kEngineConfigRange,     kPreEqChannelConfigRange, kPostEqChannelConfigRange,
+180-        kMbcChannelConfigRange, kPreEqBandConfigRange,    kPostEqBandConfigRange,
+181-        kMbcBandConfigRange,    kInputGainRange,          kLimiterRange};
+182-
+183-const Capability DynamicsProcessingImpl::kCapability = {.range = kRanges};
+184-
+185:const Descriptor DynamicsProcessingImpl::kDescriptor = {
+186-        .common = {.id = {.type = getEffectTypeUuidDynamicsProcessing(),
+187-                          .uuid = getEffectImplUuidDynamicsProcessing(),
+188-                          .proxy = std::nullopt},
+189:                   .flags = {.type = Flags::Type::INSERT,
+190:                             .insert = Flags::Insert::LAST,
+191:                             .volume = Flags::Volume::CTRL},
+192-                   .name = DynamicsProcessingImpl::kEffectName,
+193-                   .implementor = "The Android Open Source Project"},
+194-        .capability = DynamicsProcessingImpl::kCapability};
+195-
+196-ndk::ScopedAStatus DynamicsProcessingImpl::open(const Parameter::Common& common,
+197-                                                const std::optional<Parameter::Specific>& specific,
+=== DeviceEffectManager::checkEffectCompatibility ===
+118:    lStatus = checkEffectCompatibility(descriptor);
+119-    if (probe || lStatus != NO_ERROR) {
+120-       *status = lStatus;
+121-       return handle;
+122-    }
+123-
+124-    {
+125-        audio_utils::lock_guard _l(mutex());
+126-        auto iter = mDeviceEffects.find(device);
+127-        if (iter != mDeviceEffects.end()) {
+128-            effectsForDevice = iter->second;
+129-            for (const auto& iterEffect : effectsForDevice) {
+130-                if (memcmp(&iterEffect->desc().uuid, &descriptor->uuid, sizeof(effect_uuid_t)) ==
+131-                    0) {
+132-                    effect = iterEffect;
+133-                    break;
+134-                }
+135-            }
+136-        }
+137-        if (effect == nullptr) {
+138-            effect = IAfDeviceEffectProxy::create(device, mMyCallback,
+139-                    descriptor,
+140-                    mAfDeviceEffectManagerCallback->nextUniqueId(AUDIO_UNIQUE_ID_USE_EFFECT),
+141-                    notifyFramesProcessed);
+142-            effectsForDevice.push_back(effect);
+143-        }
+--
+170:status_t DeviceEffectManager::checkEffectCompatibility(
+171-        const effect_descriptor_t *desc) {
+172-    const sp<EffectsFactoryHalInterface> effectsFactory =
+173-            audioflinger::EffectConfiguration::getEffectsFactoryHal();
+174-    if (effectsFactory == nullptr) {
+175-        return BAD_VALUE;
+176-    }
+177-
+178-    static const AudioHalVersionInfo sMinDeviceEffectHalVersion =
+179-            AudioHalVersionInfo(AudioHalVersionInfo::Type::HIDL, 6, 0);
+180-    static const AudioHalVersionInfo halVersion =
+181-            audioflinger::EffectConfiguration::getAudioHalVersionInfo();
+182-
+183-    // We can trust AIDL generated AudioHalVersionInfo comparison operator (based on std::tie) as
+184-    // long as the type, major and minor sequence doesn't change in the definition.
+185-    if (((desc->flags & EFFECT_FLAG_TYPE_MASK) != EFFECT_FLAG_TYPE_PRE_PROC
+186-            && (desc->flags & EFFECT_FLAG_TYPE_MASK) != EFFECT_FLAG_TYPE_POST_PROC)
+187-            || halVersion < sMinDeviceEffectHalVersion) {
+188-        ALOGW("%s() non pre/post processing device effect %s or incompatible API version %s",
+189-                __func__, desc->name, halVersion.toString().c_str());
+190-        return BAD_VALUE;
+191-    }
+192-
+193-    return NO_ERROR;
+194-}
+195-
+=== shaders.h ===
+/*
+ * Copyright 2021 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#pragma once
+
+#include <math/mat4.h>
+#include <tonemap/tonemap.h>
+#include <ui/GraphicTypes.h>
+#include <cstddef>
+
+namespace android::shaders {
+
+/**
+ * Arguments for creating an effect that applies color transformations in linear XYZ space.
+ * A linear effect is decomposed into the following steps when operating on an image:
+ * 1. Electrical-Optical Transfer Function (EOTF) maps the input RGB signal into the intended
+ * relative display brightness of the scene in nits for each RGB channel
+ * 2. Transformation matrix from linear RGB brightness to linear XYZ, to operate on display
+ * luminance.
+ * 3. Opto-Optical Transfer Function (OOTF) applies a "rendering intent". This can include tone
+ * mapping to display SDR content alongside HDR content, or any number of subjective transformations
+ * 4. Transformation matrix from linear XYZ back to linear RGB brightness.
+ * 5. Opto-Electronic Transfer Function (OETF) maps the display brightness of the scene back to
+ * output RGB colors.
+ *
+ * For further reading, consult the recommendation in ITU-R BT.2390-4:
+ * https://www.itu.int/dms_pub/itu-r/opb/rep/R-REP-BT.2390-4-2018-PDF-E.pdf
+ *
+ * Skia normally attempts to do its own simple tone mapping, i.e., the working color space is
+ * intended to be the output surface. However, Skia does not support complex tone mapping such as
+ * polynomial interpolation. As such, this filter assumes that tone mapping has not yet been applied
+ * to the source colors. so that the tone mapping process is only applied once by this effect. Tone
+ * mapping is applied when presenting HDR content (content with HLG or PQ transfer functions)
+ * alongside other content, whereby maximum input luminance is mapped to maximum output luminance
+ * and intermediate values are interpolated.
+ */
+struct LinearEffect {
+    // Input dataspace of the source colors.
+    ui::Dataspace inputDataspace = ui::Dataspace::SRGB;
+
+    // Working dataspace for the output surface.
+    ui::Dataspace outputDataspace = ui::Dataspace::SRGB;
+
+    // Sets whether alpha premultiplication must be undone.
+    // This is required if the source colors use premultiplied alpha and is not opaque.
+    bool undoPremultipliedAlpha = false;
+
+    // "Fake" dataspace of the destination colors. This is used for applying an OETF to compute
+    // non-linear RGB. This is used when Skia is expected to color manage the input image based on
+    // the dataspace of the provided source image and destination surface. Some use-cases in
+    // RenderEngine expect to apply a different OETF than what is expected by Skia. As in,
+    // RenderEngine will color manage to a custom destination and "cast" the result to Skia's
+    // working space.
+    ui::Dataspace fakeOutputDataspace = ui::Dataspace::UNKNOWN;
+
+    enum SkSLType { Shader, ColorFilter };
+    SkSLType type = Shader;
+};
+
+static inline bool operator==(const LinearEffect& lhs, const LinearEffect& rhs) {
+    return lhs.inputDataspace == rhs.inputDataspace && lhs.outputDataspace == rhs.outputDataspace &&
+            lhs.undoPremultipliedAlpha == rhs.undoPremultipliedAlpha &&
+            lhs.fakeOutputDataspace == rhs.fakeOutputDataspace;
+}
+
+struct LinearEffectHasher {
+    // Inspired by art/runtime/class_linker.cc
+    // Also this is what boost:hash_combine does
+    static size_t HashCombine(size_t seed, size_t val) {
+        return seed ^ (val + 0x9e3779b9 + (seed << 6) + (seed >> 2));
+    }
+    size_t operator()(const LinearEffect& le) const {
+        size_t result = std::hash<ui::Dataspace>{}(le.inputDataspace);
+        result = HashCombine(result, std::hash<ui::Dataspace>{}(le.outputDataspace));
+        result = HashCombine(result, std::hash<bool>{}(le.undoPremultipliedAlpha));
+        return HashCombine(result, std::hash<ui::Dataspace>{}(le.fakeOutputDataspace));
+    }
+};
+
+// Generates a shader string that applies color transforms in linear space.
+// Typical use-cases supported:
+// 1. Apply tone-mapping
+// 2. Apply color transform matrices in linear space
+//
+// The created runtime effect must be wrapped in a working color space shader or color filter so
+// that its inputs and outputs are converted correctly. The working color space should be set to the
+// `linearEffect.inputDataspace` with a linear gamma. If the effect requires a custom OETF, the
+// output space should be set to `linearEffect.outputDataspace`.
+std::string buildLinearEffectSkSL(const LinearEffect& linearEffect);
+
+// Generates a list of uniforms to set on the LinearEffect shader above.
+std::vector<tonemap::ShaderUniform> buildLinearEffectUniforms(
+        const LinearEffect& linearEffect, const mat4& colorTransform, float maxDisplayLuminance,
+        float currentDisplayLuminanceNits, float maxLuminance, AHardwareBuffer* buffer = nullptr,
+        aidl::android::hardware::graphics::composer3::RenderIntent renderIntent =
+                aidl::android::hardware::graphics::composer3::RenderIntent::TONE_MAP_COLORIMETRIC);
+
+} // namespace android::shaders
+=== SkiaRenderEngine.cpp buildLinearEffectUniforms callers ===
+=== SkiaRenderEngine.cpp where agtm is set on parameters ===
+773-        }
+774-    }
+775-
+776-    bool usedAgtm = false;
+777-    if (graphicBuffer) {
+778-        if (parameters.layer.luts) {
+779-            shader = mLutShader.lutShader(shader, parameters.layer.luts,
+780-                                          parameters.layer.sourceDataspace);
+781:        } else if (parameters.agtm) {
+782-            SFTRACE_NAME("AGTM");
+783-            skhdr::Metadata metadata = skhdr::Metadata::MakeEmpty();
+784:            metadata.setAdaptiveGlobalToneMap(*parameters.agtm);
+785-            auto inputCS =
+786-                    toSkColorSpace(parameters.layer.sourceDataspace, parameters.colorSpaceOptions);
+787-            shader = shader->makeWithColorFilter(
+788-                    metadata.makeToneMapColorFilter(std::log2(parameters.display.targetHdrSdrRatio),
+789-                                                    inputCS.get()));
+790-            usedAgtm = true;
+791-        }
+792-    }
+793-
+794-    if (parameters.requiresLinearEffect) {
+795-        const auto format = targetBuffer != nullptr
+796-                ? std::optional<ui::PixelFormat>(
+797-                          static_cast<ui::PixelFormat>(targetBuffer->getPixelFormat()))
+798-                : std::nullopt;
+799-
+800-        ftl::Flags<HdrMetadataOptions> hdrOptions;
+801:        if (parameters.agtm.has_value()) {
+802-            hdrOptions |= HdrMetadataOptions::HasSmpte2094_50;
+803-        }
+804-
+805-        const auto hdrType = getHdrRenderType(parameters.layer.sourceDataspace, format,
+806-                                              parameters.layerDimmingRatio, hdrOptions);
+807-
+808-        const auto usingLocalTonemap =
+809-                parameters.display.tonemapStrategy == DisplaySettings::TonemapStrategy::Local &&
+--
+1938-                    .layer = layer,
+1939-                    .display = display,
+1940-                    .undoPremultipliedAlpha = !item.isOpaque && item.usePremultipliedAlpha,
+1941-                    .requiresLinearEffect = requiresLinearEffect,
+1942-                    .layerDimmingRatio = dimInLinearSpace ? layerDimmingRatio : 1.f,
+1943-                    .outputDataSpace = display.outputDataspace,
+1944-                    .fakeOutputDataspace = fakeDataspace,
+1945-                    .imageBounds = imageBounds,
+1946:                    .agtm = agtm,
+1947-                    .colorSpaceOptions = colorSpaceOptions,
+1948-            }));
+1949-
+1950-            // Turn on dithering when dimming beyond this (arbitrary) threshold...
+1951-            static constexpr float kDimmingThreshold = 0.9f;
+1952-            // ...or we're rendering an HDR layer down to an 8-bit target
+1953-            // Most HDR standards require at least 10-bits of color depth for source content, so we
+1954-            // can just extract the transfer function rather than dig into precise gralloc layout.
+--
+2018-                                                  .layer = layer,
+2019-                                                  .display = display,
+2020-                                                  .undoPremultipliedAlpha = false,
+2021-                                                  .requiresLinearEffect = requiresLinearEffect,
+2022-                                                  .layerDimmingRatio = layerDimmingRatio,
+2023-                                                  .outputDataSpace = display.outputDataspace,
+2024-                                                  .fakeOutputDataspace = fakeDataspace,
+2025-                                                  .imageBounds = SkRect::MakeEmpty(),
+2026:                                                  .agtm = agtm,
+2027-                                                  .colorSpaceOptions = colorSpaceOptions}));
+2028-        }
+2029-
+2030-        if (layer.disableBlending) {
+2031-            paint.setBlendMode(SkBlendMode::kSrc);
+2032-        }
+2033-
+2034-        // An A8 buffer will already have the proper color filter attached to
+=== LayerFE.cpp LayerSettings creation ===
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/LayerFE.cpp-283-        switch (layerSettings.sourceDataspace & HAL_DATASPACE_TRANSFER_MASK) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/LayerFE.cpp-284-            case HAL_DATASPACE_TRANSFER_ST2084:
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/LayerFE.cpp-285-            case HAL_DATASPACE_TRANSFER_HLG:
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/LayerFE.cpp-286-                // Behavior-match previous releases for HDR content
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/LayerFE.cpp-287-                maxLuminance = defaultMaxLuminance;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/LayerFE.cpp-288-                break;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/LayerFE.cpp-289-        }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/LayerFE.cpp-290-    }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/LayerFE.cpp:291:    layerSettings.source.buffer.maxLuminanceNits = maxLuminance;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/LayerFE.cpp-292-    layerSettings.frameNumber = mSnapshot->frameNumber;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/LayerFE.cpp-293-    layerSettings.bufferId = mSnapshot->externalTexture->getId();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/LayerFE.cpp-294-    layerSettings.sequence = mSnapshot->sequence.get();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/LayerFE.cpp-295-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/LayerFE.cpp-296-    const bool useFiltering = targetSettings.needsFiltering ||
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/LayerFE.cpp-297-            mSnapshot->geomLayerTransform.get().needsBilinearFiltering();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/LayerFE.cpp-298-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/LayerFE.cpp-299-    // Query the texture matrix given our current filtering mode.
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/ClientCompositionRequestCache.cpp-42-            lhs.edgeExtensionEffect == rhs.edgeExtensionEffect &&
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/ClientCompositionRequestCache.cpp-43-            lhs.whitePointNits == rhs.whitePointNits && lhs.blurRegions == rhs.blurRegions;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/ClientCompositionRequestCache.cpp-44-}
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/ClientCompositionRequestCache.cpp-45-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/ClientCompositionRequestCache.cpp-46-inline bool equalIgnoringBuffer(const renderengine::Buffer& lhs, const renderengine::Buffer& rhs) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/ClientCompositionRequestCache.cpp-47-    return lhs.useTextureFiltering == rhs.useTextureFiltering &&
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/ClientCompositionRequestCache.cpp-48-            lhs.textureTransform == rhs.textureTransform &&
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/ClientCompositionRequestCache.cpp-49-            lhs.usePremultipliedAlpha == rhs.usePremultipliedAlpha &&
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/ClientCompositionRequestCache.cpp:50:            lhs.isOpaque == rhs.isOpaque && lhs.maxLuminanceNits == rhs.maxLuminanceNits;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/ClientCompositionRequestCache.cpp-51-}
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/ClientCompositionRequestCache.cpp-52-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/ClientCompositionRequestCache.cpp-53-inline bool equalIgnoringBuffer(const renderengine::LayerSettings& lhs,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/ClientCompositionRequestCache.cpp-54-                                const renderengine::LayerSettings& rhs) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/ClientCompositionRequestCache.cpp-55-    // compare LayerSettings without LayerSettings.PixelSource
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/ClientCompositionRequestCache.cpp-56-    return equalIgnoringSource(lhs, rhs) &&
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/ClientCompositionRequestCache.cpp-57-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/native/services/surfaceflinger/CompositionEngine/src/ClientCompositionRequestCache.cpp-58-            // compare LayerSettings.PixelSource without buffer

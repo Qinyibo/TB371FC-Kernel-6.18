@@ -1,0 +1,582 @@
+{
+  "time": "2026-12-21T04:38:56+08:00",
+  "bootTag": "a5f6819a782e",
+  "source": "Current PHOTO25 on USB, verified with paired TLS identity",
+  "unusedNonconsumers": [
+    "vendor/lib64/libsns_device_mode_stub.so",
+    "vendor/lib64/libsns_registry_skel.so",
+    "vendor/lib64/rfsa/adsp/libsns_device_mode_skel.so"
+  ],
+  "approved4k": "4425dde5c7ce1a6efda268311df88954984ac297b358c19ff246e96ad81d0215",
+  "approvedCount": 26,
+  "files": {
+    "proprietary/bin/qseecomd": {
+      "physical": "vendor/bin/qseecomd",
+      "sha": "4d00ea20d90e5d499b2eb0508a99ac8287e0baeb981bdc668cbb003655e195c1"
+    },
+    "proprietary/bin/sensors.qti": {
+      "physical": "vendor/bin/sensors.qti",
+      "sha": "7004770d8f9123a96ac447a37026d9939e37501487b4dcd41dee52bdd027cada"
+    },
+    "proprietary/etc/sensors/config/kona_ak991x_0.json": {
+      "physical": "vendor/etc/sensors/config/kona_ak991x_0.json",
+      "sha": "194e7ae635e3b30fd52fbb19ec71a34e456afae01b20019fef2e8d9b936bbcad"
+    },
+    "proprietary/etc/sensors/config/kona_amd_sw_disabled.json": {
+      "physical": "vendor/etc/sensors/config/kona_amd_sw_disabled.json",
+      "sha": "55342af49d5d331b81797eabeeccd179ec687fba765cad6261da5d5cd073c20a"
+    },
+    "proprietary/etc/sensors/config/kona_bu52053nvx_0.json": {
+      "physical": "vendor/etc/sensors/config/kona_bu52053nvx_0.json",
+      "sha": "b7dd4ac5bdbe9f9c4dcd4c33350b20d7a2af3edae53a334e597019c0231ff4a2"
+    },
+    "proprietary/etc/sensors/config/kona_default_sensors.json": {
+      "physical": "vendor/etc/sensors/config/kona_default_sensors.json",
+      "sha": "417f1afcfc7832eb38a0a2a75610d04bc86b7146fc21dba374dcf348ed622561"
+    },
+    "proprietary/etc/sensors/config/kona_dynamic_sensors.json": {
+      "physical": "vendor/etc/sensors/config/kona_dynamic_sensors.json",
+      "sha": "8bdb60b9b9c823d7368113e6a8972ec30393ca2547e6e7dd93ed18b98417a395"
+    },
+    "proprietary/etc/sensors/config/kona_irq.json": {
+      "physical": "vendor/etc/sensors/config/kona_irq.json",
+      "sha": "dcae83c2bf2f04c72e034938568a2f8de563442eb8784e8f76a740cf257721d3"
+    },
+    "proprietary/etc/sensors/config/kona_lps22hh_0.json": {
+      "physical": "vendor/etc/sensors/config/kona_lps22hh_0.json",
+      "sha": "27e8a7f9ebf73e1c731864d902a8e6567acb927658d5dac0834a76a1e4ccaf1e"
+    },
+    "proprietary/etc/sensors/config/kona_lsm6dst_0.json": {
+      "physical": "vendor/etc/sensors/config/kona_lsm6dst_0.json",
+      "sha": "18e95f6a90e819ca218dc1f75c09156748c6800a7c8e368caf5c79ca7aad56fa"
+    },
+    "proprietary/etc/sensors/config/kona_lsm6dst_1.json": {
+      "physical": "vendor/etc/sensors/config/kona_lsm6dst_1.json",
+      "sha": "81be3b27621daa95507221a2a80c25de60c2efe75ebb780c0b3583a2113c2808"
+    },
+    "proprietary/etc/sensors/config/kona_power_0.json": {
+      "physical": "vendor/etc/sensors/config/kona_power_0.json",
+      "sha": "78e68b3972a9501e90c48dac4692a8899668951e97205e3e57ac9b5914fad980"
+    },
+    "proprietary/etc/sensors/config/kona_shtw2_0.json": {
+      "physical": "vendor/etc/sensors/config/kona_shtw2_0.json",
+      "sha": "9d04ee22e81a515303a000c2a85c937e05ec5668409431ac2a04d638723ced0d"
+    },
+    "proprietary/etc/sensors/config/kona_sx932x_0.json": {
+      "physical": "vendor/etc/sensors/config/kona_sx932x_0.json",
+      "sha": "efb79c10bf5f75502f88fdc012174d96e33b80feb638b3c9211b8460cd3eb4bc"
+    },
+    "proprietary/etc/sensors/config/kona_tmd2725_0.json": {
+      "physical": "vendor/etc/sensors/config/kona_tmd2725_0.json",
+      "sha": "dbd2212061df29aed459cecba07c5ba2bb3a0b2687288115f449aa6917256c5e"
+    },
+    "proprietary/etc/sensors/config/sns_amd.json": {
+      "physical": "vendor/etc/sensors/config/sns_amd.json",
+      "sha": "76c4b9cc7055ed08ae66c24340279c773e381162e56b0a312f413164e4797a72"
+    },
+    "proprietary/etc/sensors/config/sns_amd_sw_disabled.json": {
+      "physical": "vendor/etc/sensors/config/sns_amd_sw_disabled.json",
+      "sha": "d649260c642c5bc5798403dde2e1183e883e542ca72a91f17b62937ccb8ac45f"
+    },
+    "proprietary/etc/sensors/config/sns_amd_sw_enabled.json": {
+      "physical": "vendor/etc/sensors/config/sns_amd_sw_enabled.json",
+      "sha": "71852e6c69aab42952e7890e9c33b10f0aee5944c8473d402a5187571b60c87b"
+    },
+    "proprietary/etc/sensors/config/sns_aont.json": {
+      "physical": "vendor/etc/sensors/config/sns_aont.json",
+      "sha": "e5351978635f9346f2ba934dc18f7fc5f216916a072164414dfe26cf24e07399"
+    },
+    "proprietary/etc/sensors/config/sns_basic_gestures.json": {
+      "physical": "vendor/etc/sensors/config/sns_basic_gestures.json",
+      "sha": "67b4d787c80f746ba6b0e71bc4b601e30d6ffc167ba5ae70ecbf3820977c8dbd"
+    },
+    "proprietary/etc/sensors/config/sns_bring_to_ear.json": {
+      "physical": "vendor/etc/sensors/config/sns_bring_to_ear.json",
+      "sha": "d2a49f8fc4dab49e346ffeca9892ddcbfd438dab30223401bec5d029a09b45a6"
+    },
+    "proprietary/etc/sensors/config/sns_ccd.json": {
+      "physical": "vendor/etc/sensors/config/sns_ccd.json",
+      "sha": "f2130939c0ae507c4bf4b2a628151f13ec16854220169acd581727ceb8f1bbe3"
+    },
+    "proprietary/etc/sensors/config/sns_ccd_v2_walk.json": {
+      "physical": "vendor/etc/sensors/config/sns_ccd_v2_walk.json",
+      "sha": "1a924eab6212aa689937a4a66d90fdc6f004fbe4388cbc7acf5c4a6ec550eeb4"
+    },
+    "proprietary/etc/sensors/config/sns_ccd_v3_1_walk.json": {
+      "physical": "vendor/etc/sensors/config/sns_ccd_v3_1_walk.json",
+      "sha": "a37d383b9816617a7a839c93996a26066a77988d2b92ff914c4f0284fd383b70"
+    },
+    "proprietary/etc/sensors/config/sns_ccd_v3_walk.json": {
+      "physical": "vendor/etc/sensors/config/sns_ccd_v3_walk.json",
+      "sha": "3fdf8e03334f2ecd6900ea04db3fc8aab1babdcd7ebdec7be4b0624a776dcad2"
+    },
+    "proprietary/etc/sensors/config/sns_cm.json": {
+      "physical": "vendor/etc/sensors/config/sns_cm.json",
+      "sha": "e7d1530a60c2721e555588e0c672e9c2084d6c964499b792e1cde5af34dd7042"
+    },
+    "proprietary/etc/sensors/config/sns_dae.json": {
+      "physical": "vendor/etc/sensors/config/sns_dae.json",
+      "sha": "db14cc20410721dc4c390d3b063fa37e6c2f6248b64830200effb631deee9e6c"
+    },
+    "proprietary/etc/sensors/config/sns_device_orient.json": {
+      "physical": "vendor/etc/sensors/config/sns_device_orient.json",
+      "sha": "e76a22761b5a91abbf5ce11d8d0b409b2fdab66b8e4b33727ea06913c7212b58"
+    },
+    "proprietary/etc/sensors/config/sns_diag_filter.json": {
+      "physical": "vendor/etc/sensors/config/sns_diag_filter.json",
+      "sha": "88c5ec8e2c1e552eefc0f946f92b245ced717a1425a1bb1d5116341cee806184"
+    },
+    "proprietary/etc/sensors/config/sns_direct_channel.json": {
+      "physical": "vendor/etc/sensors/config/sns_direct_channel.json",
+      "sha": "4a6c1821edfb7b449edef4bf077f35920579f22af903d6512a4f858b364b33f6"
+    },
+    "proprietary/etc/sensors/config/sns_distance_bound.json": {
+      "physical": "vendor/etc/sensors/config/sns_distance_bound.json",
+      "sha": "a2506549987eb400282482f940af5a70c78f572a4c643b5660a3052dcd16ab10"
+    },
+    "proprietary/etc/sensors/config/sns_dpc.json": {
+      "physical": "vendor/etc/sensors/config/sns_dpc.json",
+      "sha": "8a68a7882f480af454cce19fc66e8a014a54019c04ff07f23d63328c0b88c4bc"
+    },
+    "proprietary/etc/sensors/config/sns_facing.json": {
+      "physical": "vendor/etc/sensors/config/sns_facing.json",
+      "sha": "c555a7360ba8b97c543e18740e2fd4c508f3f8df7bef33bec63f91c30701e023"
+    },
+    "proprietary/etc/sensors/config/sns_fmv.json": {
+      "physical": "vendor/etc/sensors/config/sns_fmv.json",
+      "sha": "082266a731d13b9e0f7589d40ee39b8caf1a9edfb6556c086dbabf58d39f7780"
+    },
+    "proprietary/etc/sensors/config/sns_fmv_legacy.json": {
+      "physical": "vendor/etc/sensors/config/sns_fmv_legacy.json",
+      "sha": "192968d8c95d88de0a4a7d5f5d3f4189fd6d192d830fbfde127e4bf71b14d7a7"
+    },
+    "proprietary/etc/sensors/config/sns_geomag_rv.json": {
+      "physical": "vendor/etc/sensors/config/sns_geomag_rv.json",
+      "sha": "50172454fe079efc9c3aab6c869813a60fb7f9640347b93d835923eab26f1289"
+    },
+    "proprietary/etc/sensors/config/sns_gyro_cal.json": {
+      "physical": "vendor/etc/sensors/config/sns_gyro_cal.json",
+      "sha": "2e1f0c22504abf15e5749668dda13eb23c7685d5f259b482ce3d3919489b4f3c"
+    },
+    "proprietary/etc/sensors/config/sns_heart_rate.json": {
+      "physical": "vendor/etc/sensors/config/sns_heart_rate.json",
+      "sha": "5becb947b488d04dbb6d28f148fe3c2ced5c01d252c32095f87d1a0628bcf0d0"
+    },
+    "proprietary/etc/sensors/config/sns_mag_cal.json": {
+      "physical": "vendor/etc/sensors/config/sns_mag_cal.json",
+      "sha": "64a5a902fc307e341d02ece5acc09bcbbda84e91330210a2b460f5c65ba5bad5"
+    },
+    "proprietary/etc/sensors/config/sns_mag_cal_legacy.json": {
+      "physical": "vendor/etc/sensors/config/sns_mag_cal_legacy.json",
+      "sha": "bc1dccfa39a4089169fec6e12271fee9f802f54461f6ce0bc5c9d83bd4ff8ac4"
+    },
+    "proprietary/etc/sensors/config/sns_multishake.json": {
+      "physical": "vendor/etc/sensors/config/sns_multishake.json",
+      "sha": "0d7bd63a82efcfaddab959c03102f0f09ba0c74e37d25fe021ee136c00b7c642"
+    },
+    "proprietary/etc/sensors/config/sns_pedometer.json": {
+      "physical": "vendor/etc/sensors/config/sns_pedometer.json",
+      "sha": "bef186b60dd0c118d16d9229ac0d649b7a438b175441dbce1ecbc9ef3b91d54f"
+    },
+    "proprietary/etc/sensors/config/sns_rmd.json": {
+      "physical": "vendor/etc/sensors/config/sns_rmd.json",
+      "sha": "8d40b701810a784792c34fa909374cbda4ffd7e267c5616fee6f0e5ad75aaa84"
+    },
+    "proprietary/etc/sensors/config/sns_rotv.json": {
+      "physical": "vendor/etc/sensors/config/sns_rotv.json",
+      "sha": "9939e9f2e1c70a4c9f4cd10c15564041a0fdb96c50611e264b9f32d267f5ade7"
+    },
+    "proprietary/etc/sensors/config/sns_smd.json": {
+      "physical": "vendor/etc/sensors/config/sns_smd.json",
+      "sha": "26a60976b7a2cb25755bc41fe80f7af990181d8a04c44377c2f3c5b64e48cd4c"
+    },
+    "proprietary/etc/sensors/config/sns_tilt.json": {
+      "physical": "vendor/etc/sensors/config/sns_tilt.json",
+      "sha": "ebcd184d815c868f1a83a4ac113795c7fc9bb3eeb2e331f8168a0d623f545c58"
+    },
+    "proprietary/etc/sensors/config/sns_tilt_sw_disabled.json": {
+      "physical": "vendor/etc/sensors/config/sns_tilt_sw_disabled.json",
+      "sha": "5e8fc538e67cc37434aca02d905d349b98110ed64553784c5d9ea57a8c7296ce"
+    },
+    "proprietary/etc/sensors/config/sns_tilt_sw_enabled.json": {
+      "physical": "vendor/etc/sensors/config/sns_tilt_sw_enabled.json",
+      "sha": "19f64bf7ee74a89ad293833a7c170f548c8506416e540435c8d0acd0d721effd"
+    },
+    "proprietary/etc/sensors/config/sns_tilt_to_wake.json": {
+      "physical": "vendor/etc/sensors/config/sns_tilt_to_wake.json",
+      "sha": "a0eb201277fc1a96a1001a39c27b1d7c48467e2886c931173e174cdbc445c9b8"
+    },
+    "proprietary/etc/sensors/config/sns_wrist_pedo.json": {
+      "physical": "vendor/etc/sensors/config/sns_wrist_pedo.json",
+      "sha": "5c96553039a7cff1572f83e14a8f36001073d91f601317ebbc4d2e57962e7b2e"
+    },
+    "proprietary/etc/sensors/hals.conf": {
+      "physical": "vendor/etc/sensors/hals.conf",
+      "sha": "79c1febf7ce0c06a9e2612a4137bbdaffb5ed6cd18c89415216e482a287a591b"
+    },
+    "proprietary/etc/sensors/sns_reg_config": {
+      "physical": "vendor/etc/sensors/sns_reg_config",
+      "sha": "c1e09e88fe3df7f7811e55172e26b13d9dd62d936e90b4aa5c6badb288587807"
+    },
+    "proprietary/firmware/CAMERA_ICP.elf": {
+      "physical": "vendor/firmware/CAMERA_ICP.elf",
+      "sha": "e79ca99a8a7e15e729d23e5514437b8496a05b2dfeaf96ee770c3445efeac7c0"
+    },
+    "proprietary/firmware/novatek_ts_tm_fw_6.bin": {
+      "physical": "vendor/firmware/novatek_ts_tm_fw_6.bin",
+      "sha": "9e8642c6c0d2f27a99d64e318b9fefa41c507356008ead7c15bc4aba18c36574"
+    },
+    "proprietary/firmware/qcom/sm8250/adsp.b00": {
+      "physical": "vendor/firmware/qcom/sm8250/adsp.b00",
+      "sha": "5262e8ee3823407c5b00609b8168a4278bde55b1de4117927a7d2f8b6939346a"
+    },
+    "proprietary/firmware/qcom/sm8250/adsp.b01": {
+      "physical": "vendor/firmware/qcom/sm8250/adsp.b01",
+      "sha": "fce8078d98f186ef75aa6a3a0624a5db2b5e3acc910f7f16ceef571600019010"
+    },
+    "proprietary/firmware/qcom/sm8250/adsp.b02": {
+      "physical": "vendor/firmware/qcom/sm8250/adsp.b02",
+      "sha": "f85a8ef97191c49f2d0b8f713b6009963b81e225ce0dabb1189cd92f7d0c5600"
+    },
+    "proprietary/firmware/qcom/sm8250/adsp.b03": {
+      "physical": "vendor/firmware/qcom/sm8250/adsp.b03",
+      "sha": "11d886ebfc13ea7a11410470d6ff884d720379b0d3fe78af793538dfc2def040"
+    },
+    "proprietary/firmware/qcom/sm8250/adsp.b04": {
+      "physical": "vendor/firmware/qcom/sm8250/adsp.b04",
+      "sha": "4359682ac1abdcfe413d52cb30eea69fae0e36fbec6f55b4d77489bb667e7292"
+    },
+    "proprietary/firmware/qcom/sm8250/adsp.b05": {
+      "physical": "vendor/firmware/qcom/sm8250/adsp.b05",
+      "sha": "f63badc1a2492c064efdec96d8285cbc3f6c744979adb6a5a773361ab80cd133"
+    },
+    "proprietary/firmware/qcom/sm8250/adsp.b06": {
+      "physical": "vendor/firmware/qcom/sm8250/adsp.b06",
+      "sha": "08cfc45db65000403bac68390c87c3383c05b16dbf622e732ae42721f3ccd79d"
+    },
+    "proprietary/firmware/qcom/sm8250/adsp.b07": {
+      "physical": "vendor/firmware/qcom/sm8250/adsp.b07",
+      "sha": "4a3c57349f55e357678092e1cf1b5d4f3f08197e508be1882e3e4a707dcaca96"
+    },
+    "proprietary/firmware/qcom/sm8250/adsp.b08": {
+      "physical": "vendor/firmware/qcom/sm8250/adsp.b08",
+      "sha": "20175c2c1b2b429818dcda95460c53143d5ad299c3f99cbd0d6a1c5fdf50fbfc"
+    },
+    "proprietary/firmware/qcom/sm8250/adsp.b09": {
+      "physical": "vendor/firmware/qcom/sm8250/adsp.b09",
+      "sha": "565aaaa031b54649bc587b9f05e0d080e3f60803047d6e53c68b9252e0f7ccfe"
+    },
+    "proprietary/firmware/qcom/sm8250/adsp.b10": {
+      "physical": "vendor/firmware/qcom/sm8250/adsp.b10",
+      "sha": "ad8c5f4d30e45b2a50f7f4d1f347f64d613c6fbcd92c54ca746ab077f402d8cc"
+    },
+    "proprietary/firmware/qcom/sm8250/adsp.b11": {
+      "physical": "vendor/firmware/qcom/sm8250/adsp.b11",
+      "sha": "047b890fde8b8cb9444607ee7ef2d3212e6cf891976fc2743daa30dcee9f1fa4"
+    },
+    "proprietary/firmware/qcom/sm8250/adsp.b12": {
+      "physical": "vendor/firmware/qcom/sm8250/adsp.b12",
+      "sha": "8816fe73433a146cea5365b74ef0ee2c2833ed9c895e5a39a8a9dba5f55fe48b"
+    },
+    "proprietary/firmware/qcom/sm8250/adsp.b13": {
+      "physical": "vendor/firmware/qcom/sm8250/adsp.b13",
+      "sha": "271c5783def587733c57edd67523fd9890a97b12fd2ee0ad4237226454bb6b85"
+    },
+    "proprietary/firmware/qcom/sm8250/adsp.b14": {
+      "physical": "vendor/firmware/qcom/sm8250/adsp.b14",
+      "sha": "15f4ec05645cbfc96a203969aa771df863a28f348abe82663f96d09204113eff"
+    },
+    "proprietary/firmware/qcom/sm8250/adsp.b15": {
+      "physical": "vendor/firmware/qcom/sm8250/adsp.b15",
+      "sha": "85839996e8abe7eeebc44cc9e0af3d8b6fcdd25db47e53563e00407433ed9be4"
+    },
+    "proprietary/firmware/qcom/sm8250/adsp.b16": {
+      "physical": "vendor/firmware/qcom/sm8250/adsp.b16",
+      "sha": "7f134e39357e679f6d84289ed0128d5dd538de494da89e159d13cbb9abf31052"
+    },
+    "proprietary/firmware/qcom/sm8250/adsp.b17": {
+      "physical": "vendor/firmware/qcom/sm8250/adsp.b17",
+      "sha": "215f026fd6b54d2d882db118b6b7742443edd3d19157b91c1021cb1920b6d2c8"
+    },
+    "proprietary/firmware/qcom/sm8250/adsp.b18": {
+      "physical": "vendor/firmware/qcom/sm8250/adsp.b18",
+      "sha": "d8c9e88d16aeb6666185a6318ac7e273342e31a54770ff29ca7b5f5a79f2f564"
+    },
+    "proprietary/firmware/qcom/sm8250/adsp.mdt": {
+      "physical": "vendor/firmware/qcom/sm8250/adsp.mdt",
+      "sha": "560d2e96806a1fd78ab768f74b48464cc5c783553ac7b7d1e29e4e4f9a0472a8"
+    },
+    "proprietary/firmware/qcom/sm8250/slpi.b00": {
+      "physical": "vendor/firmware/qcom/sm8250/slpi.b00",
+      "sha": "bc3477fbadec0ce1da37679400137b38d028c2779f2e68f05ae8e513d80a00c9"
+    },
+    "proprietary/firmware/qcom/sm8250/slpi.b01": {
+      "physical": "vendor/firmware/qcom/sm8250/slpi.b01",
+      "sha": "a4f60c8126ac37a77ddad2ebe2edd96bb5fc7dfa867f9d03a6882b7cabd5d19c"
+    },
+    "proprietary/firmware/qcom/sm8250/slpi.b02": {
+      "physical": "vendor/firmware/qcom/sm8250/slpi.b02",
+      "sha": "fd87e93666a2331477d10437550a11bcdc6e528bbdf29c349a35e362f7e89afd"
+    },
+    "proprietary/firmware/qcom/sm8250/slpi.b03": {
+      "physical": "vendor/firmware/qcom/sm8250/slpi.b03",
+      "sha": "4b768e122a60ec71dda5d0ef490309062a29fac4a1f409202fc0076778455a6e"
+    },
+    "proprietary/firmware/qcom/sm8250/slpi.b04": {
+      "physical": "vendor/firmware/qcom/sm8250/slpi.b04",
+      "sha": "a1ea273715b88cc3ca471546c05731bdd85d292d4428809decf99469e4bdf0fe"
+    },
+    "proprietary/firmware/qcom/sm8250/slpi.b05": {
+      "physical": "vendor/firmware/qcom/sm8250/slpi.b05",
+      "sha": "d264bde8290f492f7754a8ea58f637eebb8fdeadb1e8e5ce0affa51cf678222c"
+    },
+    "proprietary/firmware/qcom/sm8250/slpi.b06": {
+      "physical": "vendor/firmware/qcom/sm8250/slpi.b06",
+      "sha": "2f80599e66d0206c1a8b3b4b968e3d836a3c40d5570ab8aa240344641e469614"
+    },
+    "proprietary/firmware/qcom/sm8250/slpi.b07": {
+      "physical": "vendor/firmware/qcom/sm8250/slpi.b07",
+      "sha": "4d59b5a16bae0a961d074c4440b1f1eb001908e71b8500f70573a758bcf2f00a"
+    },
+    "proprietary/firmware/qcom/sm8250/slpi.b08": {
+      "physical": "vendor/firmware/qcom/sm8250/slpi.b08",
+      "sha": "97eb9589d0fb7c9e7993470d2652288054e2d863fc901453a41907002082b2e8"
+    },
+    "proprietary/firmware/qcom/sm8250/slpi.b09": {
+      "physical": "vendor/firmware/qcom/sm8250/slpi.b09",
+      "sha": "718bbbb7e73d7fb513f0e7ff03550a566c399128d354baf6d8f9d739385d6fd4"
+    },
+    "proprietary/firmware/qcom/sm8250/slpi.b10": {
+      "physical": "vendor/firmware/qcom/sm8250/slpi.b10",
+      "sha": "c1beb7c5a6f1b7c2647dcf2f9191d50d043311111d6f00f67391d46cfae9ab1a"
+    },
+    "proprietary/firmware/qcom/sm8250/slpi.b11": {
+      "physical": "vendor/firmware/qcom/sm8250/slpi.b11",
+      "sha": "8adeefc0beeb2d837dcc4592bb2ada15e170d120e0dc0c5bb91f650e43632778"
+    },
+    "proprietary/firmware/qcom/sm8250/slpi.b12": {
+      "physical": "vendor/firmware/qcom/sm8250/slpi.b12",
+      "sha": "521a113f30343622d1b99cf1047a724dce74b0522dc185a8a782c8ce98861e02"
+    },
+    "proprietary/firmware/qcom/sm8250/slpi.b13": {
+      "physical": "vendor/firmware/qcom/sm8250/slpi.b13",
+      "sha": "fb13f16cfbfbf46bc2ad57b3e6c7ef4d6b1f7036b3f09b49560a4361a7be230b"
+    },
+    "proprietary/firmware/qcom/sm8250/slpi.b14": {
+      "physical": "vendor/firmware/qcom/sm8250/slpi.b14",
+      "sha": "bbfeb50f39a19b2e9a054ac79b2bf129ce05f968420417554a48d8e6e19e99f8"
+    },
+    "proprietary/firmware/qcom/sm8250/slpi.b15": {
+      "physical": "vendor/firmware/qcom/sm8250/slpi.b15",
+      "sha": "c09424927c186ccf316e8536b4fdee1bcb6bf1661f68b820f27976ee2fc804f9"
+    },
+    "proprietary/firmware/qcom/sm8250/slpi.b16": {
+      "physical": "vendor/firmware/qcom/sm8250/slpi.b16",
+      "sha": "1fd042948b7120a85cca9a2030d79dc545bcdd4354051e261b0bedb7727396cb"
+    },
+    "proprietary/firmware/qcom/sm8250/slpi.b17": {
+      "physical": "vendor/firmware/qcom/sm8250/slpi.b17",
+      "sha": "9f22e08889bd3198735d7fb9b8778bcb585586db93eeb3b0eefacbb5d13b1fa7"
+    },
+    "proprietary/firmware/qcom/sm8250/slpi.b18": {
+      "physical": "vendor/firmware/qcom/sm8250/slpi.b18",
+      "sha": "5579b534b638bab659518a93f8a6354392f8ba69de2240060778cf7a3d064b4e"
+    },
+    "proprietary/firmware/qcom/sm8250/slpi.b19": {
+      "physical": "vendor/firmware/qcom/sm8250/slpi.b19",
+      "sha": "d52980ec965cbf97985743a16f6e8d54c70067805a9217fc58862138bc67f9d6"
+    },
+    "proprietary/firmware/qcom/sm8250/slpi.b20": {
+      "physical": "vendor/firmware/qcom/sm8250/slpi.b20",
+      "sha": "0d208706a046ae412d33b5caecb5eb40bda87dca5c8f5ecf3f358d08ad0a528a"
+    },
+    "proprietary/firmware/qcom/sm8250/slpi.mdt": {
+      "physical": "vendor/firmware/qcom/sm8250/slpi.mdt",
+      "sha": "ec60ea4eee3af0a69c7e81032880ab329374af8e8f4cf3a30786e697d982f0ae"
+    },
+    "proprietary/firmware/tfa98xx_QS.cnt": {
+      "physical": "vendor/firmware/tfa98xx_QS.cnt",
+      "sha": "a3f641609cbb617ea2c3169e5a9edc6c04f89a342e99fd96dacc44f216cdfa81"
+    },
+    "proprietary/lib64/hw/fingerprint.default.so": {
+      "physical": "vendor/lib64/hw/fingerprint.default.so",
+      "sha": "9a1fed93cb87c9e7519264364c23b14b5b1277e3d334bf88ab76c9f3fbed5ba8"
+    },
+    "proprietary/lib64/libQSEEComAPI.so": {
+      "physical": "vendor/lib64/libQSEEComAPI.so",
+      "sha": "9eb8f64786212d93fb213732f5309e7190605e4858b357270a1c06aa3a7b0a6f"
+    },
+    "proprietary/lib64/libdiag.so": {
+      "physical": "vendor/lib64/libdiag.so",
+      "sha": "662f359c5bfb0388191ede3c8bcffe84b20093134dfe435ac8657b6353c59caa"
+    },
+    "proprietary/lib64/libdrmfs.so": {
+      "physical": "vendor/lib64/libdrmfs.so",
+      "sha": "f459fffb147cf37654ea6cebf732b8ddffb93bcfa76450d3cdec1dbfabe99bbc"
+    },
+    "proprietary/lib64/libgf_ca.so": {
+      "physical": "vendor/lib64/libgf_ca.so",
+      "sha": "8bfe6cc8c714d6ae01dc7a8340ba8366c23840a95b106814442af1e8f94c0461"
+    },
+    "proprietary/lib64/libgf_hal.so": {
+      "physical": "vendor/lib64/libgf_hal.so",
+      "sha": "28f75af7a91ee8031cb1166a17b0529ffb521bf68c6351bc17a5c25a7ad2a5d8"
+    },
+    "proprietary/lib64/libgoodixhwfingerprint.so": {
+      "physical": "vendor/lib64/libgoodixhwfingerprint.so",
+      "sha": "9f0d632107014879946e2e55df3a16cf58eefdff1c80247debba16efd394b386"
+    },
+    "proprietary/lib64/libprotobuf-cpp-lite-3.9.1.so": {
+      "physical": "vendor/lib64/libprotobuf-cpp-lite-3.9.1.so",
+      "sha": "83431fdf9f51bca8be2b4db9ded0c8ae81b87ec6169d48e1666bb7bb8a286fc3"
+    },
+    "proprietary/lib64/libqisl.so": {
+      "physical": "vendor/lib64/libqisl.so",
+      "sha": "09ab0d22fecd9fe8a0010e67e7e092f4a48f2e9b4070b92b3a988a1cd51c4cba"
+    },
+    "proprietary/lib64/libqmi_cci.so": {
+      "physical": "vendor/lib64/libqmi_cci.so",
+      "sha": "5db716383e3fcc119ac1184a212e7694e2608f618ecd05fe20edf96e89e7cd16"
+    },
+    "proprietary/lib64/libqmi_common_so.so": {
+      "physical": "vendor/lib64/libqmi_common_so.so",
+      "sha": "1f739462ff5e4f0b21a5ca9f3835c017dcc1a99bdfe9d8e14d5ce228dc996e6d"
+    },
+    "proprietary/lib64/libqmi_encdec.so": {
+      "physical": "vendor/lib64/libqmi_encdec.so",
+      "sha": "8d6edf8623bf75c3e111ccce4f96d0e4567275d258a893fcfa2ab2fb8754caf1"
+    },
+    "proprietary/lib64/librpmb.so": {
+      "physical": "vendor/lib64/librpmb.so",
+      "sha": "55067bc7775b61d2b7a36e7149d19563b0904e51b867933bc78f42daf87ea5ea"
+    },
+    "proprietary/lib64/libsensorslog.so": {
+      "physical": "vendor/lib64/libsensorslog.so",
+      "sha": "288c25d1350f0b2d14fe6d9dc5200f89e015da1693c494caec85a9a8aad38fa8"
+    },
+    "proprietary/lib64/libsns_fastRPC_util.so": {
+      "physical": "vendor/lib64/libsns_fastRPC_util.so",
+      "sha": "8b65d73eb8c1d8b321240a59feefa085a3bef517deb5f8f3e8067a2633be0421"
+    },
+    "proprietary/lib64/libsns_low_lat_stream_stub.so": {
+      "physical": "vendor/lib64/libsns_low_lat_stream_stub.so",
+      "sha": "2fb7aaeaea3036ae1836e68642acd9acdf57ecb98ec66372e9301191359b11ab"
+    },
+    "proprietary/lib64/libsnsapi.so": {
+      "physical": "vendor/lib64/libsnsapi.so",
+      "sha": "88fc1d7b1c60a727848665ca2a1250c00e1e255a8cb505dcbb8603f390b4a5d5"
+    },
+    "proprietary/lib64/libsnsdiaglog.so": {
+      "physical": "vendor/lib64/libsnsdiaglog.so",
+      "sha": "6a392f41c058d6aec383e6c8337dbd6310a4f5e6e36ef7b2c4e47125f8b08e78"
+    },
+    "proprietary/lib64/libspl.so": {
+      "physical": "vendor/lib64/libspl.so",
+      "sha": "3d9e672d5a0ea8351f5d6f826b5467905a57733586290d63d8368ac796a23abb"
+    },
+    "proprietary/lib64/libssc.so": {
+      "physical": "vendor/lib64/libssc.so",
+      "sha": "6dbf45c118948537519a589d457ef75da9d052e54b781679a137420ec7aa7f42"
+    },
+    "proprietary/lib64/libssd.so": {
+      "physical": "vendor/lib64/libssd.so",
+      "sha": "c7c96d3031f3f6e359716de52557efd34c361e41b32e5af801eeed45651e92da"
+    },
+    "proprietary/lib64/libvendor.goodix.hardware.biometrics.fingerprint@2.1.so": {
+      "physical": "vendor/lib64/libvendor.goodix.hardware.biometrics.fingerprint@2.1.so",
+      "sha": "27940b3d5139be377c06691f2421a0a34db1b3ad09649c871fbfdf34504a3f77"
+    },
+    "proprietary/lib64/rfsa/adsp/libsns_low_lat_stream_skel.so": {
+      "physical": "vendor/lib/rfsa/adsp/libsns_low_lat_stream_skel.so",
+      "sha": "bdf5cbe7328bf772eb143a38c214121847ddf7f97a11cae83301f2057e35830f"
+    },
+    "proprietary/lib64/sensors.ssc.so": {
+      "physical": "vendor/lib64/sensors.ssc.so",
+      "sha": "da11b884b581eb467c07808c1eb42f1cfb4ecd09ab7fef7c3389e9e43a902cd9"
+    },
+    "proprietary/lib64/vendor.qti.hardware.display.mapper@1.0.so": {
+      "physical": "vendor/lib64/vendor.qti.hardware.display.mapper@1.0.so",
+      "sha": "fa1c05523eb0d2d9e9a483a465ab8c8ce0001ffe80f69130c11cf847cf764436"
+    },
+    "proprietary/lib64/vendor.qti.hardware.display.mapper@1.1.so": {
+      "physical": "vendor/lib64/vendor.qti.hardware.display.mapper@1.1.so",
+      "sha": "c81926fdccabfbec1bdef38cf1a5b7fba6b8f6b754d6599812b3433f88bce4ce"
+    },
+    "proprietary/lib64/vendor.qti.hardware.display.mapper@3.0.so": {
+      "physical": "vendor/lib64/vendor.qti.hardware.display.mapper@3.0.so",
+      "sha": "5ac91ab14279157f27c705aff4393f26e484dc178d1846745db90bd48d3fa7f1"
+    },
+    "proprietary/lib64/vendor.qti.hardware.display.mapperextensions@1.0.so": {
+      "physical": "vendor/lib64/vendor.qti.hardware.display.mapperextensions@1.0.so",
+      "sha": "ffe09691a32b9f46619e18e0716f73fabcda19e4384320e1da87469d35a0054e"
+    },
+    "proprietary/firmware/ath11k/QCA6390/hw2.0/amss.bin": {
+      "physical": "vendor/firmware/ath11k/QCA6390/hw2.0/amss.bin",
+      "sha": "8ab2a06422e3989012df423bb6a156fde2c3feb4cd5db4c5d3588f674dc872ff"
+    },
+    "proprietary/firmware/ath11k/QCA6390/hw2.0/board-2.bin": {
+      "physical": "vendor/firmware/ath11k/QCA6390/hw2.0/board-2.bin",
+      "sha": "9cbc5ea36825d410f1013f0c6feca5a53757123c430f84ff03e3e1ecc7b8bf39"
+    },
+    "proprietary/firmware/ath11k/QCA6390/hw2.0/m3.bin": {
+      "physical": "vendor/firmware/ath11k/QCA6390/hw2.0/m3.bin",
+      "sha": "1921d25edb52f90a7a0acc7275861e14399f904d579aae9f7ab1c4d28533fad6"
+    },
+    "proprietary/firmware/qcom/tb371fc/venus.b02": {
+      "physical": "vendor/firmware/qcom/tb371fc/venus.b02",
+      "sha": "da84bbff77270766a2f6d61bc6b42902fb59a942b950117a5b5c106ccbacbb49"
+    },
+    "proprietary/firmware/qcom/tb371fc/venus.b03": {
+      "physical": "vendor/firmware/qcom/tb371fc/venus.b03",
+      "sha": "5c810efcddb8df1e523c99097d5609a278f722e56b7ce575e5ba1f04726e22f4"
+    },
+    "proprietary/firmware/qcom/tb371fc/venus.b04": {
+      "physical": "vendor/firmware/qcom/tb371fc/venus.b04",
+      "sha": "03350ef9fd20590d448d92ea0c53456f2b8a797e0e910426b8c0d75df46ab218"
+    },
+    "proprietary/firmware/qcom/tb371fc/venus.b05": {
+      "physical": "vendor/firmware/qcom/tb371fc/venus.b05",
+      "sha": "7a1b9d5dff73c70276f9b18b6440f9a8d674b446ece36dc3f44dead3da04e5a8"
+    },
+    "proprietary/firmware/qcom/tb371fc/venus.b06": {
+      "physical": "vendor/firmware/qcom/tb371fc/venus.b06",
+      "sha": "c047e67c4b16a8630345deae029a22c3b245c35df5485e7e172b23a2380a6bd9"
+    },
+    "proprietary/firmware/qcom/tb371fc/venus.b07": {
+      "physical": "vendor/firmware/qcom/tb371fc/venus.b07",
+      "sha": "1881c2584c0e18865c5f1575905251e46795a98a1cbacb78a5ad4b8448cdfbbc"
+    },
+    "proprietary/firmware/qcom/tb371fc/venus.b08": {
+      "physical": "vendor/firmware/qcom/tb371fc/venus.b08",
+      "sha": "17b5bbea81099abafc9cf970586f97ee4d198e01dd80a7d63ef129f6407cc808"
+    },
+    "proprietary/firmware/qcom/tb371fc/venus.b09": {
+      "physical": "vendor/firmware/qcom/tb371fc/venus.b09",
+      "sha": "d049c579fe219e1bbed41f34be7ef1b4635bac952d4af29e380c2cbb9d2e4f77"
+    },
+    "proprietary/firmware/qcom/tb371fc/venus.b10": {
+      "physical": "vendor/firmware/qcom/tb371fc/venus.b10",
+      "sha": "10a6fec4d1c7c7d61ae71358e5986151d3348d174fe9ab9c36627df0762abe8e"
+    },
+    "proprietary/firmware/qcom/tb371fc/venus.b19": {
+      "physical": "vendor/firmware/qcom/tb371fc/venus.b19",
+      "sha": "43b09596e1496809aaa964b34c146580f0566c86bc9d7218a1288fd15fb93424"
+    },
+    "proprietary/firmware/qcom/tb371fc/venus.mdt": {
+      "physical": "vendor/firmware/qcom/tb371fc/venus.mdt",
+      "sha": "67f1f37279b7be7c336b9b813cbd936ff00d2ffab210cd8e1aab1531bb748155"
+    },
+    "graphics/mesa/libEGL_mesa.so": {
+      "physical": "vendor/lib64/egl/libEGL_mesa.so",
+      "sha": "db15ad3ee500f830bd350f42a4448e77ab5cbdf98552b0e937fd00730d3e7337"
+    },
+    "graphics/mesa/libGLESv2_mesa.so": {
+      "physical": "vendor/lib64/egl/libGLESv2_mesa.so",
+      "sha": "789db2eee83306dcd78d376747dc791d5cdd4245d35dabbecfaeaf0524f5d348"
+    },
+    "graphics/mesa/libgallium_dri.so": {
+      "physical": "vendor/lib64/libgallium_dri.so",
+      "sha": "b820d0bdf4f8603a0950699c163cb01a76fbfcf2dcfc72eb286647d0ed257404"
+    }
+  }
+}

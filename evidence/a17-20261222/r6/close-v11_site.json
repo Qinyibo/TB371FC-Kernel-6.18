@@ -1,0 +1,165 @@
+{
+  "images": {
+    "k2": {
+      "file": "live-1221-01a2965a-r6/ab30-dither-gc-pack/boot-ab30-dither-gc-01.img",
+      "sha256": "df6d1f83b789e00a1acb04c98e7ee8366a2be8e8093ef48ca239661ac6be9594",
+      "size": 31666176,
+      "finished": "2026-12-21T13:11:54+08:00",
+      "label": "AB30-DITHER-GC"
+    },
+    "v08": {
+      "file": "live-1221-01a2965a-r6/vendor-tu03-hwc02-dc-aud02-hdr10pb-jdsp01/vendor-TU03-HWC02-DC-AUD02-HDR10PB-JDSP01-c5b19626.img",
+      "sha256": "c5b196267e4dc54fbb8dc41bc15b1df584f9d18408b8f0e58de0e4b8022f6df2",
+      "size": 111742976,
+      "finished": "2026-12-21T14:39:42+08:00",
+      "label": "TU03-HWC02-DC-AUD02-HDR10PB-JDSP01"
+    },
+    "v09b": {
+      "file": "live-1221-01a2965a-r6/vendor-tu03-hwc02-dc-aud02-hdr10pb-jdsp01-hz144l/vendor-TU03-HWC02-DC-AUD02-HDR10PB-JDSP01-HZ144L-67d04f1d.img",
+      "sha256": "67d04f1d3dd90ade7c9520c5f03f259766463df2ee465bdee268fc0db54f382b",
+      "size": 111742976,
+      "finished": "2026-12-21T16:00:16+08:00",
+      "label": "TU03-HWC02-DC-AUD02-HDR10PB-JDSP01-HZ144L"
+    },
+    "s02": {
+      "file": "live-1221-01a2965a-r6/system-media32-hdr10p2/system-MEDIA32-HDR10P2-ec6a9bbb.img",
+      "sha256": "ec6a9bbb9755619e3dc381c2dbf8bdbe5af7785f09b15775c4acd677510f2ec8",
+      "size": 1329352704,
+      "finished": "2026-12-21T15:13:48+08:00",
+      "label": "MEDIA32-HDR10P2"
+    },
+    "s03": {
+      "file": "live-1221-01a2965a-r6/system-media32-hdr10p2-sf10/system-MEDIA32-HDR10P2-SF10-28978187.img",
+      "sha256": "289781872df1b479f399ab9c67202085c951a7bc91f76b5f7bc6620890c37bb9",
+      "size": 1329352704,
+      "finished": "2026-12-21T16:06:42+08:00",
+      "label": "MEDIA32-HDR10P2-SF10"
+    },
+    "v10": {
+      "file": "live-1221-01a2965a-r6/vendor-tu03-hwc02-dc-aud02-hdr10pb-jdsp01-hz144l-egl10/vendor-TU03-HWC02-DC-AUD02-HDR10PB-JDSP01-HZ144L-EGL10-7dc65a78.img",
+      "sha256": "7dc65a781aabb47ed5c95dec4158b120a18e9517787df59502f589c3e27a1e3e",
+      "size": 111738880,
+      "finished": "2026-12-21T16:09:19+08:00",
+      "label": "TU03-HWC02-DC-AUD02-HDR10PB-JDSP01-HZ144L-EGL10"
+    },
+    "v11": {
+      "file": "live-1221-01a2965a-r6/vendor-tu03-hwc02-dc-aud02-hdr10pb-jdsp01-hz144l-egl10-hevcenc/vendor-TU03-HWC02-DC-AUD02-HDR10PB-JDSP01-HZ144L-EGL10-HEVCENC-7d86cd25.img",
+      "sha256": "7d86cd25c4ce3360706fab47b38637c5f6e5c6b32187c32ad87096a5fa529a0a",
+      "size": 111747072,
+      "finished": "2026-12-21T16:17:49+08:00",
+      "label": "TU03-HWC02-DC-AUD02-HDR10PB-JDSP01-HZ144L-EGL10-HEVCENC"
+    }
+  },
+  "active": [
+    "k2",
+    "v11",
+    "s03"
+  ],
+  "components": {
+    "/vendor/overlay/TB371FCFramework.apk": "6db76282caeec71c843aefa9a8ff35327384d46a875f4cf11273bd45efcfeb34",
+    "/vendor/lib64/egl/libEGL_mesa.so": "dfd43cf9f42abb243e166d869c9d03286d70c34b29786ce1ecee7ad5b24d2888",
+    "/vendor/lib64/libv4l2_codec2_v4l2.so": "e326fcbd3c4009c9ec2c50d7a9040504a2b08837763ccad3cc2291331eece4ba",
+    "/vendor/etc/media_codecs_c2.xml": "3d30b22b7b6ceec97299d59724db5e30543f87de67967cd6c04ff02e51534db4",
+    "/system/bin/surfaceflinger": "c3f2962764729af15b46f6e47d4fe605c239fda4c625a683f67bfe0d2d56ab1d",
+    "/vendor/lib64/libv4l2_codec2_common.so": "23def7ed9e89d3e56fe8b3ac1fa48a7cf670b39628dd3033d2422159009ea14e",
+    "/vendor/lib64/libv4l2_codec2_components.so": "0730e8cb252f4edd8d511e0cb31233b45e13267b525e1b3cd874fcf97ec4cc73"
+  },
+  "readback": true,
+  "services": 17,
+  "at": "2026-12-21T16:27:56+08:00",
+  "state": {
+    "time": "2026-12-21T16:27:53+08:00",
+    "dual": true,
+    "interactive": false,
+    "screenOn": false,
+    "unlocked": false,
+    "muted": false,
+    "displayCount": 1,
+    "orientation": [
+      "1"
+    ],
+    "playing": 0,
+    "services": [
+      "389 android.hardware.composer.hwc3-service.drm",
+      "  581 android.hardware.media.c2-default-service",
+      "  594 surfaceflinger",
+      "  702 media.swcodec"
+    ],
+    "volume": "[V] volume is 1 in range [0..15]",
+    "hz": [
+      "0.0",
+      "null",
+      "0",
+      "    mDefaultRefreshRate: 144.0",
+      "    mDefaultPeakRefreshRate: 144.0",
+      "renderRate=144.00 Hz"
+    ],
+    "faults": "0",
+    "tombs": "33dbe03f604baf90a6b65bd817c3839cc23a3742abb1b95b091c1f5536e03d1e"
+  },
+  "refresh": {
+    "active_sf_normal": "renderRate=144.00 Hz",
+    "active_sf_lowpower": "renderRate=48.00 Hz",
+    "peak_60.0": "renderRate=60.00 Hz",
+    "peak_120.0": "renderRate=120.00 Hz",
+    "peak_Infinity": "renderRate=144.00 Hz"
+  },
+  "bench": {
+    "bench_before48": {
+      "hz": "renderRate=48.00 Hz",
+      "cold": 442,
+      "frames": {
+        "com.android.settings": {
+          "total_frames": 470,
+          "janky_frames": 8,
+          "janky_pct": 1.7
+        },
+        "com.android.launcher3": {
+          "total_frames": 281,
+          "janky_frames": 1,
+          "janky_pct": 0.36
+        },
+        "com.android.systemui": {
+          "total_frames": 73,
+          "janky_frames": 1,
+          "janky_pct": 1.37
+        }
+      },
+      "sha256": "59284062cedac28729631d735a6878d3f55ca9bc317fbe15167d8e9470953ae6"
+    },
+    "bench_after_v09b_144": {
+      "hz": "renderRate=144.00 Hz",
+      "cold": 302,
+      "frames": {
+        "com.android.settings": {
+          "total_frames": 1275,
+          "janky_frames": 13,
+          "janky_pct": 1.02
+        },
+        "com.android.launcher3": {
+          "total_frames": 783,
+          "janky_frames": 6,
+          "janky_pct": 0.77
+        },
+        "com.android.systemui": {
+          "total_frames": 181,
+          "janky_frames": 0,
+          "janky_pct": 0.0
+        }
+      },
+      "sha256": "8323ed5ee5cc5408a3d3fedba54ce061fec1ac272721845a92f7623863a182d8"
+    }
+  },
+  "egl": {
+    "egl_configs_before_v10": [
+      "SUMMARY total=36 rgba8=12 rgb565=12 rgb10a2=0 fp16=0",
+      "CHOOSE8  n=1 rgba=8888 vis=1",
+      "CHOOSE10 n=0 rgba=0000 vis=0"
+    ],
+    "egl_configs_after_v10": [
+      "SUMMARY total=48 rgba8=12 rgb565=12 rgb10a2=12 fp16=0",
+      "CHOOSE8  n=1 rgba=8888 vis=1",
+      "CHOOSE10 n=1 rgba=1010102 vis=43"
+    ]
+  }
+}

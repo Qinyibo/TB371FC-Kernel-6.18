@@ -1,0 +1,556 @@
+=== AudioPolicyService.cpp 340-390 ===
+    }
+
+    // load audio processing modules
+    const sp<EffectsFactoryHalInterface> effectsFactoryHal = EffectsFactoryHalInterface::create();
+    auto audioPolicyEffects = sp<AudioPolicyEffects>::make(effectsFactoryHal);
+    auto uidPolicy = sp<UidPolicy>::make(this);
+    auto sensorPrivacyPolicy = sp<SensorPrivacyPolicy>::make(this);
+    {
+        audio_utils::lock_guard _l(mMutex);
+        mAudioPolicyEffects = audioPolicyEffects;
+        mUidPolicy = uidPolicy;
+        mSensorPrivacyPolicy = sensorPrivacyPolicy;
+    }
+    uidPolicy->registerSelf();
+    sensorPrivacyPolicy->registerSelf();
+
+    // Create spatializer if supported
+    if (mAudioPolicyManager != nullptr) {
+        audio_utils::lock_guard _l(mMutex);
+        const audio_attributes_t attr = attributes_initializer(AUDIO_USAGE_MEDIA);
+        AudioDeviceTypeAddrVector devices;
+        bool hasSpatializer = mAudioPolicyManager->canBeSpatialized(&attr, nullptr, devices);
+        if (hasSpatializer) {
+            // Unlock as Spatializer::create() will use the callback and acquire the
+            // AudioPolicyService_Mutex.
+            mMutex.unlock();
+            mSpatializer = Spatializer::create(this, effectsFactoryHal);
+            mMutex.lock();
+        }
+        if (mSpatializer == nullptr) {
+            // No spatializer created, signal the reason: NO_INIT a failure, OK means intended.
+            const status_t createStatus = hasSpatializer ? NO_INIT : OK;
+            Spatializer::sendEmptyCreateSpatializerMetricWithStatus(createStatus);
+        }
+    }
+    AudioSystem::audioPolicyReady();
+}
+
+const IPermissionProvider& AudioPolicyService::getPermissionProvider() const {
+    return *mPermissionController;
+}
+
+void AudioPolicyService::onAudioSystemReady() {
+    sp<AudioPolicyEffects> audioPolicyEffects;
+    {
+        audio_utils::lock_guard _l(mMutex);
+
+        audioPolicyEffects = mAudioPolicyEffects;
+    }
+    audioPolicyEffects->initDefaultDeviceEffects();
+}
+=== Spatializer.cpp 250-380 ===
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+sp<Spatializer> Spatializer::create(SpatializerPolicyCallback* callback,
+                                    const sp<EffectsFactoryHalInterface>& effectsFactoryHal) {
+    sp<Spatializer> spatializer;
+
+    if (effectsFactoryHal == nullptr) {
+        ALOGW("%s failed to create effect factory interface", __func__);
+        return spatializer;
+    }
+
+    std::vector<effect_descriptor_t> descriptors;
+    status_t status = effectsFactoryHal->getDescriptors(FX_IID_SPATIALIZER, &descriptors);
+    if (status != NO_ERROR) {
+        ALOGW("%s failed to get spatializer descriptor, error %d", __func__, status);
+        return spatializer;
+    }
+    ALOG_ASSERT(!descriptors.empty(),
+            "%s getDescriptors() returned no error but empty list", __func__);
+
+    // TODO: get supported spatialization modes from FX engine or descriptor
+    sp<EffectHalInterface> effect;
+    status = effectsFactoryHal->createEffect(&descriptors[0].uuid, AUDIO_SESSION_OUTPUT_STAGE,
+            AUDIO_IO_HANDLE_NONE, AUDIO_PORT_HANDLE_NONE, &effect);
+    ALOGI("%s FX create status %d effect %p", __func__, status, effect.get());
+
+    if (status == NO_ERROR && effect != nullptr) {
+        spatializer = new Spatializer(descriptors[0], callback);
+        if (spatializer->loadEngineConfiguration(effect) != NO_ERROR) {
+            spatializer.clear();
+            ALOGW("%s loadEngine error: %d  effect %p", __func__, status, effect.get());
+        } else {
+            spatializer->loadOrderedLowLatencyModes();
+            spatializer->mLocalLog.log("%s with effect Id %p", __func__, effect.get());
+        }
+    }
+
+    return spatializer;
+}
+
+Spatializer::Spatializer(effect_descriptor_t engineDescriptor, SpatializerPolicyCallback* callback)
+    : mEngineDescriptor(engineDescriptor),
+      mPolicyCallback(callback) {
+    ALOGV("%s", __func__);
+    setMinSchedulerPolicy(SCHED_NORMAL, ANDROID_PRIORITY_AUDIO);
+    setInheritRt(true);
+}
+
+void Spatializer::onFirstRef() {
+    mLooper = new ALooper;
+    mLooper->setName("Spatializer-looper");
+    mLooper->start(
+            /*runOnCallingThread*/false,
+            /*canCallJava*/       false,
+            PRIORITY_URGENT_AUDIO);
+
+    mHandler = new EngineCallbackHandler(this);
+    mLooper->registerHandler(mHandler);
+}
+
+Spatializer::~Spatializer() {
+    ALOGV("%s", __func__);
+    if (mLooper != nullptr) {
+        mLooper->stop();
+        mLooper->unregisterHandler(mHandler->id());
+    }
+    mLooper.clear();
+    mHandler.clear();
+}
+
+static std::string channelMaskVectorToString(
+        const std::vector<audio_channel_mask_t>& masks) {
+    std::stringstream ss;
+    for (const auto &mask : masks) {
+        if (ss.tellp() != 0) ss << "|";
+        ss << mask;
+    }
+    return ss.str();
+}
+
+status_t Spatializer::loadEngineConfiguration(sp<EffectHalInterface> effect) {
+    ALOGV("%s", __func__);
+
+    std::vector<bool> supportsHeadTracking;
+    status_t status = getHalParameter<false>(effect, SPATIALIZER_PARAM_HEADTRACKING_SUPPORTED,
+                                         &supportsHeadTracking);
+    if (status != NO_ERROR) {
+        ALOGW("%s: cannot get SPATIALIZER_PARAM_HEADTRACKING_SUPPORTED", __func__);
+        return status;
+    }
+    mSupportsHeadTracking = supportsHeadTracking[0];
+
+    std::vector<Spatialization::Level> spatializationLevels;
+    status = getHalParameter<true>(effect, SPATIALIZER_PARAM_SUPPORTED_LEVELS,
+            &spatializationLevels);
+    if (status != NO_ERROR) {
+        ALOGW("%s: cannot get SPATIALIZER_PARAM_SUPPORTED_LEVELS", __func__);
+        return status;
+    }
+    bool noneLevelFound = false;
+    bool activeLevelFound = false;
+    for (const auto spatializationLevel : spatializationLevels) {
+        if (!aidl_utils::isValidEnum(spatializationLevel)) {
+            ALOGW("%s: ignoring spatializationLevel:%s", __func__,
+                  ToString(spatializationLevel).c_str());
+            continue;
+        }
+        if (spatializationLevel == Spatialization::Level::NONE) {
+            noneLevelFound = true;
+        } else {
+            activeLevelFound = true;
+        }
+        // we don't detect duplicates.
+        mLevels.emplace_back(spatializationLevel);
+    }
+    if (!noneLevelFound || !activeLevelFound) {
+        ALOGW("%s: SPATIALIZER_PARAM_SUPPORTED_LEVELS must include NONE"
+                " and another valid level",  __func__);
+        return BAD_VALUE;
+    }
+
+    std::vector<Spatialization::Mode> spatializationModes;
+    status = getHalParameter<true>(effect, SPATIALIZER_PARAM_SUPPORTED_SPATIALIZATION_MODES,
+            &spatializationModes);
+    if (status != NO_ERROR) {
+        ALOGW("%s: cannot get SPATIALIZER_PARAM_SUPPORTED_SPATIALIZATION_MODES", __func__);
+        return status;
+    }
+=== AudioPolicyEffects.cpp 800-910 ===
+{
+    cnode *node = config_find(root, OUTPUT_SESSION_PROCESSING_TAG);
+    if (node == NULL) {
+        return -ENOENT;
+    }
+    node = node->first_child;
+    while (node) {
+        audio_stream_type_t stream = streamNameToEnum(node->name);
+        if (stream == AUDIO_STREAM_PUBLIC_CNT) {
+            ALOGW("%s() invalid output stream %s", __func__, node->name);
+            node = node->next;
+            continue;
+        }
+        ALOGV("%s() loading output stream %s", __func__, node->name);
+        std::shared_ptr<EffectDescVector> desc = loadEffectConfig(node, effects);
+        if (desc == NULL) {
+            node = node->next;
+            continue;
+        }
+        mOutputStreams[stream] = std::move(desc);
+        node = node->next;
+    }
+    return NO_ERROR;
+}
+
+/* static */
+std::shared_ptr<AudioPolicyEffects::EffectDesc> AudioPolicyEffects::loadEffect(cnode* root)
+{
+    cnode *node = config_find(root, UUID_TAG);
+    if (node == NULL) {
+        return NULL;
+    }
+    effect_uuid_t uuid;
+    if (AudioEffect::stringToGuid(node->value, &uuid) != NO_ERROR) {
+        ALOGW("loadEffect() invalid uuid %s", node->value);
+        return NULL;
+    }
+    return std::make_shared<EffectDesc>(root->name, uuid);
+}
+
+/* static */
+android::AudioPolicyEffects::EffectDescVector AudioPolicyEffects::loadEffects(cnode *root)
+{
+    EffectDescVector effects;
+    cnode *node = config_find(root, EFFECTS_TAG);
+    if (node == NULL) {
+        ALOGW("%s() Cannot find %s configuration", __func__, EFFECTS_TAG);
+        return effects;
+    }
+    node = node->first_child;
+    while (node) {
+        ALOGV("loadEffects() loading effect %s", node->name);
+        auto effect = loadEffect(node);
+        if (effect == NULL) {
+            node = node->next;
+            continue;
+        }
+        effects.push_back(std::move(effect));
+        node = node->next;
+    }
+    return effects;
+}
+
+status_t AudioPolicyEffects::loadAudioEffectConfig_ll(
+        const sp<EffectsFactoryHalInterface>& effectsFactoryHal) {
+    if (!effectsFactoryHal) {
+        ALOGE("%s Null EffectsFactoryHalInterface", __func__);
+        return UNEXPECTED_NULL;
+    }
+
+    const auto skippedElements = VALUE_OR_RETURN_STATUS(effectsFactoryHal->getSkippedElements());
+    const auto processings = effectsFactoryHal->getProcessings();
+    if (!processings) {
+        ALOGE("%s Null processings with %zu skipped elements", __func__, skippedElements);
+        return UNEXPECTED_NULL;
+    }
+
+    auto loadProcessingChain = [](auto& processingChain, auto& streams) {
+        for (auto& stream : processingChain) {
+            auto effectDescs = std::make_shared<EffectDescVector>();
+            for (auto& effect : stream.effects) {
+                effectDescs->push_back(
+                        std::make_shared<EffectDesc>(effect->name, effect->uuid));
+            }
+            streams[stream.type] = std::move(effectDescs);
+        }
+    };
+
+    auto loadDeviceProcessingChain = [](auto& processingChain, auto& devicesEffects) {
+        for (auto& deviceProcess : processingChain) {
+            auto effectDescs = std::make_unique<EffectDescVector>();
+            for (auto& effect : deviceProcess.effects) {
+                effectDescs->push_back(
+                        std::make_shared<EffectDesc>(effect->name, effect->uuid));
+            }
+            auto devEffects = std::make_unique<DeviceEffects>(
+                        std::move(effectDescs), deviceProcess.type, deviceProcess.address);
+            devicesEffects.emplace(deviceProcess.address, std::move(devEffects));
+        }
+    };
+
+    // access to mInputSources and mOutputStreams requires mMutex;
+    loadProcessingChain(processings->preprocess, mInputSources);
+    loadProcessingChain(processings->postprocess, mOutputStreams);
+
+    // access to mDeviceEffects requires mDeviceEffectsMutex
+    loadDeviceProcessingChain(processings->deviceprocess, mDeviceEffects);
+
+    return skippedElements;
+}
+
+=== EffectConfig.cpp 190-270 ===
+    // Retrieve library name only if not effectProxy element
+    if (!isProxy) {
+        const char* name = xml.Attribute("library");
+        RETURN_VALUE_IF(!name, false, "noLibraryAttribute");
+        library.name = name;
+    }
+
+    const char* uuidStr = xml.Attribute("uuid");
+    RETURN_VALUE_IF(!uuidStr, false, "noUuidAttribute");
+    library.uuid = stringToUuid(uuidStr);
+    if (const char* typeUuidStr = xml.Attribute("type")) {
+        library.type = stringToUuid(typeUuidStr);
+    }
+    RETURN_VALUE_IF((library.uuid == getEffectUuidZero()), false, "invalidUuidAttribute");
+
+    LOG(VERBOSE) << __func__ << (isProxy ? " proxy " : library.name) << " : uuid "
+                 << ::android::audio::utils::toString(library.uuid)
+                 << (library.type.has_value()
+                             ? ::android::audio::utils::toString(library.type.value())
+                             : "");
+    return true;
+}
+
+std::optional<Processing::Type> EffectConfig::stringToProcessingType(Processing::Type::Tag typeTag,
+                                                                     const std::string& type,
+                                                                     const std::string& address) {
+    // see list of audio stream types in audio_stream_type_t:
+    // system/media/audio/include/system/audio_effects/audio_effects_conf.h
+    // AUDIO_STREAM_DEFAULT_TAG is not listed here because according to SYS_RESERVED_DEFAULT in
+    // AudioStreamType.aidl: "Value reserved for system use only. HALs must never return this value
+    // to the system or accept it from the system".
+    static const std::map<const std::string, AudioStreamType> sAudioStreamTypeTable = {
+            {AUDIO_STREAM_VOICE_CALL_TAG, AudioStreamType::VOICE_CALL},
+            {AUDIO_STREAM_SYSTEM_TAG, AudioStreamType::SYSTEM},
+            {AUDIO_STREAM_RING_TAG, AudioStreamType::RING},
+            {AUDIO_STREAM_MUSIC_TAG, AudioStreamType::MUSIC},
+            {AUDIO_STREAM_ALARM_TAG, AudioStreamType::ALARM},
+            {AUDIO_STREAM_NOTIFICATION_TAG, AudioStreamType::NOTIFICATION},
+            {AUDIO_STREAM_BLUETOOTH_SCO_TAG, AudioStreamType::BLUETOOTH_SCO},
+            {AUDIO_STREAM_ENFORCED_AUDIBLE_TAG, AudioStreamType::ENFORCED_AUDIBLE},
+            {AUDIO_STREAM_DTMF_TAG, AudioStreamType::DTMF},
+            {AUDIO_STREAM_TTS_TAG, AudioStreamType::TTS},
+            {AUDIO_STREAM_ASSISTANT_TAG, AudioStreamType::ASSISTANT}};
+
+    // see list of audio sources in audio_source_t:
+    // system/media/audio/include/system/audio_effects/audio_effects_conf.h
+    static const std::map<const std::string, AudioSource> sAudioSourceTable = {
+            {MIC_SRC_TAG, AudioSource::MIC},
+            {VOICE_UL_SRC_TAG, AudioSource::VOICE_UPLINK},
+            {VOICE_DL_SRC_TAG, AudioSource::VOICE_DOWNLINK},
+            {VOICE_CALL_SRC_TAG, AudioSource::VOICE_CALL},
+            {CAMCORDER_SRC_TAG, AudioSource::CAMCORDER},
+            {VOICE_REC_SRC_TAG, AudioSource::VOICE_RECOGNITION},
+            {VOICE_COMM_SRC_TAG, AudioSource::VOICE_COMMUNICATION},
+            {REMOTE_SUBMIX_SRC_TAG, AudioSource::REMOTE_SUBMIX},
+            {UNPROCESSED_SRC_TAG, AudioSource::UNPROCESSED},
+            {VOICE_PERFORMANCE_SRC_TAG, AudioSource::VOICE_PERFORMANCE}};
+
+    if (typeTag == Processing::Type::streamType) {
+        auto typeIter = sAudioStreamTypeTable.find(type);
+        if (typeIter != sAudioStreamTypeTable.end()) {
+            return typeIter->second;
+        }
+    } else if (typeTag == Processing::Type::source) {
+        auto typeIter = sAudioSourceTable.find(type);
+        if (typeIter != sAudioSourceTable.end()) {
+            return typeIter->second;
+        }
+    } else if (typeTag == Processing::Type::device) {
+        audio_devices_t deviceType;
+        if (!audio_device_from_string(type.c_str(), &deviceType)) {
+            LOG(ERROR) << __func__ << "DeviceEffect: invalid type " << type;
+            return std::nullopt;
+        }
+        auto ret = ::aidl::android::legacy2aidl_audio_device_AudioDevice(deviceType, address);
+        if (!ret.has_value()) {
+            LOG(ERROR) << __func__ << "DeviceEffect: Failed to get AudioDevice from type "
+                    << deviceType << ", address " << address;
+            return std::nullopt;
+        }
+        return ret.value();
+=== EffectsFactoryHalAidl getProcessings ===
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp:279:std::shared_ptr<const effectsConfig::Processings> EffectsFactoryHalAidl::getProcessings() const {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-280-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-281-    auto getConfigEffectWithDescriptor =
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-282-            [](const auto& desc) -> std::shared_ptr<const effectsConfig::Effect> {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-283-        effectsConfig::Effect effect = {.name = desc.common.name, .isProxy = false};
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-284-        if (const auto uuid =
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-285-                    ::aidl::android::aidl2legacy_AudioUuid_audio_uuid_t(desc.common.id.uuid);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-286-            uuid.has_value()) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-287-            static_cast<effectsConfig::EffectImpl&>(effect).uuid = uuid.value();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-288-            return std::make_shared<const effectsConfig::Effect>(effect);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-289-        } else {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-290-            return nullptr;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-291-        }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-292-    };
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-293-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-294-    auto getConfigProcessingWithAidlProcessing =
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-295-            [&](const auto& aidlProcess, std::vector<effectsConfig::InputStream>& preprocess,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-296-                std::vector<effectsConfig::OutputStream>& postprocess,
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-297-                std::vector<effectsConfig::DeviceEffects>& deviceprocess) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-298-                if (aidlProcess.type.getTag() == Processing::Type::streamType) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalAidl.cpp-299-                    AudioStreamType aidlType =
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalHidl.h:66:    std::shared_ptr<const effectsConfig::Processings> getProcessings() const override;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalHidl.h-67-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalHidl.h-68-    ::android::error::Result<size_t> getSkippedElements() const override;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalHidl.h-69-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalHidl.h-70-  private:
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalHidl.h-71-    const sp<IEffectsFactory> mEffectsFactory;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalHidl.h-72-    const std::unique_ptr<EffectDescriptorCache> mCache;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalHidl.h-73-    /**
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalHidl.h:74:     * Configuration file parser result, used by getProcessings() and getConfigParseResult().
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalHidl.h-75-     * This struct holds the result of parsing a configuration file. The result includes the parsed
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalHidl.h-76-     * configuration data, as well as any errors that occurred during parsing.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalHidl.h-77-     */
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalHidl.h-78-    const effectsConfig::ParsingResult mParsingResult;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalHidl.h-79-};
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalHidl.h-80-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalHidl.h-81-} // namespace effect
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalHidl.h-82-} // namespace android
+--
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalHidl.cpp:234:std::shared_ptr<const effectsConfig::Processings> EffectsFactoryHalHidl::getProcessings() const {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalHidl.cpp-235-    return mParsingResult.parsedConfig;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalHidl.cpp-236-}
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalHidl.cpp-237-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalHidl.cpp-238-::android::error::Result<size_t> EffectsFactoryHalHidl::getSkippedElements() const {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalHidl.cpp-239-    if (!mParsingResult.parsedConfig) {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalHidl.cpp-240-        return ::android::base::unexpected(BAD_VALUE);
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalHidl.cpp-241-    }
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalHidl.cpp-242-    return mParsingResult.nbSkippedElement;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalHidl.cpp-243-}
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalHidl.cpp-244-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalHidl.cpp-245-} // namespace effect
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalHidl.cpp-246-
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalHidl.cpp-247-// When a shared library is built from a static library, even explicit
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalHidl.cpp-248-// exports from a static library are optimized out unless actually used by
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalHidl.cpp-249-// the shared library. See EffectsFactoryHalEntry.cpp.
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalHidl.cpp-250-extern "C" void* createIEffectsFactoryImpl() {
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalHidl.cpp-251-    auto service = hardware::audio::effect::CPP_VERSION::IEffectsFactory::getService();
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalHidl.cpp-252-    return service ? new effect::EffectsFactoryHalHidl(service) : nullptr;
+/var/tmp/role47-01a293b9/ubuntu/work/frameworks/av/media/libaudiohal/impl/EffectsFactoryHalHidl.cpp-253-}
+=== EffectConfig getDeviceEffects / parse ===
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-141-            </stream>
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-142-        </postprocess>
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-143-    -->
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-144-
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-145-    <!-- Device pre/post processor configurations.
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml:146:         The device pre/post processor configuration is described in a deviceEffects element and
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-147-         consists in a list of elements each describing pre/post processor settings for a given
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-148-         device.
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-149-         Each device element has a "type" attribute corresponding to the device type (e.g.
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-150-         speaker, bus), an "address" attribute corresponding to the device address and contains a
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-151-         list of "apply" elements indicating one effect to apply.
+--
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-160-         effect manager is getting called on any audio patch operation, it will ensure if the given
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-161-         device is involved in an audio patch and attach the requested effect.
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-162-         -Address is optional. If not set, the match to instantiate the device effect will be done
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-163-         using the given type and device (of this type) with empty address only.
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-164-
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml:165:       <deviceEffects>
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-166-           <device type="AUDIO_DEVICE_OUT_BUS" address="BUS00_USAGE_MAIN">
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-167-               <apply effect="equalizer"/>
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-168-           </device>
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-169-           <device type="AUDIO_DEVICE_OUT_BUS" address="BUS04_USAGE_VOICE">
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-170-               <apply effect="volume"/>
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-171-           </device>
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-172-           <device type="AUDIO_DEVICE_IN_BUILTIN_MIC" address="bottom">
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-173-               <apply effect="agc"/>
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-174-           </device>
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml:175:       </deviceEffects>
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-176-   -->
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-177-
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/audio_effects_config.xml-178-</audio_effects_conf>
+--
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/EffectConfig.cpp-82-                registerFailure(parseProcessing(Processing::Type::streamType, xmlStream));
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/EffectConfig.cpp-83-            }
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/EffectConfig.cpp-84-        }
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/EffectConfig.cpp-85-
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/EffectConfig.cpp-86-        // Parse device effect chains
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/EffectConfig.cpp:87:        for (auto& xmlDeviceEffects : getChildren(xmlConfig, "deviceEffects")) {
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/EffectConfig.cpp-88-            for (auto& xmlDevice : getChildren(xmlDeviceEffects, "device")) {
+/var/tmp/role47-01a293b9/ubuntu/work/hardware/interfaces/audio/aidl/default/EffectConfig.cpp-89-                // AudioDevice
+=== EffectsFactoryImpl getProcessings ===
+58:ndk::ScopedAStatus Factory::getDescriptorWithUuid_l(const AudioUuid& uuid, Descriptor* desc) {
+59-    RETURN_IF(!desc, EX_NULL_POINTER, "nullDescriptor");
+60-
+61-    if (mEffectLibMap.count(uuid)) {
+62-        auto& entry = mEffectLibMap[uuid];
+63-        getDlSyms_l(entry);
+64-        auto& libInterface = std::get<kMapEntryInterfaceIndex>(entry);
+65-        RETURN_IF(!libInterface || !libInterface->queryEffectFunc, EX_NULL_POINTER,
+66-                  "dlNullQueryEffectFunc");
+67-        RETURN_IF_BINDER_EXCEPTION(libInterface->queryEffectFunc(&uuid, desc));
+68-        return ndk::ScopedAStatus::ok();
+69-    }
+70-
+71-    return ndk::ScopedAStatus::fromExceptionCode(EX_ILLEGAL_ARGUMENT);
+72-}
+73-
+74-ndk::ScopedAStatus Factory::queryEffects(const std::optional<AudioUuid>& in_type_uuid,
+75-                                         const std::optional<AudioUuid>& in_impl_uuid,
+76-                                         const std::optional<AudioUuid>& in_proxy_uuid,
+77-                                         std::vector<Descriptor>* _aidl_return) {
+78-    std::lock_guard lg(mMutex);
+--
+92:            RETURN_IF_ASTATUS_NOT_OK(getDescriptorWithUuid_l(id.uuid, &desc),
+93:                                     "getDescriptorFailed");
+94-            // update proxy UUID with information from config xml
+95-            desc.common.id.proxy = id.proxy;
+96-            _aidl_return->emplace_back(std::move(desc));
+97-        }
+98-    }
+99-    return ndk::ScopedAStatus::ok();
+100-}
+101-
+102-ndk::ScopedAStatus Factory::queryProcessing(const std::optional<Processing::Type>& in_type,
+103-                                            std::vector<Processing>* _aidl_return) {
+104-    std::lock_guard lg(mMutex);
+105-    const auto& processings = mConfig.getProcessingMap();
+106-    // Processing stream type
+107-    for (const auto& procIter : processings) {
+108-        if (!in_type.has_value() || in_type.value() == procIter.first) {
+109-            Processing process = {.type = procIter.first /* Processing::Type */};
+110-            for (const auto& libs : procIter.second /* std::vector<struct EffectLibraries> */) {
+111-                for (const auto& lib : libs.libraries /* std::vector<struct Library> */) {
+112-                    Descriptor desc;
+113-                    if (libs.proxyLibrary.has_value()) {
+--
+116:                    RETURN_IF_ASTATUS_NOT_OK(getDescriptorWithUuid_l(lib.uuid, &desc),
+117:                                             "getDescriptorFailed");
+118-                    process.ids.emplace_back(desc);
+119-                }
+120-            }
+=== V08 BUILD LOG ===
+TARGET_2ND_CPU_VARIANT=cortex-a15
+HOST_OS=linux
+HOST_OS_EXTRA=Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-Ubuntu-24.04-LTS
+HOST_CROSS_OS=windows
+BUILD_ID=CP4A.261205.010
+OUT_DIR=out
+SOONG_ONLY=false
+SOONG_SISO_RACING=true
+SOONG_INCREMENTAL_ANALYSIS=true
+============================================
+[100% 1/1] bootstrap blueprint
+Running globs...
+
+Globs changed, rerunning soong...
+One culprit glob (may be more): hardware/interfaces/audio/aidl/**/*.h
+ninja: 
+ninja: SISO_EXPERIMENTS=ignore-missing-out-in-depfile enabled
+
+ninja: ignore missing out error in depfile 
+
+ 4044  7:24   S    9348 soong_ui
+ 4286  7:23   SN    49m siso
+ 4300  7:23   SN   4468 siso
+ 4327  7:23   SN    37g soong_build

@@ -1,0 +1,25 @@
+{
+  "boot": "W02",
+  "vendor": "V12",
+  "system": "S03",
+  "finished": "2026-12-21T18:21:21+08:00",
+  "readback": true,
+  "boot_sha": "e3380faddf6ec47aaae78da26ffe0c13ea0e688db4df5c1667724014d32231c7",
+  "vendor_sha": "aa4297019b605f5e32cde3be6e6e7be8569ec4584e868ddc05490428aae5578d",
+  "system_sha": "289781872df1b479f399ab9c67202085c951a7bc91f76b5f7bc6620890c37bb9",
+  "rollback_boot": "e10d20310f07256bd2d9ddf6fe594c9600bdbaebc801e1437349f1ef3361c5db",
+  "ath11k": {
+    "buildId": "5a54d367c2c045d0d2c78e65689b7ee9c563f770",
+    "checks": 218,
+    "depends": [
+      "mac80211",
+      "cfg80211",
+      "qmi_helpers"
+    ],
+    "exportCount": 50,
+    "loadIndex": 10,
+    "name": "ath11k",
+    "sha256": "72a5abde15709cdcafb412154592ec30e133bbf634e34554a2c7bc6496272eda",
+    "vermagic": "6.18.65-tb371fc-android16-firststage SMP preempt mod_unload modversions aarch64"
+  }
+}
