@@ -1,0 +1,36 @@
+from fbguard import *
+from deploy10 import reconnect
+def main():
+ chk(sys.argv[1:]==['07-level-once'],'mode')
+ tag=json.loads((V/'.local-10A.json').read_text())
+ t='7';s=live.run('-t',t,'get-serialno')
+ chk(trusted(s,tag) and live.run('-t',t,'get-state')=='recovery','wrong recovery')
+ f=V/'images/07-level-boot.img'
+ h='5a0f192a6936ac35b4cfdc439e9f6bae2b48b32bcd2cb52894e669456b0b75b0'
+ old=IMG.read_bytes();new=f.read_bytes()
+ chk(sha(old)==NEWH and sha(new)==h and len(old)==len(new)==31657984,'package')
+ a=parse(old);b=parse(new)
+ chk(a['kernel']==b['kernel'] and a['ramdisk']==b['ramdisk'] and [(i,x,y) for i,(x,y) in enumerate(zip(a['dtb'],b['dtb'])) if x!=y]==[(85783,1,4)],'delta')
+ v=live.sh(t,'getprop ro.product.device; getprop ro.boot.slot_suffix; cat /sys/class/power_supply/battery/{temp,voltage_now,capacity,status}; cat /sys/class/power_supply/usb/real_type; cat /sys/class/udc/*/state; dd if=/dev/block/by-name/boot_a bs=4096 count=7729 2>/dev/null | sha256sum').splitlines()
+ log(v)
+ chk(v[:2]==['TB371FC','_a'] and 100<=int(v[2])<=400 and int(v[3])>=3650000 and int(v[4])>=10 and v[5:8]==['Charging','USB','configured'] and v[-1].startswith(NEWH),'health')
+ chk(not devices(),'other transport')
+ with (V/'.07-prepared').open('x') as fp:fp.write(h)
+ chk(call([live.adb,'-t',t,'reboot','bootloader'],15)[0]==0,'reboot bootloader')
+ s=wait_fb(tag)
+ fbcheck(s,tag)
+ chk(devices()==[s] and sha(f.read_bytes())==h and sha(IMG.read_bytes())==NEWH,'transport or file changed')
+ with (V/'.07-attempted').open('x') as fp:fp.write(h)
+ rc,msg=call([FB,'-s',s,'flash','boot_a',str(f)],80)
+ log(rc,msg.replace(s,'[unit]'))
+ failures=[l for l in msg.splitlines() if 'FAILED' in l or 'error:' in l]
+ chk(all(l.startswith('Fetching super ') and 'fetch:super:' in l and 'unknown command' in l for l in failures),'unexpected failure')
+ chk(rc==0 and msg.count('Writing')==1 and re.search(r"Writing 'boot_a'\s+OKAY",msg) and "Sending 'boot_a'" in msg,'flash status')
+ chk(getvar(s,'current-slot')=='a' and getvar(s,'slot-unbootable:a')=='no','A')
+ chk(call([FB,'-s',s,'reboot'],12)[0]==0,'reboot')
+ log('Normal reboot',datetime.datetime.now().isoformat())
+ u,w=reconnect(tag)
+ health(u,w,post=True,release={'hash':h,'blocks':7729,'tcpm':'8dbd0eaba1d32924e36cbd8a0e41db27b7f54977','qcom_pmic_tcpm':NEWID})
+ hals(u);live.sample(w)
+ log('IRQ',root(u,'cat /sys/kernel/irq/127/type; grep -E "pm8941_pwrkey|cc-state-change|vbus-change|attach-detach" /proc/interrupts'))
+if __name__=='__main__':main()

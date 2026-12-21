@@ -1,0 +1,43 @@
+import subprocess as sp,os,datetime,pathlib,sys,re,json,hashlib
+from pathlib import Path
+env=dict(os.environ,TEMP=str(Path.cwd()/'tmp'),TMP=str(Path.cwd()/'tmp'))
+adb=[str(Path.cwd()/'adb.exe')]
+serial='DEVICE_SERIAL_REDACTED'
+def call(cmd,t=10):
+ p=sp.run(adb+cmd,env=env,timeout=t,capture_output=True)
+ if p.returncode:raise RuntimeError((p.stderr+p.stdout).decode(errors='replace')[:300])
+ return p.stdout.decode(errors='replace').strip()
+def shell(cmd,t=10):return call(['-s',serial,'shell',cmd],t)
+import struct,zlib,time
+if not __debug__:raise RuntimeError('validation disabled')
+assert shell("getprop ro.serialno;getprop ro.product.board;getprop ro.boot.slot_suffix").split()==[serial,"spinel","_a"]
+print("host",datetime.datetime.now().isoformat(timespec='seconds'))
+print(shell("cat /proc/uptime;getprop sys.boot_completed;getprop ro.boottime.init.fsck.data;getprop init.svc.zygote;getprop init.svc.media;pidof system_server;pidof mediaserver64;pidof surfaceflinger; getprop ro.boot.bootreason"))
+print("boot",hashlib.sha256(shell('cat /proc/sys/kernel/random/boot_id').encode()).hexdigest()[:12])
+print(shell("grep ' /data ' /vendor/etc/fstab.tb371fc; su 0 head -6 /sys/kernel/debug/f2fs/status;su 0 cat /sys/class/power_supply/mm8013/capacity;su 0 cat /sys/class/power_supply/mm8013/temp"))
+import struct,zlib
+m=shell("cat /proc/mounts |grep -F ' /data '").split()
+assert m[2]=='f2fs' and re.fullmatch(r'/dev/block/dm-\d+',m[0])
+def block(idx):
+ b=sp.check_output(adb+['-s',serial,'exec-out','su','0','dd','if='+m[0],'bs=4096','skip='+str(idx),'count=1','status=none'],env=env,timeout=7)
+ assert len(b)==4096,len(b)
+ return b
+def u(b,o):return struct.unpack_from('<I',b,o)[0]
+sb=block(0)[1024:]
+assert u(sb,0)==0xf2f52010 and u(sb,16)==12 and u(sb,20)==9
+ssa=u(sb,88); main=u(sb,92); nseg=u(sb,68)
+assert ssa+146<main and nseg>146
+b2=block(1)[1024:]
+print('sb pair equal',sb==b2,'ssa',ssa,'main',main,'sections',nseg,'stop4',sb[2766],b2[2766],'flags',sb[2794:2810].hex())
+print('ssa 145/146/147',[block(ssa+k)[4091] for k in (145,146,147)])
+print('stop',list(sb[2762:2775]))
+
+assert u(sb,0)==0xf2f52010 and sb==b2
+cp=u(sb,76)
+print("dm",m[0],"fs",m[2],"rw",m[3].startswith('rw'),"gc status",shell("su 0 cat /sys/fs/f2fs/"+m[0].split('/')[-1]+"/gc_idle"))
+assert cp>=512 and cp+512<ssa
+for k in (cp,cp+512):
+ p=block(k)
+ print("checkpoint",hex(struct.unpack_from("<Q",p,0)[0]),"flags",hex(u(p,132)))
+print("scsi",shell("su 0 cat /sys/block/sda/device/ioerr_cnt"))
+print("kernel alerts",shell("su 0 dmesg | grep -Ei 'Inconsistent segment|Stopped filesystem|I/O error|F2FS-fs.*(fail|corrupt)|fsck.f2fs.*returned|F2FS-fs.*Mounted' |tail -8"))

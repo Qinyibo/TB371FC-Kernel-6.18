@@ -1,0 +1,66 @@
+#!/bin/sh
+# Build an offline EROFS candidate. No device connection.
+set -eu
+set -o pipefail
+umask 077
+export PATH=/bin:/usr/bin:/sbin:/usr/sbin LC_ALL=C SOURCE_DATE_EPOCH=1796963693
+: "${PHOTO:?}" "${DRIVER:?}" "${DEST:?}" "${TREE_CHECK:?}" "${EROFS:?}"
+if [ "$#" = 0 ];then
+   modprobe erofs
+   exec unshare -m --net --propagation private /bin/sh "$0" private
+fi
+test "$1" = private
+test -z "$(find "$DEST" -maxdepth 1 -name 'vendor-TU02-HWC01-*.img' -print -quit 2>/dev/null)"
+test -f "$PHOTO" && test -f "$DRIVER" && test -f "$TREE_CHECK"
+echo "494a990f95ada46ec6b32430a5eb18fd1851e4b4457476808a90197e0f370841  $PHOTO
+881e1a607f4d5876ac57d7b5b7074690e19aa0c45c0a53e100a20144180fd330  $DRIVER" | sha256sum -c -
+test "$(stat -c %s "$PHOTO")" -eq 110546944
+mkdir -p "$DEST"
+tmp=$(mktemp -d /var/tmp/tu02-vendor.XXXXXX)
+cd "$tmp"
+echo "Offline scratch $tmp"
+mkdir old staging new
+cp "$PHOTO" photo.img
+cmp "$PHOTO" photo.img
+mount -t erofs -o loop,ro,nodev,nosuid,noexec photo.img old
+lib=bin/hw/android.hardware.composer.hwc3-service.drm
+echo "93957620c834de35b5f8eba78b1e71acec5c4820e6ff0edbffcb8bbaaca587a7  old/$lib" |sha256sum -c -
+pack(){
+    "$EROFS/mkfs/mkfs.erofs" -T "$SOURCE_DATE_EPOCH" -U 37aa4355-cdd5-4b8a-8d8c-6e4d62e05d5f -zlz4hc,9 "$1.img" staging > "$1.log" 2>&1
+    sha256sum "$1.img"
+}
+mount -t erofs -o loop,ro,nodev,nosuid,noexec photo.img staging
+pack control
+cmp control.img photo.img
+echo TU02_ROUNDTRIP_EXACT
+cp -a "old/$lib" driver
+cat "$DRIVER" > driver
+touch -r "old/$lib" driver
+mount --bind driver "staging/$lib"
+python3 -B "$TREE_CHECK" old staging "$lib"
+pack candidate
+pack repeat
+umount "staging/$lib"
+umount staging
+cmp candidate.img repeat.img
+"$EROFS/fsck/fsck.erofs" --extract candidate.img
+mount -t erofs -o loop,ro,nodev,nosuid,noexec candidate.img new
+python3 -B "$TREE_CHECK" old new "$lib" |tee "$DEST/vendor-tree.log"
+cmp "new/$lib" "$DRIVER"
+getfattr --only-values -n security.selinux "new/$lib" | tr -d '\000'
+echo
+cmp old/etc/fstab.tb371fc new/etc/fstab.tb371fc
+cmp old/bin/hw/android.hardware.camera.provider-service.tb371fc new/bin/hw/android.hardware.camera.provider-service.tb371fc
+cmp old/lib64/hw/vulkan.freedreno.so new/lib64/hw/vulkan.freedreno.so
+cmp old/etc/selinux/vendor_sepolicy.cil new/etc/selinux/vendor_sepolicy.cil
+umount new
+umount old
+size=$(stat -c %s candidate.img)
+test "$size" -le 580661248
+test "$((size % 4096))" -eq 0
+h=$(sha256sum candidate.img |cut -c1-64)
+name=vendor-TU02-HWC01-$(echo "$h" |cut -c1-8).img
+cp candidate.img "$DEST/$name"
+cmp candidate.img "$DEST/$name"
+echo "$h  $name" > "$DEST/SHA256SUMS"
+echo "VERIFIED size=$size hash=$h"

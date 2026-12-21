@@ -1,0 +1,120 @@
+import subprocess as sp,os,datetime,pathlib,sys,re,json,hashlib
+from pathlib import Path
+env=dict(os.environ,TEMP=str(Path.cwd()/'tmp'),TMP=str(Path.cwd()/'tmp'))
+adb=[str(Path.cwd()/'adb.exe')]
+serial='DEVICE_SERIAL_REDACTED'
+def call(cmd,t=10):
+ p=sp.run(adb+cmd,env=env,timeout=t,capture_output=True)
+ if p.returncode:raise RuntimeError((p.stderr+p.stdout).decode(errors='replace')[:300])
+ return p.stdout.decode(errors='replace').strip()
+def shell(cmd,t=10):return call(['-s',serial,'shell',cmd],t)
+import zlib,struct,gzip,shutil
+private=Path('REDACTED_LOCAL_ONLY')
+N=112170184704
+vbytes=110534656
+a='a3e011a718688dafda9c812d358dd755025c1e47d4e49ed14d1d16550572874c'
+b='ab5ab0c527552939f5d7fb468c6e30685f53ce3672b3dd4caaf03832c1526066'
+boot='3a376b41672bd28a7bafb423257abe2fcdf22b0468c5a18b66cac09297e388e6'
+device='/dev/block/mapper/vendor_a'
+def check(v,why):
+ if not v:raise RuntimeError(why)
+def part(p,size,sha):
+ h=shell(f"set -o pipefail;head -c {size} {p} |sha256sum",25).split()[0]
+ print('READBACK',p,size,h,flush=True)
+ check(h==sha,'source mismatch '+p)
+def img(f,sha):
+ check(f.stat().st_size==vbytes,'length')
+ with f.open('rb') as fp:check(hashlib.file_digest(fp,'sha256').hexdigest()==sha,'sha')
+def slot():
+ check(shell('readlink -f /dev/block/by-name/boot_a')=='/dev/block/sde11','boot node')
+ bs=int(shell('blockdev --getss /dev/block/sde'))
+ check(bs==4096,'unsupported block size')
+ total=int(shell('blockdev --getsize64 /dev/block/sde'))//bs
+ def read(start,n):
+  data=sp.check_output(adb+['-s',serial,'exec-out','dd','if=/dev/block/sde','bs=4096','skip='+str(start),'count='+str(n),'status=none'],env=env,timeout=10)
+  check(len(data)==bs*n,'short GPT')
+  return data
+ def flag(i):
+  h=read(i,1)
+  size,crc=struct.unpack_from('<II',h,12)
+  check(h[:8]==b'EFI PART' and 92<=size<=bs and crc==zlib.crc32(h[:16]+bytes(4)+h[20:size]),'bad GPT header')
+  start,n,z,ck=struct.unpack_from('<QIII',h,72)
+  check(z==128 and n<=1024,'bad geometry')
+  p=read(start,(n*z+bs-1)//bs)[:n*z]
+  check(zlib.crc32(p)==ck,'array CRC')
+  v,=[p[x+54] for x in range(0,n*z,z) if p[x+56:x+128].decode('utf-16-le').rstrip(chr(0))=='boot_a']
+  return v
+ v=flag(1)
+ check(flag(total-1)==v and v&64 and v&4 and not v&128 and ((v>>3)&7)>=4,'slot unsafe')
+ print('GPT pair active A successful retries',(v>>3)&7,flush=True)
+def guard():
+ check(shell("getprop ro.serialno;getprop ro.product.device;getprop ro.product.board;getprop ro.twrp.version;getprop ro.boot.slot_suffix;getprop ro.boot.verifiedbootstate").split()==[serial,'TB371FC','spinel','3.7.1_12-0','_a','orange'],'mode')
+ check(shell("cat /sys/class/typec/port0/{data_role,power_role};cat /sys/class/typec/port0-partner/accessory_mode").split()==['host','[device]','source','[sink]','none'],'usb')
+ check(not shell("ls -A /sys/block/sda/sda15/holders"),'mapped')
+ check(shell('blockdev --getsize64 /dev/block/by-name/boot_a;blockdev --getsize64 '+device+';blockdev --getro '+device).split()==['100663296','580661248','0'],'size/RO')
+ dm=shell('readlink -f '+device).split('/')[-1]
+ check(re.fullmatch('dm-[0-9]+',dm) and shell('cat /sys/block/'+dm+'/dm/name')=='vendor_a','mapper')
+ dev=shell('cat /sys/block/'+dm+'/dev')
+ rows=[l.split() for l in shell('cat /proc/self/mountinfo').splitlines()]
+ check(not any(r[2] in (dev,'8:15') or r[4] in ('/vendor','/data') for r in rows),'mounted')
+ check(any(r[4]=='/tmp' and 'tmpfs' in r for r in rows),'tmp not in RAM')
+ bat=shell('cat /sys/class/power_supply/battery/{capacity,voltage_now,temp,status}').split()
+ print('TWRP 3.7.1_12-0 TB371FC spinel _a orange, USB device/sink',bat,flush=True)
+ check(int(bat[0])>=10 and int(bat[1])>=3650000 and 0<int(bat[2])<430 and bat[3] in ['Charging','Full'],'power')
+ check(int(shell("df -k /tmp |tail -1").split()[3])>300000,'tmp capacity')
+ slot()
+def backed():
+ h,n=(private/'VERIFIED.sha256').read_text().split()
+ check(re.fullmatch('[0-9a-f]{64}',h) and int(n)==N,'backup')
+ check(len(list(private.glob('*.gz')))==(N+(32<<20)-1)//(32<<20),'backup chunks')
+def same_boot():
+ check(shell('cat /proc/sys/kernel/random/boot_id')==(private/'boot').read_text(),'new recovery session')
+ counters=shell('cat /sys/block/sda/sda15/stat').split()
+ check(all(int(counters[k])==0 for k in (4,6,11,13)),'userdata changed')
+def stage(f,expected):
+ # Only TWRP tmpfs. Reuse a completed chunk only if its hash matches.
+ prefix='/tmp/tb371fc-'+expected[:16]
+ chunks=[]
+ with f.open('rb') as inp:
+  for i in range(4):
+   buf=inp.read(32<<20)
+   check(buf,'empty input')
+   digest=hashlib.sha256(buf).hexdigest()
+   dst=prefix+'-'+str(i)
+   chunks.append(dst)
+   st=shell('if [ -f '+dst+' ]; then sha256sum '+dst+'; else echo new; fi').split()[0]
+   if st==digest:continue
+   path=private/('tx-'+expected[:8]+'-'+str(i))
+   path.write_bytes(buf)
+   sp.run(adb+['-s',serial,'push','-Z',str(path),dst],env=env,check=True,timeout=35)
+   check(shell('sha256sum '+dst,15).split()[0]==digest,'transfer hash')
+   path.unlink()
+  check(not inp.read(1),'input left')
+ tmp=prefix+'.img'
+ shell('set -e;cat '+' '.join(chunks)+' > '+tmp,20)
+ check(int(shell('stat -c %s '+tmp))==vbytes and shell('sha256sum '+tmp,40).split()[0]==expected,'tmp mismatch')
+ return tmp
+def main():
+ args=sys.argv[1:]
+ check(args in [[],['deploy'],['rollback']],'unexpected command')
+ guard()
+ old=Path('vendor-pno01.img')
+ new=Path('vendor-fs48.img')
+ img(old,a);img(new,b)
+ origin=a if args!=['rollback'] else b
+ part('/dev/block/by-name/boot_a',31657984,boot)
+ part(device,vbytes,origin)
+ if not args:
+  print("NO_WRITE_PREFLIGHT_OK");return
+ backed()
+ if args==['deploy']:same_boot()
+ target,dest=(new,b) if args==['deploy'] else (old,a)
+ tmp=stage(target,dest)
+ guard()
+ if args==['deploy']:same_boot()
+ part(device,vbytes,origin)
+ print("BEGIN_VENDOR",args[0],flush=True)
+ print(shell('set -e; dd if='+tmp+' of='+device+' bs=1048576 conv=fsync; blockdev --flushbufs '+device+'; echo SYNC_DONE',90))
+ part(device,vbytes,dest)
+ print('EXACT_READBACK_OK',flush=True)
+if __name__=='__main__':main()

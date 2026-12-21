@@ -1,0 +1,16 @@
+import sys
+sys.path.insert(0, r'<HOST_HOME>\.gemini\antigravity\brain\37487d7c-c346-4d02-af34-43bcbcd80cd7\scratch')
+from boot_flash import Pair, root
+d = Pair()
+print('=== queryProcessing(null) [tx=2] ===')
+print(root(d.u, 'service call android.hardware.audio.effect.IFactory/default 2 i32 0 2>&1'))
+print('=== queryProcessing(null) no arg? ===')
+print(root(d.u, 'service call android.hardware.audio.effect.IFactory/default 1 i32 0 i32 0 i32 0 2>&1 | head -n 12'))
+print('=== V07 AF Device Effects + Patches ===')
+print(root(d.u, "dumpsys media.audio_flinger | grep -A 25 'Patches:' || true"))
+print('=== AudioPolicyService dumpsys lines with AudioPolicyEffects ===')
+print(root(d.u, "dumpsys media.audio_flinger | grep -i -C 4 'dynamics' || true"))
+print('=== Check audio_effects_config.xml full deviceEffects ===')
+print(root(d.u, "sed -n '50,70p' /vendor/etc/audio_effects_config.xml"))
+print('=== Check running audioserver open fds / maps for effects ===')
+print(root(d.u, "cat /proc/$(pidof android.hardware.audio.effect.service-aidl.tb371fc)/maps | grep -i soundfx | sort -u || true"))

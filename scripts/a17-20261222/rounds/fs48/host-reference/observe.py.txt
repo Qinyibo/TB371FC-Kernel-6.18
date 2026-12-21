@@ -1,0 +1,41 @@
+import subprocess as sp,os,datetime,pathlib,sys,re,json,hashlib
+from pathlib import Path
+env=dict(os.environ,TEMP=str(Path.cwd()/'tmp'),TMP=str(Path.cwd()/'tmp'))
+adb=[str(Path.cwd()/'adb.exe')]
+serial='DEVICE_SERIAL_REDACTED'
+private=Path('REDACTED_LOCAL_ONLY')
+def call(cmd,t=10):
+ p=sp.run(adb+cmd,env=env,timeout=t,capture_output=True)
+ if p.returncode:raise RuntimeError((p.stderr+p.stdout).decode(errors='replace')[:300])
+ return p.stdout.decode(errors='replace').strip()
+def shell(cmd,t=10):return call(['-s',serial,'shell',cmd],t)
+import time,threading
+expected='9b001f1006dc'
+start=time.monotonic()
+def check(ok,why):
+ if not ok:raise RuntimeError(why)
+def inspect(label):
+ t=shell("cat /proc/uptime;getprop sys.boot_completed;pidof system_server;pidof zygote64;pidof surfaceflinger;pidof mediaserver64;cat /proc/sys/kernel/random/boot_id;su 0 cat /sys/block/sda/device/ioerr_cnt").split()
+ check(len(t)==9,'incomplete service response')
+ uptime=float(t[0])
+ boot=hashlib.sha256(t[7].encode()).hexdigest()[:12]
+ status=shell("su 0 cat /sys/kernel/debug/f2fs/status |grep -E 'partition info|CP count:|GC calls:|Try to move';su 0 sed -n '17p' /proc/fs/f2fs/dm-46/segment_info;su 0 cat /sys/class/power_supply/mm8013/{temp,capacity}").replace('\r','')
+ counts=[int(i) for i in re.findall(r'(?:CP count: |GC calls: |Try to move )(\d+)',status)]
+ problems=[l for l in (private/'kmsg-082945.txt').read_text(errors='replace').splitlines() if re.search(r'Inconsistent segment|Stopped filesystem|I/O error|Zygote.*abort|Kernel panic|f2fs_stop_checkpoint',l,re.I)]
+ state=dict(time=datetime.datetime.now().isoformat(timespec="seconds"),target=label,uptime=uptime,boot=boot,boot_completed=t[2],pids=t[3:7],ioerr=t[8],counts=counts,cp_ok='CP: Good' in status,problems=len(problems),f2fs=status)
+ with open('stability.jsonl','a',encoding='utf8') as out:out.write(json.dumps(state)+'\n')
+ print(label,uptime,boot,t[2:7],counts,state['cp_ok'],t[8],len(problems),flush=True)
+ check(boot==expected and t[2:7]==['1','809','562','594','695'],'boot or PID changed')
+ check(not problems and state['cp_ok'],'storage fault')
+ check(t[8]=='0x3','UFS error counter changed')
+ return uptime
+def main():
+ t=inspect(0)
+ for mark in (125,300,650,1200,2160,3600,5460):
+  if t>=mark:continue
+  deadline=time.monotonic()+mark-t+1
+  event=threading.Event()
+  event.wait(max(0,deadline-time.monotonic()))
+  t=inspect(mark)
+ print('END_OF_WINDOW',flush=True)
+main()

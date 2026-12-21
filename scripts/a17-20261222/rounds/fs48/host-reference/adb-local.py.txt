@@ -1,0 +1,11 @@
+import subprocess as sp,os,datetime,pathlib,sys,re,json,hashlib
+from pathlib import Path
+env=dict(os.environ,TEMP=str(Path.cwd()/'tmp'),TMP=str(Path.cwd()/'tmp'))
+adb=[str(Path.cwd()/'adb.exe')]
+serial='DEVICE_SERIAL_REDACTED'
+def call(cmd,t=10):
+ p=sp.run(adb+cmd,env=env,timeout=t,capture_output=True)
+ if p.returncode:raise RuntimeError((p.stderr+p.stdout).decode(errors='replace')[:300])
+ return p.stdout.decode(errors='replace').strip()
+def shell(cmd,t=10):return call(['-s',serial,'shell',cmd],t)
+sys.exit(sp.call(adb+['server','nodaemon'],env=env))

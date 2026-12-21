@@ -1,0 +1,27 @@
+import subprocess as sp,os,datetime,pathlib,sys,re,json,hashlib
+from pathlib import Path
+env=dict(os.environ,TEMP=str(Path.cwd()/'tmp'),TMP=str(Path.cwd()/'tmp'))
+adb=[str(Path.cwd()/'adb.exe')]
+serial='DEVICE_SERIAL_REDACTED'
+def call(cmd,t=10):
+ p=sp.run(adb+cmd,env=env,timeout=t,capture_output=True)
+ if p.returncode:raise RuntimeError((p.stderr+p.stdout).decode(errors='replace')[:300])
+ return p.stdout.decode(errors='replace').strip()
+def shell(cmd,t=10):return call(['-s',serial,'shell',cmd],t)
+import time
+d=Path('REDACTED_LOCAL_ONLY')
+stamp=datetime.datetime.now().strftime('%H%M%S')
+print('wait for Android',stamp,flush=True)
+sp.run(adb+['-s',serial,'wait-for-device'],env=env,timeout=200,check=True)
+sig=shell('getprop ro.serialno;getprop ro.product.board;getprop ro.twrp.version;cat /proc/sys/kernel/random/boot_id').split()
+if len(sig)!=3 or sig[:2]!=[serial,'spinel']:raise ValueError('wrong device')
+print('android online',stamp,flush=True)
+rx=re.compile(rb'F2FS|fsck|dm-default-key|vold.*mount|fs_mgr.*data|I/O error|corrupt|Kernel panic|ufs.*(fail|err)|scsi.*(fail|err)|watchdog.*bark|boot_completed|zygote.*(exit|kill)|sys.powerctl|SIGBUS|system_server.*(crash|killed)',re.I)
+p=sp.Popen(adb+['-s',serial,'exec-out','su','0','cat','/dev/kmsg'],env=env,stdout=sp.PIPE)
+with (d/('kmsg-'+stamp+'.txt')).open('xb') as f:
+ for line in p.stdout:
+  if rx.search(line):
+   f.write(line);f.flush()
+   if any(m in line for m in (b'Inconsistent segment',b'Stopped filesystem',b'Running /system/bin/fsck.f2fs',b'Mounted with checkpoint',b'fsck.f2fs returned',b'checkpoint stop reason',b'Kernel panic')):
+    print(line[:137].decode(errors='replace').rstrip(),flush=True)
+print('kmsg ended',p.wait(),flush=True)

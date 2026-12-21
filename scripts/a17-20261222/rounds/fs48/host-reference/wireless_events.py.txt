@@ -1,0 +1,167 @@
+"""Host-only. Follow ADB transport/mDNS events, never poll the tablet."""
+import hashlib
+import ipaddress
+import logging
+import os
+from pathlib import Path
+import re
+import selectors
+import socket
+import subprocess
+
+ADB = str(Path(__file__).resolve().with_name("adb.exe"))
+SERIAL = "DEVICE_SERIAL_REDACTED"
+PIN = "REDACTED"
+LOG = Path(__file__).with_name("wireless.log")
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s",
+                    handlers=[logging.FileHandler(LOG, encoding="utf8"), logging.StreamHandler()])
+def call(*args,timeout=8):
+    r = subprocess.run([ADB,*args],capture_output=True,text=True,timeout=timeout)
+    if r.returncode:
+        raise RuntimeError("adb "+args[0]+" rc="+str(r.returncode))
+    return r.stdout.strip()
+
+def pinned(text):
+    return hashlib.sha256(text.encode()).hexdigest() == PIN
+
+def endpoints(services):
+    found = set()
+    for line in services.splitlines():
+        parts=line.split()
+        if len(parts)!=3 or parts[1].rstrip('.')!="_adb-tls-connect._tcp" or not pinned(parts[0]):
+            continue
+        host,port=parts[2].rsplit(":",1)
+        addr=ipaddress.ip_address(host)
+        if addr.version==4 and addr.is_private and not addr.is_loopback and not addr.is_link_local and 1024<=int(port)<=65535 and int(port)!=5555:
+            found.add((parts[0],parts[2]))
+    if len(found)>1:
+        raise RuntimeError("ambiguous TLS advertisement")
+    return next(iter(found),None)
+
+def devices():
+    return {p[0]:(p[1],p[-1]) for line in call("devices","-l").splitlines()[1:]
+            if len(p:=line.split())>=2 and p[1]=='device' and p[-1].startswith("transport_id:")}
+
+def identity(link):
+    info=call("-s",link,"shell","getprop ro.serialno; getprop ro.product.board; cat /proc/sys/kernel/random/boot_id; pidof adbd; getprop persist.adb.wifi.guid; getprop ro.twrp.version").split()
+    if len(info)!=5 or info[:2]!=[SERIAL,"spinel"] or not pinned(info[4]) or not re.fullmatch(r"[0-9a-f-]{36}",info[2]):
+        raise RuntimeError("not the paired Android target, no changes")
+    return tuple(info[2:4])
+
+def verify(endpoint,expected):
+    actual=identity(endpoint)
+    if expected is not None and actual!=expected:
+        raise RuntimeError("TLS and USB differ")
+    if call("-s",endpoint,"shell","getprop sys.boot_completed; cat /sys/class/net/wlan0/operstate").split()[-1:]!=["up"]:
+        raise RuntimeError("WLAN not up")
+    return actual
+
+def subscribe(which):
+    s=socket.create_connection(("127.0.0.1",5037),timeout=5)
+    msg=("host:"+which).encode()
+    s.sendall(b"%04x"%len(msg)+msg)
+    if exact(s,4)!=b"OKAY":
+        raise RuntimeError("ADB does not support "+which)
+    s.settimeout(None)
+    return s
+
+def exact(s,n):
+    data=bytearray()
+    while len(data)<n:
+        b=s.recv(n-len(data))
+        if not b:
+            raise EOFError("ADB server closed tracker")
+        data.extend(b)
+    return bytes(data)
+
+class Observer:
+    def __init__(self):
+        self.wired=self.mdns=self.wifi=self.last_boot=None
+        self.wired_id=None
+        self.last_attempt=None
+        self.enable_request=None
+
+    def changed(self):
+        devs=devices()
+        wired=devs.get(SERIAL)
+        endpoint=endpoints(call("mdns","services"))
+        wifi_key=None
+        if endpoint:
+            guid,addr=endpoint
+            wifi_key=next((s for s in devs if s==addr or s.split(".")[0]==guid),None)
+        wifi=devs.get(wifi_key)
+        sig=wired,endpoint,wifi
+        if sig==(self.wired,self.mdns,self.wifi):
+            return
+        new_usb=wired!=self.wired
+        same_wireless=wifi is not None and (endpoint,wifi)==(self.mdns,self.wifi)
+        if new_usb:
+            if wired:
+                target=identity(SERIAL)
+                if target[0]!=self.last_boot:
+                    state=call("-s",SERIAL,"shell","cmd -w settings get global adb_wifi_enabled; getprop persist.adb.tls_server.enable",timeout=90).split()
+                    if state[:1] not in (["0"],["1"]):
+                        raise RuntimeError("Android settings not ready")
+                    # Initial attach is a new verified session too. Never
+                    # override a later manual disable in the same boot.
+                    if state[:1]==["0"]:
+                        if self.enable_request==target[0]:
+                            raise RuntimeError("Wireless debugging still off, no repeated writes")
+                        if identity(SERIAL)!=target:
+                            raise RuntimeError("USB identity changed during settings startup")
+                        self.enable_request=target[0]
+                        call("-s",SERIAL,"shell","settings put global adb_wifi_enabled 1")
+                        if call("-s",SERIAL,"shell","settings get global adb_wifi_enabled")!="1":
+                            raise RuntimeError("Android rejected wireless debugging")
+                        logging.info("Requested wireless debugging for the new Android session")
+                    self.last_boot=target[0]
+                self.wired_id=target
+                logging.info("Wired target verified")
+            else:
+                self.wired_id=None
+                logging.info("Wired target absent")
+                # USB loss may be the beginning of suspend. Do not probe a
+                # previously verified TLS path just because the cable went away.
+                if same_wireless:
+                    self.wired=None
+                    return
+            self.wired=wired
+            self.last_attempt=None
+            self.mdns=self.wifi=None
+        if not endpoint:
+            self.mdns=self.wifi=None
+            self.last_attempt=None
+            logging.info("Waiting for paired TLS advertisement")
+            return
+        if not wifi_key:
+            if self.last_attempt==(wired,endpoint):
+                return
+            self.last_attempt=wired,endpoint
+            reply=call("connect",addr,timeout=12)
+            if not (reply.startswith("connected to ") or reply.startswith("already connected to ")):
+                raise RuntimeError("TLS connect not accepted")
+            wifi_key=addr
+        verify(wifi_key,self.wired_id)
+        self.mdns,self.wifi=endpoint,wifi
+        self.last_attempt=None
+        logging.info("TLS verified, same Android session=%s",bool(self.wired_id))
+
+def main():
+    observer=Observer()
+    call("start-server")
+    with selectors.DefaultSelector() as sel:
+        for name in ("track-devices-l","track-mdns-services"):
+            stream=subscribe(name)
+            sel.register(stream,selectors.EVENT_READ)
+        logging.info("Host listener active, pid=%d",os.getpid())
+        while True:
+            try:
+                observer.changed()
+            except (OSError,RuntimeError,ValueError,subprocess.TimeoutExpired) as e:
+                logging.error("Event deferred: %s",str(e) if isinstance(e,RuntimeError) else type(e).__name__)
+            for key,_ in sel.select():
+                stream=key.fileobj
+                exact(stream,int(exact(stream,4),16))
+
+if __name__=="__main__":
+    main()

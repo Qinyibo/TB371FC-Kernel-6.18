@@ -1,0 +1,22 @@
+"""Normal Android reboot from verified paired TLS after preserving an EP0 failure. No ADB daemon restart."""
+from device03 import *
+owner()
+tag=json.loads(TAG.read_text())
+r=[(s,t) for s,state,t in rows() if state=='device']
+check(len(r)==1 and r[0][0].endswith(':33195') and not devices(),'unexpected transport')
+ep,t=r[0];x=identify(t)
+check(trusted(x[0],tag) and x[2]=='719','unit, daemon')
+check('tls_port=33195' in sh(t,'dumpsys adb'),'current paired endpoint')
+s=root(t,'cat /sys/class/typec/port0/{power_role,data_role,power_operation_mode} /sys/class/typec/port0-partner/supports_usb_power_delivery /sys/class/drm/card0-DP-1/status /sys/class/udc/*/state /sys/module/tb371fc_smb1396_pps/parameters/enable;bootctl get-current-slot;bootctl is-slot-marked-successful 0')
+check(s.splitlines()==['[sink]','host [device]','default','no','disconnected','not attached','N','0','1'],'direct site')
+bat=list(map(int,root(t,'cat /sys/class/power_supply/mm8013/{capacity,voltage_now,temp}').splitlines()))
+check(bat[0]>=10 and 3650000<=bat[1]<=4490000 and 100<=bat[2]<=400,'power')
+check(float(sh(t,'cat /proc/uptime').split()[0])>685 and (A/'ep0-90s.log').exists(),'window')
+check(root(t,'head -c 31670272 /dev/block/by-name/boot_a | sha256sum').split()[0]==NEW[2],'current boot')
+check(identify(t)==x,'same boot')
+with (A/'.ep0-restart-once').open('x') as f:f.write(str(time.time()))
+log('normal reboot only, no write',datetime.datetime.now().isoformat())
+adb('-t',t,'reboot',tm=10)
+u,w,after=android(True,tag)
+check(after[1]!=x[1],'new boot')
+log('verified new boot')
