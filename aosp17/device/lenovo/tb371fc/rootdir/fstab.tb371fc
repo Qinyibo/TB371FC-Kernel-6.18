@@ -1,6 +1,6 @@
 /dev/block/by-name/misc /misc emmc defaults defaults
 /dev/block/by-name/metadata /metadata ext4 noatime,nosuid,nodev wait,first_stage_mount
-/dev/block/by-name/userdata /data f2fs noatime,nosuid,nodev,discard latemount,wait,fileencryption=aes-256-xts:aes-256-cts:v2,metadata_encryption=aes-256-xts,keydirectory=/metadata/vold/tb371fc/metadata_encryption
+/dev/block/by-name/userdata /data f2fs noatime,nosuid,nodev,discard latemount,wait,check,fileencryption=aes-256-xts:aes-256-cts:v2,metadata_encryption=aes-256-xts,keydirectory=/metadata/vold/tb371fc/metadata_encryption
 /devices/platform/soc@0/8804000.mmc/mmc_host/* auto auto defaults voldmanaged=sdcard1:auto,encryptable=userdata
 /devices/platform/soc@0/a6f8800.usb* auto auto defaults voldmanaged=usbotg:auto
 /dev/block/by-name/modem /vendor/firmware_mnt vfat ro,shortname=lower,uid=1000,gid=1000,dmask=227,fmask=337,context=u:object_r:vendor_tb_modem_fw:s0 wait,slotselect
