@@ -1,0 +1,33 @@
+--- a/packages/SystemUI/src/com/android/systemui/statusbar/pipeline/shared/ui/composable/StatusBarRoot.kt
++++ b/packages/SystemUI/src/com/android/systemui/statusbar/pipeline/shared/ui/composable/StatusBarRoot.kt
+@@ -68,6 +68,7 @@
+ import androidx.compose.ui.input.pointer.PointerEventPass
+ import androidx.compose.ui.input.pointer.PointerInputChange
+ import androidx.compose.ui.input.pointer.pointerInput
++import androidx.compose.ui.input.pointer.positionChange
+ import androidx.compose.ui.layout.boundsInWindow
+ import androidx.compose.ui.layout.layout
+ import androidx.compose.ui.layout.onLayoutRectChanged
+@@ -1037,6 +1038,7 @@
+             val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Final)
+ 
+             val cachedEvents = mutableListOf<MotionEvent>()
++            var dragDelta = Offset.Zero
+             var lastForwarded: MotionEvent? = null
+ 
+             fun dispatch(motion: MotionEvent) {
+@@ -1081,11 +1083,13 @@
+                     ) {
+                         // Like the initial DOWN, pointer changes must be replayed if the drag
+                         // is intercepted later. A consumed change cannot start interception.
++                        // A new leading pointer can be far from the first DOWN without moving.
++                        dragDelta += mainChange.positionChange()
+                         // A Compose cancellation or pointer handoff must not start a drag.
+                         if (
+                             canStartDrag &&
+                                 event.motionEvent?.actionMasked == MotionEvent.ACTION_MOVE &&
+-                                mainChange.exceedsTouchSlop(down.position, touchSlop)
++                                dragDelta.getDistance() > touchSlop
+                         ) {
+                             // The initial down was consumed, but we are now intercepting a drag.
+                             // Re-trigger the down callback to ensure the expansion intent is set.

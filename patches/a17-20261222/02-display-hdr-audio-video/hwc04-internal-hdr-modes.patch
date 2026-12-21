@@ -1,0 +1,19 @@
+--- a/hwc/HwcDisplayConfigs.cpp
++++ b/hwc/HwcDisplayConfigs.cpp
+@@ -121,11 +121,14 @@
+ 
+   // Order determines preferred output type
+   const std::vector<OutputType>
+       hwc_supported_output_types = enable_hdr
+                                        ? std::vector<
+                                              OutputType>{OutputType::kSystem,
+                                                          OutputType::kSdr}
+-                                       : std::vector<OutputType>{
+-                                             OutputType::kSdr};
++                                       : (connector.IsInternal()
++                                              ? std::vector<OutputType>{
++                                                    OutputType::kSystem}
++                                              : std::vector<OutputType>{
++                                                    OutputType::kSdr});
+ 
+   uint32_t next_group_id = 1;

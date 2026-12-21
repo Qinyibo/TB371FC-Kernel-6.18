@@ -1,0 +1,14 @@
+--- a/media_codecs_c2.xml
++++ b/media_codecs_c2.xml
+@@ -27,5 +27,11 @@
+             <Limit name="bitrate" range="1-120000000" />
+             <Limit name="frame-rate" range="1-60" />
+         </MediaCodec>
++        <MediaCodec name="c2.v4l2.hevc.encoder" type="video/hevc">
++            <Limit name="size" min="128x128" max="3840x2160" />
++            <Limit name="alignment" value="2x2" />
++            <Limit name="bitrate" range="1-40000000" />
++            <Limit name="frame-rate" range="1-30" />
++        </MediaCodec>
+     </Encoders>
+ </MediaCodecs>

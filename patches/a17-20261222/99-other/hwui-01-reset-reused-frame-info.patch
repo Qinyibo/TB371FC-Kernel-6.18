@@ -1,0 +1,50 @@
+--- a/libs/hwui/FrameInfo.cpp
++++ b/libs/hwui/FrameInfo.cpp
+@@ -17,6 +17,7 @@
+ 
+ #include <gui/TraceUtils.h>
+ 
++#include <algorithm>
+ #include <cstring>
+ 
+ namespace android {
+@@ -56,6 +57,9 @@
+ 
+ void FrameInfo::importUiThreadInfo(const int64_t* info) {
+     memcpy(mFrameInfo.data(), info, UI_THREAD_FRAME_INFO_SIZE * sizeof(int64_t));
++    // A skipped frame or a wrapped ring entry can still contain earlier completion times.
++    // Keep render-thread fields unset until this frame supplies them.
++    std::fill(mFrameInfo.begin() + UI_THREAD_FRAME_INFO_SIZE, mFrameInfo.end(), 0);
+     mSkippedFrameReason.reset();
+ }
+ 
+--- a/libs/hwui/tests/unit/JankTrackerTests.cpp
++++ b/libs/hwui/tests/unit/JankTrackerTests.cpp
+@@ -29,6 +29,27 @@
+     void notify(const FrameInfoBuffer&) override {}
+ };
+ 
++TEST(JankTracker, importDiscardsMetricsFromPreviousFrame) {
++    FrameInfo frame{};
++    std::array<int64_t, UI_THREAD_FRAME_INFO_SIZE> ui{};
++    UiFrameInfoBuilder(ui.data()).setVsync(100_ms, 7, 116_ms, 16_ms);
++    frame.set(FrameInfoIndex::FrameCompleted) = 99_ms;
++    frame.set(FrameInfoIndex::GpuCompleted) = 98_ms;
++    frame.set(FrameInfoIndex::DisplayPresentTime) = 97_ms;
++    frame.set(FrameInfoIndex::CommandSubmissionCompleted) = 96_ms;
++    frame.setSkippedFrameReason(SkippedFrameReason::NoBuffer);
++
++    frame.importUiThreadInfo(ui.data());
++
++    EXPECT_FALSE(frame.getSkippedFrameReason().has_value());
++    for (size_t i = 0; i < ui.size(); ++i) {
++        EXPECT_EQ(ui[i], frame.data()[i]) << i;
++    }
++    for (size_t i = ui.size(); i < frame.data().size(); ++i) {
++        EXPECT_EQ(0, frame.data()[i]) << i;
++    }
++}
++
+ TEST(JankTracker, noJank) {
+     std::mutex mutex;
+     ProfileDataContainer container(mutex);

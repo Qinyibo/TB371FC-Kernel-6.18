@@ -1,0 +1,30 @@
+--- a/hwc/HwcDisplay.cpp
++++ b/hwc/HwcDisplay.cpp
+@@ -1175,7 +1175,27 @@
+ void HwcDisplay::GetHdrCapabilities(std::vector<ui::Hdr> *types,
+                                     float *max_luminance,
+                                     float *max_average_luminance,
+                                     float *min_luminance) const {
+   if (IsInHeadlessMode() || !has_hdr_support_) {
++    // The internal DSI panel has no EDID, and native SurfaceFlinger performs
++    // HDR10/HLG/ST 2094-40 tone mapping into the AB30 client target rather
++    // than enabling KMS HDMI HDR output metadata.
++    if (!IsInHeadlessMode() && !is_virtual_ && !has_hdr_support_ &&
++        GetPipe().connector && GetPipe().connector->Get() &&
++        GetPipe().connector->Get()->IsInternal() &&
++        GetPipe().primary_plane && GetPipe().primary_plane->Get() &&
++        GetPipe().primary_plane->Get()->IsFormatSupported(
++            DRM_FORMAT_ABGR2101010)) {
++      *types = {ui::Hdr::HDR10, ui::Hdr::HLG, ui::Hdr::HDR10_PLUS};
++      if (max_luminance != nullptr) {
++        *max_luminance = 420.0F;
++      }
++      if (max_average_luminance != nullptr) {
++        *max_average_luminance = 420.0F;
++      }
++      if (min_luminance != nullptr) {
++        *min_luminance = 0.323F;
++      }
++    }
+     return;
+   }

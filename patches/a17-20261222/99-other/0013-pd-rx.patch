@@ -1,0 +1,94 @@
+--- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c
++++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c
+@@ -337,10 +337,10 @@
+ static void qcom_pmic_typec_pdphy_pd_receive(struct pmic_typec_pdphy *pmic_typec_pdphy)
+ {
+ 	struct device *dev = pmic_typec_pdphy->dev;
+-	struct pd_message msg;
++	struct pd_message msg = {};
+ 	unsigned int size, rx_status;
+ 	unsigned long flags;
+-	int ret, ret_allow;
++	int ret, ack;
+ 
+ 	spin_lock_irqsave(&pmic_typec_pdphy->lock, flags);
+ 
+@@ -351,8 +351,8 @@
+ 
+ 	/* Hardware requires +1 of the real read value to be passed */
+ 	if (size < 1 || size > sizeof(msg.payload) + 1) {
+-		dev_dbg(dev, "pd_receive: invalid size %d\n", size);
+-		goto done;
++		ret = -EPROTO;
++		goto release_rx;
+ 	}
+ 
+ 	size += 1;
+@@ -361,39 +361,49 @@
+ 			  &rx_status);
+ 
+ 	if (ret)
+-		goto done;
++		goto release_rx;
+ 
+ 	ret = regmap_bulk_read(pmic_typec_pdphy->regmap,
+ 			       pmic_typec_pdphy->base + USB_PDPHY_RX_BUFFER_REG,
+ 			       (u8 *)&msg, size);
+ 	if (ret)
+-		goto done;
++		goto release_rx;
++
++	/* Standard messages carry exactly the advertised number of data objects. */
++	if (!(le16_to_cpu(msg.header) & PD_HEADER_EXT_HDR) &&
++	    size != sizeof(msg.header) + pd_header_cnt_le(msg.header) * sizeof(msg.payload[0])) {
++		ret = -EPROTO;
++		goto release_rx;
++	}
+ 
+ 	/* A PD source will transition to the requested PDO after our Request. */
+ 	if (of_machine_is_compatible("lenovo,tb371fc") &&
+ 	    pd_header_cnt_le(msg.header) &&
+ 	    !(le16_to_cpu(msg.header) & PD_HEADER_EXT_HDR) &&
+ 	    pd_header_type_le(msg.header) == PD_DATA_SOURCE_CAP) {
+-		ret_allow = regmap_write(pmic_typec_pdphy->regmap,
+-					 TB371FC_SMB5_USBIN_ADAPTER_ALLOW_OVERRIDE,
+-					 TB371FC_SMB5_ADAPTER_ALLOW_CONTINUOUS);
+-		if (ret_allow)
+-			dev_warn(pmic_typec_pdphy->dev,
+-				 "failed to allow SMB5 PD input voltage: %d\n",
+-				 ret_allow);
+-	}
+-
+-	/* Return ownership of RX buffer to hardware */
+-	ret = regmap_write(pmic_typec_pdphy->regmap,
++		ret = regmap_write(pmic_typec_pdphy->regmap,
++				   TB371FC_SMB5_USBIN_ADAPTER_ALLOW_OVERRIDE,
++				   TB371FC_SMB5_ADAPTER_ALLOW_CONTINUOUS);
++	}
++
++release_rx:
++	/* A rejected frame still owns the RX buffer. Preserve the first error. */
++	ack = regmap_write(pmic_typec_pdphy->regmap,
+ 			   pmic_typec_pdphy->base + USB_PDPHY_RX_ACKNOWLEDGE_REG, 0);
++	if (ack && ret)
++		dev_err_ratelimited(dev, "pd_receive: RX ack failed: %d\n", ack);
++	if (!ret)
++		ret = ack;
+ 
+ done:
+ 	spin_unlock_irqrestore(&pmic_typec_pdphy->lock, flags);
+-
+-	if (!ret) {
+-		dev_vdbg(dev, "pd_receive: handing %d bytes to tcpm\n", size);
+-		tcpm_pd_receive(pmic_typec_pdphy->tcpm_port, &msg, TCPC_TX_SOP);
+-	}
++	if (ret) {
++		dev_err_ratelimited(dev, "pd_receive: dropped frame: %d\n", ret);
++		return;
++	}
++
++	dev_vdbg(dev, "pd_receive: handing %u bytes to tcpm\n", size);
++	tcpm_pd_receive(pmic_typec_pdphy->tcpm_port, &msg, TCPC_TX_SOP);
+ }
+ 
+ static irqreturn_t qcom_pmic_typec_pdphy_isr(int irq, void *dev_id)

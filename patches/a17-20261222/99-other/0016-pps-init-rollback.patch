@@ -1,0 +1,163 @@
+--- a/pps/tb371fc_smb1396_pps.c
++++ b/pps/tb371fc_smb1396_pps.c
+@@ -245,22 +245,7 @@
+ 	return rc;
+ }
+ 
+-static int smb_confirm_switcher_off(struct tb371fc_smb1396 *chip, u8 *mode);
+-
+-static int smb_hw_rollback(struct tb371fc_smb1396 *chip)
+-{
+-	u8 mode = 0;
+-	int rc;
+-
+-	rc = smb_confirm_switcher_off(chip, &mode);
+-	if (rc)
+-		dev_err_ratelimited(&chip->client->dev,
+-				    "SMB1396 init rollback failed: switcher off unconfirmed mode=0x%02x rc=%d\n",
+-				    mode, rc);
+-	return rc;
+-}
+-
+-static int smb_hw_init_locked(struct tb371fc_smb1396 *chip)
++static int smb_identify(struct tb371fc_smb1396 *chip)
+ {
+ 	u8 rev_type = 0, rev_sub = 0, p0_sub = 0;
+ 	int rc;
+@@ -284,8 +269,18 @@
+ 		return -ENODEV;
+ 	}
+ 
++	return 0;
++}
++
++static int smb_confirm_switcher_off(struct tb371fc_smb1396 *chip, u8 *mode);
++
++static int smb_hw_init_locked(struct tb371fc_smb1396 *chip)
++{
++	u8 mode;
++	int rc;
++
+ 	/* Ensure switcher is OFF before configuration */
+-	rc = smb_set_switcher(chip, false);
++	rc = smb_confirm_switcher_off(chip, &mode);
+ 	if (rc)
+ 		return rc;
+ 
+@@ -333,19 +328,6 @@
+ 
+ 	rc = smb_set_iin_ma(chip, clamp(max_iin_ma, 1000, 4000));
+ 	return rc;
+-}
+-
+-static int smb_hw_init(struct tb371fc_smb1396 *chip)
+-{
+-	int rc = smb_hw_init_locked(chip);
+-
+-	if (rc) {
+-		chip->hw_state = SMB_HW_INIT_FAILED;
+-		smb_hw_rollback(chip);
+-		return rc;
+-	}
+-	chip->hw_state = SMB_HW_READY;
+-	return 0;
+ }
+ 
+ static struct power_supply *find_tcpm_psy(void)
+@@ -436,19 +418,22 @@
+ 		return rc;
+ 	}
+ 
+-	rc = smb_confirm_fixed_pd(tcpm_psy, &online);
+-	if (rc) {
+-		dev_warn_ratelimited(&chip->client->dev,
+-				     "PPS stop (%s): fixed PD unconfirmed, TCPM online=%d rc=%d\n",
+-				     chip->stop_reason, online, rc);
+-		return rc;
+-	}
+-
+-	dev_info(&chip->client->dev,
+-		 "PPS stop confirmed (%s): switcher off, mode=0x%02x, TCPM online=%d\n",
+-		 chip->stop_reason, mode, online);
+-	if (online == TCPM_PSY_OFFLINE)
+-		chip->pps_unsupported = false;
++	/* Failed initialization never acquired a PPS contract. */
++	if (chip->hw_state == SMB_HW_READY) {
++		rc = smb_confirm_fixed_pd(tcpm_psy, &online);
++		if (rc) {
++			dev_warn_ratelimited(&chip->client->dev,
++					     "PPS stop (%s): fixed PD unconfirmed, TCPM online=%d rc=%d\n",
++					     chip->stop_reason, online, rc);
++			return rc;
++		}
++
++		dev_info(&chip->client->dev,
++			 "PPS stop confirmed (%s): switcher off, mode=0x%02x, TCPM online=%d\n",
++			 chip->stop_reason, mode, online);
++		if (online == TCPM_PSY_OFFLINE)
++			chip->pps_unsupported = false;
++	}
+ 	chip->req_vbus_mv = 0;
+ 	chip->req_ibus_ma = 0;
+ 	chip->vbus_low_ticks = 0;
+@@ -554,13 +539,24 @@
+ 	chip->was_disabled = false;
+ 
+ 	if (chip->hw_state == SMB_HW_UNINIT) {
+-		rc = smb_hw_init(chip);
++		/* Never write a rollback command to an unidentified device. */
++		rc = smb_identify(chip);
+ 		if (rc) {
++			chip->hw_state = SMB_HW_INIT_FAILED;
++			dev_err_ratelimited(&chip->client->dev,
++					    "SMB1396 identification failed: %d\n", rc);
++			goto out_resched;
++		}
++		rc = smb_hw_init_locked(chip);
++		if (rc) {
++			chip->hw_state = SMB_HW_INIT_FAILED;
++			smb_stop_cp(chip, tcpm_psy, "init_failed", 0);
+ 			dev_err_ratelimited(&chip->client->dev,
+ 					    "SMB1396 init failed (state=%d): %d\n",
+ 					    chip->hw_state, rc);
+ 			goto out_resched;
+ 		}
++		chip->hw_state = SMB_HW_READY;
+ 	}
+ 	if (chip->hw_state != SMB_HW_READY)
+ 		goto out_resched;
+@@ -860,7 +856,6 @@
+ {
+ 	struct tb371fc_smb1396 *chip;
+ 	struct power_supply_config psy_cfg = {};
+-	int rc;
+ 
+ 	chip = devm_kzalloc(&client->dev, sizeof(*chip), GFP_KERNEL);
+ 	if (!chip)
+@@ -876,16 +871,7 @@
+ 	if (IS_ERR(chip->regmap))
+ 		return PTR_ERR(chip->regmap);
+ 
+-	mutex_lock(&enable_lock);
+-	if (enable) {
+-		rc = smb_hw_init(chip);
+-		if (rc) {
+-			mutex_unlock(&enable_lock);
+-			return rc;
+-		}
+-	}
+-	mutex_unlock(&enable_lock);
+-
++	/* The worker owns initialization and retries unconfirmed stops. */
+ 	psy_cfg.drv_data = chip;
+ 	chip->cp_psy = devm_power_supply_register(&client->dev,
+ 						  &smb1396_psy_desc, &psy_cfg);
+@@ -914,7 +900,7 @@
+ 
+ 	cancel_delayed_work_sync(&chip->poll_work);
+ 	mutex_lock(&chip->lock);
+-	if (chip->hw_state != SMB_HW_UNINIT) {
++	if (chip->hw_state == SMB_HW_READY || chip->state == CP_STOPPING) {
+ 		for (attempt = 0; attempt < 3; attempt++) {
+ 			rc = smb_stop_cp(chip, tcpm_psy, "driver_teardown", 0);
+ 			if (!rc)

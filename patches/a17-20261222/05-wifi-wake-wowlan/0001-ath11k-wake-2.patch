@@ -1,0 +1,85 @@
+--- a/drivers/net/wireless/ath/ath11k/wow.c
++++ b/drivers/net/wireless/ath/ath11k/wow.c
+@@ -5,6 +5,7 @@
+  */
+ 
+ #include <linux/delay.h>
++#include <linux/property.h>
+ 
+ #include "mac.h"
+ 
+@@ -339,6 +340,54 @@
+ 	/* Current FW does not support min-max range for dwell time */
+ 	pno->active_max_time = WMI_ACTIVE_MAX_CHANNEL_TIME;
+ 	pno->passive_max_time = WMI_PASSIVE_MAX_CHANNEL_TIME;
++
++	return 0;
++}
++
++/* On wake-capable boards, wake only on inbound TCP SYN (0x02) or
++ * PSH+ACK (0x18) so background UDP/mDNS/ARP and 1-byte TCP keepalives
++ * do not break s2idle. Native 802.11 prepends WOW_HDR_LEN before IP.
++ */
++static int ath11k_wow_add_tcp_wake_patterns(struct ath11k_vif *arvif)
++{
++	struct ath11k *ar = arvif->ar;
++	bool native_wifi = ar->wmi->wmi_ab->wlan_resource_config.rx_decap_mode ==
++			   ATH11K_HW_TXRX_NATIVE_WIFI;
++	u32 off = native_wifi ? (WOW_HDR_LEN - 2) : (ETH_HLEN - 2);
++	u8 pat[56];
++	u8 mask[56];
++	static const u8 flags[2] = { 0x18, 0x02 };
++	u32 id = 0;
++	int i, ret;
++
++	/* IPv4 (0x0800, IHL=5, TCP=6): proto at +11, flags at +35 (len=36). */
++	for (i = 0; i < ARRAY_SIZE(flags); i++) {
++		memset(pat, 0, 36);
++		memset(mask, 0, 36);
++		pat[0] = 0x08; mask[0] = 0xff;
++		pat[1] = 0x00; mask[1] = 0xff;
++		pat[2] = 0x45; mask[2] = 0xff;
++		pat[11] = IPPROTO_TCP; mask[11] = 0xff;
++		pat[35] = flags[i]; mask[35] = 0xff;
++		ret = ath11k_wmi_wow_add_pattern(ar, arvif->vdev_id, id++,
++						 pat, mask, 36, off);
++		if (ret)
++			return ret;
++	}
++
++	/* IPv6 (0x86dd, nexthdr=6): proto at +8, flags at +55 (len=56). */
++	for (i = 0; i < ARRAY_SIZE(flags); i++) {
++		memset(pat, 0, 56);
++		memset(mask, 0, 56);
++		pat[0] = 0x86; mask[0] = 0xff;
++		pat[1] = 0xdd; mask[1] = 0xff;
++		pat[8] = IPPROTO_TCP; mask[8] = 0xff;
++		pat[55] = flags[i]; mask[55] = 0xff;
++		ret = ath11k_wmi_wow_add_pattern(ar, arvif->vdev_id, id++,
++						 pat, mask, 56, off);
++		if (ret)
++			return ret;
++	}
+ 
+ 	return 0;
+ }
+@@ -374,6 +423,19 @@
+ 			__set_bit(WOW_CSA_IE_EVENT, &wow_mask);
+ 		}
+ 
++		if (wowlan->gtk_rekey_failure)
++			__set_bit(WOW_GTK_ERR_EVENT, &wow_mask);
++
++		/* Userspace selects connected standby. Respect explicit filters. */
++		if (wowlan->disconnect && arvif->is_up && !wowlan->n_patterns &&
++		    !wowlan->nd_config && !arvif->vif->p2p &&
++		    device_property_read_bool(ar->ab->dev, "wakeup-source")) {
++			ret = ath11k_wow_add_tcp_wake_patterns(arvif);
++			if (ret)
++				return ret;
++			__set_bit(WOW_PATTERN_MATCH_EVENT, &wow_mask);
++		}
++
+ 		if (wowlan->magic_pkt)
+ 			__set_bit(WOW_MAGIC_PKT_RECVD_EVENT, &wow_mask);
+ 

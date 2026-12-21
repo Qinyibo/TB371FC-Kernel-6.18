@@ -1,0 +1,335 @@
+--- a/CameraProvider.h
++++ b/CameraProvider.h
+@@ -19,6 +19,7 @@
+ #include <vector>
+ 
+ #include "CamssSensor.h"
++#include "TorchController.h"
+ 
+ namespace tb371fc::camera {
+ 
+@@ -48,7 +49,8 @@
+ 
+ class Tb371fcCameraSession : public ::aidl::android::hardware::camera::device::BnCameraDeviceSession {
+   public:
+-    Tb371fcCameraSession(int camId, std::shared_ptr<ICameraDeviceCallback> callback);
++    Tb371fcCameraSession(int camId, std::shared_ptr<ICameraDeviceCallback> callback,
++                          std::shared_ptr<TorchController> torch);
+     ~Tb371fcCameraSession() override;
+ 
+     ScopedAStatus close() override;
+@@ -112,6 +114,7 @@
+ 
+     const SensorSpec& spec_;
+     std::shared_ptr<ICameraDeviceCallback> callback_;
++    std::shared_ptr<TorchController> torch_;
+     std::unique_ptr<AidlMessageQueue<int8_t, SynchronizedReadWrite>> reqQueue_;
+     std::unique_ptr<AidlMessageQueue<int8_t, SynchronizedReadWrite>> resQueue_;
+ 
+@@ -146,6 +149,7 @@
+ class Tb371fcCameraDevice : public ::aidl::android::hardware::camera::device::BnCameraDevice {
+   public:
+     explicit Tb371fcCameraDevice(int camId);
++    void setTorchCallback(const std::shared_ptr<ICameraProviderCallback>& callback);
+ 
+     ScopedAStatus getCameraCharacteristics(CameraMetadata* _aidl_return) override;
+     ScopedAStatus getPhysicalCameraCharacteristics(const std::string& physicalCameraId,
+@@ -171,6 +175,7 @@
+ 
+   private:
+     const SensorSpec& spec_;
++    std::shared_ptr<TorchController> torch_;
+     std::mutex openLock_;
+     std::weak_ptr<Tb371fcCameraSession> activeSession_;
+ };
+@@ -192,7 +197,6 @@
+ 
+   private:
+     std::mutex lock_;
+-    std::shared_ptr<ICameraProviderCallback> callback_;
+     std::vector<int> presentIds_;
+     std::map<int, std::shared_ptr<Tb371fcCameraDevice>> devices_;
+ };
+--- a/CameraProvider.cpp
++++ b/CameraProvider.cpp
+@@ -4,6 +4,7 @@
+ #include "CameraProvider.h"
+ 
+ #include <aidl/android/hardware/camera/common/Status.h>
++#include <aidl/android/hardware/camera/common/TorchModeStatus.h>
+ #include <aidl/android/hardware/camera/device/BufferStatus.h>
+ #include <aidl/android/hardware/camera/device/CaptureResult.h>
+ #include <aidl/android/hardware/camera/device/ErrorCode.h>
+@@ -126,8 +127,8 @@
+                                                    : ANDROID_FLASH_INFO_AVAILABLE_FALSE;
+     addEntry(&m, ANDROID_FLASH_INFO_AVAILABLE, &flashAvail, 1);
+     if (spec.torchSysfsPath) {
+-        const int32_t maxTorch = 255;
+-        const int32_t defTorch = 128;
++        const int32_t maxTorch = TorchController::kMaximum;
++        const int32_t defTorch = TorchController::kDefault;
+         addEntry(&m, ANDROID_FLASH_INFO_STRENGTH_MAXIMUM_LEVEL, &maxTorch, 1);
+         addEntry(&m, ANDROID_FLASH_INFO_STRENGTH_DEFAULT_LEVEL, &defTorch, 1);
+     }
+@@ -310,8 +311,10 @@
+ // ======================== Tb371fcCameraSession ========================
+ 
+ Tb371fcCameraSession::Tb371fcCameraSession(int camId,
+-                                           std::shared_ptr<ICameraDeviceCallback> callback)
+-    : spec_(getSensorSpec(camId)), callback_(std::move(callback)), sensor_(spec_) {
++                                           std::shared_ptr<ICameraDeviceCallback> callback,
++                                           std::shared_ptr<TorchController> torch)
++    : spec_(getSensorSpec(camId)), callback_(std::move(callback)),
++      torch_(std::move(torch)), sensor_(spec_) {
+     reqQueue_ = std::make_unique<AidlMessageQueue<int8_t, SynchronizedReadWrite>>(1024 * 1024);
+     resQueue_ = std::make_unique<AidlMessageQueue<int8_t, SynchronizedReadWrite>>(1024 * 1024);
+     interruptFd_ = eventfd(0, EFD_NONBLOCK | EFD_CLOEXEC);
+@@ -360,6 +363,7 @@
+     sensor_.stop();
+     freeBufferCacheLocked();
+     streams_.clear();
++    if (torch_) torch_->endCamera();
+     return ScopedAStatus::ok();
+ }
+ 
+@@ -981,7 +985,40 @@
+ 
+ // ======================== Tb371fcCameraDevice ========================
+ 
+-Tb371fcCameraDevice::Tb371fcCameraDevice(int camId) : spec_(getSensorSpec(camId)) {}
++Tb371fcCameraDevice::Tb371fcCameraDevice(int camId) : spec_(getSensorSpec(camId)) {
++    if (const char* path = spec_.torchSysfsPath) {
++        torch_ = std::make_shared<TorchController>(
++            [path](int* value) { return getTorchBrightness(path, value); },
++            [path](int value) { return setTorchBrightness(path, value); });
++    }
++}
++
++void Tb371fcCameraDevice::setTorchCallback(
++        const std::shared_ptr<ICameraProviderCallback>& callback) {
++    if (!torch_) return;
++    if (!callback) {
++        torch_->subscribe({});
++        return;
++    }
++    const auto name = "device@1.1/internal/" + std::to_string(spec_.id);
++    torch_->subscribe([callback, name](TorchController::Mode state) {
++        using ::aidl::android::hardware::camera::common::TorchModeStatus;
++        auto value = TorchModeStatus::NOT_AVAILABLE;
++        if (state == TorchController::Mode::On) value = TorchModeStatus::AVAILABLE_ON;
++        if (state == TorchController::Mode::Off) value = TorchModeStatus::AVAILABLE_OFF;
++        const auto status = callback->torchModeStatusChange(name, value);
++        if (!status.isOk()) ALOGE("Torch state callback failed for %s: %d",
++                                  name.c_str(), status.getStatus());
++        return status.isOk();
++    });
++}
++
++static ScopedAStatus torchResult(int rc) {
++    if (!rc) return ScopedAStatus::ok();
++    if (rc == -EBUSY) return statusErr(Status::CAMERA_IN_USE);
++    ALOGE("Torch control I/O failed: %d", rc);
++    return statusErr(Status::INTERNAL_ERROR);
++}
+ 
+ ScopedAStatus Tb371fcCameraDevice::getCameraCharacteristics(CameraMetadata* _aidl_return) {
+     *_aidl_return = buildStaticCharacteristics(spec_);
+@@ -1012,7 +1049,11 @@
+     if (auto prev = activeSession_.lock()) {
+         prev->close();
+     }
+-    auto session = ndk::SharedRefBase::make<Tb371fcCameraSession>(spec_.id, callback);
++    if (torch_) {
++        const auto rc = torch_->beginCamera();
++        if (rc) return torchResult(rc);
++    }
++    auto session = ndk::SharedRefBase::make<Tb371fcCameraSession>(spec_.id, callback, torch_);
+     activeSession_ = session;
+     *_aidl_return = session;
+     return ScopedAStatus::ok();
+@@ -1024,25 +1065,20 @@
+ }
+ 
+ ScopedAStatus Tb371fcCameraDevice::setTorchMode(bool on) {
+-    if (!spec_.torchSysfsPath) return statusErr(Status::OPERATION_NOT_SUPPORTED);
+-    int rc = setTorchBrightness(spec_.torchSysfsPath, on ? 128 : 0);
+-    return rc == 0 ? ScopedAStatus::ok() : statusErr(Status::INTERNAL_ERROR);
++    if (!torch_) return statusErr(Status::OPERATION_NOT_SUPPORTED);
++    return torchResult(torch_->setMode(on));
+ }
+ 
+ ScopedAStatus Tb371fcCameraDevice::turnOnTorchWithStrengthLevel(int32_t torchStrength) {
+-    if (!spec_.torchSysfsPath) return statusErr(Status::OPERATION_NOT_SUPPORTED);
+-    if (torchStrength < 1 || torchStrength > 255) return statusErr(Status::ILLEGAL_ARGUMENT);
+-    int rc = setTorchBrightness(spec_.torchSysfsPath, torchStrength);
+-    return rc == 0 ? ScopedAStatus::ok() : statusErr(Status::INTERNAL_ERROR);
++    if (!torch_) return statusErr(Status::OPERATION_NOT_SUPPORTED);
++    if (torchStrength < 1 || torchStrength > TorchController::kMaximum)
++        return statusErr(Status::ILLEGAL_ARGUMENT);
++    return torchResult(torch_->setStrength(torchStrength));
+ }
+ 
+ ScopedAStatus Tb371fcCameraDevice::getTorchStrengthLevel(int32_t* _aidl_return) {
+-    if (!spec_.torchSysfsPath) return statusErr(Status::OPERATION_NOT_SUPPORTED);
+-    int val = 0;
+-    int rc = getTorchBrightness(spec_.torchSysfsPath, &val);
+-    if (rc != 0) return statusErr(Status::INTERNAL_ERROR);
+-    *_aidl_return = val;
+-    return ScopedAStatus::ok();
++    if (!torch_) return statusErr(Status::OPERATION_NOT_SUPPORTED);
++    return torchResult(torch_->strength(_aidl_return));
+ }
+ 
+ ScopedAStatus Tb371fcCameraDevice::constructDefaultRequestSettings(RequestTemplate type,
+@@ -1082,7 +1118,7 @@
+ ScopedAStatus Tb371fcCameraProvider::setCallback(
+     const std::shared_ptr<ICameraProviderCallback>& callback) {
+     std::lock_guard<std::mutex> g(lock_);
+-    callback_ = callback;
++    for (const auto& entry : devices_) entry.second->setTorchCallback(callback);
+     return ScopedAStatus::ok();
+ }
+ 
+--- /dev/null
++++ b/TorchController.h
+@@ -0,0 +1,140 @@
++// SPDX-License-Identifier: Apache-2.0
++#pragma once
++#include <cerrno>
++#include <condition_variable>
++#include <cstdint>
++#include <deque>
++#include <functional>
++#include <mutex>
++#include <thread>
++#include <utility>
++
++namespace tb371fc::camera {
++
++// One owner per rear lamp. Writes are synchronous. Do not enter the provider
++// callback while the command is waiting for a return from cameraserver.
++class TorchController final {
++  public:
++    enum class Mode { Unavailable, Off, On };
++    using Notify = std::function<bool(Mode)>;
++    using Read = std::function<int(int*)>;
++    using Write = std::function<int(int)>;
++    static constexpr int kDefault = 128;
++    static constexpr int kMaximum = 255;
++
++    TorchController(Read read, Write write)
++        : read_(std::move(read)), write_(std::move(write)), thread_([this] { dispatch(); }) {}
++    TorchController(const TorchController&) = delete;
++    TorchController& operator=(const TorchController&) = delete;
++    ~TorchController() {
++        {
++            std::lock_guard<std::mutex> g(lock_);
++            stopping_ = true;
++            queue_.clear();
++        }
++        changed_.notify_one();
++        thread_.join();
++    }
++
++    void subscribe(Notify cb) {
++        std::lock_guard<std::mutex> g(lock_);
++        ++generation_;
++        queue_.clear();
++        notify_ = std::move(cb);
++        if (notify_) {
++            int level = 0;
++            if (inUse_ || readLevel(&level)) publish(Mode::Unavailable);
++            else if (level > 0) publish(Mode::On);
++            // At registration the camera service assumes AVAILABLE_OFF.
++        }
++    }
++    int setMode(bool on) {
++        std::lock_guard<std::mutex> g(lock_);
++        if (inUse_) return -EBUSY;
++        if (!on) return apply(0);
++        int old = 0;
++        if (const int rc = readLevel(&old)) return rc;
++        return apply(old ? old : kDefault);
++    }
++    int setStrength(int level) {
++        if (level < 1 || level > kMaximum) return -EINVAL;
++        std::lock_guard<std::mutex> g(lock_);
++        if (inUse_) return -EBUSY;
++        return apply(level);
++    }
++    int strength(int32_t* result) {
++        if (!result) return -EINVAL;
++        std::lock_guard<std::mutex> g(lock_);
++        int current = 0;
++        if (const int rc = readLevel(&current)) return rc;
++        *result = current ? current : kDefault;
++        return 0;
++    }
++    int beginCamera() {
++        std::lock_guard<std::mutex> g(lock_);
++        if (inUse_) return -EBUSY;
++        int current = 0;
++        if (const int rc = readLevel(&current)) return rc;
++        if (current > 0) {
++            if (const int rc = write_(0)) return rc;
++        }
++        inUse_ = true;
++        publish(Mode::Unavailable);
++        return 0;
++    }
++    void endCamera() {
++        std::lock_guard<std::mutex> g(lock_);
++        if (!inUse_) return;
++        inUse_ = false;
++        int current = 0;
++        if (readLevel(&current)) publish(Mode::Unavailable);
++        else publish(current ? Mode::On : Mode::Off);
++    }
++
++  private:
++    int readLevel(int* level) {
++        const int rc = read_(level);
++        if (rc != 0) return rc;
++        return (*level < 0 || *level > kMaximum) ? -EIO : 0;
++    }
++    int apply(int level) {
++        if (const int rc = write_(level)) return rc;
++        publish(level ? Mode::On : Mode::Off);
++        return 0;
++    }
++    void publish(Mode mode) {
++        if (!notify_ || stopping_) return;
++        if (queue_.empty() || queue_.back() != mode) queue_.push_back(mode);
++        changed_.notify_one();
++    }
++    void dispatch() {
++        for (;;) {
++            std::unique_lock<std::mutex> g(lock_);
++            changed_.wait(g, [this] { return stopping_ || !queue_.empty(); });
++            if (stopping_) return;
++            auto cb = notify_;
++            const auto seq = generation_;
++            const Mode mode = queue_.front();
++            queue_.pop_front();
++            g.unlock();
++            if (cb && !cb(mode)) {
++                std::lock_guard<std::mutex> guard(lock_);
++                if (generation_ == seq) {
++                    notify_ = {};
++                    queue_.clear();
++                }
++            }
++        }
++    }
++    Read read_;
++    Write write_;
++    std::mutex lock_;
++    std::condition_variable changed_;
++    std::deque<Mode> queue_;
++    Notify notify_;
++    uint64_t generation_ = 0;
++    bool inUse_ = false;
++    bool stopping_ = false;
++    std::thread thread_;
++};
++}  // namespace tb371fc::camera

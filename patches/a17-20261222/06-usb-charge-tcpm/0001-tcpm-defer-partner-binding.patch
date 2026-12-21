@@ -1,0 +1,17 @@
+--- a/drivers/usb/typec/tcpm/tcpm.c
++++ b/drivers/usb/typec/tcpm/tcpm.c
+@@ -2303,7 +2303,13 @@
+ 	struct typec_altmode *altmode;
+ 	int i;
+ 
+-	if (!port->partner)
++	/*
++	 * PD 3.0 allows discovery as UFP, but only the DFP may initiate
++	 * Enter Mode (USB PD 6.4.4.3.4). Partner drivers can enter a mode
++	 * from probe, before DR_SWAP. Let the normal post-swap discovery
++	 * bind them once the data role has actually changed to DFP.
++	 */
++	if (!port->partner || port->data_role != TYPEC_HOST)
+ 		return;
+ 
+ 	for (i = 0; i < modep->altmodes; i++) {

@@ -1,0 +1,80 @@
+--- a/drivers/usb/typec/tcpm/tcpm.c
++++ b/drivers/usb/typec/tcpm/tcpm.c
+@@ -3752,6 +3752,14 @@
+ 	}
+ }
+ 
++static void tcpm_abort_sink_transition(struct tcpm_port *port, int ret)
++{
++	tcpm_log_force(port, "Failed to apply sink limit: %d", ret);
++	port->explicit_contract = false;
++	tcpm_aug_supply_req_complete(port, ret);
++	tcpm_set_state(port, ERROR_RECOVERY, 0);
++}
++
+ /* Both PS_RDY arrival orders must program the same sink limits. */
+ static void tcpm_finish_sink_transition(struct tcpm_port *port)
+ {
+@@ -3759,24 +3767,21 @@
+ 
+ 	ret = tcpm_set_current_limit(port, port->req_current_limit,
+ 				     port->req_supply_voltage);
+-	if (ret && port->tcpc->set_current_limit)
+-		goto error;
++	if (ret && port->tcpc->set_current_limit) {
++		tcpm_abort_sink_transition(port, ret);
++		return;
++	}
+ 
+ 	ret = tcpm_set_auto_vbus_discharge_threshold(port, TYPEC_PWR_MODE_PD,
+ 						    port->pps_data.active,
+ 						    port->supply_voltage);
+-	if (ret)
+-		goto error;
++	if (ret) {
++		tcpm_abort_sink_transition(port, ret);
++		return;
++	}
+ 
+ 	port->explicit_contract = true;
+ 	tcpm_set_state(port, SNK_READY, 0);
+-	return;
+-
+-error:
+-	tcpm_log_force(port, "Failed to apply sink contract: %d", ret);
+-	port->explicit_contract = false;
+-	tcpm_aug_supply_req_complete(port, ret);
+-	tcpm_set_state(port, ERROR_RECOVERY, 0);
+ }
+ 
+ static void tcpm_pd_ctrl_request(struct tcpm_port *port,
+@@ -5971,8 +5976,12 @@
+ 					 "SPR AVS Setting iSnkstandby. Req vol: %u mV Curr vol: %u mV",
+ 					 port->req_supply_voltage,
+ 					 port->supply_voltage);
+-				tcpm_set_current_limit(port, PD_I_SNK_STBY_MA,
+-						       port->supply_voltage);
++				ret = tcpm_set_current_limit(port, PD_I_SNK_STBY_MA,
++							     port->supply_voltage);
++				if (ret && port->tcpc->set_current_limit) {
++					tcpm_abort_sink_transition(port, ret);
++					break;
++				}
+ 			}
+ 			/*
+ 			 * Although tAvsSrcTransSmall is expected to be used
+@@ -6003,8 +6012,12 @@
+ 
+ 			tcpm_log(port, "Setting standby current %u mV @ %u mA",
+ 				 port->supply_voltage, stdby_ma);
+-			tcpm_set_current_limit(port, stdby_ma,
+-					       port->supply_voltage);
++			ret = tcpm_set_current_limit(port, stdby_ma,
++						     port->supply_voltage);
++			if (ret && port->tcpc->set_current_limit) {
++				tcpm_abort_sink_transition(port, ret);
++				break;
++			}
+ 			tcpm_set_state(port, hard_reset_state(port),
+ 				       PD_T_PS_TRANSITION);
+ 		}

@@ -1,0 +1,159 @@
+diff --git a/drivers/power/supply/qcom_pm8150b_charger.c b/drivers/power/supply/qcom_pm8150b_charger.c
+--- a/drivers/power/supply/qcom_pm8150b_charger.c
++++ b/drivers/power/supply/qcom_pm8150b_charger.c
+@@ -112,6 +112,8 @@
+     unsigned long attach_time;
+     u32 legacy_cap;
+ 	bool legacy_blocked;
++	bool limit_fault;
++	unsigned long check_after;
+     unsigned int cp_samples, hc_samples;
+     unsigned long hc_next;
+     bool hc, route, route_tried;
+@@ -549,6 +551,52 @@
+ 	}
+ 
+ 	return ua / SMB5_CURR_STEP_UA;
++}
++
++/* The PMIC can prefer the 3 A Rp over USBIN_ICL_CFG after APSD.
++ * Check the applied limit, AICL and buck input ADC before raising it.
++ */
++static bool slate_limit_applied(struct pm8150b_chg *chg, u32 expected)
++{
++	unsigned int mode, load, cmd, cfg, actual, aicl;
++	int adc;
++
++	return chg->hc && !IS_ERR_OR_NULL(chg->usbin_i) &&
++	       !pm8150b_read_reg(chg, 0x342, &cmd) && !(cmd & BIT(0)) &&
++	       !pm8150b_read_reg(chg, 0x366, &mode) && (mode & BIT(0)) &&
++	       !pm8150b_read_reg(chg, 0x365, &load) && (load & BIT(4)) &&
++	       !pm8150b_read_reg(chg, SMB5_USBIN_ICL_CFG, &cfg) && cfg == expected &&
++	       !pm8150b_read_reg(chg, 0x107, &actual) && actual && actual <= cfg &&
++	       !pm8150b_read_reg(chg, 0x108, &aicl) && aicl && aicl <= cfg &&
++	       !iio_read_channel_processed(chg->usbin_i, &adc) &&
++	       adc >= 0 && adc <= (int)cfg * (SMB5_CURR_STEP_UA / 5);
++}
++
++/* Called under icl_lock, only for non-PD inputs. Keep the load low
++ * during discovery and allow AICL to settle after each change.
++ */
++static u32 slate_stage_limit(struct pm8150b_chg *chg, u32 target)
++{
++	const u32 low = SMB5_ICL_MIN_UA / SMB5_CURR_STEP_UA;
++	const u32 middle = TB371FC_BC12_UA / SMB5_CURR_STEP_UA;
++
++	if (chg->limit_fault)
++		return min(target, low);
++	if (!chg->hc || !chg->synced || !chg->check_after)
++		return min(target, low);
++	if (time_before(jiffies, chg->check_after))
++		return min(target, chg->last_reg);
++	if (!slate_limit_applied(chg, chg->last_reg)) {
++		dev_warn(chg->dev, "PD2: 5V ICL mismatch, requesting low limit\n");
++		chg->limit_fault = true;
++		chg->synced = false;
++		return min(target, low);
++	}
++	if (time_before(jiffies, chg->attach_time + msecs_to_jiffies(2500)))
++		return min(target, low);
++	if (chg->last_reg < middle)
++		return min(target, middle);
++	return target;
+ }
+ 
+ /* Bounded attach observations. No polling on idle battery or suspend wake timer. */
+@@ -612,7 +660,7 @@
+ 	enum power_supply_property current_prop;
+ 	u32 reg;
+ 	int ret;
+-	bool hvdcp_off;
++	bool hvdcp_off, staged;
+ 
+ 	hvdcp_off = slate_disable_hvdcp(chg);
+ 	if (!hvdcp_off) {
+@@ -672,7 +720,9 @@
+             chg->sampling_online = !!attached;
+             chg->attach_sample = 0;
+             chg->attach_time = jiffies;
+-            chg->legacy_blocked = false;
++		chg->legacy_blocked = false;
++		chg->limit_fault = false;
++		chg->check_after = 0;
+             chg->route_tried = false;
+             chg->cp_samples = 0;
+             chg->hc_samples = 0;
+@@ -693,13 +743,25 @@
+ 	mutex_lock(&chg->icl_lock);
+ 	if (!chg->sampling_online)
+ 		chg->legacy_cap = 0;
+-	if (!pd_online)
+-		slate_hc_end(chg);
++	staged = chg->sampling_online && online == 1 && !pd_online &&
++		 usb_type == POWER_SUPPLY_USB_TYPE_C &&
++		 (cmax > TB371FC_5V_MAX_UA || dedicated);
++	if (!staged) {
++		chg->check_after = 0;
++		if (!pps)
++			slate_hc_end(chg);
++	}
+ 	if (!pd_online && chg->legacy_cap)
+ 		reg = min(reg, chg->legacy_cap);
+ 	if (!dedicated && online && !cmax && chg->synced && !chg->last_cmax &&
+ 	    chg->last_reg > SMB5_ICL_MIN_UA / SMB5_CURR_STEP_UA)
+ 		chg->legacy_blocked = true;
++
++	if (staged) {
++		if (!chg->check_after)
++			chg->synced = false;
++		reg = slate_stage_limit(chg, reg);
++	}
+ 
+ 	if (chg->synced && online == chg->last_online && usb_type == chg->last_type &&
+ 	    vmax == chg->last_vmax && cmax == chg->last_cmax && reg == chg->last_reg) {
+@@ -715,9 +777,18 @@
+ 		schedule_delayed_work(&chg->pd_work, msecs_to_jiffies(1000));
+ 		goto put;
+ 	}
+-    if (pps && !slate_hc_begin(chg))
+-        dev_warn_ratelimited(chg->dev, "SlateICL PPS limit not confirmed\n");
+-    chg->last_online = online;
++	if (staged) {
++		if (reg <= SMB5_ICL_MIN_UA / SMB5_CURR_STEP_UA && !slate_hc_begin(chg)) {
++			dev_warn_ratelimited(chg->dev, "PD2: 5V override not confirmed\n");
++			mutex_unlock(&chg->icl_lock);
++			mod_delayed_work(system_percpu_wq, &chg->pd_work, msecs_to_jiffies(500));
++			goto put;
++		}
++		chg->check_after = jiffies + msecs_to_jiffies(800);
++	}
++	if (pps && !slate_hc_begin(chg))
++		dev_warn_ratelimited(chg->dev, "SlateICL PPS limit not confirmed\n");
++	chg->last_online = online;
+ 	chg->last_type = usb_type;
+ 	chg->last_vmax = vmax;
+ 	chg->last_cmax = cmax;
+@@ -735,7 +806,13 @@
+ 		 online, usb_type, vmax, cmax, reg * SMB5_CURR_STEP_UA);
+ 	power_supply_changed(chg->psy);
+ monitor:
+-    slate_hc_sample(chg);
++	if (staged) {
++		unsigned int delay = time_before(jiffies, chg->attach_time +
++						 msecs_to_jiffies(6000)) ? 500 : 2000;
++
++		schedule_delayed_work(&chg->pd_work, msecs_to_jiffies(delay));
++	}
++	slate_hc_sample(chg);
+     if (pps) {
+         slate_route_on(chg, cmax, contract_uv);
+         slate_read_cp(chg);
+@@ -1003,7 +1080,7 @@
+ 	if (!slate_disable_hvdcp(chg))
+ 		dev_warn(dev, "HVDCP disable failed at probe, will retry\n");
+ 	else
+-		dev_info(dev, "TB371FC PD1: HVDCP disabled, non-PD limit 5V/2A\n");
++		dev_info(dev, "TB371FC PD2: HVDCP disabled, non-PD limit 5V/2A\n");
+ 
+ 	mutex_init(&chg->icl_lock);
+ 	psy_cfg.drv_data = chg;

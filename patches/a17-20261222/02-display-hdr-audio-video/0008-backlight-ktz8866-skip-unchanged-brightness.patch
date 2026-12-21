@@ -1,0 +1,47 @@
+Subject: [PATCH] backlight: tb371fc-ktz8866: skip unchanged brightness
+
+Remember the effective brightness after both chips accept it. A repeated
+request then avoids six register writes. Invalidate the cached level on
+any write failure so the next request reprograms both chips after the
+best-effort blank. Backlight core serializes update_status calls.
+
+Apply after patches/display/0007-backlight-ktz8866-preserve-android-interface.patch.
+
+diff --git a/drivers/video/backlight/tb371fc-ktz8866.c b/drivers/video/backlight/tb371fc-ktz8866.c
+index 13bbf11..4bb1d0d 100644
+--- a/drivers/video/backlight/tb371fc-ktz8866.c
++++ b/drivers/video/backlight/tb371fc-ktz8866.c
+@@ -23,6 +23,8 @@ struct tb371fc_backlight {
+ 	struct regmap *secondary;
+ 	struct gpio_descs *enable;
+ 	bool powered;
++	bool brightness_valid;
++	unsigned int brightness;
+ };
+ 
+ static const struct regmap_config tb371fc_regmap = {
+@@ -49,14 +51,22 @@ static int tb371fc_update_status(struct backlight_device *backlight)
+ 	};
+ 	int ret;
+ 
++	if (bl->brightness_valid && bl->brightness == level)
++		return 0;
++
+ 	ret = regmap_multi_reg_write(bl->primary, brightness, ARRAY_SIZE(brightness));
+ 	if (!ret)
+ 		ret = regmap_multi_reg_write(bl->secondary, brightness,
+ 					     ARRAY_SIZE(brightness));
+-	if (ret)
++	if (ret) {
++		bl->brightness_valid = false;
+ 		tb371fc_blank(bl);
++		return ret;
++	}
+ 
+-	return ret;
++	bl->brightness = level;
++	bl->brightness_valid = true;
++	return 0;
+ }
+ 
+ static const struct backlight_ops tb371fc_backlight_ops = {

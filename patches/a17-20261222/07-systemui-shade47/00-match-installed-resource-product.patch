@@ -1,0 +1,11 @@
+--- a/device/lenovo/tb371fc/tb371fc.mk
++++ b/device/lenovo/tb371fc/tb371fc.mk
+@@ -6,7 +6,7 @@
+ PRODUCT_DEVICE := tb371fc
+ PRODUCT_BRAND := lenovo
+ PRODUCT_MODEL := TB371FC
+-PRODUCT_CHARACTERISTICS := tablet
++PRODUCT_CHARACTERISTICS := default
+ PRODUCT_MANUFACTURER := lenovo
+ PRODUCT_SHIPPING_API_LEVEL := 33
+ 

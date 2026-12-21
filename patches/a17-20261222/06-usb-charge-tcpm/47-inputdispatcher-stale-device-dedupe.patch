@@ -1,0 +1,51 @@
+diff --git a/frameworks/native/services/inputflinger/dispatcher/InputDispatcher.cpp b/frameworks/native/services/inputflinger/dispatcher/InputDispatcher.cpp
+--- a/frameworks/native/services/inputflinger/dispatcher/InputDispatcher.cpp
++++ b/frameworks/native/services/inputflinger/dispatcher/InputDispatcher.cpp
+@@ -4874,6 +4874,22 @@
+     std::scoped_lock _l(mLock);
+     // Reset key repeating in case a keyboard device was added or removed or something.
+     resetKeyRepeatLocked();
++
++    // A removed input device cannot send UP/HOVER_EXIT anymore. Drop touch and cursor
++    // state owned by devices that disappeared so stale hover cannot pin a foreground window.
++    for (const InputDeviceInfo& oldDevice : mInputDevices) {
++        bool stillPresent = false;
++        for (const InputDeviceInfo& newDevice : args.inputDeviceInfos) {
++            if (newDevice.getId() == oldDevice.getId()) {
++                stillPresent = true;
++                break;
++            }
++        }
++        if (!stillPresent) {
++            mTouchStates.removeAllPointersForDevice(oldDevice.getId());
++        }
++    }
++
+     mInputDevices = args.inputDeviceInfos;
+ }
+ 
+@@ -6521,17 +6537,21 @@
+         ui::LogicalDisplayId displayId) const {
+     sp<WindowInfoHandle> touchedForegroundWindow;
+     forTouchAndCursorStatesOnDisplay(displayId, [&](const TouchState& state) {
+-        // If multiple foreground windows are touched, return nullptr
++        // If multiple distinct foreground windows are touched, return nullptr.
++        // The same window may legitimately appear in both touch and cursor state
++        // (e.g. touch on status bar while touchpad hover is also over it).
+         for (const TouchedWindow& window : state.windows) {
+             if (window.targetFlags.test(InputTarget::Flags::FOREGROUND)) {
+-                if (touchedForegroundWindow != nullptr) {
++                if (touchedForegroundWindow == nullptr) {
++                    touchedForegroundWindow = window.windowHandle;
++                } else if (touchedForegroundWindow->getToken() !=
++                           window.windowHandle->getToken()) {
+                     ALOGI("Two or more foreground windows: %s and %s",
+                           touchedForegroundWindow->getName().c_str(),
+                           window.windowHandle->getName().c_str());
+                     touchedForegroundWindow = nullptr;
+                     return true;
+                 }
+-                touchedForegroundWindow = window.windowHandle;
+             }
+         }
+         return false;

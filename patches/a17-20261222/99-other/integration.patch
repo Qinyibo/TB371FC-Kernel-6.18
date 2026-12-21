@@ -1,0 +1,19 @@
+diff --git a/drivers/Kconfig b/drivers/Kconfig
+index 4915a63..4430153 100644
+--- a/drivers/Kconfig
++++ b/drivers/Kconfig
+@@ -251,4 +251,5 @@ source "drivers/hte/Kconfig"
+ 
+ source "drivers/cdx/Kconfig"
+ 
++source "drivers/kernelsu/Kconfig"
+ endmenu
+diff --git a/drivers/Makefile b/drivers/Makefile
+index 8e1ffa4..fede007 100644
+--- a/drivers/Makefile
++++ b/drivers/Makefile
+@@ -197,3 +197,4 @@ obj-$(CONFIG_DPLL)		+= dpll/
+ 
+ obj-$(CONFIG_DIBS)		+= dibs/
+ obj-$(CONFIG_S390)		+= s390/
++obj-$(CONFIG_KSU) += kernelsu/

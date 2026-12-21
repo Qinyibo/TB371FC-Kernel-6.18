@@ -1,0 +1,228 @@
+--- /tmp/v06_orig/external/v4l2_codec2/components/DecodeComponent.cpp	2026-12-21 05:58:06.842626719 +0000
++++ external/v4l2_codec2/components/DecodeComponent.cpp	2026-12-21 05:58:06.896360104 +0000
+@@ -12,7 +12,9 @@
+ #include <linux/videodev2.h>
+ #include <stdint.h>
+ 
++#include <cstring>
+ #include <memory>
++#include <vector>
+ 
+ #include <C2.h>
+ #include <C2PlatformSupport.h>
+@@ -54,9 +56,11 @@
+     return true;
+ }
+ 
+-bool readHdrSei(const uint8_t* data, size_t size, C2HdrStaticMetadataStruct* metadata) {
++bool readHdrSei(const uint8_t* data, size_t size, C2HdrStaticMetadataStruct* metadata,
++                bool* foundStatic, std::vector<uint8_t>* dynamicT35, bool* foundDynamic) {
+     NALBitReader bits(data, size);
+-    bool found = false;
++    *foundStatic = false;
++    *foundDynamic = false;
+     while (bits.numBitsLeft() > 8) {
+         size_t type, bytes;
+         if (!readSeiField(bits, &type) || !readSeiField(bits, &bytes) ||
+@@ -79,18 +83,32 @@
+             volume.maxLuminance = high / 10000.f;
+             volume.minLuminance = low / 10000.f;
+             metadata->mastering = volume;
+-            found = true;
++            *foundStatic = true;
+         } else if (type == 144 && bytes == 4) {  // content_light_level_info
+             uint32_t cll, fall;
+             if (!bits.getBitsGraceful(16, &cll) || !bits.getBitsGraceful(16, &fall)) return false;
+             metadata->maxCll = cll;
+             metadata->maxFall = fall;
+-            found = true;
++            *foundStatic = true;
++        } else if (type == 4 && bytes >= 7) {  // user_data_registered_itu_t_t35
++            std::vector<uint8_t> t35;
++            t35.reserve(bytes);
++            for (size_t i = 0; i < bytes; ++i) {
++                uint32_t v;
++                if (!bits.getBitsGraceful(8, &v)) return false;
++                t35.push_back(static_cast<uint8_t>(v));
++            }
++            // SMPTE ST 2094-40 (HDR10+): USA 0xB5, provider 0x003C, oriented 0x0001, app 0x04.
++            if (t35[0] == 0xB5 && t35[1] == 0x00 && t35[2] == 0x3C &&
++                t35[3] == 0x00 && t35[4] == 0x01 && t35[5] == 0x04) {
++                *dynamicT35 = std::move(t35);
++                *foundDynamic = true;
++            }
+         } else if (!bits.skipBits(bytes * 8)) {
+             return false;
+         }
+     }
+-    return found;
++    return *foundStatic || *foundDynamic;
+ }
+ 
+ bool parseCodedColorAspects(const C2ConstLinearBlock& input, std::optional<VideoCodec> codec,
+@@ -290,6 +308,7 @@
+     mIsDraining = false;
+     mLastReportedSize = {};
+     mHdrStatic.reset();
++    mSentHdrDynamic = false;
+ 
+     releaseTask();
+ }
+@@ -529,31 +548,64 @@
+         }
+         HEVCNalParser nal(view.data(), view.capacity());
+         C2HdrStaticMetadataStruct metadata{};
++        std::vector<uint8_t> dynamicT35;
+         bool updated = false;
++        bool dynamicUpdated = false;
+         while (nal.locateNextNal()) {
+             if (nal.length() < 2) continue;
+             if (nal.type() < 32) break;  // first slice
+             if (nal.type() == HEVCNalParser::kSPSType) mHdrStatic.reset();
+             if (nal.type() != 39) continue;
+             auto parsed = metadata;
+-            if (readHdrSei(nal.data() + 2, nal.length() - 2, &parsed)) {
+-                metadata = parsed;
+-                updated = true;
++            std::vector<uint8_t> nalT35;
++            bool foundStatic = false;
++            bool foundDynamic = false;
++            if (readHdrSei(nal.data() + 2, nal.length() - 2, &parsed, &foundStatic,
++                           &nalT35, &foundDynamic)) {
++                if (foundStatic) {
++                    metadata = parsed;
++                    updated = true;
++                }
++                if (foundDynamic) {
++                    dynamicT35 = std::move(nalT35);
++                    dynamicUpdated = true;
++                }
+             }
+         }
+         if (updated) {
+             mHdrStatic = std::make_shared<C2StreamHdrStaticMetadataInfo::output>(0u, metadata);
+         }
+-        // Keep the metadata with its input work even when B frames are reordered.
++        // Keep metadata with its input work even when B frames are reordered.
++        auto& work = mWorksAtDecoder.at(bitstreamId);
+         if (mHdrStatic) {
+             auto info = C2Param::Copy(*mHdrStatic);
+             if (!info) {
+                 reportError(C2_NO_MEMORY);
+                 return;
+             }
+-            auto& work = mWorksAtDecoder.at(bitstreamId);
+             work->worklets.front()->output.configUpdate.push_back(std::move(info));
+         }
++        if (dynamicUpdated) {
++            auto dyn = C2StreamHdrDynamicMetadataInfo::output::AllocUnique(
++                    dynamicT35.size(), 0u, C2Config::HDR_DYNAMIC_METADATA_TYPE_SMPTE_2094_40);
++            if (!dyn) {
++                reportError(C2_NO_MEMORY);
++                return;
++            }
++            memcpy(dyn->m.data, dynamicT35.data(), dynamicT35.size());
++            work->worklets.front()->output.configUpdate.push_back(std::move(dyn));
++            mSentHdrDynamic = true;
++        } else if (mSentHdrDynamic) {
++            // Clear sticky dynamic metadata when a subsequent frame carries no ST 2094-40 SEI.
++            auto clear = C2StreamHdrDynamicMetadataInfo::output::AllocUnique(
++                    0u, 0u, C2Config::HDR_DYNAMIC_METADATA_TYPE_SMPTE_2094_40);
++            if (!clear) {
++                reportError(C2_NO_MEMORY);
++                return;
++            }
++            work->worklets.front()->output.configUpdate.push_back(std::move(clear));
++            mSentHdrDynamic = false;
++        }
+     }
+     mDecoder->decode(std::move(buffer),
+                      ::base::BindOnce(&DecodeComponent::onDecodeDone, mWeakThis, bitstreamId));
+@@ -661,6 +713,15 @@
+     for (const auto& update : work->worklets.front()->output.configUpdate) {
+         if (auto* hdr = C2StreamHdrStaticMetadataInfo::output::From(update.get())) {
+             buffer->setInfo(std::make_shared<C2StreamHdrStaticMetadataInfo::output>(*hdr));
++        } else if (auto* dyn = C2StreamHdrDynamicMetadataInfo::output::From(update.get())) {
++            if (dyn->flexCount() > 0) {
++                auto copy = C2StreamHdrDynamicMetadataInfo::output::AllocShared(
++                        dyn->flexCount(), 0u, dyn->m.type_);
++                if (copy) {
++                    memcpy(copy->m.data, dyn->m.data, dyn->flexCount());
++                    buffer->setInfo(std::move(copy));
++                }
++            }
+         }
+     }
+     work->worklets.front()->output.buffers.emplace_back(std::move(buffer));
+@@ -835,6 +896,7 @@
+     reportAbandonedWorks();
+     mLastReportedSize = {};
+     mHdrStatic.reset();
++    mSentHdrDynamic = false;
+ 
+     // Pending EOS work will be abandoned here due to component flush if any.
+     mIsDraining = false;
+--- /tmp/v06_orig/external/v4l2_codec2/components/DecodeInterface.cpp	2026-12-21 05:58:06.840820460 +0000
++++ external/v4l2_codec2/components/DecodeInterface.cpp	2026-12-21 05:58:06.895303063 +0000
+@@ -52,6 +52,13 @@
+ }
+ 
+ // static
++C2R DecodeInterface::HdrDynamicSetter(bool,
++                                      C2P<C2StreamHdrDynamicMetadataInfo::output>& info) {
++    (void)info;
++    return C2R::Ok();
++}
++
++// static
+ C2R DecodeInterface::ProfileLevelSetter(bool /* mayBlock */,
+                                         C2P<C2StreamProfileLevelInfo::input>& info) {
+     return info.F(info.v.profile)
+@@ -344,6 +351,19 @@
+                     })
+                     .withSetter(HdrStaticSetter)
+                     .build());
++        helper->addStructDescriptors<C2HdrDynamicMetadataStruct>();
++        mHdrDynamic = C2StreamHdrDynamicMetadataInfo::output::AllocShared(
++                0u, 0u, C2Config::HDR_DYNAMIC_METADATA_TYPE_SMPTE_2094_40);
++        addParameter(DefineParam(mHdrDynamic, C2_PARAMKEY_OUTPUT_HDR_DYNAMIC_INFO)
++                             .withDefault(mHdrDynamic)
++                             .withFields({
++                                     C2F(mHdrDynamic, m.type_).oneOf({
++                                             C2Config::HDR_DYNAMIC_METADATA_TYPE_SMPTE_2094_40,
++                                     }),
++                                     C2F(mHdrDynamic, m.data).any(),
++                             })
++                             .withSetter(HdrDynamicSetter)
++                             .build());
+     }
+ 
+     const C2Allocator::id_t inputAllocators[] = {secureMode ? V4L2AllocatorId::SECURE_LINEAR
+--- /tmp/v06_orig/external/v4l2_codec2/components/include/v4l2_codec2/components/DecodeInterface.h	2026-12-21 05:58:06.840306724 +0000
++++ external/v4l2_codec2/components/include/v4l2_codec2/components/DecodeInterface.h	2026-12-21 05:58:06.894913267 +0000
+@@ -39,6 +39,7 @@
+ private:
+     // Configurable parameter setters.
+     static C2R HdrStaticSetter(bool, C2P<C2StreamHdrStaticMetadataInfo::output>& info);
++    static C2R HdrDynamicSetter(bool, C2P<C2StreamHdrDynamicMetadataInfo::output>& info);
+     static C2R ProfileLevelSetter(bool mayBlock, C2P<C2StreamProfileLevelInfo::input>& info);
+     static C2R SizeSetter(bool mayBlock, C2P<C2StreamPictureSizeInfo::output>& videoSize);
+     static C2R InputSizeSetter(bool mayBlock, C2P<C2StreamMaxBufferSizeInfo::input>& inputSize);
+@@ -79,6 +80,7 @@
+     // TODO: use configured profile/level to initialize accelerator.
+     std::shared_ptr<C2StreamProfileLevelInfo::input> mProfileLevel;
+     std::shared_ptr<C2StreamHdrStaticMetadataInfo::output> mHdrStatic;
++    std::shared_ptr<C2StreamHdrDynamicMetadataInfo::output> mHdrDynamic;
+     // Decoded video size for output.
+     std::shared_ptr<C2StreamPictureSizeInfo::output> mSize;
+     // Maximum size of one input buffer.
+--- /tmp/v06_orig/external/v4l2_codec2/components/include/v4l2_codec2/components/DecodeComponent.h	2026-12-21 05:58:06.841340408 +0000
++++ external/v4l2_codec2/components/include/v4l2_codec2/components/DecodeComponent.h	2026-12-21 05:58:06.895412836 +0000
+@@ -139,6 +139,7 @@
+     // Reset when a flush or stop abandons pending output.
+     ui::Size mLastReportedSize;
+     std::shared_ptr<C2StreamHdrStaticMetadataInfo::output> mHdrStatic;
++    bool mSentHdrDynamic = false;
+ 
+     // The device task runner and its sequence checker. We should interact with
+     // |mDevice| on this.

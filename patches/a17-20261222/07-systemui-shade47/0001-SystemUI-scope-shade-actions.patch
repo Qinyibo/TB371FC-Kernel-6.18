@@ -1,0 +1,145 @@
+--- a/packages/SystemUI/compose/features/src/com/android/systemui/scene/ui/composable/SceneContainer.kt
++++ b/packages/SystemUI/compose/features/src/com/android/systemui/scene/ui/composable/SceneContainer.kt
+@@ -31,6 +31,7 @@
+ import androidx.compose.runtime.derivedStateOf
+ import androidx.compose.runtime.getValue
+ import androidx.compose.runtime.mutableStateMapOf
++import androidx.compose.runtime.mutableStateOf
+ import androidx.compose.runtime.remember
+ import androidx.compose.runtime.rememberCoroutineScope
+ import androidx.compose.ui.Modifier
+@@ -79,6 +80,7 @@
+ import com.android.systemui.scene.ui.viewmodel.SceneContainerViewModel
+ import com.android.systemui.statusbar.notification.stack.ui.viewbinder.SharedNotificationContainerBinderNotifier
+ import kotlinx.coroutines.CoroutineScope
++import kotlinx.coroutines.flow.first
+ 
+ /**
+  * Renders a container of a collection of "scenes" that the user can switch between using certain
+@@ -253,10 +255,25 @@
+ 
+     val actionableContentKey =
+         viewModel.getActionableContentKey(state.currentScene, state.currentOverlays, overlayByKey)
+-    val userActionsByContentKey: MutableMap<ContentKey, Map<UserAction, UserActionResult>> =
+-        remember {
+-            mutableStateMapOf()
+-        }
++    val hasAnyEnabledBackHandler =
++        LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher?.hasEnabledCallbacks() ==
++            true
++
++    val aodOrDozing = viewModel.isAodOrDozing
++    val isGestureNavigation = viewModel.isGestureNavigation
++    // One actionable content at a time. A retiring effect can only clear its own state.
++    val actionBinding =
++        remember(
++            actionableContentKey,
++            aodOrDozing,
++            state.currentScene,
++            hasAnyEnabledBackHandler,
++            isGestureNavigation,
++        ) {
++            mutableStateOf<Map<UserAction, UserActionResult>?>(null)
++        }
++    // Read once: the idle notification and the layout must use the same snapshot.
++    val boundActions = actionBinding.value
+ 
+     val userActionsInitializedByContentKey: MutableMap<ContentKey, Boolean> = remember {
+         mutableStateMapOf()
+@@ -268,16 +285,20 @@
+             userActionsInitializedByContentKey.getOrDefault(
+                 state.transitionState.currentScene,
+                 false,
+-            )
++            ) &&
++            (state.transitionState.currentScene != Scenes.Gone ||
++                (actionableContentKey == Scenes.Gone && boundActions != null))
+     ) {
+         // No transition is ongoing (idle) and the [currentScene] has composed after its userActions
+         // have been initialized.
+         // The requirement for the scene to have initialized userActions is a workaround for
+         // userActions not being available on the first frame(s).
+         // TODO(b/505426111): Remove that condition when userActions are available on first frame.
+-        DisposableEffect(state.transitionState.currentScene) {
+-            viewModel.onIdleSceneEnteredComposition(state.transitionState.currentScene)
+-            onDispose { viewModel.onIdleSceneExitedComposition(state.transitionState.currentScene) }
++        // The transition may point at a different scene by the time this effect is disposed.
++        val idleScene = state.transitionState.currentScene
++        DisposableEffect(idleScene) {
++            viewModel.onIdleSceneEnteredComposition(idleScene)
++            onDispose { viewModel.onIdleSceneExitedComposition(idleScene) }
+         }
+     }
+ 
+@@ -307,25 +328,13 @@
+         }
+     }
+ 
+-    val hasAnyEnabledBackHandler =
+-        LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher?.hasEnabledCallbacks() ==
+-            true
+-
+     val swipeSourceDetector =
+         rememberSwipeSourceDetector(
+             statusBarHeightPx = viewModel.statusBarHeightPx,
+             useSplitEdgeGesture = viewModel.useSplitEdgeGestureDetection,
+         )
+ 
+-    val aodOrDozing = viewModel.isAodOrDozing
+-    val isGestureNavigation = viewModel.isGestureNavigation
+-    LaunchedEffect(
+-        actionableContentKey,
+-        aodOrDozing,
+-        state.currentScene,
+-        hasAnyEnabledBackHandler,
+-        isGestureNavigation,
+-    ) {
++    LaunchedEffect(actionBinding) {
+         try {
+             val actionableContent: ActionableContent =
+                 checkNotNull(
+@@ -333,9 +342,13 @@
+                 ) {
+                     "invalid ContentKey: $actionableContentKey"
+                 }
++            if (blackScreenOnSceneContainerStartFix() && actionableContentKey == Scenes.Gone) {
++                // Do not publish the producer's pre-activation placeholder as a policy result.
++                sceneByKey.getValue(Scenes.Gone).userActionsInitialized.first { it }
++            }
+             viewModel.filteredUserActions(actionableContent.userActions).collect { userActions ->
+-                userActionsByContentKey[actionableContentKey] =
+-                    viewModel.resolveSceneFamilies(userActions)
++                // The policy may legitimately disable every action.
++                actionBinding.value = viewModel.resolveSceneFamilies(userActions)
+                 viewModel.updateNavigationBarVisibility(
+                     windowInsetsController = view.windowInsetsController,
+                     hasBackAction = userActions.containsKey(Back),
+@@ -346,7 +359,7 @@
+                 )
+             }
+         } finally {
+-            userActionsByContentKey[actionableContentKey] = emptyMap()
++            actionBinding.value = null
+         }
+     }
+ 
+@@ -413,7 +426,8 @@
+             sceneByKey.forEach { (sceneKey, scene) ->
+                 scene(
+                     key = sceneKey,
+-                    userActions = userActionsByContentKey.getOrDefault(sceneKey, emptyMap()),
++                    userActions =
++                        if (sceneKey == actionableContentKey) boundActions.orEmpty() else emptyMap(),
+                     effectFactory = offsetOverscrollEffectFactory,
+                     alwaysCompose = scene.alwaysCompose,
+                 ) {
+@@ -439,7 +453,8 @@
+             overlayByKey.forEach { (overlayKey, overlay) ->
+                 overlay(
+                     key = overlayKey,
+-                    userActions = userActionsByContentKey.getOrDefault(overlayKey, emptyMap()),
++                    userActions =
++                        if (overlayKey == actionableContentKey) boundActions.orEmpty() else emptyMap(),
+                     effectFactory = overlayEffectFactory,
+                     alwaysCompose = overlay.alwaysCompose,
+                     // The bouncer overlay is special and not rendered here, so avoid adding

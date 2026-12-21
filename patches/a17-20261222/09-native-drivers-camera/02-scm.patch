@@ -1,0 +1,54 @@
+--- a/drivers/firmware/qcom/qcom_scm.c
++++ b/drivers/firmware/qcom/qcom_scm.c
+@@ -1938,14 +1938,27 @@
+ 
+ 	if (!__scm)
+ 		return -ENODEV;
+-	if (nargs > MAX_QCOM_SCM_ARGS)
++	if (nargs > MAX_QCOM_SCM_ARGS || (nargs && !args))
+ 		return -EINVAL;
+ 	for (i = 0; i < nargs; i++)
+ 		desc.args[i] = args[i];
+ 
++	status = qcom_scm_clk_enable();
++	if (status)
++		return status;
++	status = qcom_scm_bw_enable();
++	if (status)
++		goto disable_clk;
++
+ 	mutex_lock(&qcom_scm_qseecom_call_lock);
+ 	status = __qcom_scm_qseecom_call(&desc, &res);
+ 	mutex_unlock(&qcom_scm_qseecom_call_lock);
++
++	qcom_scm_bw_disable();
++disable_clk:
++	qcom_scm_clk_disable();
++	if (status)
++		return status;
+ 
+ 	if (result)
+ 		*result = res.result;
+@@ -1960,17 +1973,18 @@
+ 
+ void *qcom_scm_qseecom_alloc_dma(size_t size, dma_addr_t *phys)
+ {
+-	if (!__scm || !__scm->dev)
++	if (!__scm || !__scm->dev || !size || size > SIZE_MAX - (PAGE_SIZE - 1))
+ 		return NULL;
+-	return dma_alloc_coherent(__scm->dev, size, phys, GFP_KERNEL);
++	return dma_alloc_coherent(__scm->dev, PAGE_ALIGN(size), phys, GFP_KERNEL);
+ }
+ EXPORT_SYMBOL_GPL(qcom_scm_qseecom_alloc_dma);
+ 
+ void qcom_scm_qseecom_free_dma(size_t size, void *virt, dma_addr_t phys)
+ {
+-	if (!__scm || !__scm->dev || !virt)
++	if (!__scm || !__scm->dev || !virt || !size ||
++	    size > SIZE_MAX - (PAGE_SIZE - 1))
+ 		return;
+-	dma_free_coherent(__scm->dev, size, virt, phys);
++	dma_free_coherent(__scm->dev, PAGE_ALIGN(size), virt, phys);
+ }
+ EXPORT_SYMBOL_GPL(qcom_scm_qseecom_free_dma);
+ 

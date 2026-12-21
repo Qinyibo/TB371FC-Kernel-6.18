@@ -1,0 +1,488 @@
+--- a/drivers/usb/dwc3/core.c
++++ b/drivers/usb/dwc3/core.c
+@@ -165,6 +165,7 @@
+ static void __dwc3_set_mode(struct work_struct *work)
+ {
+ 	struct dwc3 *dwc = work_to_dwc(work);
++	int vbus;
+ 	unsigned long flags;
+ 	int ret;
+ 	u32 reg;
+@@ -283,6 +284,16 @@
+ 	}
+ 
+ out:
++	/*
++	 * An idle peripheral and an attached UFP share PRTCAP_DEVICE.
++	 * Update VBUS even without a mode change. The mode worker owns the
++	 * gadget lifetime and the UDC core serializes this with bind/unbind.
++	 */
++	vbus = dwc3_role_vbus(dwc);
++	if (vbus >= 0 && dwc->gadget &&
++	    desired_dr_role == DWC3_GCTL_PRTCAP_DEVICE &&
++	    dwc->current_dr_role == DWC3_GCTL_PRTCAP_DEVICE)
++		usb_udc_vbus_handler(dwc->gadget, vbus);
+ 	pm_runtime_mark_last_busy(dwc->dev);
+ 	pm_runtime_put_autosuspend(dwc->dev);
+ 	mutex_unlock(&dwc->mutex);
+@@ -2369,6 +2380,39 @@
+ }
+ EXPORT_SYMBOL_GPL(dwc3_core_probe);
+ 
++/*
++ * The legacy QCOM wrapper leaves the peripheral registered while unplugged.
++ * Use the normal role notification to own the pull-up independently of
++ * PRTCAP. Keep this per-instance state outside the shared DWC3 ABI.
++ */
++struct dwc3_switched {
++	struct dwc3 dwc;
++	bool device_vbus;
++};
++
++static void dwc3_switched_set_role(struct dwc3 *dwc, enum usb_role role)
++{
++	struct dwc3_switched *sw = container_of(dwc, struct dwc3_switched, dwc);
++
++	WRITE_ONCE(sw->device_vbus, role == USB_ROLE_DEVICE);
++}
++
++static const struct dwc3_glue_ops dwc3_switched_ops = {
++	.pre_set_role = dwc3_switched_set_role,
++};
++
++/* Return zero for a parked peripheral, one for data and <0 for other glue. */
++int dwc3_role_vbus(struct dwc3 *dwc)
++{
++	struct dwc3_switched *sw;
++
++	if (dwc->glue_ops != &dwc3_switched_ops)
++		return -EOPNOTSUPP;
++
++	sw = container_of(dwc, struct dwc3_switched, dwc);
++	return READ_ONCE(sw->device_vbus);
++}
++
+ static int dwc3_probe(struct platform_device *pdev)
+ {
+ 	struct dwc3_probe_data probe_data = {};
+@@ -2381,12 +2425,25 @@
+ 		return -ENODEV;
+ 	}
+ 
+-	dwc = devm_kzalloc(&pdev->dev, sizeof(*dwc), GFP_KERNEL);
+-	if (!dwc)
+-		return -ENOMEM;
++	if (IS_ENABLED(CONFIG_USB_DWC3_DUAL_ROLE) && IS_ENABLED(CONFIG_USB_ROLE_SWITCH) &&
++	    of_machine_is_compatible("lenovo,tb371fc") &&
++	    device_property_read_bool(&pdev->dev, "usb-role-switch") &&
++	    usb_get_dr_mode(&pdev->dev) == USB_DR_MODE_OTG &&
++	    usb_get_role_switch_default_mode(&pdev->dev) == USB_DR_MODE_PERIPHERAL) {
++		struct dwc3_switched *sw;
++
++		sw = devm_kzalloc(&pdev->dev, sizeof(*sw), GFP_KERNEL);
++		if (!sw)
++			return -ENOMEM;
++		dwc = &sw->dwc;
++		dwc->glue_ops = &dwc3_switched_ops;
++	} else {
++		dwc = devm_kzalloc(&pdev->dev, sizeof(*dwc), GFP_KERNEL);
++		if (!dwc)
++			return -ENOMEM;
++	}
+ 
+ 	dwc->dev = &pdev->dev;
+-	dwc->glue_ops = NULL;
+ 
+ 	probe_data.dwc = dwc;
+ 	probe_data.res = res;
+--- a/drivers/usb/dwc3/core.h
++++ b/drivers/usb/dwc3/core.h
+@@ -1599,6 +1599,7 @@
+ 
+ /* prototypes */
+ void dwc3_set_prtcap(struct dwc3 *dwc, u32 mode, bool ignore_susphy);
++int dwc3_role_vbus(struct dwc3 *dwc);
+ void dwc3_set_mode(struct dwc3 *dwc, u32 mode);
+ u32 dwc3_core_fifo_space(struct dwc3_ep *dep, u8 type);
+ 
+--- a/drivers/usb/dwc3/drd.c
++++ b/drivers/usb/dwc3/drd.c
+@@ -493,6 +493,8 @@
+ 			role = USB_ROLE_DEVICE;
+ 		break;
+ 	}
++	if (role == USB_ROLE_DEVICE && dwc3_role_vbus(dwc) == 0)
++		role = USB_ROLE_NONE;
+ 	spin_unlock_irqrestore(&dwc->lock, flags);
+ 	return role;
+ }
+--- a/drivers/usb/dwc3/gadget.c
++++ b/drivers/usb/dwc3/gadget.c
+@@ -2790,6 +2790,10 @@
+ {
+ 	int ret;
+ 
++	/* Includes runtime resume racing with a detach. */
++	if (dwc3_role_vbus(dwc) == 0)
++		return 0;
++
+ 	/*
+ 	 * In the Synopsys DWC_usb31 1.90a programming guide section
+ 	 * 4.1.9, it specifies that for a reconnect after a
+@@ -2812,6 +2816,9 @@
+ 
+ 	is_on = !!is_on;
+ 
++	/* A userspace bind can precede the first VBUS event. */
++	if (is_on && dwc3_role_vbus(dwc) == 0)
++		is_on = 0;
+ 	dwc->softconnect = is_on;
+ 
+ 	/*
+--- /dev/null
++++ b/drivers/usb/typec/tcpm/bc12.h
+@@ -0,0 +1,19 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#ifndef __USB_TCPM_BC12_H
++#define __USB_TCPM_BC12_H
++
++struct device;
++struct tcpc_dev;
++struct tcpm_port;
++
++/*
++ * Read the attach's POWER_SUPPLY_USB_TYPE_* without changing charger
++ * policy. -EINPROGRESS means a valid cable is still being classified. Other
++ * errors never authorize a new device role. Keep struct tcpc_dev intact.
++ */
++typedef int (*tcpm_bc12_type_fn)(struct tcpc_dev *tcpc);
++
++struct tcpm_port *tcpm_register_port_bc12(struct device *dev, struct tcpc_dev *tcpc,
++					  tcpm_bc12_type_fn get_bc12_type);
++
++#endif
+--- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c
++++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.c
+@@ -20,6 +20,7 @@
+ 
+ #include <drm/bridge/aux-bridge.h>
+ 
++#include "../bc12.h"
+ #include "qcom_pmic_typec.h"
+ #include "qcom_pmic_typec_pdphy.h"
+ #include "qcom_pmic_typec_port.h"
+@@ -98,7 +99,11 @@
+ 		goto fwnode_remove;
+ 	}
+ 
+-	tcpm->tcpm_port = tcpm_register_port(tcpm->dev, &tcpm->tcpc);
++	if (of_machine_is_compatible("lenovo,tb371fc"))
++		tcpm->tcpm_port = tcpm_register_port_bc12(tcpm->dev, &tcpm->tcpc,
++							  tb371fc_get_bc12_type);
++	else
++		tcpm->tcpm_port = tcpm_register_port(tcpm->dev, &tcpm->tcpc);
+ 	if (IS_ERR(tcpm->tcpm_port)) {
+ 		ret = PTR_ERR(tcpm->tcpm_port);
+ 		goto fwnode_remove;
+--- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.h
++++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.h
+@@ -22,6 +22,8 @@
+ 	void (*port_stop)(struct pmic_typec *tcpm);
+ };
+ 
++int tb371fc_get_bc12_type(struct tcpc_dev *tcpc);
++
+ #define tcpc_to_tcpm(_tcpc_) container_of(_tcpc_, struct pmic_typec, tcpc)
+ 
+ #endif
+--- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
++++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
+@@ -11,6 +11,7 @@
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
++#include <linux/power_supply.h>
+ #include <linux/regmap.h>
+ #include <linux/regulator/consumer.h>
+ #include <linux/slab.h>
+@@ -435,14 +436,28 @@
+ }
+ 
+ /* Only a positive, unambiguous BC1.2 result qualifies for more current. */
+-static u32 tb371fc_smb5_apsd_icl_ma(u32 result)
++static enum power_supply_usb_type tb371fc_smb5_usb_type(u32 result)
+ {
+ 	switch (result & TB371FC_SMB5_APSD_RESULT_MASK) {
++	case TB371FC_SMB5_APSD_SDP_BIT:
++		return POWER_SUPPLY_USB_TYPE_SDP;
+ 	case TB371FC_SMB5_APSD_CDP_BIT:
+-		return TB371FC_SMB5_CDP_ICL_MA;
++		return POWER_SUPPLY_USB_TYPE_CDP;
+ 	case TB371FC_SMB5_APSD_DCP_BIT:
+ 	case TB371FC_SMB5_APSD_DCP_BIT | TB371FC_SMB5_APSD_QC_2P0_BIT:
+ 	case TB371FC_SMB5_APSD_DCP_BIT | TB371FC_SMB5_APSD_QC_3P0_BIT:
++		return POWER_SUPPLY_USB_TYPE_DCP;
++	default:
++		return POWER_SUPPLY_USB_TYPE_UNKNOWN;
++	}
++}
++
++static u32 tb371fc_smb5_apsd_icl_ma(u32 result)
++{
++	switch (tb371fc_smb5_usb_type(result)) {
++	case POWER_SUPPLY_USB_TYPE_CDP:
++		return TB371FC_SMB5_CDP_ICL_MA;
++	case POWER_SUPPLY_USB_TYPE_DCP:
+ 		return TB371FC_SMB5_DCP_ICL_MA;
+ 	default:
+ 		return TB371FC_SMB5_SAFE_ICL_MA;
+@@ -471,6 +486,52 @@
+ 		return ret;
+ 
+ 	return (snk & DETECTED_SNK_TYPE_MASK) == SNK_RP_STD;
++}
++
++/*
++ * USB data eligibility only. The independent current-limit worker must
++ * still verify the active request, CC, APSD and all power ceilings.
++ */
++int tb371fc_get_bc12_type(struct tcpc_dev *tcpc)
++{
++	struct pmic_typec_port *port = tcpc_to_tcpm(tcpc)->pmic_typec_port;
++	unsigned int legacy, status, result;
++	int ret;
++
++	mutex_lock(&port->vbus_lock);
++	ret = tb371fc_smb5_verify(port);
++	if (ret)
++		goto out;
++
++	ret = tb371fc_smb5_default_rp(port);
++	if (ret <= 0) {
++		if (!ret)
++			ret = -ENOTCONN;
++		goto out;
++	}
++
++	ret = regmap_read(port->regmap, TB371FC_SMB5_APSD_STATUS, &status);
++	if (ret)
++		goto out;
++	if (!(status & TB371FC_SMB5_APSD_DONE_BIT)) {
++		ret = -EINPROGRESS;
++		goto out;
++	}
++
++	ret = regmap_read(port->regmap, TB371FC_SMB5_APSD_RESULT, &result);
++	if (ret)
++		goto out;
++	ret = regmap_read(port->regmap, port->base + LEGACY_CABLE_STATUS_REG, &legacy);
++	if (ret)
++		goto out;
++
++	ret = tb371fc_smb5_usb_type(result);
++	/* A native Type-C partner might still offer data via PD. */
++	if (ret == POWER_SUPPLY_USB_TYPE_DCP && !(legacy & TYPEC_LEGACY_CABLE_STATUS))
++		ret = POWER_SUPPLY_USB_TYPE_UNKNOWN;
++out:
++	mutex_unlock(&port->vbus_lock);
++	return ret;
+ }
+ 
+ static void tb371fc_smb5_apsd_work(struct work_struct *work)
+--- a/drivers/usb/typec/tcpm/tcpm.c
++++ b/drivers/usb/typec/tcpm/tcpm.c
+@@ -32,6 +32,8 @@
+ #include <linux/usb/pd_vdo.h>
+ #include <linux/usb/role.h>
+ #include <linux/usb/tcpm.h>
++
++#include "bc12.h"
+ #include <linux/usb/typec_altmode.h>
+ 
+ #include <uapi/linux/sched/types.h>
+@@ -445,6 +447,11 @@
+ 
+ 	struct mutex lock;		/* tcpm state machine lock */
+ 	struct kthread_worker *wq;
++	struct kthread_delayed_work bc12_work;
++	tcpm_bc12_type_fn get_bc12_type;
++	unsigned long bc12_deadline;
++	bool bc12_pending;
++	bool bc12_parked;
+ 
+ 	struct typec_capability typec_caps;
+ 	struct typec_port *typec_port;
+@@ -1298,11 +1305,65 @@
+ 				     port->data_role);
+ }
+ 
++/*
++ * Some ports share D+/D- between a charger detector and a USB peripheral.
++ * Keep PD, CC and orientation processing independent. Only the USB device
++ * role waits for detection. Timeout is a data fallback, never a power vote.
++ */
++#define TCPM_BC12_POLL_MS	35
++#define TCPM_BC12_TIMEOUT_MS	1250
++
++static void tcpm_bc12_work(struct kthread_work *work)
++{
++	struct tcpm_port *port = container_of(work, struct tcpm_port, bc12_work.work);
++	int type, ret;
++
++	mutex_lock(&port->lock);
++	if (!port->bc12_pending || !port->registered)
++		goto out;
++
++	port->bc12_pending = false;
++	if (!port->attached || tcpm_port_is_disconnected(port) ||
++	    port->pwr_role != TYPEC_SINK || port->data_role != TYPEC_DEVICE)
++		goto out;
++
++	if (!port->vbus_present || !tcpm_cc_is_sink(port->polarity ? port->cc2 : port->cc1))
++		type = -ENOTCONN;
++	else if (port->pd_capable ||
++		 (port->polarity ? port->cc2 : port->cc1) != TYPEC_CC_RP_DEF)
++		type = POWER_SUPPLY_USB_TYPE_C;
++	else
++		type = port->get_bc12_type(port->tcpc);
++
++	if ((type < 0 || type == POWER_SUPPLY_USB_TYPE_UNKNOWN) &&
++	    time_before(jiffies, port->bc12_deadline)) {
++		port->bc12_pending = true;
++		kthread_queue_delayed_work(port->wq, &port->bc12_work,
++					   msecs_to_jiffies(TCPM_BC12_POLL_MS));
++		goto out;
++	}
++
++	if ((type < 0 && type != -EINPROGRESS) || type == POWER_SUPPLY_USB_TYPE_DCP) {
++		dev_info(port->dev, "BC1.2 data idle, type=%d\n", type);
++		goto out;
++	}
++
++	ret = usb_role_switch_set_role(port->role_sw, USB_ROLE_DEVICE);
++	port->bc12_parked = ret != 0;
++	if (ret)
++		dev_err(port->dev, "BC1.2 USB role failed: %d\n", ret);
++	else
++		dev_info(port->dev, "BC1.2 data ready, type=%d\n", type);
++out:
++	mutex_unlock(&port->lock);
++}
++
+ static int tcpm_set_roles(struct tcpm_port *port, bool attached, int state,
+ 			  enum typec_role role, enum typec_data_role data)
+ {
+ 	enum typec_orientation orientation;
+ 	enum usb_role usb_role;
++	bool defer_usb;
+ 	int ret;
+ 
+ 	if (port->polarity == TYPEC_POLARITY_CC1)
+@@ -1335,6 +1396,17 @@
+ 		}
+ 	}
+ 
++	defer_usb = port->registered && port->get_bc12_type && port->role_sw &&
++		    attached && !port->attached &&
++		    port->state == SNK_ATTACHED && usb_role == USB_ROLE_DEVICE &&
++		    role == TYPEC_SINK &&
++		    (port->polarity ? port->cc2 : port->cc1) == TYPEC_CC_RP_DEF;
++
++	/* A sink hard reset can repeat the same role before APSD is done. */
++	if (defer_usb || (port->bc12_parked && !port->pd_capable &&
++			  role == TYPEC_SINK && usb_role == USB_ROLE_DEVICE))
++		usb_role = USB_ROLE_NONE;
++
+ 	ret = tcpm_mux_set(port, state, usb_role, orientation);
+ 	if (ret < 0)
+ 		return ret;
+@@ -1353,6 +1425,17 @@
+ 	port->data_role = data;
+ 	typec_set_data_role(port->typec_port, data);
+ 	typec_set_pwr_role(port->typec_port, role);
++
++	if (usb_role != USB_ROLE_NONE) {
++		port->bc12_pending = false;
++		port->bc12_parked = false;
++	}
++	if (defer_usb) {
++		port->bc12_parked = true;
++		port->bc12_deadline = jiffies + msecs_to_jiffies(TCPM_BC12_TIMEOUT_MS);
++		port->bc12_pending = true;
++		kthread_mod_delayed_work(port->wq, &port->bc12_work, 0);
++	}
+ 
+ 	return 0;
+ }
+@@ -5137,6 +5220,12 @@
+ 
+ 	if (port->tcpc->set_partner_usb_comm_capable)
+ 		port->tcpc->set_partner_usb_comm_capable(port->tcpc, capable);
++
++	if (capable && port->registered && port->bc12_parked &&
++	    port->data_role == TYPEC_DEVICE && port->pwr_role == TYPEC_SINK) {
++		port->bc12_pending = true;
++		kthread_mod_delayed_work(port->wq, &port->bc12_work, 0);
++	}
+ }
+ 
+ static void tcpm_partner_source_caps_reset(struct tcpm_port *port)
+@@ -5149,6 +5238,8 @@
+ 
+ static void tcpm_reset_port(struct tcpm_port *port)
+ {
++	port->bc12_pending = false;
++	port->bc12_parked = false;
+ 	tcpm_enable_auto_vbus_discharge(port, false);
+ 	port->in_ams = false;
+ 	port->ams = NONE_AMS;
+@@ -8746,7 +8837,8 @@
+ 	return HRTIMER_NORESTART;
+ }
+ 
+-struct tcpm_port *tcpm_register_port(struct device *dev, struct tcpc_dev *tcpc)
++struct tcpm_port *tcpm_register_port_bc12(struct device *dev, struct tcpc_dev *tcpc,
++					  tcpm_bc12_type_fn get_bc12_type)
+ {
+ 	struct tcpm_port *port;
+ 	int err;
+@@ -8763,6 +8855,7 @@
+ 
+ 	port->dev = dev;
+ 	port->tcpc = tcpc;
++	port->get_bc12_type = get_bc12_type;
+ 
+ 	mutex_init(&port->lock);
+ 	mutex_init(&port->swap_lock);
+@@ -8773,6 +8866,7 @@
+ 	sched_set_fifo(port->wq->task);
+ 
+ 	kthread_init_work(&port->state_machine, tcpm_state_machine_work);
++	kthread_init_delayed_work(&port->bc12_work, tcpm_bc12_work);
+ 	kthread_init_work(&port->vdm_state_machine, vdm_state_machine_work);
+ 	kthread_init_work(&port->event_work, tcpm_pd_event_handler);
+ 	kthread_init_work(&port->enable_frs, tcpm_enable_frs_work);
+@@ -8869,13 +8963,23 @@
+ 	kthread_destroy_worker(port->wq);
+ 	return ERR_PTR(err);
+ }
++EXPORT_SYMBOL_GPL(tcpm_register_port_bc12);
++
++struct tcpm_port *tcpm_register_port(struct device *dev, struct tcpc_dev *tcpc)
++{
++	return tcpm_register_port_bc12(dev, tcpc, NULL);
++}
+ EXPORT_SYMBOL_GPL(tcpm_register_port);
+ 
+ void tcpm_unregister_port(struct tcpm_port *port)
+ {
+ 	int i;
+ 
++	mutex_lock(&port->lock);
+ 	port->registered = false;
++	port->bc12_pending = false;
++	mutex_unlock(&port->lock);
++	kthread_cancel_delayed_work_sync(&port->bc12_work);
+ 	kthread_destroy_worker(port->wq);
+ 
+ 	hrtimer_cancel(&port->send_discover_timer);

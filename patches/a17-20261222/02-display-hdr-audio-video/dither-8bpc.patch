@@ -1,0 +1,16 @@
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
+@@ -398,6 +398,13 @@ static void _dpu_encoder_setup_dither(struct dpu_hw_pingpong *hw_pp, unsigned bp
+ 		dither_cfg.c3_bitdepth = 6;
+ 		dither_cfg.temporal_en = 0;
+ 		break;
++	case 8:
++		dither_cfg.c0_bitdepth = 8;
++		dither_cfg.c1_bitdepth = 8;
++		dither_cfg.c2_bitdepth = 8;
++		dither_cfg.c3_bitdepth = 8;
++		dither_cfg.temporal_en = 0;
++		break;
+ 	default:
+ 		hw_pp->ops.setup_dither(hw_pp, NULL);
+ 		return;

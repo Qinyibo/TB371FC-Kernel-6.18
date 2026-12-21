@@ -1,0 +1,422 @@
+diff --git a/drivers/cpufreq/Makefile b/drivers/cpufreq/Makefile
+index d87b400..ea5c552 100644
+--- a/drivers/cpufreq/Makefile
++++ b/drivers/cpufreq/Makefile
+@@ -112,3 +112,4 @@ obj-$(CONFIG_LOONGSON3_CPUFREQ)		+= loongson3_cpufreq.o
+ obj-$(CONFIG_SH_CPU_FREQ)		+= sh-cpufreq.o
+ obj-$(CONFIG_SPARC_US2E_CPUFREQ)	+= sparc-us2e-cpufreq.o
+ obj-$(CONFIG_SPARC_US3_CPUFREQ)		+= sparc-us3-cpufreq.o
++obj-y += msm_performance.o
+diff --git b/drivers/cpufreq/msm_performance.c b/drivers/cpufreq/msm_performance.c
+new file mode 100644
+index 0000000..072b65f
+--- /dev/null
++++ b/drivers/cpufreq/msm_performance.c
+@@ -0,0 +1,142 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/* TB371FC: bounded interaction vote from Power HAL. */
++#include <linux/cpu.h>
++#include <linux/cpufreq.h>
++#include <linux/sysfs.h>
++#include <linux/of.h>
++#include <linux/uidgid.h>
++
++static DEFINE_MUTEX(vote_lock);
++static struct freq_qos_request votes[8];
++static unsigned int requested[8], writes, boosts, expires;
++static unsigned long deadline;
++static bool enabled;
++
++/* CPU5 shares policy4. Use its otherwise unused request independently. */
++static unsigned int assists, releases;
++static void release_render(struct work_struct *w)
++{
++    guard(mutex)(&vote_lock);
++    if (freq_qos_request_active(&votes[5]))
++        freq_qos_update_request(&votes[5], 0);
++    releases++;
++}
++static DECLARE_DELAYED_WORK(render_end, release_render);
++
++static void assist_render(struct work_struct *w)
++{
++    guard(mutex)(&vote_lock);
++    if (!freq_qos_request_active(&votes[5]))
++        return;
++    freq_qos_update_request(&votes[5], 1766400);
++    assists++;
++    mod_delayed_work(system_wq, &render_end, msecs_to_jiffies(52));
++}
++static DECLARE_WORK(render_start, assist_render);
++
++void slate_render_sample(unsigned long hz, unsigned long busy, unsigned long total);
++void slate_render_sample(unsigned long hz, unsigned long busy, unsigned long total)
++{
++    if (enabled && hz >= 587000000 && total >= 20000 && total <= 75000 &&
++        busy >= total * 4 / 10 && busy < total * 9 / 10)
++        schedule_work(&render_start);
++}
++
++static void apply(void)
++{
++	int i;
++	for (i = 0; i < 8; i++)
++		if (i != 5 && freq_qos_request_active(&votes[i]))
++			freq_qos_update_request(&votes[i], requested[i]);
++}
++
++static void expire(struct work_struct *work)
++{
++	guard(mutex)(&vote_lock);
++	if (!deadline || time_before(jiffies, deadline))
++		return;
++	deadline = 0;
++	expires++;
++	memset(requested, 0, sizeof(requested));
++	apply();
++}
++static DECLARE_DELAYED_WORK(timeout_work, expire);
++
++static ssize_t slate_interaction_store(struct device *dev, struct device_attribute *attr,
++                                       const char *buf, size_t len)
++{
++    if (len != 1 || buf[0] != '1')
++        return -EINVAL;
++    guard(mutex)(&vote_lock);
++    writes++;
++    if (deadline && time_before(jiffies + msecs_to_jiffies(48), deadline))
++        return len;
++    if (!deadline) {
++        requested[0] = 1248000;
++        requested[4] = 1382400;
++        apply();
++    }
++    boosts++;
++    deadline = jiffies + msecs_to_jiffies(80);
++    mod_delayed_work(system_wq, &timeout_work, msecs_to_jiffies(80));
++    return len;
++}
++static DEVICE_ATTR_WO(slate_interaction);
++
++static int policy_event(struct notifier_block *nb, unsigned long event, void *arg)
++{
++	struct cpufreq_policy *policy = arg;
++	int i;
++
++	guard(mutex)(&vote_lock);
++	for_each_cpu(i, policy->related_cpus) {
++		if (i >= 8)
++			continue;
++		if (event == CPUFREQ_CREATE_POLICY)
++			freq_qos_add_request(&policy->constraints, &votes[i],
++					     FREQ_QOS_MIN, 0);
++		if (event == CPUFREQ_REMOVE_POLICY && freq_qos_request_active(&votes[i]))
++			freq_qos_remove_request(&votes[i]);
++	}
++	return NOTIFY_OK;
++}
++static struct notifier_block events = { .notifier_call = policy_event };
++
++static int __init start_votes(void)
++{
++	if (of_machine_is_compatible("lenovo,tb371fc"))
++		enabled = !cpufreq_register_notifier(&events, CPUFREQ_POLICY_NOTIFIER);
++	return 0;
++}
++core_initcall_sync(start_votes);
++
++extern unsigned int slate_gpu_reused(void);
++static ssize_t slate_votes_show(struct device *dev, struct device_attribute *attr,
++				char *buf)
++{
++	int i, count = 0;
++	guard(mutex)(&vote_lock);
++	for (i = 0; i < 8; i++)
++		count += !!freq_qos_request_active(&votes[i]);
++	return sysfs_emit(buf, "attached=%d writes=%u boosts=%u expired=%u pending=%d render=%u released=%u reused=%u\n",
++			  count, writes, boosts, expires, !!deadline, assists, releases, slate_gpu_reused());
++}
++static DEVICE_ATTR_RO(slate_votes);
++
++static int __init vote_stats(void)
++{
++    struct device *cpu = get_cpu_device(0);
++    int ret;
++
++    if (!enabled || !cpu)
++        return 0;
++    ret = device_create_file(cpu, &dev_attr_slate_votes);
++    if (ret)
++        return ret;
++    ret = device_create_file(cpu, &dev_attr_slate_interaction);
++    if (ret)
++        return ret;
++    return sysfs_file_change_owner(&cpu->kobj, "slate_interaction",
++                                   KUIDT_INIT(1000), KGIDT_INIT(1000));
++}
++late_initcall(vote_stats);
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index 200bbe0..6c29d53 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -916,17 +916,8 @@ struct task_struct {
+ #endif
+ 
+ 
+-#ifdef CONFIG_UCLAMP_TASK
+-	/*
+-	 * Clamp values requested for a scheduling entity.
+-	 * Must be updated with task_rq_lock() held.
+-	 */
+-	struct uclamp_se		uclamp_req[UCLAMP_CNT];
+-	/*
+-	 * Effective clamp values used for a scheduling entity.
+-	 * Must be updated with task_rq_lock() held.
+-	 */
+-	struct uclamp_se		uclamp[UCLAMP_CNT];
++#if defined(CONFIG_UCLAMP_TASK) && !defined(CONFIG_ANDROID_KABI_RESERVE)
++#error "Slate requires the ACK task_struct reserves"
+ #endif
+ 
+ 	struct sched_statistics         stats;
+@@ -1695,8 +1686,15 @@ struct task_struct {
+ 	 */
+ 	struct callback_head		l1d_flush_kill;
+ #endif
++/* Keep external task offsets unchanged. Each pair must fit one ACK slot.
++     * genksyms sees the original slots, as for pre-gendwarfksyms ACK. */
++#if defined(CONFIG_UCLAMP_TASK) && !defined(__GENKSYMS__)
++	ANDROID_KABI_USE(1, struct uclamp_se uclamp_req[UCLAMP_CNT]);
++	ANDROID_KABI_USE(2, struct uclamp_se uclamp[UCLAMP_CNT]);
++#else
+ 	ANDROID_KABI_RESERVE(1);
+ 	ANDROID_KABI_RESERVE(2);
++#endif
+ 	ANDROID_KABI_RESERVE(3);
+ 	ANDROID_KABI_RESERVE(4);
+ 
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index 1d0ccf7..66de930 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -10367,6 +10367,44 @@ cpu_cgroup_css_alloc(struct cgroup_subsys_state *parent_css)
+ 	return &tg->css;
+ }
+ 
++#ifdef CONFIG_UCLAMP_TASK_GROUP
++#include <linux/of.h>
++/* TB371FC only. Set initial values once; Android may override them. */
++static bool slate_clamps __ro_after_init;
++static int __init slate_clamp_init(void)
++{
++	if (of_machine_is_compatible("lenovo,tb371fc")) {
++		sched_uclamp_enable();
++		slate_clamps = true;
++	}
++	return 0;
++}
++late_initcall(slate_clamp_init);
++
++static void slate_group_defaults(struct cgroup_subsys_state *css,
++				 struct task_group *tg)
++{
++	char name[32];
++	unsigned int pct;
++
++	if (!slate_clamps || !css->parent || css->parent->parent ||
++	    cgroup_on_dfl(css->cgroup) ||
++	    cgroup_name(css->cgroup, name, sizeof(name)) < 0)
++		return;
++	if (!strcmp(name, "top-app"))
++		pct = 8;
++	else if (!strcmp(name, "touch"))
++		pct = 10;
++	else if (!strcmp(name, "display") || !strcmp(name, "systemui"))
++		pct = 6;
++	else
++		return;
++	uclamp_se_set(&tg->uclamp_req[UCLAMP_MIN],
++		      DIV_ROUND_CLOSEST(pct * SCHED_CAPACITY_SCALE, 100), false);
++	tg->uclamp_pct[UCLAMP_MIN] = pct * 100;
++}
++#endif
++
+ /* Expose task group only after completing cgroup initialization */
+ static int cpu_cgroup_css_online(struct cgroup_subsys_state *css)
+ {
+@@ -10384,6 +10422,7 @@ static int cpu_cgroup_css_online(struct cgroup_subsys_state *css)
+ #ifdef CONFIG_UCLAMP_TASK_GROUP
+ 	/* Propagate the effective uclamp value for the new group */
+ 	guard(mutex)(&uclamp_mutex);
++	slate_group_defaults(css, tg);
+ 	guard(rcu)();
+ 	cpu_util_update_eff(css);
+ #endif
+diff --git a/kernel/sched/cpufreq_schedutil.c b/kernel/sched/cpufreq_schedutil.c
+index 2619d8d..906c6b1 100644
+--- a/kernel/sched/cpufreq_schedutil.c
++++ b/kernel/sched/cpufreq_schedutil.c
+@@ -8,6 +8,8 @@
+ #include <uapi/linux/sched/types.h>
+ #include <trace/hooks/sched.h>
+ #include "sched.h"
++#include <linux/of.h>
++#include <linux/tick.h>
+ 
+ #define IOWAIT_BOOST_MIN	(SCHED_CAPACITY_SCALE / 8)
+ 
+@@ -36,6 +38,7 @@ struct sugov_policy {
+ 	struct task_struct	*thread;
+ 	bool			work_in_progress;
+ 
++	bool			slate_fast;
+ 	bool			limits_changed;
+ 	bool			need_freq_update;
+ };
+@@ -51,6 +54,10 @@ struct sugov_cpu {
+ 
+ 	unsigned long		util;
+ 	unsigned long		bw_min;
++	u64			slate_last;
++	u64			slate_idle;
++	unsigned long		slate_floor;
++	u64			slate_recover;
+ 
+ 	/* The field below is for single-CPU policies only: */
+ #ifdef CONFIG_NO_HZ_COMMON
+@@ -253,6 +260,41 @@ unsigned long sugov_effective_cpu_perf(int cpu, unsigned long actual,
+ 	return max(min, max);
+ }
+ 
++/*
++ * Frequency-invariant PELT can report a small value on a busy prime
++ * core at the bottom OPP. Check elapsed busy time independently, only
++ * on existing callbacks for the local, single-CPU policy. No timer.
++ */
++static unsigned long slate_prime_floor(struct sugov_cpu *sc, unsigned long cap)
++{
++	u64 now = sc->last_update;
++	u64 elapsed = now - sc->slate_last;
++	u64 idle, wait, sleep, us;
++
++	if (sc->cpu != raw_smp_processor_id())
++		return 0;
++	if (elapsed < 16 * NSEC_PER_MSEC)
++		return sc->slate_floor;
++	idle = get_cpu_idle_time_us(sc->cpu, NULL);
++	wait = get_cpu_iowait_time_us(sc->cpu, NULL);
++	sc->slate_floor = 0;
++	if (idle == U64_MAX || wait == U64_MAX) {
++		sc->slate_last = 0;
++		return 0;
++	}
++	sleep = idle + wait - sc->slate_idle;
++	sc->slate_idle = idle + wait;
++	sc->slate_last = now;
++	if (elapsed > 48 * NSEC_PER_MSEC)
++		return 0;
++	us = elapsed / NSEC_PER_USEC;
++	/* Reject stale samples, counter regressions, idle and light load. */
++	if (sleep > us || 5 * sleep > 2 * us)
++		return 0;
++	sc->slate_floor = min_t(u64, cap, (us - sleep) * cap * 7 / (us * 5));
++	return sc->slate_floor;
++}
++
+ static void sugov_get_util(struct sugov_cpu *sg_cpu, unsigned long boost)
+ {
+ 	unsigned long min, max, util = scx_cpuperf_target(sg_cpu->cpu);
+@@ -263,6 +305,31 @@ static void sugov_get_util(struct sugov_cpu *sg_cpu, unsigned long boost)
+ 	util = max(util, boost);
+ 	sg_cpu->bw_min = min;
+ 	sg_cpu->util = sugov_effective_cpu_perf(sg_cpu->cpu, util, min, max);
++
++	/*
++	 * A short wait between work bursts can leave Kryo below the last
++	 * performance step. Add headroom for a busy policy, before OPP
++	 * resolution. Keep uclamp, hardware and thermal constraints intact.
++	 */
++	if (sg_cpu->sg_policy->slate_fast && !scx_switched_all()) {
++		struct cpufreq_policy *p = sg_cpu->sg_policy->policy;
++		unsigned long cap = arch_scale_cpu_capacity(sg_cpu->cpu);
++
++		if (sg_cpu->cpu == 7) {
++			unsigned long floor = slate_prime_floor(sg_cpu, cap);
++
++			if (max == cap && READ_ONCE(p->max) == p->cpuinfo.max_freq)
++				sg_cpu->util = max_t(unsigned long, sg_cpu->util, floor);
++		} else if (util * 8 >= cap && max == cap && !boost &&
++		    util * 5 * p->cpuinfo.max_freq >= 3 * cap * READ_ONCE(p->cur) &&
++		    READ_ONCE(p->max) == p->cpuinfo.max_freq) {
++			unsigned long extra = (util * 3) >> 3;
++
++			sg_cpu->util = max_t(unsigned long, sg_cpu->util,
++					     min_t(unsigned long, max,
++						   map_util_perf(util) + extra));
++		}
++	}
+ }
+ 
+ /**
+@@ -446,6 +513,38 @@ static inline bool sugov_update_single_common(struct sugov_cpu *sg_cpu,
+ 	return true;
+ }
+ 
++/*
++ * On spinel the two performance clusters share the passive cooling
++ * ladder. Only damp the prime rebound after BOTH clusters lose capacity.
++ * No new polling. A single-thread burst, RT/DL work, explicit clamps,
++ * higher policy minimum or a stale pressure window keep the normal path.
++ */
++static bool slate_recovery(struct sugov_cpu *sc, u64 now)
++{
++	struct cpufreq_policy *p = sc->sg_policy->policy;
++	unsigned long cap;
++	int cpu;
++
++	if (sc->cpu != 7 || !sc->sg_policy->slate_fast)
++		return false;
++	if (READ_ONCE(p->max) <= 2649600 && cpufreq_get_pressure(4))
++		sc->slate_recover = now;
++	if (!sc->slate_recover || now - sc->slate_recover > 1800 * NSEC_PER_MSEC ||
++	    READ_ONCE(p->max) <= 2553600 || READ_ONCE(p->min) > 2553600 ||
++	    sc->bw_min * 5 > arch_scale_cpu_capacity(7) * 4 ||
++	    rt_rq_is_runnable(&cpu_rq(7)->rt) || cpu_bw_dl(cpu_rq(7)) ||
++	    scx_switched_all() ||
++	    sc->util * 4 < arch_scale_cpu_capacity(7) * 3)
++		return false;
++
++	for (cpu = 4; cpu <= 6; cpu++) {
++		cap = arch_scale_cpu_capacity(cpu);
++		if (!cpu_online(cpu) || cpu_util_cfs(cpu) * 2 < cap)
++			return false;
++	}
++	return true;
++}
++
+ static void sugov_update_single_freq(struct update_util_data *hook, u64 time,
+ 				     unsigned int flags)
+ {
+@@ -470,6 +569,13 @@ static void sugov_update_single_freq(struct update_util_data *hook, u64 time,
+ 		sg_policy->cached_raw_freq = cached_freq;
+ 	}
+ 
++	if (slate_recovery(sg_cpu, time) && next_f > 2553600) {
++		next_f = cpufreq_driver_resolve_freq(sg_policy->policy, 2553600);
++		/* Do not reuse the damped result after recovery. */
++		sg_policy->cached_raw_freq = 0;
++	}
++
++	
+ 	if (!sugov_update_next_freq(sg_policy, time, next_f))
+ 		return;
+ 
+@@ -877,6 +983,8 @@ static int sugov_start(struct cpufreq_policy *policy)
+ 	void (*uu)(struct update_util_data *data, u64 time, unsigned int flags);
+ 	unsigned int cpu;
+ 
++	sg_policy->slate_fast = (policy->cpu == 4 || policy->cpu == 7) &&
++		of_machine_is_compatible("lenovo,tb371fc");
+ 	sugov_update_rate_limit_us_sync(sg_policy);
+ 	sg_policy->last_freq_update_time	= 0;
+ 	sg_policy->next_freq			= 0;

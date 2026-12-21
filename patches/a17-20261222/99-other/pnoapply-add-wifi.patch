@@ -1,0 +1,8 @@
+--- a/aosp17/device/lenovo/tb371fc/device.mk
++++ b/aosp17/device/lenovo/tb371fc/device.mk
+@@ -1,4 +1,4 @@
+-PRODUCT_PACKAGES += TB371FCFramework TB371FCSettings TB371FCLauncher
++PRODUCT_PACKAGES += TB371FCFramework TB371FCSettings TB371FCLauncher TB371FCWifi
+ 
+ PRODUCT_COPY_FILES += \
+     device/lenovo/tb371fc/task_profiles.json:$(TARGET_COPY_OUT_VENDOR)/etc/task_profiles.json

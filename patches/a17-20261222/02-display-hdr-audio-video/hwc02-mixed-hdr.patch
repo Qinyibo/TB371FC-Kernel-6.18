@@ -1,0 +1,19 @@
+--- a/compositor/GenericCompositionPlanner.cpp
++++ b/compositor/GenericCompositionPlanner.cpp
+@@ -66,8 +66,15 @@
+             .short_circuited = false};
+   }
+ 
+-  if (CompositionPlanner::LayersUseDifferentColorspaces(layers) &&
++  const bool has_hdr_layer = std::any_of(
++      layers.begin(), layers.end(), [](const HwcLayer* layer) {
++        const auto transfer = layer->GetTransferFunction();
++        return transfer == TransferFunction::kPq ||
++               transfer == TransferFunction::kHlg;
++      });
++  if ((CompositionPlanner::LayersUseDifferentColorspaces(layers) ||
++       has_hdr_layer) &&
+       !display->UseColorPipeline()) {
+     return {.composition = GetFlattenedComposition(
+                 layers, FlattenReason::kNoPerPlaneColorspaceSupport),
+             .short_circuited = false};

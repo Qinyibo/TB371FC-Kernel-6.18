@@ -1,0 +1,162 @@
+--- a/packages/SystemUI/compose/features/src/com/android/systemui/scene/ui/composable/SceneContainer.kt
++++ b/packages/SystemUI/compose/features/src/com/android/systemui/scene/ui/composable/SceneContainer.kt
+@@ -276,8 +276,24 @@
+         // userActions not being available on the first frame(s).
+         // TODO(b/505426111): Remove that condition when userActions are available on first frame.
+         DisposableEffect(state.transitionState.currentScene) {
+-            viewModel.onIdleSceneEnteredComposition(state.transitionState.currentScene)
+-            onDispose { viewModel.onIdleSceneExitedComposition(state.transitionState.currentScene) }
++            val entered = state.transitionState.currentScene
++            if (android.os.Build.IS_DEBUGGABLE) {
++                android.util.Log.d(
++                    "Shade47Trace",
++                    "enter=$entered"
++                )
++            }
++            viewModel.onIdleSceneEnteredComposition(entered)
++            onDispose {
++                val current = state.transitionState.currentScene
++                if (android.os.Build.IS_DEBUGGABLE) {
++                    android.util.Log.d(
++                        "Shade47Trace",
++                        "dispose entered=$entered current=$current"
++                    )
++                }
++                viewModel.onIdleSceneExitedComposition(current)
++            }
+         }
+     }
+ 
+@@ -326,6 +342,13 @@
+         hasAnyEnabledBackHandler,
+         isGestureNavigation,
+     ) {
++        val collectorId = System.identityHashCode(this)
++        if (android.os.Build.IS_DEBUGGABLE) {
++            android.util.Log.d(
++                "Shade47Trace",
++                "start id=$collectorId key=$actionableContentKey"
++            )
++        }
+         try {
+             val actionableContent: ActionableContent =
+                 checkNotNull(
+@@ -334,8 +357,17 @@
+                     "invalid ContentKey: $actionableContentKey"
+                 }
+             viewModel.filteredUserActions(actionableContent.userActions).collect { userActions ->
+-                userActionsByContentKey[actionableContentKey] =
+-                    viewModel.resolveSceneFamilies(userActions)
++                val resolved = viewModel.resolveSceneFamilies(userActions)
++                userActionsByContentKey[actionableContentKey] = resolved
++                if (android.os.Build.IS_DEBUGGABLE) {
++                    android.util.Log.d(
++                        "Shade47Trace",
++                        "publish id=$collectorId key=$actionableContentKey " +
++                        "input=${System.identityHashCode(userActions)} " +
++                        "output=${System.identityHashCode(resolved)} n=${resolved.size} " +
++                        "init=${userActionsInitializedByContentKey[actionableContentKey]}"
++                    )
++                }
+                 viewModel.updateNavigationBarVisibility(
+                     windowInsetsController = view.windowInsetsController,
+                     hasBackAction = userActions.containsKey(Back),
+@@ -346,6 +378,14 @@
+                 )
+             }
+         } finally {
++            if (android.os.Build.IS_DEBUGGABLE) {
++                android.util.Log.d(
++                    "Shade47Trace",
++                    "clear id=$collectorId key=$actionableContentKey " +
++                    "prior=${System.identityHashCode(userActionsByContentKey[actionableContentKey])} " +
++                    "n=${userActionsByContentKey[actionableContentKey]?.size}"
++                )
++            }
+             userActionsByContentKey[actionableContentKey] = emptyMap()
+         }
+     }
+@@ -411,9 +451,17 @@
+             debugName = "SceneContainer",
+         ) {
+             sceneByKey.forEach { (sceneKey, scene) ->
++                val actual = userActionsByContentKey[sceneKey]
++                if (android.os.Build.IS_DEBUGGABLE) {
++                    android.util.Log.d(
++                        "Shade47Trace",
++                        "layout key=$sceneKey value=${System.identityHashCode(actual)} " +
++                        "n=${actual?.size} uptime=${android.os.SystemClock.uptimeMillis()}"
++                    )
++                }
+                 scene(
+                     key = sceneKey,
+-                    userActions = userActionsByContentKey.getOrDefault(sceneKey, emptyMap()),
++                    userActions = actual.orEmpty(),
+                     effectFactory = offsetOverscrollEffectFactory,
+                     alwaysCompose = scene.alwaysCompose,
+                 ) {
+@@ -424,6 +472,12 @@
+                         LaunchedEffect(scene) {
+                             scene.userActionsInitialized.collect { value ->
+                                 userActionsInitializedByContentKey[sceneKey] = value
++                                if (android.os.Build.IS_DEBUGGABLE) {
++                                    android.util.Log.d(
++                                        "Shade47Trace",
++                                        "initialized key=$sceneKey value=$value"
++                                    )
++                                }
+                             }
+                         }
+                     }
+--- a/packages/SystemUI/src/com/android/systemui/scene/domain/interactor/DisabledContentInteractor.kt
++++ b/packages/SystemUI/src/com/android/systemui/scene/domain/interactor/DisabledContentInteractor.kt
+@@ -90,6 +90,15 @@
+                     // Action results that don't lead to a destination are never filtered out.
+                     true
+                 }
++            }.also { filtered ->
++                if (android.os.Build.IS_DEBUGGABLE) {
++                    android.util.Log.d(
++                        "Shade47Trace",
++                        "filter input=${unfilteredMap.size} output=${System.identityHashCode(filtered)} " +
++                        "n=${filtered.size} shade=${!isDisabled(Scenes.Shade, disabledFlags)} " +
++                        "qs=${!isDisabled(Scenes.QuickSettings, disabledFlags)}"
++                    )
++                }
+             }
+         }
+     }
+--- a/packages/SystemUI/src/com/android/systemui/scene/ui/view/SceneWindowRootView.kt
++++ b/packages/SystemUI/src/com/android/systemui/scene/ui/view/SceneWindowRootView.kt
+@@ -131,6 +131,16 @@
+      */
+     private fun isValidEvent(ev: MotionEvent): Boolean {
+         val action = ev.actionMasked
++        if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_CANCEL ||
++            action == MotionEvent.ACTION_UP) {
++            if (android.os.Build.IS_DEBUGGABLE) {
++                android.util.Log.d(
++                    "Shade47Trace",
++                    "action=$action tracked=$validPointerIds down=${ev.downTime} " +
++                    "event=${ev.eventTime} device=${ev.deviceId} display=${ev.displayId} source=${ev.source}"
++                )
++            }
++        }
+ 
+         // ACTION_OUTSIDE events are delivered when a touch occurs outside the window bounds.
+         // We need to allow them to pass through to handle dismissal of overlays.
+@@ -152,6 +162,14 @@
+                 validPointerIds.add(pointerId)
+                 return true
+             } else {
++                if (android.os.Build.IS_DEBUGGABLE) {
++                    android.util.Log.d(
++                        "Shade47Trace",
++                        "duplicate pointer=$pointerId tracked=$validPointerIds " +
++                        "down=${ev.downTime} event=${ev.eventTime} device=${ev.deviceId} " +
++                        "display=${ev.displayId} source=${ev.source}"
++                    )
++                }
+                 Log.w(TAG, "Dropping duplicate DOWN for pointer $pointerId")
+                 return false
+             }

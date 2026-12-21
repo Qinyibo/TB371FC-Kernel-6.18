@@ -1,0 +1,243 @@
+--- a/packages/SystemUI/multivalentTests/src/com/android/systemui/statusbar/pipeline/shared/ui/composable/ForwardDragAndSwipeToShadeRootViewTest.kt
++++ b/packages/SystemUI/multivalentTests/src/com/android/systemui/statusbar/pipeline/shared/ui/composable/ForwardDragAndSwipeToShadeRootViewTest.kt
+@@ -29,6 +29,7 @@
+ import androidx.compose.ui.test.performTouchInput
+ import androidx.compose.ui.unit.IntSize
+ import androidx.compose.ui.unit.dp
++import androidx.compose.ui.viewinterop.AndroidView
+ import androidx.test.ext.junit.runners.AndroidJUnit4
+ import androidx.test.filters.SmallTest
+ import com.android.systemui.SysuiTestCase
+@@ -283,6 +284,232 @@
+     }
+ 
+     @Test
++    fun drag_androidViewConsumesSecondDown_transfersBothPointersInOrder() {
++        // The forwarding code recycles its copies. Read the values during dispatch.
++        val forwarded = mutableListOf<Pair<Int, Int>>()
++        val target =
++            object : View(context) {
++                override fun dispatchTouchEvent(event: MotionEvent): Boolean {
++                    forwarded += event.actionMasked to event.getPointerId(event.actionIndex)
++                    return true
++                }
++            }
++        val childActions = mutableListOf<Int>()
++        composeTestRule.setContent {
++            Box(
++                modifier =
++                    Modifier.testTag(TEST_TAG)
++                        .size(100.dp)
++                        .forwardVerticalDragAndSwipeToShadeRootView(
++                            view = target,
++                            touchSlop = touchSlop,
++                            onDragStarted = onDragStartedCallback,
++                        )
++            ) {
++                AndroidView(
++                    factory = { context ->
++                        object : View(context) {
++                            override fun dispatchTouchEvent(event: MotionEvent): Boolean {
++                                childActions += event.actionMasked
++                                return true
++                            }
++                        }
++                    },
++                    modifier = Modifier.size(100.dp),
++                )
++            }
++        }
++
++        composeTestRule.onNodeWithTag(TEST_TAG).performTouchInput {
++            down(0, center)
++            down(1, center + Offset(10f, 0f))
++            moveBy(0, Offset(0f, touchSlop * 2f))
++            moveBy(1, Offset(0f, touchSlop * 2f))
++            up(0)
++            moveBy(1, Offset(0f, 10f))
++            up(1)
++        }
++        composeTestRule.waitForIdle()
++
++        verify(onDragStartedCallback, times(1)).invoke(any(), any())
++        assertThat(childActions).contains(MotionEvent.ACTION_POINTER_DOWN)
++        assertThat(childActions.last()).isEqualTo(MotionEvent.ACTION_CANCEL)
++        assertThat(forwarded.filterNot { it.first == MotionEvent.ACTION_MOVE })
++            .containsExactly(
++                MotionEvent.ACTION_DOWN to 0,
++                MotionEvent.ACTION_POINTER_DOWN to 1,
++                MotionEvent.ACTION_POINTER_UP to 0,
++                MotionEvent.ACTION_UP to 1,
++            )
++            .inOrder()
++        val handoff = forwarded.indexOf(MotionEvent.ACTION_POINTER_UP to 0)
++        assertThat(forwarded.drop(handoff + 1)).contains(MotionEvent.ACTION_MOVE to 1)
++    }
++
++    @Test
++    fun twoPointers_consumedDrag_doesNotTransferOwnership() {
++        composeTestRule.setContent {
++            Box(
++                modifier =
++                    Modifier.testTag(TEST_TAG)
++                        .size(100.dp)
++                        .forwardVerticalDragAndSwipeToShadeRootView(
++                            view = legacyView,
++                            touchSlop = touchSlop,
++                            onDragStarted = onDragStartedCallback,
++                        )
++            ) {
++                Box(
++                    modifier =
++                        Modifier.size(100.dp).pointerInput(Unit) {
++                            awaitPointerEventScope {
++                                while (true) awaitPointerEvent().changes.forEach { it.consume() }
++                            }
++                        }
++                )
++            }
++        }
++        composeTestRule.onNodeWithTag(TEST_TAG).performTouchInput {
++            down(0, center)
++            down(1, center + Offset(10f, 0f))
++            moveBy(0, Offset(0f, touchSlop * 2f))
++            up(0)
++            moveBy(1, Offset(0f, 10f))
++            up(1)
++        }
++        composeTestRule.waitForIdle()
++        verify(onDragStartedCallback, never()).invoke(any(), any())
++        verify(legacyView, never()).dispatchTouchEvent(any())
++    }
++
++    @Test
++    fun cancelAfterInterception_endsStreamBeforeNextDown() {
++        val actions = mutableListOf<Int>()
++        val target =
++            object : View(context) {
++                override fun dispatchTouchEvent(event: MotionEvent): Boolean {
++                    actions += event.actionMasked
++                    return true
++                }
++            }
++        composeTestRule.setContent {
++            Box(
++                modifier =
++                    Modifier.testTag(TEST_TAG)
++                        .size(100.dp)
++                        .forwardVerticalDragAndSwipeToShadeRootView(
++                            view = target,
++                            touchSlop = touchSlop,
++                            onDragStarted = onDragStartedCallback,
++                        )
++            )
++        }
++
++        val node = composeTestRule.onNodeWithTag(TEST_TAG)
++        node.performTouchInput {
++            down(center)
++            cancel()
++        }
++        composeTestRule.waitForIdle()
++        assertThat(actions).isEmpty()
++
++        node.performTouchInput {
++            down(center)
++            moveBy(Offset(0f, touchSlop * 2f))
++            cancel()
++        }
++        composeTestRule.waitForIdle()
++        assertThat(actions)
++            .containsExactly(MotionEvent.ACTION_DOWN, MotionEvent.ACTION_MOVE, MotionEvent.ACTION_CANCEL)
++            .inOrder()
++
++        actions.clear()
++        node.performTouchInput {
++            down(center)
++            moveBy(Offset(0f, touchSlop * 2f))
++            up()
++        }
++        composeTestRule.waitForIdle()
++        assertThat(actions)
++            .containsExactly(MotionEvent.ACTION_DOWN, MotionEvent.ACTION_MOVE, MotionEvent.ACTION_UP)
++            .inOrder()
++        verify(onDragStartedCallback, times(2)).invoke(any(), any())
++    }
++
++    @Test
++    fun drag_changeOfLeadingPointer_isNotTravel() {
++        composeTestRule.setContent {
++            Box(
++                modifier =
++                    Modifier.testTag(TEST_TAG)
++                        .size(100.dp)
++                        .forwardVerticalDragAndSwipeToShadeRootView(
++                            view = legacyView,
++                            touchSlop = touchSlop,
++                            onDragStarted = onDragStartedCallback,
++                        )
++            )
++        }
++        val node = composeTestRule.onNodeWithTag(TEST_TAG)
++        node.performTouchInput {
++            down(0, center)
++            down(1, center + Offset(touchSlop * 4, 0f))
++            up(0)
++            moveBy(1, Offset(0f, touchSlop * 0.2f))
++            up(1)
++        }
++        composeTestRule.waitForIdle()
++        verify(onDragStartedCallback, never()).invoke(any(), any())
++        verify(legacyView, never()).dispatchTouchEvent(any())
++
++        node.performTouchInput {
++            down(0, center)
++            down(1, center + Offset(touchSlop * 4, 0f))
++            up(0)
++            moveBy(1, Offset(0f, touchSlop * 0.2f))
++            moveBy(1, Offset(0f, touchSlop * 2))
++            up(1)
++        }
++        composeTestRule.waitForIdle()
++        verify(onDragStartedCallback, times(1)).invoke(any(), any())
++    }
++
++    @Test
++    fun cancelAfterChildConsumesPointerHandoff_neverStartsDrag() {
++        composeTestRule.setContent {
++            Box(
++                modifier =
++                    Modifier.testTag(TEST_TAG)
++                        .size(100.dp)
++                        .forwardVerticalDragAndSwipeToShadeRootView(
++                            view = legacyView,
++                            touchSlop = touchSlop,
++                            onDragStarted = onDragStartedCallback,
++                        )
++            ) {
++                Box(
++                    modifier =
++                        Modifier.size(100.dp).pointerInput(Unit) {
++                            awaitPointerEventScope {
++                                while (true) awaitPointerEvent().changes.forEach { it.consume() }
++                            }
++                        }
++                )
++            }
++        }
++        composeTestRule.onNodeWithTag(TEST_TAG).performTouchInput {
++            down(0, center)
++            down(1, center + Offset(touchSlop * 4, 0f))
++            moveBy(0, Offset(0f, touchSlop * 2))
++            up(0)
++            cancel()
++        }
++        composeTestRule.waitForIdle()
++        verify(onDragStartedCallback, never()).invoke(any(), any())
++        verify(legacyView, never()).dispatchTouchEvent(any())
++    }
++
++    @Test
+     fun drag_consumedByChild_doesNotDispatchToLegacyView() {
+         composeTestRule.setContent {
+             Box(

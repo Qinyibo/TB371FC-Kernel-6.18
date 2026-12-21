@@ -1,0 +1,147 @@
+--- a/hwc/HwcLayer.h
++++ b/hwc/HwcLayer.h
+@@ -62,6 +62,9 @@
+   };
+ 
+   explicit HwcLayer(ICompositorDisplay *parent_display);
++  TransferFunction GetTransferFunction() const {
++    return transfer_func_;
++  }
+   CompositionType GetSfType() const {
+     return sf_type_;
+   }
+--- a/hwc/HwcDisplay.h
++++ b/hwc/HwcDisplay.h
+@@ -26,6 +26,7 @@
+ #include <vector>
+ 
+ #include <ui/ColorSpace.h>
++#include <ui/GraphicTypes.h>
+ 
+ #include "compositor/CompositionPlanner.h"
+ #include "compositor/DisplayInfo.h"
+@@ -185,6 +186,7 @@
+     // Request the client to write transparent pixels where these layers would
+     // be.
+     std::vector<ILayerId> punch_out_layers;
++    std::optional<ui::PixelFormat> client_target_format;
+   };
+   auto ValidateStagedComposition() -> ValidateResult;
+ 
+--- a/hwc/HwcDisplay.cpp
++++ b/hwc/HwcDisplay.cpp
+@@ -413,6 +413,8 @@
+ 
+   // Iterate through the layers to find which layers actually changed.
+   std::vector<ChangedLayer> changed_layers;
++  bool hdr_client = false;
++  bool device_layer = false;
+   for (auto &[id, layer] : layers_) {
+     // Set the validated type
+     auto it = validated_composition_->composition_types.find(&layer);
+@@ -420,6 +422,13 @@
+              "Backend did not composite layer %" PRId64 "", id);
+     if (it != validated_composition_->composition_types.end()) {
+       layer.SetValidatedType(it->second);
++    }
++    if (layer.GetValidatedType() == CompositionType::kClient) {
++      const auto transfer = layer.GetTransferFunction();
++      hdr_client |= transfer == TransferFunction::kPq ||
++                    transfer == TransferFunction::kHlg;
++    } else if (layer.GetValidatedType() != CompositionType::kDeviceOccluded) {
++      device_layer = true;
+     }
+     if (layer.IsTypeChanged()) {
+       changed_layers.emplace_back(id, layer.GetValidatedType());
+@@ -438,9 +447,26 @@
+     }
+   }
+ 
++  // Preserve tone-mapped highlights up to scanout. Two alpha bits are
++  // insufficient for a client target blended with device layers.
++  std::optional<ui::PixelFormat> target;
++  if (!is_virtual_ && !has_hdr_support_ &&
++      (color_mode_ == ColorMode::kNative || color_mode_ == ColorMode::kSrgb) &&
++      GetPipe().primary_plane && GetPipe().connector->Get()->IsInternal() &&
++      GetPipe().primary_plane->Get()->IsFormatSupported(DRM_FORMAT_ABGR2101010)) {
++    const auto &previous = client_layer_.GetLayerData().bi;
++    if (hdr_client && !device_layer) {
++      target = ui::PixelFormat::RGBA_1010102;
++    } else if (previous && previous->format == DRM_FORMAT_ABGR2101010 &&
++               NeedsClientLayerUpdate()) {
++      target = ui::PixelFormat::RGBA_8888;
++    }
++  }
++
+   return ValidateResult{
+       .changed_layers = std::move(changed_layers),
+       .punch_out_layers = std::move(punch_out_layers),
++      .client_target_format = target,
+   };
+ }
+ 
+--- a/hwc3/CommandResultWriter.h
++++ b/hwc3/CommandResultWriter.h
+@@ -15,6 +15,7 @@
+  */
+ 
+ #include <aidl/android/hardware/graphics/composer3/ChangedCompositionLayer.h>
++#include <aidl/android/hardware/graphics/composer3/ClientTargetPropertyWithBrightness.h>
+ #include <aidl/android/hardware/graphics/composer3/CommandError.h>
+ #include <aidl/android/hardware/graphics/composer3/CommandResultPayload.h>
+ #include <aidl/android/hardware/graphics/composer3/Composition.h>
+@@ -39,6 +40,7 @@
+ struct DisplayChanges {
+   std::optional<ChangedCompositionTypes> composition_changes;
+   std::optional<DisplayRequest> display_request_changes;
++  std::optional<ClientTargetPropertyWithBrightness> client_target;
+ 
+   void AddLayerCompositionChange(int64_t display_handle, int64_t layer_id,
+                                  Composition layer_composition) {
+@@ -70,12 +72,13 @@
+ 
+   bool HasAnyChanges() const {
+     return composition_changes.has_value() ||
+-           display_request_changes.has_value();
++           display_request_changes.has_value() || client_target.has_value();
+   }
+ 
+   void Reset() {
+     composition_changes.reset();
+     display_request_changes.reset();
++    client_target.reset();
+   }
+ };
+ 
+@@ -142,6 +145,9 @@
+     if (changes.display_request_changes) {
+       results_->emplace_back(*changes.display_request_changes);
+     }
++    if (changes.client_target) {
++      results_->emplace_back(*changes.client_target);
++    }
+   }
+ 
+   void AddPresentOrValidateResult(int64_t display_handle,
+--- a/hwc3/ComposerClientUtils.cpp
++++ b/hwc3/ComposerClientUtils.cpp
+@@ -768,8 +768,17 @@
+ 
+   DisplayChanges changes{};
+   if (command.validateDisplay || command.presentOrValidateDisplay) {
+-    auto [changed_layers,
+-          punch_out_layers] = display->ValidateStagedComposition();
++    auto [changed_layers, punch_out_layers,
++          target] = display->ValidateStagedComposition();
++    if (target) {
++      auto& request = changes.client_target.emplace();
++      request.display = command.display;
++      request.clientTargetProperty.pixelFormat =
++          static_cast<common::PixelFormat>(*target);
++      request.clientTargetProperty.dataspace = common::Dataspace::SRGB;
++      request.brightness = 1.0F;
++      request.dimmingStage = DimmingStage::LINEAR;
++    }
+     for (auto [layer_id, composition_type] : changed_layers) {
+       // Occluded layers are exposed as client composited to
+       // SurfaceFlinger, but dropped by drmhwc before committing.

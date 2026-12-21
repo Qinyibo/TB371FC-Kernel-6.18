@@ -1,0 +1,23 @@
+From c5756ff22647b729bb4711f99bfaf4c638087f1a Mon Sep 17 00:00:00 2001
+From: TB371FC Project <tb371fc@localhost>
+Date: Sat, 19 Dec 2026 14:08:14 +0800
+Subject: [PATCH] a17: check F2FS after metadata decryption before mounting
+ userdata
+
+Run the standard fs_mgr check on the mapped device. A persistent corrupted_summary stop was previously carried into the next mount and triggered a GC checkpoint stop. Keep encryption options intact and never request formatting.
+---
+ aosp17/device/lenovo/tb371fc/rootdir/fstab.tb371fc | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/aosp17/device/lenovo/tb371fc/rootdir/fstab.tb371fc b/aosp17/device/lenovo/tb371fc/rootdir/fstab.tb371fc
+index 9251867..c7a448c 100644
+--- a/aosp17/device/lenovo/tb371fc/rootdir/fstab.tb371fc
++++ b/aosp17/device/lenovo/tb371fc/rootdir/fstab.tb371fc
+@@ -1,6 +1,6 @@
+ /dev/block/by-name/misc /misc emmc defaults defaults
+ /dev/block/by-name/metadata /metadata ext4 noatime,nosuid,nodev wait,first_stage_mount
+-/dev/block/by-name/userdata /data f2fs noatime,nosuid,nodev,discard latemount,wait,fileencryption=aes-256-xts:aes-256-cts:v2,metadata_encryption=aes-256-xts,keydirectory=/metadata/vold/tb371fc/metadata_encryption
++/dev/block/by-name/userdata /data f2fs noatime,nosuid,nodev,discard latemount,wait,check,fileencryption=aes-256-xts:aes-256-cts:v2,metadata_encryption=aes-256-xts,keydirectory=/metadata/vold/tb371fc/metadata_encryption
+ /devices/platform/soc@0/8804000.mmc/mmc_host/* auto auto defaults voldmanaged=sdcard1:auto,encryptable=userdata
+ /devices/platform/soc@0/a6f8800.usb* auto auto defaults voldmanaged=usbotg:auto
+ /dev/block/by-name/modem /vendor/firmware_mnt vfat ro,shortname=lower,uid=1000,gid=1000,dmask=227,fmask=337,context=u:object_r:vendor_tb_modem_fw:s0 wait,slotselect

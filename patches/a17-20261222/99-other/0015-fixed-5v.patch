@@ -1,0 +1,140 @@
+--- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
++++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
+@@ -349,6 +349,8 @@
+ #define TB371FC_SMB5_USBIN_SUSPEND_BIT	BIT(0)
+ #define TB371FC_SMB5_USBIN_ICL_CFG	0x1370
+ #define TB371FC_SMB5_USBIN_ADAPTER_ALLOW_OVERRIDE	0x1344
++#define TB371FC_SMB5_FORCE_9V				BIT(1)
++#define TB371FC_SMB5_FORCE_12V				BIT(2)
+ #define TB371FC_SMB5_USBIN_AICL_OPTIONS_CFG	0x1380
+ #define TB371FC_SMB5_AICL_EN_BIT		BIT(2)
+ #define TB371FC_SMB5_AICL_PERIODIC_RERUN_EN_BIT	BIT(4)
+@@ -533,6 +535,55 @@
+ 	mutex_unlock(&port->vbus_lock);
+ }
+ 
++static int tb371fc_smb5_set_aicl(struct pmic_typec_port *port, bool enable)
++{
++	unsigned int bits = TB371FC_SMB5_AICL_EN_BIT |
++			    TB371FC_SMB5_AICL_PERIODIC_RERUN_EN_BIT;
++
++	return regmap_update_bits(port->regmap, TB371FC_SMB5_USBIN_AICL_OPTIONS_CFG,
++				  bits, enable ? bits : 0);
++}
++
++static int tb371fc_smb5_restore_usb51(struct pmic_typec_port *port)
++{
++	int ret;
++
++	ret = regmap_update_bits(port->regmap, TB371FC_SMB5_CMD_ICL_OVERRIDE_REG,
++				 TB371FC_SMB5_ICL_OVERRIDE_BIT, 0);
++	if (ret)
++		return ret;
++
++	return regmap_update_bits(port->regmap, TB371FC_SMB5_USBIN_ICL_OPTIONS_REG,
++				  TB371FC_SMB5_USBIN_ICL_OPTIONS_MASK,
++				  TB371FC_SMB5_USBIN_ICL_OPTIONS_DEFAULT);
++}
++
++static int tb371fc_smb5_exit_fixed_hv(struct pmic_typec_port *port)
++{
++	unsigned int mode;
++	int ret;
++
++	/*
++	 * A 5 V callback can also be standby before a voltage increase.
++	 * Only undo an existing FORCE_9V or FORCE_12V selection. Leave
++	 * CONTINUOUS alone: the PHY may have prepared a new Request.
++	 */
++	ret = regmap_read(port->regmap, TB371FC_SMB5_USBIN_ADAPTER_ALLOW_OVERRIDE,
++			  &mode);
++	if (ret)
++		return ret;
++	if (mode != TB371FC_SMB5_FORCE_9V && mode != TB371FC_SMB5_FORCE_12V)
++		return 0;
++
++	ret = tb371fc_smb5_set_aicl(port, true);
++	if (ret)
++		return ret;
++
++	/* A concurrent Source_Cap write must keep its CONTINUOUS bit. */
++	return regmap_update_bits(port->regmap, TB371FC_SMB5_USBIN_ADAPTER_ALLOW_OVERRIDE,
++				  TB371FC_SMB5_FORCE_9V | TB371FC_SMB5_FORCE_12V, 0);
++}
++
+ static int tb371fc_smb5_set_sink(struct pmic_typec_port *port,
+ 				 struct tcpc_dev *tcpc, bool sink)
+ {
+@@ -560,26 +611,13 @@
+ 				   TB371FC_SMB5_USBIN_ADAPTER_ALLOW_OVERRIDE, 0);
+ 		if (ret)
+ 			return ret;
+-		ret = regmap_update_bits(port->regmap,
+-					 TB371FC_SMB5_USBIN_AICL_OPTIONS_CFG,
+-					 TB371FC_SMB5_AICL_EN_BIT |
+-					 TB371FC_SMB5_AICL_PERIODIC_RERUN_EN_BIT,
+-					 TB371FC_SMB5_AICL_EN_BIT |
+-					 TB371FC_SMB5_AICL_PERIODIC_RERUN_EN_BIT);
++		ret = tb371fc_smb5_set_aicl(port, true);
+ 		if (ret)
+ 			return ret;
+ 		ret = tb371fc_smb5_set_icl_ma(port, TB371FC_SMB5_SAFE_ICL_MA);
+ 		if (ret)
+ 			return ret;
+-		ret = regmap_update_bits(port->regmap,
+-					 TB371FC_SMB5_CMD_ICL_OVERRIDE_REG,
+-					 TB371FC_SMB5_ICL_OVERRIDE_BIT, 0);
+-		if (ret)
+-			return ret;
+-		ret = regmap_update_bits(port->regmap,
+-					 TB371FC_SMB5_USBIN_ICL_OPTIONS_REG,
+-					 TB371FC_SMB5_USBIN_ICL_OPTIONS_MASK,
+-					 TB371FC_SMB5_USBIN_ICL_OPTIONS_DEFAULT);
++		ret = tb371fc_smb5_restore_usb51(port);
+ 		if (ret)
+ 			return ret;
+ 	}
+@@ -610,9 +648,9 @@
+ 	int ret;
+ 
+ 	if (mv == 9000)
+-		val = BIT(1);
++		val = TB371FC_SMB5_FORCE_9V;
+ 	else if (mv == 12000)
+-		val = BIT(2);
++		val = TB371FC_SMB5_FORCE_12V;
+ 	else if (mv > 5000)
+ 		val = BIT(3); /* CONTINUOUS for PPS and intermediate PD voltages */
+ 	else
+@@ -624,11 +662,7 @@
+ 		return ret;
+ 
+ 	/* AICL may otherwise raise the input limit above the PD contract. */
+-	ret = regmap_update_bits(port->regmap,
+-				 TB371FC_SMB5_USBIN_AICL_OPTIONS_CFG,
+-				 TB371FC_SMB5_AICL_EN_BIT |
+-				 TB371FC_SMB5_AICL_PERIODIC_RERUN_EN_BIT, 0);
+-	return ret;
++	return tb371fc_smb5_set_aicl(port, false);
+ }
+ 
+ static int qcom_pmic_typec_port_set_current_limit(struct tcpc_dev *tcpc,
+@@ -673,15 +707,9 @@
+ 						 TB371FC_SMB5_ICL_OVERRIDE_BIT,
+ 						 TB371FC_SMB5_ICL_OVERRIDE_BIT);
+ 	} else if (!ret) {
+-		/* Drop ICL override and restore the power-on USB51 mode. */
+-		ret = regmap_update_bits(port->regmap,
+-					 TB371FC_SMB5_CMD_ICL_OVERRIDE_REG,
+-					 TB371FC_SMB5_ICL_OVERRIDE_BIT, 0);
+-		if (!ret)
+-			ret = regmap_update_bits(port->regmap,
+-						 TB371FC_SMB5_USBIN_ICL_OPTIONS_REG,
+-						 TB371FC_SMB5_USBIN_ICL_OPTIONS_MASK,
+-						 TB371FC_SMB5_USBIN_ICL_OPTIONS_DEFAULT);
++		ret = tb371fc_smb5_restore_usb51(port);
++		if (!ret && port->sink_enabled && mv == 5000 && max_ma)
++			ret = tb371fc_smb5_exit_fixed_hv(port);
+ 	}
+ 	if (!ret && legacy) {
+ 		port->apsd_allowed = true;

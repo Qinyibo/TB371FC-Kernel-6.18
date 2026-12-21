@@ -1,0 +1,50 @@
+Subject: [PATCH] backlight: tb371fc-ktz8866: preserve the shipping Android interface
+
+Restore the panel0-backlight name, 0..255 scale, and initial value 102
+from the module in the known-good ACK 6.18.65 #15 boot image. Scale the
+effective brightness to the full 11-bit range with nearest rounding.
+
+Apply after patches/display/0005-backlight-ktz8866-add-tb371fc-pair.patch.
+
+diff --git a/drivers/video/backlight/tb371fc-ktz8866.c b/drivers/video/backlight/tb371fc-ktz8866.c
+index 6f6e90a..13bbf11 100644
+--- a/drivers/video/backlight/tb371fc-ktz8866.c
++++ b/drivers/video/backlight/tb371fc-ktz8866.c
+@@ -15,7 +15,8 @@
+ #define KTZ_BIAS_CONTROL	0x09
+ #define KTZ_MAX_REGISTER	0x15
+ #define TB371FC_BL_ENABLE	0x4f
+-#define TB371FC_BL_MAX		2047
++#define KTZ_BRT_MAX		2047
++#define TB371FC_BL_MAX		255
+ 
+ struct tb371fc_backlight {
+ 	struct regmap *primary;
+@@ -39,7 +40,8 @@ static void tb371fc_blank(struct tb371fc_backlight *bl)
+ static int tb371fc_update_status(struct backlight_device *backlight)
+ {
+ 	struct tb371fc_backlight *bl = bl_get_data(backlight);
+-	unsigned int level = backlight_get_brightness(backlight);
++	unsigned int level = DIV_ROUND_CLOSEST(backlight_get_brightness(backlight) *
++					       KTZ_BRT_MAX, TB371FC_BL_MAX);
+ 	const struct reg_sequence brightness[] = {
+ 		{ KTZ_BRT_LSB, level & 7 },
+ 		{ KTZ_BRT_MSB, level >> 3 },
+@@ -143,7 +145,7 @@ static int tb371fc_backlight_probe(struct i2c_client *client)
+ 		.type = BACKLIGHT_RAW,
+ 		.scale = BACKLIGHT_SCALE_LINEAR,
+ 		.max_brightness = TB371FC_BL_MAX,
+-		.brightness = 128,
++		.brightness = 102,
+ 		.power = BACKLIGHT_POWER_OFF,
+ 	};
+ 	struct tb371fc_backlight *bl;
+@@ -189,7 +191,7 @@ static int tb371fc_backlight_probe(struct i2c_client *client)
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "failed to initialize backlight and bias\n");
+ 
+-	backlight = devm_backlight_device_register(dev, dev_name(dev), dev, bl,
++	backlight = devm_backlight_device_register(dev, "panel0-backlight", dev, bl,
+ 						   &tb371fc_backlight_ops, &props);
+ 	return PTR_ERR_OR_ZERO(backlight);
+ }

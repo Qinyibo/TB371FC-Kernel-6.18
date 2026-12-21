@@ -1,0 +1,13 @@
+--- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
++++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
+@@ -484,7 +484,9 @@
+ 	int ret;
+ 
+ 	mutex_lock(&port->vbus_lock);
+-	if (!port->sink_enabled || !port->apsd_allowed)
++	/* A newer request may have rearmed the timer while we waited for vbus_lock. */
++	if (!port->sink_enabled || !port->apsd_allowed ||
++	    delayed_work_pending(&port->apsd_dwork))
+ 		goto out;
+ 
+ 	tcpc = port->apsd_tcpc;

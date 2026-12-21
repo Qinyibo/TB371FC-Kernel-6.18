@@ -1,0 +1,40 @@
+--- a/drivers/usb/typec/tcpm/tcpm.c
++++ b/drivers/usb/typec/tcpm/tcpm.c
+@@ -6345,7 +6345,12 @@
+ 				    port->timings.sender_response_time);
+ 		break;
+ 	case DR_SWAP_ACCEPT:
+-		tcpm_pd_send_control(port, PD_CTRL_ACCEPT, TCPC_TX_SOP);
++		ret = tcpm_pd_send_control(port, PD_CTRL_ACCEPT, TCPC_TX_SOP);
++		if (ret < 0) {
++			tcpm_log(port, "DR_SWAP Accept failed: %d", ret);
++			tcpm_set_state_cond(port, ERROR_RECOVERY, 0);
++			break;
++		}
+ 		if (port->data_role == TYPEC_DEVICE || port->negotiated_rev > PD_REV20) {
+ 			port->send_discover = true;
+ 			port->send_discover_prime = false;
+@@ -6361,12 +6366,17 @@
+ 		break;
+ 	case DR_SWAP_CHANGE_DR:
+ 		tcpm_unregister_altmodes(port);
+-		if (port->data_role == TYPEC_HOST)
+-			tcpm_set_roles(port, true, TYPEC_STATE_USB, port->pwr_role,
+-				       TYPEC_DEVICE);
+-		else
+-			tcpm_set_roles(port, true, TYPEC_STATE_USB, port->pwr_role,
+-				       TYPEC_HOST);
++		ret = tcpm_set_roles(port, true, TYPEC_STATE_USB, port->pwr_role,
++				     port->data_role == TYPEC_HOST ? TYPEC_DEVICE : TYPEC_HOST);
++		if (ret < 0) {
++			/* The partner has already accepted the new data role. */
++			tcpm_log(port, "DR_SWAP role change failed: %d", ret);
++			port->send_discover = false;
++			port->send_discover_prime = false;
++			tcpm_swap_complete(port, ret);
++			tcpm_set_state(port, ERROR_RECOVERY, 0);
++			break;
++		}
+ 		tcpm_ams_finish(port);
+ 		tcpm_set_state(port, ready_state(port), 0);
+ 		break;

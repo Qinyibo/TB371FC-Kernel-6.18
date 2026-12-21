@@ -1,0 +1,35 @@
+--- a/android/arch_test.go
++++ b/android/arch_test.go
+@@ -301,6 +301,32 @@
+ 		ctx.RegisterModuleType("multi_targets_module", archTestMultiTargetsModuleFactory)
+ 	}),
+ )
++
++func TestArchProductPackageBitness(t *testing.T) {
++	result := GroupFixturePreparers(
++		prepareForArchTest,
++		FixtureMergeEnv(map[string]string{"SOONG_SPLIT_OPT_IN_VARIANTS_ON_DEMAND": "true"}),
++		FixtureModifyConfig(func(config Config) {
++			config.TestProductVariables.PartitionVarsForSoongMigrationOnlyDoNotUse.ProductPackagesSet = map[string]ProductPackagesVariables{
++				"all": {ProductPackages: []string{"both", "primary:64", "secondary:32"}},
++			}
++		}),
++	).RunTestWithBp(t, `
++		module { name: "both", host_supported: true }
++		module { name: "primary", host_supported: true }
++		module { name: "secondary", host_supported: true }
++		module { name: "ondemand", host_supported: true }
++	`)
++	want := result.ModuleVariantsForTests("both")
++	if len(want) <= len(result.ModuleVariantsForTests("ondemand")) {
++		t.Fatal("expected the product package to have eagerly created variants")
++	}
++	for _, name := range []string{"primary", "secondary"} {
++		if got := result.ModuleVariantsForTests(name); !reflect.DeepEqual(want, got) {
++			t.Errorf("%s variants = %q, want %q", name, got, want)
++		}
++	}
++}
+ 
+ func TestArchMutator(t *testing.T) {
+ 	var buildOSVariants []string

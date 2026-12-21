@@ -1,0 +1,41 @@
+From: TB371FC local integration
+Subject: [PATCH] util: compare open file descriptions with F_DUPFD_QUERY first
+
+Backport only the Linux fcntl path from AOSP external/mesa3d
+3881e3b53fbc3c8ffe3cc2e595f89014a8dca17d for Mesa 25.2.8.
+Android builds disable KCMP. Different fd numbers alone cannot tell
+whether they share an open file description. Preserve the existing
+non-Linux and unsupported-kernel behavior.
+
+diff --git a/src/util/os_file.c b/src/util/os_file.c
+--- a/src/util/os_file.c
++++ b/src/util/os_file.c
+@@ -29,6 +29,9 @@
+ #ifndef F_DUPFD_CLOEXEC
+ #define F_DUPFD_CLOEXEC 1030
+ #endif
++#ifndef F_DUPFD_QUERY
++#define F_DUPFD_QUERY 1027
++#endif
+ #endif
+ 
+ 
+@@ -238,6 +241,18 @@
+    if (fd1 == fd2)
+       return 0;
+ 
++#if DETECT_OS_LINUX
++   /* Use F_DUPFD_QUERY if available. */
++   int r = fcntl(fd1, F_DUPFD_QUERY, fd2);
++
++   if (r < 0) {
++      if (errno == EBADF)
++         return 1;
++   } else {
++      return r == 1 ? 0 : 1;
++   }
++#endif
++
+ #ifdef SYS_kcmp
+    return syscall(SYS_kcmp, pid, pid, KCMP_FILE, fd1, fd2);
+ #elif DETECT_OS_DRAGONFLY || DETECT_OS_FREEBSD

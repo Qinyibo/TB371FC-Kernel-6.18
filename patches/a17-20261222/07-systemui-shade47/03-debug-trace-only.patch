@@ -1,0 +1,272 @@
+--- a/packages/SystemUI/compose/features/src/com/android/systemui/scene/ui/composable/SceneContainer.kt
++++ b/packages/SystemUI/compose/features/src/com/android/systemui/scene/ui/composable/SceneContainer.kt
+@@ -276,8 +276,24 @@
+         // userActions not being available on the first frame(s).
+         // TODO(b/505426111): Remove that condition when userActions are available on first frame.
+         DisposableEffect(state.transitionState.currentScene) {
+-            viewModel.onIdleSceneEnteredComposition(state.transitionState.currentScene)
+-            onDispose { viewModel.onIdleSceneExitedComposition(state.transitionState.currentScene) }
++            val entered = state.transitionState.currentScene
++            if (android.os.Build.IS_DEBUGGABLE) {
++                android.util.Log.d(
++                    "Shade47Trace",
++                    "enter=$entered"
++                )
++            }
++            viewModel.onIdleSceneEnteredComposition(entered)
++            onDispose {
++                val current = state.transitionState.currentScene
++                if (android.os.Build.IS_DEBUGGABLE) {
++                    android.util.Log.d(
++                        "Shade47Trace",
++                        "dispose entered=$entered current=$current"
++                    )
++                }
++                viewModel.onIdleSceneExitedComposition(current)
++            }
+         }
+     }
+ 
+@@ -326,6 +342,13 @@
+         hasAnyEnabledBackHandler,
+         isGestureNavigation,
+     ) {
++        val collectorId = System.identityHashCode(this)
++        if (android.os.Build.IS_DEBUGGABLE) {
++            android.util.Log.d(
++                "Shade47Trace",
++                "start id=$collectorId key=$actionableContentKey"
++            )
++        }
+         try {
+             val actionableContent: ActionableContent =
+                 checkNotNull(
+@@ -334,8 +357,17 @@
+                     "invalid ContentKey: $actionableContentKey"
+                 }
+             viewModel.filteredUserActions(actionableContent.userActions).collect { userActions ->
+-                userActionsByContentKey[actionableContentKey] =
+-                    viewModel.resolveSceneFamilies(userActions)
++                val resolved = viewModel.resolveSceneFamilies(userActions)
++                userActionsByContentKey[actionableContentKey] = resolved
++                if (android.os.Build.IS_DEBUGGABLE) {
++                    android.util.Log.d(
++                        "Shade47Trace",
++                        "publish id=$collectorId key=$actionableContentKey " +
++                        "input=${System.identityHashCode(userActions)} " +
++                        "output=${System.identityHashCode(resolved)} n=${resolved.size} " +
++                        "init=${userActionsInitializedByContentKey[actionableContentKey]}"
++                    )
++                }
+                 viewModel.updateNavigationBarVisibility(
+                     windowInsetsController = view.windowInsetsController,
+                     hasBackAction = userActions.containsKey(Back),
+@@ -346,6 +378,14 @@
+                 )
+             }
+         } finally {
++            if (android.os.Build.IS_DEBUGGABLE) {
++                android.util.Log.d(
++                    "Shade47Trace",
++                    "clear id=$collectorId key=$actionableContentKey " +
++                    "prior=${System.identityHashCode(userActionsByContentKey[actionableContentKey])} " +
++                    "n=${userActionsByContentKey[actionableContentKey]?.size}"
++                )
++            }
+             userActionsByContentKey[actionableContentKey] = emptyMap()
+         }
+     }
+@@ -363,11 +403,31 @@
+ 
+     SceneFrameworkTracing.Trace(state)
+ 
++    if (android.os.Build.IS_DEBUGGABLE) {
++        // After apply, on the main thread. This is not a panel frame or a gesture acknowledgment.
++        androidx.compose.runtime.SideEffect {
++            val active = userActionsByContentKey[actionableContentKey]
++            android.util.Log.d(
++                "Shade47Trace",
++                "postApply key=$actionableContentKey value=${System.identityHashCode(active)} " +
++                    "n=${active?.size} display=${view.display?.displayId} " +
++                    "uptime=${android.os.SystemClock.uptimeMillis()}"
++            )
++        }
++    }
++
+     Box(
+         modifier =
+             modifier.fillMaxSize().pointerInput(Unit) {
+                 awaitEachGesture {
+-                    awaitFirstDown(false)
++                    val down = awaitFirstDown(false)
++                    if (android.os.Build.IS_DEBUGGABLE) {
++                        android.util.Log.d(
++                            "Shade47Trace",
++                            "composeDown time=${down.uptimeMillis} type=${down.type} " +
++                                "display=${view.display?.displayId}"
++                        )
++                    }
+                     viewModel.onSceneContainerUserInputStarted()
+                 }
+             }
+@@ -411,9 +471,17 @@
+             debugName = "SceneContainer",
+         ) {
+             sceneByKey.forEach { (sceneKey, scene) ->
++                val actual = userActionsByContentKey[sceneKey]
++                if (android.os.Build.IS_DEBUGGABLE) {
++                    android.util.Log.d(
++                        "Shade47Trace",
++                        "layout key=$sceneKey value=${System.identityHashCode(actual)} " +
++                        "n=${actual?.size} uptime=${android.os.SystemClock.uptimeMillis()}"
++                    )
++                }
+                 scene(
+                     key = sceneKey,
+-                    userActions = userActionsByContentKey.getOrDefault(sceneKey, emptyMap()),
++                    userActions = actual.orEmpty(),
+                     effectFactory = offsetOverscrollEffectFactory,
+                     alwaysCompose = scene.alwaysCompose,
+                 ) {
+@@ -424,6 +492,12 @@
+                         LaunchedEffect(scene) {
+                             scene.userActionsInitialized.collect { value ->
+                                 userActionsInitializedByContentKey[sceneKey] = value
++                                if (android.os.Build.IS_DEBUGGABLE) {
++                                    android.util.Log.d(
++                                        "Shade47Trace",
++                                        "initialized key=$sceneKey value=$value"
++                                    )
++                                }
+                             }
+                         }
+                     }
+@@ -437,6 +511,14 @@
+                 }
+             }
+             overlayByKey.forEach { (overlayKey, overlay) ->
++                if (android.os.Build.IS_DEBUGGABLE) {
++                    val layer = userActionsByContentKey[overlayKey]
++                    android.util.Log.d(
++                        "Shade47Trace",
++                        "layoutOverlay key=$overlayKey value=${System.identityHashCode(layer)} " +
++                            "n=${layer?.size}"
++                    )
++                }
+                 overlay(
+                     key = overlayKey,
+                     userActions = userActionsByContentKey.getOrDefault(overlayKey, emptyMap()),
+--- a/packages/SystemUI/src/com/android/systemui/scene/domain/interactor/DisabledContentInteractor.kt
++++ b/packages/SystemUI/src/com/android/systemui/scene/domain/interactor/DisabledContentInteractor.kt
+@@ -90,6 +90,15 @@
+                     // Action results that don't lead to a destination are never filtered out.
+                     true
+                 }
++            }.also { filtered ->
++                if (android.os.Build.IS_DEBUGGABLE) {
++                    android.util.Log.d(
++                        "Shade47Trace",
++                        "filter input=${unfilteredMap.size} output=${System.identityHashCode(filtered)} " +
++                        "n=${filtered.size} shade=${!isDisabled(Scenes.Shade, disabledFlags)} " +
++                        "qs=${!isDisabled(Scenes.QuickSettings, disabledFlags)}"
++                    )
++                }
+             }
+         }
+     }
+--- a/packages/SystemUI/src/com/android/systemui/scene/ui/view/SceneWindowRootView.kt
++++ b/packages/SystemUI/src/com/android/systemui/scene/ui/view/SceneWindowRootView.kt
+@@ -131,6 +131,16 @@
+      */
+     private fun isValidEvent(ev: MotionEvent): Boolean {
+         val action = ev.actionMasked
++        if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_CANCEL ||
++            action == MotionEvent.ACTION_UP) {
++            if (android.os.Build.IS_DEBUGGABLE) {
++                android.util.Log.d(
++                    "Shade47Trace",
++                    "action=$action tracked=$validPointerIds down=${ev.downTime} " +
++                    "event=${ev.eventTime} device=${ev.deviceId} display=${ev.displayId} source=${ev.source}"
++                )
++            }
++        }
+ 
+         // ACTION_OUTSIDE events are delivered when a touch occurs outside the window bounds.
+         // We need to allow them to pass through to handle dismissal of overlays.
+@@ -152,6 +162,14 @@
+                 validPointerIds.add(pointerId)
+                 return true
+             } else {
++                if (android.os.Build.IS_DEBUGGABLE) {
++                    android.util.Log.d(
++                        "Shade47Trace",
++                        "duplicate pointer=$pointerId tracked=$validPointerIds " +
++                        "down=${ev.downTime} event=${ev.eventTime} device=${ev.deviceId} " +
++                        "display=${ev.displayId} source=${ev.source}"
++                    )
++                }
+                 Log.w(TAG, "Dropping duplicate DOWN for pointer $pointerId")
+                 return false
+             }
+--- a/packages/SystemUI/src/com/android/systemui/display/ui/viewmodel/ConnectingDisplayViewModel.kt
++++ b/packages/SystemUI/src/com/android/systemui/display/ui/viewmodel/ConnectingDisplayViewModel.kt
+@@ -111,7 +111,12 @@
+         // Listen for display disconnect events and send an a11y event when necessary
+         disconnectFlow
+             .debounce(200.milliseconds)
+-            .onEach { if (connectedDisplays.remove(it)) handleA11y(isConnected = false) }
++            .onEach {
++                if (android.os.Build.IS_DEBUGGABLE) {
++                    android.util.Log.d("Shade47Trace", "removed id=$it")
++                }
++                if (connectedDisplays.remove(it)) handleA11y(isConnected = false)
++            }
+             .launchIn(scope)
+ 
+         // Let's debounce for 2 reasons:
+@@ -146,6 +151,9 @@
+         isDesktopModeSupported: Boolean,
+         isInKioskMode: Boolean,
+     ) {
++        if (android.os.Build.IS_DEBUGGABLE) {
++            android.util.Log.d("Shade47Trace", "dialogShow id=$id kiosk=$isInKioskMode concurrent=$showConcurrentDisplayInfo")
++        }
+         var saveChoice = false
+         dismissDialog()
+ 
+@@ -264,6 +272,9 @@
+         connectionType: ExternalDisplayConnectionType,
+         saveChoice: Boolean,
+     ) {
++        if (android.os.Build.IS_DEBUGGABLE) {
++            android.util.Log.d("Shade47Trace", "choice id=$id mode=$connectionType")
++        }
+         scope.launch(context = bgDispatcher) {
+             if (saveChoice) updateConnectionPreference(connectionType)
+             when (connectionType) {
+@@ -277,9 +288,15 @@
+     }
+ 
+     private suspend fun PendingDisplay.applyConnectionChoice(enableMirroring: Boolean) {
++        if (android.os.Build.IS_DEBUGGABLE) {
++            android.util.Log.d("Shade47Trace", "apply id=$id mirror=$enableMirroring")
++        }
+         if (setDisplayMirrorSetting(enableMirroring)) {
+             // regardless of mirror setting, display should be enabled on successful update
+             enable()
++            if (android.os.Build.IS_DEBUGGABLE) {
++                android.util.Log.d("Shade47Trace", "enabled id=$id mirror=$enableMirroring")
++            }
+             withContext(coroutineContext) { connectedDisplays.add(id) }
+         } else {
+             Log.w(TAG, "Failed to update display mirroring, so ignore display $id")
+@@ -297,6 +314,9 @@
+         }
+ 
+     private fun dismissDialog() {
++        if (android.os.Build.IS_DEBUGGABLE && dialog != null) {
++            android.util.Log.d("Shade47Trace", "dialogDismiss showing=${dialog?.isShowing}")
++        }
+         dialog?.dismiss()
+         dialog = null
+     }

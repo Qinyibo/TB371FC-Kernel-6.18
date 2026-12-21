@@ -1,0 +1,16 @@
+--- a/packages/SystemUI/compose/features/src/com/android/systemui/scene/ui/composable/SceneContainer.kt
++++ b/packages/SystemUI/compose/features/src/com/android/systemui/scene/ui/composable/SceneContainer.kt
+@@ -275,9 +275,10 @@
+         // The requirement for the scene to have initialized userActions is a workaround for
+         // userActions not being available on the first frame(s).
+         // TODO(b/505426111): Remove that condition when userActions are available on first frame.
+-        DisposableEffect(state.transitionState.currentScene) {
+-            viewModel.onIdleSceneEnteredComposition(state.transitionState.currentScene)
+-            onDispose { viewModel.onIdleSceneExitedComposition(state.transitionState.currentScene) }
++        val idleScene = state.transitionState.currentScene
++        DisposableEffect(idleScene) {
++            viewModel.onIdleSceneEnteredComposition(idleScene)
++            onDispose { viewModel.onIdleSceneExitedComposition(idleScene) }
+         }
+     }
+ 

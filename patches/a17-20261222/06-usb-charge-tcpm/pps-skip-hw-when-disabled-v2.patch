@@ -1,0 +1,228 @@
+--- a/pps/tb371fc_smb1396_pps.c
++++ b/pps/tb371fc_smb1396_pps.c
+@@ -18,6 +18,7 @@
+ #include <linux/pm_wakeup.h>
+ #include <linux/power_supply.h>
+ #include <linux/regmap.h>
++#include <linux/sysfs.h>
+ #include <linux/workqueue.h>
+ 
+ #define DRV_NAME "tb371fc_smb1396_pps"
+@@ -107,7 +108,6 @@
+ 
+ /* Opt in only after board qualification. */
+ static bool enable;
+-module_param(enable, bool, 0644);
+ MODULE_PARM_DESC(enable, "Enable SMB1396 2:1 PPS 35W fast charging");
+ 
+ static int target_ibat_ma = 5800;
+@@ -130,6 +130,12 @@
+ 	CP_COOLDOWN,
+ };
+ 
++enum smb_hw_state {
++	SMB_HW_UNINIT = 0,
++	SMB_HW_INIT_FAILED,
++	SMB_HW_READY,
++};
++
+ struct tb371fc_smb1396 {
+ 	struct i2c_client *client;
+ 	struct regmap *regmap;
+@@ -142,6 +148,8 @@
+ 	enum cp_state state;
+ 	bool switcher_en;
+ 	bool pps_unsupported;
++	enum smb_hw_state hw_state;
++	bool was_disabled;
+ 	const char *stop_reason;
+ 	int req_vbus_mv;
+ 	int req_ibus_ma;
+@@ -161,8 +169,41 @@
+ 	u8 last_ilim_sts;
+ };
+ 
++static DEFINE_MUTEX(enable_lock);
+ static struct i2c_client *g_auto_client;
+ 
++static int tb371fc_smb1396_set_enable(const char *val,
++				      const struct kernel_param *kp)
++{
++	bool new_enable;
++	int rc;
++
++	rc = kstrtobool(val, &new_enable);
++	if (rc)
++		return rc;
++	mutex_lock(&enable_lock);
++	enable = new_enable;
++	mutex_unlock(&enable_lock);
++	return 0;
++}
++
++static int tb371fc_smb1396_get_enable(char *buffer,
++				      const struct kernel_param *kp)
++{
++	bool val;
++
++	mutex_lock(&enable_lock);
++	val = enable;
++	mutex_unlock(&enable_lock);
++	return sysfs_emit(buffer, "%d\n", val);
++}
++
++static const struct kernel_param_ops tb371fc_smb1396_enable_ops = {
++	.set = tb371fc_smb1396_set_enable,
++	.get = tb371fc_smb1396_get_enable,
++};
++module_param_cb(enable, &tb371fc_smb1396_enable_ops, &enable, 0644);
++
+ static const struct regmap_config smb1396_regmap_cfg = {
+ 	.reg_bits = 16,
+ 	.val_bits = 8,
+@@ -204,7 +245,22 @@
+ 	return rc;
+ }
+ 
+-static int smb_hw_init(struct tb371fc_smb1396 *chip)
++static int smb_confirm_switcher_off(struct tb371fc_smb1396 *chip, u8 *mode);
++
++static int smb_hw_rollback(struct tb371fc_smb1396 *chip)
++{
++	u8 mode = 0;
++	int rc;
++
++	rc = smb_confirm_switcher_off(chip, &mode);
++	if (rc)
++		dev_err_ratelimited(&chip->client->dev,
++				    "SMB1396 init rollback failed: switcher off unconfirmed mode=0x%02x rc=%d\n",
++				    mode, rc);
++	return rc;
++}
++
++static int smb_hw_init_locked(struct tb371fc_smb1396 *chip)
+ {
+ 	u8 rev_type = 0, rev_sub = 0, p0_sub = 0;
+ 	int rc;
+@@ -279,6 +335,19 @@
+ 	return rc;
+ }
+ 
++static int smb_hw_init(struct tb371fc_smb1396 *chip)
++{
++	int rc = smb_hw_init_locked(chip);
++
++	if (rc) {
++		chip->hw_state = SMB_HW_INIT_FAILED;
++		smb_hw_rollback(chip);
++		return rc;
++	}
++	chip->hw_state = SMB_HW_READY;
++	return 0;
++}
++
+ static struct power_supply *find_tcpm_psy(void)
+ {
+ 	return power_supply_get_by_name(
+@@ -446,6 +515,7 @@
+ 	int tgt_ibat, tgt_iin, vmax_mv, new_vbus;
+ 	int rc;
+ 
++	mutex_lock(&enable_lock);
+ 	mutex_lock(&chip->lock);
+ 
+ 	tcpm_psy = find_tcpm_psy();
+@@ -473,11 +543,28 @@
+ 	}
+ 
+ 	if (!enable) {
++		chip->was_disabled = true;
+ 		if (chip->state != CP_IDLE)
+ 			smb_stop_cp(chip, tcpm_psy, "disabled_by_param", 0);
+ 		goto out_resched;
+ 	}
+ 
++	if (chip->hw_state == SMB_HW_INIT_FAILED && chip->was_disabled)
++		chip->hw_state = SMB_HW_UNINIT;
++	chip->was_disabled = false;
++
++	if (chip->hw_state == SMB_HW_UNINIT) {
++		rc = smb_hw_init(chip);
++		if (rc) {
++			dev_err_ratelimited(&chip->client->dev,
++					    "SMB1396 init failed (state=%d): %d\n",
++					    chip->hw_state, rc);
++			goto out_resched;
++		}
++	}
++	if (chip->hw_state != SMB_HW_READY)
++		goto out_resched;
++
+ 	if ((chip->state == CP_STARTING || chip->state == CP_ACTIVE) &&
+ 	    tcpm_online != TCPM_PSY_PPS_ONLINE) {
+ 		smb_stop_cp(chip, tcpm_psy, "pps_contract_lost", 10);
+@@ -722,6 +809,7 @@
+ 	if (tcpm_psy)
+ 		power_supply_put(tcpm_psy);
+ 	mutex_unlock(&chip->lock);
++	mutex_unlock(&enable_lock);
+ 
+ 	schedule_delayed_work(&chip->poll_work,
+ 			      msecs_to_jiffies(chip->state == CP_ACTIVE ? 500 : 1000));
+@@ -781,14 +869,22 @@
+ 	chip->client = client;
+ 	mutex_init(&chip->lock);
+ 	i2c_set_clientdata(client, chip);
++	chip->hw_state = SMB_HW_UNINIT;
++	chip->was_disabled = false;
+ 
+ 	chip->regmap = devm_regmap_init_i2c(client, &smb1396_regmap_cfg);
+ 	if (IS_ERR(chip->regmap))
+ 		return PTR_ERR(chip->regmap);
+ 
+-	rc = smb_hw_init(chip);
+-	if (rc)
+-		return rc;
++	mutex_lock(&enable_lock);
++	if (enable) {
++		rc = smb_hw_init(chip);
++		if (rc) {
++			mutex_unlock(&enable_lock);
++			return rc;
++		}
++	}
++	mutex_unlock(&enable_lock);
+ 
+ 	psy_cfg.drv_data = chip;
+ 	chip->cp_psy = devm_power_supply_register(&client->dev,
+@@ -814,19 +910,21 @@
+ {
+ 	struct tb371fc_smb1396 *chip = i2c_get_clientdata(client);
+ 	struct power_supply *tcpm_psy = find_tcpm_psy();
+-	int attempt, rc;
++	int attempt, rc = 0;
+ 
+ 	cancel_delayed_work_sync(&chip->poll_work);
+ 	mutex_lock(&chip->lock);
+-	for (attempt = 0; attempt < 3; attempt++) {
+-		rc = smb_stop_cp(chip, tcpm_psy, "driver_teardown", 0);
+-		if (!rc)
+-			break;
+-		if (attempt < 2)
+-			msleep(20);
++	if (chip->hw_state != SMB_HW_UNINIT) {
++		for (attempt = 0; attempt < 3; attempt++) {
++			rc = smb_stop_cp(chip, tcpm_psy, "driver_teardown", 0);
++			if (!rc)
++				break;
++			if (attempt < 2)
++				msleep(20);
++		}
++		if (rc)
++			dev_err(&client->dev, "PPS stop unconfirmed during teardown: %d\n", rc);
+ 	}
+-	if (rc)
+-		dev_err(&client->dev, "PPS stop unconfirmed during teardown: %d\n", rc);
+ 	mutex_unlock(&chip->lock);
+ 	if (tcpm_psy)
+ 		power_supply_put(tcpm_psy);

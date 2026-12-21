@@ -1,0 +1,57 @@
+--- a/drivers/usb/typec/tcpm/tcpm.c
++++ b/drivers/usb/typec/tcpm/tcpm.c
+@@ -505,6 +505,7 @@
+ 
+ 	/* Set to true when Discover_Identity Command is expected to be sent in Ready states. */
+ 	bool send_discover;
++	unsigned long host_role_deadline;
+ 	bool op_vsafe5v;
+ 
+ 	int try_role;
+@@ -1423,6 +1424,8 @@
+ 
+ 	port->pwr_role = role;
+ 	port->data_role = data;
++	if (usb_role == USB_ROLE_HOST)
++		port->host_role_deadline = jiffies + msecs_to_jiffies(PD_ROLE_SWAP_TIMEOUT);
+ 	typec_set_data_role(port->typec_port, data);
+ 	typec_set_pwr_role(port->typec_port, role);
+ 
+@@ -5244,6 +5247,9 @@
+ 
+ static void tcpm_reset_port(struct tcpm_port *port)
+ {
++	port->send_discover = false;
++	port->send_discover_prime = false;
++	hrtimer_cancel(&port->send_discover_timer);
+ 	port->bc12_pending = false;
+ 	port->bc12_parked = false;
+ 	tcpm_enable_auto_vbus_discharge(port, false);
+@@ -7422,6 +7428,27 @@
+ 		goto unlock;
+ 	}
+ 
++	/*
++	 * A DRD controller can queue its switch to host and return while
++	 * the USB core is still in reset. Discovery can bind a partner
++	 * driver that immediately reconfigures the shared PHY. Do not
++	 * start SOP discovery on a sink/DFP until the switch reports host.
++	 * Leave cable discovery and the PD state machine independent.
++	 */
++	if (port->state == SNK_READY && port->data_role == TYPEC_HOST &&
++	    port->typec_caps.data == TYPEC_PORT_DRD && port->role_sw &&
++	    port->tx_sop_type == TCPC_TX_SOP &&
++	    usb_role_switch_get_role(port->role_sw) != USB_ROLE_HOST) {
++		if (time_before(jiffies, port->host_role_deadline)) {
++			tcpm_log(port, "Deferring SOP discovery until USB host role");
++			mod_send_discover_delayed_work(port, SEND_DISCOVER_RETRY_MS);
++		} else {
++			port->send_discover = false;
++			dev_err(port->dev, "USB host role timed out before SOP discovery\n");
++		}
++		goto unlock;
++	}
++
+ 	tcpm_send_vdm(port, USB_SID_PD, CMD_DISCOVER_IDENT, NULL, 0, port->tx_sop_type);
+ 
+ unlock:

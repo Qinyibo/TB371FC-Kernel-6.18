@@ -1,0 +1,22 @@
+--- a/color.c
++++ b/color.c
+@@ -77,6 +77,9 @@
+     for(uint32_t i=0;i<list.drmFormatModifierCount;i++)
+         LOG("MOD type=%llx planes=%u features=%x",(unsigned long long)mod[i].drmFormatModifier,mod[i].drmFormatModifierPlaneCount,mod[i].drmFormatModifierTilingFeatures);
+     REQUIRE(fmt.formatProperties.optimalTilingFeatures&VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT);
++    REQUIRE(fmt.formatProperties.optimalTilingFeatures&fmt.formatProperties.linearTilingFeatures&
++            VK_FORMAT_FEATURE_SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER_BIT);
++    LOG("CHROMA_FILTER independent=1 luma=opposite");
+     VkCommandPoolCreateInfo pi={ST(COMMAND_POOL_CREATE_INFO),.flags=VK_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT,.queueFamilyIndex=c->family};
+     TRY(vkCreateCommandPool(c->d,&pi,0,&c->pool));
+     VkCommandBufferAllocateInfo ai={ST(COMMAND_BUFFER_ALLOCATE_INFO),.commandPool=c->pool,.level=VK_COMMAND_BUFFER_LEVEL_PRIMARY,.commandBufferCount=1};
+@@ -148,7 +151,8 @@
+     VkSamplerYcbcrConversionInfo cv={ST(SAMPLER_YCBCR_CONVERSION_INFO),.conversion=conversion};
+     VkImageViewCreateInfo vi={ST(IMAGE_VIEW_CREATE_INFO),.pNext=&cv,.image=s->image,.viewType=VK_IMAGE_VIEW_TYPE_2D,.format=s->format,.subresourceRange=all};
+     TRY(vkCreateImageView(d,&vi,0,&view));
+-    VkSamplerCreateInfo si={ST(SAMPLER_CREATE_INFO),.pNext=&cv,.magFilter=filter,.minFilter=filter,.mipmapMode=VK_SAMPLER_MIPMAP_MODE_NEAREST,
++    VkFilter luma=filter==VK_FILTER_NEAREST?VK_FILTER_LINEAR:VK_FILTER_NEAREST;
++    VkSamplerCreateInfo si={ST(SAMPLER_CREATE_INFO),.pNext=&cv,.magFilter=luma,.minFilter=luma,.mipmapMode=VK_SAMPLER_MIPMAP_MODE_NEAREST,
+         .addressModeU=VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE,.addressModeV=VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE,.addressModeW=VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE};
+     TRY(vkCreateSampler(d,&si,0,&sampler));
+     VkDescriptorSetLayoutBinding binds[]={

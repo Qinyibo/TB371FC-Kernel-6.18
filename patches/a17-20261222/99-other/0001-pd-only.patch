@@ -1,0 +1,715 @@
+diff --git a/drivers/power/supply/qcom_pm8150b_charger.c b/drivers/power/supply/qcom_pm8150b_charger.c
+--- a/drivers/power/supply/qcom_pm8150b_charger.c
++++ b/drivers/power/supply/qcom_pm8150b_charger.c
+@@ -14,9 +14,6 @@
+  *   0x1506 TYPEC_SNK_STATUS               (Rp current level)
+  */
+ 
+-#include <linux/delay.h>
+-#include <linux/usb/role.h>
+-#include <linux/phy/phy.h>
+ #include <linux/i2c.h>
+ #include <linux/bits.h>
+ #include <linux/iio/consumer.h>
+@@ -114,12 +111,7 @@
+     unsigned int attach_sample;
+     unsigned long attach_time;
+     u32 legacy_cap;
+-    bool legacy_blocked, line_tried, qc_dirty, qc_fault;
+-    unsigned int qc_retries;
+-    unsigned int qc_orig;
+-    unsigned long qc_until, qc_since;
+-    int qc_uv;
+-    struct phy *lines;
++	bool legacy_blocked;
+     unsigned int cp_samples, hc_samples;
+     unsigned long hc_next;
+     bool hc, route, route_tried;
+@@ -341,62 +333,6 @@
+     return slate_dedicated(status, result, qc, rt, options, uv);
+ }
+ 
+-
+-static bool slate_line_ok(unsigned int rp, unsigned int misc, unsigned int opts,
+-                          unsigned int status, unsigned int result)
+-{
+-    return rp == 8 && (misc & 0xd9) == 9 && (opts & 0x6c) == 8 &&
+-           status == 1 && (result == 2 || result == 8);
+-}
+-
+-static bool slate_line_ready(struct pm8150b_chg *chg)
+-{
+-    unsigned int rp, misc, opts, status, result;
+-    return !pm8150b_read_reg(chg, 0x506, &rp) &&
+-           !pm8150b_read_reg(chg, 0x50b, &misc) &&
+-           !pm8150b_read_reg(chg, 0x362, &opts) &&
+-           !pm8150b_read_reg(chg, 0x307, &status) &&
+-           !pm8150b_read_reg(chg, 0x308, &result) &&
+-           slate_line_ok(rp, misc, opts, status, result);
+-}
+-
+-
+-
+-static void slate_put_lines(struct pm8150b_chg *chg)
+-{
+-    struct phy *phy = chg->lines;
+-    if (!phy)
+-        return;
+-    phy_set_mode_ext(phy, phy_get_mode(phy), 0x3752);
+-    phy_exit(phy);
+-    of_phy_put(phy);
+-    chg->lines = NULL;
+-}
+-
+-static int slate_get_lines(struct pm8150b_chg *chg)
+-{
+-    struct device_node *np;
+-    struct phy *phy;
+-    int rc;
+-
+-    np = of_find_node_with_property(NULL, "usb-role-switch");
+-    if (!np)
+-        return -ENODEV;
+-    phy = of_phy_get(np, "usb2-phy");
+-    of_node_put(np);
+-    if (IS_ERR_OR_NULL(phy))
+-        return -ENODEV;
+-    rc = phy_init(phy);
+-    if (rc) {
+-        of_phy_put(phy);
+-        return rc;
+-    }
+-    chg->lines = phy;
+-    rc = phy_set_mode_ext(phy, PHY_MODE_USB_DEVICE, 0x3751);
+-    if (rc)
+-        slate_put_lines(chg);
+-    return rc;
+-}
+ 
+ /* Passive, only on PPS. Do not write to the CP or interpret a read failure. */
+ static void slate_read_cp(struct pm8150b_chg *chg)
+@@ -428,28 +364,12 @@
+     put_device(d);
+ }
+ 
+-static int slate_qc_voltage(unsigned int apsd, unsigned int result, unsigned int qc,
+-                            int uv)
+-{
+-    /* Accept an authenticated DCP|QC3 only at a confirmed fixed 5V.
+-     * Do not treat QC3 continuous/pulse mode as a fixed voltage. */
+-    if (result == 0x48 && (apsd & 0x17) == 7 && (qc & 7) == 1 &&
+-        uv >= 4750000 && uv <= 5250000)
+-        return 5000000;
+-    if ((apsd & 0x13) != 3 || result != 0x28)
+-        return 0;
+-    if ((qc & 7) == 2 && uv >= 8550000 && uv <= 9450000)
+-        return 9000000;
+-    if ((qc & 7) == 1 && uv >= 4750000 && uv <= 5250000)
+-        return 5000000;
+-    return 0;
+-}
+-
+-static bool slate_qc_mask(struct pm8150b_chg *chg, u32 off, u32 mask, u32 bits)
+-{
+-    unsigned int check;
+-    return !regmap_update_bits(chg->regmap, chg->base + off, mask, bits) &&
+-           !pm8150b_read_reg(chg, off, &check) && (check & mask) == bits;
++static bool slate_update_checked(struct pm8150b_chg *chg, u32 off, u32 mask, u32 bits)
++{
++	unsigned int check;
++
++	return !regmap_update_bits(chg->regmap, chg->base + off, mask, bits) &&
++		   !pm8150b_read_reg(chg, off, &check) && (check & mask) == bits;
+ }
+ 
+ 
+@@ -458,36 +378,37 @@
+  * The caller has already written the requested ICL. */
+ static bool slate_hc_begin(struct pm8150b_chg *chg)
+ {
+-    unsigned int mode, load, cmd, opts, reg;
+-    if (pm8150b_read_reg(chg, 0x380, &opts) || !(opts & BIT(2)) ||
+-        pm8150b_read_reg(chg, 0x366, &mode) ||
+-        pm8150b_read_reg(chg, 0x365, &load) ||
+-        pm8150b_read_reg(chg, 0x342, &cmd) ||
+-        pm8150b_read_reg(chg, 0x370, &reg) || !reg ||
+-        reg > 1000000 / SMB5_CURR_STEP_UA)
+-        return false;
+-    if (!chg->hc) {
+-        if ((mode & 1) || (load & 16) || (cmd & 1))
+-            return false;
+-        chg->hc = true;
+-    }
+-    return slate_qc_mask(chg, 0x366, 1, 1) &&
+-           slate_qc_mask(chg, 0x342, 1, 0) &&
+-           slate_qc_mask(chg, 0x365, 16, 16);
++	unsigned int mode, load, cmd, opts, reg;
++
++	if (pm8150b_read_reg(chg, 0x380, &opts) || !(opts & BIT(2)) ||
++		pm8150b_read_reg(chg, 0x366, &mode) ||
++		pm8150b_read_reg(chg, 0x365, &load) ||
++		pm8150b_read_reg(chg, 0x342, &cmd) ||
++		pm8150b_read_reg(chg, 0x370, &reg) || !reg ||
++		reg > 1000000 / SMB5_CURR_STEP_UA)
++		return false;
++	if (!chg->hc) {
++		if ((mode & 1) || (load & 16) || (cmd & 1))
++			return false;
++		chg->hc = true;
++	}
++	return slate_update_checked(chg, 0x366, 1, 1) &&
++		   slate_update_checked(chg, 0x342, 1, 0) &&
++		   slate_update_checked(chg, 0x365, 16, 16);
+ }
+ 
+ static void slate_hc_end(struct pm8150b_chg *chg)
+ {
+-    if (!chg->hc)
+-        return;
+-    if (slate_qc_mask(chg, 0x365, 16, 0) &&
+-        slate_qc_mask(chg, 0x366, 1, 0)) {
+-        chg->hc = false;
+-        dev_info(chg->dev, "SlateICL restored USB defaults\n");
+-    } else {
+-        dev_warn_ratelimited(chg->dev, "SlateICL restore pending\n");
+-        mod_delayed_work(system_percpu_wq, &chg->pd_work, msecs_to_jiffies(250));
+-    }
++	if (!chg->hc)
++		return;
++	if (slate_update_checked(chg, 0x365, 16, 0) &&
++		slate_update_checked(chg, 0x366, 1, 0)) {
++		chg->hc = false;
++		dev_info(chg->dev, "SlateICL restored USB defaults\n");
++	} else {
++		dev_warn_ratelimited(chg->dev, "SlateICL restore pending\n");
++		mod_delayed_work(system_percpu_wq, &chg->pd_work, msecs_to_jiffies(250));
++	}
+ }
+ 
+ static void slate_hc_sample(struct pm8150b_chg *chg)
+@@ -516,16 +437,16 @@
+  * remains responsible for its switcher and all start/stop safety checks. */
+ static void slate_route_off(struct pm8150b_chg *chg)
+ {
+-    if (!chg->route)
+-        return;
+-    if (slate_qc_mask(chg, 0x648, BIT(0), 0) &&
+-        slate_qc_mask(chg, 0x690, BIT(4), 0)) {
+-        chg->route = false;
+-        dev_info(chg->dev, "SlateRoute released\n");
+-    } else {
+-        dev_warn_ratelimited(chg->dev, "SlateRoute release pending\n");
+-        mod_delayed_work(system_percpu_wq, &chg->pd_work, msecs_to_jiffies(200));
+-    }
++	if (!chg->route)
++		return;
++	if (slate_update_checked(chg, 0x648, BIT(0), 0) &&
++		slate_update_checked(chg, 0x690, BIT(4), 0)) {
++		chg->route = false;
++		dev_info(chg->dev, "SlateRoute released\n");
++	} else {
++		dev_warn_ratelimited(chg->dev, "SlateRoute release pending\n");
++		mod_delayed_work(system_percpu_wq, &chg->pd_work, msecs_to_jiffies(200));
++	}
+ }
+ 
+ static bool slate_cp_idle(void)
+@@ -561,238 +482,73 @@
+ 
+ static void slate_route_on(struct pm8150b_chg *chg, int ua, int uv)
+ {
+-    struct power_supply *bat;
+-    union power_supply_propval t, b;
+-    unsigned int cfg, cmd, rt, icl, aicl, measured;
+-    int adc, bus, rc;
+-    if (chg->cp_samples < 1 || chg->route || chg->route_tried || !chg->hc || chg->qc_dirty ||
+-        !of_machine_is_compatible("lenovo,tb371fc") ||
+-        IS_ERR_OR_NULL(chg->usbin_i) || IS_ERR_OR_NULL(chg->usbin_v) ||
+-        pm8150b_read_reg(chg, 0x690, &cfg) || cfg != 2 ||
+-        pm8150b_read_reg(chg, 0x648, &cmd) || cmd ||
+-        pm8150b_read_reg(chg, 0x310, &rt) || (rt & 63) != 16 ||
+-        pm8150b_read_reg(chg, 0x370, &icl) || icl != 20 ||
+-        pm8150b_read_reg(chg, 0x380, &aicl) || !(aicl & BIT(2)) ||
+-        pm8150b_read_reg(chg, 0x107, &measured) ||
+-        iio_read_channel_processed(chg->usbin_i, &adc) ||
+-        iio_read_channel_processed(chg->usbin_v, &bus))
+-        return;
+-    bat = power_supply_get_by_name("mm8013");
+-    if (!bat)
+-        return;
+-    rc = power_supply_get_property(bat, POWER_SUPPLY_PROP_TEMP, &t);
+-    if (!rc)
+-        rc = power_supply_get_property(bat, POWER_SUPPLY_PROP_VOLTAGE_NOW, &b);
+-    power_supply_put(bat);
+-    if (rc || !slate_budget(ua, uv, adc*5, bus, measured, b.intval, t.intval) ||
+-        !slate_cp_idle())
+-        return;
+-    chg->route_tried = true;
+-    chg->route = true;
+-    if (!slate_qc_mask(chg, 0x690, BIT(4), BIT(4)) ||
+-        !slate_qc_mask(chg, 0x648, BIT(0), BIT(0))) {
+-        slate_route_off(chg);
+-        return;
+-    }
+-    dev_info(chg->dev, "SlateRoute selected CP under hardware control\n");
+-}
+-
+-static void slate_qc_stop(struct pm8150b_chg *chg)
+-{
+-    WRITE_ONCE(chg->qc_uv, 0);
+-    chg->qc_since = 0;
+-    if (!chg->qc_dirty)
+-        return;
+-    if (!slate_qc_mask(chg, 0x362, 0x44, 0) ||
+-        !slate_qc_mask(chg, 0x35b, 0xc0, chg->qc_orig)) {
+-        dev_warn_ratelimited(chg->dev, "SlateQC restore pending\n");
+-        mod_delayed_work(system_percpu_wq, &chg->pd_work, msecs_to_jiffies(250));
+-        return;
+-    }
+-    chg->qc_dirty = false;
+-    slate_put_lines(chg);
+-    dev_info(chg->dev, "SlateQC restored detector defaults\n");
+-}
+-
+-static bool slate_qc_wired(struct pm8150b_chg *chg)
+-{
+-    unsigned int legacy, misc, rp, rt, aicl;
+-    return !pm8150b_read_reg(chg, 0x50d, &legacy) && (legacy & 3) == 2 &&
+-           !pm8150b_read_reg(chg, 0x50b, &misc) && (misc & 0xd9) == 9 &&
+-           !pm8150b_read_reg(chg, 0x506, &rp) && rp == 8 &&
+-           !pm8150b_read_reg(chg, 0x310, &rt) && (rt & 0x3f) == 16 &&
+-           !pm8150b_read_reg(chg, 0x380, &aicl) && (aicl & BIT(2));
+-}
+-
+-/* Only trust an applied software limit. Never infer it from ICL_CFG alone.
+- * AICL may still be settling after a reduction, so fail closed. */
+-static bool slate_qc_limit_ok(struct pm8150b_chg *chg, unsigned int ceiling)
+-{
+-    unsigned int cfg, eff, aicl, mode, load, cmd;
+-    int adc;
+-    /* PM8150B USBIN_I buck conversion; never use the battery or CP current. */
+-    return chg->hc && !IS_ERR_OR_NULL(chg->usbin_i) &&
+-           !pm8150b_read_reg(chg, 0x342, &cmd) && !(cmd & 1) &&
+-           !pm8150b_read_reg(chg, 0x366, &mode) && (mode & 1) &&
+-           !pm8150b_read_reg(chg, 0x365, &load) && (load & BIT(4)) &&
+-           !pm8150b_read_reg(chg, 0x370, &cfg) && cfg && cfg <= ceiling &&
+-           !pm8150b_read_reg(chg, 0x107, &eff) && eff && eff <= cfg &&
+-           !pm8150b_read_reg(chg, 0x108, &aicl) && aicl && aicl <= cfg &&
+-           !iio_read_channel_processed(chg->usbin_i, &adc) &&
+-           adc > 0 && adc <= (int)(cfg * (SMB5_CURR_STEP_UA / 5));
+-}
+-
+-static void slate_qc_fault(struct pm8150b_chg *chg)
+-{
+-    if (!chg->qc_fault)
+-        dev_warn_ratelimited(chg->dev, "SlateQC ICL mismatch, blocking this attachment\n");
+-    chg->qc_fault = true;
+-    chg->legacy_blocked = true;
+-}
+-
+-static void slate_qc_start(struct pm8150b_chg *chg)
+-{
+-    unsigned int max, opts, override;
+-    if (chg->qc_dirty || !slate_qc_wired(chg) ||
+-        pm8150b_read_reg(chg, 0x344, &override) || override ||
+-        pm8150b_read_reg(chg, 0x362, &opts) || opts != 0x18 ||
+-        pm8150b_read_reg(chg, 0x35b, &max) ||
+-        ((max & 0xc0) != 0x80 && (max & 0xc0) != 0x40))
+-        return;
+-    /* Preserve lower limits. Reduce the default 12V ceiling before enabling
+-     * authentication. Never program autonomous mode, a voltage command,
+-     * adapter override, pulse count or protection thresholds. */
+-    if (!slate_hc_begin(chg) ||
+-        !slate_qc_limit_ok(chg, SMB5_ICL_MIN_UA / SMB5_CURR_STEP_UA)) {
+-        slate_qc_fault(chg);
+-        return;
+-    }
+-    chg->qc_orig = max & 0xc0;
+-    chg->qc_dirty = true;
+-    if (!slate_qc_mask(chg, 0x35b, 0xc0, 0x40) || !slate_qc_wired(chg) ||
+-        !slate_qc_mask(chg, 0x362, 0x44, 0x04)) {
+-        slate_qc_stop(chg);
+-        return;
+-    }
+-    chg->qc_until = jiffies + msecs_to_jiffies(5000);
+-    dev_info(chg->dev, "SlateQC fixed detection enabled, max 9V\n");
+-}
+-
+-/* 0 while authenticating or reverting, otherwise validated port voltage. */
+-static int slate_qc_check(struct pm8150b_chg *chg)
+-{
+-    unsigned int status, result, qc, max, opts;
+-    struct power_supply *bat;
+-    union power_supply_propval t;
+-    int ret, uv, v;
+-
+-    if (!slate_qc_limit_ok(chg, chg->last_reg)) {
+-        slate_qc_fault(chg);
+-        goto stop;
+-    }
+-    bat = power_supply_get_by_name("mm8013");
+-    if (!bat)
+-        goto stop;
+-    ret = power_supply_get_property(bat, POWER_SUPPLY_PROP_TEMP, &t);
+-    power_supply_put(bat);
+-    if (ret || t.intval < 100 || t.intval >= 400 || !slate_qc_wired(chg) ||
+-        pm8150b_read_reg(chg, 0x35b, &max) || (max & 0xc0) != 0x40 ||
+-        pm8150b_read_reg(chg, 0x362, &opts) || opts != 0x1c ||
+-        pm8150b_read_reg(chg, 0x307, &status) ||
+-        pm8150b_read_reg(chg, 0x308, &result) ||
+-        pm8150b_read_reg(chg, 0x309, &qc) ||
+-        iio_read_channel_processed(chg->usbin_v, &uv) ||
+-        uv < 4500000 || uv > 9450000 || (status & BIT(4)) ||
+-        (result != 0x48 && (result & (BIT(0) | BIT(2) | BIT(4) | BIT(6)))))
+-        goto stop;
+-    if (!chg->qc_uv && time_after_eq(jiffies, chg->qc_until))
+-        goto stop;
+-    if ((result == 0x28 || result == 0x48) && (qc & BIT(3)))
+-        goto stop;
+-    v = slate_qc_voltage(status, result, qc, uv);
+-    /* A QC3 classification can precede AUTH_DONE. Only wait at a
+-     * verified 5V / 500mA, before promotion and within the original
+-     * timeout. Never wait on a continuous-mode or enumerated port. */
+-    if (result == 0x48 && !v &&
+-        ((status & 0x17) != 3 || qc != 1 || uv < 4750000 || uv > 5250000 ||
+-         !slate_qc_limit_ok(chg, SMB5_ICL_MIN_UA / SMB5_CURR_STEP_UA)))
+-        goto stop;
+-    if (v && chg->qc_uv == v && chg->last_reg == 1500000 / SMB5_CURR_STEP_UA) {
+-        unsigned int applied, settled;
+-        if (pm8150b_read_reg(chg, 0x107, &applied) ||
+-            pm8150b_read_reg(chg, 0x108, &settled) ||
+-            applied != chg->last_reg || settled != chg->last_reg)
+-            chg->qc_since = jiffies;
+-    }
+-    if (v && v != chg->qc_uv)
+-        dev_info(chg->dev, "SlateQC validated apsd=%02x result=%02x qc=%02x uv=%d\n",
+-                 status, result, qc, uv);
+-    if (v)
+-        return v;
+-    if (!chg->qc_uv && time_before(jiffies, chg->qc_until)) {
+-        mod_delayed_work(system_percpu_wq, &chg->pd_work, msecs_to_jiffies(300));
+-        return 0;
+-    }
+-stop:
+-    slate_qc_stop(chg);
+-    return 0;
+-}
+-
+-/* Called once per physical attachment by the serialized TCPM worker.
+- * Same disconnect as TCPM's power-only PD path. TCPM owns next attach.
+- * No negotiation or adapter allow writes here. */
+-static bool slate_retry_detect(struct pm8150b_chg *chg)
+-{
+-    struct device_node *typec, *connector;
+-    struct usb_role_switch *sw;
+-    int ret = -ENODEV;
+-
+-    if (!of_machine_is_compatible("lenovo,tb371fc") || !slate_line_ready(chg))
+-        return false;
+-    typec = of_get_child_by_name(chg->dev->of_node->parent, "typec");
+-    if (!typec)
+-        return false;
+-    connector = of_get_child_by_name(typec, "connector");
+-    of_node_put(typec);
+-    if (!connector)
+-        return false;
+-    sw = fwnode_usb_role_switch_get(of_fwnode_handle(connector));
+-    of_node_put(connector);
+-    if (!IS_ERR_OR_NULL(sw)) {
+-        if (usb_role_switch_get_role(sw) == USB_ROLE_DEVICE &&
+-            slate_line_ready(chg)) {
+-            ret = usb_role_switch_set_role(sw, USB_ROLE_NONE);
+-            if (!ret) {
+-                msleep(80);
+-                if (slate_line_ready(chg) && slate_confirmed_port(chg)) {
+-                    ret = slate_get_lines(chg);
+-                    if (ret)
+-                        goto put_switch;
+-                    msleep(120);
+-                    if (!slate_line_ready(chg) || !slate_confirmed_port(chg)) {
+-                        slate_put_lines(chg);
+-                        ret = -EAGAIN;
+-                        goto put_switch;
+-                    }
+-                    slate_qc_start(chg);
+-                    if (!chg->qc_dirty) {
+-                        slate_put_lines(chg);
+-                        ret = -EAGAIN;
+-                        goto put_switch;
+-                    }
+-                    ret = regmap_update_bits(chg->regmap, chg->base + 0x341,
+-                                             BIT(0), BIT(0));
+-                    if (ret)
+-                        slate_qc_stop(chg);
+-                } else
+-                    ret = -EAGAIN;
+-            }
+-        }
+-put_switch:
+-        usb_role_switch_put(sw);
+-    }
+-    dev_info(chg->dev, "SlateUSB power-only APSD retry rc=%d\n", ret);
+-    return !ret;
++	struct power_supply *bat;
++	union power_supply_propval t, b;
++	unsigned int cfg, cmd, rt, icl, aicl, measured;
++	int adc, bus, rc;
++
++	if (chg->cp_samples < 1 || chg->route || chg->route_tried || !chg->hc ||
++		!of_machine_is_compatible("lenovo,tb371fc") ||
++		IS_ERR_OR_NULL(chg->usbin_i) || IS_ERR_OR_NULL(chg->usbin_v) ||
++		pm8150b_read_reg(chg, 0x690, &cfg) || cfg != 2 ||
++		pm8150b_read_reg(chg, 0x648, &cmd) || cmd ||
++		pm8150b_read_reg(chg, 0x310, &rt) || (rt & 63) != 16 ||
++		pm8150b_read_reg(chg, 0x370, &icl) || icl != 20 ||
++		pm8150b_read_reg(chg, 0x380, &aicl) || !(aicl & BIT(2)) ||
++		pm8150b_read_reg(chg, 0x107, &measured) ||
++		iio_read_channel_processed(chg->usbin_i, &adc) ||
++		iio_read_channel_processed(chg->usbin_v, &bus))
++		return;
++	bat = power_supply_get_by_name("mm8013");
++	if (!bat)
++		return;
++	rc = power_supply_get_property(bat, POWER_SUPPLY_PROP_TEMP, &t);
++	if (!rc)
++		rc = power_supply_get_property(bat, POWER_SUPPLY_PROP_VOLTAGE_NOW, &b);
++	power_supply_put(bat);
++	if (rc || !slate_budget(ua, uv, adc * 5, bus, measured, b.intval, t.intval) ||
++		!slate_cp_idle())
++		return;
++	chg->route_tried = true;
++	chg->route = true;
++	if (!slate_update_checked(chg, 0x690, BIT(4), BIT(4)) ||
++		!slate_update_checked(chg, 0x648, BIT(0), BIT(0))) {
++		slate_route_off(chg);
++		return;
++	}
++	dev_info(chg->dev, "SlateRoute selected CP under hardware control\n");
++}
++
++/* USBIN_OPTIONS_1_CFG: leave BC1.2 source detection and unrelated bits intact. */
++#define SMB5_USBIN_OPTIONS_1_CFG	0x362
++#define SMB5_HVDCP_MASK			(BIT(6) | BIT(5) | BIT(2))
++#define TB371FC_5V_MAX_UA		2000000
++#define TB371FC_BC12_UA			1500000
++
++static bool slate_disable_hvdcp(struct pm8150b_chg *chg)
++{
++	return slate_update_checked(chg, SMB5_USBIN_OPTIONS_1_CFG, SMB5_HVDCP_MASK, 0);
++}
++
++/* A zero TCPM budget is distinct from a failed read. Only a confirmed
++ * dedicated port can use the BC1.2 fallback. Never override a lower Rp.
++ */
++static u32 slate_icl_steps(int cmax, bool pd, bool pps, bool valid_5v, bool dedicated)
++{
++	int ua = cmax > 0 ? min(cmax, SMB5_ICL_MAX_UA) : SMB5_ICL_MIN_UA;
++
++	if (pps)
++		ua = min(ua, SMB5_PPS_MAIN_ICL_UA);
++	else if (!pd) {
++		if (!valid_5v)
++			ua = min(ua, SMB5_ICL_MIN_UA);
++		else if (!cmax && dedicated)
++			ua = TB371FC_BC12_UA;
++		else
++			ua = min(ua, TB371FC_5V_MAX_UA);
++	}
++
++	return ua / SMB5_CURR_STEP_UA;
+ }
+ 
+ /* Bounded attach observations. No polling on idle battery or suspend wake timer. */
+@@ -854,8 +610,15 @@
+ 	int vmax = 5000000, cmax = 0, contract_uv;
+ 	bool pd_online, high, pps, dedicated = false, zero_current = false, valid_5v = false;
+ 	enum power_supply_property current_prop;
+-	u32 reg, dedicated_ua = 1500000;
+-	int ret, verified = 0;
++	u32 reg;
++	int ret;
++	bool hvdcp_off;
++
++	hvdcp_off = slate_disable_hvdcp(chg);
++	if (!hvdcp_off) {
++		dev_warn_ratelimited(chg->dev, "HVDCP disable unconfirmed, limiting legacy input\n");
++		schedule_delayed_work(&chg->pd_work, msecs_to_jiffies(1000));
++	}
+ 
+ 	tcpm_psy = power_supply_get_by_name(TB371FC_TCPM_PSY);
+ 	if (!tcpm_psy)
+@@ -910,9 +673,6 @@
+             chg->attach_sample = 0;
+             chg->attach_time = jiffies;
+             chg->legacy_blocked = false;
+-            chg->qc_fault = false;
+-            chg->qc_retries = 0;
+-            chg->line_tried = false;
+             chg->route_tried = false;
+             chg->cp_samples = 0;
+             chg->hc_samples = 0;
+@@ -922,85 +682,26 @@
+                 schedule_delayed_work(&chg->attach_work, 0);
+         }
+     }
+-	/* Drop stale contracts on detach or read failure. Round down to ICL steps. */
+-	/* Keep raw ONLINE (1 vs 2) and type separate from published values. */
+-	reg = (cmax ? min(cmax, SMB5_ICL_MAX_UA) : SMB5_ICL_MIN_UA) / SMB5_CURR_STEP_UA;
+-	/* Keep the main path within its share until TCPM returns to fixed PD. */
+-	if (pps)
+-		reg = min_t(u32, reg, SMB5_PPS_MAIN_ICL_UA / SMB5_CURR_STEP_UA);
+-	/* A positive TCPM limit always wins. Never force high-current mode.
+-     * Re-read hardware after APSD settles and on every source change.
+-     * Stop promotion for this attachment after a voltage drop or lost detection. */
+-    if (online == 1 && usb_type == POWER_SUPPLY_USB_TYPE_C &&
+-        valid_5v && zero_current && vmax == 5000000 && !cmax && chg->sampling_online &&
+-        time_after_eq(jiffies, chg->attach_time + msecs_to_jiffies(1000)) &&
+-        !chg->legacy_blocked)
+-        dedicated = slate_confirmed_port(chg);
+-    if (chg->qc_dirty) {
+-        dedicated = false;
+-        if (online == 1 && usb_type == POWER_SUPPLY_USB_TYPE_C &&
+-            valid_5v && (zero_current || cmax == 1500000) && chg->sampling_online && chg->line_tried &&
+-            !chg->legacy_blocked)
+-            verified = slate_qc_check(chg);
+-        else
+-            slate_qc_stop(chg);
+-        if (verified) {
+-            if (chg->qc_uv != verified) {
+-                chg->qc_since = jiffies;
+-                WRITE_ONCE(chg->qc_uv, verified);
+-                power_supply_changed(chg->psy);
+-            }
+-            dedicated = true;
+-            if (time_after_eq(jiffies, chg->qc_since + msecs_to_jiffies(2500)) &&
+-                chg->last_reg >= 1500000 / SMB5_CURR_STEP_UA)
+-                dedicated_ua = 2000000;
+-        } else if (!chg->qc_dirty) {
+-            mod_delayed_work(system_percpu_wq, &chg->pd_work, msecs_to_jiffies(500));
+-        }
+-    }
+-    if (dedicated && !chg->line_tried && !chg->last_cmax &&
+-        chg->last_reg == SMB5_ICL_MIN_UA / SMB5_CURR_STEP_UA) {
+-        chg->line_tried = true;
+-        if (slate_retry_detect(chg)) {
+-            chg->attach_time = jiffies;
+-            mod_delayed_work(system_percpu_wq, &chg->pd_work, msecs_to_jiffies(300));
+-        }
+-        dedicated = false;
+-        schedule_delayed_work(&chg->pd_work, msecs_to_jiffies(1400));
+-    }
+-    if (chg->qc_fault && !pd_online && chg->sampling_online && chg->qc_retries) {
+-        if (slate_qc_limit_ok(chg, SMB5_ICL_MIN_UA / SMB5_CURR_STEP_UA)) {
+-            if (chg->qc_retries <= 3)
+-                dev_info(chg->dev, "SlateQC low budget confirmed, latch retained\n");
+-            chg->qc_retries = 4;
+-        } else if (chg->qc_retries == 3) {
+-            dev_warn_ratelimited(chg->dev, "SlateQC low budget unconfirmed, disconnect source\n");
+-            chg->qc_retries = 4;
+-        }
+-    }
+-    mutex_lock(&chg->icl_lock);
+-    if (!chg->sampling_online) {
+-        chg->legacy_cap = 0;
+-        slate_hc_end(chg);
+-    }
+-    if (dedicated) {
+-        reg = dedicated_ua / SMB5_CURR_STEP_UA;
+-        if (cmax)
+-            reg = min_t(u32, reg, cmax / SMB5_CURR_STEP_UA);
+-        if (chg->legacy_cap)
+-            reg = min(reg, chg->legacy_cap);
+-    } else if (online && !cmax && chg->synced &&
+-               !chg->last_cmax && chg->last_reg > SMB5_ICL_MIN_UA / SMB5_CURR_STEP_UA) {
+-        chg->legacy_blocked = true;
+-    }
+-    if (chg->hc && !pd_online && chg->line_tried && !dedicated)
+-        reg = min_t(u32, reg, SMB5_ICL_MIN_UA / SMB5_CURR_STEP_UA);
+-    if (chg->qc_fault && !pd_online && chg->sampling_online) {
+-        reg = min_t(u32, reg, SMB5_ICL_MIN_UA / SMB5_CURR_STEP_UA);
+-        if (chg->qc_retries < 3)
+-            chg->synced = false;
+-    }
+-    if (chg->synced && online == chg->last_online && usb_type == chg->last_type &&
++	if (hvdcp_off && online == 1 && usb_type == POWER_SUPPLY_USB_TYPE_C &&
++	    valid_5v && zero_current && chg->sampling_online && !chg->legacy_blocked &&
++	    time_after_eq(jiffies, chg->attach_time + msecs_to_jiffies(1000)))
++		dedicated = slate_confirmed_port(chg);
++
++	reg = slate_icl_steps(cmax, pd_online, pps,
++			      hvdcp_off && valid_5v && online == 1 &&
++			      usb_type == POWER_SUPPLY_USB_TYPE_C, dedicated);
++	mutex_lock(&chg->icl_lock);
++	if (!chg->sampling_online)
++		chg->legacy_cap = 0;
++	if (!pd_online)
++		slate_hc_end(chg);
++	if (!pd_online && chg->legacy_cap)
++		reg = min(reg, chg->legacy_cap);
++	if (!dedicated && online && !cmax && chg->synced && !chg->last_cmax &&
++	    chg->last_reg > SMB5_ICL_MIN_UA / SMB5_CURR_STEP_UA)
++		chg->legacy_blocked = true;
++
++	if (chg->synced && online == chg->last_online && usb_type == chg->last_type &&
+ 	    vmax == chg->last_vmax && cmax == chg->last_cmax && reg == chg->last_reg) {
+ 		mutex_unlock(&chg->icl_lock);
+ 		goto monitor;
+@@ -1014,14 +715,6 @@
+ 		schedule_delayed_work(&chg->pd_work, msecs_to_jiffies(1000));
+ 		goto put;
+ 	}
+-    if (chg->qc_fault && !pd_online && chg->sampling_online &&
+-        chg->qc_retries < 3 && reg == SMB5_ICL_MIN_UA / SMB5_CURR_STEP_UA &&
+-        slate_qc_wired(chg)) {
+-        chg->qc_retries++;
+-        if (chg->hc)
+-            slate_hc_begin(chg);
+-        mod_delayed_work(system_percpu_wq, &chg->pd_work, msecs_to_jiffies(250));
+-    }
+     if (pps && !slate_hc_begin(chg))
+         dev_warn_ratelimited(chg->dev, "SlateICL PPS limit not confirmed\n");
+     chg->last_online = online;
+@@ -1180,8 +873,7 @@
+ 		val->intval = reg * SMB5_CURR_STEP_UA;
+ 		return 0;
+ 	case POWER_SUPPLY_PROP_VOLTAGE_MAX:
+-		val->intval = chg->pd_online ? chg->pd_volt_max_uv :
+-            max(5000000, READ_ONCE(chg->qc_uv));
++		val->intval = chg->pd_online ? chg->pd_volt_max_uv : 5000000;
+ 		return 0;
+ 	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT_MAX:
+ 		ret = pm8150b_read_reg(chg, SMB5_CHGR_FCC_CFG, &reg);
+@@ -1216,9 +908,10 @@
+ 	/* Preserve a lower explicit cap across repeated contract notifications. */
+ 	mutex_lock(&chg->icl_lock);
+ 	chg->legacy_cap = reg;
+-    if (chg->synced) {
+-        reg = min(reg, chg->last_reg);
+-    }
++	if (chg->synced)
++		reg = min(reg, chg->last_reg);
++	else
++		reg = min_t(u32, reg, SMB5_ICL_MIN_UA / SMB5_CURR_STEP_UA);
+ 	ret = regmap_write(chg->regmap, chg->base + SMB5_USBIN_ICL_CFG, reg);
+ 	mutex_unlock(&chg->icl_lock);
+ 	return ret;
+@@ -1307,6 +1000,11 @@
+ 		chg->usbin_i = NULL;
+ 	}
+ 
++	if (!slate_disable_hvdcp(chg))
++		dev_warn(dev, "HVDCP disable failed at probe, will retry\n");
++	else
++		dev_info(dev, "TB371FC PD1: HVDCP disabled, non-PD limit 5V/2A\n");
++
+ 	mutex_init(&chg->icl_lock);
+ 	psy_cfg.drv_data = chg;
+ 	psy_cfg.fwnode = dev_fwnode(dev);
+@@ -1345,7 +1043,6 @@
+ 	power_supply_unreg_notifier(&chg->psy_nb);
+ 	disable_delayed_work_sync(&chg->pd_work);
+     disable_delayed_work_sync(&chg->attach_work);
+-	slate_qc_stop(chg);
+     slate_route_off(chg);
+     slate_hc_end(chg);
+ 	pm8150b_sync_allow(chg, false, false);

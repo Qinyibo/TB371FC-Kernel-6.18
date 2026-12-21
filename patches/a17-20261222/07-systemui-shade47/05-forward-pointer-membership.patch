@@ -1,0 +1,26 @@
+--- a/packages/SystemUI/src/com/android/systemui/statusbar/pipeline/shared/ui/composable/StatusBarRoot.kt
++++ b/packages/SystemUI/src/com/android/systemui/statusbar/pipeline/shared/ui/composable/StatusBarRoot.kt
+@@ -1053,14 +1053,19 @@
+                         if (isIntercepting) PointerEventPass.Initial else PointerEventPass.Final
+                     val event = awaitPointerEvent(pass = pass)
+                     val mainChange = event.changes.first()
++                    val canStartDrag = !mainChange.isConsumed
+ 
+                     if (isIntercepting) {
+                         // If we are already intercepting, dispatch and consume.
+                         dispatchAndConsume(event, view)
+-                    } else if (!mainChange.isConsumed) {
+-                        // If not intercepting and the event was not consumed by a child, check if
+-                        // we should start.
+-                        if (mainChange.exceedsTouchSlop(down.position, touchSlop)) {
++                    } else if (
++                        canStartDrag ||
++                            event.motionEvent?.actionMasked == MotionEvent.ACTION_POINTER_DOWN ||
++                            event.motionEvent?.actionMasked == MotionEvent.ACTION_POINTER_UP
++                    ) {
++                        // Like the initial DOWN, pointer changes must be replayed if the drag
++                        // is intercepted later. A consumed change cannot start interception.
++                        if (canStartDrag && mainChange.exceedsTouchSlop(down.position, touchSlop)) {
+                             isIntercepting = true
+ 
+                             // The initial down was consumed, but we are now intercepting a drag.

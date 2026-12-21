@@ -1,0 +1,134 @@
+--- a/include/net/netns/conntrack.h
++++ b/include/net/netns/conntrack.h
+@@ -53,19 +53,6 @@
+ };
+ #endif
+ 
+-#ifdef CONFIG_NF_CT_PROTO_GRE
+-enum gre_conntrack {
+-	GRE_CT_UNREPLIED,
+-	GRE_CT_REPLIED,
+-	GRE_CT_MAX
+-};
+-
+-struct nf_gre_net {
+-	struct list_head	keymap_list;
+-	unsigned int		timeouts[GRE_CT_MAX];
+-};
+-#endif
+-
+ struct nf_ip_net {
+ 	struct nf_generic_net   generic;
+ 	struct nf_tcp_net	tcp;
+@@ -74,9 +61,6 @@
+ 	struct nf_icmp_net	icmpv6;
+ #ifdef CONFIG_NF_CT_PROTO_SCTP
+ 	struct nf_sctp_net	sctp;
+-#endif
+-#ifdef CONFIG_NF_CT_PROTO_GRE
+-	struct nf_gre_net	gre;
+ #endif
+ };
+ 
+--- a/include/net/netfilter/nf_conntrack.h
++++ b/include/net/netfilter/nf_conntrack.h
+@@ -49,6 +49,19 @@
+ 	struct hlist_nulls_head dying_list;
+ };
+ 
++#ifdef CONFIG_NF_CT_PROTO_GRE
++enum gre_conntrack {
++	GRE_CT_UNREPLIED,
++	GRE_CT_REPLIED,
++	GRE_CT_MAX
++};
++
++struct nf_gre_net {
++	struct list_head	keymap_list;
++	unsigned int		timeouts[GRE_CT_MAX];
++};
++#endif
++
+ struct nf_conntrack_net {
+ 	/* only used when new connection is allocated: */
+ 	atomic_t count;
+@@ -63,6 +76,9 @@
+ #endif
+ #ifdef CONFIG_NF_CONNTRACK_EVENTS
+ 	struct nf_conntrack_net_ecache ecache;
++#endif
++#ifdef CONFIG_NF_CT_PROTO_GRE
++	struct nf_gre_net	gre;
+ #endif
+ };
+ 
+--- a/include/net/netfilter/nf_conntrack_l4proto.h
++++ b/include/net/netfilter/nf_conntrack_l4proto.h
+@@ -227,7 +227,7 @@
+ #ifdef CONFIG_NF_CT_PROTO_GRE
+ static inline struct nf_gre_net *nf_gre_pernet(struct net *net)
+ {
+-	return &net->ct.nf_ct_proto.gre;
++	return &nf_ct_pernet(net)->gre;
+ }
+ #endif
+ 
+--- a/net/netfilter/nf_conntrack_proto_gre.c
++++ b/net/netfilter/nf_conntrack_proto_gre.c
+@@ -50,11 +50,6 @@
+ /* used when expectation is added */
+ static DEFINE_SPINLOCK(keymap_lock);
+ 
+-static inline struct nf_gre_net *gre_pernet(struct net *net)
+-{
+-	return &net->ct.nf_ct_proto.gre;
+-}
+-
+ static inline int gre_key_cmpfn(const struct nf_ct_gre_keymap *km,
+ 				const struct nf_conntrack_tuple *t)
+ {
+@@ -68,7 +63,7 @@
+ /* look up the source key for a given tuple */
+ static __be16 gre_keymap_lookup(struct net *net, struct nf_conntrack_tuple *t)
+ {
+-	struct nf_gre_net *net_gre = gre_pernet(net);
++	struct nf_gre_net *net_gre = nf_gre_pernet(net);
+ 	struct nf_ct_gre_keymap *km;
+ 	__be16 key = 0;
+ 
+@@ -90,7 +85,7 @@
+ 			 struct nf_conntrack_tuple *t)
+ {
+ 	struct net *net = nf_ct_net(ct);
+-	struct nf_gre_net *net_gre = gre_pernet(net);
++	struct nf_gre_net *net_gre = nf_gre_pernet(net);
+ 	struct nf_ct_pptp_master *ct_pptp_info = nfct_help_data(ct);
+ 	struct nf_ct_gre_keymap **kmp, *km;
+ 
+@@ -195,7 +190,7 @@
+ 
+ static unsigned int *gre_get_timeouts(struct net *net)
+ {
+-	return gre_pernet(net)->timeouts;
++	return nf_gre_pernet(net)->timeouts;
+ }
+ 
+ /* Returns verdict for packet, and may modify conntrack */
+@@ -249,7 +244,7 @@
+ 				     struct net *net, void *data)
+ {
+ 	unsigned int *timeouts = data;
+-	struct nf_gre_net *net_gre = gre_pernet(net);
++	struct nf_gre_net *net_gre = nf_gre_pernet(net);
+ 
+ 	if (!timeouts)
+ 		timeouts = gre_get_timeouts(net);
+@@ -293,7 +288,7 @@
+ 
+ void nf_conntrack_gre_init_net(struct net *net)
+ {
+-	struct nf_gre_net *net_gre = gre_pernet(net);
++	struct nf_gre_net *net_gre = nf_gre_pernet(net);
+ 	int i;
+ 
+ 	INIT_LIST_HEAD(&net_gre->keymap_list);

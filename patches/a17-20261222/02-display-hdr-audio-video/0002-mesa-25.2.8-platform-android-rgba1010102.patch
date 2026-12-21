@@ -1,0 +1,13 @@
+--- /var/tmp/m25_pa.c.orig	2026-12-21 07:49:11.793943949 +0000
++++ /var/tmp/gpu17-1221-fc-r5/mesa-25.2.8/src/egl/drivers/dri2/platform_android.c	2026-12-21 07:49:11.802571816 +0000
+@@ -793,6 +793,10 @@
+        * visual if it turns out RGBA visual is not available.
+        */
+       {HAL_PIXEL_FORMAT_BGRA_8888, PIPE_FORMAT_BGRA8888_UNORM},
++      /* Keep 10-bit visuals after 8-bit so legacy apps matching only color
++       * sizes still select RGBA_8888 first.
++       */
++      {HAL_PIXEL_FORMAT_RGBA_1010102, PIPE_FORMAT_R10G10B10A2_UNORM},
+    };
+ 
+    unsigned int format_count[ARRAY_SIZE(visuals)] = {0};

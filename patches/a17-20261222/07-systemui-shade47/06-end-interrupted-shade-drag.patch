@@ -1,0 +1,99 @@
+--- a/packages/SystemUI/src/com/android/systemui/statusbar/pipeline/shared/ui/composable/StatusBarRoot.kt
++++ b/packages/SystemUI/src/com/android/systemui/statusbar/pipeline/shared/ui/composable/StatusBarRoot.kt
+@@ -1037,7 +1037,22 @@
+             val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Final)
+ 
+             val cachedEvents = mutableListOf<MotionEvent>()
+-            var isIntercepting = false
++            var lastForwarded: MotionEvent? = null
++
++            fun dispatch(motion: MotionEvent) {
++                val result = view.dispatchTouchEvent(motion)
++                TouchLogger.logDispatchTouch("StatusBarRoot", motion, result)
++            }
++
++            fun dispatchAndConsume(event: PointerEvent) {
++                event.motionEvent?.let { motion ->
++                    val copy = MotionEvent.obtain(motion)
++                    lastForwarded?.recycle()
++                    lastForwarded = copy
++                    dispatch(copy)
++                }
++                event.changes.forEach { it.consume() }
++            }
+ 
+             // Always cache the down event.
+             currentEvent.motionEvent?.let {
+@@ -1049,6 +1064,7 @@
+             try {
+                 // Loop to process events for the current gesture.
+                 do {
++                    val isIntercepting = lastForwarded != null
+                     val pass =
+                         if (isIntercepting) PointerEventPass.Initial else PointerEventPass.Final
+                     val event = awaitPointerEvent(pass = pass)
+@@ -1056,13 +1072,11 @@
+ 
+                     if (isIntercepting) {
+                         // If we are already intercepting, dispatch and consume.
+-                        dispatchAndConsume(event, view)
++                        dispatchAndConsume(event)
+                     } else if (!mainChange.isConsumed) {
+                         // If not intercepting and the event was not consumed by a child, check if
+                         // we should start.
+                         if (mainChange.exceedsTouchSlop(down.position, touchSlop)) {
+-                            isIntercepting = true
+-
+                             // The initial down was consumed, but we are now intercepting a drag.
+                             // Re-trigger the down callback to ensure the expansion intent is set.
+                             onDragStarted(down.position, size)
+@@ -1073,7 +1087,7 @@
+                                 TouchLogger.logDispatchTouch("StatusBarRoot(cached)", it, result)
+                             }
+                             // ...and the current event, then consume it.
+-                            dispatchAndConsume(event, view)
++                            dispatchAndConsume(event)
+                         } else {
+                             // Slop not exceeded, just cache the event.
+                             event.motionEvent?.let {
+@@ -1089,25 +1103,25 @@
+                     // multi-touch gestures.
+                 } while (event.changes.any { it.pressed })
+             } finally {
+-                // Ensure all cached events are recycled at the end of the gesture.
+                 cachedEvents.forEach { it.recycle() }
++                // Compose cancellation can end the gesture without a backing MotionEvent.
++                // End only a drag that this modifier forwarded, keeping its actual pointer IDs.
++                lastForwarded?.let { last ->
++                    try {
++                        if (
++                            last.actionMasked != MotionEvent.ACTION_UP &&
++                                last.actionMasked != MotionEvent.ACTION_CANCEL
++                        ) {
++                            last.action = MotionEvent.ACTION_CANCEL
++                            dispatch(last)
++                        }
++                    } finally {
++                        last.recycle()
++                    }
++                }
+             }
+         }
+     }
+-
+-/** Helper to dispatch a copy of the MotionEvent and consume all PointerChanges. */
+-private fun dispatchAndConsume(event: PointerEvent, legacyView: View) {
+-    event.motionEvent?.let {
+-        val copy = MotionEvent.obtain(it)
+-        try {
+-            val result = legacyView.dispatchTouchEvent(copy)
+-            TouchLogger.logDispatchTouch("StatusBarRoot", copy, result)
+-        } finally {
+-            copy.recycle()
+-        }
+-    }
+-    event.changes.forEach { it.consume() }
+-}
+ 
+ internal fun PointerInputChange.exceedsTouchSlop(downPosition: Offset, touchSlop: Float): Boolean {
+     return (position - downPosition).getDistance() > touchSlop

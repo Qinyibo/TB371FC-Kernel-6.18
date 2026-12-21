@@ -1,0 +1,12 @@
+--- a/packages/SystemUI/src/com/android/systemui/display/ui/viewmodel/ConnectingDisplayViewModel.kt
++++ b/packages/SystemUI/src/com/android/systemui/display/ui/viewmodel/ConnectingDisplayViewModel.kt
+@@ -124,8 +124,8 @@
+         combine(
+                 debouncedPendingDisplayFlow,
+                 keyguardFlow,
++                kioskModeFlow,
+                 concurrentDisplaysInProgressFlow,
+-                kioskModeFlow,
+             ) { pendingDisplay, isKeyguardShowing, isInKioskMode, concurrentDisplaysInProgress ->
+                 if (pendingDisplay == null) {
+                     dismissDialog()

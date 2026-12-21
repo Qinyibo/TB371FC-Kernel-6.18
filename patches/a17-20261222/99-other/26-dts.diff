@@ -1,0 +1,52 @@
+--- a/board.dts
++++ b/board.dts
+@@ -4850,21 +4850,6 @@
+ 				#address-cells = <0x01>;
+ 				reg = <0x04 0x00>;
+ 				compatible = "qcom,pm8150l", "qcom,spmi-pmic";
+-
+-				led-controller@d300 {
+-					status = "okay";
+-					reg = <0xd300>;
+-					compatible = "qcom,pm8150l-flash-led", "qcom,spmi-flash-led";
+-
+-					led-0 {
+-						flash-max-timeout-us = <0x138800>;
+-						flash-max-microamp = <0xf4240>;
+-						led-max-microamp = <0x493e0>;
+-						led-sources = <0x01>;
+-						color = <0x00>;
+-						function = "flash";
+-					};
+-				};
+ 			};
+ 
+ 			pmic@2 {
+@@ -4954,6 +4939,27 @@
+ 						reg = <0x08>;
+ 						qcom,pre-scaling = <0x01 0x10>;
+ 						label = "usb_in_v_16";
++					};
++				};
++			};
++
++			pmic@5 {
++				compatible = "qcom,pm8150l", "qcom,spmi-pmic";
++				reg = <0x05 0x00>;
++				#address-cells = <0x01>;
++				#size-cells = <0x00>;
++
++				led-controller@d300 {
++					compatible = "qcom,pm8150l-flash-led", "qcom,spmi-flash-led";
++					reg = <0xd300>;
++					status = "okay";
++
++					led-0 {
++						color = <0x00>;
++						function = "torch";
++						default-state = "off";
++						led-sources = <0x01>;
++						led-max-microamp = <0xc350>;
+ 					};
+ 				};
+ 			};

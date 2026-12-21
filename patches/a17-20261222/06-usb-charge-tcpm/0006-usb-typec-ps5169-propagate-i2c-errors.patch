@@ -1,0 +1,307 @@
+Subject: [PATCH] usb: typec: ps5169: handle I2C errors and retry state
+
+Propagate regmap failures from mode programming and probe-time equalization.
+Invalidate cached Type-C state after partial writes so the next callback
+retries programming, and compare SVID as part of the retimer state.
+Complete equalization before exposing Type-C callbacks. Program all gain bits
+with one register update instead of three separate read-modify-write cycles.
+
+Apply after patches/peripherals/0005-usb-typec-stage-ps5169-redriver-driver.patch.
+
+--- a/drivers/usb/typec/mux/ps5169.c
++++ b/drivers/usb/typec/mux/ps5169.c
+@@ -194,6 +194,7 @@
+ 	unsigned int usb_tx_eq_level;
+ 
+ 	bool tune_lfps;
++	bool config_valid;
+ 
+ 	bool dp_set_gain;
+ 	bool usb_rx_set_gain;
+@@ -211,91 +212,64 @@
+ 	/* Accesses only done under ps5169->lock */
+ 	.disable_locking = true,
+ };
+-
+-static void ps5169_write(struct redriver *ps5169, unsigned int reg, unsigned int val)
+-{
+-	regmap_write(ps5169->regmap, reg, val);
+-
+-	if (val & PS5169_CONFIG_DP_EN_BIT) {
+-		/* Clearing this bit will enable the AUX channel */
+-		regmap_clear_bits(ps5169->regmap, PS5169_AUX_MONITORING_REG,
+-				  PS5169_AUX_MONITORING_BIT);
+-		/* Setting this bit will set a high HPD level */
+-		regmap_set_bits(ps5169->regmap, PS5169_HPD_LEVEL_REG, PS5169_HPD_LEVEL_BIT);
+-	} else {
+-		/* Setting this bit will disable the AUX channel */
+-		regmap_set_bits(ps5169->regmap, PS5169_AUX_MONITORING_REG,
+-				PS5169_AUX_MONITORING_BIT);
+-		/* Clearing this bit will set a low HPD level */
+-		regmap_clear_bits(ps5169->regmap, PS5169_HPD_LEVEL_REG, PS5169_HPD_LEVEL_BIT);
+-	}
+-
+-	if (ps5169->tune_lfps) {
+-		if (val & PS5169_CONFIG_USB3_EN_BIT) {
+-			/* Setting these bits will enable a 50 ohm termination on USB RX */
+-			regmap_set_bits(ps5169->regmap, PS5169_USB_RX1_LFPS_REG,
+-					PS5169_USB_RX_LFPS_50_OHM_BIT);
+-			regmap_set_bits(ps5169->regmap, PS5169_USB_RX2_LFPS_REG,
+-					PS5169_USB_RX_LFPS_50_OHM_BIT);
+-		} else {
+-			/* Clearing these bits will disable a 50 ohm termination on USB RX */
+-			regmap_clear_bits(ps5169->regmap, PS5169_USB_RX1_LFPS_REG,
+-					  PS5169_USB_RX_LFPS_50_OHM_BIT);
+-			regmap_clear_bits(ps5169->regmap, PS5169_USB_RX2_LFPS_REG,
+-					  PS5169_USB_RX_LFPS_50_OHM_BIT);
+-		}
+-	}
+-}
+ 
+ static int ps5169_set(struct redriver *ps5169)
+ {
+-	bool reverse = (ps5169->orientation == TYPEC_ORIENTATION_REVERSE);
+ 	unsigned int val = PS5169_CONFIG_BASE_BIT;
++	bool dp, usb;
++	int ret;
+ 
+ 	switch (ps5169->mode) {
+ 	case TYPEC_STATE_SAFE:
+-		ps5169_write(ps5169, PS5169_CONFIG_REG, val);
+-
+-		return 0;
+-
++		break;
+ 	case TYPEC_STATE_USB:
+ 		val |= PS5169_CONFIG_USB3_EN_BIT;
+-		if (reverse)
+-			val |= PS5169_CONFIG_REVERSE_BIT;
+-		ps5169_write(ps5169, PS5169_CONFIG_REG, val);
+-
+-		return 0;
+-
++		break;
+ 	default:
+ 		if (ps5169->svid != USB_TYPEC_DP_SID)
+ 			return -EINVAL;
+ 
+-		break;
++		switch (ps5169->mode) {
++		case TYPEC_DP_STATE_C:
++		case TYPEC_DP_STATE_E:
++			val |= PS5169_CONFIG_DP_EN_BIT;
++			break;
++		case TYPEC_DP_STATE_D:
++			val |= PS5169_CONFIG_DP_EN_BIT | PS5169_CONFIG_USB3_EN_BIT;
++			break;
++		default:
++			return -EOPNOTSUPP;
++		}
+ 	}
+ 
+-	switch (ps5169->mode) {
+-	case TYPEC_DP_STATE_C:
+-	case TYPEC_DP_STATE_E:
+-		val |= PS5169_CONFIG_DP_EN_BIT;
+-		if (reverse)
+-			val |= PS5169_CONFIG_REVERSE_BIT;
+-		ps5169_write(ps5169, PS5169_CONFIG_REG, val);
++	if (val != PS5169_CONFIG_BASE_BIT &&
++	    ps5169->orientation == TYPEC_ORIENTATION_REVERSE)
++		val |= PS5169_CONFIG_REVERSE_BIT;
+ 
+-		break;
++	dp = val & PS5169_CONFIG_DP_EN_BIT;
++	usb = val & PS5169_CONFIG_USB3_EN_BIT;
++	ret = regmap_write(ps5169->regmap, PS5169_CONFIG_REG, val);
++	if (ret)
++		return ret;
+ 
+-	case TYPEC_DP_STATE_D:
+-		val |= PS5169_CONFIG_DP_EN_BIT | PS5169_CONFIG_USB3_EN_BIT;
+-		if (reverse)
+-			val |= PS5169_CONFIG_REVERSE_BIT;
+-		ps5169_write(ps5169, PS5169_CONFIG_REG, val);
++	/* Enable AUX and assert HPD only in DP mode. */
++	ret = regmap_assign_bits(ps5169->regmap, PS5169_AUX_MONITORING_REG,
++				 PS5169_AUX_MONITORING_BIT, !dp);
++	if (ret)
++		return ret;
++	ret = regmap_assign_bits(ps5169->regmap, PS5169_HPD_LEVEL_REG,
++				 PS5169_HPD_LEVEL_BIT, dp);
++	if (ret || !ps5169->tune_lfps)
++		return ret;
+ 
+-		break;
++	/* Enable the 50 ohm termination only when USB3 lanes are in use. */
++	ret = regmap_assign_bits(ps5169->regmap, PS5169_USB_RX1_LFPS_REG,
++				 PS5169_USB_RX_LFPS_50_OHM_BIT, usb);
++	if (ret)
++		return ret;
+ 
+-	default:
+-		return -EOPNOTSUPP;
+-	}
+-
+-	return 0;
++	return regmap_assign_bits(ps5169->regmap, PS5169_USB_RX2_LFPS_REG,
++				  PS5169_USB_RX_LFPS_50_OHM_BIT, usb);
+ }
+ 
+ static int ps5169_switch_set(struct typec_switch_dev *sw, enum typec_orientation orientation)
+@@ -309,10 +283,17 @@
+ 
+ 	mutex_lock(&ps5169->lock);
+ 
+-	if (ps5169->orientation != orientation) {
+-		ps5169->orientation = orientation;
++	if (ps5169->orientation != orientation || !ps5169->config_valid) {
++		enum typec_orientation old_orientation = ps5169->orientation;
+ 
++		ps5169->orientation = orientation;
+ 		ret = ps5169_set(ps5169);
++		if (ret) {
++			ps5169->orientation = old_orientation;
++			ps5169->config_valid = false;
++		} else {
++			ps5169->config_valid = true;
++		}
+ 	}
+ 
+ 	mutex_unlock(&ps5169->lock);
+@@ -324,19 +305,26 @@
+ {
+ 	struct redriver *ps5169 = typec_retimer_get_drvdata(retimer);
+ 	struct typec_mux_state mux_state;
++	unsigned int svid = state->alt ? state->alt->svid : 0;
+ 	int ret = 0;
+ 
+ 	mutex_lock(&ps5169->lock);
+ 
+-	if (ps5169->mode != state->mode) {
+-		ps5169->mode = state->mode;
++	if (ps5169->mode != state->mode || ps5169->svid != svid ||
++	    !ps5169->config_valid) {
++		unsigned long old_mode = ps5169->mode;
++		unsigned int old_svid = ps5169->svid;
+ 
+-		if (state->alt)
+-			ps5169->svid = state->alt->svid;
+-		else
+-			ps5169->svid = 0; // No SVID
+-
++		ps5169->mode = state->mode;
++		ps5169->svid = svid;
+ 		ret = ps5169_set(ps5169);
++		if (ret) {
++			ps5169->mode = old_mode;
++			ps5169->svid = old_svid;
++			ps5169->config_valid = false;
++		} else {
++			ps5169->config_valid = true;
++		}
+ 	}
+ 
+ 	mutex_unlock(&ps5169->lock);
+@@ -385,38 +373,55 @@
+ 	return 0;
+ }
+ 
+-static void ps5169_init(struct redriver *ps5169)
++static int ps5169_init(struct redriver *ps5169)
+ {
+-	int i;
++	unsigned int gain = 0;
++	int i, ret;
+ 
+ 	/* DP equalization */
+-	if (ps5169->dp_eq_level != U32_MAX)
+-		for (i = 0; i < PS5169_DP_EQ_REG_COUNT; i++)
+-			regmap_update_bits(ps5169->regmap, ps5169_dp_eq_reg[i],
+-					   ps5169_dp_eq_mask[i],
+-					   ps5169_dp_eq_val[ps5169->dp_eq_level][i]);
++	if (ps5169->dp_eq_level != U32_MAX) {
++		for (i = 0; i < PS5169_DP_EQ_REG_COUNT; i++) {
++			ret = regmap_update_bits(ps5169->regmap, ps5169_dp_eq_reg[i],
++						 ps5169_dp_eq_mask[i],
++						 ps5169_dp_eq_val[ps5169->dp_eq_level][i]);
++			if (ret)
++				return ret;
++		}
++	}
+ 
+ 	/* USB RX equalization */
+-	if (ps5169->usb_rx_eq_level != U32_MAX)
+-		for (i = 0; i < PS5169_USB_RX_EQ_REG_COUNT; i++)
+-			regmap_update_bits(ps5169->regmap, ps5169_usb_rx_eq_reg[i],
+-					   ps5169_usb_rx_eq_mask[i],
+-					   ps5169_usb_rx_eq_val[ps5169->usb_rx_eq_level][i]);
++	if (ps5169->usb_rx_eq_level != U32_MAX) {
++		for (i = 0; i < PS5169_USB_RX_EQ_REG_COUNT; i++) {
++			ret = regmap_update_bits(ps5169->regmap, ps5169_usb_rx_eq_reg[i],
++						 ps5169_usb_rx_eq_mask[i],
++						 ps5169_usb_rx_eq_val[ps5169->usb_rx_eq_level][i]);
++			if (ret)
++				return ret;
++		}
++	}
+ 
+ 	/* USB TX equalization */
+-	if (ps5169->usb_tx_eq_level != U32_MAX)
+-		for (i = 0; i < PS5169_USB_TX_EQ_REG_COUNT; i++)
+-			regmap_update_bits(ps5169->regmap, ps5169_usb_tx_eq_reg[i],
+-					   ps5169_usb_tx_eq_mask[i],
+-					   ps5169_usb_tx_eq_val[ps5169->usb_tx_eq_level][i]);
++	if (ps5169->usb_tx_eq_level != U32_MAX) {
++		for (i = 0; i < PS5169_USB_TX_EQ_REG_COUNT; i++) {
++			ret = regmap_update_bits(ps5169->regmap, ps5169_usb_tx_eq_reg[i],
++						 ps5169_usb_tx_eq_mask[i],
++						 ps5169_usb_tx_eq_val[ps5169->usb_tx_eq_level][i]);
++			if (ret)
++				return ret;
++		}
++	}
+ 
+-	/* If these bits are assigned a -0.9 dB gain will be set on the corresponding channels */
+-	regmap_assign_bits(ps5169->regmap, PS5169_GAIN_REG, PS5169_GAIN_DP_BIT,
+-			   ps5169->dp_set_gain);
+-	regmap_assign_bits(ps5169->regmap, PS5169_GAIN_REG, PS5169_GAIN_USB_RX_BIT,
+-			   ps5169->usb_rx_set_gain);
+-	regmap_assign_bits(ps5169->regmap, PS5169_GAIN_REG, PS5169_GAIN_USB_TX_BIT,
+-			   ps5169->usb_tx_set_gain);
++	/* Apply all configured gain bits with one register update. */
++	if (ps5169->dp_set_gain)
++		gain |= PS5169_GAIN_DP_BIT;
++	if (ps5169->usb_rx_set_gain)
++		gain |= PS5169_GAIN_USB_RX_BIT;
++	if (ps5169->usb_tx_set_gain)
++		gain |= PS5169_GAIN_USB_TX_BIT;
++
++	return regmap_update_bits(ps5169->regmap, PS5169_GAIN_REG,
++				  PS5169_GAIN_DP_BIT | PS5169_GAIN_USB_RX_BIT |
++				  PS5169_GAIN_USB_TX_BIT, gain);
+ }
+ 
+ static int ps5169_probe(struct i2c_client *client)
+@@ -514,6 +519,12 @@
+ 	ps5169->usb_rx_set_gain = device_property_read_bool(dev, "parade,usb-rx-set-gain");
+ 	ps5169->usb_tx_set_gain = device_property_read_bool(dev, "parade,usb-tx-set-gain");
+ 
++	ret = ps5169_init(ps5169);
++	if (ret) {
++		dev_err_probe(dev, ret, "Failed to program equalization and gain\n");
++		goto vcc_disable;
++	}
++
+ 	ret = drm_aux_bridge_register(dev);
+ 	if (ret) {
+ 		dev_err(dev, "Failed to register aux_bridge\n");
+@@ -545,8 +556,6 @@
+ 		goto switch_unregister;
+ 	}
+ 
+-	ps5169_init(ps5169);
+-
+ 	i2c_set_clientdata(client, ps5169);
+ 
+ 	return 0;

@@ -1,0 +1,15 @@
+--- a/device/lenovo/tb371fc/device.mk
++++ b/device/lenovo/tb371fc/device.mk
+@@ -1,6 +1,7 @@
+ PRODUCT_PACKAGES += TB371FCFramework TB371FCSettings TB371FCLauncher TB371FCWifi
+ 
+ PRODUCT_COPY_FILES += \
++    device/lenovo/tb371fc/wifi/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf \
+     device/lenovo/tb371fc/task_profiles.json:$(TARGET_COPY_OUT_VENDOR)/etc/task_profiles.json
+ 
+ # Use each service's Soong-owned init and VINTF fragments.
+--- /dev/null
++++ b/device/lenovo/tb371fc/wifi/wpa_supplicant_overlay.conf
+@@ -0,0 +1,2 @@
++wowlan_triggers=disconnect gtk_rekey_failure
++wowlan_disconnect_on_deinit=1

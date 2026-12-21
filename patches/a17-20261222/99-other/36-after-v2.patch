@@ -1,0 +1,124 @@
+--- a/drivers/gpu/drm/msm/dp/dp_ctrl.c
++++ b/drivers/gpu/drm/msm/dp/dp_ctrl.c
+@@ -1741,7 +1741,9 @@
+ 	if (!ctrl->core_clks_on) {
+ 		drm_dbg_dp(ctrl->drm_dev, "Enable core clks before link clks\n");
+ 
+-		msm_dp_ctrl_core_clk_enable(msm_dp_ctrl);
++		ret = msm_dp_ctrl_core_clk_enable(msm_dp_ctrl);
++		if (ret)
++			return ret;
+ 	}
+ 
+ 	ret = clk_bulk_prepare_enable(ctrl->num_link_clks, ctrl->link_clks);
+@@ -2513,14 +2515,14 @@
+ 		ret = msm_dp_ctrl_enable_mainlink_clocks(ctrl);
+ 		if (ret) {
+ 			DRM_ERROR("Failed to start link clocks. ret=%d\n", ret);
+-			goto end;
++			return ret;
+ 		}
+ 	}
+ 
+ 	ret = clk_set_rate(ctrl->pixel_clk, pixel_rate * 1000);
+ 	if (ret) {
+ 		DRM_ERROR("Failed to set pixel clock rate. ret=%d\n", ret);
+-		goto end;
++		goto err_link;
+ 	}
+ 
+ 	if (ctrl->stream_clks_on) {
+@@ -2529,7 +2531,7 @@
+ 		ret = clk_prepare_enable(ctrl->pixel_clk);
+ 		if (ret) {
+ 			DRM_ERROR("Failed to start pixel clocks. ret=%d\n", ret);
+-			goto end;
++			goto err_link;
+ 		}
+ 		ctrl->stream_clks_on = true;
+ 	}
+@@ -2540,11 +2542,7 @@
+ 			DRM_ERROR("Link retrain failed. ret=%d\n", ret);
+ 
+ 			msm_dp_ctrl_clear_training_pattern(ctrl, DP_PHY_DPRX);
+-			if (ctrl->stream_clks_on) {
+-				clk_disable_unprepare(ctrl->pixel_clk);
+-				ctrl->stream_clks_on = false;
+-			}
+-			goto end;
++			goto err_link;
+ 		}
+ 	}
+ 
+@@ -2572,13 +2570,18 @@
+ 
+ 	ret = msm_dp_ctrl_wait4video_ready(ctrl);
+ 	if (ret)
+-		return ret;
++		goto err_link;
+ 
+ 	mainlink_ready = msm_dp_ctrl_mainlink_ready(ctrl);
+ 	drm_dbg_dp(ctrl->drm_dev,
+ 		"mainlink %s\n", mainlink_ready ? "READY" : "NOT READY");
+ 
+-end:
++	return 0;
++
++err_link:
++	/* The bridge will skip display_disable() for an unpowered stream. */
++	msm_dp_ctrl_off(msm_dp_ctrl);
++	dev_pm_opp_set_rate(ctrl->dev, 0);
+ 	return ret;
+ }
+ 
+--- a/drivers/gpu/drm/msm/dp/dp_display.c
++++ b/drivers/gpu/drm/msm/dp/dp_display.c
+@@ -1626,18 +1626,27 @@
+ 		force_link_train = true;
+ 	}
+ 
+-	msm_dp_display_enable(msm_dp_display, force_link_train);
++	rc = msm_dp_display_enable(msm_dp_display, force_link_train);
++	if (rc) {
++		DRM_ERROR("DP stream enable failed, rc=%d\n", rc);
++		msm_dp_display_host_phy_exit(msm_dp_display);
++		msm_dp_display->hpd_state = ST_DISPLAY_OFF;
++		goto out_unlock;
++	}
+ 
+ 	rc = msm_dp_display_post_enable(dp);
+ 	if (rc) {
+ 		DRM_ERROR("DP display post enable failed, rc=%d\n", rc);
+ 		msm_dp_display_disable(msm_dp_display);
++		msm_dp_display->hpd_state = ST_DISPLAY_OFF;
++		goto out_unlock;
+ 	}
+ 
+ 	/* completed connection */
+ 	msm_dp_display->hpd_state = ST_CONNECTED;
+ 
+ 	drm_dbg_dp(dp->drm_dev, "type=%d Done\n", dp->connector_type);
++out_unlock:
+ 	mutex_unlock(&msm_dp_display->event_mutex);
+ }
+ 
+@@ -1682,6 +1691,11 @@
+ 
+ 	mutex_lock(&msm_dp_display->event_mutex);
+ 
++	/* A failed stream was already unwound, possibly followed by unplug. */
++	if (!dp->power_on && (msm_dp_display->hpd_state == ST_DISPLAY_OFF ||
++			      msm_dp_display->hpd_state == ST_DISCONNECTED))
++		goto out_put;
++
+ 	hpd_state = msm_dp_display->hpd_state;
+ 	if (hpd_state != ST_DISCONNECT_PENDING && hpd_state != ST_CONNECTED)
+ 		drm_dbg_dp(dp->drm_dev, "type=%d wrong hpd_state=%d\n",
+@@ -1699,6 +1713,7 @@
+ 
+ 	drm_dbg_dp(dp->drm_dev, "type=%d Done\n", dp->connector_type);
+ 
++out_put:
+ 	pm_runtime_put_sync(&dp->pdev->dev);
+ 	mutex_unlock(&msm_dp_display->event_mutex);
+ }

@@ -1,0 +1,21 @@
+--- a/device/lenovo/tb371fc/fingerprint/Android.bp
++++ b/device/lenovo/tb371fc/fingerprint/Android.bp
+@@ -34,6 +34,8 @@
+ 
+ cc_library_shared {
+     name: "libion.tb371fc",
++    // Standalone SystemUI build only. Never package vendor with this edit.
++    installable: false,
+     stem: "libion",
+     overrides: ["libion"],
+     vendor: true,
+--- a/hardware/libhardware/modules/fingerprint/Android.bp
++++ b/hardware/libhardware/modules/fingerprint/Android.bp
+@@ -23,6 +23,7 @@
+ 
+ cc_library_shared {
+     name: "fingerprint.default",
++    installable: false,
+     relative_install_path: "hw",
+     proprietary: true,
+     srcs: ["fingerprint.c"],

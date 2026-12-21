@@ -1,0 +1,65 @@
+--- a/drivers/usb/dwc3/gadget.c
++++ b/drivers/usb/dwc3/gadget.c
+@@ -930,12 +930,18 @@
+ 	}
+ 
+ 	ret = dwc3_gadget_set_ep_config(dep, action);
+-	if (ret)
++	if (ret) {
++		dev_err(dwc->dev, "%s: set_ep_config failed: %d\n",
++			dep->name, ret);
+ 		return ret;
++	}
+ 
+ 	ret = dwc3_gadget_set_xfer_resource(dep);
+-	if (ret)
++	if (ret) {
++		dev_err(dwc->dev, "%s: set_xfer_resource failed: %d\n",
++			dep->name, ret);
+ 		return ret;
++	}
+ 
+ 	if (!(dep->flags & DWC3_EP_ENABLED)) {
+ 		struct dwc3_trb	*trb_st_hw;
+@@ -2802,7 +2808,13 @@
+ 		return ret;
+ 
+ 	dwc3_event_buffers_setup(dwc);
+-	__dwc3_gadget_start(dwc);
++
++	ret = __dwc3_gadget_start(dwc);
++	if (ret) {
++		dev_err(dwc->dev, "failed to start gadget: %d\n", ret);
++		return ret;
++	}
++
+ 	return dwc3_gadget_run_stop(dwc, true);
+ }
+ 
+@@ -2986,7 +2998,7 @@
+ 
+ 	ret = dwc3_gadget_start_config(dwc, 0);
+ 	if (ret) {
+-		dev_err(dwc->dev, "failed to config endpoints\n");
++		dev_err(dwc->dev, "failed to config endpoints: %d\n", ret);
+ 		return ret;
+ 	}
+ 
+@@ -2994,7 +3006,7 @@
+ 	dep->flags = 0;
+ 	ret = __dwc3_gadget_ep_enable(dep, DWC3_DEPCFG_ACTION_INIT);
+ 	if (ret) {
+-		dev_err(dwc->dev, "failed to enable %s\n", dep->name);
++		dev_err(dwc->dev, "failed to enable %s: %d\n", dep->name, ret);
+ 		goto err0;
+ 	}
+ 
+@@ -3002,7 +3014,7 @@
+ 	dep->flags = 0;
+ 	ret = __dwc3_gadget_ep_enable(dep, DWC3_DEPCFG_ACTION_INIT);
+ 	if (ret) {
+-		dev_err(dwc->dev, "failed to enable %s\n", dep->name);
++		dev_err(dwc->dev, "failed to enable %s: %d\n", dep->name, ret);
+ 		goto err1;
+ 	}
+ 

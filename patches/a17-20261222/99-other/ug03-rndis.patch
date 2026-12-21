@@ -1,0 +1,181 @@
+--- a/usb/gadget/UsbGadget.cpp
++++ b/usb/gadget/UsbGadget.cpp
+@@ -42,14 +42,17 @@
+     const char* pid;
+     const char* name;
+     const char* media;
++    bool mediaIsFfs;
+ };
+ constexpr Profile profiles[] = {
+-    {F::NONE, nullptr, "none", nullptr},
+-    {F::ADB, "0x4ee7", "adb", nullptr},
+-    {F::MTP, "0x4ee1", "mtp", "mtp"},
+-    {int64_t(F::MTP) | F::ADB, "0x4ee2", "mtp_adb", "mtp"},
+-    {F::PTP, "0x4ee5", "ptp", "ptp"},
+-    {int64_t(F::PTP) | F::ADB, "0x4ee6", "ptp_adb", "ptp"},
++    {F::NONE, nullptr, "none", nullptr, false},
++    {F::ADB, "0x4ee7", "adb", nullptr, false},
++    {F::MTP, "0x4ee1", "mtp", "mtp", true},
++    {int64_t(F::MTP) | F::ADB, "0x4ee2", "mtp_adb", "mtp", true},
++    {F::PTP, "0x4ee5", "ptp", "ptp", true},
++    {int64_t(F::PTP) | F::ADB, "0x4ee6", "ptp_adb", "ptp", true},
++    {F::RNDIS, "0x4ee3", "rndis", "rndis.gs4", false},
++    {int64_t(F::RNDIS) | F::ADB, "0x4ee4", "rndis_adb", "rndis.gs4", false},
+ };
+ 
+ bool failure(const string& path) {
+@@ -86,36 +89,57 @@
+     return string(root) + "configs/b.1/f" + std::to_string(n);
+ }
+ 
++string functionPath(const char* fn, bool ffs) {
++    return string(root) + "functions/" + (ffs ? "ffs." : "") + fn;
++}
++
++template <typename Fn>
++bool forEachFunction(const Profile& p, Fn&& fn) {
++    if (p.media && !fn(p.media, p.mediaIsFfs)) return false;
++    if ((p.mask & F::ADB) && !fn("adb", true)) return false;
++    return true;
++}
++
+ bool disconnect() {
+     string udc;
+     if (!readValue(string(root) + "UDC", udc)) return false;
+     return udc.empty() || setValue(string(root) + "UDC", "none");
+ }
+ 
++bool removeFunctionLinks(int count) {
++    bool ok = true;
++    for (int i = count; i > 0; --i) {
++        const string link = linkPath(i);
++        if (unlink(link.c_str()) && errno != ENOENT) {
++            failure(link);
++            ok = false;
++        }
++    }
++    return ok;
++}
++
+ bool selectProfile(const Profile& p) {
+-    if (!disconnect()) return false;
+-    for (int i : {2, 1}) {
+-        string link = linkPath(i);
+-        if (unlink(link.c_str()) && errno != ENOENT) return failure(link);
+-    }
++    if (!disconnect() || !removeFunctionLinks(2)) return false;
+     if (p.mask == F::NONE) return true;
+     if (!setValue(string(root) + "idProduct", p.pid) ||
+         !setValue(string(root) + "configs/b.1/strings/0x409/configuration", p.name))
+         return false;
+-    int n = 1;
+-    for (const char* fn : {p.media, (p.mask & F::ADB) ? "adb" : nullptr}) {
+-        if (!fn) continue;
+-        string target = string(root) + "functions/ffs." + fn;
+-        if (symlink(target.c_str(), linkPath(n++).c_str())) return failure(target);
+-    }
+-    return true;
+-}
+-
+-// FunctionFS owns the descriptors. Only bind the UDC when every selected
+-// function is ready, including after adbd or system_server reopens ep0.
++    int linked = 0;
++    const bool selected = forEachFunction(p, [&](const char* fn, bool ffs) {
++        const string target = functionPath(fn, ffs);
++        if (symlink(target.c_str(), linkPath(linked + 1).c_str())) return failure(target);
++        ++linked;
++        return true;
++    });
++    if (!selected) removeFunctionLinks(linked);
++    return selected;
++}
++
++// Only FunctionFS endpoints have a userspace descriptor readiness signal.
+ class Gadget final : public BnUsbGadget {
+     std::mutex lock;
+     std::condition_variable changed;
++    uint64_t generation = 0;
+     const Profile* current = &profiles[0];
+     Status state = Status::FUNCTIONS_NOT_APPLIED;
+ 
+@@ -130,13 +154,14 @@
+             return Status::ERROR;
+         }
+         bool ready = true;
+-        for (const char* fn : {current->media, (current->mask & F::ADB) ? "adb" : nullptr}) {
+-            if (!fn) continue;
+-            string value;
+-            if (!readValue(string(root) + "functions/ffs." + fn + "/ready", value))
+-                return Status::ERROR;
+-            if (value != "1") ready = false;
+-        }
++        if (!forEachFunction(*current, [&](const char* fn, bool ffs) {
++                if (!ffs) return true;
++                string value;
++                if (!readValue(functionPath(fn, ffs) + "/ready", value)) return false;
++                if (value != "1") ready = false;
++                return true;
++            }))
++            return Status::ERROR;
+         if (!ready) return disconnect() ? Status::FUNCTIONS_NOT_APPLIED : Status::ERROR;
+         string udc;
+         if (!readValue(string(root) + "UDC", udc)) return Status::ERROR;
+@@ -160,13 +185,19 @@
+         for (const Profile& p : profiles) {
+             if (p.mask != mask) continue;
+             std::unique_lock guard(lock);
++            const uint64_t request = ++generation;
+             current = selectProfile(p) ? &p : nullptr;
+             state = reconcile();
++            changed.notify_all();
+             if (cb && state == Status::FUNCTIONS_NOT_APPLIED) {
+                 changed.wait_for(guard, std::chrono::milliseconds(timeoutMs),
+-                                 [this] { return state != Status::FUNCTIONS_NOT_APPLIED; });
++                                 [this, request] {
++                                     return request != generation ||
++                                            state != Status::FUNCTIONS_NOT_APPLIED;
++                                 });
+             }
+-            result = state == Status::FUNCTIONS_APPLIED ? Status::SUCCESS : Status::ERROR;
++            result = request == generation && state == Status::FUNCTIONS_APPLIED
++                    ? Status::SUCCESS : Status::ERROR;
+             __android_log_print(ANDROID_LOG_INFO, tag, "%s state=%d", p.name, int(state));
+             break;
+         }
+@@ -175,14 +206,20 @@
+     }
+ 
+     ScopedAStatus getCurrentUsbFunctions(const Callback& cb, int64_t id) override {
+-        std::lock_guard guard(lock);
+-        return cb->getCurrentUsbFunctionsCb(current ? current->mask : F::NONE, state, id);
++        std::unique_lock guard(lock);
++        const int64_t mask = current ? current->mask : F::NONE;
++        const Status result = state;
++        guard.unlock();
++        return cb->getCurrentUsbFunctionsCb(mask, result, id);
+     }
+ 
+     ScopedAStatus reset(const Callback& cb, int64_t id) override {
+-        std::lock_guard guard(lock);
++        std::unique_lock guard(lock);
+         state = disconnect() ? reconcile() : Status::ERROR;
+-        return cb->resetCb(state == Status::FUNCTIONS_APPLIED ? Status::SUCCESS : Status::ERROR, id);
++        const Status result = state == Status::FUNCTIONS_APPLIED ? Status::SUCCESS : Status::ERROR;
++        changed.notify_all();
++        guard.unlock();
++        return cb->resetCb(result, id);
+     }
+ 
+     ScopedAStatus getUsbSpeed(const Callback& cb, int64_t id) override {
+--- a/rootdir/init.tb371fc.gadget.rc
++++ b/rootdir/init.tb371fc.gadget.rc
+@@ -10,6 +10,9 @@
+     mkdir /config/usb_gadget/g1/functions/ffs.adb
+     mkdir /config/usb_gadget/g1/functions/ffs.mtp
+     mkdir /config/usb_gadget/g1/functions/ffs.ptp
++    mkdir /config/usb_gadget/g1/functions/rndis.gs4
++    write /config/usb_gadget/g1/functions/rndis.gs4/os_desc/interface.rndis/compatible_id "RNDIS"
++    write /config/usb_gadget/g1/functions/rndis.gs4/os_desc/interface.rndis/sub_compatible_id "5162001"
+     mkdir /config/usb_gadget/g1/configs/b.1 0770 system system
+     mkdir /config/usb_gadget/g1/configs/b.1/strings/0x409 0770 system system
+     write /config/usb_gadget/g1/configs/b.1/MaxPower 900

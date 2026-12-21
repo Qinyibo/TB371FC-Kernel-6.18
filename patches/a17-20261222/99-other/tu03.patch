@@ -1,0 +1,189 @@
+--- a/src/compiler/isaspec/isa.py
++++ b/src/compiler/isaspec/isa.py
+@@ -455,7 +455,7 @@
+             self.name = 'anon_' + str(isa.anon_expression_count)
+             isa.anon_expression_count = isa.anon_expression_count + 1
+         expr = xml.text.strip()
+-        self.fieldnames = list(set(re.findall(r"{([a-zA-Z0-9_]+)}", expr)))
++        self.fieldnames = list(dict.fromkeys(re.findall(r"{([a-zA-Z0-9_]+)}", expr)))
+         self.expr = re.sub(r"{([a-zA-Z0-9_]+)}", r"\1", expr)
+         dbg("'{}' -> '{}'".format(expr, self.expr))
+ 
+--- a/src/freedreno/fdl/fd6_format_table.c
++++ b/src/freedreno/fdl/fd6_format_table.c
+@@ -378,6 +378,7 @@
+ 
+    _T_(R8_G8B8_420_UNORM, R8_G8B8_2PLANE_420_UNORM, WZYX), /* Gallium NV12 */
+    _T_(G8_B8R8_420_UNORM, R8_G8B8_2PLANE_420_UNORM, WZYX), /* Vulkan NV12 */
++   _T_(X6G10_X6B10X6R10_420_UNORM, P010, WZYX),
+    _T_(G8_B8_R8_420_UNORM, R8_G8_B8_3PLANE_420_UNORM, WZYX),
+ };
+ /* clang-format on */
+--- a/src/freedreno/fdl/fd6_view.cc
++++ b/src/freedreno/fdl/fd6_view.cc
+@@ -44,6 +44,7 @@
+    case PIPE_FORMAT_G8B8_G8R8_UNORM:
+    case PIPE_FORMAT_B8G8_R8G8_UNORM:
+    case PIPE_FORMAT_G8_B8R8_420_UNORM:
++   case PIPE_FORMAT_X6G10_X6B10X6R10_420_UNORM:
+    case PIPE_FORMAT_G8_B8_R8_420_UNORM:
+       /* These formats are currently only used for Vulkan, and border colors
+        * aren't allowed on these formats in Vulkan because, from the
+@@ -245,6 +246,18 @@
+       storage_format = FMT6_32_32_UINT;
+    }
+ 
++   /* Multi-planar descriptors use one address per plane. With UBWC
++    * each address points at the flags preceding the pixel data.
++    */
++   const unsigned planes = util_format_get_num_planes(args->format);
++   uint64_t chroma_addr[2] = {};
++   for (unsigned i = 1; i < planes; i++) {
++      uint32_t offset = ubwc_enabled ?
++         fdl_ubwc_offset(layouts[i], args->base_miplevel, args->base_array_layer) :
++         fdl_surface_offset(layouts[i], args->base_miplevel, args->base_array_layer);
++      chroma_addr[i - 1] = args->iova + offset;
++   }
++
+    view->format = args->format;
+ 
+    memset(view->descriptor, 0, sizeof(view->descriptor));
+@@ -268,6 +281,10 @@
+          A6XX_TEX_MEMOBJ_2_PITCH(pitch) |
+          A6XX_TEX_MEMOBJ_2_TYPE(fdl6_tex_type(args->type, false));
+       view->descriptor[3] = A6XX_TEX_MEMOBJ_3_ARRAY_PITCH(layer_size);
++      if (planes > 1 && ubwc_enabled) {
++         base_addr = ubwc_addr;
++         view->descriptor[3] |= A6XX_TEX_MEMOBJ_3_FLAG;
++      }
+       view->descriptor[4] = base_addr;
+       view->descriptor[5] = (base_addr >> 32) | A6XX_TEX_MEMOBJ_5_DEPTH(depth);
+       if (args->filter_width) {
+@@ -281,9 +298,7 @@
+       if (layout->tile_all)
+          view->descriptor[3] |= A6XX_TEX_MEMOBJ_3_TILE_ALL;
+ 
+-      if (args->format == PIPE_FORMAT_R8_G8B8_420_UNORM ||
+-          args->format == PIPE_FORMAT_G8_B8R8_420_UNORM ||
+-          args->format == PIPE_FORMAT_G8_B8_R8_420_UNORM) {
++      if (planes > 1) {
+          /* chroma offset re-uses MIPLVLS bits */
+          assert(args->level_count == 1);
+          if (args->chroma_offsets[0] == FDL_CHROMA_LOCATION_MIDPOINT)
+@@ -291,30 +306,12 @@
+          if (args->chroma_offsets[1] == FDL_CHROMA_LOCATION_MIDPOINT)
+             view->descriptor[0] |= A6XX_TEX_MEMOBJ_0_CHROMA_MIDPOINT_Y;
+ 
+-         uint64_t base_addr[3];
+-
+-         if (ubwc_enabled) {
+-            view->descriptor[3] |= A6XX_TEX_MEMOBJ_3_FLAG;
+-            /* no separate ubwc base, image must have the expected layout */
+-            for (uint32_t i = 0; i < 3; i++) {
+-               base_addr[i] = args->iova +
+-                  fdl_ubwc_offset(layouts[i], args->base_miplevel, args->base_array_layer);
+-            }
+-         } else {
+-            for (uint32_t i = 0; i < 3; i++) {
+-               base_addr[i] = args->iova +
+-                  fdl_surface_offset(layouts[i], args->base_miplevel, args->base_array_layer);
+-            }
+-         }
+-
+-         view->descriptor[4] = base_addr[0];
+-         view->descriptor[5] |= base_addr[0] >> 32;
+          view->descriptor[6] =
+             A6XX_TEX_MEMOBJ_6_PLANE_PITCH(fdl_pitch(layouts[1], args->base_miplevel));
+-         view->descriptor[7] = base_addr[1];
+-         view->descriptor[8] = base_addr[1] >> 32;
+-         view->descriptor[9] = base_addr[2];
+-         view->descriptor[10] = base_addr[2] >> 32;
++         view->descriptor[7] = chroma_addr[0];
++         view->descriptor[8] = chroma_addr[0] >> 32;
++         view->descriptor[9] = chroma_addr[1];
++         view->descriptor[10] = chroma_addr[1] >> 32;
+ 
+          assert(args->type != FDL_VIEW_TYPE_3D);
+          return;
+@@ -369,35 +366,20 @@
+                       A8XX_TEX_MEMOBJ_6_MIN_LINE_OFFSET(layout->pitchalign - 6) |
+                       A8XX_TEX_MEMOBJ_6_MIPLVLS(args->level_count - 1);
+ 
+-      if (args->format == PIPE_FORMAT_R8_G8B8_420_UNORM ||
+-          args->format == PIPE_FORMAT_G8_B8R8_420_UNORM ||
+-          args->format == PIPE_FORMAT_G8_B8_R8_420_UNORM) {
+-         uint64_t base_addr[3];
+-
+-         if (ubwc_enabled) {
++      if (planes > 1) {
++         if (ubwc_enabled)
+             descriptor[4] |= A8XX_TEX_MEMOBJ_4_FLAG;
+-            /* no separate ubwc base, image must have the expected layout */
+-            for (uint32_t i = 0; i < 3; i++) {
+-               base_addr[i] = args->iova +
+-                  fdl_ubwc_offset(layouts[i], args->base_miplevel, args->base_array_layer);
+-            }
+-         } else {
+-            for (uint32_t i = 0; i < 3; i++) {
+-               base_addr[i] = args->iova +
+-                  fdl_surface_offset(layouts[i], args->base_miplevel, args->base_array_layer);
+-            }
+-         }
+-
+-         descriptor[4] |= A8XX_TEX_MEMOBJ_4_BASE_U_LO(base_addr[1]);
+-         descriptor[5] |= A8XX_TEX_MEMOBJ_5_BASE_U_HI(base_addr[1] >> 32);
++
++         descriptor[4] |= A8XX_TEX_MEMOBJ_4_BASE_U_LO(chroma_addr[0]);
++         descriptor[5] |= A8XX_TEX_MEMOBJ_5_BASE_U_HI(chroma_addr[0] >> 32);
+ 
+          if (args->chroma_offsets[0] == FDL_CHROMA_LOCATION_MIDPOINT)
+             view->descriptor[7] |= A8XX_TEX_MEMOBJ_7_UV_OFFSET_H(0.25);
+          if (args->chroma_offsets[1] == FDL_CHROMA_LOCATION_MIDPOINT)
+             view->descriptor[7] |= A8XX_TEX_MEMOBJ_7_UV_OFFSET_V(0.25);
+ 
+-         descriptor[8] |= A8XX_TEX_MEMOBJ_8_BASE_V_LO(base_addr[2]);
+-         descriptor[9] |= A8XX_TEX_MEMOBJ_9_BASE_V_HI(base_addr[2] >> 32) |
++         descriptor[8] |= A8XX_TEX_MEMOBJ_8_BASE_V_LO(chroma_addr[1]);
++         descriptor[9] |= A8XX_TEX_MEMOBJ_9_BASE_V_HI(chroma_addr[1] >> 32) |
+                           A8XX_TEX_MEMOBJ_9_UV_PITCH(fdl_pitch(layouts[1], args->base_miplevel));
+ 
+          return;
+--- a/src/freedreno/vulkan/tu_image.cc
++++ b/src/freedreno/vulkan/tu_image.cc
+@@ -55,6 +55,10 @@
+    case VK_FORMAT_D32_SFLOAT_S8_UINT:
+       /* See tu6_plane_count above */
+       return !plane ? PIPE_FORMAT_Z32_FLOAT : PIPE_FORMAT_S8_UINT;
++
++   case VK_FORMAT_G10X6_B10X6R10X6_2PLANE_420_UNORM_3PACK16:
++      /* Copy the 16-bit containers verbatim. Only the combined view samples P010. */
++      return !plane ? PIPE_FORMAT_R16_UINT : PIPE_FORMAT_R16G16_UINT;
+ 
+    case VK_FORMAT_G8_B8R8_2PLANE_420_UNORM:
+       /* The 0'th plane of this format has a different UBWC compression */
+@@ -306,7 +310,8 @@
+ bool
+ tiling_possible(VkFormat format)
+ {
+-   if (format == VK_FORMAT_G8_B8_R8_3PLANE_420_UNORM ||
++   if (format == VK_FORMAT_G10X6_B10X6R10X6_2PLANE_420_UNORM_3PACK16 ||
++       format == VK_FORMAT_G8_B8_R8_3PLANE_420_UNORM ||
+        format == VK_FORMAT_G8B8G8R8_422_UNORM ||
+        format == VK_FORMAT_B8G8R8G8_422_UNORM)
+       return false;
+--- a/src/freedreno/vulkan/tu_formats.cc
++++ b/src/freedreno/vulkan/tu_formats.cc
+@@ -342,11 +342,8 @@
+    if (tu6_pipe2depth(vk_format) != DEPTH6_NONE)
+       optimal |= VK_FORMAT_FEATURE_2_DEPTH_STENCIL_ATTACHMENT_BIT;
+ 
+-   if (!tiling_possible(vk_format) &&
+-       /* We don't actually support tiling for this format, but we need to
+-        * fake it as it's required by VK_KHR_sampler_ycbcr_conversion.
+-        */
+-       vk_format != VK_FORMAT_G8_B8_R8_3PLANE_420_UNORM) {
++   /* Planar images can use a linear layout for VK_IMAGE_TILING_OPTIMAL. */
++   if (!tiling_possible(vk_format) && vk_format_get_plane_count(vk_format) == 1) {
+       optimal = 0;
+    }
+ 

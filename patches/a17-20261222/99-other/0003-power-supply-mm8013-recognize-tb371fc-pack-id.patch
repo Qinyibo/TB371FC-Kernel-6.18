@@ -1,0 +1,31 @@
+Subject: [PATCH] power: supply: mm8013: accept the TB371FC 0x0103 pack ID
+
+The TB371FC vendor driver uses the same 0x0008 battery ID query as
+mainline and accepts 0x0103 for the Linde pack. Permit this known ID on
+TB371FC without altering charging controls or other machines.
+
+diff --git a/drivers/power/supply/mm8013.c b/drivers/power/supply/mm8013.c
+--- a/drivers/power/supply/mm8013.c
++++ b/drivers/power/supply/mm8013.c
+@@ -6,4 +6,5 @@
+ #include <linux/delay.h>
+ #include <linux/i2c.h>
++#include <linux/of.h>
+ #include <linux/power_supply.h>
+ #include <linux/regmap.h>
+@@ -11,5 +12,6 @@
+ #define REG_BATID			0x00 /* This one is very unclear */
+  #define BATID_101			0x0101 /* 107kOhm */
+  #define BATID_102			0x0102 /* 10kOhm */
++ #define BATID_103			0x0103 /* TB371FC Linde pack */
+ #define REG_TEMPERATURE			0x06
+ #define REG_VOLTAGE			0x08
+@@ -59,6 +61,8 @@ static int mm8013_checkdevice(struct mm8013_chip *chip)
+ 		battery_id = 2;
+ 	else if (val == BATID_101)
+ 		battery_id = 1;
++	else if (val == BATID_103 && of_machine_is_compatible("lenovo,tb371fc"))
++		battery_id = 3;
+ 	else
+ 		return -EINVAL;
+ 

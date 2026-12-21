@@ -1,0 +1,87 @@
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
+@@ -15,6 +15,7 @@
+ #include <linux/pm_opp.h>
+ 
+ #include <drm/drm_crtc.h>
++#include <drm/drm_managed.h>
+ #include <drm/drm_file.h>
+ #include <drm/drm_framebuffer.h>
+ #include <drm/drm_vblank.h>
+@@ -31,6 +32,8 @@
+ #include "dpu_crtc.h"
+ #include "dpu_encoder.h"
+ #include "dpu_formats.h"
++#include "dpu_hw_ctl.h"
++#include "dpu_hw_intf.h"
+ #include "dpu_hw_vbif.h"
+ #include "dpu_kms.h"
+ #include "dpu_plane.h"
+@@ -1139,6 +1142,52 @@
+ 
+ #define	DPU_PERF_DEFAULT_MAX_CORE_CLK_RATE	412500000
+ 
++/*
++ * On TB371FC the firmware can leave scanout running in the boot address
++ * space. Stop timing and reset the control paths before attaching the DPU
++ * to its DRM address space. The normal resource manager is created later.
++ */
++static int dpu_kms_halt_legacy_scanout(struct dpu_kms *kms)
++{
++	const struct dpu_mdss_cfg *cat = kms->catalog;
++	struct drm_device *dev = kms->dev;
++	unsigned int i;
++	int ret;
++
++	for (i = 0; i < cat->intf_count; i++) {
++		const struct dpu_intf_cfg *cfg = &cat->intf[i];
++		struct dpu_hw_intf *intf;
++
++		if (cfg->type == INTF_NONE)
++			continue;
++		intf = dpu_hw_intf_init(dev, cfg, kms->mmio, cat->mdss_ver);
++		if (IS_ERR(intf))
++			return PTR_ERR(intf);
++		if (intf->ops.enable_timing)
++			intf->ops.enable_timing(intf, false);
++		drmm_kfree(dev, intf);
++	}
++
++	for (i = 0; i < cat->ctl_count; i++) {
++		struct dpu_hw_ctl *ctl;
++
++		ctl = dpu_hw_ctl_init(dev, &cat->ctl[i], kms->mmio,
++				      cat->mdss_ver, cat->mixer_count, cat->mixer);
++		if (IS_ERR(ctl))
++			return PTR_ERR(ctl);
++
++		/* The native reset operation polls CTL_SW_RESET with a timeout. */
++		ret = ctl->ops.reset ? ctl->ops.reset(ctl) : -EOPNOTSUPP;
++		drmm_kfree(dev, ctl);
++		if (ret)
++			return ret;
++	}
++
++	drm_info(dev, "Disabled firmware scanout (%u interfaces, %u CTLs)\n",
++		 cat->intf_count, cat->ctl_count);
++	return 0;
++}
++
+ static int dpu_kms_hw_init(struct msm_kms *kms)
+ {
+ 	struct dpu_kms *dpu_kms;
+@@ -1183,6 +1232,14 @@
+ 	 * Now we need to read the HW catalog and initialize resources such as
+ 	 * clocks, regulators, GDSC/MMAGIC, ioremap the register ranges etc
+ 	 */
++	if (of_machine_is_compatible("lenovo,tb371fc")) {
++		rc = dpu_kms_halt_legacy_scanout(dpu_kms);
++		if (rc) {
++			DPU_ERROR("failed to stop firmware scanout: %d\n", rc);
++			goto err_pm_put;
++		}
++	}
++
+ 	rc = _dpu_kms_mmu_init(dpu_kms);
+ 	if (rc) {
+ 		DPU_ERROR("dpu_kms_mmu_init failed: %d\n", rc);

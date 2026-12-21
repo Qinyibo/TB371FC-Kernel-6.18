@@ -1,0 +1,691 @@
+diff -ruN /var/tmp/hdr10p_diff.i9TEDm/orig/frameworks/native/libs/renderengine/include/renderengine/LayerSettings.h /var/tmp/hdr10p_diff.i9TEDm/new/frameworks/native/libs/renderengine/include/renderengine/LayerSettings.h
+--- /var/tmp/hdr10p_diff.i9TEDm/orig/frameworks/native/libs/renderengine/include/renderengine/LayerSettings.h	2026-12-20 18:31:23.998807775 +0000
++++ /var/tmp/hdr10p_diff.i9TEDm/new/frameworks/native/libs/renderengine/include/renderengine/LayerSettings.h	2026-12-21 06:54:44.586571375 +0000
+@@ -82,6 +82,9 @@
+     bool isOpaque = false;
+ 
+     float maxLuminanceNits = 0.0;
++
++    // Optional SMPTE ST 2094-40 (HDR10+) payload delivered via HdrMetadata.
++    std::vector<uint8_t> hdr10Plus;
+ };
+ 
+ // Metadata describing the layer geometry.
+@@ -212,7 +215,8 @@
+             lhs.useTextureFiltering == rhs.useTextureFiltering &&
+             lhs.textureTransform == rhs.textureTransform &&
+             lhs.usePremultipliedAlpha == rhs.usePremultipliedAlpha &&
+-            lhs.isOpaque == rhs.isOpaque && lhs.maxLuminanceNits == rhs.maxLuminanceNits;
++            lhs.isOpaque == rhs.isOpaque && lhs.maxLuminanceNits == rhs.maxLuminanceNits &&
++            lhs.hdr10Plus == rhs.hdr10Plus;
+ }
+ 
+ static inline bool operator==(const Geometry& lhs, const Geometry& rhs) {
+diff -ruN /var/tmp/hdr10p_diff.i9TEDm/orig/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp /var/tmp/hdr10p_diff.i9TEDm/new/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp
+--- /var/tmp/hdr10p_diff.i9TEDm/orig/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp	2026-12-20 18:31:23.999538104 +0000
++++ /var/tmp/hdr10p_diff.i9TEDm/new/frameworks/native/libs/renderengine/skia/SkiaRenderEngine.cpp	2026-12-21 06:54:44.587242116 +0000
+@@ -849,16 +849,16 @@
+         }
+ 
+         const auto hardwareBuffer = graphicBuffer ? graphicBuffer->toAHardwareBuffer() : nullptr;
+-        shader = RuntimeEffectManager::createLinearEffectShader(shader, effect, runtimeEffect,
+-                                                                std::move(colorTransform),
+-                                                                parameters.display.maxLuminance,
+-                                                                parameters.display
+-                                                                        .currentLuminanceNits,
+-                                                                parameters.layer.source.buffer
+-                                                                        .maxLuminanceNits,
+-                                                                hardwareBuffer,
+-                                                                parameters.display.renderIntent,
+-                                                                parameters.colorSpaceOptions);
++        const auto& hdr10Plus = parameters.layer.source.buffer.hdr10Plus;
++        const bool useHdr10Plus = !usedAgtm && !(graphicBuffer && parameters.layer.luts) &&
++                !hdr10Plus.empty();
++        shader = RuntimeEffectManager::createLinearEffectShader(
++                shader, effect, runtimeEffect, std::move(colorTransform),
++                parameters.display.maxLuminance, parameters.display.currentLuminanceNits,
++                parameters.layer.source.buffer.maxLuminanceNits, hardwareBuffer,
++                parameters.display.renderIntent, parameters.colorSpaceOptions,
++                useHdr10Plus ? hdr10Plus.data() : nullptr,
++                useHdr10Plus ? hdr10Plus.size() : 0);
+     }
+     if (parameters.layer.postProcessEffect &&
+         parameters.layer.postProcessTarget == LayerSettings::SampleTarget::Self) {
+diff -ruN /var/tmp/hdr10p_diff.i9TEDm/orig/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.cpp /var/tmp/hdr10p_diff.i9TEDm/new/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.cpp
+--- /var/tmp/hdr10p_diff.i9TEDm/orig/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.cpp	2026-12-20 18:31:24.003298315 +0000
++++ /var/tmp/hdr10p_diff.i9TEDm/new/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.cpp	2026-12-21 06:54:44.586931427 +0000
+@@ -224,7 +224,8 @@
+         sk_sp<SkRuntimeEffect> runtimeEffect, const mat4& colorTransform, float maxDisplayLuminance,
+         float currentDisplayLuminanceNits, float maxLuminance, AHardwareBuffer* buffer,
+         aidl::android::hardware::graphics::composer3::RenderIntent renderIntent,
+-        ftl::Flags<ColorSpaceOptions> options) {
++        ftl::Flags<ColorSpaceOptions> options, const uint8_t* hdr10PlusData,
++        size_t hdr10PlusSize) {
+     SFTRACE_CALL();
+     SkRuntimeShaderBuilder effectBuilder(runtimeEffect);
+ 
+@@ -233,7 +234,7 @@
+     const auto uniforms =
+             shaders::buildLinearEffectUniforms(linearEffect, colorTransform, maxDisplayLuminance,
+                                                currentDisplayLuminanceNits, maxLuminance, buffer,
+-                                               renderIntent);
++                                               renderIntent, hdr10PlusData, hdr10PlusSize);
+ 
+     for (const auto& uniform : uniforms) {
+         effectBuilder.uniform(uniform.name.c_str()).set(uniform.value.data(), uniform.value.size());
+diff -ruN /var/tmp/hdr10p_diff.i9TEDm/orig/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.h /var/tmp/hdr10p_diff.i9TEDm/new/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.h
+--- /var/tmp/hdr10p_diff.i9TEDm/orig/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.h	2026-12-20 18:31:24.003298315 +0000
++++ /var/tmp/hdr10p_diff.i9TEDm/new/frameworks/native/libs/renderengine/skia/filters/RuntimeEffectManager.h	2026-12-21 06:54:44.586706985 +0000
+@@ -99,7 +99,8 @@
+             float maxDisplayLuminance, float currentDisplayLuminanceNits, float maxLuminance,
+             AHardwareBuffer* buffer,
+             aidl::android::hardware::graphics::composer3::RenderIntent renderIntent,
+-            ftl::Flags<ColorSpaceOptions> options = ColorSpaceOptions::None);
++            ftl::Flags<ColorSpaceOptions> options = ColorSpaceOptions::None,
++            const uint8_t* hdr10PlusData = nullptr, size_t hdr10PlusSize = 0);
+ 
+     std::array<sk_sp<SkRuntimeEffect>, kEffectCount> mKnownEffects;
+ 
+diff -ruN /var/tmp/hdr10p_diff.i9TEDm/orig/frameworks/native/libs/shaders/include/shaders/shaders.h /var/tmp/hdr10p_diff.i9TEDm/new/frameworks/native/libs/shaders/include/shaders/shaders.h
+--- /var/tmp/hdr10p_diff.i9TEDm/orig/frameworks/native/libs/shaders/include/shaders/shaders.h	2026-12-20 18:31:24.008156246 +0000
++++ /var/tmp/hdr10p_diff.i9TEDm/new/frameworks/native/libs/shaders/include/shaders/shaders.h	2026-12-21 06:54:44.586053778 +0000
+@@ -106,6 +106,7 @@
+         const LinearEffect& linearEffect, const mat4& colorTransform, float maxDisplayLuminance,
+         float currentDisplayLuminanceNits, float maxLuminance, AHardwareBuffer* buffer = nullptr,
+         aidl::android::hardware::graphics::composer3::RenderIntent renderIntent =
+-                aidl::android::hardware::graphics::composer3::RenderIntent::TONE_MAP_COLORIMETRIC);
++                aidl::android::hardware::graphics::composer3::RenderIntent::TONE_MAP_COLORIMETRIC,
++        const uint8_t* hdr10PlusData = nullptr, size_t hdr10PlusSize = 0);
+ 
+ } // namespace android::shaders
+diff -ruN /var/tmp/hdr10p_diff.i9TEDm/orig/frameworks/native/libs/shaders/shaders.cpp /var/tmp/hdr10p_diff.i9TEDm/new/frameworks/native/libs/shaders/shaders.cpp
+--- /var/tmp/hdr10p_diff.i9TEDm/orig/frameworks/native/libs/shaders/shaders.cpp	2026-12-20 18:31:24.008156246 +0000
++++ /var/tmp/hdr10p_diff.i9TEDm/new/frameworks/native/libs/shaders/shaders.cpp	2026-12-21 06:54:44.586277444 +0000
+@@ -283,7 +283,8 @@
+ std::vector<tonemap::ShaderUniform> buildLinearEffectUniforms(
+         const LinearEffect& linearEffect, const mat4& colorTransform, float maxDisplayLuminance,
+         float currentDisplayLuminanceNits, float maxLuminance, AHardwareBuffer* buffer,
+-        aidl::android::hardware::graphics::composer3::RenderIntent renderIntent) {
++        aidl::android::hardware::graphics::composer3::RenderIntent renderIntent,
++        const uint8_t* hdr10PlusData, size_t hdr10PlusSize) {
+     std::vector<tonemap::ShaderUniform> uniforms;
+ 
+     auto inputColorSpace = toColorSpace(linearEffect.inputDataspace);
+@@ -325,7 +326,9 @@
+                                        ? currentDisplayLuminanceNits
+                                        : maxDisplayLuminance,
+                                .buffer = buffer,
+-                               .renderIntent = renderIntent};
++                               .renderIntent = renderIntent,
++                               .hdr10PlusData = hdr10PlusData,
++                               .hdr10PlusSize = hdr10PlusSize};
+ 
+     for (const auto& uniform : tonemap::getToneMapper()->generateShaderSkSLUniforms(metadata)) {
+         uniforms.push_back(uniform);
+diff -ruN /var/tmp/hdr10p_diff.i9TEDm/orig/frameworks/native/libs/tonemap/include/tonemap/st2094_40.h /var/tmp/hdr10p_diff.i9TEDm/new/frameworks/native/libs/tonemap/include/tonemap/st2094_40.h
+--- /var/tmp/hdr10p_diff.i9TEDm/orig/frameworks/native/libs/tonemap/include/tonemap/st2094_40.h	1970-01-01 00:00:00.000000000 +0000
++++ /var/tmp/hdr10p_diff.i9TEDm/new/frameworks/native/libs/tonemap/include/tonemap/st2094_40.h	2026-12-21 06:54:44.584088869 +0000
+@@ -0,0 +1,355 @@
++#pragma once
++
++#include <algorithm>
++#include <array>
++#include <cmath>
++#include <cstddef>
++#include <cstdint>
++
++namespace android::tonemap::st2094_40 {
++
++constexpr size_t kMaxPayloadSize = 907;
++constexpr size_t kMaxWindows = 3;
++constexpr size_t kMaxPercentiles = 15;
++constexpr size_t kMaxBezierAnchors = 15;
++constexpr size_t kLutSize = 33;
++
++struct DistributionMaxRgb {
++    uint8_t percentage = 0;   // [0..100]
++    float percentileNits = 0; // [0..10000]
++};
++
++struct ParsedMetadata {
++    bool valid = false;
++    uint8_t applicationVersion = 0;
++    uint8_t numWindows = 0;
++    float targetedSystemDisplayMaxNits = 0.0f;
++    std::array<float, 3> maxSclNits{};
++    float averageMaxRgbNits = 0.0f;
++    uint8_t numDistributionPercentiles = 0;
++    std::array<DistributionMaxRgb, kMaxPercentiles> distribution{};
++    float fractionBrightPixels = 0.0f;
++    bool toneMappingFlag = false;
++    float kneePointX = 0.0f; // [0..1]
++    float kneePointY = 0.0f; // [0..1]
++    uint8_t numBezierAnchors = 0;
++    std::array<float, kMaxBezierAnchors> bezierAnchors{};
++    bool colorSaturationMappingFlag = false;
++    float colorSaturationWeight = 0.0f;
++
++    float sceneMaxNits() const {
++        float peak = std::max({maxSclNits[0], maxSclNits[1], maxSclNits[2]});
++        if (peak <= 0.0f) {
++            for (uint8_t i = 0; i < numDistributionPercentiles; ++i) {
++                peak = std::max(peak, distribution[i].percentileNits);
++            }
++        }
++        return peak;
++    }
++};
++
++struct LutCurve {
++    bool valid = false;
++    float sourcePeakNits = 0.0f;
++    float sourcePeakPQ = 0.0f;
++    std::array<float, kLutSize> nits{};
++};
++
++inline double oetfSt2084(double nits) {
++    if (!(nits > 0.0)) return 0.0;
++    const double l = std::clamp(nits / 10000.0, 0.0, 1.0);
++    constexpr double m1 = (2610.0 / 4096.0) / 4.0;
++    constexpr double m2 = (2523.0 / 4096.0) * 128.0;
++    constexpr double c1 = 3424.0 / 4096.0;
++    constexpr double c2 = (2413.0 / 4096.0) * 32.0;
++    constexpr double c3 = (2392.0 / 4096.0) * 32.0;
++    const double tmp = std::pow(l, m1);
++    return std::pow((c1 + c2 * tmp) / (1.0 + c3 * tmp), m2);
++}
++
++inline double eotfSt2084(double pq) {
++    if (!(pq > 0.0)) return 0.0;
++    const double v = std::clamp(pq, 0.0, 1.0);
++    constexpr double m1 = (2610.0 / 4096.0) / 4.0;
++    constexpr double m2 = (2523.0 / 4096.0) * 128.0;
++    constexpr double c1 = 3424.0 / 4096.0;
++    constexpr double c2 = (2413.0 / 4096.0) * 32.0;
++    constexpr double c3 = (2392.0 / 4096.0) * 32.0;
++    const double p = std::pow(v, 1.0 / m2);
++    const double num = std::max(p - c1, 0.0);
++    const double den = c2 - c3 * p;
++    if (den <= 0.0) return 10000.0;
++    return 10000.0 * std::pow(num / den, 1.0 / m1);
++}
++
++class BitReader {
++public:
++    BitReader(const uint8_t* data, size_t size) : mData(data), mBitSize(size * 8) {}
++
++    size_t bitsLeft() const { return mBitPos <= mBitSize ? (mBitSize - mBitPos) : 0; }
++
++    bool readBits(size_t count, uint32_t* out) {
++        if (count > 32 || bitsLeft() < count) return false;
++        uint32_t val = 0;
++        for (size_t i = 0; i < count; ++i) {
++            const size_t byteIdx = mBitPos >> 3;
++            const size_t bitIdx = 7 - (mBitPos & 7);
++            val = (val << 1) | ((mData[byteIdx] >> bitIdx) & 1u);
++            ++mBitPos;
++        }
++        *out = val;
++        return true;
++    }
++
++    bool skipBits(size_t count) {
++        if (bitsLeft() < count) return false;
++        mBitPos += count;
++        return true;
++    }
++
++private:
++    const uint8_t* mData;
++    size_t mBitSize;
++    size_t mBitPos = 0;
++};
++
++// Parse full user_data_registered_itu_t_t35 payload starting at country_code (0xB5).
++// Units verified against FFmpeg libavutil/hdr_dynamic_metadata.c (SMPTE ST 2094-40).
++inline ParsedMetadata parseItuT35(const uint8_t* data, size_t size) {
++    ParsedMetadata out{};
++    if (!data || size < 8) return out;
++    if (size > kMaxPayloadSize) {
++        for (size_t i = kMaxPayloadSize; i < size; ++i) {
++            if (data[i] != 0) return out;
++        }
++        size = kMaxPayloadSize;
++    }
++
++    BitReader br(data, size);
++    uint32_t v = 0;
++    if (!br.readBits(8, &v) || v != 0xB5) return out;    // country_code: USA
++    if (!br.readBits(16, &v) || v != 0x003C) return out; // provider_code: Samsung
++    if (!br.readBits(16, &v) || v != 0x0001) return out; // provider_oriented_code: ST 2094-40
++    if (!br.readBits(8, &v) || v != 0x04) return out;    // application_identifier
++    if (!br.readBits(8, &v) || v > 1) return out;        // application_version (v0/v1 only)
++    out.applicationVersion = static_cast<uint8_t>(v);
++
++    if (!br.readBits(2, &v) || v < 1 || v > kMaxWindows) return out;
++    out.numWindows = static_cast<uint8_t>(v);
++
++    // Skip ellipse/window geometry for secondary windows (1..num_windows-1).
++    for (uint8_t w = 1; w < out.numWindows; ++w) {
++        if (!br.skipBits(19 * 8 + 1)) return out;
++    }
++
++    if (!br.readBits(27, &v) || v > 10000) return out;
++    out.targetedSystemDisplayMaxNits = static_cast<float>(v);
++
++    if (!br.readBits(1, &v)) return out;
++    if (v != 0) {
++        uint32_t rows = 0, cols = 0;
++        if (!br.readBits(5, &rows) || !br.readBits(5, &cols)) return out;
++        if (rows < 2 || rows > 25 || cols < 2 || cols > 25) return out;
++        if (!br.skipBits(static_cast<size_t>(rows) * cols * 4)) return out;
++    }
++
++    for (uint8_t w = 0; w < out.numWindows; ++w) {
++        uint32_t maxscl[3] = {0, 0, 0};
++        uint32_t avgMaxRgb = 0;
++        uint32_t numDist = 0;
++        for (int i = 0; i < 3; ++i) {
++            if (!br.readBits(17, &maxscl[i]) || maxscl[i] > 100000) return out;
++        }
++        if (!br.readBits(17, &avgMaxRgb) || avgMaxRgb > 100000) return out;
++        if (!br.readBits(4, &numDist) || numDist > kMaxPercentiles) return out;
++        if (w == 0) {
++            for (int i = 0; i < 3; ++i) {
++                out.maxSclNits[i] = static_cast<float>(maxscl[i]) * 0.1f;
++            }
++            out.averageMaxRgbNits = static_cast<float>(avgMaxRgb) * 0.1f;
++            out.numDistributionPercentiles = static_cast<uint8_t>(numDist);
++        }
++        for (uint32_t i = 0; i < numDist; ++i) {
++            uint32_t pct = 0, val = 0;
++            if (!br.readBits(7, &pct) || pct > 100) return out;
++            if (!br.readBits(17, &val) || val > 100000) return out;
++            if (w == 0) {
++                out.distribution[i] = {static_cast<uint8_t>(pct), static_cast<float>(val) * 0.1f};
++            }
++        }
++        uint32_t bright = 0;
++        if (!br.readBits(10, &bright) || bright > 1000) return out;
++        if (w == 0) {
++            out.fractionBrightPixels = static_cast<float>(bright) / 1000.0f;
++        }
++    }
++
++    if (!br.readBits(1, &v)) return out;
++    if (v != 0) {
++        uint32_t rows = 0, cols = 0;
++        if (!br.readBits(5, &rows) || !br.readBits(5, &cols)) return out;
++        if (rows < 2 || rows > 25 || cols < 2 || cols > 25) return out;
++        if (!br.skipBits(static_cast<size_t>(rows) * cols * 4)) return out;
++    }
++
++    for (uint8_t w = 0; w < out.numWindows; ++w) {
++        uint32_t tmFlag = 0;
++        if (!br.readBits(1, &tmFlag)) return out;
++        if (tmFlag != 0) {
++            uint32_t kx = 0, ky = 0, numAnchors = 0;
++            if (!br.readBits(12, &kx) || !br.readBits(12, &ky) || !br.readBits(4, &numAnchors)) {
++                return out;
++            }
++            if (numAnchors > kMaxBezierAnchors) return out;
++            if (w == 0) {
++                out.toneMappingFlag = true;
++                out.kneePointX = static_cast<float>(kx) / 4095.0f;
++                out.kneePointY = static_cast<float>(ky) / 4095.0f;
++                out.numBezierAnchors = static_cast<uint8_t>(numAnchors);
++            }
++            for (uint32_t i = 0; i < numAnchors; ++i) {
++                uint32_t a = 0;
++                if (!br.readBits(10, &a)) return out;
++                if (w == 0) {
++                    out.bezierAnchors[i] = static_cast<float>(a) / 1023.0f;
++                }
++            }
++        }
++        uint32_t satFlag = 0;
++        if (!br.readBits(1, &satFlag)) return out;
++        if (satFlag != 0) {
++            uint32_t sat = 0;
++            if (!br.readBits(6, &sat)) return out;
++            if (w == 0) {
++                out.colorSaturationMappingFlag = true;
++                out.colorSaturationWeight = static_cast<float>(sat) / 8.0f;
++            }
++        }
++    }
++
++    // Require positive scene peak luminance and finite numeric state.
++    const float peak = out.sceneMaxNits();
++    if (!(peak > 0.0f) || !std::isfinite(peak) || !std::isfinite(out.targetedSystemDisplayMaxNits)) {
++        return ParsedMetadata{};
++    }
++    out.valid = true;
++    return out;
++}
++
++// Evaluate 1D Bezier curve via De Casteljau on P = [p0, anchors..., 1.0].
++inline double evalBezierDeCasteljau(double t, double p0, const float* anchors, uint8_t numAnchors) {
++    double pts[kMaxBezierAnchors + 2];
++    const size_t n = static_cast<size_t>(numAnchors) + 2;
++    pts[0] = std::clamp(p0, 0.0, 1.0);
++    for (size_t i = 0; i < numAnchors; ++i) {
++        pts[i + 1] = std::clamp(static_cast<double>(anchors[i]), 0.0, 1.0);
++    }
++    pts[n - 1] = 1.0;
++    const double u = std::clamp(t, 0.0, 1.0);
++    for (size_t r = 1; r < n; ++r) {
++        for (size_t i = 0; i < n - r; ++i) {
++            pts[i] = (1.0 - u) * pts[i] + u * pts[i + 1];
++        }
++    }
++    return std::clamp(pts[0], 0.0, 1.0);
++}
++
++// Static ToneMapper13-compatible PQ roll-off used only when adapting authored target peak down to
++// a dimmer real display (or when tone_mapping_flag == 0 with a valid scene maxSCL peak).
++inline double applyStaticPqRollOff(double nits, double maxInLumi, double maxOutLumi) {
++    if (!(maxOutLumi > 0.0)) return nits;
++    if (!(maxInLumi > maxOutLumi)) return std::clamp(nits, 0.0, maxOutLumi);
++    const double x1 = maxOutLumi * 0.65;
++    if (nits < x1) return std::max(nits, 0.0);
++    if (nits >= maxInLumi) return maxOutLumi;
++    const double y1 = x1;
++    const double x3 = maxInLumi;
++    const double y3 = maxOutLumi;
++    const double x2 = x1 + (x3 - x1) * (4.0 / 17.0);
++    const double y2 = maxOutLumi * 0.9;
++    const double g1 = oetfSt2084(x1);
++    const double g2 = oetfSt2084(x2);
++    const double g3 = oetfSt2084(x3);
++    const double g = oetfSt2084(nits);
++    if (g <= g2) {
++        const double slope2 = (y2 - y1) / std::max(g2 - g1, 1e-6);
++        return std::clamp((g - g2) * slope2 + y2, 0.0, maxOutLumi);
++    }
++    const double slope3 = (y3 - y2) / std::max(g3 - g2, 1e-6);
++    return std::clamp((g - g3) * slope3 + y3, 0.0, maxOutLumi);
++}
++
++// Build a 33-entry PQ-domain LUT mapping normalized input PQ u = PQ(maxRGB) / PQ(sourcePeakNits)
++// directly to target output luminance in nits bounded by [0, displayMaxLuminance].
++inline LutCurve buildLutCurve(const ParsedMetadata& meta, double displayMaxLuminance) {
++    LutCurve lut{};
++    if (!meta.valid || !(displayMaxLuminance > 0.0) || !std::isfinite(displayMaxLuminance)) {
++        return lut;
++    }
++    const double sourcePeak = std::clamp(static_cast<double>(meta.sceneMaxNits()), 1.0, 10000.0);
++    const double sourcePeakPQ = oetfSt2084(sourcePeak);
++    if (!(sourcePeakPQ > 0.0)) return lut;
++
++    // Reference output peak that the authored Bezier curve targets.
++    const double targetRefNits =
++            (meta.targetedSystemDisplayMaxNits > 0.0f)
++                    ? std::clamp(static_cast<double>(meta.targetedSystemDisplayMaxNits), 1.0, 10000.0)
++                    : displayMaxLuminance;
++
++    const double targetRefPQ = oetfSt2084(targetRefNits);
++    const double kx = std::clamp(static_cast<double>(meta.kneePointX), 0.0, 0.9999);
++    const double ky = std::clamp(static_cast<double>(meta.kneePointY), 0.0, 1.0);
++
++    lut.sourcePeakNits = static_cast<float>(sourcePeak);
++    lut.sourcePeakPQ = static_cast<float>(sourcePeakPQ);
++    lut.valid = true;
++
++    double prevNits = 0.0;
++    for (size_t i = 0; i < kLutSize; ++i) {
++        const double e = static_cast<double>(i) / static_cast<double>(kLutSize - 1);
++        const double inNits = eotfSt2084(e * sourcePeakPQ);
++        double mappedNits = inNits;
++
++        if (e <= 0.0) {
++            mappedNits = 0.0;
++        } else if (meta.toneMappingFlag && sourcePeak > displayMaxLuminance) {
++            double y = e;
++            if (kx > 1e-5 && e <= kx) {
++                // Linear section from (0, 0) to (kx, ky), matching ST 2094-40 Annex B.
++                y = e * (ky / kx);
++            } else {
++                const double t = (e - kx) / std::max(1.0 - kx, 1e-5);
++                y = evalBezierDeCasteljau(t, ky, meta.bezierAnchors.data(), meta.numBezierAnchors);
++            }
++            mappedNits = eotfSt2084(std::clamp(y, 0.0, 1.0) * targetRefPQ);
++            // If the authored target display exceeds the real panel peak, compress cleanly to panel.
++            if (targetRefNits > displayMaxLuminance) {
++                mappedNits = applyStaticPqRollOff(mappedNits, targetRefNits, displayMaxLuminance);
++            }
++        } else if (sourcePeak > displayMaxLuminance) {
++            // Scene has valid maxSCL peak but tone_mapping_flag == 0: adapt roll-off to scene peak.
++            mappedNits = applyStaticPqRollOff(inNits, sourcePeak, displayMaxLuminance);
++        } else {
++            // Whole scene fits inside panel peak luminance: preserve linearly without crushing.
++            mappedNits = std::clamp(inNits, 0.0, displayMaxLuminance);
++        }
++
++        // Enforce monotonicity and safe bounds against malformed anchor combinations.
++        mappedNits = std::clamp(std::max(mappedNits, prevNits), 0.0, displayMaxLuminance);
++        prevNits = mappedNits;
++        lut.nits[i] = static_cast<float>(mappedNits);
++    }
++    return lut;
++}
++
++inline double sampleLut(const LutCurve& lut, double maxRgbNits) {
++    if (!(maxRgbNits > 0.0) || !(lut.sourcePeakPQ > 0.0)) return 0.0;
++    const double u = std::clamp(oetfSt2084(maxRgbNits) / lut.sourcePeakPQ, 0.0, 1.0);
++    const double pos = u * static_cast<double>(kLutSize - 1);
++    const size_t idx = std::min(static_cast<size_t>(std::floor(pos)), kLutSize - 1);
++    const size_t next = std::min(idx + 1, kLutSize - 1);
++    const double frac = pos - static_cast<double>(idx);
++    return lut.nits[idx] * (1.0 - frac) + lut.nits[next] * frac;
++}
++
++} // namespace android::tonemap::st2094_40
+diff -ruN /var/tmp/hdr10p_diff.i9TEDm/orig/frameworks/native/libs/tonemap/include/tonemap/tonemap.h /var/tmp/hdr10p_diff.i9TEDm/new/frameworks/native/libs/tonemap/include/tonemap/tonemap.h
+--- /var/tmp/hdr10p_diff.i9TEDm/orig/frameworks/native/libs/tonemap/include/tonemap/tonemap.h	2026-12-20 18:31:24.008610517 +0000
++++ /var/tmp/hdr10p_diff.i9TEDm/new/frameworks/native/libs/tonemap/include/tonemap/tonemap.h	2026-12-21 06:54:44.584294604 +0000
+@@ -73,6 +73,11 @@
+     // based on the output dataspace.
+     aidl::android::hardware::graphics::composer3::RenderIntent renderIntent =
+             aidl::android::hardware::graphics::composer3::RenderIntent::TONE_MAP_COLORIMETRIC;
++
++    // Optional SMPTE ST 2094-40 (HDR10+) user_data_registered_itu_t_t35 payload starting at 0xB5.
++    // Used when buffer metadata is unavailable (e.g. minigbm). Null/empty falls back to static.
++    const uint8_t* hdr10PlusData = nullptr;
++    size_t hdr10PlusSize = 0;
+ };
+ 
+ // Utility class containing pre-processed conversions for a particular color
+diff -ruN /var/tmp/hdr10p_diff.i9TEDm/orig/frameworks/native/libs/tonemap/tests/tonemap_test.cpp /var/tmp/hdr10p_diff.i9TEDm/new/frameworks/native/libs/tonemap/tests/tonemap_test.cpp
+--- /var/tmp/hdr10p_diff.i9TEDm/orig/frameworks/native/libs/tonemap/tests/tonemap_test.cpp	2026-12-20 18:31:24.008763842 +0000
++++ /var/tmp/hdr10p_diff.i9TEDm/new/frameworks/native/libs/tonemap/tests/tonemap_test.cpp	2026-12-21 06:54:44.587742551 +0000
+@@ -85,4 +85,65 @@
+     EXPECT_THAT(shader, HasSubstr("float libtonemap_LookupTonemapGain(vec3 linearRGB, vec3 xyz)"));
+ }
+ 
++namespace {
++std::vector<uint8_t> makeSt2094_40(uint8_t appVer, uint32_t targetNits, uint32_t maxNits,
++                                   uint32_t kx, uint32_t ky,
++                                   const std::vector<uint32_t>& anchors) {
++    std::vector<uint8_t> bits;
++    auto push = [&](int n, uint32_t v) {
++        for (int i = n - 1; i >= 0; --i) bits.push_back((v >> i) & 1u);
++    };
++    push(8, 0xB5); push(16, 0x003C); push(16, 0x0001); push(8, 0x04);
++    push(8, appVer); push(2, 1); push(27, targetNits); push(1, 0);
++    for (int i = 0; i < 3; ++i) push(17, maxNits * 10);
++    push(17, (maxNits / 4) * 10); push(4, 0); push(10, 0); push(1, 0);
++    push(1, 1); push(12, kx); push(12, ky);
++    push(4, static_cast<uint32_t>(anchors.size()));
++    for (uint32_t a : anchors) push(10, a);
++    push(1, 0);
++    while (bits.size() % 8 != 0) bits.push_back(0);
++    std::vector<uint8_t> out(bits.size() / 8, 0);
++    for (size_t i = 0; i < bits.size(); ++i) out[i >> 3] |= (bits[i] << (7 - (i & 7)));
++    return out;
++}
++} // namespace
++
++TEST_F(TonemapTest, hdr10Plus_dynamicScenesDifferAndInvalidFallsBackToStatic) {
++    using DS = aidl::android::hardware::graphics::common::Dataspace;
++    const auto sceneA = makeSt2094_40(1, 420, 800, 1433, 2100,
++                                      {600, 700, 790, 860, 915, 955, 980, 998, 1015});
++    const auto sceneB = makeSt2094_40(1, 420, 4000, 820, 1150,
++                                      {360, 470, 580, 680, 770, 850, 915, 965, 1005});
++    const auto badVer = makeSt2094_40(2, 420, 800, 1433, 2100, {600, 800});
++    const std::vector<tonemap::Color> px = {
++            {.linearRGB = {50.f, 50.f, 50.f}, .xyz = {50.f, 50.f, 50.f}},
++            {.linearRGB = {200.f, 200.f, 200.f}, .xyz = {200.f, 200.f, 200.f}},
++            {.linearRGB = {600.f, 600.f, 600.f}, .xyz = {600.f, 600.f, 600.f}}};
++    auto* tm = tonemap::getToneMapper();
++    tonemap::Metadata mStatic{.displayMaxLuminance = 420.f, .currentDisplayLuminance = 256.f};
++    tonemap::Metadata mA = mStatic;
++    mA.hdr10PlusData = sceneA.data(); mA.hdr10PlusSize = sceneA.size();
++    tonemap::Metadata mB = mStatic;
++    mB.hdr10PlusData = sceneB.data(); mB.hdr10PlusSize = sceneB.size();
++    tonemap::Metadata mBad = mStatic;
++    mBad.hdr10PlusData = badVer.data(); mBad.hdr10PlusSize = badVer.size();
++    const auto gStatic = tm->lookupTonemapGain(DS::BT2020_ITU_PQ, DS::DISPLAY_P3, px, mStatic);
++    const auto gA = tm->lookupTonemapGain(DS::BT2020_ITU_PQ, DS::DISPLAY_P3, px, mA);
++    const auto gB = tm->lookupTonemapGain(DS::BT2020_ITU_PQ, DS::DISPLAY_P3, px, mB);
++    const auto gBad = tm->lookupTonemapGain(DS::BT2020_ITU_PQ, DS::DISPLAY_P3, px, mBad);
++    for (size_t i = 0; i < px.size(); ++i) {
++        EXPECT_GT(std::abs(gA[i] - gB[i]), 0.05);
++        EXPECT_DOUBLE_EQ(gBad[i], gStatic[i]);
++    }
++    // Truncated / zero-length fallback
++    tonemap::Metadata mTrunc = mStatic;
++    mTrunc.hdr10PlusData = sceneA.data(); mTrunc.hdr10PlusSize = 10;
++    EXPECT_EQ(tm->lookupTonemapGain(DS::BT2020_ITU_PQ, DS::DISPLAY_P3, px, mTrunc), gStatic);
++    // SDR & HLG unaffected by ST 2094-40 payload
++    EXPECT_EQ(tm->lookupTonemapGain(DS::SRGB, DS::DISPLAY_P3, px, mA),
++              tm->lookupTonemapGain(DS::SRGB, DS::DISPLAY_P3, px, mStatic));
++    EXPECT_EQ(tm->lookupTonemapGain(DS::BT2020_ITU_HLG, DS::DISPLAY_P3, px, mA),
++              tm->lookupTonemapGain(DS::BT2020_ITU_HLG, DS::DISPLAY_P3, px, mStatic));
++}
++
+ } // namespace android
+diff -ruN /var/tmp/hdr10p_diff.i9TEDm/orig/frameworks/native/libs/tonemap/tonemap.cpp /var/tmp/hdr10p_diff.i9TEDm/new/frameworks/native/libs/tonemap/tonemap.cpp
+--- /var/tmp/hdr10p_diff.i9TEDm/orig/frameworks/native/libs/tonemap/tonemap.cpp	2026-12-20 18:31:24.008763842 +0000
++++ /var/tmp/hdr10p_diff.i9TEDm/new/frameworks/native/libs/tonemap/tonemap.cpp	2026-12-21 06:54:44.585941881 +0000
+@@ -14,6 +14,7 @@
+  * limitations under the License.
+  */
+ 
++#include <tonemap/st2094_40.h>
+ #include <tonemap/tonemap.h>
+ 
+ #include <algorithm>
+@@ -470,6 +471,9 @@
+                 uniform float in_libtonemap_displayMaxLuminance;
+                 uniform float in_libtonemap_inputMaxLuminance;
+                 uniform float in_libtonemap_hlgGamma;
++                uniform float in_libtonemap_hdr10pEnabled;
++                uniform float in_libtonemap_hdr10pPeakPQ;
++                uniform float in_libtonemap_hdr10pLut[33];
+             )");
+         switch (sourceDataspaceInt & kTransferMask) {
+             case kTransferST2084:
+@@ -510,7 +514,28 @@
+                                     return pow(tmp, float(m2));
+                                 }
+ 
++                                float libtonemap_SampleHdr10pLut(float u) {
++                                    float pos = clamp(u, 0.0, 1.0) * 32.0;
++                                    float idx = floor(pos);
++                                    float frac = pos - idx;
++                                    float v0 = 0.0;
++                                    float v1 = 0.0;
++                                    for (int i = 0; i < 33; ++i) {
++                                        float fi = float(i);
++                                        if (fi == idx) v0 = in_libtonemap_hdr10pLut[i];
++                                        if (fi == idx + 1.0) v1 = in_libtonemap_hdr10pLut[i];
++                                    }
++                                    if (idx >= 32.0) v1 = v0;
++                                    return mix(v0, v1, frac);
++                                }
++
+                                 float libtonemap_ToneMapTargetNits(float maxRGB) {
++                                    if (in_libtonemap_hdr10pEnabled > 0.5 &&
++                                        in_libtonemap_hdr10pPeakPQ > 0.0) {
++                                        float pq = libtonemap_OETFTone(max(maxRGB, 0.0));
++                                        return libtonemap_SampleHdr10pLut(
++                                                pq / in_libtonemap_hdr10pPeakPQ);
++                                    }
+                                     float maxInLumi = in_libtonemap_inputMaxLuminance;
+                                     float maxOutLumi = in_libtonemap_displayMaxLuminance;
+ 
+@@ -615,7 +640,7 @@
+         // Hardcode the max content luminance to a "reasonable" level
+         static const constexpr float kContentMaxLuminance = 4000.f;
+         std::vector<ShaderUniform> uniforms;
+-        uniforms.reserve(3);
++        uniforms.reserve(6);
+         uniforms.push_back({.name = "in_libtonemap_displayMaxLuminance",
+                             .value = buildUniformValue<float>(metadata.displayMaxLuminance)});
+         uniforms.push_back({.name = "in_libtonemap_inputMaxLuminance",
+@@ -623,6 +648,16 @@
+         uniforms.push_back({.name = "in_libtonemap_hlgGamma",
+                             .value = buildUniformValue<float>(
+                                     computeHlgGamma(metadata.currentDisplayLuminance))});
++        const auto parsed =
++                st2094_40::parseItuT35(metadata.hdr10PlusData, metadata.hdr10PlusSize);
++        const auto lut = st2094_40::buildLutCurve(parsed, metadata.displayMaxLuminance);
++        uniforms.push_back({.name = "in_libtonemap_hdr10pEnabled",
++                            .value = buildUniformValue<float>(lut.valid ? 1.0f : 0.0f)});
++        uniforms.push_back({.name = "in_libtonemap_hdr10pPeakPQ",
++                            .value = buildUniformValue<float>(lut.valid ? lut.sourcePeakPQ : 1.0f)});
++        std::vector<uint8_t> lutBytes(sizeof(lut.nits));
++        std::memcpy(lutBytes.data(), lut.nits.data(), sizeof(lut.nits));
++        uniforms.push_back({.name = "in_libtonemap_hdr10pLut", .value = std::move(lutBytes)});
+         return uniforms;
+     }
+ 
+@@ -654,6 +689,9 @@
+         const double slope3 = (y3 - y2) / (greyNorm3 - greyNorm2);
+ 
+         const double hlgGamma = computeHlgGamma(metadata.currentDisplayLuminance);
++        const auto hdr10pParsed =
++                st2094_40::parseItuT35(metadata.hdr10PlusData, metadata.hdr10PlusSize);
++        const auto hdr10pLut = st2094_40::buildLutCurve(hdr10pParsed, maxOutLumi);
+ 
+         for (const auto [linearRGB, _] : colors) {
+             double maxRGB = std::max({linearRGB.r, linearRGB.g, linearRGB.b});
+@@ -681,6 +719,10 @@
+                             targetNits *= pow(targetNits / 1000.0, (1 - hlgGamma) / (hlgGamma));
+                             break;
+                         default:
++                            if (hdr10pLut.valid) {
++                                targetNits = st2094_40::sampleLut(hdr10pLut, maxRGB);
++                                break;
++                            }
+                             targetNits = maxRGB;
+                             if (targetNits < x1) {
+                                 break;
+diff -ruN /var/tmp/hdr10p_diff.i9TEDm/orig/frameworks/native/services/surfaceflinger/CompositionEngine/src/ClientCompositionRequestCache.cpp /var/tmp/hdr10p_diff.i9TEDm/new/frameworks/native/services/surfaceflinger/CompositionEngine/src/ClientCompositionRequestCache.cpp
+--- /var/tmp/hdr10p_diff.i9TEDm/orig/frameworks/native/services/surfaceflinger/CompositionEngine/src/ClientCompositionRequestCache.cpp	2026-12-20 18:31:24.088346474 +0000
++++ /var/tmp/hdr10p_diff.i9TEDm/new/frameworks/native/services/surfaceflinger/CompositionEngine/src/ClientCompositionRequestCache.cpp	2026-12-21 06:54:44.587646435 +0000
+@@ -47,7 +47,8 @@
+     return lhs.useTextureFiltering == rhs.useTextureFiltering &&
+             lhs.textureTransform == rhs.textureTransform &&
+             lhs.usePremultipliedAlpha == rhs.usePremultipliedAlpha &&
+-            lhs.isOpaque == rhs.isOpaque && lhs.maxLuminanceNits == rhs.maxLuminanceNits;
++            lhs.isOpaque == rhs.isOpaque && lhs.maxLuminanceNits == rhs.maxLuminanceNits &&
++            lhs.hdr10Plus == rhs.hdr10Plus;
+ }
+ 
+ inline bool equalIgnoringBuffer(const renderengine::LayerSettings& lhs,
+diff -ruN /var/tmp/hdr10p_diff.i9TEDm/orig/frameworks/native/services/surfaceflinger/LayerFE.cpp /var/tmp/hdr10p_diff.i9TEDm/new/frameworks/native/services/surfaceflinger/LayerFE.cpp
+--- /var/tmp/hdr10p_diff.i9TEDm/orig/frameworks/native/services/surfaceflinger/LayerFE.cpp	2026-12-20 18:31:24.097621528 +0000
++++ /var/tmp/hdr10p_diff.i9TEDm/new/frameworks/native/services/surfaceflinger/LayerFE.cpp	2026-12-21 06:54:44.587529665 +0000
+@@ -289,6 +289,10 @@
+         }
+     }
+     layerSettings.source.buffer.maxLuminanceNits = maxLuminance;
++    if ((mSnapshot->hdrMetadata.validTypes & HdrMetadata::HDR10PLUS) &&
++        !mSnapshot->hdrMetadata.hdr10plus.empty()) {
++        layerSettings.source.buffer.hdr10Plus = mSnapshot->hdrMetadata.hdr10plus;
++    }
+     layerSettings.frameNumber = mSnapshot->frameNumber;
+     layerSettings.bufferId = mSnapshot->externalTexture->getId();
+     layerSettings.sequence = mSnapshot->sequence.get();

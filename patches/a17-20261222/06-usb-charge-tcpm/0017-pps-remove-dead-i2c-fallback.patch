@@ -1,0 +1,41 @@
+--- a/pps/tb371fc_smb1396_pps.c
++++ b/pps/tb371fc_smb1396_pps.c
+@@ -899,19 +899,36 @@
+ 	int attempt, rc = 0;
+ 
+ 	cancel_delayed_work_sync(&chip->poll_work);
++	/* Match smb_poll_work() lock order: enable_lock -> chip->lock. */
++	mutex_lock(&enable_lock);
+ 	mutex_lock(&chip->lock);
+ 	if (chip->hw_state == SMB_HW_READY || chip->state == CP_STOPPING) {
+ 		for (attempt = 0; attempt < 3; attempt++) {
+ 			rc = smb_stop_cp(chip, tcpm_psy, "driver_teardown", 0);
+ 			if (!rc)
+ 				break;
+ 			if (attempt < 2)
+ 				msleep(20);
+ 		}
+-		if (rc)
+-			dev_err(&client->dev, "PPS stop unconfirmed during teardown: %d\n", rc);
++		if (rc) {
++			/* Latch off and fall back to Fixed PD if SMB1396 I2C is lost. */
++			enable = false;
++			if (chip->hw_state == SMB_HW_READY) {
++				int online = -1;
++				int pd_rc = smb_confirm_fixed_pd(tcpm_psy, &online);
++
++				dev_crit(&client->dev,
++					 "PPS teardown I2C lost (rc=%d): switcher off unconfirmed; fixed PD fallback rc=%d online=%d\n",
++					 rc, pd_rc, online);
++			} else {
++				dev_crit(&client->dev,
++					 "PPS stop unconfirmed during teardown: rc=%d (no PPS contract acquired)\n",
++					 rc);
++			}
++		}
+ 	}
+ 	mutex_unlock(&chip->lock);
++	mutex_unlock(&enable_lock);
+ 	if (tcpm_psy)
+ 		power_supply_put(tcpm_psy);
+ 	if (chip->ws) {

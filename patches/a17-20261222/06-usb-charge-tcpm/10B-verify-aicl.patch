@@ -1,0 +1,91 @@
+--- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.h
++++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec.h
+@@ -5,6 +5,10 @@
+ 
+ #ifndef __QCOM_PMIC_TYPEC_H__
+ #define __QCOM_PMIC_TYPEC_H__
++
++/* PM8150B input allowance shared by PD reception and sink control. */
++#define TB371FC_SMB5_USBIN_ADAPTER_ALLOW_OVERRIDE	0x1344
++#define TB371FC_SMB5_ADAPTER_ALLOW_CONTINUOUS		BIT(3)
+ 
+ struct pmic_typec {
+ 	struct device		*dev;
+--- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c
++++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_pdphy.c
+@@ -49,9 +49,6 @@
+ 
+ #define USB_PDPHY_RX_ACKNOWLEDGE_REG	0x4B
+ #define RX_BUFFER_TOKEN			BIT(0)
+-
+-#define TB371FC_SMB5_USBIN_ADAPTER_ALLOW_OVERRIDE	0x1344
+-#define TB371FC_SMB5_ADAPTER_ALLOW_CONTINUOUS		BIT(3)
+ 
+ #define USB_PDPHY_BIST_MODE_REG		0x4E
+ #define BIST_MODE_MASK			0xF
+--- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
++++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
+@@ -348,7 +348,6 @@
+ #define TB371FC_SMB5_USBIN_CMD_IL	0x1340
+ #define TB371FC_SMB5_USBIN_SUSPEND_BIT	BIT(0)
+ #define TB371FC_SMB5_USBIN_ICL_CFG	0x1370
+-#define TB371FC_SMB5_USBIN_ADAPTER_ALLOW_OVERRIDE	0x1344
+ #define TB371FC_SMB5_FORCE_9V				BIT(1)
+ #define TB371FC_SMB5_FORCE_12V				BIT(2)
+ #define TB371FC_SMB5_USBIN_AICL_OPTIONS_CFG	0x1380
+@@ -562,7 +561,7 @@
+ 
+ static int tb371fc_smb5_exit_fixed_hv(struct pmic_typec_port *port)
+ {
+-	unsigned int mode;
++	unsigned int mode, aicl;
+ 	int ret;
+ 
+ 	/*
+@@ -574,16 +573,31 @@
+ 			  &mode);
+ 	if (ret)
+ 		return ret;
+-	if (mode != TB371FC_SMB5_FORCE_9V && mode != TB371FC_SMB5_FORCE_12V)
++	if (mode == TB371FC_SMB5_FORCE_9V || mode == TB371FC_SMB5_FORCE_12V) {
++		ret = tb371fc_smb5_set_aicl(port, true);
++		if (ret)
++			return ret;
++
++		/* A concurrent Source_Cap write must keep its CONTINUOUS bit. */
++		ret = regmap_update_bits(port->regmap,
++					 TB371FC_SMB5_USBIN_ADAPTER_ALLOW_OVERRIDE,
++					 TB371FC_SMB5_FORCE_9V | TB371FC_SMB5_FORCE_12V, 0);
++		if (ret)
++			return ret;
++	} else if (mode != TB371FC_SMB5_ADAPTER_ALLOW_CONTINUOUS) {
+ 		return 0;
+-
+-	ret = tb371fc_smb5_set_aicl(port, true);
++	}
++
++	/*
++	 * Source_Cap may have replaced a fixed allowance before PS_RDY.
++	 * Do not guess the intended voltage or overwrite a pending Request.
++	 * A 5 V handoff with AICL still disabled must not be acknowledged.
++	 */
++	ret = regmap_read(port->regmap, TB371FC_SMB5_USBIN_AICL_OPTIONS_CFG, &aicl);
+ 	if (ret)
+ 		return ret;
+ 
+-	/* A concurrent Source_Cap write must keep its CONTINUOUS bit. */
+-	return regmap_update_bits(port->regmap, TB371FC_SMB5_USBIN_ADAPTER_ALLOW_OVERRIDE,
+-				  TB371FC_SMB5_FORCE_9V | TB371FC_SMB5_FORCE_12V, 0);
++	return (aicl & TB371FC_SMB5_AICL_EN_BIT) ? 0 : -EIO;
+ }
+ 
+ static int tb371fc_smb5_set_sink(struct pmic_typec_port *port,
+@@ -654,7 +668,7 @@
+ 	else if (mv == 12000)
+ 		val = TB371FC_SMB5_FORCE_12V;
+ 	else if (mv > 5000)
+-		val = BIT(3); /* CONTINUOUS for PPS and intermediate PD voltages */
++		val = TB371FC_SMB5_ADAPTER_ALLOW_CONTINUOUS;
+ 	else
+ 		return 0;
+ 

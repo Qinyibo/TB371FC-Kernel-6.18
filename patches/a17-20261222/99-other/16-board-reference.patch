@@ -1,0 +1,10 @@
+--- a/device/lenovo/tb371fc/rro/TB371FCFramework/res/values/config.xml
++++ b/device/lenovo/tb371fc/rro/TB371FCFramework/res/values/config.xml
+@@ -1,6 +1,7 @@
+ <resources>
+     <bool name="config_showNavigationBar">true</bool>
+     <integer name="config_defaultPeakRefreshRate">144</integer>
++    <integer name="config_defaultRefreshRate">@integer/config_defaultPeakRefreshRate</integer>
+     <integer name="config_longPressOnPowerBehavior">1</integer>
+     <bool name="config_enableUdcSysfsUsbStateUpdate">true</bool>
+ </resources>

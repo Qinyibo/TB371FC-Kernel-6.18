@@ -1,0 +1,68 @@
+--- a/app/build.gradle
++++ b/app/build.gradle
+@@ -3,7 +3,7 @@
+     namespace 'org.example.navsample'
+     compileSdk 35
+     defaultConfig {
+-        applicationId 'org.example.navsample.r5'
++        applicationId 'org.example.navphase.r5'
+         minSdk 30
+         targetSdk 30
+         versionCode 1
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -17,6 +17,9 @@
+         <activity android:name=".Host$Portrait" android:exported="true"
+             android:screenOrientation="portrait" android:launchMode="singleTop"
+             android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize" />
++        <activity android:name=".Host$Start" android:exported="true"
++            android:screenOrientation="behind" android:launchMode="singleTop"
++            android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize" />
+         <activity android:name=".Host$Handles" android:exported="true"
+             android:screenOrientation="behind" android:launchMode="singleTop"
+             android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|uiMode|screenSize|smallestScreenSize" />
+--- a/app/src/main/java/org/example/navsample/Host.java
++++ b/app/src/main/java/org/example/navsample/Host.java
+@@ -18,6 +18,16 @@
+ /** Plain AndroidX Navigation host. No programmatic route is issued at startup. */
+ public class Host extends FragmentActivity {
+     public static final class Portrait extends Host {}
++    /** Timing control only. No production recommendation. Runs once, without a timer. */
++    public static final class Start extends Host {
++        @Override protected void onStart() {
++            super.onStart();
++            if (getRequestedOrientation() == ActivityInfo.SCREEN_ORIENTATION_BEHIND) {
++                super.mark("requestStart");
++                setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
++            }
++        }
++    }
+     public static final class Handles extends Host {}
+     public abstract static class Screen extends Fragment {
+         protected Screen() { super(R.layout.page); }
+@@ -48,7 +58,7 @@
+         discover.setSelected(destination.getId() == R.id.discover);
+         mark("destination");
+     };
+-    private void mark(String event) {
++    final void mark(String event) {
+         NavDestination d = nav == null ? null : nav.getCurrentDestination();
+         Fragment page = host == null || !host.isAdded() ? null
+                 : host.getChildFragmentManager().getPrimaryNavigationFragment();
+@@ -69,7 +79,7 @@
+     @Override protected void onCreate(Bundle state) {
+         super.onCreate(state);
+         saved = state != null;
+-        if (state == null && !(this instanceof Portrait)) {
++        if (state == null && !(this instanceof Portrait) && !(this instanceof Start)) {
+             mark("request");
+             setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+         }
+--- a/settings.gradle
++++ b/settings.gradle
+@@ -1,4 +1,4 @@
+ pluginManagement { repositories { google(); mavenCentral() } }
+ dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+-rootProject.name = 'OfficialNav'
++rootProject.name = 'TimingNav'
+ include ':app'

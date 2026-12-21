@@ -1,0 +1,217 @@
+--- a/pps/tb371fc_smb1396_pps.c
++++ b/pps/tb371fc_smb1396_pps.c
+@@ -105,7 +105,8 @@
+ #define SAFE_VBUS_MAX_MV		10800
+ #define PPS_STEP_MV			20
+ 
+-static bool enable = true;
++/* Opt in only after board qualification. */
++static bool enable;
+ module_param(enable, bool, 0644);
+ MODULE_PARM_DESC(enable, "Enable SMB1396 2:1 PPS 35W fast charging");
+ 
+@@ -147,7 +148,6 @@
+ 	int cooldown_ticks;
+ 	int log_ticks;
+ 	int vbus_low_ticks;
+-	int tx_fail_ticks;
+ 
+ 	/* Last telemetry for sysfs & logging */
+ 	int last_vbat_mv;
+@@ -383,7 +383,6 @@
+ 	chip->req_vbus_mv = 0;
+ 	chip->req_ibus_ma = 0;
+ 	chip->vbus_low_ticks = 0;
+-	chip->tx_fail_ticks = 0;
+ 
+ 	if (chip->ws && chip->ws_held) {
+ 		__pm_relax(chip->ws);
+@@ -424,10 +423,13 @@
+ 	if (rc)
+ 		return rc;
+ 
+-	smb_read(chip, SMB1396_MODE_STATUS_REG, &chip->last_mode_sts);
+-	smb_read(chip, SMB1396_WIN_STATUS_REG, &chip->last_win_sts);
+-	smb_read(chip, SMB1396_ILIM_STATUS_REG, &chip->last_ilim_sts);
+-	return 0;
++	rc = smb_read(chip, SMB1396_MODE_STATUS_REG, &chip->last_mode_sts);
++	if (rc)
++		return rc;
++	rc = smb_read(chip, SMB1396_WIN_STATUS_REG, &chip->last_win_sts);
++	if (rc)
++		return rc;
++	return smb_read(chip, SMB1396_ILIM_STATUS_REG, &chip->last_ilim_sts);
+ }
+ 
+ static void smb_poll_work(struct work_struct *work)
+@@ -461,7 +463,6 @@
+ 
+ 	bat_psy = power_supply_get_by_name("mm8013");
+ 	usb_psy = power_supply_get_by_name("pm8150b-usb");
+-	psy_get_int(tcpm_psy, POWER_SUPPLY_PROP_USB_TYPE, &usb_type);
+ 
+ 	/* Unplugged: reset pps_unsupported flag for next charger */
+ 	if (tcpm_online == TCPM_PSY_OFFLINE) {
+@@ -490,11 +491,18 @@
+ 			smb_stop_cp(chip, tcpm_psy, "fg_read_err", 10);
+ 		goto out_resched;
+ 	}
+-	if (usb_psy)
+-		psy_get_int(usb_psy, POWER_SUPPLY_PROP_VOLTAGE_NOW, &vbus_uv);
++	rc = psy_get_int(usb_psy, POWER_SUPPLY_PROP_VOLTAGE_NOW, &vbus_uv);
++	if (rc || vbus_uv <= 0) {
++		dev_err_ratelimited(&chip->client->dev, "VBUS unavailable: %d uV rc=%d\n",
++				    vbus_uv, rc);
++		if (chip->state == CP_ACTIVE || chip->state == CP_STARTING)
++			smb_stop_cp(chip, tcpm_psy, "vbus_read_err", 10);
++		goto out_resched;
++	}
+ 
+ 	vbat_mv = vbat_uv / 1000;
+-	ibat_ma = ibat_ua / 1000;
++	/* This board's MM8013 reports negative current into the battery. */
++	ibat_ma = -(ibat_ua / 1000);
+ 	vbus_mv = vbus_uv / 1000;
+ 	chip->last_vbat_mv = vbat_mv;
+ 	chip->last_ibat_ma = ibat_ma;
+@@ -517,6 +525,11 @@
+ 	if (chip->state == CP_IDLE) {
+ 		if (chip->pps_unsupported)
+ 			goto out_resched;
++		rc = psy_get_int(tcpm_psy, POWER_SUPPLY_PROP_USB_TYPE, &usb_type);
++		if (rc) {
++			dev_err_ratelimited(&chip->client->dev, "USB type unavailable: %d\n", rc);
++			goto out_resched;
++		}
+ 		if (usb_type != POWER_SUPPLY_USB_TYPE_PD &&
+ 		    usb_type != POWER_SUPPLY_USB_TYPE_PD_PPS)
+ 			goto out_resched;
+@@ -539,14 +552,18 @@
+ 			chip->pps_unsupported = true;
+ 			goto out_resched;
+ 		}
+-		psy_get_int(tcpm_psy, POWER_SUPPLY_PROP_VOLTAGE_MAX, &src_vmax_uv);
+-		psy_get_int(tcpm_psy, POWER_SUPPLY_PROP_CURRENT_MAX, &src_imax_ua);
+-
+-		vmax_mv = src_vmax_uv > 0 ? min(src_vmax_uv / 1000, SAFE_VBUS_MAX_MV)
+-					  : SAFE_VBUS_MAX_MV;
+-		tgt_iin = clamp(max_iin_ma, 1000, 4000);
+-		if (src_imax_ua > 0)
+-			tgt_iin = min(tgt_iin, src_imax_ua / 1000);
++		rc = psy_get_int(tcpm_psy, POWER_SUPPLY_PROP_VOLTAGE_MAX, &src_vmax_uv);
++		if (!rc)
++			rc = psy_get_int(tcpm_psy, POWER_SUPPLY_PROP_CURRENT_MAX, &src_imax_ua);
++		if (rc || src_vmax_uv / 1000 < SAFE_VBUS_MIN_MV || src_imax_ua < 500000) {
++			dev_err_ratelimited(&chip->client->dev,
++					    "Invalid PPS limits: %d uV %d uA rc=%d\n",
++					    src_vmax_uv, src_imax_ua, rc);
++			smb_stop_cp(chip, tcpm_psy, "pps_limits_invalid", 20);
++			goto out_resched;
++		}
++		vmax_mv = min(src_vmax_uv / 1000, SAFE_VBUS_MAX_MV);
++		tgt_iin = min(clamp(max_iin_ma, 1000, 4000), src_imax_ua / 1000);
+ 
+ 		/* Initial safe PPS voltage: 2 * VBAT + 400mV */
+ 		new_vbus = clamp(2 * vbat_mv + 400, SAFE_VBUS_MIN_MV, vmax_mv);
+@@ -554,24 +571,22 @@
+ 
+ 		rc = psy_set_int(tcpm_psy, POWER_SUPPLY_PROP_CURRENT_NOW,
+ 				 tgt_iin * 1000);
+-		if (rc < 0)
+-			dev_warn(&chip->client->dev,
+-				 "PPS set current %dmA failed rc=%d\n", tgt_iin, rc);
+-
+-		rc = psy_set_int(tcpm_psy, POWER_SUPPLY_PROP_VOLTAGE_NOW,
+-				 new_vbus * 1000);
+-		if (rc < 0) {
+-			smb_stop_cp(chip, tcpm_psy, "pps_init_volt_failed", 20);
+-			goto out_resched;
+-		}
+-
+-		smb_set_iin_ma(chip, tgt_iin);
++		if (!rc)
++			rc = psy_set_int(tcpm_psy, POWER_SUPPLY_PROP_VOLTAGE_NOW,
++					 new_vbus * 1000);
++		if (!rc)
++			rc = smb_set_iin_ma(chip, tgt_iin);
++		if (rc) {
++			dev_err(&chip->client->dev, "PPS setup %d mA %d mV failed: %d\n",
++				tgt_iin, new_vbus, rc);
++			smb_stop_cp(chip, tcpm_psy, "pps_setup_failed", 20);
++			goto out_resched;
++		}
+ 		chip->req_vbus_mv = new_vbus;
+ 		chip->req_ibus_ma = tgt_iin;
+ 		chip->state = CP_STARTING;
+ 		chip->log_ticks = 0;
+ 		chip->vbus_low_ticks = 0;
+-		chip->tx_fail_ticks = 0;
+ 		if (chip->ws && !chip->ws_held) {
+ 			__pm_stay_awake(chip->ws);
+ 			chip->ws_held = true;
+@@ -606,12 +621,8 @@
+ 
+ 	if (chip->state == CP_STARTING) {
+ 		/* Verify VBUS settled in 2*VBAT window before enabling switcher */
+-		if (vbus_mv > 0 && vbus_mv < 2 * vbat_mv - 100) {
+-			/* Bump PPS voltage once more */
+-			new_vbus = min(chip->req_vbus_mv + 200, SAFE_VBUS_MAX_MV);
+-			psy_set_int(tcpm_psy, POWER_SUPPLY_PROP_VOLTAGE_NOW,
+-				    new_vbus * 1000);
+-			chip->req_vbus_mv = new_vbus;
++		if (vbus_mv < 2 * vbat_mv - 100) {
++			smb_stop_cp(chip, tcpm_psy, "vbus_not_ready", 20);
+ 			goto out_resched;
+ 		}
+ 		rc = smb_set_switcher(chip, true);
+@@ -629,7 +640,12 @@
+ 	}
+ 
+ 	/* CP_ACTIVE closed-loop CC/CV regulation */
+-	if (vbus_mv > 0 && vbus_mv < 6000) {
++	/* Never treat discharge or zero net current as a request to raise VBUS. */
++	if (ibat_ma <= 0) {
++		smb_stop_cp(chip, tcpm_psy, "no_net_charge", 10);
++		goto out_resched;
++	}
++	if (vbus_mv < 6000) {
+ 		if (++chip->vbus_low_ticks >= 2) {
+ 			smb_stop_cp(chip, tcpm_psy, "vbus_dropped_below_6v", 4);
+ 			goto out_resched;
+@@ -638,9 +654,15 @@
+ 		chip->vbus_low_ticks = 0;
+ 	}
+ 
+-	psy_get_int(tcpm_psy, POWER_SUPPLY_PROP_VOLTAGE_MAX, &src_vmax_uv);
+-	vmax_mv = src_vmax_uv > 0 ? min(src_vmax_uv / 1000, SAFE_VBUS_MAX_MV)
+-				  : SAFE_VBUS_MAX_MV;
++	rc = psy_get_int(tcpm_psy, POWER_SUPPLY_PROP_VOLTAGE_MAX, &src_vmax_uv);
++	if (rc || src_vmax_uv / 1000 < SAFE_VBUS_MIN_MV ||
++	    chip->req_vbus_mv > src_vmax_uv / 1000) {
++		dev_err_ratelimited(&chip->client->dev, "PPS voltage limit: %d uV rc=%d\n",
++				    src_vmax_uv, rc);
++		smb_stop_cp(chip, tcpm_psy, "pps_vmax_invalid", 10);
++		goto out_resched;
++	}
++	vmax_mv = min(src_vmax_uv / 1000, SAFE_VBUS_MAX_MV);
+ 	tgt_ibat = clamp(target_ibat_ma, 1500, 6000);
+ 
+ 	/* CV taper near full battery */
+@@ -669,13 +691,13 @@
+ 	if (new_vbus != chip->req_vbus_mv) {
+ 		rc = psy_set_int(tcpm_psy, POWER_SUPPLY_PROP_VOLTAGE_NOW,
+ 				 new_vbus * 1000);
+-		if (!rc) {
+-			chip->req_vbus_mv = new_vbus;
+-			chip->tx_fail_ticks = 0;
+-		} else if (++chip->tx_fail_ticks >= 3) {
++		if (rc) {
++			dev_err(&chip->client->dev, "PPS request %d mV failed: %d\n",
++				new_vbus, rc);
+ 			smb_stop_cp(chip, tcpm_psy, "pps_tx_failed", 6);
+ 			goto out_resched;
+ 		}
++		chip->req_vbus_mv = new_vbus;
+ 	}
+ 
+ 	if (++chip->log_ticks >= 4) {

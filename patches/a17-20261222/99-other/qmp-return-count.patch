@@ -1,0 +1,190 @@
+diff --git a/drivers/phy/qualcomm/phy-qcom-qmp-combo.c b/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
+--- a/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
++++ b/drivers/phy/qualcomm/phy-qcom-qmp-combo.c
+@@ -2264,6 +2264,8 @@
+ 	void __iomem *dp_dp_phy;
+ 
+ 	struct clk *pipe_clk;
++	bool usb_pipe_clk_on;
++	bool com_resources_on;
+ 	struct clk_bulk_data *clks;
+ 	int num_clks;
+ 	struct reset_control_bulk_data *resets;
+@@ -3688,6 +3690,8 @@
+ 	qphy_setbits(qmp->pcs, cfg->regs[QPHY_PCS_POWER_DOWN_CONTROL],
+ 			SW_PWRDN);
+ 
++	qmp->com_resources_on = true;
++
+ 	return 0;
+ 
+ err_assert_reset:
+@@ -3695,7 +3699,8 @@
+ err_disable_regulators:
+ 	regulator_bulk_disable(cfg->num_vregs, qmp->vregs);
+ err_decrement_count:
+-	qmp->init_count--;
++	if (!force)
++		qmp->init_count--;
+ 
+ 	return ret;
+ }
+@@ -3707,11 +3712,15 @@
+ 	if (!force && --qmp->init_count)
+ 		return 0;
+ 
++	if (!qmp->com_resources_on)
++		return 0;
++
+ 	reset_control_bulk_assert(cfg->num_resets, qmp->resets);
+ 
+ 	clk_bulk_disable_unprepare(qmp->num_clks, qmp->clks);
+ 
+ 	regulator_bulk_disable(cfg->num_vregs, qmp->vregs);
++	qmp->com_resources_on = false;
+ 
+ 	return 0;
+ }
+@@ -3812,10 +3821,13 @@
+ 
+ 	qmp_configure(qmp->dev, serdes, cfg->serdes_tbl, cfg->serdes_tbl_num);
+ 
+-	ret = clk_prepare_enable(qmp->pipe_clk);
+-	if (ret) {
+-		dev_err(qmp->dev, "pipe_clk enable failed err=%d\n", ret);
+-		return ret;
++	if (!qmp->usb_pipe_clk_on) {
++		ret = clk_prepare_enable(qmp->pipe_clk);
++		if (ret) {
++			dev_err(qmp->dev, "pipe_clk enable failed err=%d\n", ret);
++			return ret;
++		}
++		qmp->usb_pipe_clk_on = true;
+ 	}
+ 
+ 	/* Tx, Rx, and PCS configurations */
+@@ -3854,6 +3866,7 @@
+ 
+ err_disable_pipe_clk:
+ 	clk_disable_unprepare(qmp->pipe_clk);
++	qmp->usb_pipe_clk_on = false;
+ 
+ 	return ret;
+ }
+@@ -3863,7 +3876,10 @@
+ 	struct qmp_combo *qmp = phy_get_drvdata(phy);
+ 	const struct qmp_phy_cfg *cfg = qmp->cfg;
+ 
+-	clk_disable_unprepare(qmp->pipe_clk);
++	if (qmp->usb_pipe_clk_on) {
++		clk_disable_unprepare(qmp->pipe_clk);
++		qmp->usb_pipe_clk_on = false;
++	}
+ 
+ 	/* PHY reset */
+ 	qphy_setbits(qmp->pcs, cfg->regs[QPHY_SW_RESET], SW_RESET);
+@@ -3916,7 +3932,8 @@
+ 	if (ret)
+ 		goto out_unlock;
+ 
+-	qmp->usb_init_count--;
++	if (qmp->usb_init_count)
++		qmp->usb_init_count--;
+ 
+ out_unlock:
+ 	mutex_unlock(&qmp->phy_mutex);
+@@ -4367,35 +4384,54 @@
+ {
+ 	struct qmp_combo *qmp = typec_switch_get_drvdata(sw);
+ 	const struct qmp_phy_cfg *cfg = qmp->cfg;
++	enum typec_orientation old_orientation;
++	int ret = 0;
+ 
+ 	if (orientation == qmp->orientation || orientation == TYPEC_ORIENTATION_NONE)
+ 		return 0;
+ 
+ 	mutex_lock(&qmp->phy_mutex);
++	old_orientation = qmp->orientation;
+ 	qmp->orientation = orientation;
+ 
+ 	if (qmp->init_count) {
+-		if (qmp->usb_init_count)
+-			qmp_combo_usb_power_off(qmp->usb_phy);
++		if (qmp->usb_init_count) {
++			ret = qmp_combo_usb_power_off(qmp->usb_phy);
++			if (ret)
++				goto err_restore_orientation;
++		}
+ 		qmp_combo_com_exit(qmp, true);
+ 
+-		qmp_combo_com_init(qmp, true);
+-		if (qmp->usb_init_count)
+-			qmp_combo_usb_power_on(qmp->usb_phy);
++		ret = qmp_combo_com_init(qmp, true);
++		if (ret)
++			goto err_restore_orientation;
++
++		if (qmp->usb_init_count) {
++			ret = qmp_combo_usb_power_on(qmp->usb_phy);
++			if (ret)
++				goto err_restore_orientation;
++		}
+ 		if (qmp->dp_init_count)
+ 			cfg->dp_aux_init(qmp);
+ 	}
+ 	mutex_unlock(&qmp->phy_mutex);
+ 
+ 	return 0;
++
++err_restore_orientation:
++	qmp->orientation = old_orientation;
++	mutex_unlock(&qmp->phy_mutex);
++
++	return ret;
+ }
+ 
+ static int qmp_combo_typec_mux_set(struct typec_mux_dev *mux, struct typec_mux_state *state)
+ {
+ 	struct qmp_combo *qmp = typec_mux_get_drvdata(mux);
+ 	const struct qmp_phy_cfg *cfg = qmp->cfg;
+-	enum qmpphy_mode new_mode;
++	enum qmpphy_mode new_mode, old_mode;
+ 	unsigned int svid;
++	int ret;
+ 
+ 	guard(mutex)(&qmp->phy_mutex);
+ 
+@@ -4439,6 +4475,7 @@
+ 	dev_dbg(qmp->dev, "typec_mux_set: switching from qmpphy mode %d to %d\n",
+ 		qmp->qmpphy_mode, new_mode);
+ 
++	old_mode = qmp->qmpphy_mode;
+ 	qmp->qmpphy_mode = new_mode;
+ 
+ 	if (qmp->init_count) {
+@@ -4451,7 +4488,11 @@
+ 		qmp_combo_com_exit(qmp, true);
+ 
+ 		/* Now everything's powered down, power up the right PHYs */
+-		qmp_combo_com_init(qmp, true);
++		ret = qmp_combo_com_init(qmp, true);
++		if (ret) {
++			qmp->qmpphy_mode = old_mode;
++			return ret;
++		}
+ 
+ 		if (new_mode == QMPPHY_MODE_DP_ONLY) {
+ 			if (qmp->usb_init_count)
+@@ -4459,7 +4500,11 @@
+ 		}
+ 
+ 		if (new_mode == QMPPHY_MODE_USB3DP || new_mode == QMPPHY_MODE_USB3_ONLY) {
+-			qmp_combo_usb_power_on(qmp->usb_phy);
++			ret = qmp_combo_usb_power_on(qmp->usb_phy);
++			if (ret) {
++				qmp->qmpphy_mode = old_mode;
++				return ret;
++			}
+ 			if (!qmp->usb_init_count)
+ 				qmp->usb_init_count++;
+ 		}

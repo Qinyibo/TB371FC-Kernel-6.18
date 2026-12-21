@@ -1,0 +1,11 @@
+--- a/packages/SystemUI/src/com/android/systemui/shade/TouchLogger.kt
++++ b/packages/SystemUI/src/com/android/systemui/shade/TouchLogger.kt
+@@ -84,7 +84,7 @@
+     }
+ 
+     private fun typeToString(type: Int): String {
+-        return when (type) {
++        return when (type and MotionEvent.ACTION_MASK) {
+             MotionEvent.ACTION_DOWN -> "DOWN"
+             MotionEvent.ACTION_UP -> "UP"
+             MotionEvent.ACTION_MOVE -> "MOVE"

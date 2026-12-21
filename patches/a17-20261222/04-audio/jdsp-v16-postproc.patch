@@ -1,0 +1,24 @@
+--- a/jamesdsp_aidl.cpp
++++ b/jamesdsp_aidl.cpp
+@@ -78,9 +78,8 @@
+ 
+ const Descriptor JamesDSPAIDL::kDesc = {.common = {.id = {.type = getEffectTypeUuidCustom(),
+                                                           .uuid = getEffectImplUuidJDSP()},
+-                                                  .flags = {.type = Flags::Type::INSERT,
+-                                                            .insert = Flags::Insert::LAST,
+-                                                            .volume = Flags::Volume::CTRL},
++                                                  .flags = {.type = Flags::Type::POST_PROC,
++                                                            .volume = Flags::Volume::NONE},
+                                                   .name = JamesDSPAIDL::kEffectName,
+                                                   .implementor = "James Fung"}};
+ 
+--- a/Android.bp
++++ b/Android.bp
+@@ -104,7 +104,6 @@
+         "-Wno-sign-compare",
+         "-Wno-missing-field-initializers",
+         "-DAOSP_SOONG_BUILD",
+-        "-DJAMESDSP_REFERENCE_IMPL",
+         "-DNDEBUG",
+     ],
+     header_libs: [

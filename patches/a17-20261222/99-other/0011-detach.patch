@@ -1,0 +1,28 @@
+--- a/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
++++ b/drivers/usb/typec/tcpm/qcom/qcom_pmic_typec_port.c
+@@ -513,16 +513,21 @@
+ 
+ 	if (!of_machine_is_compatible("lenovo,tb371fc"))
+ 		return 0;
+-	ret = tb371fc_smb5_verify(port);
+-	if (ret)
+-		return ret;
+-
++
++	/* Revoke pending APSD even if the first register read fails. */
+ 	if (!sink) {
+ 		port->sink_enabled = false;
+ 		cancel_delayed_work(&port->apsd_dwork);
+ 		port->apsd_tcpc = NULL;
+ 		port->apsd_target_ma = 0;
+ 		port->apsd_allowed = false;
++	}
++
++	ret = tb371fc_smb5_verify(port);
++	if (ret)
++		return ret;
++
++	if (!sink) {
+ 		ret = regmap_write(port->regmap,
+ 				   TB371FC_SMB5_USBIN_ADAPTER_ALLOW_OVERRIDE, 0);
+ 		if (ret)

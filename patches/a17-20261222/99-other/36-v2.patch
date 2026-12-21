@@ -1,0 +1,80 @@
+--- a/drivers/gpu/drm/msm/dp/dp_ctrl.c
++++ b/drivers/gpu/drm/msm/dp/dp_ctrl.c
+@@ -1786,17 +1786,37 @@
+ 	ctrl->phy_opts.dp.link_rate = ctrl->link->link_params.rate / 100;
+ 	ctrl->phy_opts.dp.ssc = drm_dp_max_downspread(dpcd);
+ 
+-	phy_configure(phy, &ctrl->phy_opts);
+-	phy_power_on(phy);
++	ret = phy_configure(phy, &ctrl->phy_opts);
++	if (ret) {
++		DRM_ERROR("Failed to configure PHY. ret=%d\n", ret);
++		return ret;
++	}
++
++	ret = phy_power_on(phy);
++	if (ret) {
++		DRM_ERROR("Failed to power on PHY. ret=%d\n", ret);
++		return ret;
++	}
++
++	ret = dev_pm_opp_set_rate(ctrl->dev,
++				  ctrl->link->link_params.rate * 1000);
++	if (ret) {
++		DRM_ERROR("Failed to set link OPP rate. ret=%d\n", ret);
++		phy_power_off(phy);
++		return ret;
++	}
+ 
+-	dev_pm_opp_set_rate(ctrl->dev, ctrl->link->link_params.rate * 1000);
+ 	ret = msm_dp_ctrl_link_clk_enable(&ctrl->msm_dp_ctrl);
+-	if (ret)
++	if (ret) {
+ 		DRM_ERROR("Unable to start link clocks. ret=%d\n", ret);
++		dev_pm_opp_set_rate(ctrl->dev, 0);
++		phy_power_off(phy);
++		return ret;
++	}
+ 
+ 	drm_dbg_dp(ctrl->drm_dev, "link rate=%d\n", ctrl->link->link_params.rate);
+ 
+-	return ret;
++	return 0;
+ }
+ 
+ static void msm_dp_ctrl_enable_sdp(struct msm_dp_ctrl_private *ctrl)
+@@ -2275,7 +2295,11 @@
+ 	rate = ctrl->panel->link_info.rate;
+ 	pixel_rate = ctrl->panel->msm_dp_mode.drm_mode.clock;
+ 
+-	msm_dp_ctrl_core_clk_enable(&ctrl->msm_dp_ctrl);
++	rc = msm_dp_ctrl_core_clk_enable(&ctrl->msm_dp_ctrl);
++	if (rc) {
++		DRM_ERROR("Failed to enable core clocks. rc=%d\n", rc);
++		return rc;
++	}
+ 
+ 	if (ctrl->link->sink_request & DP_TEST_LINK_PHY_TEST_PATTERN) {
+ 		drm_dbg_dp(ctrl->drm_dev,
+@@ -2510,8 +2534,19 @@
+ 		ctrl->stream_clks_on = true;
+ 	}
+ 
+-	if (force_link_train || !msm_dp_ctrl_channel_eq_ok(ctrl))
+-		msm_dp_ctrl_link_retrain(ctrl);
++	if (force_link_train || !msm_dp_ctrl_channel_eq_ok(ctrl)) {
++		ret = msm_dp_ctrl_link_retrain(ctrl);
++		if (ret) {
++			DRM_ERROR("Link retrain failed. ret=%d\n", ret);
++
++			msm_dp_ctrl_clear_training_pattern(ctrl, DP_PHY_DPRX);
++			if (ctrl->stream_clks_on) {
++				clk_disable_unprepare(ctrl->pixel_clk);
++				ctrl->stream_clks_on = false;
++			}
++			goto end;
++		}
++	}
+ 
+ 	/* stop txing train pattern to end link training */
+ 	msm_dp_ctrl_clear_training_pattern(ctrl, DP_PHY_DPRX);

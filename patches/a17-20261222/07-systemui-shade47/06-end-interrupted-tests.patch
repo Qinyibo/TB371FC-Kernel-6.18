@@ -1,0 +1,63 @@
+--- a/packages/SystemUI/multivalentTests/src/com/android/systemui/statusbar/pipeline/shared/ui/composable/ForwardDragAndSwipeToShadeRootViewTest.kt
++++ b/packages/SystemUI/multivalentTests/src/com/android/systemui/statusbar/pipeline/shared/ui/composable/ForwardDragAndSwipeToShadeRootViewTest.kt
+@@ -283,6 +283,60 @@
+     }
+ 
+     @Test
++    fun cancelAfterInterception_endsStreamBeforeNextDown() {
++        val actions = mutableListOf<Int>()
++        val target =
++            object : View(context) {
++                override fun dispatchTouchEvent(event: MotionEvent): Boolean {
++                    actions += event.actionMasked
++                    return true
++                }
++            }
++        composeTestRule.setContent {
++            Box(
++                modifier =
++                    Modifier.testTag(TEST_TAG)
++                        .size(100.dp)
++                        .forwardVerticalDragAndSwipeToShadeRootView(
++                            view = target,
++                            touchSlop = touchSlop,
++                            onDragStarted = onDragStartedCallback,
++                        )
++            )
++        }
++
++        val node = composeTestRule.onNodeWithTag(TEST_TAG)
++        node.performTouchInput {
++            down(center)
++            cancel()
++        }
++        composeTestRule.waitForIdle()
++        assertThat(actions).isEmpty()
++
++        node.performTouchInput {
++            down(center)
++            moveBy(Offset(0f, touchSlop * 2f))
++            cancel()
++        }
++        composeTestRule.waitForIdle()
++        assertThat(actions)
++            .containsExactly(MotionEvent.ACTION_DOWN, MotionEvent.ACTION_MOVE, MotionEvent.ACTION_CANCEL)
++            .inOrder()
++
++        actions.clear()
++        node.performTouchInput {
++            down(center)
++            moveBy(Offset(0f, touchSlop * 2f))
++            up()
++        }
++        composeTestRule.waitForIdle()
++        assertThat(actions)
++            .containsExactly(MotionEvent.ACTION_DOWN, MotionEvent.ACTION_MOVE, MotionEvent.ACTION_UP)
++            .inOrder()
++        verify(onDragStartedCallback, times(2)).invoke(any(), any())
++    }
++
++    @Test
+     fun drag_consumedByChild_doesNotDispatchToLegacyView() {
+         composeTestRule.setContent {
+             Box(

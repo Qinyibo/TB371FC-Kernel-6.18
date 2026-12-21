@@ -1,0 +1,31 @@
+--- /root/ack-net.A9YKhA/build/src/drivers/watchdog/qcom-wdt.c	2026-11-26 11:05:28.000000000 +0000
++++ /var/tmp/w03diag-11/mnt/build/src/drivers/watchdog/qcom-wdt.c	2026-12-21 15:11:27.807638059 +0000
+@@ -22,6 +22,9 @@
+ 
+ #define QCOM_WDT_ENABLE		BIT(0)
+ 
++static bool arm_at_probe;
++module_param(arm_at_probe, bool, 0444);
++
+ static const u32 reg_offset_data_apcs_tmr[] = {
+ 	[WDT_RST] = 0x38,
+ 	[WDT_EN] = 0x40,
+@@ -290,9 +293,15 @@
+ 	 * might use different ones and set running bit
+ 	 * to inform the WDT subsystem to ping the WDT
+ 	 */
+-	if (qcom_wdt_is_running(&wdt->wdd)) {
+-		qcom_wdt_start(&wdt->wdd);
+-		set_bit(WDOG_HW_RUNNING, &wdt->wdd.status);
++	{
++		int running = qcom_wdt_is_running(&wdt->wdd);
++
++		if (arm_at_probe || running) {
++			qcom_wdt_start(&wdt->wdd);
++			set_bit(WDOG_HW_RUNNING, &wdt->wdd.status);
++		}
++		dev_info(dev, "TB371FC_WDT arm_at_probe=%d was_running=%d timeout=%u pretimeout=%u\n",
++			 arm_at_probe, running, wdt->wdd.timeout, wdt->wdd.pretimeout);
+ 	}
+ 
+ 	ret = devm_watchdog_register_device(dev, &wdt->wdd);

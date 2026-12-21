@@ -1,0 +1,38 @@
+From: TB371FC Native HDR Engineering <local@tb371fc>
+Date: Sun, 20 Dec 2026 06:40:00 -0800
+Subject: [PATCH] drm/msm/dpu: enable pingpong hardware dither for 8-bpc output
+
+SM8250 pingpong blocks (sdm845_pp_sblk) already declare the hardware
+dither sub-block at offset 0x30e0, and dpu_hw_pp_setup_dither() already
+maps 8-bpc via dither_depth_map[8] = 2. However,
+_dpu_encoder_setup_dither() only enables dithering for 6-bpc panels and
+disables it for 8-bpc panels.
+
+On 8-bit DSC 1.1 panels fed by high-precision internal blending, CTM, or
+HDR10/HLG tone-mapping, enabling the native hardware dither reduces color
+banding without altering panel init sequences, DSI format, or timings.
+
+---
+ drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
+index 000000000000..000000000000 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
+@@ -398,6 +398,13 @@ static void _dpu_encoder_setup_dither(struct dpu_hw_pingpong *hw_pp, unsigned bp
+ 		dither_cfg.c3_bitdepth = 6;
+ 		dither_cfg.temporal_en = 0;
+ 		break;
++	case 8:
++		dither_cfg.c0_bitdepth = 8;
++		dither_cfg.c1_bitdepth = 8;
++		dither_cfg.c2_bitdepth = 8;
++		dither_cfg.c3_bitdepth = 8;
++		dither_cfg.temporal_en = 0;
++		break;
+ 	default:
+ 		hw_pp->ops.setup_dither(hw_pp, NULL);
+ 		return;
+-- 
+2.43.0

@@ -1,0 +1,83 @@
+--- a/drivers/usb/typec/tcpm/tcpm.c
++++ b/drivers/usb/typec/tcpm/tcpm.c
+@@ -1282,12 +1282,16 @@
+ 
+ 	tcpm_log(port, "Setting voltage/current limit %u mV %u mA", mv, max_ma);
+ 
++	if (port->tcpc->set_current_limit) {
++		ret = port->tcpc->set_current_limit(port->tcpc, max_ma, mv);
++		/* On detach, clear the cached supply even if the TCPC is gone. */
++		if (ret && mv)
++			return ret;
++	}
++
+ 	port->supply_voltage = mv;
+ 	port->current_limit = max_ma;
+ 	power_supply_changed(port->psy);
+-
+-	if (port->tcpc->set_current_limit)
+-		ret = port->tcpc->set_current_limit(port->tcpc, max_ma, mv);
+ 
+ 	return ret;
+ }
+@@ -3748,6 +3752,33 @@
+ 	}
+ }
+ 
++/* Both PS_RDY arrival orders must program the same sink limits. */
++static void tcpm_finish_sink_transition(struct tcpm_port *port)
++{
++	int ret;
++
++	ret = tcpm_set_current_limit(port, port->req_current_limit,
++				     port->req_supply_voltage);
++	if (ret && port->tcpc->set_current_limit)
++		goto error;
++
++	ret = tcpm_set_auto_vbus_discharge_threshold(port, TYPEC_PWR_MODE_PD,
++						    port->pps_data.active,
++						    port->supply_voltage);
++	if (ret)
++		goto error;
++
++	port->explicit_contract = true;
++	tcpm_set_state(port, SNK_READY, 0);
++	return;
++
++error:
++	tcpm_log_force(port, "Failed to apply sink contract: %d", ret);
++	port->explicit_contract = false;
++	tcpm_aug_supply_req_complete(port, ret);
++	tcpm_set_state(port, ERROR_RECOVERY, 0);
++}
++
+ static void tcpm_pd_ctrl_request(struct tcpm_port *port,
+ 				 const struct pd_message *msg,
+ 				 enum tcpm_transmit_type rx_sop_type)
+@@ -3782,15 +3813,7 @@
+ 		switch (port->state) {
+ 		case SNK_TRANSITION_SINK:
+ 			if (port->vbus_present) {
+-				tcpm_set_current_limit(port,
+-						       port->req_current_limit,
+-						       port->req_supply_voltage);
+-				port->explicit_contract = true;
+-				tcpm_set_auto_vbus_discharge_threshold(port,
+-								       TYPEC_PWR_MODE_PD,
+-								       port->pps_data.active,
+-								       port->supply_voltage);
+-				tcpm_set_state(port, SNK_READY, 0);
++				tcpm_finish_sink_transition(port);
+ 			} else {
+ 				/*
+ 				 * Seen after power swap. Keep waiting for VBUS
+@@ -6831,8 +6854,7 @@
+ 
+ 	switch (port->state) {
+ 	case SNK_TRANSITION_SINK_VBUS:
+-		port->explicit_contract = true;
+-		tcpm_set_state(port, SNK_READY, 0);
++		tcpm_finish_sink_transition(port);
+ 		break;
+ 	case SNK_DISCOVERY:
+ 		tcpm_set_state(port, SNK_DISCOVERY, 0);

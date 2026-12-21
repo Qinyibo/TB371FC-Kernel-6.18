@@ -1,0 +1,170 @@
+--- /tmp/DecodeComponent.h.orig	2026-12-21 05:58:06.841340408 +0000
++++ /work/external/v4l2_codec2/components/include/v4l2_codec2/components/DecodeComponent.h	2026-12-21 12:16:57.129474410 +0000
+@@ -7,6 +7,7 @@
+ 
+ #include <atomic>
+ #include <memory>
++#include <vector>
+ 
+ #include <C2Component.h>
+ #include <C2ComponentFactory.h>
+@@ -139,6 +140,13 @@
+     // Reset when a flush or stop abandons pending output.
+     ui::Size mLastReportedSize;
+     std::shared_ptr<C2StreamHdrStaticMetadataInfo::output> mHdrStatic;
++    // Retain H.264/HEVC CSD until the first decoded frame so pre-DRC flush or
++    // back-to-back CSD+IDR submissions deliver one complete config+keyframe AU.
++    std::vector<uint8_t> mCachedCSD;
++    std::shared_ptr<C2BlockPool> mCSDBlockPool;
++    bool mHasOutputSize = false;
++    bool mNeedsCSDPrefix = false;
++    bool mResetCSDOnNext = false;
+ 
+     // The device task runner and its sequence checker. We should interact with
+     // |mDevice| on this.
+--- /tmp/DecodeComponent.cpp.orig	2026-12-21 05:58:06.842626719 +0000
++++ /work/external/v4l2_codec2/components/DecodeComponent.cpp	2026-12-21 12:16:57.129667307 +0000
+@@ -37,11 +37,36 @@
+ namespace android {
+ namespace {
+ 
++constexpr size_t kMaxCachedCSDSize = 64 * 1024;
++
+ // Mask against 30 bits to avoid (undefined) wraparound on signed integer.
+ int32_t frameIndexToBitstreamId(c2_cntr64_t frameIndex) {
+     return static_cast<int32_t>(frameIndex.peeku() & 0x3FFFFFFF);
+ }
+ 
++bool containsSPS(const C2ConstLinearBlock& block, VideoCodec codec) {
++    C2ReadView view = block.map().get();
++    if (view.error() != C2_OK || view.capacity() == 0) return false;
++    if (codec == VideoCodec::HEVC) {
++        HEVCNalParser nal(view.data(), view.capacity());
++        while (nal.locateNextNal()) {
++            if (nal.length() < 2) continue;
++            const uint8_t type = nal.type();
++            if (type == HEVCNalParser::kSPSType) return true;
++            if (type < 32) break;
++        }
++    } else if (codec == VideoCodec::H264) {
++        H264NalParser nal(view.data(), view.capacity());
++        while (nal.locateNextNal()) {
++            if (nal.length() < 1) continue;
++            const uint8_t type = nal.type();
++            if (type == H264NalParser::kSPSType) return true;
++            if (type >= 1 && type <= 5) break;
++        }
++    }
++    return false;
++}
++
+ // Read HEVC prefix SEI messages, including emulation prevention bytes.
+ // The two integer headers use a run of 0xff bytes plus a terminal byte.
+ bool readSeiField(NALBitReader& bits, size_t* result) {
+@@ -290,6 +315,11 @@
+     mIsDraining = false;
+     mLastReportedSize = {};
+     mHdrStatic.reset();
++    mCachedCSD.clear();
++    mCSDBlockPool.reset();
++    mHasOutputSize = false;
++    mNeedsCSDPrefix = false;
++    mResetCSDOnNext = false;
+ 
+     releaseTask();
+ }
+@@ -502,6 +532,26 @@
+         }
+     }
+ 
++    const std::optional<VideoCodec> codec = mIntfImpl->getVideoCodec();
++    if (!mIsSecure && !mHasOutputSize &&
++        (codec == VideoCodec::H264 || codec == VideoCodec::HEVC)) {
++        C2ReadView view = linearBlock.map().get();
++        if (view.error() == C2_OK) {
++            if (mResetCSDOnNext) {
++                mCachedCSD.clear();
++                mResetCSDOnNext = false;
++            }
++            if (mCachedCSD.size() + view.capacity() <= kMaxCachedCSDSize) {
++                mCachedCSD.insert(mCachedCSD.end(), view.data(), view.data() + view.capacity());
++                mNeedsCSDPrefix = true;
++                mWorksAtDecoder.at(bitstreamId)->input.buffers.front().reset();
++                mOutputBitstreamIds.push(bitstreamId);
++                pumpReportWork();
++                return;
++            }
++        }
++    }
++
+     processWorkBuffer(bitstreamId, linearBlock);
+ }
+ 
+@@ -510,6 +560,48 @@
+     C2ConstLinearBlock linearBlock = work->input.buffers.front()->data().linearBlocks().front();
+     ALOG_ASSERT(linearBlock.size() > 0u, "Input buffer of work(%d) is empty.", bitstreamId);
+ 
++    const std::optional<VideoCodec> codec = mIntfImpl->getVideoCodec();
++    if (!mIsSecure && mNeedsCSDPrefix && !mCachedCSD.empty() &&
++        (codec == VideoCodec::H264 || codec == VideoCodec::HEVC)) {
++        mNeedsCSDPrefix = false;
++        const size_t totalSize = mCachedCSD.size() + linearBlock.size();
++        if (!containsSPS(linearBlock, *codec) && totalSize <= mIntfImpl->getInputBufferSize()) {
++            if (!mCSDBlockPool) {
++                c2_status_t st = GetCodec2BlockPool(C2BlockPool::BASIC_LINEAR, shared_from_this(),
++                                                    &mCSDBlockPool);
++                if (st != C2_OK) {
++                    ALOGW("Failed to get BASIC_LINEAR pool for CSD merge: %d", st);
++                    mCSDBlockPool.reset();
++                }
++            }
++            if (mCSDBlockPool) {
++                std::shared_ptr<C2LinearBlock> merged;
++                const C2MemoryUsage usage(C2MemoryUsage::CPU_READ | C2MemoryUsage::CPU_WRITE);
++                c2_status_t st = mCSDBlockPool->fetchLinearBlock(totalSize, usage, &merged);
++                if (st == C2_OK && merged) {
++                    bool copied = false;
++                    {
++                        C2WriteView dst = merged->map().get();
++                        C2ReadView src = linearBlock.map().get();
++                        if (dst.error() == C2_OK && src.error() == C2_OK &&
++                            dst.capacity() >= totalSize && src.capacity() == linearBlock.size()) {
++                            memcpy(dst.data(), mCachedCSD.data(), mCachedCSD.size());
++                            memcpy(dst.data() + mCachedCSD.size(), src.data(), src.capacity());
++                            copied = true;
++                        }
++                    }
++                    // Unmap write view before QBUF so DMA cache sync finishes first.
++                    if (copied) {
++                        processWorkBuffer(bitstreamId, merged->share(0, totalSize, C2Fence()));
++                        return;
++                    }
++                }
++                ALOGW("Failed to merge cached CSD (%zu B) with frame (%u B): %d",
++                      mCachedCSD.size(), linearBlock.size(), st);
++            }
++        }
++    }
++
+     processWorkBuffer(bitstreamId, linearBlock);
+ }
+ 
+@@ -646,6 +738,7 @@
+         }
+         work->worklets.front()->output.configUpdate.push_back(std::move(update));
+         mLastReportedSize = size;
++        mHasOutputSize = true;
+     }
+ 
+     C2ConstGraphicBlock constBlock = std::move(frame)->getGraphicBlock();
+@@ -835,6 +928,10 @@
+     reportAbandonedWorks();
+     mLastReportedSize = {};
+     mHdrStatic.reset();
++    if (!mHasOutputSize && !mCachedCSD.empty()) {
++        mNeedsCSDPrefix = true;
++        mResetCSDOnNext = true;
++    }
+ 
+     // Pending EOS work will be abandoned here due to component flush if any.
+     mIsDraining = false;

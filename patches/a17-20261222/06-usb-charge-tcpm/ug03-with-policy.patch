@@ -1,0 +1,187 @@
+--- a/aosp17/device/lenovo/tb371fc/usb/gadget/Android.bp
++++ b/aosp17/device/lenovo/tb371fc/usb/gadget/Android.bp
+@@ -8,7 +8,7 @@
+     init_rc: ["usb-gadget.rc"],
+     vintf_fragments: ["usb-gadget.xml"],
+     static_libs: ["android.hardware.usb.gadget-V2-ndk"],
+-    shared_libs: ["libbinder_ndk", "liblog"],
++    shared_libs: ["libbinder_ndk", "libcutils", "liblog"],
+     stl: "libc++_static",
+     cpp_std: "c++20",
+     cflags: ["-Wall", "-Wextra", "-Werror"],
+--- a/aosp17/device/lenovo/tb371fc/usb/gadget/UsbGadget.cpp
++++ b/aosp17/device/lenovo/tb371fc/usb/gadget/UsbGadget.cpp
+@@ -4,7 +4,9 @@
+ #include <android/binder_manager.h>
+ #include <android/binder_process.h>
+ #include <android/log.h>
++#include <cutils/uevent.h>
+ #include <fcntl.h>
++#include <poll.h>
+ #include <sys/inotify.h>
+ #include <unistd.h>
+ 
+@@ -13,6 +15,7 @@
+ #include <condition_variable>
+ #include <mutex>
+ #include <string>
++#include <string_view>
+ 
+ namespace {
+ using namespace aidl::android::hardware::usb::gadget;
+@@ -25,6 +28,14 @@
+ constexpr char controller[] = "a600000.usb";
+ constexpr char tag[] = "UsbGadgetTB371FC";
+ constexpr char speedPath[] = "/sys/class/udc/a600000.usb/current_speed";
++
++bool isGadgetEvent(std::string_view msg) {
++    using namespace std::literals;
++    auto event = msg.substr(0, msg.find(char(0)));
++    return (event.starts_with("add@") || event.starts_with("remove@")) &&
++           event.find("/a600000.usb/gadget.") != std::string_view::npos &&
++           msg.find("\0SUBSYSTEM=gadget\0"sv) != std::string_view::npos;
++}
+ 
+ struct Profile {
+     int64_t mask;
+@@ -109,7 +120,15 @@
+     Status state = Status::FUNCTIONS_NOT_APPLIED;
+ 
+     Status reconcile() {
++        if (!current) return Status::ERROR;
+         if (current->mask == F::NONE) return Status::FUNCTIONS_APPLIED;
++        // DWC3 unregisters its UDC while the tablet owns the host bus.
++        // Retain the requested functions until the gadget returns.
++        if (access("/sys/class/udc/a600000.usb", F_OK) < 0) {
++            if (errno == ENOENT) return Status::FUNCTIONS_NOT_APPLIED;
++            failure("UDC presence");
++            return Status::ERROR;
++        }
+         bool ready = true;
+         for (const char* fn : {current->media, (current->mask & F::ADB) ? "adb" : nullptr}) {
+             if (!fn) continue;
+@@ -128,7 +147,9 @@
+ public:
+     void endpointsChanged() {
+         std::lock_guard guard(lock);
+-        if (state == Status::ERROR) return;
++        // A failed bind can be retried on a real endpoint or bus change.
++        // A failed profile selection cannot.
++        if (!current) return;
+         state = reconcile();
+         changed.notify_all();
+     }
+@@ -139,8 +160,8 @@
+         for (const Profile& p : profiles) {
+             if (p.mask != mask) continue;
+             std::unique_lock guard(lock);
+-            current = &p;
+-            state = selectProfile(p) ? reconcile() : Status::ERROR;
++            current = selectProfile(p) ? &p : nullptr;
++            state = reconcile();
+             if (cb && state == Status::FUNCTIONS_NOT_APPLIED) {
+                 changed.wait_for(guard, std::chrono::milliseconds(timeoutMs),
+                                  [this] { return state != Status::FUNCTIONS_NOT_APPLIED; });
+@@ -155,7 +176,7 @@
+ 
+     ScopedAStatus getCurrentUsbFunctions(const Callback& cb, int64_t id) override {
+         std::lock_guard guard(lock);
+-        return cb->getCurrentUsbFunctionsCb(current->mask, state, id);
++        return cb->getCurrentUsbFunctionsCb(current ? current->mask : F::NONE, state, id);
+     }
+ 
+     ScopedAStatus reset(const Callback& cb, int64_t id) override {
+@@ -191,18 +212,51 @@
+             return EXIT_FAILURE;
+         }
+     }
++    int bus = uevent_open_socket(64 * 1024, true);
++    if (bus < 0) {
++        failure("gadget uevent socket");
++        return EXIT_FAILURE;
++    }
+     auto gadget = ndk::SharedRefBase::make<Gadget>();
+     string name = string(Gadget::descriptor) + "/default";
+     if (!ABinderProcess_setThreadPoolMaxThreadCount(1) ||
+         AServiceManager_addService(gadget->asBinder().get(), name.c_str()) != STATUS_OK)
+         return EXIT_FAILURE;
+     ABinderProcess_startThreadPool();
+-    char events[4096];
++    pollfd sources[] = {{fd, POLLIN, 0}, {bus, POLLIN, 0}};
++    char events[64 * 1024];
+     for (;;) {
+-        if (TEMP_FAILURE_RETRY(read(fd, events, sizeof(events))) <= 0) {
++        if (TEMP_FAILURE_RETRY(poll(sources, 2, -1)) < 0) {
++            failure("USB event poll");
++            return EXIT_FAILURE;
++        }
++        if ((sources[0].revents & (POLLERR | POLLHUP | POLLNVAL)) ||
++            (sources[1].revents & (POLLHUP | POLLNVAL))) {
++            __android_log_print(ANDROID_LOG_ERROR, tag, "USB event channels: %#x %#x",
++                                sources[0].revents, sources[1].revents);
++            return EXIT_FAILURE;
++        }
++        bool changed = sources[0].revents & POLLIN;
++        if (changed && TEMP_FAILURE_RETRY(read(fd, events, sizeof(events))) <= 0) {
+             failure("FunctionFS events");
+             return EXIT_FAILURE;
+         }
+-        gadget->endpointsChanged();
+-    }
+-}
++        if (sources[1].revents & (POLLIN | POLLERR)) {
++            ssize_t n = TEMP_FAILURE_RETRY(uevent_kernel_multicast_recv(bus, events, sizeof(events)));
++            if ((n < 0 && errno == ENOBUFS) || n == sizeof(events)) {
++                __android_log_print(ANDROID_LOG_WARN, tag, "Lost USB events, checking current state");
++                changed = true;
++            } else if (n < 0 && errno == EIO) {
++                __android_log_print(ANDROID_LOG_WARN, tag, "Rejected non-kernel uevent");
++            } else if (n <= 0) {
++                failure("gadget uevent");
++                return EXIT_FAILURE;
++            } else {
++                // usb_add_gadget publishes the UDC class before the gadget bus
++                // device. Only the latter can match the configfs driver.
++                changed |= isGadgetEvent({events, static_cast<size_t>(n)});
++            }
++        }
++        if (changed) gadget->endpointsChanged();
++    }
++}
+--- a/aosp17/device/lenovo/tb371fc/usb/gadget/build.sh
++++ b/aosp17/device/lenovo/tb371fc/usb/gadget/build.sh
+@@ -3,6 +3,7 @@
+ a=$(realpath "$1")
+ nd=$(realpath "$2")
+ src=$(dirname "$(realpath "$0")")
++vendor=$(realpath "$4")
+ mkdir "$3"
+ cd "$3"
+ api="$a/hardware/interfaces/usb/gadget/aidl/aidl_api/android.hardware.usb.gadget/2"
+@@ -13,11 +14,11 @@
+ "$a/out/host/linux-x86/bin/aidl" --lang=ndk --structured --stability vintf --version 2 --hash "$hash" --min_sdk_version 36 --out=gen --header_out=gen/include -I"$api" "$api"/android/hardware/usb/gadget/*.aidl
+ cat > flags <<EOF
+ -std=c++20 -O2 -Wall -Wextra -Werror -fno-exceptions -fno-rtti -fvisibility=hidden -ffunction-sections -fdata-sections
+--D__ANDROID_VENDOR__ -DBINDER_STABILITY_SUPPORT -Igen/include -isystem $binder/include_cpp -isystem $binder/include_ndk -isystem $binder/include_platform
++-D__ANDROID_VENDOR__ -DBINDER_STABILITY_SUPPORT -Igen/include -isystem $a/system/core/libcutils/include -isystem $binder/include_cpp -isystem $binder/include_ndk -isystem $binder/include_platform
+ EOF
+ cxx="$nd/bin/aarch64-linux-android36-clang++"
+ printf '%s\0' gen/android/hardware/usb/gadget/*.cpp | xargs -0 -P4 -n1 "$cxx" @flags -c
+ out=android.hardware.usb.gadget-service.tb371fc
+-"$cxx" @flags -static-libstdc++ -Wl,-z,relro,-z,now,-z,max-page-size=16384,--no-undefined,--gc-sections,--exclude-libs,ALL,--build-id=sha1 "$src/UsbGadget.cpp" ./*.o "$a/out/target/product/tb371fc/system/lib64/libbinder_ndk.so" -llog -o "$out"
++"$cxx" @flags -static-libstdc++ -Wl,-z,relro,-z,now,-z,max-page-size=16384,--no-undefined,--gc-sections,--exclude-libs,ALL,--build-id=sha1 "$src/UsbGadget.cpp" ./*.o "$a/out/target/product/tb371fc/system/lib64/libbinder_ndk.so" "$vendor/lib64/libcutils.so" -llog -o "$out"
+ "$nd/bin/llvm-readelf" -d "$out" |grep NEEDED
+ sha256sum "$out"
+--- /dev/null
++++ b/aosp17/device/lenovo/tb371fc/usb/gadget/sepolicy/hal_usb_gadget_default.te
+@@ -0,0 +1,6 @@
++# UDC disappearance and return are kernel bus events. FunctionFS emits
++# descriptor changes independently of those events.
++allow hal_usb_gadget_default self:netlink_kobject_uevent_socket { create bind getopt setopt read };
++allow hal_usb_gadget_default functionfs:dir watch;
++allow hal_usb_gadget_default sysfs_udc:dir search;
++allow hal_usb_gadget_default sysfs_udc:file { open read };
+--- /dev/null
++++ b/aosp17/device/lenovo/tb371fc/usb/gadget/sepolicy/genfs_contexts
+@@ -0,0 +1 @@
++genfscon sysfs /devices/platform/soc@0/a6f8800.usb/a600000.usb/udc/a600000.usb/current_speed u:object_r:sysfs_udc:s0

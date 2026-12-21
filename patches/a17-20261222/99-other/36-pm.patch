@@ -1,0 +1,153 @@
+--- a/drivers/gpu/drm/msm/dp/dp_display.c
++++ b/drivers/gpu/drm/msm/dp/dp_display.c
+@@ -464,17 +464,23 @@
+ 	}
+ }
+ 
+-static void msm_dp_display_host_init(struct msm_dp_display_private *dp)
+-{
++static int msm_dp_display_host_init(struct msm_dp_display_private *dp)
++{
++	int ret;
++
+ 	drm_dbg_dp(dp->drm_dev, "type=%d core_init=%d phy_init=%d\n",
+ 		dp->msm_dp_display.connector_type, dp->core_initialized,
+ 		dp->phy_initialized);
+ 
+-	msm_dp_ctrl_core_clk_enable(dp->ctrl);
++	ret = msm_dp_ctrl_core_clk_enable(dp->ctrl);
++	if (ret)
++		return ret;
++
+ 	msm_dp_ctrl_reset(dp->ctrl);
+ 	msm_dp_ctrl_enable_irq(dp->ctrl);
+ 	msm_dp_aux_init(dp->aux);
+ 	dp->core_initialized = true;
++	return 0;
+ }
+ 
+ static void msm_dp_display_host_deinit(struct msm_dp_display_private *dp)
+@@ -1465,6 +1471,7 @@
+ static int msm_dp_pm_runtime_resume(struct device *dev)
+ {
+ 	struct msm_dp_display_private *dp = dev_get_dp_display_private(dev);
++	int ret;
+ 
+ 	/*
+ 	 * for eDP, host cotroller, HPD block and PHY are enabled here
+@@ -1474,7 +1481,10 @@
+ 	 * HPD block is enabled at msm_dp_bridge_hpd_enable()
+ 	 * PHY will be enabled at plugin handler later
+ 	 */
+-	msm_dp_display_host_init(dp);
++	ret = msm_dp_display_host_init(dp);
++	if (ret)
++		return ret;
++
+ 	if (dp->msm_dp_display.is_edp) {
+ 		msm_dp_aux_hpd_enable(dp->aux);
+ 		msm_dp_display_host_phy_init(dp);
+@@ -1600,23 +1610,23 @@
+ 		msm_dp_hpd_plug_handle(msm_dp_display, 0);
+ 
+ 	mutex_lock(&msm_dp_display->event_mutex);
++	if (dp->power_on)
++		goto out_unlock;
++
+ 	if (pm_runtime_resume_and_get(&dp->pdev->dev)) {
+ 		DRM_ERROR("failed to pm_runtime_resume\n");
+-		mutex_unlock(&msm_dp_display->event_mutex);
+-		return;
++		goto out_unlock;
+ 	}
+ 
+ 	hpd_state = msm_dp_display->hpd_state;
+ 	if (hpd_state != ST_DISPLAY_OFF && hpd_state != ST_MAINLINK_READY) {
+-		mutex_unlock(&msm_dp_display->event_mutex);
+-		return;
++		goto out_put;
+ 	}
+ 
+ 	rc = msm_dp_display_set_mode(dp, &msm_dp_display->msm_dp_mode);
+ 	if (rc) {
+ 		DRM_ERROR("Failed to perform a mode set, rc=%d\n", rc);
+-		mutex_unlock(&msm_dp_display->event_mutex);
+-		return;
++		goto out_put;
+ 	}
+ 
+ 	hpd_state =  msm_dp_display->hpd_state;
+@@ -1631,7 +1641,7 @@
+ 		DRM_ERROR("DP stream enable failed, rc=%d\n", rc);
+ 		msm_dp_display_host_phy_exit(msm_dp_display);
+ 		msm_dp_display->hpd_state = ST_DISPLAY_OFF;
+-		goto out_unlock;
++		goto out_put;
+ 	}
+ 
+ 	rc = msm_dp_display_post_enable(dp);
+@@ -1639,13 +1649,17 @@
+ 		DRM_ERROR("DP display post enable failed, rc=%d\n", rc);
+ 		msm_dp_display_disable(msm_dp_display);
+ 		msm_dp_display->hpd_state = ST_DISPLAY_OFF;
+-		goto out_unlock;
++		goto out_put;
+ 	}
+ 
+ 	/* completed connection */
+ 	msm_dp_display->hpd_state = ST_CONNECTED;
+ 
+ 	drm_dbg_dp(dp->drm_dev, "type=%d Done\n", dp->connector_type);
++	goto out_unlock;
++
++out_put:
++	pm_runtime_put_sync(&dp->pdev->dev);
+ out_unlock:
+ 	mutex_unlock(&msm_dp_display->event_mutex);
+ }
+@@ -1691,10 +1705,11 @@
+ 
+ 	mutex_lock(&msm_dp_display->event_mutex);
+ 
+-	/* A failed stream was already unwound, possibly followed by unplug. */
+-	if (!dp->power_on && (msm_dp_display->hpd_state == ST_DISPLAY_OFF ||
+-			      msm_dp_display->hpd_state == ST_DISCONNECTED))
+-		goto out_put;
++	/* Only a successful enable transfers its PM reference here. */
++	if (!dp->power_on) {
++		mutex_unlock(&msm_dp_display->event_mutex);
++		return;
++	}
+ 
+ 	hpd_state = msm_dp_display->hpd_state;
+ 	if (hpd_state != ST_DISCONNECT_PENDING && hpd_state != ST_CONNECTED)
+@@ -1713,7 +1728,6 @@
+ 
+ 	drm_dbg_dp(dp->drm_dev, "type=%d Done\n", dp->connector_type);
+ 
+-out_put:
+ 	pm_runtime_put_sync(&dp->pdev->dev);
+ 	mutex_unlock(&msm_dp_display->event_mutex);
+ }
+@@ -1772,6 +1786,10 @@
+ 	 *
+ 	 */
+ 	mutex_lock(&dp->event_mutex);
++	if (msm_dp_display->internal_hpd) {
++		mutex_unlock(&dp->event_mutex);
++		return;
++	}
+ 	if (pm_runtime_resume_and_get(&msm_dp_display->pdev->dev)) {
+ 		DRM_ERROR("failed to resume power\n");
+ 		mutex_unlock(&dp->event_mutex);
+@@ -1793,6 +1811,10 @@
+ 
+ 	mutex_lock(&dp->event_mutex);
+ 
++	if (!msm_dp_display->internal_hpd) {
++		mutex_unlock(&dp->event_mutex);
++		return;
++	}
+ 	msm_dp_aux_hpd_intr_disable(dp->aux);
+ 	msm_dp_aux_hpd_disable(dp->aux);
+ 

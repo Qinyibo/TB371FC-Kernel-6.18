@@ -1,0 +1,38 @@
+--- a/v4l2/V4L2Encoder.cpp
++++ b/v4l2/V4L2Encoder.cpp
+@@ -1045,9 +1045,15 @@
+ void V4L2Encoder::destroyInputBuffers() {
+     ALOGV("%s()", __func__);
+     ALOG_ASSERT(mTaskRunner->RunsTasksInCurrentSequence());
+-    ALOG_ASSERT(!mInputQueue->isStreaming());
+ 
+-    if (!mInputQueue || mInputQueue->allocatedBuffersCount() == 0) return;
++    if (!mInputQueue || mInputQueue->allocatedBuffersCount() == 0) {
++        mInputBuffers.clear();
++        return;
++    }
++    if (mInputQueue->isStreaming()) {
++        ALOGW("Input queue still streaming during teardown; stopping before deallocate");
++        mInputQueue->streamoff();
++    }
+     mInputQueue->deallocateBuffers();
+     mInputBuffers.clear();
+ }
+@@ -1055,9 +1061,15 @@
+ void V4L2Encoder::destroyOutputBuffers() {
+     ALOGV("%s()", __func__);
+     ALOG_ASSERT(mTaskRunner->RunsTasksInCurrentSequence());
+-    ALOG_ASSERT(!mOutputQueue->isStreaming());
+ 
+-    if (!mOutputQueue || mOutputQueue->allocatedBuffersCount() == 0) return;
++    if (!mOutputQueue || mOutputQueue->allocatedBuffersCount() == 0) {
++        mOutputBuffers.clear();
++        return;
++    }
++    if (mOutputQueue->isStreaming()) {
++        ALOGW("Output queue still streaming during teardown; stopping before deallocate");
++        mOutputQueue->streamoff();
++    }
+     mOutputQueue->deallocateBuffers();
+     mOutputBuffers.clear();
+ }

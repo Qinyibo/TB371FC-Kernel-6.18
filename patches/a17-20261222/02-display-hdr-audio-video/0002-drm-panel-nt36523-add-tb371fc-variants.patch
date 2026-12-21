@@ -1,0 +1,357 @@
+diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36523.c b/drivers/gpu/drm/panel/panel-novatek-nt36523.c
+index 226d91daf..cdaeced0f 100644
+--- a/drivers/gpu/drm/panel/panel-novatek-nt36523.c
++++ b/drivers/gpu/drm/panel/panel-novatek-nt36523.c
+@@ -15,6 +15,8 @@
+ 
+ #include <video/mipi_display.h>
+ 
++#include <drm/display/drm_dsc.h>
++#include <drm/display/drm_dsc_helper.h>
+ #include <drm/drm_connector.h>
+ #include <drm/drm_crtc.h>
+ #include <drm/drm_mipi_dsi.h>
+@@ -28,6 +30,7 @@ struct panel_info {
+ 	struct mipi_dsi_device *dsi[2];
+ 	const struct panel_desc *desc;
+ 	enum drm_panel_orientation orientation;
++	struct drm_dsc_config dsc;
+ 
+ 	struct gpio_desc *reset_gpio;
+ 	struct backlight_device *backlight;
+@@ -48,6 +51,7 @@ struct panel_desc {
+ 	const struct mipi_dsi_device_info dsi_info;
+ 	int (*init_sequence)(struct panel_info *pinfo);
+ 
++	const struct drm_dsc_config *dsc;
+ 	bool is_dual_dsi;
+ 	bool has_dcs_backlight;
+ };
+@@ -477,6 +481,195 @@ static int elish_csot_init_sequence(struct panel_info *pinfo)
+ 	return dsi_ctx.accum_err;
+ }
+ 
++static void tb371fc_dsi_long_write(struct mipi_dsi_multi_context *ctx,
++				   const void *data, size_t len)
++{
++	struct mipi_dsi_device *dsi = ctx->dsi;
++	const struct mipi_dsi_host_ops *ops = dsi->host->ops;
++	struct mipi_dsi_msg msg = {
++		.channel = dsi->channel,
++		.type = MIPI_DSI_DCS_LONG_WRITE,
++		.tx_buf = data,
++		.tx_len = len,
++	};
++	ssize_t ret;
++
++	if (ctx->accum_err)
++		return;
++
++	if (!ops || !ops->transfer) {
++		ctx->accum_err = -EOPNOTSUPP;
++		return;
++	}
++
++	if (dsi->mode_flags & MIPI_DSI_MODE_LPM)
++		msg.flags |= MIPI_DSI_MSG_USE_LPM;
++
++	ret = ops->transfer(dsi->host, &msg);
++	if (ret < 0) {
++		ctx->accum_err = ret;
++		dev_err(&dsi->dev, "failed to send panel command %#x: %zd\n",
++			*(const u8 *)data, ret);
++	}
++}
++
++#define tb371fc_dsi_dual_long_write_seq(ctx, dsi0, dsi1, ...) \
++	do { \
++		static const u8 data[] = { __VA_ARGS__ }; \
++		mipi_dsi_dual(tb371fc_dsi_long_write, ctx, dsi0, dsi1, \
++			      data, ARRAY_SIZE(data)); \
++	} while (0)
++
++static int tb371fc_nt36532_init_sequence(struct panel_info *pinfo, bool boe)
++{
++	struct mipi_dsi_device *dsi0 = pinfo->dsi[0];
++	struct mipi_dsi_device *dsi1 = pinfo->dsi[1];
++	struct mipi_dsi_multi_context dsi_ctx = { .dsi = NULL };
++	struct drm_dsc_picture_parameter_set pps;
++
++	if (!pinfo->dsc.slice_chunk_size || !pinfo->dsc.initial_dec_delay ||
++	    !pinfo->dsc.scale_increment_interval ||
++	    !pinfo->dsc.nfl_bpg_offset || !pinfo->dsc.slice_bpg_offset ||
++	    !pinfo->dsc.final_offset) {
++		dev_err(pinfo->panel.dev,
++			"TB371FC DSC parameters were not populated before prepare\n");
++		return -EINVAL;
++	}
++
++	/* Even two-byte vendor commands use a long DCS packet. */
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xff, 0x20);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xfb, 0x01);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x32, 0x72);
++
++	if (boe) {
++		tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xff, 0x23);
++		tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xfb, 0x01);
++		tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x75, 0x03);
++		tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x76, 0x07);
++		tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x7a, 0xcd);
++		tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xbc, 0x04);
++		tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xff, 0x26);
++		tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xfb, 0x01);
++		tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x19, 0x1c, 0x1d, 0x16);
++		tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x1a, 0xdb, 0xb1, 0xa4);
++		tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x2a, 0x1c, 0x1d, 0x16);
++		tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x2b, 0xd3, 0xa9, 0x9c);
++		tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x99, 0x15, 0x1e, 0x04);
++		tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x9a, 0x30, 0x94, 0x3b);
++		tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x9d, 0x15, 0x1e, 0x04);
++		tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x9e, 0x2a, 0x8c, 0x00);
++	}
++
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xff, 0x10);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xfb, 0x01);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x3b,
++				       0x03, 0xb8, 0x1a, 0x0a, 0x0a, 0x00);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xff, 0x27);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xfb, 0x01);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x13, 0x06);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xd0, 0x31);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xd1, 0x84);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xd2, 0x38);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xff, 0x25);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xfb, 0x01);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x0f, 0x20);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xff, 0x23);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xfb, 0x01);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xbc, 0x04, 0x00, 0x3c);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xff, 0x10);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xfb, 0x01);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xff, 0x23);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xfb, 0x01);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x00, 0x60);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x07, 0x20);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x08, 0x01);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x09, 0xc2);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x10, 0x00);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x11, 0x03);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x12, 0x41);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x15, 0x64);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x16, 0x15);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x30, 0xff);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x31, 0xff);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x32, 0xff);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x33, 0xfc);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x34, 0xf9);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x35, 0xf5);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x36, 0xf2);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x37, 0xf0);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x38, 0xed);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x39, 0xeb);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x3a, 0xe8);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x3b, 0xe5);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x3d, 0xe3);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x3f, 0xe0);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x40, 0xde);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x41, 0xdb);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x58, 0xff);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x59, 0xff);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x5a, 0xfa);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x5b, 0xf7);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x5c, 0xf2);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x5d, 0xeb);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x5e, 0xe3);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x5f, 0xd9);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x60, 0xd1);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x61, 0xcc);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x62, 0xc7);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x63, 0xbf);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x64, 0xba);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x65, 0xb5);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x66, 0xb0);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x67, 0xab);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x19, 0x00);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x1a, 0x02);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x1b, 0x04);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x1c, 0x08);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x1d, 0x0e);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x1e, 0x14);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x1f, 0x18);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x20, 0x1e);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x21, 0x22);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x22, 0x26);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x23, 0x2a);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x24, 0x30);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x25, 0x34);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x26, 0x38);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x27, 0x3c);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x28, 0x3f);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x29, 0x10);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x2b, 0x28);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xff, 0x10);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0xfb, 0x01);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x51, 0x07, 0xff);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x53, 0x2c);
++	tb371fc_dsi_dual_long_write_seq(&dsi_ctx, dsi0, dsi1, 0x55, 0x01);
++
++	drm_dsc_pps_payload_pack(&pps, &pinfo->dsc);
++
++	mipi_dsi_dual(mipi_dsi_picture_parameter_set_multi, &dsi_ctx,
++		      dsi0, dsi1, &pps);
++
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1,
++					  MIPI_DCS_EXIT_SLEEP_MODE);
++	mipi_dsi_msleep(&dsi_ctx, 120);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1,
++					  MIPI_DCS_SET_DISPLAY_ON);
++	mipi_dsi_msleep(&dsi_ctx, 100);
++
++	return dsi_ctx.accum_err;
++}
++
++static int tb371fc_boe_init_sequence(struct panel_info *pinfo)
++{
++	return tb371fc_nt36532_init_sequence(pinfo, true);
++}
++
++static int tb371fc_tianma_init_sequence(struct panel_info *pinfo)
++{
++	return tb371fc_nt36532_init_sequence(pinfo, false);
++}
++
+ static int j606f_boe_init_sequence(struct panel_info *pinfo)
+ {
+ 	struct mipi_dsi_device *dsi = pinfo->dsi[0];
+@@ -980,8 +1173,73 @@ static const struct panel_desc j606f_boe_desc = {
+ 	.has_dcs_backlight = true,
+ };
+ 
+-static void nt36523_reset(struct panel_info *pinfo)
++/* Each DSI host drives half the width of the 120 Hz stock mode. */
++static const struct drm_display_mode tb371fc_modes[] = {
++	{
++		.clock = 858540,
++		.hdisplay = 2944,
++		.hsync_start = 3346,
++		.hsync_end = 3370,
++		.htotal = 3490,
++		.vdisplay = 1840,
++		.vsync_start = 1866,
++		.vsync_end = 1868,
++		.vtotal = 2050,
++		.width_mm = 274,
++		.height_mm = 171,
++	},
++};
++
++static const struct drm_dsc_config tb371fc_dsc = {
++	.dsc_version_major = 1,
++	.dsc_version_minor = 1,
++	.pic_width = 2944,
++	.pic_height = 1840,
++	.slice_height = 20,
++	.slice_width = 736,
++	.slice_count = 2,
++	.bits_per_component = 8,
++	.bits_per_pixel = 8 << 4,
++	.block_pred_enable = true,
++};
++
++#define TB371FC_DESC(_init) { \
++	.modes = tb371fc_modes, \
++	.num_modes = ARRAY_SIZE(tb371fc_modes), \
++	.dsi_info = { .type = "TB371FC-NT36532", .channel = 0, .node = NULL }, \
++	.width_mm = 274, .height_mm = 171, .bpc = 8, .lanes = 4, \
++	.format = MIPI_DSI_FMT_RGB888, \
++	.mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_BURST | MIPI_DSI_MODE_LPM, \
++	.init_sequence = (_init), .dsc = &tb371fc_dsc, .is_dual_dsi = true, \
++}
++
++static const struct panel_desc tb371fc_boe_desc = TB371FC_DESC(tb371fc_boe_init_sequence);
++static const struct panel_desc tb371fc_tianma_desc = TB371FC_DESC(tb371fc_tianma_init_sequence);
++
++static int tb371fc_reset(struct panel_info *pinfo)
+ {
++	/* Active-low GPIO levels corresponding to stock raw HIGH, LOW, HIGH, LOW, HIGH. */
++	static const u8 reset_levels[] = { 0, 1, 0, 1, 0 };
++	int ret;
++	int i;
++
++	for (i = 0; i < ARRAY_SIZE(reset_levels); i++) {
++		ret = gpiod_set_value_cansleep(pinfo->reset_gpio, reset_levels[i]);
++		if (ret)
++			return ret;
++
++		usleep_range(10000, 11000);
++	}
++
++	return 0;
++}
++
++static int nt36523_reset(struct panel_info *pinfo)
++{
++	if (pinfo->desc == &tb371fc_boe_desc ||
++	    pinfo->desc == &tb371fc_tianma_desc)
++		return tb371fc_reset(pinfo);
++
+ 	gpiod_set_value_cansleep(pinfo->reset_gpio, 1);
+ 	usleep_range(12000, 13000);
+ 	gpiod_set_value_cansleep(pinfo->reset_gpio, 0);
+@@ -990,6 +1248,8 @@ static void nt36523_reset(struct panel_info *pinfo)
+ 	usleep_range(12000, 13000);
+ 	gpiod_set_value_cansleep(pinfo->reset_gpio, 0);
+ 	usleep_range(12000, 13000);
++
++	return 0;
+ }
+ 
+ static int nt36523_prepare(struct drm_panel *panel)
+@@ -1003,7 +1263,12 @@ static int nt36523_prepare(struct drm_panel *panel)
+ 		return ret;
+ 	}
+ 
+-	nt36523_reset(pinfo);
++	ret = nt36523_reset(pinfo);
++	if (ret) {
++		dev_err(panel->dev, "failed to reset panel: %d\n", ret);
++		regulator_disable(pinfo->vddio);
++		return ret;
++	}
+ 
+ 	ret = pinfo->desc->init_sequence(pinfo);
+ 	if (ret < 0) {
+@@ -1181,6 +1446,9 @@ static int nt36523_probe(struct mipi_dsi_device *dsi)
+ 	if (!pinfo->desc)
+ 		return -ENODEV;
+ 
++	if (pinfo->desc->dsc)
++		pinfo->dsc = *pinfo->desc->dsc;
++
+ 	/* If the panel is dual dsi, register DSI1 */
+ 	if (pinfo->desc->is_dual_dsi) {
+ 		info = &pinfo->desc->dsi_info;
+@@ -1231,6 +1499,8 @@ static int nt36523_probe(struct mipi_dsi_device *dsi)
+ 		pinfo->dsi[i]->lanes = pinfo->desc->lanes;
+ 		pinfo->dsi[i]->format = pinfo->desc->format;
+ 		pinfo->dsi[i]->mode_flags = pinfo->desc->mode_flags;
++		/* Bonded links share this instance's DSC configuration. */
++		pinfo->dsi[i]->dsc = pinfo->desc->dsc ? &pinfo->dsc : NULL;
+ 
+ 		ret = devm_mipi_dsi_attach(dev, pinfo->dsi[i]);
+ 		if (ret < 0)
+@@ -1241,6 +1511,14 @@ static int nt36523_probe(struct mipi_dsi_device *dsi)
+ }
+ 
+ static const struct of_device_id nt36523_of_match[] = {
++	{
++		.compatible = "lenovo,tb371fc-boe-nt36532",
++		.data = &tb371fc_boe_desc,
++	},
++	{
++		.compatible = "lenovo,tb371fc-tianma-nt36532",
++		.data = &tb371fc_tianma_desc,
++	},
+ 	{
+ 		.compatible = "lenovo,j606f-boe-nt36523w",
+ 		.data = &j606f_boe_desc,

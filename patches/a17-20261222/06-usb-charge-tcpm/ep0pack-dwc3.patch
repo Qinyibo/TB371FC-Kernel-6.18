@@ -1,0 +1,15 @@
+--- a/drivers/usb/dwc3/gadget.c
++++ b/drivers/usb/dwc3/gadget.c
+@@ -2802,7 +2802,11 @@
+ 		return ret;
+ 
+ 	dwc3_event_buffers_setup(dwc);
+-	__dwc3_gadget_start(dwc);
++
++	ret = __dwc3_gadget_start(dwc);
++	if (ret)
++		return ret;
++
+ 	return dwc3_gadget_run_stop(dwc, true);
+ }
+ 

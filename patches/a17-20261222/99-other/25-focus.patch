@@ -1,0 +1,306 @@
+--- a/CamssSensor.h
++++ b/CamssSensor.h
+@@ -74,6 +74,7 @@
+     // Rear GT9772 VCM actuator focus control (140..820). Returns -ENOTSUP if no AF.
+     int setFocusPosition(int pos);
+     int getFocusPosition() const { return focusPos_; }
++    bool hasFocusMotor() const { return afFd_ >= 0; }
+ 
+     int64_t lastExposureNs() const { return exposureNs_; }
+     int32_t lastIso() const { return iso_; }
+--- a/CamssSensor.cpp
++++ b/CamssSensor.cpp
+@@ -397,14 +397,6 @@
+         if (ioctl(sensorFd_, VIDIOC_G_CTRL, &c) == 0) gainCur_ = c.value;
+     }
+ 
+-    // Open rear AF subdev if present.
+-    if (spec_.afSubdevName) {
+-        afFd_ = openSubdevByName(spec_.afSubdevName);
+-        if (afFd_ >= 0) {
+-            ALOGI("%s: opened AF subdev %s", spec_.name, spec_.afSubdevName);
+-        }
+-    }
+-
+     int type = kBufType;
+     if (ioctl(videoFd_, VIDIOC_STREAMON, &type) < 0) {
+         rc = -errno;
+@@ -413,12 +405,29 @@
+         return rc;
+     }
+     running_ = true;
++    // GT9772 shares CCI with the rear sensor. Its open() performs I2C
++    // writes, so hold the streaming sensor's power reference first.
++    if (spec_.afSubdevName) {
++        afFd_ = openSubdevByName(spec_.afSubdevName);
++        if (afFd_ < 0) {
++            ALOGE("rear focus: motor open after STREAMON failed rc=%d", afFd_);
++            afFd_ = -1;
++        } else {
++            focusPos_ = 350;  // GT9772 parks here on open and on last close.
++            ALOGI("rear focus: motor ready after STREAMON");
++        }
++    }
+     ALOGI("%s: streaming %ux%u stride=%u bufs=%u", spec_.name, spec_.rawWidth, spec_.rawHeight,
+           rawStride_, bufCount_);
+     return 0;
+ }
+ 
+ void CamssSensor::stop() {
++    // Release the motor while its shared bus is still powered.
++    if (afFd_ >= 0) {
++        close(afFd_);
++        afFd_ = -1;
++    }
+     if (videoFd_ >= 0) {
+         if (running_) {
+             int type = kBufType;
+@@ -437,10 +446,6 @@
+         ioctl(videoFd_, VIDIOC_REQBUFS, &req);
+         close(videoFd_);
+         videoFd_ = -1;
+-    }
+-    if (afFd_ >= 0) {
+-        close(afFd_);
+-        afFd_ = -1;
+     }
+     if (sensorFd_ >= 0) {
+         close(sensorFd_);
+--- a/CameraProvider.h
++++ b/CameraProvider.h
+@@ -101,11 +101,13 @@
+         uint8_t intent = ANDROID_CONTROL_CAPTURE_INTENT_PREVIEW;
+     };
+     LightRequest lastLight_{};
++    uint8_t lastAfMode_ = ANDROID_CONTROL_AF_MODE_CONTINUOUS_PICTURE;
+     struct PendingRequest {
+         LightRequest light{};
+         uint8_t aeTrigger = ANDROID_CONTROL_AE_PRECAPTURE_TRIGGER_IDLE;
+         int32_t frameNumber = 0;
+         int jpegQuality = 90;
++        uint8_t afMode = ANDROID_CONTROL_AF_MODE_CONTINUOUS_PICTURE;
+         bool triggerAf = false;
+         bool cancelAf = false;
+         bool hasFocusDist = false;
+@@ -143,6 +145,9 @@
+     AfPhase afPhase_ = AfPhase::kIdle;
+     int afStepIdx_ = 0;
+     bool afWaitSettle_ = false;
++    int64_t afMoveNs_ = 0;
++    bool moveFocus(int target);
++    void rejectFocus(int error);
+     int afCurTargetPos_ = 350;
+     int afBestPos_ = 350;
+     double afBestScore_ = -1.0;
+--- a/CameraProvider.cpp
++++ b/CameraProvider.cpp
+@@ -449,7 +449,12 @@
+ 
+     // Trigger an automatic 2-phase CDAF sweep after AE settles (~330ms) on rear camera open.
+     afPhase_ = AfPhase::kIdle;
+-    afInitialCountdown_ = spec_.afSubdevName ? 10 : -1;
++    afInitialCountdown_ = sensor_.hasFocusMotor() ? 10 : -1;
++    afMoveNs_ = 0;
++    afWaitSettle_ = false;
++    afState_ = ANDROID_CONTROL_AF_STATE_INACTIVE;
++    lastAfMode_ = spec_.afSubdevName ? ANDROID_CONTROL_AF_MODE_CONTINUOUS_PICTURE
++                                     : ANDROID_CONTROL_AF_MODE_OFF;
+     afRoiNorm_[0] = 0.25f;
+     afRoiNorm_[1] = 0.25f;
+     afRoiNorm_[2] = 0.75f;
+@@ -572,6 +577,7 @@
+         }
+         if (settingsBytes.empty()) {
+             pr.light = lastLight_;
++            pr.afMode = lastAfMode_;
+         } else {
+             const camera_metadata_t* meta =
+                 reinterpret_cast<const camera_metadata_t*>(settingsBytes.data());
+@@ -583,6 +589,7 @@
+                     value = field.data.u8[0];
+             };
+             getByte(ANDROID_CONTROL_CAPTURE_INTENT, pr.light.intent);
++            getByte(ANDROID_CONTROL_AF_MODE, pr.afMode);
+             getByte(ANDROID_CONTROL_AE_MODE, pr.light.aeMode);
+             getByte(ANDROID_FLASH_MODE, pr.light.flashMode);
+             getByte(ANDROID_CONTROL_AE_PRECAPTURE_TRIGGER, pr.aeTrigger);
+@@ -645,6 +652,8 @@
+             }
+             pr.buffers.push_back({ob.streamId, ob.bufferId, imported, fenceFd});
+         }
++        if (!spec_.afSubdevName) pr.afMode = ANDROID_CONTROL_AF_MODE_OFF;
++        lastAfMode_ = pr.afMode;
+         lastLight_ = pr.light;
+         queue_.push_back(std::move(pr));
+         processed++;
+@@ -718,6 +727,32 @@
+     return cnt > 0 ? acc / static_cast<double>(cnt) : 0.0;
+ }
+ 
++void Tb371fcCameraSession::rejectFocus(int error) {
++    afInitialCountdown_ = -1;
++    afPhase_ = AfPhase::kIdle;
++    afWaitSettle_ = false;
++    afState_ = afState_ == ANDROID_CONTROL_AF_STATE_ACTIVE_SCAN
++                   ? ANDROID_CONTROL_AF_STATE_NOT_FOCUSED_LOCKED
++                   : ANDROID_CONTROL_AF_STATE_PASSIVE_UNFOCUSED;
++    ALOGE("rear focus: movement not confirmed rc=%d", error);
++}
++
++bool Tb371fcCameraSession::moveFocus(int target) {
++    const int ret = sensor_.setFocusPosition(target);
++    if (ret != 0) {
++        rejectFocus(ret);
++        return false;
++    }
++    afCurTargetPos_ = sensor_.getFocusPosition();
++    afMoveNs_ = StillLight::now();
++    if (!afMoveNs_) {
++        rejectFocus(-EIO);
++        return false;
++    }
++    afWaitSettle_ = true;
++    return true;
++}
++
+ void Tb371fcCameraSession::processOne(PendingRequest& req) {
+     static constexpr int kCoarsePos[] = {180, 260, 340, 420, 500, 580, 660, 740};
+     static constexpr int kCoarseCount =
+@@ -730,37 +765,35 @@
+             afRoiNorm_[2] = static_cast<float>(req.afRegion[2]) / static_cast<float>(spec_.rawWidth);
+             afRoiNorm_[3] = static_cast<float>(req.afRegion[3]) / static_cast<float>(spec_.rawHeight);
+         }
+-        if (req.cancelAf) {
++        const bool continuous = req.afMode == ANDROID_CONTROL_AF_MODE_CONTINUOUS_PICTURE ||
++                                req.afMode == ANDROID_CONTROL_AF_MODE_CONTINUOUS_VIDEO;
++        if (!sensor_.hasFocusMotor()) {
+             afPhase_ = AfPhase::kIdle;
++            afState_ = req.triggerAf ? ANDROID_CONTROL_AF_STATE_NOT_FOCUSED_LOCKED
++                                     : ANDROID_CONTROL_AF_STATE_INACTIVE;
++        } else if (req.cancelAf || req.afMode == ANDROID_CONTROL_AF_MODE_OFF) {
++            afPhase_ = AfPhase::kIdle;
++            afWaitSettle_ = false;
++            afInitialCountdown_ = continuous ? 0 : -1;
+             afState_ = ANDROID_CONTROL_AF_STATE_INACTIVE;
+-        } else if (req.hasFocusDist) {
+-            afPhase_ = AfPhase::kIdle;
+-            int dac = 180 + static_cast<int>(std::clamp(req.focusDist, 0.0f, 10.0f) * 60.0f);
+-            sensor_.setFocusPosition(dac);
+-            afBestPos_ = dac;
+-            afState_ = ANDROID_CONTROL_AF_STATE_INACTIVE;
+-        } else if (req.triggerAf) {
++            if (req.hasFocusDist) {
++                int target = 180 + static_cast<int>(std::clamp(req.focusDist, 0.0f, 10.0f) * 60.0f);
++                if (moveFocus(target)) afBestPos_ = sensor_.getFocusPosition();
++            }
++        } else if (req.triggerAf ||
++                   (continuous && afPhase_ == AfPhase::kIdle &&
++                    (afInitialCountdown_ == 0 ||
++                     (afInitialCountdown_ < 0 && afState_ == ANDROID_CONTROL_AF_STATE_INACTIVE)))) {
+             afInitialCountdown_ = -1;
+             afPhase_ = AfPhase::kCoarse;
+             afStepIdx_ = 0;
+-            afWaitSettle_ = true;  // wait 1 frame for VCM mechanical settle
+             afBestScore_ = -1.0;
+             afBestPos_ = sensor_.getFocusPosition();
+-            afCurTargetPos_ = kCoarsePos[0];
+-            sensor_.setFocusPosition(afCurTargetPos_);
+-            afState_ = ANDROID_CONTROL_AF_STATE_ACTIVE_SCAN;
+-        } else if (afInitialCountdown_ > 0) {
+-            afInitialCountdown_--;
+-        } else if (afInitialCountdown_ == 0 && afPhase_ == AfPhase::kIdle) {
+-            afInitialCountdown_ = -1;
+-            afPhase_ = AfPhase::kCoarse;
+-            afStepIdx_ = 0;
+-            afWaitSettle_ = true;
+-            afBestScore_ = -1.0;
+-            afBestPos_ = sensor_.getFocusPosition();
+-            afCurTargetPos_ = kCoarsePos[0];
+-            sensor_.setFocusPosition(afCurTargetPos_);
+-            afState_ = ANDROID_CONTROL_AF_STATE_PASSIVE_SCAN;
++            afState_ = req.triggerAf ? ANDROID_CONTROL_AF_STATE_ACTIVE_SCAN
++                                     : ANDROID_CONTROL_AF_STATE_PASSIVE_SCAN;
++            moveFocus(kCoarsePos[0]);
++        } else if (afInitialCountdown_ > 0 && continuous) {
++            --afInitialCountdown_;
+         }
+     }
+ 
+@@ -838,8 +871,11 @@
+     }
+ 
+     if (spec_.afSubdevName && afPhase_ != AfPhase::kIdle) {
+-        if (afWaitSettle_) {
+-            // Skip measuring the frame captured while VCM was still moving.
++        // A queued old frame is not the motor's settling frame. Reject
++        // frames that ended before the move, then wait one fresh boundary.
++        if (img.timestampNs <= afMoveNs_ || fire) {
++            // Do not compare a flash-lit still to ambient-light preview frames.
++        } else if (afWaitSettle_) {
+             afWaitSettle_ = false;
+         } else {
+             double score = computeRoiSharpness(img, afRoiNorm_);
+@@ -850,9 +886,7 @@
+             afStepIdx_++;
+             if (afPhase_ == AfPhase::kCoarse) {
+                 if (afStepIdx_ < kCoarseCount) {
+-                    afCurTargetPos_ = kCoarsePos[afStepIdx_];
+-                    sensor_.setFocusPosition(afCurTargetPos_);
+-                    afWaitSettle_ = true;
++                    moveFocus(kCoarsePos[afStepIdx_]);
+                 } else {
+                     // Transition to fine hill-climb around coarse peak (+/-45, step 15).
+                     int center = afBestPos_;
+@@ -862,22 +896,21 @@
+                     afPhase_ = AfPhase::kFine;
+                     afStepIdx_ = 0;
+                     afBestScore_ = -1.0;
+-                    afCurTargetPos_ = afFinePositions_[0];
+-                    sensor_.setFocusPosition(afCurTargetPos_);
+-                    afWaitSettle_ = true;
++                    moveFocus(afFinePositions_[0]);
+                 }
+             } else if (afPhase_ == AfPhase::kFine) {
+                 if (afStepIdx_ < 7) {
+-                    afCurTargetPos_ = afFinePositions_[afStepIdx_];
+-                    sensor_.setFocusPosition(afCurTargetPos_);
+-                    afWaitSettle_ = true;
++                    moveFocus(afFinePositions_[afStepIdx_]);
+                 } else {
+-                    sensor_.setFocusPosition(afBestPos_);
+-                    afPhase_ = AfPhase::kIdle;
+-                    afState_ = ANDROID_CONTROL_AF_STATE_FOCUSED_LOCKED;
+-                    ALOGI("%s: 2-phase CDAF locked at DAC=%d (score=%.1f, roi=%.2f,%.2f-%.2f,%.2f)",
+-                          spec_.name, afBestPos_, afBestScore_, afRoiNorm_[0], afRoiNorm_[1],
+-                          afRoiNorm_[2], afRoiNorm_[3]);
++                    const bool active = afState_ == ANDROID_CONTROL_AF_STATE_ACTIVE_SCAN;
++                    if (afBestScore_ <= 0.0) {
++                        rejectFocus(-ENODATA);
++                    } else if (moveFocus(afBestPos_)) {
++                        afPhase_ = AfPhase::kIdle;
++                        afState_ = active ? ANDROID_CONTROL_AF_STATE_FOCUSED_LOCKED
++                                          : ANDROID_CONTROL_AF_STATE_PASSIVE_FOCUSED;
++                        ALOGI("rear focus: scan complete, trigger=%d", int(active));
++                    }
+                 }
+             }
+         }
+@@ -999,15 +1032,12 @@
+             (torch_ && automatic && sensor_.needsLight() && !photo ?
+              ANDROID_CONTROL_AE_STATE_FLASH_REQUIRED : ANDROID_CONTROL_AE_STATE_CONVERGED);
+     addEntry(&rm, ANDROID_CONTROL_AE_STATE, &aeState, 1);
+-    const uint8_t afMode = spec_.afSubdevName ? ANDROID_CONTROL_AF_MODE_CONTINUOUS_PICTURE
+-                                              : ANDROID_CONTROL_AF_MODE_OFF;
++    const uint8_t afMode = req.afMode;
+     addEntry(&rm, ANDROID_CONTROL_AF_MODE, &afMode, 1);
+-    const uint8_t afState = spec_.afSubdevName
+-                                ? (afState_ ? afState_ : ANDROID_CONTROL_AF_STATE_FOCUSED_LOCKED)
+-                                : ANDROID_CONTROL_AF_STATE_INACTIVE;
++    const uint8_t afState = afState_;
+     addEntry(&rm, ANDROID_CONTROL_AF_STATE, &afState, 1);
+     const float focusDist =
+-        spec_.afSubdevName ? std::max(0.0f, static_cast<float>(sensor_.getFocusPosition() - 180) / 60.0f)
++        sensor_.hasFocusMotor() ? std::max(0.0f, static_cast<float>(sensor_.getFocusPosition() - 180) / 60.0f)
+                            : 0.0f;
+     addEntry(&rm, ANDROID_LENS_FOCUS_DISTANCE, &focusDist, 1);
+     const float focal = spec_.focalLengthMm;

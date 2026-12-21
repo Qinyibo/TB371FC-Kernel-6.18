@@ -1,0 +1,36 @@
+--- a/services/surfaceflinger/CompositionEngine/tests/RenderSurfaceTest.cpp
++++ b/services/surfaceflinger/CompositionEngine/tests/RenderSurfaceTest.cpp
+@@ -94,6 +94,33 @@
+     mSurface.initialize();
+ }
+ 
++TEST_F(RenderSurfaceTest, gpuVirtualDisplayKeepsHighPrecisionRgb) {
++    EXPECT_CALL(mDisplay, getId()).WillRepeatedly(Return(GpuVirtualDisplayId{123u}));
++    EXPECT_CALL(*mNativeWindow, connect(NATIVE_WINDOW_API_EGL)).WillOnce(Return(NO_ERROR));
++    EXPECT_CALL(*mNativeWindow, query(NATIVE_WINDOW_FORMAT, _))
++            .WillOnce(DoAll(SetArgPointee<1>(HAL_PIXEL_FORMAT_RGBA_1010102), Return(NO_ERROR)));
++    EXPECT_CALL(*mNativeWindow, setBuffersFormat(HAL_PIXEL_FORMAT_RGBA_1010102))
++            .WillOnce(Return(NO_ERROR));
++    EXPECT_CALL(*mNativeWindow, setUsage(GRALLOC_USAGE_HW_RENDER | GRALLOC_USAGE_HW_TEXTURE))
++            .WillOnce(Return(NO_ERROR));
++
++    mSurface.initialize();
++}
++
++TEST_F(RenderSurfaceTest, gpuVirtualDisplayDoesNotRenderIntoOpaqueEncoderFormat) {
++    EXPECT_CALL(mDisplay, getId()).WillRepeatedly(Return(GpuVirtualDisplayId{123u}));
++    EXPECT_CALL(*mNativeWindow, connect(NATIVE_WINDOW_API_EGL)).WillOnce(Return(NO_ERROR));
++    EXPECT_CALL(*mNativeWindow, query(NATIVE_WINDOW_FORMAT, _))
++            .WillOnce(DoAll(SetArgPointee<1>(HAL_PIXEL_FORMAT_IMPLEMENTATION_DEFINED),
++                            Return(NO_ERROR)));
++    EXPECT_CALL(*mNativeWindow, setBuffersFormat(HAL_PIXEL_FORMAT_RGBA_8888))
++            .WillOnce(Return(NO_ERROR));
++    EXPECT_CALL(*mNativeWindow, setUsage(GRALLOC_USAGE_HW_RENDER | GRALLOC_USAGE_HW_TEXTURE))
++            .WillOnce(Return(NO_ERROR));
++
++    mSurface.initialize();
++}
++
+ /*
+  * RenderSurface::getSize()
+  */

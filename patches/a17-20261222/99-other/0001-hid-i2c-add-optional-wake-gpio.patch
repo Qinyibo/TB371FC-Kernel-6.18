@@ -1,0 +1,67 @@
+From: TB371FC Linux port <tb371fc-linux@localhost>
+Subject: [PATCH] HID: i2c-hid: add optional wake GPIO sequencing
+
+The TB371FC keyboard must have its wake line asserted before reset is
+deasserted. Adapt the same-model 6.12 sequence to 6.18.64 and record the
+controller properties in the I2C HID binding.
+
+Source: oproskyrin/TB371FC-6.12@d157b92721fbeeab823f56a677b3593babf3afe6, patch 0017
+Signed-off-by: TB371FC Linux port <tb371fc-linux@localhost>
+
+diff --git a/Documentation/devicetree/bindings/input/hid-over-i2c.yaml b/Documentation/devicetree/bindings/input/hid-over-i2c.yaml
+--- a/Documentation/devicetree/bindings/input/hid-over-i2c.yaml
++++ b/Documentation/devicetree/bindings/input/hid-over-i2c.yaml
+@@ -49,5 +49,16 @@
+   post-power-on-delay-ms:
+     description: Time required by the device after enabling its regulators
+       or powering it on, before it is ready for communication.
++
++  post-reset-deassert-delay-ms:
++    description: Time after deasserting reset before communication.
++
++  reset-gpios:
++    maxItems: 1
++    description: Active reset signal for the HID controller.
++
++  wake-gpios:
++    maxItems: 1
++    description: Optional signal asserted to wake the HID controller.
+ 
+   touchscreen-inverted-x: true
+diff --git a/drivers/hid/i2c-hid/i2c-hid-of.c b/drivers/hid/i2c-hid/i2c-hid-of.c
+--- a/drivers/hid/i2c-hid/i2c-hid-of.c
++++ b/drivers/hid/i2c-hid/i2c-hid-of.c
+@@ -37,5 +37,6 @@
+ 
+ 	struct i2c_client *client;
+ 	struct gpio_desc *reset_gpio;
++	struct gpio_desc *wake_gpio;
+ 	struct regulator_bulk_data supplies[2];
+ 	int post_power_delay_ms;
+@@ -56,7 +57,8 @@
+ 	}
+ 
+ 	if (ihid_of->post_power_delay_ms)
+ 		msleep(ihid_of->post_power_delay_ms);
+ 
++	gpiod_set_value_cansleep(ihid_of->wake_gpio, 1);
+ 	gpiod_set_value_cansleep(ihid_of->reset_gpio, 0);
+ 	if (ihid_of->post_reset_delay_ms)
+@@ -70,5 +72,6 @@
+ 	struct i2c_hid_of *ihid_of = container_of(ops, struct i2c_hid_of, ops);
+ 
+ 	gpiod_set_value_cansleep(ihid_of->reset_gpio, 1);
++	gpiod_set_value_cansleep(ihid_of->wake_gpio, 0);
+ 	regulator_bulk_disable(ARRAY_SIZE(ihid_of->supplies),
+ 			       ihid_of->supplies);
+@@ -116,6 +119,10 @@
+ 	/* Start out with reset asserted */
+ 	ihid_of->reset_gpio = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
+ 	if (IS_ERR(ihid_of->reset_gpio))
+ 		return PTR_ERR(ihid_of->reset_gpio);
++
++	ihid_of->wake_gpio = devm_gpiod_get_optional(dev, "wake", GPIOD_OUT_LOW);
++	if (IS_ERR(ihid_of->wake_gpio))
++		return PTR_ERR(ihid_of->wake_gpio);
+ 
+ 	ihid_of->supplies[0].supply = "vdd";

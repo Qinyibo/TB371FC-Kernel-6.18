@@ -1,0 +1,129 @@
+--- /root/ack-net.A9YKhA/build/src/drivers/watchdog/qcom-wdt.c	2026-11-26 11:05:28.000000000 +0000
++++ /var/tmp/w04dump-11/mnt/build/src/drivers/watchdog/qcom-wdt.c	2026-12-21 15:37:57.809710570 +0000
+@@ -11,6 +11,14 @@
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
+ #include <linux/watchdog.h>
++#include <linux/atomic.h>
++#include <linux/blkdev.h>
++#include <linux/device/class.h>
++#include <linux/fs.h>
++#include <linux/kmsg_dump.h>
++#include <linux/sched/debug.h>
++#include <linux/vmalloc.h>
++#include <linux/workqueue.h>
+ 
+ enum wdt_reg {
+ 	WDT_RST,
+@@ -22,6 +30,81 @@
+ 
+ #define QCOM_WDT_ENABLE		BIT(0)
+ 
++static bool arm_at_probe;
++module_param(arm_at_probe, bool, 0444);
++
++#define W04_DUMP_SZ (512U * 1024U)
++static atomic_t w04_cancelled = ATOMIC_INIT(0);
++static struct delayed_work w04_dump_work;
++
++static void w04_dump_fn(struct work_struct *work)
++{
++	struct kmsg_dump_iter iter;
++	struct device *bdev_dev;
++	struct file *bf;
++	struct block_device *bdev;
++	char *buf;
++	size_t dlen = 0, hlen;
++	loff_t pos = 0;
++	ssize_t wr;
++	int ret;
++
++	if (atomic_read(&w04_cancelled))
++		return;
++
++	pr_emerg("TB371FC_W04_DUMP_START t_ms=%lld\n", ktime_to_ms(ktime_get()));
++	pr_emerg("TB371FC_W04_UNINTERRUPTIBLE:\n");
++	show_state_filter(TASK_UNINTERRUPTIBLE);
++	pr_emerg("TB371FC_W04_RUNNING:\n");
++	show_state_filter(TASK_RUNNING);
++
++	if (atomic_read(&w04_cancelled))
++		return;
++
++	buf = vzalloc(W04_DUMP_SZ);
++	if (!buf) {
++		pr_emerg("TB371FC_W04_VZALLOC_FAIL\n");
++		return;
++	}
++
++	kmsg_dump_rewind(&iter);
++	kmsg_dump_get_buffer(&iter, true, buf + 128, W04_DUMP_SZ - 128, &dlen);
++	hlen = scnprintf(buf, 128, "TB371FC_W04_DUMP len=%zu t_ms=%lld\n",
++			 dlen, ktime_to_ms(ktime_get()));
++	if (hlen < 128)
++		memset(buf + hlen, ' ', 127 - hlen);
++	buf[127] = '\n';
++
++	bdev_dev = class_find_device_by_name(&block_class, "sde54");
++	if (!bdev_dev) {
++		pr_emerg("TB371FC_W04_NO_SDE54\n");
++		vfree(buf);
++		return;
++	}
++	bf = bdev_file_open_by_dev(bdev_dev->devt, BLK_OPEN_WRITE, NULL, NULL);
++	put_device(bdev_dev);
++	if (IS_ERR(bf)) {
++		pr_emerg("TB371FC_W04_OPEN_ERR %ld\n", PTR_ERR(bf));
++		vfree(buf);
++		return;
++	}
++	bdev = file_bdev(bf);
++	if (!bdev->bd_meta_info ||
++	    strcmp((const char *)bdev->bd_meta_info->volname, "logdump") != 0 ||
++	    bdev_nr_bytes(bdev) < W04_DUMP_SZ) {
++		pr_emerg("TB371FC_W04_SAFETY_ABORT\n");
++		fput(bf);
++		vfree(buf);
++		return;
++	}
++
++	wr = kernel_write(bf, buf, W04_DUMP_SZ, &pos);
++	ret = sync_blockdev(bdev);
++	pr_emerg("TB371FC_W04_WROTE wr=%zd dlen=%zu sync=%d\n", wr, dlen, ret);
++	fput(bf);
++	vfree(buf);
++}
++
+ static const u32 reg_offset_data_apcs_tmr[] = {
+ 	[WDT_RST] = 0x38,
+ 	[WDT_EN] = 0x40,
+@@ -87,6 +170,8 @@
+ static int qcom_wdt_stop(struct watchdog_device *wdd)
+ {
+ 	struct qcom_wdt *wdt = to_qcom_wdt(wdd);
++	atomic_set(&w04_cancelled, 1);
++	cancel_delayed_work(&w04_dump_work);
+ 
+ 	writel(0, wdt_addr(wdt, WDT_EN));
+ 	return 0;
+@@ -290,9 +375,17 @@
+ 	 * might use different ones and set running bit
+ 	 * to inform the WDT subsystem to ping the WDT
+ 	 */
+-	if (qcom_wdt_is_running(&wdt->wdd)) {
+-		qcom_wdt_start(&wdt->wdd);
+-		set_bit(WDOG_HW_RUNNING, &wdt->wdd.status);
++	{
++		int running = qcom_wdt_is_running(&wdt->wdd);
++
++		if (arm_at_probe || running) {
++			qcom_wdt_start(&wdt->wdd);
++			set_bit(WDOG_HW_RUNNING, &wdt->wdd.status);
++			INIT_DELAYED_WORK(&w04_dump_work, w04_dump_fn);
++			schedule_delayed_work(&w04_dump_work, 35 * HZ);
++		}
++		dev_info(dev, "TB371FC_WDT arm_at_probe=%d was_running=%d timeout=%u pretimeout=%u dump=35s\n",
++			 arm_at_probe, running, wdt->wdd.timeout, wdt->wdd.pretimeout);
+ 	}
+ 
+ 	ret = devm_watchdog_register_device(dev, &wdt->wdd);

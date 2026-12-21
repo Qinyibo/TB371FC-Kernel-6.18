@@ -1,0 +1,47 @@
+--- a/packages/SystemUI/multivalentTests/src/com/android/systemui/statusbar/pipeline/shared/ui/composable/ForwardDragAndSwipeToShadeRootViewTest.kt
++++ b/packages/SystemUI/multivalentTests/src/com/android/systemui/statusbar/pipeline/shared/ui/composable/ForwardDragAndSwipeToShadeRootViewTest.kt
+@@ -283,6 +283,44 @@
+     }
+ 
+     @Test
++    fun drag_changeOfLeadingPointer_isNotTravel() {
++        composeTestRule.setContent {
++            Box(
++                modifier =
++                    Modifier.testTag(TEST_TAG)
++                        .size(100.dp)
++                        .forwardVerticalDragAndSwipeToShadeRootView(
++                            view = legacyView,
++                            touchSlop = touchSlop,
++                            onDragStarted = onDragStartedCallback,
++                        )
++            )
++        }
++        val node = composeTestRule.onNodeWithTag(TEST_TAG)
++        node.performTouchInput {
++            down(0, center)
++            down(1, center + Offset(touchSlop * 4, 0f))
++            up(0)
++            moveBy(1, Offset(0f, touchSlop * 0.2f))
++            up(1)
++        }
++        composeTestRule.waitForIdle()
++        verify(onDragStartedCallback, never()).invoke(any(), any())
++        verify(legacyView, never()).dispatchTouchEvent(any())
++
++        node.performTouchInput {
++            down(0, center)
++            down(1, center + Offset(touchSlop * 4, 0f))
++            up(0)
++            moveBy(1, Offset(0f, touchSlop * 0.2f))
++            moveBy(1, Offset(0f, touchSlop * 2))
++            up(1)
++        }
++        composeTestRule.waitForIdle()
++        verify(onDragStartedCallback, times(1)).invoke(any(), any())
++    }
++
++    @Test
+     fun drag_consumedByChild_doesNotDispatchToLegacyView() {
+         composeTestRule.setContent {
+             Box(

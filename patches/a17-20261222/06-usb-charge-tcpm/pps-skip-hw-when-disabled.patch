@@ -1,0 +1,74 @@
+--- a/pps/tb371fc_smb1396_pps.c
++++ b/pps/tb371fc_smb1396_pps.c
+@@ -142,6 +142,7 @@
+ 	enum cp_state state;
+ 	bool switcher_en;
+ 	bool pps_unsupported;
++	bool hw_initialized;
+ 	const char *stop_reason;
+ 	int req_vbus_mv;
+ 	int req_ibus_ma;
+@@ -478,6 +479,16 @@
+ 		goto out_resched;
+ 	}
+ 
++	if (!chip->hw_initialized) {
++		rc = smb_hw_init(chip);
++		if (rc) {
++			dev_err_ratelimited(&chip->client->dev,
++					    "SMB1396 init failed: %d\n", rc);
++			goto out_resched;
++		}
++		chip->hw_initialized = true;
++	}
++
+ 	if ((chip->state == CP_STARTING || chip->state == CP_ACTIVE) &&
+ 	    tcpm_online != TCPM_PSY_PPS_ONLINE) {
+ 		smb_stop_cp(chip, tcpm_psy, "pps_contract_lost", 10);
+@@ -786,9 +797,12 @@
+ 	if (IS_ERR(chip->regmap))
+ 		return PTR_ERR(chip->regmap);
+ 
+-	rc = smb_hw_init(chip);
+-	if (rc)
+-		return rc;
++	if (enable) {
++		rc = smb_hw_init(chip);
++		if (rc)
++			return rc;
++		chip->hw_initialized = true;
++	}
+ 
+ 	psy_cfg.drv_data = chip;
+ 	chip->cp_psy = devm_power_supply_register(&client->dev,
+@@ -814,19 +828,21 @@
+ {
+ 	struct tb371fc_smb1396 *chip = i2c_get_clientdata(client);
+ 	struct power_supply *tcpm_psy = find_tcpm_psy();
+-	int attempt, rc;
++	int attempt, rc = 0;
+ 
+ 	cancel_delayed_work_sync(&chip->poll_work);
+ 	mutex_lock(&chip->lock);
+-	for (attempt = 0; attempt < 3; attempt++) {
+-		rc = smb_stop_cp(chip, tcpm_psy, "driver_teardown", 0);
+-		if (!rc)
+-			break;
+-		if (attempt < 2)
+-			msleep(20);
++	if (chip->hw_initialized) {
++		for (attempt = 0; attempt < 3; attempt++) {
++			rc = smb_stop_cp(chip, tcpm_psy, "driver_teardown", 0);
++			if (!rc)
++				break;
++			if (attempt < 2)
++				msleep(20);
++		}
++		if (rc)
++			dev_err(&client->dev, "PPS stop unconfirmed during teardown: %d\n", rc);
+ 	}
+-	if (rc)
+-		dev_err(&client->dev, "PPS stop unconfirmed during teardown: %d\n", rc);
+ 	mutex_unlock(&chip->lock);
+ 	if (tcpm_psy)
+ 		power_supply_put(tcpm_psy);

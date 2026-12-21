@@ -1,0 +1,31 @@
+--- a/usb/gadget/sepolicy/genfs_contexts
++++ b/usb/gadget/sepolicy/genfs_contexts
+@@ -1 +1,2 @@
+ genfscon sysfs /devices/platform/soc@0/a6f8800.usb/a600000.usb/udc/a600000.usb/current_speed u:object_r:sysfs_udc:s0
++genfscon sysfs /devices/platform/soc@0/a6f8800.usb/a600000.usb/udc/a600000.usb/function u:object_r:sysfs_udc:s0
+--- a/usb/gadget/UsbGadget.cpp
++++ b/usb/gadget/UsbGadget.cpp
+@@ -165,8 +165,21 @@
+         if (!ready) return disconnect() ? Status::FUNCTIONS_NOT_APPLIED : Status::ERROR;
+         string udc;
+         if (!readValue(string(root) + "UDC", udc)) return Status::ERROR;
+-        if (udc.empty() && !setValue(string(root) + "UDC", controller)) return Status::ERROR;
+-        return Status::FUNCTIONS_APPLIED;
++        if (!udc.empty()) {
++            if (udc != controller) return Status::ERROR;
++            // Configfs retains the requested UDC across a role change. Check the
++            // driver's actual binding before treating that registration as live.
++            string function;
++            if (!readValue("/sys/class/udc/a600000.usb/function", function))
++                return Status::ERROR;
++            if (function == "g1") return Status::FUNCTIONS_APPLIED;
++            if (!function.empty()) return Status::ERROR;
++            // Drop only our stale registration. A failed bind stays failed until
++            // another endpoint or gadget event, never retry in a timer loop.
++            if (!disconnect()) return Status::ERROR;
++        }
++        return setValue(string(root) + "UDC", controller)
++                ? Status::FUNCTIONS_APPLIED : Status::ERROR;
+     }
+ 
+ public:

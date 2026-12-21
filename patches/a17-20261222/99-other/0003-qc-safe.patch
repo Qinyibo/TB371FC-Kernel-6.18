@@ -1,0 +1,222 @@
+--- a/drivers/power/supply/qcom_pm8150b_charger.c
++++ b/drivers/power/supply/qcom_pm8150b_charger.c
+@@ -112,6 +112,10 @@
+     unsigned long attach_time;
+     u32 legacy_cap;
+ 	bool legacy_blocked;
++	bool qc_dirty;
++	u32 qc_orig;
++	unsigned long qc_until, qc_since;
++	int qc_uv;
+ 	bool limit_fault;
+ 	unsigned long check_after;
+     unsigned int cp_samples, hc_samples;
+@@ -364,8 +368,122 @@
+         device_unlock(d);
+     }
+     put_device(d);
++}
++
++static bool slate_update_checked(struct pm8150b_chg *chg, u32 off, u32 mask, u32 bits);
++static bool slate_hc_begin(struct pm8150b_chg *chg);
++
++static int slate_qc_voltage(unsigned int apsd, unsigned int result,
++                            unsigned int qc, int uv)
++{
++    if ((apsd & 0x13) != 3 || (result != 0x28 && result != 0x48) ||
++        (qc & BIT(3)))
++        return 0;
++    if ((qc & 7) == 2 && uv >= 8550000 && uv <= 9450000)
++        return 9000000;
++    if ((qc & 7) == 1 && uv >= 4750000 && uv <= 5250000)
++        return 5000000;
++    return 0;
++}
++
++static bool slate_qc_wired(struct pm8150b_chg *chg)
++{
++    unsigned int legacy, misc, rp, rt, aicl;
++    return !pm8150b_read_reg(chg, 0x50d, &legacy) && (legacy & 3) == 2 &&
++           !pm8150b_read_reg(chg, 0x50b, &misc) && (misc & 0xd9) == 9 &&
++           !pm8150b_read_reg(chg, 0x506, &rp) && rp == 8 &&
++           !pm8150b_read_reg(chg, 0x310, &rt) && (rt & 0x3f) == 16 &&
++           !pm8150b_read_reg(chg, 0x380, &aicl) && (aicl & BIT(2));
++}
++
++static bool slate_qc_limit_ok(struct pm8150b_chg *chg, unsigned int ceiling)
++{
++    unsigned int cfg, eff, aicl, mode, load, cmd;
++    int adc;
++    return chg->hc && !IS_ERR_OR_NULL(chg->usbin_i) &&
++           !pm8150b_read_reg(chg, 0x342, &cmd) && !(cmd & 1) &&
++           !pm8150b_read_reg(chg, 0x366, &mode) && (mode & 1) &&
++           !pm8150b_read_reg(chg, 0x365, &load) && (load & BIT(4)) &&
++           !pm8150b_read_reg(chg, 0x370, &cfg) && cfg && cfg <= ceiling &&
++           !pm8150b_read_reg(chg, 0x107, &eff) && eff && eff <= cfg &&
++           !pm8150b_read_reg(chg, 0x108, &aicl) && aicl && aicl <= cfg &&
++           !iio_read_channel_processed(chg->usbin_i, &adc) && adc > 0 &&
++           adc <= (int)(cfg * (SMB5_CURR_STEP_UA / 5));
+ }
+ 
++static void slate_qc_stop(struct pm8150b_chg *chg)
++{
++    WRITE_ONCE(chg->qc_uv, 0);
++    chg->qc_since = 0;
++    if (!chg->qc_dirty)
++        return;
++    if (!slate_update_checked(chg, 0x362, 0x44, 0) ||
++        !slate_update_checked(chg, 0x35b, 0xc0, chg->qc_orig)) {
++        mod_delayed_work(system_percpu_wq, &chg->pd_work, msecs_to_jiffies(250));
++        return;
++    }
++    chg->qc_dirty = false;
++    dev_info(chg->dev, "SlateQC detector stopped\n");
++}
++
++/* Fixed QC is attempted only after TCPM has stayed at non-PD 5V. */
++static void slate_qc_start(struct pm8150b_chg *chg)
++{
++    unsigned int max, opts, override;
++    if (chg->qc_dirty || !slate_qc_wired(chg) ||
++        pm8150b_read_reg(chg, 0x344, &override) || override ||
++        pm8150b_read_reg(chg, 0x362, &opts) || opts != 0x00 ||
++        pm8150b_read_reg(chg, 0x35b, &max) ||
++        ((max & 0xc0) != 0x80 && (max & 0xc0) != 0x40) ||
++        !slate_hc_begin(chg) ||
++        !slate_qc_limit_ok(chg, SMB5_ICL_MIN_UA / SMB5_CURR_STEP_UA))
++        return;
++    chg->qc_orig = max & 0xc0;
++    chg->qc_dirty = true;
++    if (!slate_update_checked(chg, 0x35b, 0xc0, 0x40) ||
++        !slate_update_checked(chg, 0x362, 0x44, 0x04)) {
++        slate_qc_stop(chg);
++        return;
++    }
++    chg->qc_until = jiffies + msecs_to_jiffies(5000);
++    dev_info(chg->dev, "SlateQC fixed detection enabled, max 9V\n");
++}
++
++static int slate_qc_check(struct pm8150b_chg *chg)
++{
++    unsigned int status, result, qc;
++    int uv, v;
++    if (!chg->qc_dirty || chg->pd_online || !slate_qc_limit_ok(chg, chg->last_reg) ||
++        pm8150b_read_reg(chg, 0x307, &status) ||
++        pm8150b_read_reg(chg, 0x308, &result) ||
++        pm8150b_read_reg(chg, 0x309, &qc) ||
++        IS_ERR_OR_NULL(chg->usbin_v) ||
++        iio_read_channel_processed(chg->usbin_v, &uv) ||
++        uv < 4500000 || uv > 9450000)
++        goto stop;
++    if (time_after_eq(jiffies, chg->qc_until) && !chg->qc_uv)
++        goto stop;
++    v = slate_qc_voltage(status, result, qc, uv);
++    if (!v) {
++        if (time_before(jiffies, chg->qc_until)) {
++            mod_delayed_work(system_percpu_wq, &chg->pd_work, msecs_to_jiffies(300));
++            return 0;
++        }
++        goto stop;
++    }
++    if (!slate_qc_limit_ok(chg, chg->last_reg))
++        goto stop;
++    if (v != chg->qc_uv) {
++        chg->qc_since = jiffies;
++        dev_info(chg->dev, "SlateQC validated apsd=%02x result=%02x qc=%02x uv=%d\n",
++                 status, result, qc, uv);
++    }
++    return v;
++stop:
++    slate_qc_stop(chg);
++    return 0;
++}
++
+ static bool slate_update_checked(struct pm8150b_chg *chg, u32 off, u32 mask, u32 bits)
+ {
+ 	unsigned int check;
+@@ -661,9 +779,13 @@
+ 	u32 reg;
+ 	int ret;
+ 	bool hvdcp_off, staged;
++	u32 dedicated_ua = 1500000;
++	int qc_voltage = 0;
+ 
+-	hvdcp_off = slate_disable_hvdcp(chg);
+-	if (!hvdcp_off) {
++	/* Keep the detector armed during its bounded QC window. Any PD/PPS
++	 * contract below stops QC before changing the input limit. */
++	hvdcp_off = chg->qc_dirty ? true : slate_disable_hvdcp(chg);
++	if (!hvdcp_off && !chg->qc_dirty) {
+ 		dev_warn_ratelimited(chg->dev, "HVDCP disable unconfirmed, limiting legacy input\n");
+ 		schedule_delayed_work(&chg->pd_work, msecs_to_jiffies(1000));
+ 	}
+@@ -717,10 +839,13 @@
+         int attached;
+         if (!pm8150b_get_online(chg, &attached) && !!attached != chg->sampling_online) {
+             cancel_delayed_work_sync(&chg->attach_work);
++            if (!attached)
++                slate_qc_stop(chg);
+             chg->sampling_online = !!attached;
+             chg->attach_sample = 0;
+             chg->attach_time = jiffies;
+ 		chg->legacy_blocked = false;
++		chg->qc_uv = 0;
+ 		chg->limit_fault = false;
+ 		chg->check_after = 0;
+             chg->route_tried = false;
+@@ -736,10 +861,28 @@
+ 	    valid_5v && zero_current && chg->sampling_online && !chg->legacy_blocked &&
+ 	    time_after_eq(jiffies, chg->attach_time + msecs_to_jiffies(1000)))
+ 		dedicated = slate_confirmed_port(chg);
++	/* Give PD/PPS first refusal. QC is enabled only after a quiet 5V attach. */
++	if (!pd_online && !pps && online == 1 && usb_type == POWER_SUPPLY_USB_TYPE_C &&
++	    valid_5v && zero_current && chg->sampling_online && !chg->legacy_blocked &&
++	    time_after_eq(jiffies, chg->attach_time + msecs_to_jiffies(2500)))
++		slate_qc_start(chg);
++	if (pd_online || pps)
++		slate_qc_stop(chg);
++	if (chg->qc_dirty && !pd_online && online == 1 &&
++	    usb_type == POWER_SUPPLY_USB_TYPE_C && valid_5v) {
++		qc_voltage = slate_qc_check(chg);
++		if (qc_voltage) {
++			dedicated = true;
++			if (time_after_eq(jiffies, chg->qc_since + msecs_to_jiffies(2500)))
++				dedicated_ua = 2000000;
++		}
++	}
+ 
+ 	reg = slate_icl_steps(cmax, pd_online, pps,
+ 			      hvdcp_off && valid_5v && online == 1 &&
+ 			      usb_type == POWER_SUPPLY_USB_TYPE_C, dedicated);
++	if (qc_voltage)
++		reg = min_t(u32, reg, dedicated_ua / SMB5_CURR_STEP_UA);
+ 	mutex_lock(&chg->icl_lock);
+ 	if (!chg->sampling_online)
+ 		chg->legacy_cap = 0;
+@@ -748,7 +891,7 @@
+ 		 (cmax > TB371FC_5V_MAX_UA || dedicated);
+ 	if (!staged) {
+ 		chg->check_after = 0;
+-		if (!pps)
++		if (!pps && !chg->qc_dirty)
+ 			slate_hc_end(chg);
+ 	}
+ 	if (!pd_online && chg->legacy_cap)
+@@ -950,7 +1093,8 @@
+ 		val->intval = reg * SMB5_CURR_STEP_UA;
+ 		return 0;
+ 	case POWER_SUPPLY_PROP_VOLTAGE_MAX:
+-		val->intval = chg->pd_online ? chg->pd_volt_max_uv : 5000000;
++		val->intval = chg->pd_online ? chg->pd_volt_max_uv :
++			max(5000000, READ_ONCE(chg->qc_uv));
+ 		return 0;
+ 	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_CURRENT_MAX:
+ 		ret = pm8150b_read_reg(chg, SMB5_CHGR_FCC_CFG, &reg);
+@@ -1120,6 +1264,7 @@
+ 	power_supply_unreg_notifier(&chg->psy_nb);
+ 	disable_delayed_work_sync(&chg->pd_work);
+     disable_delayed_work_sync(&chg->attach_work);
++    slate_qc_stop(chg);
+     slate_route_off(chg);
+     slate_hc_end(chg);
+ 	pm8150b_sync_allow(chg, false, false);

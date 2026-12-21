@@ -1,0 +1,12 @@
+--- a/android/arch.go
++++ b/android/arch.go
+@@ -513,6 +513,9 @@
+ 		allInstalledModules := make(map[string]bool)
+ 		addListEntriesToMap := func(l []string) {
+ 			for _, e := range l {
++				// PRODUCT_PACKAGES uses :32 and :64 to select an install
++				// variant. Neither suffix is part of the Soong module name.
++				e = strings.TrimSuffix(strings.TrimSuffix(e, ":32"), ":64")
+ 				allInstalledModules[e] = true
+ 				allInstalledModules[strings.TrimSuffix(e, ".recovery")] = true
+ 				allInstalledModules[strings.TrimSuffix(e, ".vendor_ramdisk")] = true

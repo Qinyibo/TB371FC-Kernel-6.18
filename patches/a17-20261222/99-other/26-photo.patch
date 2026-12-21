@@ -1,0 +1,444 @@
+--- /dev/null
++++ b/StillLight.h
+@@ -0,0 +1,62 @@
++// SPDX-License-Identifier: Apache-2.0
++#pragma once
++#include <cerrno>
++#include <cstdint>
++#include <ctime>
++#include "TorchController.h"
++namespace tb371fc::camera {
++
++// Only a rear still that explicitly requests flash may use the session lamp.
++// This is the existing, capped torch output. Do not touch flash/strobe controls.
++class StillLight final {
++ public:
++    explicit StillLight(TorchController* lamp) : lamp_(lamp) {}
++    StillLight(const StillLight&) = delete;
++    StillLight& operator=(const StillLight&) = delete;
++    ~StillLight() { if (held_) finish(); }
++    static bool requested(bool rear, bool photo, bool cancel, bool always,
++                          bool automatic, bool needsLight, bool single) {
++        return rear && photo && !cancel && (always || (automatic ? needsLight : single));
++    }
++    static int64_t now() {
++        timespec ts{};
++        if (clock_gettime(CLOCK_MONOTONIC, &ts) != 0) return 0;
++        return int64_t(ts.tv_sec) * 1000000000LL + ts.tv_nsec;
++    }
++    int start() {
++        if (held_ || !lamp_) return -EINVAL;
++        held_ = true;
++        const int rc = lamp_->stillLight(true);
++        if (rc) return rc;
++        startNs_ = now();
++        return startNs_ > 0 ? 0 : -EIO;
++    }
++    int timeoutMs() const {
++        const auto deadline = startNs_ + 500000000LL;
++        const auto t = now();
++        if (t <= 0 || t >= deadline) return 0;
++        return int((deadline - t + 999999LL) / 1000000LL);
++    }
++    bool accept(int64_t eof, bool good) {
++        if (!held_ || !startNs_ || !good || eof <= startNs_ || eof <= lastNs_ ||
++            eof > now() || timeoutMs() == 0) return false;
++        // CAMSS stamps at frame completion. Drop old queued images and two
++        // frame boundaries for rolling exposure and sensor readout overlap.
++        lastNs_ = eof;
++        return ++boundaries_ >= 3;
++    }
++    int finish() {
++        if (!held_) return 0;
++        const int rc = lamp_->stillLight(false);
++        if (!rc) held_ = false;
++        return rc;
++    }
++    unsigned boundaries() const { return boundaries_; }
++ private:
++    TorchController* lamp_;
++    int64_t startNs_ = 0;
++    int64_t lastNs_ = 0;
++    unsigned boundaries_ = 0;
++    bool held_ = false;
++};
++}  // namespace tb371fc::camera
+--- a/TorchController.h
++++ b/TorchController.h
+@@ -82,9 +82,26 @@
+         publish(Mode::Unavailable);
+         return 0;
+     }
++    // The camera session exclusively owns the LED until endCamera().
++    // Do not publish AVAILABLE_ON to the independent quick-settings tile.
++    int stillLight(bool enabled) {
++        std::lock_guard<std::mutex> g(lock_);
++        if (!inUse_) return -EBUSY;
++        if (enabled) stillPending_ = true;
++        const int rc = write_(enabled ? kMaximum : 0);
++        if (rc) return rc;
++        int value = 0;
++        if (const int result = readLevel(&value)) return result;
++        if (enabled != (value > 0)) return -EIO;
++        stillPending_ = enabled;
++        return 0;
++    }
+     void endCamera() {
+         std::lock_guard<std::mutex> g(lock_);
+         if (!inUse_) return;
++        if (stillPending_) {
++            if (write_(0) == 0) stillPending_ = false;
++        }
+         inUse_ = false;
+         int current = 0;
+         if (readLevel(&current)) publish(Mode::Unavailable);
+@@ -133,6 +150,7 @@
+     std::deque<Mode> queue_;
+     Notify notify_;
+     uint64_t generation_ = 0;
++    bool stillPending_ = false;
+     bool inUse_ = false;
+     bool stopping_ = false;
+     std::thread thread_;
+--- a/CamssSensor.h
++++ b/CamssSensor.h
+@@ -53,6 +53,7 @@
+ int getTorchBrightness(const char* sysfsPath, int* outBrightness);
+ 
+ // Single-owner V4L2 CAMSS capture session for one sensor (rear or front).
++class StillLight;
+ class CamssSensor {
+   public:
+     explicit CamssSensor(const SensorSpec& spec);
+@@ -66,7 +67,9 @@
+ 
+     // Dequeues one real RAW10 frame. When fullRes is true, runs full-sensor
+     // bilinear demosaic (8MP rear / 13MP front); otherwise fast 4x4 preview bin.
+-    int captureFrame(RgbImage& out, int interruptFd = -1, bool fullRes = false);
++    int captureFrame(RgbImage& out, int interruptFd = -1, bool fullRes = false,
++                     StillLight* light = nullptr);
++    bool needsLight() const { return needsLight_; }
+ 
+     // Rear GT9772 VCM actuator focus control (140..820). Returns -ENOTSUP if no AF.
+     int setFocusPosition(int pos);
+@@ -99,6 +102,7 @@
+     int gainMin_ = 32;
+     int gainMax_ = 512;
+     int gainCur_ = 64;
++    bool needsLight_ = false;
+     bool hasExpCtrl_ = false;
+     bool hasGainCtrl_ = false;
+     int64_t exposureNs_ = 16000000;
+--- a/CamssSensor.cpp
++++ b/CamssSensor.cpp
+@@ -2,6 +2,7 @@
+ #define LOG_TAG "TB371FCCamss"
+ 
+ #include "CamssSensor.h"
++#include "StillLight.h"
+ 
+ #include <dirent.h>
+ #include <fcntl.h>
+@@ -447,6 +448,7 @@
+     }
+     running_ = false;
+     bufCount_ = 0;
++    needsLight_ = false;
+     rawStride_ = 0;
+ }
+ 
+@@ -504,7 +506,7 @@
+     }
+ }
+ 
+-int CamssSensor::captureFrame(RgbImage& out, int interruptFd, bool fullRes) {
++int CamssSensor::captureFrame(RgbImage& out, int interruptFd, bool fullRes, StillLight* light) {
+     if (!running_) return -EINVAL;
+     pollfd fds[2]{};
+     fds[0].fd = videoFd_;
+@@ -516,24 +518,45 @@
+         nfds = 2;
+     }
+ 
+-    int pr = poll(fds, nfds, 3000);
+-    if (pr < 0) return -errno;
+-    if (pr == 0) return -ETIMEDOUT;
+-    if (nfds == 2 && (fds[1].revents & POLLIN)) return -ECANCELED;
+-    if (!(fds[0].revents & POLLIN)) return -EIO;
+-
+     v4l2_plane plane{};
+     v4l2_buffer b{};
+-    b.type = kBufType;
+-    b.memory = V4L2_MEMORY_MMAP;
+-    b.m.planes = &plane;
+-    b.length = 1;
+-    if (ioctl(videoFd_, VIDIOC_DQBUF, &b) < 0) return -errno;
+-
++    for (;;) {
++        int wait = light ? light->timeoutMs() : 3000;
++        if (!wait) return -ETIMEDOUT;
++        int pr = poll(fds, nfds, wait);
++        if (pr < 0) return -errno;
++        if (pr == 0) return -ETIMEDOUT;
++        if (nfds == 2 && (fds[1].revents & POLLIN)) return -ECANCELED;
++        if (!(fds[0].revents & POLLIN)) return -EIO;
++        b = {};
++        plane = {};
++        b.type = kBufType;
++        b.memory = V4L2_MEMORY_MMAP;
++        b.m.planes = &plane;
++        b.length = 1;
++        if (ioctl(videoFd_, VIDIOC_DQBUF, &b) < 0) return -errno;
++        if (b.index >= bufCount_) return -EIO;
++        const int64_t stamp = static_cast<int64_t>(b.timestamp.tv_sec) * 1000000000LL +
++                              static_cast<int64_t>(b.timestamp.tv_usec) * 1000LL;
++        if (light) {
++            const bool valid = !(b.flags & V4L2_BUF_FLAG_ERROR) &&
++                    (b.flags & V4L2_BUF_FLAG_TIMESTAMP_MASK) == V4L2_BUF_FLAG_TIMESTAMP_MONOTONIC;
++            if (!light->accept(stamp, valid)) {
++                if (ioctl(videoFd_, VIDIOC_QBUF, &b) < 0) return -errno;
++                continue;
++            }
++            // Turn off before any demosaic, JPEG conversion or Binder callback.
++            const int rc = light->finish();
++            if (rc != 0) {
++                if (ioctl(videoFd_, VIDIOC_QBUF, &b) < 0) return -errno;
++                return rc;
++            }
++        }
++        out.timestampNs = stamp;
++        out.sequence = b.sequence;
++        break;
++    }
+     const uint8_t* raw = static_cast<const uint8_t*>(bufs_[b.index].addr);
+-    out.timestampNs = static_cast<int64_t>(b.timestamp.tv_sec) * 1000000000LL +
+-                      static_cast<int64_t>(b.timestamp.tv_usec) * 1000LL;
+-    out.sequence = b.sequence;
+ 
+     const auto& lut = gammaLut();
+     const int maxLin = 1023 - spec_.blackLevel;
+@@ -755,6 +778,13 @@
+               spec_.name, frameCount_, meanLinG, digitalGain_, out.meanLuma);
+     }
+     frameCount_++;
++    // Use the existing metering target and exposure ceiling. No image data
++    // leaves this worker. Ignore flash-lit frames when metering AUTO.
++    if (!light && spec_.torchSysfsPath) {
++        const bool atLimit = hasExpCtrl_ && expMax_ > 0 && expCur_ >= expMax_ - expMax_ / 20;
++        needsLight_ = out.meanLuma < 110.0 * 0.88 ||
++                      (atLimit && (digitalGain_ > 1.0 || gainCur_ > gainMin_));
++    }
+     updateAutoExposure(out.meanLuma);
+     return 0;
+ }
+--- a/CameraProvider.h
++++ b/CameraProvider.h
+@@ -95,7 +95,15 @@
+         int acquireFenceFd = -1;
+     };
+ 
++    struct LightRequest {
++        uint8_t aeMode = ANDROID_CONTROL_AE_MODE_ON;
++        uint8_t flashMode = ANDROID_FLASH_MODE_OFF;
++        uint8_t intent = ANDROID_CONTROL_CAPTURE_INTENT_PREVIEW;
++    };
++    LightRequest lastLight_{};
+     struct PendingRequest {
++        LightRequest light{};
++        uint8_t aeTrigger = ANDROID_CONTROL_AE_PRECAPTURE_TRIGGER_IDLE;
+         int32_t frameNumber = 0;
+         int jpegQuality = 90;
+         bool triggerAf = false;
+--- a/CameraProvider.cpp
++++ b/CameraProvider.cpp
+@@ -2,6 +2,7 @@
+ #define LOG_TAG "TB371FCCamProvider"
+ 
+ #include "CameraProvider.h"
++#include "StillLight.h"
+ 
+ #include <aidl/android/hardware/camera/common/Status.h>
+ #include <aidl/android/hardware/camera/common/TorchModeStatus.h>
+@@ -201,8 +202,11 @@
+     // Control modes
+     const int32_t maxRegions[3] = {1, 0, spec.afSubdevName ? 1 : 0};
+     addEntry(&m, ANDROID_CONTROL_MAX_REGIONS, maxRegions, 3);
+-    const uint8_t aeModes[] = {ANDROID_CONTROL_AE_MODE_ON};
+-    addEntry(&m, ANDROID_CONTROL_AE_AVAILABLE_MODES, aeModes, 1);
++    const uint8_t aeModes[] = {ANDROID_CONTROL_AE_MODE_ON,
++                               ANDROID_CONTROL_AE_MODE_ON_AUTO_FLASH,
++                               ANDROID_CONTROL_AE_MODE_ON_ALWAYS_FLASH};
++    addEntry(&m, ANDROID_CONTROL_AE_AVAILABLE_MODES, aeModes,
++             spec.torchSysfsPath ? std::size(aeModes) : 1);
+     const int32_t fpsRanges[] = {15, 30, 30, 30};
+     addEntry(&m, ANDROID_CONTROL_AE_AVAILABLE_TARGET_FPS_RANGES, fpsRanges, 4);
+     const int32_t aeCompRange[] = {0, 0};
+@@ -260,11 +264,16 @@
+         ANDROID_CONTROL_AF_MODE,       ANDROID_CONTROL_AF_TRIGGER,
+         ANDROID_CONTROL_AWB_MODE,      ANDROID_CONTROL_AE_TARGET_FPS_RANGE,
+         ANDROID_CONTROL_CAPTURE_INTENT, ANDROID_FLASH_MODE,
++        ANDROID_CONTROL_AE_PRECAPTURE_TRIGGER,
+         ANDROID_JPEG_QUALITY,          ANDROID_JPEG_ORIENTATION,
+         ANDROID_SCALER_CROP_REGION,
+     };
+     addEntry(&m, ANDROID_REQUEST_AVAILABLE_REQUEST_KEYS, reqKeys, std::size(reqKeys));
+-    addEntry(&m, ANDROID_REQUEST_AVAILABLE_RESULT_KEYS, reqKeys, std::size(reqKeys));
++    int32_t resultKeys[std::size(reqKeys) + 2]{};
++    std::copy(std::begin(reqKeys), std::end(reqKeys), resultKeys);
++    resultKeys[std::size(reqKeys)] = ANDROID_FLASH_STATE;
++    resultKeys[std::size(reqKeys) + 1] = ANDROID_CONTROL_AE_STATE;
++    addEntry(&m, ANDROID_REQUEST_AVAILABLE_RESULT_KEYS, resultKeys, std::size(resultKeys));
+ 
+     return packMetadata(m);
+ }
+@@ -285,6 +294,8 @@
+     addEntry(&m, ANDROID_CONTROL_AF_TRIGGER, &afTrig, 1);
+     const uint8_t flashMode = ANDROID_FLASH_MODE_OFF;
+     addEntry(&m, ANDROID_FLASH_MODE, &flashMode, 1);
++    const uint8_t aeTrigger = ANDROID_CONTROL_AE_PRECAPTURE_TRIGGER_IDLE;
++    addEntry(&m, ANDROID_CONTROL_AE_PRECAPTURE_TRIGGER, &aeTrigger, 1);
+     const int32_t fps[2] = {15, 30};
+     addEntry(&m, ANDROID_CONTROL_AE_TARGET_FPS_RANGE, fps, 2);
+     const uint8_t quality = 90;
+@@ -444,6 +455,7 @@
+     afRoiNorm_[2] = 0.75f;
+     afRoiNorm_[3] = 0.75f;
+ 
++    lastLight_ = {};
+     worker_ = std::thread(&Tb371fcCameraSession::workerLoop, this);
+     return ScopedAStatus::ok();
+ }
+@@ -553,14 +565,27 @@
+         std::vector<uint8_t> settingsBytes;
+         if (r.fmqSettingsSize > 0) {
+             settingsBytes.resize(static_cast<size_t>(r.fmqSettingsSize));
+-            reqQueue_->read(reinterpret_cast<int8_t*>(settingsBytes.data()), settingsBytes.size());
++            if (!reqQueue_->read(reinterpret_cast<int8_t*>(settingsBytes.data()), settingsBytes.size()))
++                return statusErr(Status::ILLEGAL_ARGUMENT);
+         } else if (!r.settings.metadata.empty()) {
+             settingsBytes = r.settings.metadata;
+         }
+-        if (!settingsBytes.empty()) {
++        if (settingsBytes.empty()) {
++            pr.light = lastLight_;
++        } else {
+             const camera_metadata_t* meta =
+                 reinterpret_cast<const camera_metadata_t*>(settingsBytes.data());
+             camera_metadata_ro_entry_t e{};
++            auto getByte = [&](uint32_t key, uint8_t& value) {
++                camera_metadata_ro_entry_t field{};
++                if (find_camera_metadata_ro_entry(meta, key, &field) == 0 &&
++                    field.type == TYPE_BYTE && field.count == 1)
++                    value = field.data.u8[0];
++            };
++            getByte(ANDROID_CONTROL_CAPTURE_INTENT, pr.light.intent);
++            getByte(ANDROID_CONTROL_AE_MODE, pr.light.aeMode);
++            getByte(ANDROID_FLASH_MODE, pr.light.flashMode);
++            getByte(ANDROID_CONTROL_AE_PRECAPTURE_TRIGGER, pr.aeTrigger);
+             if (find_camera_metadata_ro_entry(meta, ANDROID_JPEG_QUALITY, &e) == 0 &&
+                 e.count > 0) {
+                 pr.jpegQuality = e.data.u8[0];
+@@ -620,6 +645,7 @@
+             }
+             pr.buffers.push_back({ob.streamId, ob.bufferId, imported, fenceFd});
+         }
++        lastLight_ = pr.light;
+         queue_.push_back(std::move(pr));
+         processed++;
+     }
+@@ -741,21 +767,53 @@
+     // Use true full-resolution bilinear demosaic whenever a still JPEG or YUV_420_888
+     // capture stream is requested (preview uses IMPLEMENTATION_DEFINED -> RGBA_8888).
+     bool wantFullRes = false;
++    bool jpeg = false;
++    bool canceled = false;
+     {
+         std::lock_guard<std::mutex> g(lock_);
++        canceled = closed_ || flushing_;
+         for (const auto& b : req.buffers) {
+-            auto it = streams_.find(b.streamId);
+-            if (it != streams_.end() &&
+-                (it->second.format == HAL_PIXEL_FORMAT_BLOB ||
+-                 it->second.format == HAL_PIXEL_FORMAT_YCbCr_420_888)) {
+-                wantFullRes = true;
+-                break;
+-            }
+-        }
+-    }
+-
++            const auto it = streams_.find(b.streamId);
++            if (it == streams_.end()) continue;
++            jpeg |= it->second.format == HAL_PIXEL_FORMAT_BLOB;
++            wantFullRes |= jpeg || it->second.format == HAL_PIXEL_FORMAT_YCbCr_420_888;
++        }
++    }
++    const bool photo = jpeg || (wantFullRes &&
++            (req.light.intent == ANDROID_CONTROL_CAPTURE_INTENT_STILL_CAPTURE ||
++             req.light.intent == ANDROID_CONTROL_CAPTURE_INTENT_VIDEO_SNAPSHOT));
++    const bool cancelAE = req.aeTrigger == ANDROID_CONTROL_AE_PRECAPTURE_TRIGGER_CANCEL;
++    const bool precapture = req.aeTrigger == ANDROID_CONTROL_AE_PRECAPTURE_TRIGGER_START;
++    const bool forced = req.light.aeMode == ANDROID_CONTROL_AE_MODE_ON_ALWAYS_FLASH;
++    const bool automatic = req.light.aeMode == ANDROID_CONTROL_AE_MODE_ON_AUTO_FLASH;
++    const bool need = sensor_.needsLight();
++    const bool fire = StillLight::requested(torch_ != nullptr && spec_.facingBack, photo,
++                                         canceled || cancelAE, forced, automatic, need,
++                                         req.light.flashMode == ANDROID_FLASH_MODE_SINGLE);
+     RgbImage img;
+-    int rc = sensor_.captureFrame(img, interruptFd_, wantFullRes);
++    int rc = canceled ? -ECANCELED : 0;
++    {
++        StillLight light(torch_.get());
++        if (fire) {
++            // Serialize the start against flush/close. Once running, capture
++            // polls the session interrupt fd and every exit releases the lamp.
++            std::lock_guard<std::mutex> g(lock_);
++            rc = (closed_ || flushing_) ? -ECANCELED : light.start();
++        }
++        if (!rc) rc = sensor_.captureFrame(img, interruptFd_, wantFullRes,
++                                           fire ? &light : nullptr);
++        const int stop = light.finish();
++        if (!rc) rc = stop;
++        if (fire) {
++            std::lock_guard<std::mutex> g(lock_);
++            if (flushing_ || closed_) rc = -ECANCELED;
++        }
++        if (photo && torch_) {
++            ALOGI("rear still: AE=%u flash=%u intent=%u lit=%d boundaries=%u rc=%d off=%d",
++                  req.light.aeMode, req.light.flashMode, req.light.intent,
++                  int(fire && !rc), light.boundaries(), rc, stop);
++        }
++    }
+     if (rc < 0) {
+         std::lock_guard<std::mutex> cg(cbLock_);
+         NotifyMsg em{};
+@@ -932,9 +990,14 @@
+     addEntry(&rm, ANDROID_SENSOR_SENSITIVITY, &iso, 1);
+     const uint8_t ctrlMode = ANDROID_CONTROL_MODE_AUTO;
+     addEntry(&rm, ANDROID_CONTROL_MODE, &ctrlMode, 1);
+-    const uint8_t aeMode = ANDROID_CONTROL_AE_MODE_ON;
++    const uint8_t aeMode = (torch_ && (forced || automatic)) ? req.light.aeMode
++                              : static_cast<uint8_t>(ANDROID_CONTROL_AE_MODE_ON);
+     addEntry(&rm, ANDROID_CONTROL_AE_MODE, &aeMode, 1);
+-    const uint8_t aeState = ANDROID_CONTROL_AE_STATE_CONVERGED;
++    addEntry(&rm, ANDROID_CONTROL_CAPTURE_INTENT, &req.light.intent, 1);
++    addEntry(&rm, ANDROID_CONTROL_AE_PRECAPTURE_TRIGGER, &req.aeTrigger, 1);
++    const uint8_t aeState = precapture && !photo ? ANDROID_CONTROL_AE_STATE_PRECAPTURE :
++            (torch_ && automatic && sensor_.needsLight() && !photo ?
++             ANDROID_CONTROL_AE_STATE_FLASH_REQUIRED : ANDROID_CONTROL_AE_STATE_CONVERGED);
+     addEntry(&rm, ANDROID_CONTROL_AE_STATE, &aeState, 1);
+     const uint8_t afMode = spec_.afSubdevName ? ANDROID_CONTROL_AF_MODE_CONTINUOUS_PICTURE
+                                               : ANDROID_CONTROL_AF_MODE_OFF;
+@@ -955,10 +1018,10 @@
+     addEntry(&rm, ANDROID_CONTROL_AWB_MODE, &awbMode, 1);
+     const uint8_t awbState = ANDROID_CONTROL_AWB_STATE_CONVERGED;
+     addEntry(&rm, ANDROID_CONTROL_AWB_STATE, &awbState, 1);
+-    const uint8_t flashMode = ANDROID_FLASH_MODE_OFF;
++    const uint8_t flashMode = fire ? ANDROID_FLASH_MODE_SINGLE : ANDROID_FLASH_MODE_OFF;
+     addEntry(&rm, ANDROID_FLASH_MODE, &flashMode, 1);
+-    const uint8_t flashState = spec_.torchSysfsPath ? ANDROID_FLASH_STATE_READY
+-                                                    : ANDROID_FLASH_STATE_UNAVAILABLE;
++    const uint8_t flashState = !torch_ ? ANDROID_FLASH_STATE_UNAVAILABLE :
++            (fire ? ANDROID_FLASH_STATE_FIRED : ANDROID_FLASH_STATE_READY);
+     addEntry(&rm, ANDROID_FLASH_STATE, &flashState, 1);
+     const int32_t crop[4] = {0, 0, int32_t(spec_.rawWidth), int32_t(spec_.rawHeight)};
+     addEntry(&rm, ANDROID_SCALER_CROP_REGION, crop, 4);

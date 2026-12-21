@@ -1,0 +1,43 @@
+Subject: [PATCH] Input: nt36523: bound SPI transfers and avoid a second buffer pass
+
+Reject zero lengths and lengths exceeding the allocated receive or transmit
+buffers before touching the command byte. Clear only the read dummy bytes,
+since memcpy initializes every other transmitted byte.
+
+diff --git a/drivers/input/touchscreen/nt36523/nt36xxx.c b/drivers/input/touchscreen/nt36523/nt36xxx.c
+index 66c2adc..4d23bd5 100644
+--- a/drivers/input/touchscreen/nt36523/nt36xxx.c
++++ b/drivers/input/touchscreen/nt36523/nt36xxx.c
+@@ -89,11 +89,11 @@ static inline int32_t spi_read_write(struct spi_device *client, uint8_t *buf, si
+ 		.len    = len,
+ 	};
+ 
+-	memset(ts->xbuf, 0, len + DUMMY_BYTES);
+ 	memcpy(ts->xbuf, buf, len);
+ 
+ 	switch (rw) {
+ 		case NVTREAD:
++			memset(ts->xbuf + len, 0, DUMMY_BYTES);
+ 			t.tx_buf = ts->xbuf;
+ 			t.rx_buf = ts->rbuf;
+ 			t.len    = (len + DUMMY_BYTES);
+@@ -121,6 +121,9 @@ int32_t CTP_SPI_READ(struct spi_device *client, uint8_t *buf, uint16_t len)
+ 	int32_t ret = -1;
+ 	int32_t retries = 0;
+ 
++	if (!len || len > NVT_READ_LEN - DUMMY_BYTES)
++		return -EINVAL;
++
+ 	mutex_lock(&ts->xbuf_lock);
+ 
+ 	buf[0] = SPI_READ_MASK(buf[0]);
+@@ -155,6 +158,9 @@ int32_t CTP_SPI_WRITE(struct spi_device *client, uint8_t *buf, uint16_t len)
+ 	int32_t ret = -1;
+ 	int32_t retries = 0;
+ 
++	if (!len || len > NVT_TRANSFER_LEN + 1)
++		return -EINVAL;
++
+ 	mutex_lock(&ts->xbuf_lock);
+ 
+ 	buf[0] = SPI_WRITE_MASK(buf[0]);

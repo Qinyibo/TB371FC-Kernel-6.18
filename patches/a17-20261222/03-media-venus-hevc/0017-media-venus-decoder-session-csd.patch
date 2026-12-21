@@ -1,0 +1,248 @@
+Subject: [PATCH] media: venus: keep pending decoder headers on the session
+
+The TB371FC separate-CSD path takes a global mutex even for queue
+operations that have no pending CSD. The fixed slot table couples
+unrelated decoder sessions and retains the temporary allocation after
+the first frame has consumed it.
+
+Store pending headers in the decoder's private allocation and reuse
+the instance lock. Free the allocation on use, output streamoff, or
+close. Skip CPU mapping when there is no pending header and the
+payload cannot fit in the staging buffer. Check payload bounds before
+mapping and use the remaining plane space when checking the prepend.
+
+Apply after 0012 on kernel/common c22205f6c5bc5c483d45ffd8d39340a505976a2a.
+diff --git a/drivers/media/platform/qcom/venus/vdec.c b/drivers/media/platform/qcom/venus/vdec.c
+index 54ee6ae..0fe2566 100644
+--- a/drivers/media/platform/qcom/venus/vdec.c
++++ b/drivers/media/platform/qcom/venus/vdec.c
+@@ -1280,11 +1280,24 @@ static int vdec_stop_output(struct venus_inst *inst)
+ 	return ret;
+ }
+ 
+-static void vdec_csd_clear(struct venus_inst *inst, bool free_slot);
++/* Decoder-only state, serialized by inst.lock while the queues are active. */
++struct venus_dec_inst {
++	struct venus_inst inst;
++	u8 *csd;
++	size_t csd_len;
++};
++
++static void vdec_csd_clear(struct venus_dec_inst *dec)
++{
++	kfree(dec->csd);
++	dec->csd = NULL;
++	dec->csd_len = 0;
++}
+ 
+ static void vdec_stop_streaming(struct vb2_queue *q)
+ {
+ 	struct venus_inst *inst = vb2_get_drv_priv(q);
++	struct venus_dec_inst *dec = container_of(inst, struct venus_dec_inst, inst);
+ 	int ret = -EINVAL;
+ 
+ 	vdec_pm_get_put(inst);
+@@ -1300,13 +1313,15 @@ static void vdec_stop_streaming(struct vb2_queue *q)
+ 
+ 	inst->session_error = 0;
+ 
++	/* VB2 has returned the output buffers, even if the HFI stop failed. */
++	if (q->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE)
++		vdec_csd_clear(dec);
++
+ 	if (ret)
+ 		goto unlock;
+ 
+-	if (q->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
++	if (q->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE)
+ 		inst->streamon_out = 0;
+-		vdec_csd_clear(inst, false);
+-	}
+ 	else
+ 		inst->streamon_cap = 0;
+ 
+@@ -1378,59 +1393,6 @@ static void vdec_buf_cleanup(struct vb2_buffer *vb)
+ 
+ 
+ #define VENUS_MAX_CSD_SIZE 8192
+-#define VENUS_MAX_CSD_SLOTS 16
+-
+-struct vdec_csd_slot {
+-	struct venus_inst *inst;
+-	u8 *buf;
+-	size_t len;
+-};
+-
+-static DEFINE_MUTEX(vdec_csd_lock);
+-static struct vdec_csd_slot vdec_csd_slots[VENUS_MAX_CSD_SLOTS];
+-
+-static struct vdec_csd_slot *vdec_csd_get(struct venus_inst *inst, bool create)
+-{
+-	struct vdec_csd_slot *empty = NULL;
+-	int i;
+-
+-	for (i = 0; i < VENUS_MAX_CSD_SLOTS; i++) {
+-		if (vdec_csd_slots[i].inst == inst)
+-			return &vdec_csd_slots[i];
+-		if (!vdec_csd_slots[i].inst && !empty)
+-			empty = &vdec_csd_slots[i];
+-	}
+-	if (create && empty) {
+-		empty->inst = inst;
+-		empty->buf = kmalloc(VENUS_MAX_CSD_SIZE, GFP_KERNEL);
+-		empty->len = 0;
+-		if (!empty->buf) {
+-			empty->inst = NULL;
+-			return NULL;
+-		}
+-		return empty;
+-	}
+-	return NULL;
+-}
+-
+-static void vdec_csd_clear(struct venus_inst *inst, bool free_slot)
+-{
+-	int i;
+-
+-	mutex_lock(&vdec_csd_lock);
+-	for (i = 0; i < VENUS_MAX_CSD_SLOTS; i++) {
+-		if (vdec_csd_slots[i].inst == inst) {
+-			vdec_csd_slots[i].len = 0;
+-			if (free_slot) {
+-				kfree(vdec_csd_slots[i].buf);
+-				vdec_csd_slots[i].buf = NULL;
+-				vdec_csd_slots[i].inst = NULL;
+-			}
+-			break;
+-		}
+-	}
+-	mutex_unlock(&vdec_csd_lock);
+-}
+ 
+ static bool venus_annexb_has_vcl(const u8 *data, size_t len, u32 pixfmt)
+ {
+@@ -1471,6 +1433,7 @@ static bool venus_annexb_has_vcl(const u8 *data, size_t len, u32 pixfmt)
+ 
+ static bool vdec_handle_separate_csd(struct venus_inst *inst, struct vb2_buffer *vb)
+ {
++	struct venus_dec_inst *dec = container_of(inst, struct venus_dec_inst, inst);
+ 	u32 pixfmt = inst->fmt_out ? inst->fmt_out->pixfmt : 0;
+ 	struct dma_buf *dbuf = NULL;
+ 	struct iosys_map map;
+@@ -1479,27 +1442,25 @@ static bool vdec_handle_separate_csd(struct venus_inst *inst, struct vb2_buffer
+ 	bool mapped_dmabuf = false;
+ 	bool consumed = false;
+ 	bool has_vcl;
+-	struct vdec_csd_slot *slot;
+ 
+ 	if (!V4L2_TYPE_IS_OUTPUT(vb->vb2_queue->type))
+ 		return false;
+ 	if (pixfmt != V4L2_PIX_FMT_H264 && pixfmt != V4L2_PIX_FMT_HEVC)
+ 		return false;
+ 
+-	mutex_lock(&vdec_csd_lock);
+-	slot = vdec_csd_get(inst, false);
+-	if (inst->codec_state != VENUS_DEC_STATE_INIT && (!slot || slot->len == 0)) {
+-		mutex_unlock(&vdec_csd_lock);
++	lockdep_assert_held(&inst->lock);
++	if (inst->codec_state != VENUS_DEC_STATE_INIT && !dec->csd_len)
+ 		return false;
+-	}
+-	mutex_unlock(&vdec_csd_lock);
+ 
+ 	offset = vb->planes[0].data_offset;
+ 	total_used = vb2_get_plane_payload(vb, 0);
+ 	plane_len = vb->planes[0].length;
+-	if (total_used <= offset)
++	if (total_used <= offset || total_used > plane_len)
+ 		return false;
+ 	payload = total_used - offset;
++	/* Without pending CSD a packet too big to cache needs no CPU mapping. */
++	if (!dec->csd_len && payload > VENUS_MAX_CSD_SIZE)
++		return false;
+ 
+ 	if (vb->vb2_queue->memory == VB2_MEMORY_DMABUF) {
+ 		dbuf = vb->planes[0].dbuf;
+@@ -1527,26 +1488,22 @@ static bool vdec_handle_separate_csd(struct venus_inst *inst, struct vb2_buffer
+ 	ptr = base + offset;
+ 	has_vcl = venus_annexb_has_vcl(ptr, payload, pixfmt);
+ 
+-	mutex_lock(&vdec_csd_lock);
+-	if (!has_vcl) {
+-		slot = vdec_csd_get(inst, true);
+-		if (slot && slot->len + payload <= VENUS_MAX_CSD_SIZE) {
+-			memcpy(slot->buf + slot->len, ptr, payload);
+-			slot->len += payload;
++	if (!has_vcl && payload <= VENUS_MAX_CSD_SIZE - dec->csd_len) {
++		if (!dec->csd)
++			dec->csd = kmalloc(VENUS_MAX_CSD_SIZE, GFP_KERNEL);
++		if (dec->csd) {
++			memcpy(dec->csd + dec->csd_len, ptr, payload);
++			dec->csd_len += payload;
+ 			consumed = true;
+ 		}
+-	} else {
+-		slot = vdec_csd_get(inst, false);
+-		if (slot && slot->len > 0) {
+-			if (offset + slot->len + payload <= plane_len) {
+-				memmove(ptr + slot->len, ptr, payload);
+-				memcpy(ptr, slot->buf, slot->len);
+-				vb2_set_plane_payload(vb, 0, offset + slot->len + payload);
+-			}
+-			slot->len = 0;
++	} else if (has_vcl && dec->csd_len) {
++		if (dec->csd_len <= plane_len - total_used) {
++			memmove(ptr + dec->csd_len, ptr, payload);
++			memcpy(ptr, dec->csd, dec->csd_len);
++			vb2_set_plane_payload(vb, 0, total_used + dec->csd_len);
+ 		}
++		vdec_csd_clear(dec);
+ 	}
+-	mutex_unlock(&vdec_csd_lock);
+ 
+ 	if (mapped_dmabuf) {
+ 		dma_buf_vunmap_unlocked(dbuf, &map);
+@@ -1874,12 +1831,14 @@ static int m2m_queue_init(void *priv, struct vb2_queue *src_vq,
+ static int vdec_open(struct file *file)
+ {
+ 	struct venus_core *core = video_drvdata(file);
++	struct venus_dec_inst *dec;
+ 	struct venus_inst *inst;
+ 	int ret;
+ 
+-	inst = kzalloc(sizeof(*inst), GFP_KERNEL);
+-	if (!inst)
++	dec = kzalloc(sizeof(*dec), GFP_KERNEL);
++	if (!dec)
+ 		return -ENOMEM;
++	inst = &dec->inst;
+ 
+ 	INIT_LIST_HEAD(&inst->dpbbufs);
+ 	INIT_LIST_HEAD(&inst->registeredbufs);
+@@ -1945,22 +1904,23 @@ err_m2m_dev_release:
+ err_ctrl_deinit:
+ 	v4l2_ctrl_handler_free(&inst->ctrl_handler);
+ err_free:
+-	kfree(inst);
++	kfree(dec);
+ 	return ret;
+ }
+ 
+ static int vdec_close(struct file *file)
+ {
+ 	struct venus_inst *inst = to_inst(file);
++	struct venus_dec_inst *dec = container_of(inst, struct venus_dec_inst, inst);
+ 
+ 	vdec_pm_get(inst);
+ 	cancel_work_sync(&inst->delayed_process_work);
+ 	venus_close_common(inst, file);
+-	vdec_csd_clear(inst, true);
++	vdec_csd_clear(dec);
+ 	ida_destroy(&inst->dpb_ids);
+ 	vdec_pm_put(inst, false);
+ 
+-	kfree(inst);
++	kfree(dec);
+ 	return 0;
+ }
+ 
