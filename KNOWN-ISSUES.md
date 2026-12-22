@@ -1,6 +1,14 @@
 # TB371FC 已知问题清单（截至 2026-12-17 归档）
 
-> **2026-12-22 09:24 最新更新 · W10-FINAL（详见 [docs/a17-20261222-w10-final/README.md](docs/a17-20261222-w10-final/README.md)）**
+> **2026-12-22 11:50 最新更新 · W12-POGOFIX / V23-HALL（详见 [docs/a17-20261222-p2p3/README.md](docs/a17-20261222-p2p3/README.md)）**
+>
+> - **已修复并实机验证**：`#HALL` 霍尔传感器（V23-HALL：原生 sensors multihal 通过 `/dev/uinput` 创建 `TB371FC Hall Lid Switch`，合盖 `SW_LID=1`→`SLEEP reason=lid_switch`、开盖 `SW_LID=0`→`WAKE reason=WAKE_REASON_LID`；Pass 2 实测 6 轮连续 SLEEP/WAKE；**待机主主观确认与长睡 s2idle 后开盖唤醒**）；W12-POGOFIX（POGO 键盘离线误报导致的开机鼠标光标/误判硬键盘，实插键盘已验证自动重绑）；V22-NOLAUNCHBLUR（#13 启动打断模糊/卡顿）；W11-DEVFREQ（GPU devfreq 20 ms/45/12）；V19-POWERV2→V20-MESA2633→V21-MESA2633-ADPF2（PowerHAL V7+ADPF、Mesa 26.3.3、Vulkan 1.3.363/190 扩展）。
+> - **机主签收**：P2 图形/多媒体（#17/#23/#24/#21/#22/#20/#15）与 P3 外设/硬件除 `#HALL` 外全部暂结（见 `docs/P2-20261222.md`、`docs/P3-20261222.md`）；`#HALL` 修复后待机主确认。`#47` 真实镜像投屏、`#10C` PPS（`enable=N`）保持原状态。
+> - **最新实装基线（2026-12-22 11:50）**：`boot_a` W12-POGOFIX `8227dc49…`（31,690,752 B）/ `vendor_a` V23-HALL `cd29371b…`（111,837,184 B）/ `system_a` S04-SHADE47 `79b9d64c…`。回退链：boot W12→W11→W10→W02→W01→K2；vendor V23→V22→V21→V20→V19→V18。
+> - 私有仓提交：`4a35f89b…`（W11/W12 内核补丁+文档）、`9ed8be5e…`（P2/P3 证据/配置/脚本/文档）。
+> - 下方 2026-12-22 09:24 W10-FINAL 说明、12-21 增量说明与 12-17 归档内容原样保留。
+
+> **2026-12-22 09:24 更新 · W10-FINAL（详见 [docs/a17-20261222-w10-final/README.md](docs/a17-20261222-w10-final/README.md)）**
 >
 > - **已解决**：偶发启动黑屏挂死 / DRAM 吞吐坍塌（bootloader 遗留双 DSI continuous splash 与 `msm_mdss_enable()/disable()` 争用 `DISP_CC_MDSS_MDP_CBCR`）。W10-FINAL 在首次 MDSS enable 时提前停掉残留固件扫描输出；`W09-HALT-EARLY` 30/30 + `W10-FINAL` 30/30 = 连续 **60/60** 轮 ACK→ACK 重启全过。
 > - **最新实装基线**：`boot_a` W10-FINAL `4995f8c0…`（31,674,368 B）；`vendor_a` V18 `8c7bf659…`；`system_a` S04-SHADE47 `79b9d64c…`。回退链 W10-FINAL → W02 → W01 → K2。

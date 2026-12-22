@@ -53,3 +53,12 @@ This branch combines the two collaboration histories. See [scope, validation and
 - 实机验证：`W09-HALT-EARLY` 30/30 + `W10-FINAL` 30/30 = 连续 60/60 轮 ACK→ACK 重启通过（原约 22% 失败率）
 - 最新实装基线：`boot_a` W10-FINAL（`4995f8c0…`，31,674,368 B）、`vendor_a` V18（`8c7bf659…`）、`system_a` S04-SHADE47（`79b9d64c…`）；回退链 W10-FINAL → W02 → W01 → K2
 - 私有仓 `exp/a17-qpr2-batch3` 对应提交：`0febb83ecc57fe0eb148d02c8336e27b58ef8b9d`（补丁+证据）、`f263e0b2e3cd11847721d3ddbd5177caf7f01928`（里程碑文档）
+
+## 2026-12-22 11:50 · W12-POGOFIX / V23-HALL 增量更新（P2/P3）
+
+- 总览与复现：[docs/a17-20261222-p2p3/README.md](docs/a17-20261222-p2p3/README.md)
+- 最新基线快照：[docs/a17-20261222-p2p3/BASELINE.md](docs/a17-20261222-p2p3/BASELINE.md)
+- 机主阶段签收：[P2-20261222.md](docs/a17-20261222-p2p3/docs/P2-20261222.md)、[P3-20261222.md](docs/a17-20261222-p2p3/docs/P3-20261222.md)
+- 核心修复：**V23-HALL**（霍尔传感器：原生 `sensors-multihal-hall-lid.patch`，`/dev/uinput` 创建 `TB371FC Hall Lid Switch`，Pass 2 捕获 6 轮 SLEEP/WAKE，`#HALL`）、**W12-POGOFIX**（`0014-i2c-hid-w12-pogofix.patch`，POGO 键盘离线/重绑与开机鼠标光标）、**V22-NOLAUNCHBLUR**（`config_enableAppLaunchBlur=false` 修复启动打断模糊）、**W11-DEVFREQ**（`0013-msm-gpu-devfreq-w11.patch` GPU devfreq 20 ms/45/12）、**V19-POWERV2 → V20-MESA2633 → V21-MESA2633-ADPF2**（PowerHAL V7+ADPF、Mesa 26.3.3/Vulkan 1.3.363、EGL 60）
+- 最新实装基线：`boot_a` W12-POGOFIX（`8227dc49…`，31,690,752 B）、`vendor_a` V23-HALL（`cd29371b…`，111,837,184 B）、`system_a` S04-SHADE47（`79b9d64c…`）
+- 私有仓 `exp/a17-qpr2-batch3` 对应提交：`4a35f89bb83e8b065ba174e7d35bee67313415bd`（W11/W12 内核补丁+里程碑）、`9ed8be5ed4abe1ecf4d8cb82c098a40e56d8a68f`（P2/P3 补丁/收据/配置/脚本/文档）
