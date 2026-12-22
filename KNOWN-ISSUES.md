@@ -1,5 +1,12 @@
 # TB371FC 已知问题清单（截至 2026-12-17 归档）
 
+> **2026-12-22 09:24 最新更新 · W10-FINAL（详见 [docs/a17-20261222-w10-final/README.md](docs/a17-20261222-w10-final/README.md)）**
+>
+> - **已解决**：偶发启动黑屏挂死 / DRAM 吞吐坍塌（bootloader 遗留双 DSI continuous splash 与 `msm_mdss_enable()/disable()` 争用 `DISP_CC_MDSS_MDP_CBCR`）。W10-FINAL 在首次 MDSS enable 时提前停掉残留固件扫描输出；`W09-HALT-EARLY` 30/30 + `W10-FINAL` 30/30 = 连续 **60/60** 轮 ACK→ACK 重启全过。
+> - **最新实装基线**：`boot_a` W10-FINAL `4995f8c0…`（31,674,368 B）；`vendor_a` V18 `8c7bf659…`；`system_a` S04-SHADE47 `79b9d64c…`。回退链 W10-FINAL → W02 → W01 → K2。
+> - 私有仓补丁/文档提交：`0febb83e…`、`f263e0b2…`（分支 `exp/a17-qpr2-batch3`）。
+> - 下方 2026-12-21 20:56 增量说明与 12-17 归档内容原样保留。
+
 > **2026-12-22 增量更新（覆盖 2026-12-18 至 2026-12-22，详见 [docs/a17-20261222/README.md](docs/a17-20261222/README.md)）**
 >
 > - **已关闭**：`#48` F2FS（fstab 加 `check`，私有仓 `exp/a17-qpr2-batch3` 提交 `c5756ff`，实机 121/121 模块与跨历史复发窗口验证）、`#19` HEVC Main 硬编（V11，16/16 HEVC + 10/10 AVC 帧回解）、`#03` 拔坞 ADB 回连（ROLE03B）、`#07` 电源键唤醒（07-level）、`#35` USB 网络共享（NET35+UG35）、`#34` MTP/PTP、`#01` USB 大文件、`#26` 闪光灯、`#39` 内核配置审计、`#40` Vendor 原生化、`#47` 通知栏下拉（S04-SHADE47 内屏 6/6；真实镜像投屏人工复核仍待）、`#32` POGO 键盘。

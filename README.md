@@ -43,3 +43,13 @@ This branch combines the two collaboration histories. See [scope, validation and
 - FS48 F2FS 挂载前检查修复（对应私有仓 `exp/a17-qpr2-batch3` 提交 `c5756ff`）：[docs/a17-20261222/handoffs/fs48/RECOVERY.md](docs/a17-20261222/handoffs/fs48/RECOVERY.md)
 
 截至 2026-12-21 20:56 的实装基线：`boot_a` W02（`e3380fad…`）、`vendor_a` V18（`8c7bf659…`）、`system_a` S04-SHADE47（`79b9d64c…`）。镜像本体与原始日志不入库。
+
+## 2026-12-22 · W10-FINAL 增量更新
+
+- 总览：[docs/a17-20261222-w10-final/README.md](docs/a17-20261222-w10-final/README.md)
+- 最新基线快照（2026-12-22 09:24）：[docs/a17-20261222-w10-final/BASELINE.md](docs/a17-20261222-w10-final/BASELINE.md)
+- 里程碑交接：[docs/a17-20261222-w10-final/W10-FINAL-20261222.md](docs/a17-20261222-w10-final/W10-FINAL-20261222.md)
+- 补丁：[0011-dpu-kms-w07-clean.patch](docs/a17-20261222-w10-final/patches/0011-dpu-kms-w07-clean.patch)、[0012-msm-mdss-w10-halt-fw-scanout.patch](docs/a17-20261222-w10-final/patches/0012-msm-mdss-w10-halt-fw-scanout.patch)
+- 实机验证：`W09-HALT-EARLY` 30/30 + `W10-FINAL` 30/30 = 连续 60/60 轮 ACK→ACK 重启通过（原约 22% 失败率）
+- 最新实装基线：`boot_a` W10-FINAL（`4995f8c0…`，31,674,368 B）、`vendor_a` V18（`8c7bf659…`）、`system_a` S04-SHADE47（`79b9d64c…`）；回退链 W10-FINAL → W02 → W01 → K2
+- 私有仓 `exp/a17-qpr2-batch3` 对应提交：`0febb83ecc57fe0eb148d02c8336e27b58ef8b9d`（补丁+证据）、`f263e0b2e3cd11847721d3ddbd5177caf7f01928`（里程碑文档）
