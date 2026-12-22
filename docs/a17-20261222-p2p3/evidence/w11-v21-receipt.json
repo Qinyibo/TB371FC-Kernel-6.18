@@ -1,0 +1,49 @@
+{
+  "boot": "W11-DEVFREQ",
+  "boot_img": "live-1221-01a2965a-w08/boot-W11-DEVFREQ-d0c482d6.img",
+  "boot_bytes": 31674368,
+  "boot_sha256": "d0c482d6e8c4da89b9bd97ec3e44f2b38fc5b4ed7504bc4246329b696e45e952",
+  "boot_build_id": "bb4d1fbabd47f62a9c04bfd877e2a5ad49af79e1",
+  "rollback_boot": "4995f8c017aca93de8a30a7e6b76621f6ea130617ff8ddb6a7f69f79eeb60aae",
+  "vendor": "V21-MESA2633-ADPF2",
+  "vendor_img": "live-1221-01a2965a-w08/v21-final/vendor-V21-MESA2633-ADPF2-0431f661.img",
+  "vendor_bytes": 111783936,
+  "vendor_sha256": "0431f661392da9dcd856f5fd8c8c9b8521d775039d7ce56515fd5f324782ebf3",
+  "rollback_vendor_chain": [
+    "2c4862c86f527503937104c2ed0be5bbaadb96b09be1848fb4f7f4647a5b5322",
+    "d0c11e2b8a1cf0f894da5e9f039dd51e4e06b3f8e9ed4e1dd548a32f469eb162",
+    "8c7bf6592add61262bafcd8e474d4eff9d79f57bc932668ccb241331c3c8b3c3"
+  ],
+  "system": "S04-SHADE47",
+  "system_bytes": 1329352704,
+  "system_sha256": "79b9d64c74b8d5d24a8e319fa58b614b8ef8112f13e208af6d042ccd4e2502cd",
+  "finished": "2026-12-22T10:08:20+08:00",
+  "reboots_passed": "10/10",
+  "reboot_dt_range_s": [34.6, 41.5],
+  "pass1_and_pass2_verified": true,
+  "power_probe_fails": [0, 0],
+  "mesa_version": "26.3.3",
+  "vulkan_api_version": "1.3.363",
+  "vulkan_extensions": 190,
+  "egl_configs": { "total": 60, "rgba8": 15, "rgb565": 15, "rgb10a2": 15, "fp16": 0, "choose8": "RGBA_8888", "choose10": "RGBA_1010102" },
+  "sf_durations_kept_ns": { "app": 12888888, "sf": 8500000, "reason": "6.0/4.5ms caused 48-51% SystemUI jank; 10.0/8.5ms raised SystemUI jank to 2.30-2.87%" },
+  "devfreq_tuning": { "polling_ms": 20, "upthreshold": 45, "downdifferential": 12 },
+  "files_sha256": {
+    "/vendor/bin/hw/android.hardware.power-service.tb371fc": "e19020a30f7ccc1e85613242d98c92ff4ff6288ce2ef4083a381df7058273a9d",
+    "/vendor/etc/powerhint.json": "2d414abccbd8be436739b8fd668b511912681f074a7a3fccbe927ce441f19fba",
+    "/vendor/etc/init/power.tb371fc.rc": "ff1a039f1d21c2ff34878117c3269e174d02407c49a205f3c28e84df1b702727",
+    "/vendor/lib64/libgallium_dri.so": "78701caa7a803f682a8b34103406fbb2c88543abec3e8cebbc6f378cb39552ef",
+    "/vendor/lib64/egl/libEGL_mesa.so": "62e6fda75f7ccdde5efd7061f769c1fb0c92d46faba06356356bdbe21b89ea16",
+    "/vendor/lib64/egl/libGLESv2_mesa.so": "3f704545b4a7bc7a7f66ed88dcf89551ab9ed6056032c42b5b2b7ca2cf251cd6",
+    "/vendor/lib64/hw/vulkan.freedreno.so": "9169a5f6759850904da51ccd580e8fb409c2ca74d96233a0774df3ba29f8fc10"
+  },
+  "clean_state": {
+    "bind_mounts": 0,
+    "sde54_512k_sha256": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+    "misc_4k_sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+    "pps_enable": "N",
+    "volume": "1/15",
+    "b01_attempt_sha256": "b1787c3f5f6179053b6fbbf9158cec963c5b9dccd3572802572720f0d7117f43",
+    "mismatch_power_gl_vk_smmu_dpu_errs": 0
+  }
+}

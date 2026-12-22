@@ -1,0 +1,96 @@
+{
+  "finished": "2026-12-22T11:05:30+08:00",
+  "boot": "W12-POGOFIX",
+  "boot_img": "live-1221-01a2965a-w08/w12-pogofix/boot-W12-POGOFIX-8227dc49.img",
+  "boot_bytes": 31690752,
+  "boot_sha256": "8227dc495c8965b80c679e15d92df3ce64d8982191ac310337a110b16352c688",
+  "ramdisk_entries": 196,
+  "ramdisk_single_diff": "lib/modules/i2c-hid.ko (92b6fc3f -> ed60b8f4)",
+  "module_build_id": "a90b306f4595b1db78899fcfc75c429987b449ff",
+  "module_sha256": "ed60b8f4fb8adcbb89d844dfb8ba2274682ce8c7089526790d62726ec01408b0",
+  "symvers_crc_check": { "total": 48, "mismatch": 0, "added": ["device_attach", "device_release_driver"], "removed": ["hidinput_connect", "hidinput_disconnect"] },
+  "rollback_boot_chain": [
+    "d0c482d6e8c4da89b9bd97ec3e44f2b38fc5b4ed7504bc4246329b696e45e952",
+    "4995f8c017aca93de8a30a7e6b76621f6ea130617ff8ddb6a7f69f79eeb60aae",
+    "e3380faddf6ec47aaae78da26ffe0c13ea0e688db4df5c1667724014d32231c7"
+  ],
+  "vendor": "V22-NOLAUNCHBLUR",
+  "vendor_sha256": "3176091dbd6707a0bff7e2db24dfef08eae76488c67638612a67232371d186e1",
+  "system": "S04-SHADE47",
+  "system_sha256": "79b9d64c74b8d5d24a8e319fa58b614b8ef8112f13e208af6d042ccd4e2502cd",
+  "root_cause": [
+    "Onboard always-on pogo bridge MCU 13-0060 (17EF:6175, wVersionID=0x0002) emits Report ID 0x06 [09 00 06 00 0d 00 00 b3/b2 0f] while detached (inbuf[3] & 1 == kb_connect_status).",
+    "0003-pogo-detach.patch misread llvm-objdump comment '#0x17ef // =6127' (Lenovo VID in decimal) as PID 0x6127, so 17EF:6175 was never detached.",
+    "In Linux 6.18.65, hidinput_disconnect() does not clear HID_CLAIMED_INPUT (blocking reconnect) and hid-multitouch mt_touch_input_configured() zeroes app->mt_flags (destroying Touchpad PROP/KEY/ABS on direct hidinput_connect() re-entry)."
+  ],
+  "fix_summary": "Match stock 4.19 spinelu_mp_user VID:PID pairs (17ef:6175, 04f3:31a8, 32cd:003a); use device_release_driver/device_attach for full mt_remove/mt_probe lifecycle; add pogo_kb_ready + smp_mb() boot race guard and explicit pogo_kb_registered state.",
+  "selftest_roundtrip": {
+    "module": "i2c-hid-selftest.ko (throwaway, not shipped)",
+    "cycles": 3,
+    "touchpad_caps_restored_exact": true,
+    "touchpad_prop_key_abs": "PROP=5 KEY=e420 30000 0 0 0 0 ABS=260800000000003",
+    "keyboard_and_consumer_restored_exact": true,
+    "kernel_warnings": 0
+  },
+  "double_verification": {
+    "pass1": {
+      "boot_s": 41.0,
+      "pogo_report_t_s": 3.173743,
+      "pogo_detach_t_s": 3.248935,
+      "pogo_nodes": 0,
+      "hid_drv": "DETACHED",
+      "mouse_cnt": 0,
+      "sprite_layer": false,
+      "irq_228": 5,
+      "svcs": 305,
+      "slot": "0/1",
+      "poll_ms": 20,
+      "ls": 1,
+      "pps": "N",
+      "jdsp": 3,
+      "vol": "1/15",
+      "hdr10plus": true,
+      "hid_dmesg_errors": 0,
+      "other_preexisting_dmesg_warnings": 6
+    },
+    "pass2": {
+      "boot_s": 30.3,
+      "pogo_report_t_s": 3.178793,
+      "pogo_detach_t_s": 3.258737,
+      "pogo_nodes": 0,
+      "hid_drv": "DETACHED",
+      "mouse_cnt": 0,
+      "sprite_layer": false,
+      "irq_228": 5,
+      "svcs": 304,
+      "slot": "0/1",
+      "poll_ms": 20,
+      "ls": 1,
+      "pps": "N",
+      "jdsp": 3,
+      "vol": "1/15",
+      "hdr10plus": true,
+      "hid_dmesg_errors": 0,
+      "other_preexisting_dmesg_warnings": 2,
+      "new_tombstones": 0
+    }
+  },
+  "pending_user_checks": [
+    "Attach physical 17EF:6175 magnetic keyboard to verify real 0x06 status=0x01 auto-attach (rc=1), typing, multitouch touchpad, and detach cleanup",
+    "default_input_method is currently com.android.inputmethod.latin/.LatinIME (doubaoime enabled; not modified)"
+  ],
+  "packing_header_fix": {
+    "fixed_at": "2026-12-22T11:25:00+08:00",
+    "defect": "pack_w12_pogofix.py updated ramdisk_size (offset 16..20) but preserved W11 boot_img_hdr_v2.id (offset 576..596) verbatim and asserted base[20:4096] == img1[20:4096]",
+    "live_boot_a_img": "boot-W12-POGOFIX-8227dc49.img (still live; booted twice cleanly, readback matches; not reflashed)",
+    "live_boot_a_v2_id_stored": "673902e0ae843d3bab663dcfb4aa07bfb3b98c86",
+    "live_boot_a_v2_id_expected": "2e0140c66e88509993feaa336b5729d855fdc5eb",
+    "fixed_script": "scratch/pack_w12_pogofix.py (recomputes v2 SHA-1 id + zeroes bytes 596..608 + enforces boot_read.parse() gate)",
+    "offline_fixed_img": "live-1221-01a2965a-w08/w12-pogofix/boot-W12-POGOFIX-v2-140878e0.img",
+    "offline_fixed_bytes": 31690752,
+    "offline_fixed_sha256": "140878e0b7bc8452cdb7c7e5bd87fe26d4b12651b10fb1e9c0241be076123a4c",
+    "offline_fixed_v2_id": "2e0140c66e88509993feaa336b5729d855fdc5eb",
+    "boot_read_parse": "PASS (W02 PASS, W11 PASS, W12-8227dc49 FAIL v2 id, W12-v2-140878e0 PASS)",
+    "diff_vs_live_8227dc49": "strictly 20 contiguous bytes at offsets 576..595"
+  }
+}

@@ -1,0 +1,22 @@
+--- <ACK_BUILD_ROOT>/build/src/drivers/gpu/drm/msm/msm_gpu_devfreq.c	2026-11-26 11:05:28.000000000 +0000
++++ /var/tmp/w11devfreq-27/mnt/build/src/drivers/gpu/drm/msm/msm_gpu_devfreq.c	2026-12-22 01:40:16.326561358 +0000
+@@ -121,7 +121,7 @@
+ 
+ static struct devfreq_dev_profile msm_devfreq_profile = {
+ 	.timer = DEVFREQ_TIMER_DELAYED,
+-	.polling_ms = 50,
++	.polling_ms = 20,
+ 	.target = msm_devfreq_target,
+ 	.get_dev_status = msm_devfreq_get_dev_status,
+ 	.get_cur_freq = msm_devfreq_get_cur_freq,
+@@ -152,8 +152,8 @@
+ 	 * where due to stalling waiting for vblank we could get stuck
+ 	 * at (for ex) 30fps at 50% utilization.
+ 	 */
+-	priv->gpu_devfreq_config.upthreshold = 50;
+-	priv->gpu_devfreq_config.downdifferential = 10;
++	priv->gpu_devfreq_config.upthreshold = 45;
++	priv->gpu_devfreq_config.downdifferential = 12;
+ 
+ 	mutex_init(&df->lock);
+ 	df->suspended = true;

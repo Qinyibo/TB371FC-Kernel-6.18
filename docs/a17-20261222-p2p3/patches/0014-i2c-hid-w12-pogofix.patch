@@ -1,0 +1,104 @@
+--- <ACK10A_BUILD_ROOT>/build/src/drivers/hid/i2c-hid/i2c-hid-core.c	2026-12-20 05:02:38.208478460 +0000
++++ src/drivers/hid/i2c-hid/i2c-hid-core.c	2026-12-22 03:01:28.999401968 +0000
+@@ -117,23 +117,37 @@
+ 	bool			panel_follower_work_finished;
+ 	struct work_struct	pogo_kb_work;
+ 	atomic_t		pogo_kb_online;
++	atomic_t		pogo_kb_ready;
++	atomic_t		pogo_kb_seen;
++	bool			pogo_kb_registered;
+ };
+ 
++static bool i2c_hid_is_tb371fc_pogo(const struct hid_device *hid)
++{
++	return (hid->vendor == 0x17ef && hid->product == 0x6175) ||
++	       (hid->vendor == 0x04f3 && hid->product == 0x31a8) ||
++	       (hid->vendor == 0x32cd && hid->product == 0x003a);
++}
++
+ static void i2c_hid_pogo_kb_work(struct work_struct *work)
+ {
+ 	struct i2c_hid *ihid = container_of(work, struct i2c_hid, pogo_kb_work);
+ 	struct hid_device *hid = ihid->hid;
+ 	int online;
+ 
+-	if (!hid)
++	if (!hid || !atomic_read(&ihid->pogo_kb_ready))
+ 		return;
+ 	online = atomic_read(&ihid->pogo_kb_online);
+-	if (!online && (hid->claimed & HID_CLAIMED_INPUT)) {
+-		hidinput_disconnect(hid);
+-		dev_info(&ihid->client->dev, "tb371fc pogo KB disconnected (input unregistered)\n");
+-	} else if (online && !(hid->claimed & HID_CLAIMED_INPUT)) {
+-		int rc = hidinput_connect(hid, 0);
+-		dev_info(&ihid->client->dev, "tb371fc pogo KB connected (input registered rc=%d)\n", rc);
++	if (!online && READ_ONCE(ihid->pogo_kb_registered)) {
++		device_release_driver(&hid->dev);
++		WRITE_ONCE(ihid->pogo_kb_registered, false);
++		dev_info(&ihid->client->dev, "tb371fc pogo KB disconnected (hid driver detached)\n");
++	} else if (online && !READ_ONCE(ihid->pogo_kb_registered)) {
++		int rc = device_attach(&hid->dev);
++
++		if (rc > 0)
++			WRITE_ONCE(ihid->pogo_kb_registered, true);
++		dev_info(&ihid->client->dev, "tb371fc pogo KB connected (hid driver attached rc=%d)\n", rc);
+ 	}
+ }
+ 
+@@ -595,15 +609,19 @@
+ 	i2c_hid_dbg(ihid, "input: %*ph\n", ret_size, ihid->inbuf);
+ 
+ 	if (ret_size >= 4 && ihid->hid && ihid->inbuf[2] == 0x06 &&
+-	    ihid->hid->vendor == 0x17ef &&
+-	    ihid->hid->product == 0x6127) {
++	    i2c_hid_is_tb371fc_pogo(ihid->hid)) {
+ 		u8 status = ihid->inbuf[3];
+ 		int online = !!(status & 0x01);
++		int prev = atomic_xchg(&ihid->pogo_kb_online, online);
++		int seen = atomic_xchg(&ihid->pogo_kb_seen, 1);
+ 
+-		dev_info(&ihid->client->dev, "tb371fc pogo report id=0x06 status=0x%02x online=%d\n",
+-			 status, online);
+-		atomic_set(&ihid->pogo_kb_online, online);
+-		schedule_work(&ihid->pogo_kb_work);
++		if (!seen || online != prev)
++			dev_info(&ihid->client->dev, "tb371fc pogo report id=0x06 status=0x%02x online=%d\n",
++				 status, online);
++		if (online && !prev && atomic_read(&ihid->pogo_kb_ready))
++			pm_wakeup_event(&ihid->client->dev, 0);
++		if (online != READ_ONCE(ihid->pogo_kb_registered))
++			schedule_work(&ihid->pogo_kb_work);
+ 		return;
+ 	}
+ 
+@@ -1294,6 +1312,9 @@
+ 	init_waitqueue_head(&ihid->wait);
+ 	INIT_WORK(&ihid->pogo_kb_work, i2c_hid_pogo_kb_work);
+ 	atomic_set(&ihid->pogo_kb_online, 1);
++	atomic_set(&ihid->pogo_kb_ready, 0);
++	atomic_set(&ihid->pogo_kb_seen, 0);
++	WRITE_ONCE(ihid->pogo_kb_registered, true);
+ 	mutex_init(&ihid->cmd_lock);
+ 	mutex_init(&ihid->reset_lock);
+ 	INIT_WORK(&ihid->panel_follower_work, ihid_core_panel_follower_work);
+@@ -1346,10 +1367,20 @@
+ 	if (ret)
+ 		goto err_free_irq;
+ 
++	if (!ihid->is_panel_follower) {
++		atomic_set(&ihid->pogo_kb_ready, 1);
++		smp_mb();
++		if (!atomic_read(&ihid->pogo_kb_online))
++			schedule_work(&ihid->pogo_kb_work);
++	}
++
+ 	return 0;
+ 
+ err_free_irq:
++	atomic_set(&ihid->pogo_kb_ready, 0);
++	atomic_set(&ihid->pogo_kb_ready, 0);
+ 	free_irq(client->irq, ihid);
++	cancel_work_sync(&ihid->pogo_kb_work);
+ err_power_down:
+ 	if (!ihid->is_panel_follower)
+ 		i2c_hid_core_power_down(ihid);

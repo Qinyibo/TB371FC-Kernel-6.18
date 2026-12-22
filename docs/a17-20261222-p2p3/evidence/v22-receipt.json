@@ -1,0 +1,102 @@
+{
+  "finished": "2026-12-22T10:47:00+08:00",
+  "boot": "W11-DEVFREQ",
+  "boot_bytes": 31674368,
+  "boot_sha256": "d0c482d6e8c4da89b9bd97ec3e44f2b38fc5b4ed7504bc4246329b696e45e952",
+  "vendor": "V22-NOLAUNCHBLUR",
+  "vendor_img": "live-1221-01a2965a-w08/v22-nolaunchblur/vendor-V22-NOLAUNCHBLUR-3176091d.img",
+  "vendor_bytes": 111783936,
+  "vendor_sha256": "3176091dbd6707a0bff7e2db24dfef08eae76488c67638612a67232371d186e1",
+  "vendor_entries": 700,
+  "vendor_unlabeled": 0,
+  "vendor_single_diff": ["overlay/TB371FCFramework.apk"],
+  "overlay_apk": "live-1221-01a2965a-w08/v22-nolaunchblur/TB371FCFramework_v22.apk",
+  "overlay_bytes": 12703,
+  "overlay_sha256": "f38d245be9e2a233955746033495be24ffcdedb30cf818a0aaf2521a4f7cf6c6",
+  "overlay_change": "Added <bool name=\"config_enableAppLaunchBlur\">false</bool>; preserved config_defaultPeakRefreshRate=144, config_defaultRefreshRate=144, config_enableUdcSysfsUsbStateUpdate=true, config_showNavigationBar=true, and power_profile.xml",
+  "rollback_vendor_chain": [
+    "0431f661392da9dcd856f5fd8c8c9b8521d775039d7ce56515fd5f324782ebf3",
+    "2c4862c86f527503937104c2ed0be5bbaadb96b09be1848fb4f7f4647a5b5322",
+    "d0c11e2b8a1cf0f894da5e9f039dd51e4e06b3f8e9ed4e1dd548a32f469eb162",
+    "8c7bf6592add61262bafcd8e474d4eff9d79f57bc932668ccb241331c3c8b3c3"
+  ],
+  "system": "S04-SHADE47",
+  "system_bytes": 1329352704,
+  "system_sha256": "79b9d64c74b8d5d24a8e319fa58b614b8ef8112f13e208af6d042ccd4e2502cd",
+  "system_files_sha256": {
+    "/system/bin/surfaceflinger": "c3f2962764729af15b46f6e47d4fe605c239fda4c625a683f67bfe0d2d56ab1d",
+    "/system/lib64/libgui.so": "deaa951d94dc07e2f95dc8ca34d1ea8812236df88259d647e0512f1f68f564b8"
+  },
+  "flash_verify": {
+    "method": "TWRP dd + exact readback",
+    "twrp_readback_sha256": "3176091dbd6707a0bff7e2db24dfef08eae76488c67638612a67232371d186e1",
+    "initial_boot_s": 37.9,
+    "pass2_reboot_s": 42.4,
+    "slot": "0/1",
+    "svcs": 304
+  },
+  "double_verification": {
+    "pass1": {
+      "idmap_state": "STATE_ENABLED",
+      "scrim_found": 0,
+      "render_rate_hz": 144.0,
+      "hdr_support": { "hdr10plus": true, "hdr10": true, "hlg": true, "dv": false, "wcg": false, "min_nits": 0.323, "max_nits": 420.0 },
+      "t1_run1": { "frames": 598, "jank": 2, "jank_pct": 0.33, "legacy": 15, "legacy_pct": 2.51, "p90_ms": 5, "p95_ms": 5, "p99_ms": 10, "slow_ui": 1, "sf_missed": 2 },
+      "t1_run2": { "frames": 707, "jank": 5, "jank_pct": 0.71, "legacy": 29, "legacy_pct": 4.10, "p90_ms": 7, "p95_ms": 8, "p99_ms": 11, "slow_ui": 5, "sf_missed": 5 },
+      "t2_stress_3x": { "frames": 808, "jank": 8, "jank_pct": 0.99, "legacy": 37, "legacy_pct": 4.58, "p90_ms": 6, "p95_ms": 7, "p99_ms": 12, "slow_ui": 4, "sf_missed": 6, "missed_cuj": "LAUNCHER_APP_CLOSE_TO_HOME only" },
+      "close_1x_converge": { "tx": 773.0624, "ty": 120.6024, "scale_x": 0.0411, "scale_y": 0.0658 },
+      "jdsp": 3,
+      "errs": 0,
+      "new_tombstones": 0
+    },
+    "pass2": {
+      "idmap_state": "STATE_ENABLED",
+      "scrim_found": 0,
+      "render_rate_hz": 144.0,
+      "hdr_support": { "hdr10plus": true, "hdr10": true, "hlg": true, "dv": false, "wcg": false, "min_nits": 0.323, "max_nits": 420.0 },
+      "t1_run1": { "frames": 712, "jank": 4, "jank_pct": 0.56, "legacy": 19, "legacy_pct": 2.67, "p90_ms": 7, "p95_ms": 7, "p99_ms": 11, "slow_ui": 1, "sf_missed": 7 },
+      "t1_run2": { "frames": 700, "jank": 0, "jank_pct": 0.00, "legacy": 9, "legacy_pct": 1.29, "p90_ms": 5, "p95_ms": 5, "p99_ms": 8, "slow_ui": 0, "sf_missed": 5 },
+      "mesa_maps_seen": ["/vendor/lib64/egl/libEGL_mesa.so", "/vendor/lib64/libzstd.so"],
+      "jdsp": 3,
+      "poll_ms": 20,
+      "latency_sensitive": 1,
+      "pps_enable": "N",
+      "volume": "1/15",
+      "errs": 0,
+      "new_tombstones": 0,
+      "power_v2_probe_rerun": false,
+      "bind_mounts_grep_note": "BIND_MOUNTS=3 matches /bootstrap-apex/* erofs loop mounts shown verbatim in Pass 1"
+    }
+  },
+  "v21_baseline_comparison": {
+    "t1_run1": { "frames": 674, "jank": 12, "jank_pct": 1.78, "legacy": 56, "legacy_pct": 8.31, "p90_ms": 7, "p95_ms": 9, "p99_ms": 17, "slow_ui": 9, "sf_missed": 5 },
+    "t1_run2": { "frames": 708, "jank": 5, "jank_pct": 0.71, "legacy": 23, "legacy_pct": 3.25, "p90_ms": 5, "p95_ms": 7, "p99_ms": 11, "slow_ui": 3, "sf_missed": 3 },
+    "t2_stress_3x": { "frames": 772, "jank": 5, "jank_pct": 0.65, "legacy": 29, "legacy_pct": 3.76, "p90_ms": 7, "p95_ms": 7, "p99_ms": 11, "slow_ui": 3, "sf_missed": 9 }
+  },
+  "bilibili_hdr_and_audio_checks": {
+    "codec": "c2.v4l2.hevc.decoder",
+    "output_format": "P010",
+    "color": { "matrix": 5, "primaries": 6, "transfer": 6 },
+    "hdr_static_max_nits": 1000,
+    "hdr_static_min_nits": 0.005,
+    "display_plane": "AB30 little-endian (0x30334241)",
+    "render_rate_hz": 144.0,
+    "hdr10_plus_sei_in_stream": false,
+    "system_hdr10p_reference": "live-1221-01a2965a-r6/sys-s03-s04/hdr10p_sf_s03_sf10.json (perf_30fps caps=60 frames=60 avgFrameMs=37.81 status=OK tombstones_unchanged=true)",
+    "jamesdsp_playback": { "standby": "no", "ave_ms": 1.13799, "std_ms": 0.622199, "min_ms": 0.317864, "max_ms": 4.2899, "underrun_partial": 0, "underrun_empty": 0 },
+    "reinstalled_apks_sha256": {
+      "tv.danmaku.bili": "a9cc54d891a8c84f360150dc149b9d62d9caf1faf8feb83f6b604b18f87f1f0d",
+      "com.bytedance.android.doubaoime": "3dc20d0d8f6b1f214c35cc0820e98a4baf008ad034c98b080a1112271604b5a0"
+    }
+  },
+  "open_caveats_and_blockers": [
+    "#47 notification shade pull-down after mirror cast exit still awaits real cast repro/verification",
+    "#10C PPS fast charging remains paused (enable=N)",
+    "Historical F2FS dnode sparse holes / corrupted_inode in /data: com.antutu.* APKs and /data/user/0/tv.danmaku.bili/app_blog_v3 (ino 105913) left untouched",
+    "AHAL_StreamAlsaBase: refinePosition: failed to retrieve presentation position: -1 (~11 Hz log spam during playback)",
+    "Launcher3 does not register an active ADPF HintSession",
+    "Remaining LAUNCHER_APP_CLOSE_TO_HOME SF_MISSED frames under 3x rapid interrupt stress",
+    "Transient taskbar ~50px hotseat shift on launch (independent Launcher3 behavior)",
+    "Never rebuild TB371FCFramework.apk directly from WSL source tree without adding config_defaultRefreshRate=144"
+  ]
+}

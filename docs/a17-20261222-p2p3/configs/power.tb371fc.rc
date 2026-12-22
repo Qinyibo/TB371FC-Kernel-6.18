@@ -1,0 +1,21 @@
+on post-fs
+    chown system system /dev/cpuctl/top-app/cpu.uclamp.min
+    chmod 0644 /dev/cpuctl/top-app/cpu.uclamp.min
+    chown system system /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq
+    chmod 0640 /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq
+    chown system system /sys/devices/system/cpu/cpufreq/policy4/scaling_min_freq
+    chmod 0640 /sys/devices/system/cpu/cpufreq/policy4/scaling_min_freq
+    chown system system /sys/devices/system/cpu/cpufreq/policy7/scaling_min_freq
+    chmod 0640 /sys/devices/system/cpu/cpufreq/policy7/scaling_min_freq
+    chown system system /sys/class/devfreq/3d00000.gpu/min_freq
+    chmod 0640 /sys/class/devfreq/3d00000.gpu/min_freq
+
+on property:sys.boot_completed=1
+    write /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive 1
+
+service vendor.power-aidl /vendor/bin/hw/android.hardware.power-service.tb371fc
+    class hal
+    user system
+    group system
+    capabilities SYS_NICE
+    interface aidl android.hardware.power.IPower/default

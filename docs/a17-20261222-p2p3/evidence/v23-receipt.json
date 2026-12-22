@@ -1,0 +1,118 @@
+{
+  "release": "V23-HALL",
+  "timestamp": "2026-12-22T11:50+08:00",
+  "device": {
+    "model": "TB371FC",
+    "serial": "<DEVICE_SERIAL>",
+    "slot": "_a",
+    "slot_unbootable_successful": "0/1"
+  },
+  "partitions": {
+    "boot_a": {
+      "version": "W12-POGOFIX",
+      "bytes": 31690752,
+      "sha256": "8227dc495c8965b80c679e15d92df3ce64d8982191ac310337a110b16352c688",
+      "note": "Unchanged; offline v2 id header-fixed boot-W12-POGOFIX-v2-140878e0.img staged in w12-pogofix/"
+    },
+    "vendor_a": {
+      "version": "V23-HALL",
+      "file": "<PROJECT_ROOT>\\live-1221-01a2965a-w08\\v23-hall\\vendor-V23-HALL-cd29371b.img",
+      "bytes": 111837184,
+      "sha256": "cd29371b0dea6fbef621b1942a8a0d37c4f58f60db5028a4427e6a1cf9d6546d",
+      "twrp_readback_sha256": "cd29371b0dea6fbef621b1942a8a0d37c4f58f60db5028a4427e6a1cf9d6546d",
+      "rollback": {
+        "version": "V22-NOLAUNCHBLUR",
+        "bytes": 111783936,
+        "sha256": "3176091dbd6707a0bff7e2db24dfef08eae76488c67638612a67232371d186e1"
+      }
+    },
+    "system_a": {
+      "version": "S04-SHADE47",
+      "bytes": 1329352704,
+      "sha256": "79b9d64c74b8d5d24a8e319fa58b614b8ef8112f13e208af6d042ccd4e2502cd",
+      "note": "Unchanged"
+    }
+  },
+  "changes": {
+    "patch": "<PROJECT_ROOT>\\live-1221-01a2965a-w08\\v23-hall\\sensors-multihal-hall-lid.patch",
+    "patch_bytes": 7445,
+    "binary": {
+      "path": "vendor/bin/hw/android.hardware.sensors-service.multihal",
+      "bytes": 254112,
+      "sha256": "453b2e576928b0904798aaf3c4d89b1d48970b53ca17a566606aef0ce8"
+    },
+    "sepolicy": "vendor/etc/selinux/vendor_sepolicy.cil (+1 line allowing hal_sensors_default uhid_device_202704 chr_file ioctl write open)",
+    "polarity": {
+      "sensor": "bu52053nvx (qti.sensor.hall_effect, type 33171002, WAKE_UP)",
+      "closed": "raw=0.00 -> SW_LID=1 -> LID_CLOSED -> SLEEP reason=lid_switch",
+      "open": "raw=1.00 -> SW_LID=0 -> LID_OPEN -> WAKE reason=WAKE_REASON_LID"
+    }
+  },
+  "verification": {
+    "pass1": {
+      "boot_seconds": 29.9,
+      "svcs": 304,
+      "sensors_pid": 605,
+      "power_pid": 614,
+      "pps": "N",
+      "poll_ms": 20,
+      "latency_sensitive": 1,
+      "volume_stream3": "9/15 (untouched)",
+      "idmap": "STATE_ENABLED",
+      "jdsp": 6,
+      "hdr10plus": true,
+      "sepolicy_rule": 1,
+      "avc_hall": 0,
+      "hall_input": "TB371FC Hall Lid Switch (/devices/virtual/input/input10, event10, EV=21, SW=1)",
+      "lid_behavior": "LID_BEHAVIOR_SLEEP",
+      "lid_state": "LID_OPEN",
+      "sensors_count": 51,
+      "sensor_errs": "",
+      "latest_tombstone": "tombstone_06 (2026-12-21 14:56, unchanged)"
+    },
+    "pass2_clean_reboot": {
+      "boot_seconds": 34.9,
+      "svcs": 304,
+      "sensors_pid": 585,
+      "power_pid": 594,
+      "pps": "N",
+      "poll_ms": 20,
+      "latency_sensitive": 1,
+      "volume_stream3": "9/15 (untouched)",
+      "idmap": "STATE_ENABLED",
+      "jdsp": 6,
+      "hdr10plus": true,
+      "sepolicy_rule": 1,
+      "avc_hall": 0,
+      "lid_state_at_boot_sample": "LID_CLOSED",
+      "lid_state_final": "LID_OPEN",
+      "wakefulness_final": "Awake (mAwake=true, mScreenOnFully=true)",
+      "hall_log_observed": [
+        "12-21 16:49:27.853   585   885 I SensorsMultiHal: tb371fc hall: raw=0.00 -> SW_LID=1",
+        "12-21 16:49:30.299   585   885 I SensorsMultiHal: tb371fc hall: raw=1.00 -> SW_LID=0"
+      ],
+      "wakefulness_transitions_utc": [
+        "2026-12-22 03:49:27.854 SLEEP eventTime=24280 reason=lid_switch",
+        "2026-12-22 03:49:30.421 WAKE  eventTime=26848 reason=WAKE_REASON_LID",
+        "2026-12-22 03:49:30.744 SLEEP eventTime=27170 reason=lid_switch",
+        "2026-12-22 03:49:31.720 WAKE  eventTime=28147 reason=WAKE_REASON_LID",
+        "2026-12-22 03:49:36.528 SLEEP eventTime=32954 reason=lid_switch",
+        "2026-12-22 03:49:38.169 WAKE  eventTime=34595 reason=WAKE_REASON_LID",
+        "2026-12-22 03:49:42.977 SLEEP eventTime=39403 reason=lid_switch",
+        "2026-12-22 03:49:43.419 WAKE  eventTime=39846 reason=WAKE_REASON_LID",
+        "2026-12-22 03:49:43.640 SLEEP eventTime=40067 reason=lid_switch",
+        "2026-12-22 03:49:44.395 WAKE  eventTime=40821 reason=WAKE_REASON_LID",
+        "2026-12-22 03:49:46.090 SLEEP eventTime=42517 reason=lid_switch",
+        "2026-12-22 03:49:47.066 WAKE  eventTime=43492 reason=WAKE_REASON_LID"
+      ],
+      "wifi_status": "<WIFI_SSID> <LAN_IP> 1200Mbps RSSI=-31 score=100 lostTxPackets=0",
+      "sensors_count": 52,
+      "sensor_errs": "",
+      "latest_tombstone": "tombstone_06 (2026-12-21 14:56, unchanged)"
+    }
+  },
+  "pending_user_checks": [
+    "Physical confirmation of normal cover close/open lock-screen and wake-on-open behavior",
+    "Long s2idle deep-sleep cover-wake test (not yet tested)"
+  ]
+}

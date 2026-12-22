@@ -1,0 +1,48 @@
+PATCHED_PROD_OK
+=== BUILD PROD i2c-hid.ko ===
+Android (15682573, +pgo, +bolt, +lto, +mlgo, based on r596125) clang version 22.0.2 (https://android.googlesource.com/toolchain/llvm-project de03d430485c884861198b25459851f429cbdbad)
+InstalledDir: /clang-r596125/bin
+live.config: OK
+make: Entering directory '/build/src'
+make[1]: Entering directory '/build/out'
+  GEN     Makefile
+  DESCEND bpf/resolve_btfids
+  CALL    /build/src/scripts/checksyscalls.sh
+  INSTALL libsubcmd_headers
+make[6]: 'drivers/hid/i2c-hid/i2c-hid.mod' is up to date.
+  CC [M]  drivers/hid/i2c-hid/i2c-hid-core.o
+  LD [M]  drivers/hid/i2c-hid/i2c-hid.o
+  MODPOST Module.symvers
+  CC [M]  drivers/hid/i2c-hid/i2c-hid.mod.o
+  LD [M]  drivers/hid/i2c-hid/i2c-hid.ko
+make[1]: Leaving directory '/build/out'
+make: Leaving directory '/build/src'
+    Build ID: a90b306f4595b1db78899fcfc75c429987b449ff
+ed60b8f4fb8adcbb89d844dfb8ba2274682ce8c7089526790d62726ec01408b0  /build/i2c-hid-w12.ko
+PATCHED_SELFTEST_OK
+=== BUILD SELFTEST i2c-hid-selftest.ko ===
+Android (15682573, +pgo, +bolt, +lto, +mlgo, based on r596125) clang version 22.0.2 (https://android.googlesource.com/toolchain/llvm-project de03d430485c884861198b25459851f429cbdbad)
+InstalledDir: /clang-r596125/bin
+live.config: OK
+make: Entering directory '/build/src'
+make[1]: Entering directory '/build/out'
+  GEN     Makefile
+  DESCEND bpf/resolve_btfids
+  INSTALL libsubcmd_headers
+  CALL    /build/src/scripts/checksyscalls.sh
+make[6]: 'drivers/hid/i2c-hid/i2c-hid.mod' is up to date.
+  CC [M]  drivers/hid/i2c-hid/i2c-hid-core.o
+  LD [M]  drivers/hid/i2c-hid/i2c-hid.o
+  MODPOST Module.symvers
+  CC [M]  drivers/hid/i2c-hid/i2c-hid.mod.o
+  LD [M]  drivers/hid/i2c-hid/i2c-hid.ko
+make[1]: Leaving directory '/build/out'
+make: Leaving directory '/build/src'
+    Build ID: 369bdff552bb73e41fc6984e338412f305a926a2
+243d919ae56462a9c4797be98789eb96f36e4900a52b609ae81b92dd11d1a6c8  /build/i2c-hid-w12.ko
+=== CHECK __versions CRC vs W11 i2c-hid.ko ===
+W11 syms: 48 W12 syms: 48
+CRC_MISMATCH: {}
+ONLY_W12: ['device_attach', 'device_release_driver']
+ONLY_W11: ['hidinput_connect', 'hidinput_disconnect']
+ALL_BUILD_OK

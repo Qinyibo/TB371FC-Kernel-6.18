@@ -1,0 +1,31 @@
+CONFIGURE_OK
+C compiler for the host machine: /tmp/g17/nd30/bin/clang --target=aarch64-linux-android36 --sysroot=/tmp/g17/nd30/sysroot (clang 21.0.0 "Android (16134705, +pgo, +bolt, +lto, +mlgo, based on r574158c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 9f872551d3c681d06fd303b36f16ed5c274735eb)")
+C++ compiler for the host machine: /tmp/g17/nd30/bin/clang++ --target=aarch64-linux-android36 --sysroot=/tmp/g17/nd30/sysroot (clang 21.0.0 "Android (16134705, +pgo, +bolt, +lto, +mlgo, based on r574158c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 9f872551d3c681d06fd303b36f16ed5c274735eb)")
+Dependency libglvnd skipped: feature glvnd disabled
+Run-time dependency android-hwvulkan-headers found: YES 1.0
+Compiler for C supports arguments -Werror=int-conversion: YES 
+Compiler for C supports arguments -Werror=int-conversion: YES (cached)
+Checking if "version-script" links: YES 
+Run-time dependency libzstd found: YES 1.5.7
+    Drivers             : builtin:egl_dri2 builtin:egl_dri3
+    Drivers             : freedreno
+    ICD dir             : share/vulkan/icd.d
+    APIs                : vulkan
+    Drivers             : freedreno
+    allow-kcmp          : disabled
+    egl                 : enabled
+    freedreno-kmds      : msm
+    gallium-drivers     : freedreno
+    gles-lib-suffix     : _mesa
+    gles1               : disabled
+    gles2               : enabled
+    glvnd               : disabled
+    platform-sdk-version: 36
+    vulkan-drivers      : freedreno
+    vulkan-layers       : 
+    zstd                : enabled
+MESA_26_3_3_BUILD_OK
+-rwxr-xr-x 1 root root   542472 Dec 22 01:49 build/src/egl/libEGL.so
+-rwxr-xr-x 1 root root 16426048 Dec 22 01:49 build/src/freedreno/vulkan/libvulkan_freedreno.so
+-rwxr-xr-x 1 root root 22932992 Dec 22 01:49 build/src/gallium/targets/dri/libgallium_dri.so
+-rwxr-xr-x 1 root root    86928 Dec 22 01:49 build/src/mesa/glapi/es2api/libGLESv2_mesa.so
