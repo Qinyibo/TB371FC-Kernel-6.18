@@ -1,0 +1,48 @@
+{
+  "name": "W10-FINAL",
+  "timestamp": "2026-12-22T09:24:00+08:00",
+  "device": "TB371FC (<DEVICE_SERIAL>, slot _a, Android 17 QPR2 CP4A.261205.010, ACK 6.18.65-tb371fc-android16-firststage)",
+  "root_cause": "Bootloader dual-DSI continuous splash (active=0x6 on INTF_1/INTF_2, ctl_act=0x1 on CTL_0) left running while msm_mdss_enable()/disable() gated/ungated DISP_CC_MDSS_MDP_CBCR (0xaf0200c: 0x80000220 -> 0x221) and reprogrammed UBWC before dpu_kms_halt_legacy_scanout() ran (~3-9s later). Confirmed to single register bit by W09-CORE-DIAG (w09corediag_r04.txt: 269/363us -> 8800/9020us on cbcr_post; transient recovery at 1948ms also on cbcr_post).",
+  "fix": {
+    "patches": [
+      "<PROJECT_ROOT>\\live-1221-01a2965a-w08\\hang-diag\\w07-build\\dpu-kms-w07-clean.patch",
+      "<PROJECT_ROOT>\\live-1221-01a2965a-w08\\hang-diag\\w10final-build\\msm-mdss-w10-halt-fw-scanout.patch"
+    ],
+    "notes": "Halt TB371FC firmware scanout once on first msm_mdss_enable() using DT child qcom,sm8250-dpu reg resource (no hardcoded PA, no reboot.c edits, no diagnostic symbols, native schedutil preserved)."
+  },
+  "boot_image": {
+    "path": "<PROJECT_ROOT>\\live-1221-01a2965a-w08\\boot-W10-FINAL-4995f8c0.img",
+    "bytes": 31674368,
+    "sha256": "4995f8c017aca93de8a30a7e6b76621f6ea130617ff8ddb6a7f69f79eeb60aae",
+    "build_id": "9b1677860049b6d4560802d38b4691e317d6c540",
+    "hdr_v": 2,
+    "cmd1_len": 430,
+    "cmd2_len": 0,
+    "config_sha256": "9b1d2bcd46ddba3faf56282838d068d6f78be115c7b30374ed54051fec92a1c3",
+    "module_symvers_sha256": "a0bea1e21f8a901c810757125b17d5db8099cf7eae686add4964d1a9ca88ac70"
+  },
+  "partitions_readback": {
+    "boot_a": "4995f8c017aca93de8a30a7e6b76621f6ea130617ff8ddb6a7f69f79eeb60aae",
+    "mapper/vendor_a_V18": "8c7bf6592add61262bafcd8e474d4eff9d79f57bc932668ccb241331c3c8b3c3",
+    "mapper/system_a_S04_SHADE47": "79b9d64c74b8d5d24a8e319fa58b614b8ef8112f13e208af6d042ccd4e2502cd"
+  },
+  "cleanup": {
+    "sde54_512k_sha256": "07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541",
+    "misc_sda3_2k_sha256": "e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad",
+    "misc_backup": "<PROJECT_ROOT>\\live-1221-01a2965a-w08\\hang-diag\\w10final-build\\misc-sda3-before.bin",
+    "b01_attempt_preserved": true
+  },
+  "verification": {
+    "w09_halt_early_ack_to_ack": "30/30 PASS (0 failures, dt=33.8-40.8s)",
+    "w10_final_ack_to_ack": "30/30 PASS (0 failures, 0 fb, 0 ctl_fail, 0 ctl_retries, dt=34.6-41.3s, up=17.40-24.50s)",
+    "combined_consecutive_reboots": "60/60 PASS (p = 0.78^60 ~= 3.4e-7)",
+    "governor": "schedutil",
+    "volume": "1/15",
+    "pps_enable": "N",
+    "wifi": "enabled",
+    "wowlan": "disconnect, gtk_rekey_failure",
+    "display": "1840x2944 @ 144Hz, hdrTypes=[2,3,4], max=420.0, min=0.323",
+    "audio_fx": "1 Effect Chains, Effect ID 19 (JamesDSP)",
+    "services": 303
+  }
+}

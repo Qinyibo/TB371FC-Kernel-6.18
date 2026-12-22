@@ -1,0 +1,281 @@
+{
+  "passed": 30,
+  "total": 30,
+  "dt_min": 34.58,
+  "dt_max": 41.31,
+  "up_min": 17.4,
+  "up_max": 24.5,
+  "post": "SDE54=07854d2fef297a06ba81685e660c332de36d5d18d546927d30daad6d7fda1541\nMISC=e5a00aa9991ac8a5ee3109844d84a55583bd20572ad3ffcd42792f3c36b183ad\nBOOT_A=4995f8c017aca93de8a30a7e6b76621f6ea130617ff8ddb6a7f69f79eeb60aae\nGOV=schedutil\nVOL=[V] will control stream=3 (STREAM_MUSIC) [V] will get volume [V] Connecting to AudioService [V] volume is 1 in range [0..15]\nPPS=N\nWIFI=Wifi is enabled;Wifi scanning is only available when wifi is enabled;\nHDR_CAPS= DisplayDeviceInfo{\"\u5185\u7f6e\u5c4f\u5e55\": uniqueId=\"local:0\", 1840 x 2944, modeId 1, modeIdForSizeOverride -1, renderFrameRate 144.00002, hasArrSupport false, frameRateCategoryRate FrameRateCategoryRate {normal=60.0, high=90.0}, supportedRefreshRates [144.00002, 120.00001, 72.00001, 60.0, 48.000004, 36.000004, 28.800001, 24.000002, 20.57143], defaultModeId 1, userPreferredModeId -1, supportedModes [{id=1, parentModeId=-1, sfModeId=0, flags=, width=1840, height=2944, fps=144.00002, vsync=144.00002, alternativeRefreshRates=[], supportedHdrTypes=[2, 3, 4]}, {id=2, parentModeId=-1, sfModeId=1, flags=, width=1840, height=2944, fps=120.00001, vsync=120.00001, alternativeRefreshRates=[], supportedHdrTypes=[2, 3, 4]}, {id=3, parentModeId=-1, sfModeId=2, flags=, width=1840, height=2944, fps=60.0, vsync=60.0, alternativeRefreshRates=[], supportedHdrTypes=[2, 3, 4]}], colorMode 0, supportedColorModes [0], hdrCapabilities HdrCapabilities{mSupportedHdrTypes=[2, 3, 4], mMaxLuminance=420.0, mMaxAverageLuminance=420.0, mMinLuminance=0.323}, allmSupported false, gameContentTypeSupported false, density 340, 272.91095 x 272.91095 dpi, appVsyncOff 6388888, presDeadline 9500000, touch INTERNAL, rotation 0, type INTERNAL, address StablePhysical{id=0, port=0}, deviceProductInfo null, state ON, committedState ON, frameRateOverride , brightnessMinimum 0.0, brightnessMaximum 1.0, brightnessDefault 0.39763778, brightnessDim 0.05, hdrSdrRatio NaN, FLAG_ALLOWED_TO_BE_DEFAULT_DISPLAY, FLAG_ROTATES_WITH_CONTENT, FLAG_SECURE, FLAG_SUPPORTS_PROTECTED_BUFFERS, FLAG_TRUSTED, installOrientation 3, displayShape DisplayShape{type=2, displayWidth=1840, displayHeight=2944, physicalPixelDisplaySizeRatio=1.0, rotation=0, offsetX=0, offsetY=0, scale=1.0}}; mActiveModeId=1; DisplayMode{id=0, width=1840, height=2944, xDpi=272.91095, yDpi=272.91095, peakRefreshRate=144.00002, vsyncRate=144.00002, appVsyncOffsetNanos=6388888, presentationDeadlineNanos=9500000, supportedHdrTypes=[2, 3, 4], group=1};\nAUDIO_FX= 1 Effect Chains; 1 effects for session -2; Effect ID 19:; Effect ID 19 HAL dump:;\nSVCS=303",
+  "rows": [
+    {
+      "round": 1,
+      "dt": 40.11,
+      "up": "23.37 136.64",
+      "fb": false,
+      "reason": "reboot,shell",
+      "bad": false,
+      "dmesg": "[    0.999235] msm-mdss ae00000.display-subsystem: halted firmware scanout (active=0x6 still=0x0 ctl_act=0x1 wait=3049us ctl_tries=0 ctl_fail=0x0)\n[    3.536879] msm_dpu ae01000.display-controller: [drm] Disabled firmware scanout (4 interfaces, 6 CTLs, active=0x0, still=0x0, wait=0us, ctl_retries=0)"
+    },
+    {
+      "round": 2,
+      "dt": 34.91,
+      "up": "17.95 101.04",
+      "fb": false,
+      "reason": "reboot,shell",
+      "bad": false,
+      "dmesg": "[    1.030392] msm-mdss ae00000.display-subsystem: halted firmware scanout (active=0x6 still=0x0 ctl_act=0x1 wait=4562us ctl_tries=0 ctl_fail=0x0)\n[    3.589526] msm_dpu ae01000.display-controller: [drm] Disabled firmware scanout (4 interfaces, 6 CTLs, active=0x0, still=0x0, wait=0us, ctl_retries=0)"
+    },
+    {
+      "round": 3,
+      "dt": 39.09,
+      "up": "22.55 132.59",
+      "fb": false,
+      "reason": "reboot,shell",
+      "bad": false,
+      "dmesg": "[    1.004169] msm-mdss ae00000.display-subsystem: halted firmware scanout (active=0x6 still=0x0 ctl_act=0x1 wait=1533us ctl_tries=0 ctl_fail=0x0)\n[    3.673911] msm_dpu ae01000.display-controller: [drm] Disabled firmware scanout (4 interfaces, 6 CTLs, active=0x0, still=0x0, wait=0us, ctl_retries=0)"
+    },
+    {
+      "round": 4,
+      "dt": 39.06,
+      "up": "22.46 132.12",
+      "fb": false,
+      "reason": "reboot,shell",
+      "bad": false,
+      "dmesg": "[    0.998721] msm-mdss ae00000.display-subsystem: halted firmware scanout (active=0x6 still=0x0 ctl_act=0x1 wait=8676us ctl_tries=0 ctl_fail=0x0)\n[    3.567235] msm_dpu ae01000.display-controller: [drm] Disabled firmware scanout (4 interfaces, 6 CTLs, active=0x0, still=0x0, wait=0us, ctl_retries=0)"
+    },
+    {
+      "round": 5,
+      "dt": 35.45,
+      "up": "18.68 103.85",
+      "fb": false,
+      "reason": "reboot,shell",
+      "bad": false,
+      "dmesg": "[    0.955612] msm-mdss ae00000.display-subsystem: halted firmware scanout (active=0x6 still=0x0 ctl_act=0x1 wait=5793us ctl_tries=0 ctl_fail=0x0)\n[    3.569257] msm_dpu ae01000.display-controller: [drm] Disabled firmware scanout (4 interfaces, 6 CTLs, active=0x0, still=0x0, wait=0us, ctl_retries=0)"
+    },
+    {
+      "round": 6,
+      "dt": 39.73,
+      "up": "22.62 132.67",
+      "fb": false,
+      "reason": "reboot,shell",
+      "bad": false,
+      "dmesg": "[    0.947961] msm-mdss ae00000.display-subsystem: halted firmware scanout (active=0x6 still=0x0 ctl_act=0x1 wait=1534us ctl_tries=0 ctl_fail=0x0)\n[    3.537285] msm_dpu ae01000.display-controller: [drm] Disabled firmware scanout (4 interfaces, 6 CTLs, active=0x0, still=0x0, wait=0us, ctl_retries=0)"
+    },
+    {
+      "round": 7,
+      "dt": 38.92,
+      "up": "22.17 130.04",
+      "fb": false,
+      "reason": "reboot,shell",
+      "bad": false,
+      "dmesg": "[    0.957596] msm-mdss ae00000.display-subsystem: halted firmware scanout (active=0x6 still=0x0 ctl_act=0x1 wait=4675us ctl_tries=0 ctl_fail=0x0)\n[    3.509515] msm_dpu ae01000.display-controller: [drm] Disabled firmware scanout (4 interfaces, 6 CTLs, active=0x0, still=0x0, wait=0us, ctl_retries=0)"
+    },
+    {
+      "round": 8,
+      "dt": 35.44,
+      "up": "18.32 105.02",
+      "fb": false,
+      "reason": "reboot,shell",
+      "bad": false,
+      "dmesg": "[    0.997012] msm-mdss ae00000.display-subsystem: halted firmware scanout (active=0x6 still=0x0 ctl_act=0x1 wait=1531us ctl_tries=0 ctl_fail=0x0)\n[    3.623470] msm_dpu ae01000.display-controller: [drm] Disabled firmware scanout (4 interfaces, 6 CTLs, active=0x0, still=0x0, wait=0us, ctl_retries=0)"
+    },
+    {
+      "round": 9,
+      "dt": 38.92,
+      "up": "22.38 133.04",
+      "fb": false,
+      "reason": "reboot,shell",
+      "bad": false,
+      "dmesg": "[    0.960493] msm-mdss ae00000.display-subsystem: halted firmware scanout (active=0x6 still=0x0 ctl_act=0x1 wait=4064us ctl_tries=0 ctl_fail=0x0)\n[    3.518932] msm_dpu ae01000.display-controller: [drm] Disabled firmware scanout (4 interfaces, 6 CTLs, active=0x0, still=0x0, wait=0us, ctl_retries=0)"
+    },
+    {
+      "round": 10,
+      "dt": 41.31,
+      "up": "24.50 146.97",
+      "fb": false,
+      "reason": "reboot,shell",
+      "bad": false,
+      "dmesg": "[    1.011547] msm-mdss ae00000.display-subsystem: halted firmware scanout (active=0x6 still=0x0 ctl_act=0x1 wait=8800us ctl_tries=0 ctl_fail=0x0)\n[    3.573808] msm_dpu ae01000.display-controller: [drm] Disabled firmware scanout (4 interfaces, 6 CTLs, active=0x0, still=0x0, wait=0us, ctl_retries=0)"
+    },
+    {
+      "round": 11,
+      "dt": 34.75,
+      "up": "17.63 99.42",
+      "fb": false,
+      "reason": "reboot,shell",
+      "bad": false,
+      "dmesg": "[    0.993184] msm-mdss ae00000.display-subsystem: halted firmware scanout (active=0x6 still=0x0 ctl_act=0x1 wait=9275us ctl_tries=0 ctl_fail=0x0)\n[    3.537429] msm_dpu ae01000.display-controller: [drm] Disabled firmware scanout (4 interfaces, 6 CTLs, active=0x0, still=0x0, wait=0us, ctl_retries=0)"
+    },
+    {
+      "round": 12,
+      "dt": 39.72,
+      "up": "22.66 130.29",
+      "fb": false,
+      "reason": "reboot,shell",
+      "bad": false,
+      "dmesg": "[    0.911149] msm-mdss ae00000.display-subsystem: halted firmware scanout (active=0x6 still=0x0 ctl_act=0x1 wait=6024us ctl_tries=0 ctl_fail=0x0)\n[    3.503691] msm_dpu ae01000.display-controller: [drm] Disabled firmware scanout (4 interfaces, 6 CTLs, active=0x0, still=0x0, wait=0us, ctl_retries=0)"
+    },
+    {
+      "round": 13,
+      "dt": 38.83,
+      "up": "21.87 129.36",
+      "fb": false,
+      "reason": "reboot,shell",
+      "bad": false,
+      "dmesg": "[    0.945785] msm-mdss ae00000.display-subsystem: halted firmware scanout (active=0x6 still=0x0 ctl_act=0x1 wait=7588us ctl_tries=0 ctl_fail=0x0)\n[    3.505246] msm_dpu ae01000.display-controller: [drm] Disabled firmware scanout (4 interfaces, 6 CTLs, active=0x0, still=0x0, wait=0us, ctl_retries=0)"
+    },
+    {
+      "round": 14,
+      "dt": 39.69,
+      "up": "22.54 132.65",
+      "fb": false,
+      "reason": "reboot,shell",
+      "bad": false,
+      "dmesg": "[    0.923624] msm-mdss ae00000.display-subsystem: halted firmware scanout (active=0x6 still=0x0 ctl_act=0x1 wait=5862us ctl_tries=0 ctl_fail=0x0)\n[    3.405967] msm_dpu ae01000.display-controller: [drm] Disabled firmware scanout (4 interfaces, 6 CTLs, active=0x0, still=0x0, wait=0us, ctl_retries=0)"
+    },
+    {
+      "round": 15,
+      "dt": 35.51,
+      "up": "18.28 103.42",
+      "fb": false,
+      "reason": "reboot,shell",
+      "bad": false,
+      "dmesg": "[    0.981272] msm-mdss ae00000.display-subsystem: halted firmware scanout (active=0x6 still=0x0 ctl_act=0x1 wait=4558us ctl_tries=0 ctl_fail=0x0)\n[    3.521664] msm_dpu ae01000.display-controller: [drm] Disabled firmware scanout (4 interfaces, 6 CTLs, active=0x0, still=0x0, wait=0us, ctl_retries=0)"
+    },
+    {
+      "round": 16,
+      "dt": 35.47,
+      "up": "18.34 100.80",
+      "fb": false,
+      "reason": "reboot,shell",
+      "bad": false,
+      "dmesg": "[    0.972242] msm-mdss ae00000.display-subsystem: halted firmware scanout (active=0x6 still=0x0 ctl_act=0x1 wait=4559us ctl_tries=0 ctl_fail=0x0)\n[    3.552372] msm_dpu ae01000.display-controller: [drm] Disabled firmware scanout (4 interfaces, 6 CTLs, active=0x0, still=0x0, wait=0us, ctl_retries=0)"
+    },
+    {
+      "round": 17,
+      "dt": 39.66,
+      "up": "22.70 133.67",
+      "fb": false,
+      "reason": "reboot,shell",
+      "bad": false,
+      "dmesg": "[    0.955030] msm-mdss ae00000.display-subsystem: halted firmware scanout (active=0x6 still=0x0 ctl_act=0x1 wait=4542us ctl_tries=0 ctl_fail=0x0)\n[    3.514737] msm_dpu ae01000.display-controller: [drm] Disabled firmware scanout (4 interfaces, 6 CTLs, active=0x0, still=0x0, wait=0us, ctl_retries=0)"
+    },
+    {
+      "round": 18,
+      "dt": 34.73,
+      "up": "18.03 100.90",
+      "fb": false,
+      "reason": "reboot,shell",
+      "bad": false,
+      "dmesg": "[    1.022617] msm-mdss ae00000.display-subsystem: halted firmware scanout (active=0x6 still=0x0 ctl_act=0x1 wait=6074us ctl_tries=0 ctl_fail=0x0)\n[    3.551761] msm_dpu ae01000.display-controller: [drm] Disabled firmware scanout (4 interfaces, 6 CTLs, active=0x0, still=0x0, wait=0us, ctl_retries=0)"
+    },
+    {
+      "round": 19,
+      "dt": 35.45,
+      "up": "18.42 102.33",
+      "fb": false,
+      "reason": "reboot,shell",
+      "bad": false,
+      "dmesg": "[    0.979755] msm-mdss ae00000.display-subsystem: halted firmware scanout (active=0x6 still=0x0 ctl_act=0x1 wait=1531us ctl_tries=0 ctl_fail=0x0)\n[    3.571195] msm_dpu ae01000.display-controller: [drm] Disabled firmware scanout (4 interfaces, 6 CTLs, active=0x0, still=0x0, wait=0us, ctl_retries=0)"
+    },
+    {
+      "round": 20,
+      "dt": 40.48,
+      "up": "23.37 139.18",
+      "fb": false,
+      "reason": "reboot,shell",
+      "bad": false,
+      "dmesg": "[    0.904780] msm-mdss ae00000.display-subsystem: halted firmware scanout (active=0x6 still=0x0 ctl_act=0x1 wait=7152us ctl_tries=0 ctl_fail=0x0)\n[    3.370989] msm_dpu ae01000.display-controller: [drm] Disabled firmware scanout (4 interfaces, 6 CTLs, active=0x0, still=0x0, wait=0us, ctl_retries=0)"
+    },
+    {
+      "round": 21,
+      "dt": 34.58,
+      "up": "17.40 99.16",
+      "fb": false,
+      "reason": "reboot,shell",
+      "bad": false,
+      "dmesg": "[    0.965705] msm-mdss ae00000.display-subsystem: halted firmware scanout (active=0x6 still=0x0 ctl_act=0x1 wait=6106us ctl_tries=0 ctl_fail=0x0)\n[    3.529554] msm_dpu ae01000.display-controller: [drm] Disabled firmware scanout (4 interfaces, 6 CTLs, active=0x0, still=0x0, wait=0us, ctl_retries=0)"
+    },
+    {
+      "round": 22,
+      "dt": 34.59,
+      "up": "17.66 98.61",
+      "fb": false,
+      "reason": "reboot,shell",
+      "bad": false,
+      "dmesg": "[    0.921735] msm-mdss ae00000.display-subsystem: halted firmware scanout (active=0x6 still=0x0 ctl_act=0x1 wait=4119us ctl_tries=0 ctl_fail=0x0)\n[    3.389952] msm_dpu ae01000.display-controller: [drm] Disabled firmware scanout (4 interfaces, 6 CTLs, active=0x0, still=0x0, wait=0us, ctl_retries=0)"
+    },
+    {
+      "round": 23,
+      "dt": 40.67,
+      "up": "23.51 136.96",
+      "fb": false,
+      "reason": "reboot,shell",
+      "bad": false,
+      "dmesg": "[    1.030513] msm-mdss ae00000.display-subsystem: halted firmware scanout (active=0x6 still=0x0 ctl_act=0x1 wait=3043us ctl_tries=0 ctl_fail=0x0)\n[    3.594425] msm_dpu ae01000.display-controller: [drm] Disabled firmware scanout (4 interfaces, 6 CTLs, active=0x0, still=0x0, wait=0us, ctl_retries=0)"
+    },
+    {
+      "round": 24,
+      "dt": 34.66,
+      "up": "17.87 100.56",
+      "fb": false,
+      "reason": "reboot,shell",
+      "bad": false,
+      "dmesg": "[    0.939085] msm-mdss ae00000.display-subsystem: halted firmware scanout (active=0x6 still=0x0 ctl_act=0x1 wait=3048us ctl_tries=0 ctl_fail=0x0)\n[    3.511846] msm_dpu ae01000.display-controller: [drm] Disabled firmware scanout (4 interfaces, 6 CTLs, active=0x0, still=0x0, wait=0us, ctl_retries=0)"
+    },
+    {
+      "round": 25,
+      "dt": 35.59,
+      "up": "19.06 104.92",
+      "fb": false,
+      "reason": "reboot,shell",
+      "bad": false,
+      "dmesg": "[    0.970040] msm-mdss ae00000.display-subsystem: halted firmware scanout (active=0x6 still=0x0 ctl_act=0x1 wait=4467us ctl_tries=0 ctl_fail=0x0)\n[    3.509858] msm_dpu ae01000.display-controller: [drm] Disabled firmware scanout (4 interfaces, 6 CTLs, active=0x0, still=0x0, wait=0us, ctl_retries=0)"
+    },
+    {
+      "round": 26,
+      "dt": 35.56,
+      "up": "18.46 101.37",
+      "fb": false,
+      "reason": "reboot,shell",
+      "bad": false,
+      "dmesg": "[    1.078233] msm-mdss ae00000.display-subsystem: halted firmware scanout (active=0x6 still=0x0 ctl_act=0x1 wait=8761us ctl_tries=0 ctl_fail=0x0)\n[    3.689623] msm_dpu ae01000.display-controller: [drm] Disabled firmware scanout (4 interfaces, 6 CTLs, active=0x0, still=0x0, wait=0us, ctl_retries=0)"
+    },
+    {
+      "round": 27,
+      "dt": 39.78,
+      "up": "22.78 132.10",
+      "fb": false,
+      "reason": "reboot,shell",
+      "bad": false,
+      "dmesg": "[    0.980001] msm-mdss ae00000.display-subsystem: halted firmware scanout (active=0x6 still=0x0 ctl_act=0x1 wait=6105us ctl_tries=0 ctl_fail=0x0)\n[    3.621817] msm_dpu ae01000.display-controller: [drm] Disabled firmware scanout (4 interfaces, 6 CTLs, active=0x0, still=0x0, wait=0us, ctl_retries=0)"
+    },
+    {
+      "round": 28,
+      "dt": 39.05,
+      "up": "22.60 131.83",
+      "fb": false,
+      "reason": "reboot,shell",
+      "bad": false,
+      "dmesg": "[    0.932090] msm-mdss ae00000.display-subsystem: halted firmware scanout (active=0x6 still=0x0 ctl_act=0x1 wait=3046us ctl_tries=0 ctl_fail=0x0)\n[    3.453488] msm_dpu ae01000.display-controller: [drm] Disabled firmware scanout (4 interfaces, 6 CTLs, active=0x0, still=0x0, wait=0us, ctl_retries=0)"
+    },
+    {
+      "round": 29,
+      "dt": 35.58,
+      "up": "18.32 101.19",
+      "fb": false,
+      "reason": "reboot,shell",
+      "bad": false,
+      "dmesg": "[    0.961549] msm-mdss ae00000.display-subsystem: halted firmware scanout (active=0x6 still=0x0 ctl_act=0x1 wait=1517us ctl_tries=0 ctl_fail=0x0)\n[    3.562266] msm_dpu ae01000.display-controller: [drm] Disabled firmware scanout (4 interfaces, 6 CTLs, active=0x0, still=0x0, wait=0us, ctl_retries=0)"
+    },
+    {
+      "round": 30,
+      "dt": 34.64,
+      "up": "17.61 100.55",
+      "fb": false,
+      "reason": "reboot,shell",
+      "bad": false,
+      "dmesg": "[    0.994989] msm-mdss ae00000.display-subsystem: halted firmware scanout (active=0x6 still=0x0 ctl_act=0x1 wait=2771us ctl_tries=0 ctl_fail=0x0)\n[    3.584015] msm_dpu ae01000.display-controller: [drm] Disabled firmware scanout (4 interfaces, 6 CTLs, active=0x0, still=0x0, wait=0us, ctl_retries=0)"
+    }
+  ]
+}
