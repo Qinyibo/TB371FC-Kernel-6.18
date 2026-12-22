@@ -1,0 +1,337 @@
+out/.config: OK
+make: Entering directory '/build/src'
+make[1]: Entering directory '/build/out'
+  GEN     Makefile
+  DESCEND bpf/resolve_btfids
+  CALL    /build/src/scripts/checksyscalls.sh
+  INSTALL libsubcmd_headers
+  CC      drivers/gpu/drm/msm/msm_mdss.o
+  GEN     Makefile
+  DESCEND bpf/resolve_btfids
+  INSTALL libsubcmd_headers
+  CALL    /build/src/scripts/checksyscalls.sh
+  CC      drivers/gpu/drm/msm/disp/dpu1/dpu_kms.o
+  GEN     Makefile
+  DESCEND bpf/resolve_btfids
+  INSTALL libsubcmd_headers
+  CALL    /build/src/scripts/checksyscalls.sh
+  CC      kernel/reboot.o
+  GEN     Makefile
+  DESCEND bpf/resolve_btfids
+  INSTALL libsubcmd_headers
+  CALL    /build/src/scripts/checksyscalls.sh
+  AR      kernel/built-in.a
+  AR      drivers/gpu/drm/msm/built-in.a
+  AR      drivers/gpu/drm/built-in.a
+  AR      drivers/gpu/built-in.a
+  AR      drivers/built-in.a
+  AR      built-in.a
+  AR      vmlinux.a
+  LD      vmlinux.o
+  GEN     .vmlinux.objs
+  MODPOST vmlinux.symvers
+  CC      .vmlinux.export.o
+  KSYMS   .tmp_vmlinux0.kallsyms.S
+  AS      .tmp_vmlinux0.kallsyms.o
+  LD      .tmp_vmlinux1
+  BTF     .tmp_vmlinux1
+die__process_unit: DW_TAG_label (0xa) @ <0x6e937> not handled!
+die__process_unit: tag not supported 0xa (label)!
+die__process_unit: DW_TAG_label (0xa) @ <0x6e950> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x6e96c> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x6e98a> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x6e9a7> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x6e9c4> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x6e9e3> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x6ea01> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x6ea1e> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x6ea3b> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x6ea5a> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x6ea78> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x6ea95> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x6eab2> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x6ead1> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x6eaef> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x6eb0c> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x6eb29> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x6eb48> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x6eb67> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x6eb84> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x6eba3> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x6ebbf> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x6ebe7> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x6ec06> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x6ec25> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x6ec48> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x6ec74> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x6ec9f> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x6ecc2> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x97f64> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x97f87> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x97faa> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x97fca> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x97fea> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x98006> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x98022> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x98042> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x9805e> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x9807a> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x9809a> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x140673> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x140696> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x1406b0> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x1406cf> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x1406ea> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x14070c> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x14072d> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x14074e> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x140771> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x140793> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x1407b4> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x1407d5> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x1407f8> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x14081a> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x14083e> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x1b7b9f> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x1b7bbf> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x1b7bdf> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x1b7c02> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x2860b0> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x2860d4> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x2aef52> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x2c116a> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x2ee23b> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x3016ed> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x30170f> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x301733> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x301756> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x30177b> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x3017a0> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x33597b> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x3359a3> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x3359d0> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x3359f2> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x335a1e> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x335a40> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x335a66> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x335a93> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x335ab9> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x335ae6> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x379c09> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x379c29> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x3bccc6> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x3bccee> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x3bcd1a> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x3bcd45> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x3bcd70> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x3bcd9d> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x3bcdc9> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x3bcdf4> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x3bce1f> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x3bce4c> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x3bce66> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x3bce90> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x3bceba> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x3bcee6> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x3bcf15> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x3bcf43> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x3bcf71> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x3bcfa1> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x3fb615> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x9a32c2> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x9a32e0> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x9a3313> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x9a3336> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x9a3353> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x9a337b> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x9a34b9> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x9a34dd> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x9a3504> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x9a3528> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x9a3664> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x9a367e> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x9a369b> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x9a36b5> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x9a36ce> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x9a36e7> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x9a3702> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x9a371c> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x9a3737> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x9a375a> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x9a377c> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x9a379e> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x9a37c2> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x9a37e4> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x9a3806> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x9a3827> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xa2d27e> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xa2d29d> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xa2d2bb> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xa2d2e0> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xa2d300> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xa2d323> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xa2d347> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xa2d36a> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xa2d390> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xa2d3a7> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xa2d4e2> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xa2d4fe> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xa2d520> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xa2d54a> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xa2d56f> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xa2d596> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xa2d5c5> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xa2d5e2> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xa2d601> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xa2d61c> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xa2d642> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xa2d66d> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xa7caf5> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xa7cb21> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xa7cb47> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xb9527d> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xb9529b> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xb952ce> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xb952f1> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xb9530e> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xb95336> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xb95475> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xb95499> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xb954c0> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xb954e4> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xb95621> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xb9563b> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xb95658> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xb95672> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xb9568b> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xb956a4> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xb956bf> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xb956d9> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xb956f4> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xb95717> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xb95739> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xb9575b> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xb9577f> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xb957a1> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xb957c3> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xb957e4> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xbdbc86> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xbdbca6> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xbdbcc6> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xbdbce9> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc2372a> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc23870> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc239b2> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc239d6> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc23b15> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc23b39> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc60595> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc605bd> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc605e4> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc6060f> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc60634> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc60661> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc60684> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc606aa> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc606d1> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc606f5> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc60721> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc60747> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc6076d> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc6078f> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc6b779> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc6b7a1> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc6b7c8> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc6b7eb> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc6b80e> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc6b832> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc6b969> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc6b98a> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc6b9ab> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc6b9c8> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc7eb00> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc7eb27> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc7eb49> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc7eb6d> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc8abe5> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc8ac0a> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc8ac2f> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc8ac54> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc8ac79> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc8ac9d> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc8acc1> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc8aceb> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc8ad0f> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc8ad39> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc8ad5d> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc8ad85> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc8adad> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc8add1> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc8adf6> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc8ae1a> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0xc8ae3e> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x54d1abf> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x54d1ae4> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x54d1b0e> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x54d1b32> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x54d1b5b> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x54d1b82> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x54d1ba6> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x5547554> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x5547575> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x554759a> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x55503b3> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x55503d3> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x55503f4> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x5550414> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x555043a> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x555045f> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x555e7e9> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x5568883> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x55688ac> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x55689e1> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x5568a07> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x5572452> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x5572592> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x11eece9b> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x11eecfcc> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x11eed102> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x11eed238> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x11eed36b> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x11ef8680> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x11ef87a9> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x11ef88d2> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x11ef88f6> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x11ef8a1f> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x11ef8a43> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x11ef8b6c> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x11ef8c95> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x11ef8dbe> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x11ef8ee8> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x11ef9013> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x11ef913e> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x11ef9269> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x11ef9283> not handled!
+die__process_unit: DW_TAG_label (0xa) @ <0x11ef929d> not handled!
+  NM      .tmp_vmlinux1.syms
+  KSYMS   .tmp_vmlinux1.kallsyms.S
+  AS      .tmp_vmlinux1.kallsyms.o
+  LD      .tmp_vmlinux2
+  NM      .tmp_vmlinux2.syms
+  KSYMS   .tmp_vmlinux2.kallsyms.S
+  AS      .tmp_vmlinux2.kallsyms.o
+  LD      vmlinux.unstripped
+  BTFIDS  vmlinux.unstripped
+  NM      System.map
+  SORTTAB vmlinux.unstripped
+make[5]: Nothing to be done for 'vmlinux.unstripped'.
+  OBJCOPY vmlinux
+  GEN     modules.builtin.modinfo
+  GEN     modules.builtin
+  OBJCOPY arch/arm64/boot/Image
+  GZIP    arch/arm64/boot/Image.gz
+make[1]: Leaving directory '/build/out'
+make: Leaving directory '/build/src'
+out/.config: OK
+out/Module.symvers: OK
+W09HALTEARLY_BUILT

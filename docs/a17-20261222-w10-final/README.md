@@ -35,14 +35,17 @@
 | `w10final-30boot.json` | W10-FINAL 30 轮重启逐轮数据与 dmesg 摘要（脱敏） |
 | `patches/0011-dpu-kms-w07-clean.patch` | W07 DPU teardown 清理补丁（W10 前置保留） |
 | `patches/0012-msm-mdss-w10-halt-fw-scanout.patch` | W10 原生最小修复补丁 |
-| `../a17-20261222/` | 2026-12-18 至 2026-12-22 03:30 的前一批增量归档（未改动） |
+| `repro/README.md` | 协作者复现/构建/验收参考与快速接手清单（脱敏脚本、构建日志、W09-CORE-DIAG 根因摘录、`repro/INDEX.csv`） |
+| `../a17-20261222/` | 2026-12-18 至 2026-12-22 03:30 的前一批增量归档（未改动，已加指针指向本目录） |
 
 ## 5. 对应仓库与提交
 
 - 私有开发仓 `Qinyibo/TB371FC-Kernel-Evolution`，分支 `exp/a17-qpr2-batch3`：
-  - `0febb83ecc57fe0eb148d02c8336e27b58ef8b9d` — `a17: add W10-FINAL display boot fix (W07 DPU teardown + early halt firmware scanout)`（补丁 + 收据/30 轮证据）
-  - `f263e0b2e3cd11847721d3ddbd5177caf7f01928` — `docs(a17): record W10-FINAL boot hang fix, verification and rollback chain`
-- 本公开仓 `Qinyibo/TB371FC-Kernel-6.18`，分支 `android-17`：本目录为对应脱敏归档提交。
+  - `0febb83ecc57fe0eb148d02c8336e27b58ef8b9d` — `a17: add W10-FINAL display boot fix (W07 DPU teardown + early halt firmware scanout)`（两份补丁）
+  - `f263e0b2e3cd11847721d3ddbd5177caf7f01928` — `docs(a17): record W10-FINAL boot hang fix, verification and rollback chain`（里程碑文档）
+  - `ab0d2f9bf1325a1fbafe8e66d955f415760dc146` — `a17: archive W10-FINAL build scripts, logs and W09-CORE-DIAG excerpt for collaborators`（`aosp17/kernel/unified/w10-final/` 脚本/日志/摘录/复现说明 + README 增量说明）
+  - `71bd7f67c2ae3656fe51e8b2607034efcd8c15d0` — `a17: add W10-FINAL receipt and 30-reboot verification evidence`（`evidence/a17/` 收据与 30 轮证据）
+- 本公开仓 `Qinyibo/TB371FC-Kernel-6.18`，分支 `android-17`：本目录为对应脱敏归档提交（含 `repro/`）。
 
 ## 6. 边界与未完成项
 
