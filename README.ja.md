@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="TB371FC Kernel 6.18 — Linux 6.18 / ACK 6.18.65 on Android 17 QPR2: 60/60 reboots, SELinux Enforcing, 6/6 Hall SLEEP/WAKE cycles, latest release v0.2.0">
+  <img src="./assets/readme/hero.ja.svg" width="100%" alt="TB371FC カーネル 6.18 — Lenovo Xiaoxin Pad Pro 12.7 向け Android 17 + Linux 6.18 移植：SELinux 強制モード、144 Hz HDR10+ ディスプレイ、4 スピーカーと JamesDSP、キーボード・ペン・カバー対応">
 </p>
 
 <p align="center">
@@ -9,30 +9,54 @@
   <a href="README.ko.md">한국어</a> ·
   <a href="README.ru.md">Русский</a>
   <br>
-  <a href="https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/latest">最新リリース</a> ·
-  <a href="https://github.com/Qinyibo/TB371FC-Kernel-6.18/blob/android-17/docs/a17-20261222/README.md">アーカイブ</a> ·
+  <a href="https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/latest">最新リリースをダウンロード</a> ·
+  <a href="https://github.com/Qinyibo/TB371FC-Kernel-6.18/blob/android-17/docs/a17-20261222/README.md">ドキュメントと記録</a> ·
   <a href="KNOWN-ISSUES.md">既知の問題</a> ·
   <a href="BRANCHES.md">ブランチ</a>
 </p>
 
-**Lenovo Xiaoxin Pad Pro 12.7（2023 / TB371FC / SM8250-AC）向けの Linux 6.18 & ACK 6.18.65 移植プロジェクト。** Android 17 QPR2 をこのタブレットの全ハードウェア上でネイティブに動作させることを目標に、再現可能・ロールバック可能・最小限のパッチで、各段階のカーネルとシステム検証証跡を公開しています。
+## このプロジェクトは何をしているの？
 
-> **現在の実装（2026-12-22）**：`W16-ENFORCE` + `V25-ENFORCE` + `S04-SHADE47` · **SELinux Enforcing** · コールドブート `42.5 秒` / 2 回目再起動 `28.4 秒` / スリープ復帰 合格 · 新規 tombstone ゼロ
+**ひと言でいうと：Lenovo Xiaoxin Pad Pro 12.7（2023 年モデル）に最新の Android 17 と Linux 6.18 カーネルを載せ、買ったときのように快適に使えるようにするプロジェクトです。**
 
-## クイックスタート
+このタブレットの公式ソフトウェアは、もう新しい Android に更新されません。このプロジェクトの**初心**は、まだ十分使えるタブレットをソフトウェアの更新停止だけで見捨てないことです。公開された清潔で確認できる方法で新しいシステムとカーネルを移植し、画面・タッチ・音・Wi‑Fi・キーボード・スタイラス・カバーなど全部のハードウェアが動くようにします。しかも、すべての手順を検証でき、失敗しても元に戻せ、他の人も同じように再現できることを目指しています。
 
-1. **イメージをダウンロード**：最新リリース [`v0.2.0-enforce-20261222`](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/tag/v0.2.0-enforce-20261222) から、現行ベースラインまたはロールバック用イメージを取得します。
-2. **整合性を確認**：リリース内の `SHA256SUMS.txt` と照合します（例：`sha256sum -c SHA256SUMS.txt`、Windows は `Get-FileHash`）。
-3. **書き込み / ロールバック手順を確認**：対象は TB371FC のみ（スロット A、`vendor_boot` / `init_boot` なし）。書き込み前に起動可能なロールバック一式を保持してください。ベースライン、パーティション、ロールバック経路は下記アーカイブを参照。書き込みは文鎮化・データ損失のリスクがあります。
+大切にしていること：
 
-最新リリースのアセット：
+- **ごまかさない**：正体不明の「黒箱パッチ」や一時的なごまかしに頼らず、公開ソースと清潔なネイティブ実装を使う。
+- **検証する**：各機能は実機でテストし、結果と修正方法を公開する。
+- **続けられる**：ドキュメントを整え、他の人が後を引き継げるようにして、端末を長く使えるようにする。
 
-- **現行ベースライン**：`boot-W16-ENFORCE-dbee83c3.img` · `vendor-V25-ENFORCE-09c1218b.img` · `system-S04-SHADE47-79b9d64c.img`
-- **ロールバック**：`boot-W12-POGOFIX-v2-140878e0.img` · `vendor-V24-ENFORCE-b93a3fde.img` · `system-MEDIA32-HDR10P2-SF10-28978187.img`（S03）
-- **その他**：`dtbo_a.img` · `vbmeta_a.img` · `vbmeta_system_a.img` · `SHA256SUMS.txt`
-- 過去のリリース：[`v0.1.0-preview-20261217`](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/tag/v0.1.0-preview-20261217)
+## いまできること
 
-## 現行ベースライン（2026-12-22）
+- **安定した起動**：起動時の黒画面・フリーズ問題を修正。**60 回連続**の再起動テストがすべて成功。
+- **安全機能がオン**：システムの安全保護（SELinux）が強制モードで動作。コールドブート、再起動、スリープ復帰の後もオンのまま。
+- **画面**：144 Hz のなめらかな表示、HDR 動画と 10 ビットカラーに対応。
+- **音**：4 つのスピーカーが正常に鳴り、内蔵の音声処理も引っかからずに動く。
+- **動画**：ハードウェアでのデコード・エンコードに対応。Bilibili の HDR 動画も正常に再生できる。
+- **なめらかさ**：アプリ起動時のアニメーションがきれいになり、高リフレッシュ表示も快適に。
+- **キーボードとカバー**：磁気キーボードとタッチパッドが使える。**カバーを閉じると画面オフ、開けると画面オン**になる問題も修正済み。
+- **その他の周辺機器**：スタイラス、USB テザリング、ファイル転送、カメラ、フラッシュ、Wi‑Fi、Bluetooth が使える。
+
+## ダウンロードとインストール
+
+1. **[最新リリースページ](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/latest)** を開き、必要なイメージファイルをダウンロードします。
+2. ページ内の `SHA256SUMS.txt` でファイルが壊れていないか確認します。
+3. プロジェクトの書き込み手順に従って操作します。**Xiaoxin Pad Pro 12.7（2023）専用**です。書き込み前に復元できるファイルを保管してください。書き込みには文鎮化やデータ損失のリスクがあります。
+
+> 詳しいバージョン、チェックサム、変更履歴、書き込み手順は下の折りたたみ欄と[ドキュメントアーカイブ](https://github.com/Qinyibo/TB371FC-Kernel-6.18/blob/android-17/docs/a17-20261222/README.md)にあります。普通のユーザーはまず上の「いまできること」を読めば十分です。
+
+## まだ完全に終わっていないこと
+
+- カバーの開閉は修正済みですが、**長時間の深いスリープ後に開けて復帰するか**は実機での確認とオーナーの普段の使用感の確認が必要です。
+- 画面ミラーリング後に通知シェードを下ろす動作は手動での再確認が必要です（端末画面内での引き下げは正常）。
+- **ケーブルを抜いて長時間スリープした後**のワイヤレスデバッグは、3 回の長時間テストがまだ完了していません。
+- PPS 急速充電はオーナーの希望で今はオフにしています。一部の保護された動画（DRM）と 4K 120fps 再生は当面これ以上テストしません。
+
+<details>
+<summary>技術的な詳細と開発者向け入口（バージョン、チェックサム、パッチ、ブランチ、変更履歴）</summary>
+
+### 現在の実装ベースライン（2026-12-22）
 
 | パーティション | バージョン | サイズ（Bytes） | SHA-256 |
 | --- | --- | ---: | --- |
@@ -40,20 +64,18 @@
 | `vendor_a` | **V25-ENFORCE** | 111,837,184 | `09c1218b2ef1b6df027bf614df10ff6b597b3f2c6447a31fad83ba1fd6fc9b4b` |
 | `system_a` | **S04-SHADE47** | 1,329,352,704 | `79b9d64c74b8d5d24a8e319fa58b614b8ef8112f13e208af6d042ccd4e2502cd` |
 
-**検証済み**：初回コールドブート `42.5 秒`、2 回目の実再起動 `28.4 秒`、スリープ / 復帰前後とも `Enforcing`、`BOOT_COMPLETED=1`、サービス約 303 件、新規 tombstone ゼロ（`64 → 64`）、`/dev` は `tmpfs`。
+- **検証**：初回コールドブート `42.5 秒`、2 回目の実再起動 `28.4 秒`、スリープ / 復帰の前後とも `SELinux Enforcing`、`BOOT_COMPLETED=1`、サービス約 303 件、新規 tombstone ゼロ（`64 → 64`）、`/dev` は `tmpfs`、`KDEVTMPFS_AVC=0`。
+- **ロールバック経路**：`boot` W16 → W12-v2（`140878e0…`）→ W12 → W11 → W10 → W02 → W01 → K2；`vendor` V25 → V24（`b93a3fde…`）→ V23-HALL → V22 → V21 → V20 → V19 → V18；`system` S04 → S03（`28978187…`）。
 
-**ロールバック経路**：`boot` W16 → W12-v2（`140878e0…`）→ W12 → W11 → W10 → W02 → W01 → K2；`vendor` V25 → V24（`b93a3fde…`）→ V23-HALL → V22 → V21 → V20 → V19 → V18；`system` S04 → S03（`28978187…`）。
+### 最新リリース `v0.2.0-enforce-20261222`
 
-## 主な機能
+- リンク：[`v0.2.0-enforce-20261222`](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/tag/v0.2.0-enforce-20261222)
+- **現行ベースライン**：`boot-W16-ENFORCE-dbee83c3.img` · `vendor-V25-ENFORCE-09c1218b.img` · `system-S04-SHADE47-79b9d64c.img`
+- **ロールバック**：`boot-W12-POGOFIX-v2-140878e0.img` · `vendor-V24-ENFORCE-b93a3fde.img` · `system-MEDIA32-HDR10P2-SF10-28978187.img`（S03）
+- **その他**：`dtbo_a.img` · `vbmeta_a.img` · `vbmeta_system_a.img` · `SHA256SUMS.txt`
+- 過去のリリース：[`v0.1.0-preview-20261217`](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/tag/v0.1.0-preview-20261217)
 
-- **起動の信頼性**：W10-FINAL が起動黒画面ハング / DRAM スループット崩壊を解消 — **ACK→ACK 再起動 60/60 回合格**。
-- **セキュリティ**：**SELinux Enforcing**（W16-ENFORCE + V25-ENFORCE）、最小限のネイティブポリシーで収束。
-- **ディスプレイ / HDR**：144 Hz、AB30 10-bit 合成、HDR10 / HLG / HDR10+（`[2,3,4]`、420.0 / 0.323 nits）、EGL 10-bit。
-- **オーディオ / メディア**：4× TFA9894 + JamesDSP ネイティブ AIDL マウント、Venus V4L2 HDR10+、HEVC Main ハードウェアエンコード V11、V18 CSD 修正。
-- **性能**：PowerHAL V7 + ADPF、Mesa 26.3.3 / Vulkan 1.3.363、W11 GPU devfreq、V22 起動ブラー無効化。
-- **周辺機器**：POGO キーボード / タッチパッド（W12-POGOFIX）、**ホールセンサー付きカバー開閉（V23-HALL 修正済み）**、USB テザリング / MTP / PTP、カメラ / フラッシュ / スタイラス。
-
-## 最近のマイルストーン（2026-12-18 → 12-22）
+### 最近の技術マイルストーン（2026-12-18 → 12-22）
 
 | マイルストーン | 変更内容 | 検証 |
 | --- | --- | --- |
@@ -62,37 +84,29 @@
 | **W12-POGOFIX** | `0014` POGO キーボードのオフライン誤報告によるマウスカーソル / キーボード誤認識を修正。`device_release_driver/attach` で完全再バインド | 2 ラウンド合格、実機キーボード自動再バインド |
 | **W16-ENFORCE** | `DEVTMPFS=y`、`DEVTMPFS_MOUNT=n`、ネットワーク / BPF 設定整合 + V24/V25 最小 sepolicy。`androidboot.selinux=permissive` を削除 | コールドブート + 再起動 + スリープ復帰 **Enforcing**。非アプリ拒否 8 件は V26 待ち |
 | **V23-HALL** | native sensors multihal が `/dev/uinput` で `TB371FC Hall Lid Switch`（`EV_SW/SW_LID`）を作成、`bu52053nvx` から駆動 | 2 ラウンド合格、**SLEEP/WAKE 6 連続**を捕捉。新規デーモンなし / root なし |
-| **V19 → V22** | PowerHAL V7 + ADPF、Mesa 26.3.3、V22 で起動時の全画面ブラーを無効化 | 起動 jank `1.78% → 0.33%/0.56%`、`SCRIM_FOUND=0` |
-| **FS48** | `/data` F2FS マウントに標準 `check` を追加（`c5756ff`） | モジュール ID 121/121 一致、過去の再発ウィンドウを通過 |
+| **V19 → V22** | PowerHAL V7 + ADPF、Mesa 26.3.3、V22 で起動時の全画面ブラーを無効化（`config_enableAppLaunchBlur=false`） | 起動 jank `1.78% → 0.33%/0.56%`、`SCRIM_FOUND=0` |
+| **FS48** | `/data` F2FS マウントに標準 `check` を追加（`c5756ff`） | モジュール ID 121/121 一致 |
 
-## ドキュメント / アーカイブ
+### ドキュメント / アーカイブ
 
 | 内容 | 入口 |
 | --- | --- |
-| 12-18 → 12-22 総合アーカイブ（状態 / 引き継ぎ / キュー / パッチ / 証跡） | [`docs/a17-20261222/README.md`](https://github.com/Qinyibo/TB371FC-Kernel-6.18/blob/android-17/docs/a17-20261222/README.md) |
+| 12-18 → 12-22 総合アーカイブ | [`docs/a17-20261222/README.md`](https://github.com/Qinyibo/TB371FC-Kernel-6.18/blob/android-17/docs/a17-20261222/README.md) |
 | W10-FINAL 起動修正 再現キット | [`docs/a17-20261222-w10-final/README.md`](https://github.com/Qinyibo/TB371FC-Kernel-6.18/blob/android-17/docs/a17-20261222-w10-final/README.md) |
 | P2/P3 増分（W11/W12、V19–V23、V23-HALL） | [`docs/a17-20261222-p2p3/README.md`](https://github.com/Qinyibo/TB371FC-Kernel-6.18/blob/android-17/docs/a17-20261222-p2p3/README.md) |
 | 最新の既知問題と状態 | [`KNOWN-ISSUES.md`](KNOWN-ISSUES.md) |
 | 49 ブランチの系譜 | [`BRANCHES.md`](BRANCHES.md) · [`branch-history/`](branch-history/) |
 
-## ブランチ
+### ブランチ
 
 | ブランチ | 内容 |
 | --- | --- |
-| `linux-6.18` | Linux 6.18 メインラインカーネルのハードウェア bring-up（ディスプレイ、タッチ、Adreno 650、PCIe/WLAN、UFS など） |
+| `linux-6.18` | Linux 6.18 メインラインカーネルのハードウェア bring-up |
 | `android-16` | ACK 6.18.65 + Android 16 / LineageOS 23 ネイティブ UFS 起動とハードウェア対応 |
 | `android-17` | **現行の開発 / 検証ライン**：AOSP 17 QPR2 + ACK 6.18.65、W16-ENFORCE + V25-ENFORCE + S04-SHADE47、今回の全アーカイブを含む |
 | `main` | リポジトリ案内、最新状態の要約、既知の問題、公開メモ |
 
-## 確認待ち
-
-- `#HALL`：V23-HALL は修正済み・2 ラウンド検証済み。**オーナーによる日常の開閉感覚**と**長時間 s2idle 深休眠後の開蓋復帰**は未確認。
-- `#47`：実キャストミラーリング前 / 中 / 後の 3 段階手動確認（端末内通知シェードの引き下げは合格済み）。
-- `#08D`：ケーブルを抜いた長時間スリープ（>10–60 分）3 ラウンドの無線 ADB と消費電力（短時間スリープ W02+V12 は合格）。
-- `#10C`：PPS / SMB1396 は `enable=N` を維持（オーナー要望で一時停止）。`#24` Widevine / 4K120 などは P2 で凍結。
-
-<details>
-<summary>過去のプレビュー基準（v0.1.0-preview-20261217）</summary>
+### 過去のプレビュー基準（v0.1.0-preview-20261217）
 
 - `boot_a` / QMP01：31,657,984 B、`3a376b41672bd28a7bafb423257abe2fcdf22b0468c5a18b66cac09297e388e6`
 - `vendor_a` / PNO01：110,534,656 B、`a3e011a718688dafda9c812d358dd755025c1e47d4e49ed14d1d16550572874c`
