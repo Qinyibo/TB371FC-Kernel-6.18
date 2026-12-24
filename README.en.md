@@ -19,7 +19,7 @@
 
 **In short: using the open-source ecosystem to squeeze the real limits out of the Lenovo Xiaoxin Pad Pro 12.7 (2023) — a clean Android 17 + Linux 6.18 bring-up base that keeps pushing the hardware further.**
 
-The official software no longer gets new Android versions. Our **mission** is to use open components like Linux 6.18, AOSP, Mesa Turnip, JamesDSP and `v4l2_codec2` to unlock what this tablet's screen, speakers, GPU and cameras can really do — not to stop at "it boots and lights up".
+The official software no longer gets new Android versions. Our **mission** is to use open components like Linux 6.18, AOSP, Mesa Turnip, JamesDSP and `v4l2_codec2` to unlock what this tablet's screen, speakers, GPU and cameras can really do, while making ROM porting as easy and controllable as possible.
 
 Three ground rules:
 

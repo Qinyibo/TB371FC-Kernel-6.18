@@ -24,13 +24,13 @@
 
   <g id="highlights-card" transform="translate(708 40)">
     <rect x="0" y="0" width="436" height="196" rx="14" fill="#0E1318" stroke="#2A333D" stroke-width="1.5"/>
-    <text x="20" y="31" fill="#7EE787" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans CJK KR', sans-serif" font-size="19" font-weight="700" letter-spacing="1">3가지 핵심</text>
+    <text x="20" y="31" fill="#7EE787" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans CJK KR', sans-serif" font-size="19" font-weight="700" letter-spacing="1">프로젝트 진행</text>
     <line x1="20" y1="45" x2="416" y2="45" stroke="#222A33" stroke-width="1"/>
-    <text x="20" y="74" fill="#F4F1EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans CJK KR', sans-serif" font-size="19"><tspan fill="#7EE787">✓</tspan> 실기기로 전 하드웨어 검증 완료</text>
-    <text x="20" y="100" fill="#F4F1EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans CJK KR', sans-serif" font-size="19"><tspan fill="#7EE787">✓</tspan> SELinux 강제 모드 (Permissive 아님)</text>
-    <text x="20" y="126" fill="#F4F1EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans CJK KR', sans-serif" font-size="19"><tspan fill="#7EE787">✓</tspan> 글루 없음: 네이티브 직접 수정</text>
-    <text x="20" y="152" fill="#F4F1EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans CJK KR', sans-serif" font-size="19"><tspan fill="#7EE787">✓</tspan> 추가 데몬·래퍼·블랙박스 없음</text>
-    <text x="20" y="178" fill="#F4F1EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans CJK KR', sans-serif" font-size="19"><tspan fill="#7EE787">✓</tspan> Android 17 + Linux 6.18 기반</text>
+    <text x="20" y="74" fill="#F4F1EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans CJK KR', sans-serif" font-size="19"><tspan fill="#7EE787">✓</tspan> 부팅 안정: 60/60회 재부팅 통과</text>
+    <text x="20" y="100" fill="#F4F1EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans CJK KR', sans-serif" font-size="19"><tspan fill="#7EE787">✓</tspan> SELinux: 부팅·복귀 후에도 Enforcing</text>
+    <text x="20" y="126" fill="#F4F1EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans CJK KR', sans-serif" font-size="19"><tspan fill="#7EE787">✓</tspan> 오픈 HDR10+: 144 Hz · 8비트+디더</text>
+    <text x="20" y="152" fill="#F4F1EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans CJK KR', sans-serif" font-size="19"><tspan fill="#7EE787">✓</tspan> 전·후면 카메라 + 24색 컬러차트 보정</text>
+    <text x="20" y="178" fill="#F4F1EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans CJK KR', sans-serif" font-size="19"><tspan fill="#7EE787">✓</tspan> 최신 릴리스 v0.2.0-enforce-20261222</text>
   </g>
 
   <g id="proof-strip">

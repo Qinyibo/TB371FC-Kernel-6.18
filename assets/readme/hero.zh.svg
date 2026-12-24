@@ -24,13 +24,13 @@
 
   <g id="highlights-card" transform="translate(708 40)">
     <rect x="0" y="0" width="436" height="196" rx="14" fill="#0E1318" stroke="#2A333D" stroke-width="1.5"/>
-    <text x="20" y="31" fill="#7EE787" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="19" font-weight="700" letter-spacing="1">三个关键</text>
+    <text x="20" y="31" fill="#7EE787" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="19" font-weight="700" letter-spacing="1">项目进展</text>
     <line x1="20" y1="45" x2="416" y2="45" stroke="#222A33" stroke-width="1"/>
-    <text x="20" y="74" fill="#F4F1EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="19"><tspan fill="#7EE787">✓</tspan> 全链路打通：硬件逐个真机验证</text>
-    <text x="20" y="100" fill="#F4F1EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="19"><tspan fill="#7EE787">✓</tspan> SELinux 强制开启：不是临时放行</text>
-    <text x="20" y="126" fill="#F4F1EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="19"><tspan fill="#7EE787">✓</tspan> 无胶水层：直接修在原生组件里</text>
-    <text x="20" y="152" fill="#F4F1EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="19"><tspan fill="#7EE787">✓</tspan> 不加守护进程 · 不加包装层 · 不套黑盒</text>
-    <text x="20" y="178" fill="#F4F1EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="19"><tspan fill="#7EE787">✓</tspan> Android 17 + Linux 6.18 新底座</text>
+    <text x="20" y="74" fill="#F4F1EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="19"><tspan fill="#7EE787">✓</tspan> 启动稳定：连续 60/60 次重启通过</text>
+    <text x="20" y="100" fill="#F4F1EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="19"><tspan fill="#7EE787">✓</tspan> SELinux：重启、休眠唤醒均 Enforcing</text>
+    <text x="20" y="126" fill="#F4F1EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="19"><tspan fill="#7EE787">✓</tspan> 开源 HDR10+：144 Hz · 8 抖 10</text>
+    <text x="20" y="152" fill="#F4F1EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="19"><tspan fill="#7EE787">✓</tspan> 开源双摄 + 24 色色卡校色已跑通</text>
+    <text x="20" y="178" fill="#F4F1EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="19"><tspan fill="#7EE787">✓</tspan> 最新版：v0.2.0-enforce-20261222</text>
   </g>
 
   <g id="proof-strip">
