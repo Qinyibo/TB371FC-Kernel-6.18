@@ -29,14 +29,14 @@ Three ground rules:
 
 It is not a ready-to-use daily-driver ROM; it is for people who want to push the hardware further, port or build on top of it.
 
-## Highlights: what we pulled off
+## Highlights
 
-- **Open-source HDR10+ end to end**: video decode, composition and display output all run on open implementations; 144 Hz 10-bit color and HDR10 / HDR10+ / HLG really work, Bilibili HDR plays properly, with no closed HDR stack.
-- **Native JamesDSP audio**: all four speakers are wired into the native AIDL audio framework — stable playback, effects from native components rather than add-ons.
-- **Open GPU + 64-bit hardware codec**: Mesa Turnip / freedreno replaces the closed GPU userspace; the 64-bit media pipeline does HEVC hardware encoding and 4K HDR starts properly in Bilibili — no closed OMX.
-- **Open dual cameras + 24-patch color-chart calibration**: both cameras are open and process RAW10 directly; a 24-color chart drives white balance and color correction, photos and video share one software ISP, with no closed camera stack.
-- **Native performance & scheduling**: in-house AIDL PowerHAL + ADPF scheduling handles performance and power policy; high-refresh scrolling and launch animations feel smoother.
-- **SELinux Enforcing + no glue**: Enforcing stays on through boot, restart, sleep and wake — no background daemons, wrapper layers or black-box patches; after the boot black-screen fix, 60/60 repeated restarts passed, and keyboard, stylus, cover, USB, Wi‑Fi / Bluetooth and other accessories all work.
+- **Open HDR10+ end to end**: 144 Hz, 10-bit color, HDR10 / HDR10+ / HLG from decode to display — all open source; Bilibili HDR videos just play.
+- **Native JamesDSP audio**: all four speakers hook straight into the system's native audio framework — stable, no stutter, no add-ons.
+- **Open GPU + hardware codec**: open drivers run the Adreno 650; 64-bit hardware codec handles HEVC, and 4K HDR starts fine in Bilibili.
+- **Open dual cameras + 24-color chart calibration**: both cameras are open and read RAW10 directly; a 24-color chart corrects white balance and color so photos and video look consistent and natural.
+- **Native performance scheduling**: in-house PowerHAL + ADPF puts performance and power management in native components — smoother high-refresh scrolling and launch animations.
+- **SELinux enforcing · no glue layer**: security stays enforcing after restart, sleep and wake, with no background daemons, wrappers or black-box patches; 60/60 restarts passed, and keyboard, stylus, cover, USB, Wi‑Fi / Bluetooth all work.
 
 ## Hardware, drivers and open-source status
 
