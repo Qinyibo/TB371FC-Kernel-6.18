@@ -38,6 +38,28 @@ Three things we care about:
 - **Keyboard & cover**: the magnetic keyboard and touchpad work; **closing the cover sleeps the tablet and opening it wakes the screen** — fixed.
 - **Other accessories**: stylus, USB network sharing, file transfer, camera, flash, Wi‑Fi and Bluetooth all work.
 
+## Hardware, drivers and open-source status
+
+> **In short: almost the entire driver and system stack is open source.** Only a few vendor firmware images or binaries remain closed (Qualcomm ADSP/SLPI/GPU/Venus/Wi‑Fi/Bluetooth firmware, touch/audio tuning data, Goodix fingerprint libraries, etc.); they are kept only as required firmware / minimal blobs and never committed to the public Git tree.
+
+| Hardware | Kernel driver | Userspace components | Open-source status |
+| --- | --- | --- | --- |
+| CPU / RAM / UFS storage | Linux 6.18 / ACK 6.18.65 scheduler, cpufreq, `ufs-qcom`, `sdhci-msm` | AOSP native | 🟢 Open (GPL-2.0 kernel) |
+| GPU · Adreno 650 | `msm` / freedreno DRM driver, GPU devfreq (W11 tuning) | Mesa 26.3.3 Turnip / freedreno (Vulkan 1.3.363, GLES) | 🟢 Open; GPU microcode `a650_gmu.bin` / `a650_sqe.fw` / `a650_zap.*` are closed firmware |
+| Display · 12.7" 2944×1840 144 Hz (Tianma/BOE) | `panel-novatek-nt36523` + msm DPU/DSI (AB30, 8bpc dither, DSPP GC/Gamma, HDR10+ patches) | `drm_hwcomposer`, `minigbm`, SurfaceFlinger / HWC3 | 🟢 Fully open stack |
+| Touch + active stylus | `nt36523_ts.ko` (Novatek SPI), `tb371fc_gt9772.ko`, AP500U stylus protocol (`0x7B` enable) | Android native input | 🟢 Open; touch controller firmware `novatek_ts_*.bin` is closed firmware |
+| Wi‑Fi + Bluetooth · QCA6390 | `ath11k` / `ath11k_pci`, `mac80211`, `hci_qca` / `btqca` / `hci_uart` | AOSP `wpa_supplicant`, Bluetooth AIDL HAL | 🟢 Open; Wi‑Fi/BT firmware (`amss.bin`, `board-2.bin`, `m3.bin`, `htbtfw20.tlv`, `htnv20.bin`) are closed firmware |
+| Audio · 4× TFA9894 + WCD938x + LPASS | ASoC QDSP6 / APR, `snd-soc-tfa98xx.ko`, board audio patches | AOSP AIDL Audio HAL + JamesDSP native AIDL effects | 🟢 Open; tuning container `tfa98xx_QS.cnt` and ADSP firmware are closed firmware |
+| Camera · rear S5K4H7 + front HI1339 | `qcom-camss`, `i2c-qcom-cci`, `s5k4h7.ko`, `hi1339_raw.ko` | AOSP 17 native dual-camera AIDL V4 provider (project source) | 🟢 Open; `CAMERA_ICP.elf` is closed firmware |
+| Video codec · Venus VPU | `venus` / V4L2 driver (V12/V17/V18 fixes) | AOSP `v4l2_codec2` + project `tb371fc_codec2_venus` | 🟢 Open; VPU firmware `venus.mdt` / `venus.b*` is closed firmware (no closed QTI OMX stack) |
+| USB / Type‑C / charging | DWC3, TCPM, PM8150B, FSA4480, PS5169, SMB1396 PPS, MM8013 gauge | AOSP USB HAL, ConfigFS gadget | 🟢 Fully native open source |
+| Power / thermal / backlight / LEDs / flash / keys | SPMI/RPMh, regulator, RTC, thermal, KTZ8866 backlight, `leds-qcom-flash`, GPIO keys | Native AIDL Power / Thermal / Health / Lights HAL | 🟢 Open |
+| Hall sensor · cover | SLPI sensor path (`bu52053nvx` + fastrpc) | AOSP sensors AIDL multi-HAL (project `sensors-multihal-hall-lid.patch`) | 🟢 Bridge and HAL open; Qualcomm `sensors.qti` / `sensors.ssc.so` runtime and SLPI firmware are closed blobs |
+| Fingerprint · Goodix | `goodix_fp` kernel module + `qseecom` compatibility layer | AOSP Fingerprint AIDL V5 HAL (project source) | 🟡 HAL/driver open; Goodix CA/TA libs (`libgf_hal.so`, `libgf_ca.so`, `libgoodixhwfingerprint.so`, etc.) and signed TA are closed |
+| POGO magnetic keyboard / touchpad | `i2c-hid`, `hid-multitouch` (W12 fix), `tb371fc_firstcard_listen.ko` | Android native HID input | 🟢 Driver open (on-board bridge MCU firmware cannot be opened) |
+
+**Conclusion**: from kernel, display/GPU, Wi‑Fi/Bluetooth, audio, camera and USB/charging to power/thermal, the drivers and userspace components are almost all public source code. The closed parts are only a few chip-vendor firmware images, the SLPI/SSC sensor runtime, Goodix fingerprint CA/TA libraries and `qseecomd`-class binaries.
+
 ## How to download and install
 
 1. Open the **[latest release page](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/latest)** and download the image files you need.
@@ -118,7 +140,7 @@ Three things we care about:
 ---
 
 <p align="center">
-  <sub><b>License</b>: <a href="COPYING">GPL-2.0</a> (kernel and kernel patches) · docs/scripts for project description and reproduction only<br>
+  <sub><b>License</b>: original documentation, scripts and evidence use <a href="LICENSE">MIT + NO CLAUDE (MITNC-1.0)</a> — free to use, but Anthropic / Claude and its affiliates may not use, train on or evaluate it; Linux kernel and kernel patches are <a href="COPYING">GPL-2.0</a>; third-party content belongs to its respective owners.<br>
   <b>Disclaimer</b>: Not affiliated with Lenovo, Qualcomm, Google or vivo. Flashing risks bricking and data loss.<br>
   Flashable images / raw logs / keys / private blobs are published only as Release assets, never in the public Git tree.<br>
   <a href="#tb371fc-kernel-618">Back to top</a></sub>

@@ -38,6 +38,28 @@
 - **키보드와 커버**: 자석 키보드와 터치패드가 동작합니다. **커버를 닫으면 화면이 꺼지고 열면 켜지는 기능**도 수정되었습니다.
 - **기타 주변기기**: 스타일러스, USB 테더링, 파일 전송, 카메라, 플래시, Wi‑Fi, 블루투스가 모두 동작합니다.
 
+## 하드웨어·드라이버·오픈소스 현황
+
+> **한 줄 요약: 드라이버와 시스템 구성 요소는 거의 전부 오픈소스입니다.** 닫혀 있는 것은 퀄컴 ADSP/SLPI/GPU/Venus/Wi‑Fi/블루투스 펌웨어, 터치·오디오 튜닝 데이터, Goodix 지문 라이브러리 등 아주 일부의 제조사 펌웨어/바이너리뿐이며, 필요한 최소 blob으로만 보관하고 공개 Git 트리에는 넣지 않습니다.
+
+| 하드웨어 | 커널 드라이버 | 사용자 공간 구성 요소 | 오픈소스 현황 |
+| --- | --- | --- | --- |
+| CPU / 메모리 / UFS 저장장치 | Linux 6.18 / ACK 6.18.65 기본 스케줄러, cpufreq, `ufs-qcom`, `sdhci-msm` | AOSP 기본 | 🟢 오픈소스(커널 GPL-2.0) |
+| GPU · Adreno 650 | `msm` / freedreno DRM 드라이버, GPU devfreq(W11 튜닝) | Mesa 26.3.3 Turnip / freedreno(Vulkan 1.3.363, GLES) | 🟢 오픈소스; GPU 마이크로코드 `a650_gmu.bin` / `a650_sqe.fw` / `a650_zap.*`는 닫힌 펌웨어 |
+| 내장 화면 · 12.7" 2944×1840 144 Hz(티안마/BOE) | `panel-novatek-nt36523` + msm DPU/DSI(AB30, 8bpc dither, DSPP GC/Gamma, HDR10+ 패치) | `drm_hwcomposer`, `minigbm`, SurfaceFlinger / HWC3 | 🟢 전체 스택 오픈소스 |
+| 터치 + 액티브 스타일러스 | `nt36523_ts.ko`(Novatek SPI), `tb371fc_gt9772.ko`, AP500U 펜 프로토콜(`0x7B` 활성화) | Android 기본 입력 | 🟢 오픈소스; 터치 컨트롤러 펌웨어 `novatek_ts_*.bin`은 닫힌 펌웨어 |
+| Wi‑Fi + 블루투스 · QCA6390 | `ath11k` / `ath11k_pci`, `mac80211`, `hci_qca` / `btqca` / `hci_uart` | AOSP `wpa_supplicant`, 블루투스 AIDL HAL | 🟢 오픈소스; Wi‑Fi/BT 펌웨어(`amss.bin` 등)는 닫힌 펌웨어 |
+| 오디오 · 4× TFA9894 + WCD938x + LPASS | ASoC QDSP6 / APR, `snd-soc-tfa98xx.ko`, 보드 오디오 패치 | AOSP AIDL Audio HAL + JamesDSP 네이티브 AIDL 효과음 | 🟢 오픈소스; 튜닝 데이터 `tfa98xx_QS.cnt`와 ADSP 펌웨어는 닫힌 펌웨어 |
+| 카메라 · 후면 S5K4H7 + 전면 HI1339 | `qcom-camss`, `i2c-qcom-cci`, `s5k4h7.ko`, `hi1339_raw.ko` | AOSP 17 네이티브 듀얼 카메라 AIDL V4 프로바이더(프로젝트 소스) | 🟢 오픈소스; `CAMERA_ICP.elf`는 닫힌 펌웨어 |
+| 동영상 코덱 · Venus VPU | `venus` / V4L2 드라이버(V12/V17/V18 수정) | AOSP `v4l2_codec2` + 프로젝트 `tb371fc_codec2_venus` | 🟢 오픈소스; VPU 펌웨어 `venus.mdt` / `venus.b*`는 닫힌 펌웨어(닫힌 QTI OMX 없음) |
+| USB / Type‑C / 충전 | DWC3, TCPM, PM8150B, FSA4480, PS5169, SMB1396 PPS, MM8013 전력계 | AOSP USB HAL, ConfigFS gadget | 🟢 전부 네이티브 오픈소스 |
+| 전원 / 온도 관리 / 백라이트 / LED / 플래시 / 버튼 | SPMI/RPMh, regulator, RTC, thermal, KTZ8866 백라이트, `leds-qcom-flash`, GPIO keys | 프로젝트 네이티브 AIDL Power / Thermal / Health / Lights HAL | 🟢 오픈소스 |
+| 홀 센서 · 커버 | SLPI 센서 경로(`bu52053nvx` + fastrpc) | AOSP sensors AIDL multi-HAL(프로젝트 `sensors-multihal-hall-lid.patch`) | 🟢 브리지와 HAL은 오픈소스; 퀄컴 `sensors.qti` / `sensors.ssc.so` 런타임과 SLPI 펌웨어는 닫힌 blob |
+| 지문 · Goodix | `goodix_fp` 커널 모듈 + `qseecom` 호환 계층 | AOSP Fingerprint AIDL V5 HAL(프로젝트 소스) | 🟡 HAL/드라이버는 오픈소스; Goodix CA/TA 라이브러리와 서명된 TA는 닫힘 |
+| POGO 자석 키보드 / 터치패드 | `i2c-hid`, `hid-multitouch`(W12 수정), `tb371fc_firstcard_listen.ko` | Android 기본 HID 입력 | 🟢 드라이버 오픈소스(보드의 브리지 MCU 펌웨어는 비공개) |
+
+**결론**: 커널, 디스플레이/GPU, Wi‑Fi/블루투스, 오디오, 카메라, USB/충전부터 전원/온도 관리까지 드라이버와 사용자 공간 구성 요소는 거의 모두 공개 소스입니다. 닫힌 부분은 칩 제조사 펌웨어, SLPI/SSC 센서 런타임, Goodix 지문 CA/TA, `qseecomd` 등 소수의 필수 바이너리뿐입니다.
+
 ## 다운로드와 설치
 
 1. **[최신 릴리스 페이지](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/latest)** 를 열고 필요한 이미지 파일을 내려받습니다.
@@ -118,7 +140,7 @@
 ---
 
 <p align="center">
-  <sub><b>라이선스</b>: <a href="COPYING">GPL-2.0</a>(커널 및 커널 패치) · 문서/스크립트는 프로젝트 설명 및 재현용<br>
+  <sub><b>라이선스</b>: 프로젝트 자체 문서·스크립트·증거는 <a href="LICENSE">MIT + NO CLAUDE(MITNC-1.0)</a>(자유롭게 사용 가능하나 Anthropic / Claude 및 계열사는 사용·학습·평가 금지); Linux 커널 및 커널 패치는 <a href="COPYING">GPL-2.0</a>; 제3자 콘텐츠는 각 권리자에게 귀속됩니다.<br>
   <b>면책</b>: Lenovo, Qualcomm, Google, vivo와 무관합니다. 플래싱은 벽돌 및 데이터 손실 위험이 있습니다.<br>
   플래시 가능한 이미지 / 원본 로그 / 키 / 비공개 blobs는 Release 자산으로만 공개하며 공개 Git 트리에 포함하지 않습니다.<br>
   <a href="#tb371fc-kernel-618">맨 위로</a></sub>

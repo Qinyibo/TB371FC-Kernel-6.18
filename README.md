@@ -38,6 +38,28 @@
 - **键盘与保护套**：磁吸键盘和触控板可以正常使用；**保护套合上自动息屏、打开自动亮屏**已修复。
 - **其它外设**：手写笔、USB 共享网络、文件传输、相机、闪光灯、Wi‑Fi、蓝牙等都可以使用。
 
+## 硬件、驱动与开源情况
+
+> 一句话：**驱动和系统组件几乎全部开源，目前只剩极少数原厂固件/二进制无法开源**（如高通 ADSP/SLPI/GPU/Venus/Wi‑Fi/蓝牙固件、触控与音频调音固件、Goodix 指纹库等），它们只作为必要的固件/最小 blob 保留，不放进公开 Git 树。
+
+| 硬件 | 内核驱动 | 用户态组件 | 开源情况 |
+| --- | --- | --- | --- |
+| 处理器 / 内存 / UFS 存储 | Linux 6.18 / ACK 6.18.65 原生调度、cpufreq、`ufs-qcom`、`sdhci-msm` | AOSP 原生 | 🟢 开源（内核 GPL-2.0） |
+| GPU · Adreno 650 | `msm` / freedreno DRM 驱动、GPU devfreq（含 W11 调参） | Mesa 26.3.3 Turnip / freedreno（Vulkan 1.3.363、GLES） | 🟢 开源；GPU 微码 `a650_gmu.bin` / `a650_sqe.fw` / `a650_zap.*` 为闭源固件 |
+| 内屏 · 12.7" 2944×1840 144 Hz（天马/BOE） | `panel-novatek-nt36523` + msm DPU/DSI（AB30、8bpc dither、DSPP GC/Gamma、HDR10+ 补丁） | `drm_hwcomposer`、`minigbm`、SurfaceFlinger / HWC3 | 🟢 全栈开源 |
+| 触控 + 主动手写笔 | `nt36523_ts.ko`（Novatek SPI）、`tb371fc_gt9772.ko`、AP500U 手写笔协议（`0x7B` 启用） | Android 原生输入 | 🟢 开源；触控控制器固件 `novatek_ts_*.bin` 为闭源固件 |
+| Wi‑Fi + 蓝牙 · QCA6390 | `ath11k` / `ath11k_pci`、`mac80211`、`hci_qca` / `btqca` / `hci_uart` | AOSP `wpa_supplicant`、蓝牙 AIDL HAL | 🟢 开源；Wi‑Fi / BT 固件（`amss.bin`、`board-2.bin`、`m3.bin`、`htbtfw20.tlv`、`htnv20.bin`）为闭源固件 |
+| 音频 · 4× TFA9894 + WCD938x + LPASS | ASoC QDSP6 / APR、`snd-soc-tfa98xx.ko`、板级音频补丁 | AOSP AIDL Audio HAL + JamesDSP 原生 AIDL 音效 | 🟢 开源；调音容器 `tfa98xx_QS.cnt` 与 ADSP 固件为闭源固件 |
+| 摄像头 · 后摄 S5K4H7 + 前摄 HI1339 | `qcom-camss`、`i2c-qcom-cci`、`s5k4h7.ko`、`hi1339_raw.ko` | AOSP 17 原生双摄 AIDL V4 Camera Provider（项目源码） | 🟢 开源；`CAMERA_ICP.elf` 为闭源固件 |
+| 视频编解码 · Venus VPU | `venus` / V4L2 驱动（V12/V17/V18 修复） | AOSP `v4l2_codec2` + 项目 `tb371fc_codec2_venus` | 🟢 开源；VPU 固件 `venus.mdt` / `venus.b*` 为闭源固件（无 QTI OMX 闭源栈） |
+| USB / Type‑C / 充电 | DWC3、TCPM、PM8150B、FSA4480、PS5169、SMB1396 PPS、MM8013 电量计 | AOSP USB HAL、ConfigFS gadget | 🟢 全原生开源实现 |
+| 电源 / 温控 / 背光 / 指示灯 / 闪光灯 / 按键 | SPMI/RPMh、regulator、RTC、thermal、KTZ8866 背光、`leds-qcom-flash`、GPIO keys | 项目原生 AIDL Power / Thermal / Health / Lights HAL | 🟢 开源 |
+| 霍尔传感器 · 保护套 | SLPI 传感器链路（`bu52053nvx` + fastrpc） | AOSP sensors AIDL multi-HAL（项目 `sensors-multihal-hall-lid.patch`） | 🟢 桥接与 HAL 开源；高通 `sensors.qti` / `sensors.ssc.so` 运行时与 SLPI 固件为闭源 blob |
+| 指纹 · Goodix | `goodix_fp` 内核模块 + `qseecom` 兼容层 | AOSP Fingerprint AIDL V5 HAL（项目源码） | 🟡 HAL/驱动开源；Goodix CA/TA 库（`libgf_hal.so`、`libgf_ca.so`、`libgoodixhwfingerprint.so` 等）与签名 TA 为闭源 |
+| POGO 磁吸键盘 / 触控板 | `i2c-hid`、`hid-multitouch`（含 W12 修复）、`tb371fc_firstcard_listen.ko` | Android 原生 HID 输入 | 🟢 驱动开源（板载桥接 MCU 固件无法开源） |
+
+**结论**：从内核、显示/GPU、Wi‑Fi/蓝牙、音频、摄像头、USB/充电到电源/温控，驱动与用户态组件基本都是公开源码；闭源部分只剩芯片原厂固件、SLPI/SSC 传感器运行时、Goodix 指纹 CA/TA 与 `qseecomd` 等少数必要二进制。
+
 ## 怎么下载和安装？
 
 1. 打开 **[最新版本下载页](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/latest)**，下载你需要的镜像文件。
@@ -118,7 +140,7 @@
 ---
 
 <p align="center">
-  <sub><b>许可</b>：<a href="COPYING">GPL-2.0</a>（内核及内核补丁）· 文档/脚本仅用于本项目说明与复现<br>
+  <sub><b>许可</b>：原创文档、脚本与证据采用 <a href="LICENSE">MIT + NO CLAUDE（MITNC-1.0）</a>（可自由使用，但禁止 Anthropic / Claude 及其关联方使用、训练、评估）；Linux 内核及内核补丁为 <a href="COPYING">GPL-2.0</a>；第三方内容归各自权利人。<br>
   <b>声明</b>：与 Lenovo、Qualcomm、Google、vivo 无关联；刷机有变砖与数据丢失风险，后果自负。<br>
   可刷写镜像 / 原始日志 / 密钥 / 私有 blobs 仅通过 Release 附件发布，不入公开 Git 树。<br>
   <a href="#tb371fc-kernel-618">回到顶部</a></sub>

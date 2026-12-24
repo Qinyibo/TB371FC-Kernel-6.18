@@ -38,6 +38,28 @@
 - **キーボードとカバー**：磁気キーボードとタッチパッドが使える。**カバーを閉じると画面オフ、開けると画面オン**になる問題も修正済み。
 - **その他の周辺機器**：スタイラス、USB テザリング、ファイル転送、カメラ、フラッシュ、Wi‑Fi、Bluetooth が使える。
 
+## ハードウェア・ドライバー・オープンソース状況
+
+> **ひと言で：ドライバーとシステム部品はほぼすべてオープンソースです。** 閉じているのは、高通の ADSP/SLPI/GPU/Venus/Wi‑Fi/Bluetooth ファームウェア、タッチ・音声の調整データ、Goodix 指紋ライブラリなどごく一部の純正ファーム／バイナリだけで、必要なものだけ最小限の blob として保持し、公開 Git ツリーには入れていません。
+
+| ハードウェア | カーネルドライバー | ユーザー空間 | オープンソース状況 |
+| --- | --- | --- | --- |
+| CPU / メモリ / UFS ストレージ | Linux 6.18 / ACK 6.18.65 標準スケジューラ、cpufreq、`ufs-qcom`、`sdhci-msm` | AOSP 標準 | 🟢 オープン（カーネル GPL-2.0） |
+| GPU · Adreno 650 | `msm` / freedreno DRM ドライバー、GPU devfreq（W11 調整） | Mesa 26.3.3 Turnip / freedreno（Vulkan 1.3.363、GLES） | 🟢 オープン。GPU マイクロコード `a650_gmu.bin` / `a650_sqe.fw` / `a650_zap.*` は閉じたファームウェア |
+| 内蔵ディスプレイ · 12.7" 2944×1840 144 Hz（Tianma/BOE） | `panel-novatek-nt36523` + msm DPU/DSI（AB30、8bpc dither、DSPP GC/Gamma、HDR10+ パッチ） | `drm_hwcomposer`、`minigbm`、SurfaceFlinger / HWC3 | 🟢 全スタックオープン |
+| タッチ + アクティブペン | `nt36523_ts.ko`（Novatek SPI）、`tb371fc_gt9772.ko`、AP500U ペンプロトコル（`0x7B` 有効化） | Android 標準入力 | 🟢 オープン。タッチコントローラーのファームウェア `novatek_ts_*.bin` は閉じたファームウェア |
+| Wi‑Fi + Bluetooth · QCA6390 | `ath11k` / `ath11k_pci`、`mac80211`、`hci_qca` / `btqca` / `hci_uart` | AOSP `wpa_supplicant`、Bluetooth AIDL HAL | 🟢 オープン。Wi‑Fi/BT ファームウェア（`amss.bin` 等）は閉じたファームウェア |
+| オーディオ · 4× TFA9894 + WCD938x + LPASS | ASoC QDSP6 / APR、`snd-soc-tfa98xx.ko`、ボード音声パッチ | AOSP AIDL Audio HAL + JamesDSP ネイティブ AIDL 音効 | 🟢 オープン。調整データ `tfa98xx_QS.cnt` と ADSP ファームウェアは閉じたファームウェア |
+| カメラ · 背面 S5K4H7 + 前面 HI1339 | `qcom-camss`、`i2c-qcom-cci`、`s5k4h7.ko`、`hi1339_raw.ko` | AOSP 17 標準デュアルカメラ AIDL V4 プロバイダー（プロジェクトソース） | 🟢 オープン。`CAMERA_ICP.elf` は閉じたファームウェア |
+| 動画コーデック · Venus VPU | `venus` / V4L2 ドライバー（V12/V17/V18 修正） | AOSP `v4l2_codec2` + プロジェクト `tb371fc_codec2_venus` | 🟢 オープン。VPU ファームウェア `venus.mdt` / `venus.b*` は閉じたファームウェア（閉じた QTI OMX は不使用） |
+| USB / Type‑C / 充電 | DWC3、TCPM、PM8150B、FSA4480、PS5169、SMB1396 PPS、MM8013 残量計 | AOSP USB HAL、ConfigFS gadget | 🟢 すべてネイティブのオープン実装 |
+| 電源 / 温度管理 / バックライト / LED / フラッシュ / ボタン | SPMI/RPMh、regulator、RTC、thermal、KTZ8866 バックライト、`leds-qcom-flash`、GPIO keys | プロジェクト標準 AIDL Power / Thermal / Health / Lights HAL | 🟢 オープン |
+| ホールセンサー · カバー | SLPI センサー経路（`bu52053nvx` + fastrpc） | AOSP sensors AIDL multi-HAL（プロジェクト `sensors-multihal-hall-lid.patch`） | 🟢 ブリッジと HAL はオープン。高通 `sensors.qti` / `sensors.ssc.so` 実行時と SLPI ファームは閉じた blob |
+| 指紋 · Goodix | `goodix_fp` カーネルモジュール + `qseecom` 互換層 | AOSP Fingerprint AIDL V5 HAL（プロジェクトソース） | 🟡 HAL/ドライバーはオープン。Goodix CA/TA ライブラリ（`libgf_hal.so` 等）と署名済み TA は閉じている |
+| POGO 磁気キーボード / タッチパッド | `i2c-hid`、`hid-multitouch`（W12 修正）、`tb371fc_firstcard_listen.ko` | Android 標準 HID 入力 | 🟢 ドライバーはオープン（基板上のブリッジ MCU ファームは非公開） |
+
+**結論**：カーネル、ディスプレイ/GPU、Wi‑Fi/Bluetooth、オーディオ、カメラ、USB/充電から電源/温度管理まで、ドライバーとユーザー空間の部品はほぼ公開ソースです。閉じているのはチップメーカーのファームウェア、SLPI/SSC センサー実行時、Goodix 指紋 CA/TA、`qseecomd` など少数の必要バイナリだけです。
+
 ## ダウンロードとインストール
 
 1. **[最新リリースページ](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/latest)** を開き、必要なイメージファイルをダウンロードします。
@@ -118,7 +140,7 @@
 ---
 
 <p align="center">
-  <sub><b>ライセンス</b>：<a href="COPYING">GPL-2.0</a>（カーネルおよびカーネルパッチ）· ドキュメント / スクリプトは本プロジェクトの説明と再現用<br>
+  <sub><b>ライセンス</b>：プロジェクト独自のドキュメント・スクリプト・証跡は <a href="LICENSE">MIT + NO CLAUDE（MITNC-1.0）</a>（自由に利用可能ですが、Anthropic / Claude および関連会社による利用・学習・評価は禁止）；Linux カーネルとカーネルパッチは <a href="COPYING">GPL-2.0</a>；第三者の内容は各権利者に帰属します。<br>
   <b>免責</b>：本プロジェクトは Lenovo、Qualcomm、Google、vivo とは無関係です。書き込みには文鎮化やデータ損失のリスクがあります。<br>
   書き込み可能なイメージ / 生ログ / 鍵 / プライベート blob は Release 添付でのみ公開し、公開 Git ツリーには入れません。<br>
   <a href="#tb371fc-kernel-618">トップへ</a></sub>
