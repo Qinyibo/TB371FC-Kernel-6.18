@@ -2,7 +2,7 @@
      width="1200" height="400" viewBox="0 0 1200 400"
      role="img" aria-labelledby="heroTitle heroDesc">
   <title id="heroTitle">TB371FC カーネル 6.18 — Linux 6.18 / ACK 6.18.65 · Android 17 QPR2</title>
-  <desc id="heroDesc">TB371FC カーネル 6.18 — Lenovo Xiaoxin Pad Pro 12.7 向け Android 17 + Linux 6.18 移植：SELinux 強制モード、144 Hz HDR10+ ディスプレイ、4 スピーカーと JamesDSP、キーボード・ペン・カバー対応</desc>
+  <desc id="heroDesc">TB371FC カーネル 6.18 — Lenovo Xiaoxin Pad Pro 12.7 向け Android 17 + Linux 6.18 移植：全ハード検証、SELinux 強制モード、接着剤レイヤーなし</desc>
 
   <defs>
     <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
@@ -24,39 +24,39 @@
 
   <g id="highlights-card" transform="translate(708 40)">
     <rect x="0" y="0" width="436" height="196" rx="14" fill="#0E1318" stroke="#2A333D" stroke-width="1.5"/>
-    <text x="20" y="31" fill="#7EE787" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" font-size="19" font-weight="700" letter-spacing="1">主な特長</text>
+    <text x="20" y="31" fill="#7EE787" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" font-size="19" font-weight="700" letter-spacing="1">3 つの強み</text>
     <line x1="20" y1="45" x2="416" y2="45" stroke="#222A33" stroke-width="1"/>
-    <text x="20" y="74" fill="#F4F1EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" font-size="19"><tspan fill="#7EE787">✓</tspan> SELinux を強制モードで保護</text>
-    <text x="20" y="100" fill="#F4F1EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" font-size="19"><tspan fill="#7EE787">✓</tspan> 144 Hz・HDR10+ 10bit 高画質</text>
-    <text x="20" y="126" fill="#F4F1EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" font-size="19"><tspan fill="#7EE787">✓</tspan> 4 スピーカー＋JamesDSP 音響</text>
-    <text x="20" y="152" fill="#F4F1EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" font-size="19"><tspan fill="#7EE787">✓</tspan> 磁気キーボード・タッチパッド・ペン</text>
-    <text x="20" y="178" fill="#F4F1EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" font-size="19"><tspan fill="#7EE787">✓</tspan> カバー開閉で自動スリープ/復帰</text>
+    <text x="20" y="74" fill="#F4F1EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" font-size="19"><tspan fill="#7EE787">✓</tspan> 全ハードを実機で検証済み</text>
+    <text x="20" y="100" fill="#F4F1EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" font-size="19"><tspan fill="#7EE787">✓</tspan> SELinux 強制モード（Permissive ではない）</text>
+    <text x="20" y="126" fill="#F4F1EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" font-size="19"><tspan fill="#7EE787">✓</tspan> 接着剤なし：ネイティブ部品を直接修正</text>
+    <text x="20" y="152" fill="#F4F1EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" font-size="19"><tspan fill="#7EE787">✓</tspan> 追加デーモン・ラッパー・黒箱なし</text>
+    <text x="20" y="178" fill="#F4F1EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" font-size="19"><tspan fill="#7EE787">✓</tspan> Android 17 + Linux 6.18 が土台</text>
   </g>
 
   <g id="proof-strip">
     <line x1="56" y1="266" x2="1144" y2="266" stroke="#222A33" stroke-width="1.5"/>
 
     <g transform="translate(56 286)">
-      <text x="0" y="42" fill="#F4F1EA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="35" font-weight="700">Android 17</text>
-      <text x="0" y="76" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" font-size="18">最新 OS を搭載</text>
+      <text x="0" y="42" fill="#F4F1EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" font-size="34" font-weight="700">全ハード</text>
+      <text x="0" y="76" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" font-size="18">画面・音・周辺機器が動作</text>
     </g>
-    <line x1="292" y1="282" x2="292" y2="368" stroke="#222A33" stroke-width="1.5"/>
+    <line x1="308" y1="282" x2="308" y2="368" stroke="#222A33" stroke-width="1.5"/>
 
-    <g transform="translate(310 286)">
-      <text x="0" y="42" fill="#7EE787" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="35" font-weight="700">ENFORCING</text>
+    <g transform="translate(326 286)">
+      <text x="0" y="42" fill="#7EE787" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="34" font-weight="700">ENFORCING</text>
       <text x="0" y="76" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" font-size="18">SELinux 強制モード</text>
     </g>
-    <line x1="598" y1="282" x2="598" y2="368" stroke="#222A33" stroke-width="1.5"/>
+    <line x1="624" y1="282" x2="624" y2="368" stroke="#222A33" stroke-width="1.5"/>
 
-    <g transform="translate(616 286)">
-      <text x="0" y="42" fill="#F4F1EA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="35" font-weight="700">144 Hz</text>
-      <text x="0" y="76" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" font-size="18">HDR10+ 10bit 表示</text>
+    <g transform="translate(642 286)">
+      <text x="0" y="42" fill="#F4F1EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" font-size="34" font-weight="700">接着剤なし</text>
+      <text x="0" y="76" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" font-size="18">ネイティブ修正のみ</text>
     </g>
-    <line x1="884" y1="282" x2="884" y2="368" stroke="#222A33" stroke-width="1.5"/>
+    <line x1="886" y1="282" x2="886" y2="368" stroke="#222A33" stroke-width="1.5"/>
 
-    <g transform="translate(900 286)">
-      <text x="0" y="42" fill="#F4F1EA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="35" font-weight="700">4 スピーカー</text>
-      <text x="0" y="76" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" font-size="18">キーボード・ペン・カバー</text>
+    <g transform="translate(904 286)">
+      <text x="0" y="42" fill="#F4F1EA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="34" font-weight="700">Android 17</text>
+      <text x="0" y="76" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans CJK JP', sans-serif" font-size="18">Linux 6.18 カーネル</text>
     </g>
   </g>
 </svg>

@@ -23,9 +23,9 @@ The official software for this tablet is no longer getting new Android versions.
 
 Three things we care about:
 
-- **No shortcuts**: no mystery "black-box patches" or temporary tricks; we prefer public source code and clean native implementations.
-- **Proof over claims**: every feature is tested on the real device, and the results and fixes are published.
-- **Built to last**: clear documentation so others can maintain it and the device keeps working for longer.
+- **The whole tablet really works**: from the screen, touch and sound to Wi‑Fi, keyboard, stylus, cover and camera, every part is tested on the real device.
+- **Security is really on**: the system's security protection (SELinux) stays in full enforcing mode after startup, restart, sleep and wake — it isn't switched off just to make flashing easier.
+- **Nothing held together with “glue”**: each problem is fixed inside the native component responsible for it — no extra background daemons, wrapper layers or mystery black-box patches.
 
 ## What can it do now?
 
