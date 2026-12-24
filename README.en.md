@@ -17,17 +17,17 @@
 
 ## What is this project?
 
-**In short: an Android 17 + Linux 6.18 bring-up base that uses the open-source ecosystem to squeeze the real limits out of the Lenovo Xiaoxin Pad Pro 12.7 (2023) — not a polished daily-driver ROM, and not a "boots and lights up" demo, but a clean foundation that keeps pushing the hardware further.**
+**In short: using the open-source ecosystem to squeeze the real limits out of the Lenovo Xiaoxin Pad Pro 12.7 (2023) — a clean Android 17 + Linux 6.18 bring-up base that keeps pushing the hardware further.**
 
-The official software for this tablet no longer receives new Android versions. The **mission** of this project is to lean on the open-source ecosystem as far as possible — Linux 6.18, AOSP, Mesa Turnip / freedreno, JamesDSP, `v4l2_codec2` and every driver source we can get publicly — to unlock what this screen, these four speakers, the Adreno 650 GPU and both cameras can really do: 144 Hz HDR10+, native AIDL audio effects, an open GPU and 64-bit media pipeline, and 24-patch color-calibrated open cameras. Every link is verified on the real device, fixes live inside the native component responsible for them, and every step leaves checkable evidence.
+The official software no longer gets new Android versions. Our **mission** is to use open components like Linux 6.18, AOSP, Mesa Turnip, JamesDSP and `v4l2_codec2` to unlock what this tablet's screen, speakers, GPU and cameras can really do — not to stop at "it boots and lights up".
 
-Three things we value most:
+Three ground rules:
 
-- **Full end-to-end bring-up (actually hitting the hardware limits)**: from screen, touch and sound to Wi‑Fi, keyboard, stylus, cover and camera, every link runs on the real device — the goal is to reach the real ceiling of the hardware and open stack, not to settle for "good enough".
-- **Security really switched on (SELinux)**: pushing hardware harder shouldn't come from turning security off. Permissions are filled in one by one, and enforcing mode stays on through boot, restart, sleep and wake.
-- **No glue holding it together**: every problem is fixed inside the native component responsible for it — no extra background daemons, wrapper layers or mystery black-box patches. Hardware capability should come from the native open stack, not from layers of glue.
+- **Full end-to-end bring-up**: every piece of hardware runs on the real device, pushing to its real ceiling rather than settling for "good enough".
+- **SELinux enforcing**: stays Enforcing through boot, restart, sleep and wake — no switching security off for convenience.
+- **No glue layer**: problems are fixed inside native components — no background daemons, wrapper layers or black-box patches.
 
-> So if you are looking for a ready-to-use daily-driver custom ROM, that is not this project's current goal. If you want to keep digging into this hardware's open-source potential, or port, research and build on top of it, this gives you a clean starting point, reusable patches and verifiable evidence.
+It is not a ready-to-use daily-driver ROM; it is for people who want to push the hardware further, port or build on top of it.
 
 ## Highlights: what we pulled off
 
