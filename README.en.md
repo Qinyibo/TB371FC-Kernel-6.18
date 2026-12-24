@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/readme/hero.en.svg" width="100%" alt="TB371FC Kernel 6.18 — Android 17 + Linux 6.18 for Lenovo Xiaoxin Pad Pro 12.7: SELinux Enforcing, 144 Hz HDR10+ display, four speakers with native JamesDSP audio, keyboard, stylus and cover sleep/wake">
+  <img src="./assets/readme/hero.en.svg" width="100%" alt="TB371FC Kernel 6.18 — Android 17 + Linux 6.18 bring-up base for Lenovo Xiaoxin Pad Pro 12.7: open HDR10+ stack, native JamesDSP audio, 24-patch color-calibrated open cameras, SELinux Enforcing, no glue layer">
 </p>
 
 <p align="center">
@@ -17,26 +17,29 @@
 
 ## What is this project?
 
-**In short: bringing a Lenovo Xiaoxin Pad Pro 12.7 (2023) up to Android 17 and Linux 6.18, and making it work as well as it did out of the box.**
+**In short: a clean, portable, reproducible Android 17 + Linux 6.18 bring-up base — the goal is a foundation with as few patches as possible that others can keep porting and building on, not a polished daily-driver ROM.**
 
-The official software for this tablet is no longer getting new Android versions. The **mission** of this project is simple: don't let a perfectly good tablet be left behind. We use open, clean, checkable methods to bring a new system and kernel to it, so the screen, touch, sound, Wi‑Fi, keyboard, stylus, cover and every other piece of hardware keep working — with proof for every step, a way back if something goes wrong, and notes good enough for someone else to reproduce.
+The official software for this Lenovo Xiaoxin Pad Pro 12.7 (2023) no longer receives new Android versions. The **mission** of this project is to leave behind a clean porting base for this tablet: use open, checkable methods to get Android 17 and Linux 6.18 actually running, verify screen, touch, sound, Wi‑Fi, keyboard, stylus and cover on the real device one by one, and keep every fix inside the native component responsible for it. Every step leaves reproducible notes and evidence, so the next person can continue porting, fix issues or turn it into their own system instead of starting from a tangle.
 
-Three things we care about:
+Three things we value most:
 
-- **The whole tablet really works**: from the screen, touch and sound to Wi‑Fi, keyboard, stylus, cover and camera, every part is tested on the real device.
-- **Security is really on**: the system's security protection (SELinux) stays in full enforcing mode after startup, restart, sleep and wake — it isn't switched off just to make flashing easier.
-- **Nothing held together with “glue”**: each problem is fixed inside the native component responsible for it — no extra background daemons, wrapper layers or mystery black-box patches.
+- **Full end-to-end bring-up (proof the base actually holds)**: from screen, touch and sound to Wi‑Fi, keyboard, stylus, cover and camera, every link is tested on the real device — showing the whole porting route works, not just one feature lighting up.
+- **Security really switched on (SELinux)**: a base worth reusing shouldn't take the shortcut of turning security off. Permissions are filled in one by one, and enforcing mode stays on through boot, restart, sleep and wake.
+- **No glue holding it together**: every problem is fixed inside the native component responsible for it — no extra background daemons, wrapper layers or mystery black-box patches. Fewer, cleaner patches make it easier for others to pick up and port.
 
-## What can it do now?
+> So if you are looking for a ready-to-use daily-driver custom ROM, that is not this project's current goal. If you want to port, research or build on top of it, this gives you a clean starting point, reusable patches and verifiable evidence.
 
-- **Reliable boot**: the occasional black-screen hang at startup is fixed; **60 out of 60** repeated restarts passed.
-- **Security turned on**: the system's security protection (SELinux) stays in enforcing mode through cold boot, restart, sleep and wake.
-- **Display**: smooth 144 Hz screen, HDR video and 10-bit color support.
-- **Sound**: all four speakers work, and the built-in audio processing runs without stutter.
-- **Video**: hardware decoding/encoding works; HDR videos on Bilibili play properly.
-- **Smoothness**: app-launch animations are cleaner, and high-refresh scrolling feels better.
-- **Keyboard & cover**: the magnetic keyboard and touchpad work; **closing the cover sleeps the tablet and opening it wakes the screen** — fixed.
-- **Other accessories**: stylus, USB network sharing, file transfer, camera, flash, Wi‑Fi and Bluetooth all work.
+## Highlights: what we pulled off
+
+- **Open-source HDR10+ end to end**: not just an HDR badge — from Venus V4L2 decode and SurfaceFlinger composition to HWC04/DPU output, HDR10 / HLG / HDR10+ metadata, 10-bit AB30, DSPP GC/Gamma and 8bpc dithering all run through the open stack; the panel reports `[2,3,4]` and 420.0 / 0.323 nits, Bilibili HDR plays in true color, with no closed Dolby / QTI HDR stack.
+- **Native AIDL JamesDSP audio effects**: dedicated hookup for the 4× TFA9894 speakers, `Effect ID 19` (POST_PROC, Volume::NONE), idle convBench thread removed; playback standby avg 1.10 ms, max 4.44 ms, zero underruns — four-speaker effects run inside the native AIDL audio framework.
+- **Modern open GPU stack**: Mesa 26.3.3 Turnip / freedreno replaces the closed Adreno userspace — Vulkan 1.3.363 (190 extensions), 60 EGL configs including 10-bit RGBA_1010102; after V22 disabled the full-screen launch blur, startup jank dropped from 1.78% to 0.33% / 0.56%.
+- **Native 64-bit media + HEVC Main hardware encode**: 64-bit `mediaserver64` + AOSP `v4l2_codec2`; HEVC Main 16/16 and AVC 10/10 encode-decode round trips pass (max error 1); Venus V17/V18 fixes the fake 128×128 resolution caused by CSD/flush, and 4K HDR playback in Bilibili starts properly; no closed QTI OMX components.
+- **Native PowerHAL V7 + ADPF scheduling**: in-house AIDL PowerHAL + `powerhint.json`, 6 modes, CPU/GPU ADPF session hints, thread-level uclamp, W11 GPU devfreq 20 ms / 45 / 12 — performance and power scheduling run through native components.
+- **SELinux truly enforcing**: stays Enforcing through cold boot, second reboot, sleep and wake; `KDEVTMPFS_AVC=0`, zero new tombstones; the remaining 8 non-app denials wait for a minimal V26 policy patch — no temporary permissive fudge.
+- **No glue + boot stability**: W10-FINAL fixes the startup black screen and DRAM throughput collapse, **60/60** ACK→ACK reboot rounds passed; W12 fixes POGO keyboard offline false reports and ghost cursor; V23 Hall cover passed 6 consecutive SLEEP/WAKE rounds; drivers and userspace are almost entirely open source — no background daemons, wrappers or black-box patches.
+- **Open-source dual cameras + 24-patch color-chart calibration**: both cameras are fully open (AOSP 17 native dual-camera AIDL V4 Camera Provider + project source); S5K4H7 rear and HI1339 front both process RAW10 directly. A **24-color chart** (4 neutral patches rear / 6 neutral zones front) drives statistical fitting for white balance + 3×3 CCM + soft highlight roll-off + sRGB LUT; photos and video share one software ISP, with no closed QTI camera stack. Calibration scripts and statistics are public and reproducible.
+- **Full accessory chain working**: touch + active stylus, magnetic keyboard/touchpad, Hall cover open/close, USB tethering / MTP / PTP, native dual-camera AIDL + flash, Wi‑Fi / Bluetooth and more.
 
 ## Hardware, drivers and open-source status
 
@@ -50,7 +53,7 @@ Three things we care about:
 | Touch + active stylus | `nt36523_ts.ko` (Novatek SPI), `tb371fc_gt9772.ko`, AP500U stylus protocol (`0x7B` enable) | Android native input | 🟢 Open; touch controller firmware `novatek_ts_*.bin` is closed firmware |
 | Wi‑Fi + Bluetooth · QCA6390 | `ath11k` / `ath11k_pci`, `mac80211`, `hci_qca` / `btqca` / `hci_uart` | AOSP `wpa_supplicant`, Bluetooth AIDL HAL | 🟢 Open; Wi‑Fi/BT firmware (`amss.bin`, `board-2.bin`, `m3.bin`, `htbtfw20.tlv`, `htnv20.bin`) are closed firmware |
 | Audio · 4× TFA9894 + WCD938x + LPASS | ASoC QDSP6 / APR, `snd-soc-tfa98xx.ko`, board audio patches | AOSP AIDL Audio HAL + JamesDSP native AIDL effects | 🟢 Open; tuning container `tfa98xx_QS.cnt` and ADSP firmware are closed firmware |
-| Camera · rear S5K4H7 + front HI1339 | `qcom-camss`, `i2c-qcom-cci`, `s5k4h7.ko`, `hi1339_raw.ko` | AOSP 17 native dual-camera AIDL V4 provider (project source) | 🟢 Open; `CAMERA_ICP.elf` is closed firmware |
+| Camera · rear S5K4H7 + front HI1339 | `qcom-camss`, `i2c-qcom-cci`, `s5k4h7.ko`, `hi1339_raw.ko` | AOSP 17 native dual-camera AIDL V4 provider (project source, RAW10 + 24-patch calibrated software ISP) | 🟢 Open; `CAMERA_ICP.elf` is closed firmware |
 | Video codec · Venus VPU | `venus` / V4L2 driver (V12/V17/V18 fixes) | AOSP `v4l2_codec2` + project `tb371fc_codec2_venus` | 🟢 Open; VPU firmware `venus.mdt` / `venus.b*` is closed firmware (no closed QTI OMX stack) |
 | USB / Type‑C / charging | DWC3, TCPM, PM8150B, FSA4480, PS5169, SMB1396 PPS, MM8013 gauge | AOSP USB HAL, ConfigFS gadget | 🟢 Fully native open source |
 | Power / thermal / backlight / LEDs / flash / keys | SPMI/RPMh, regulator, RTC, thermal, KTZ8866 backlight, `leds-qcom-flash`, GPIO keys | Native AIDL Power / Thermal / Health / Lights HAL | 🟢 Open |
@@ -66,7 +69,7 @@ Three things we care about:
 2. Check them against `SHA256SUMS.txt` on that page to make sure the download is complete.
 3. Follow the flashing notes in the project. **Only for the Xiaoxin Pad Pro 12.7 (2023)**. Keep a recoverable copy before flashing; flashing carries a risk of bricking and data loss.
 
-> Version numbers, checksums, change history and flashing notes live in the collapsible section below and in the [documentation archive](https://github.com/Qinyibo/TB371FC-Kernel-6.18/blob/android-17/docs/a17-20261222/README.md). Regular users can start with “What can it do now?” above.
+> Version numbers, checksums, change history and flashing notes live in the collapsible section below and in the [documentation archive](https://github.com/Qinyibo/TB371FC-Kernel-6.18/blob/android-17/docs/a17-20261222/README.md). Regular users can start with “Highlights” above.
 
 ## What's still not finished
 
