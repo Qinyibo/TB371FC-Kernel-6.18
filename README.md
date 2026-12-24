@@ -45,6 +45,7 @@ Lenovo TB371FC（小新 Pad Pro 12.7 2023 / 高通 SM8250-AC `kona` / `spinel`�
 | `system-S04-SHADE47-79b9d64c.img` | 当前 `system_a`（S04-SHADE47） | 1,329,352,704 | `79b9d64c74b8d5d24a8e319fa58b614b8ef8112f13e208af6d042ccd4e2502cd` |
 | `boot-W12-POGOFIX-v2-140878e0.img` | `boot_a` 直接回退 / Permissive 回退候选 | 31,690,752 | `140878e0b7bc8452cdb7c7e5bd87fe26d4b12651b10fb1e9c0241be076123a4c` |
 | `vendor-V24-ENFORCE-b93a3fde.img` | `vendor_a` 直接回退 | 111,812,608 | `b93a3fde67efa6da569f4ee46ba36d5dd549b5d969d37e50a80bd52c22f82c07` |
+| `system-MEDIA32-HDR10P2-SF10-28978187.img` | `system_a` 回退（S03） | 1,329,352,704 | `289781872df1b479f399ab9c67202085c951a7bc91f76b5f7bc6620890c37bb9` |
 | `dtbo_a.img` | 当前设备 `dtbo_a`（未变） | 25,165,824 | `c1000d95b0177df0f52b93a941352b42a6aaf6c8c64c2b4653778ac26cedd372` |
 | `vbmeta_a.img` / `vbmeta_system_a.img` | 当前 A 槽 vbmeta 备份（未变） | 各 65,536 | `5faf802f…` / `848f04a7…` |
 | `SHA256SUMS.txt` | 上述资产校验清单 | — | 见 Release 附件 |
