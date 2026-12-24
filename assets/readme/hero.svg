@@ -16,12 +16,12 @@
   <rect x="0.5" y="0.5" width="1199" height="399" rx="23.5" fill="none" stroke="#222A33" stroke-width="1"/>
 
   <!-- left: identity -->
-  <g id="title-block" transform="translate(56 42)">
+  <g id="title-block" transform="translate(56 38)">
     <text x="0" y="0" fill="#7EE787" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="600" letter-spacing="1.6">TB371FC · KERNEL 6.18 BRING-UP</text>
-    <text x="0" y="74" fill="#F4F1EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="74" font-weight="750" letter-spacing="-1.5">TB371FC</text>
-    <text x="0" y="142" fill="#F4F1EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="74" font-weight="750" letter-spacing="-1.5">Kernel 6.18</text>
-    <text x="0" y="186" fill="#D0D7DE" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="22" font-weight="500">Linux 6.18 / ACK 6.18.65 · Android 17 QPR2</text>
-    <text x="0" y="216" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="21">SM8250-AC · Lenovo Xiaoxin Pad Pro 12.7 (2023)</text>
+    <text x="0" y="70" fill="#F4F1EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="74" font-weight="750" letter-spacing="-1.5">TB371FC</text>
+    <text x="0" y="136" fill="#F4F1EA" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="74" font-weight="750" letter-spacing="-1.5">Kernel 6.18</text>
+    <text x="0" y="178" fill="#D0D7DE" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="22" font-weight="500">Linux 6.18 / ACK 6.18.65 · Android 17 QPR2</text>
+    <text x="0" y="208" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" font-size="21">SM8250-AC · Lenovo Xiaoxin Pad Pro 12.7 (2023)</text>
   </g>
 
   <!-- right: real boot-log proof (W10-FINAL) -->
@@ -37,27 +37,27 @@
 
   <!-- proof strip -->
   <g id="proof-strip">
-    <line x1="56" y1="252" x2="1144" y2="252" stroke="#222A33" stroke-width="1.5"/>
+    <line x1="56" y1="266" x2="1144" y2="266" stroke="#222A33" stroke-width="1.5"/>
 
-    <g transform="translate(56 280)">
+    <g transform="translate(56 286)">
       <text x="0" y="42" fill="#F4F1EA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="42" font-weight="700">60/60</text>
       <text x="0" y="76" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19">ACK→ACK reboots</text>
     </g>
-    <line x1="292" y1="274" x2="292" y2="364" stroke="#222A33" stroke-width="1.5"/>
+    <line x1="292" y1="282" x2="292" y2="368" stroke="#222A33" stroke-width="1.5"/>
 
-    <g transform="translate(310 280)">
+    <g transform="translate(310 286)">
       <text x="0" y="42" fill="#7EE787" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="38" font-weight="700">ENFORCING</text>
       <text x="0" y="76" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19">SELinux · W16 / V25</text>
     </g>
-    <line x1="626" y1="274" x2="626" y2="364" stroke="#222A33" stroke-width="1.5"/>
+    <line x1="626" y1="282" x2="626" y2="368" stroke="#222A33" stroke-width="1.5"/>
 
-    <g transform="translate(644 280)">
+    <g transform="translate(644 286)">
       <text x="0" y="42" fill="#F4F1EA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="42" font-weight="700">6/6</text>
       <text x="0" y="76" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19">Hall SLEEP/WAKE cycles</text>
     </g>
-    <line x1="930" y1="274" x2="930" y2="364" stroke="#222A33" stroke-width="1.5"/>
+    <line x1="930" y1="282" x2="930" y2="368" stroke="#222A33" stroke-width="1.5"/>
 
-    <g transform="translate(948 280)">
+    <g transform="translate(948 286)">
       <text x="0" y="42" fill="#F4F1EA" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="42" font-weight="700">v0.2.0</text>
       <text x="0" y="76" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19">latest release</text>
     </g>
