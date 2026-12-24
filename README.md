@@ -31,15 +31,12 @@
 
 ## 核心亮点：我们做到了什么？
 
-- **开源 HDR10+ 全链路**：不是只亮一个 HDR 图标——从 Venus V4L2 解码、SurfaceFlinger 合成到 HWC04/DPU 输出，HDR10 / HLG / HDR10+ 元数据、10 位 AB30、DSPP GC/Gamma、8bpc 抖动全部走开源栈；内屏实测上报 `[2,3,4]`、420.0 / 0.323 nits，B 站 HDR 真彩正常播放，不依赖闭源 Dolby / QTI HDR 栈。
-- **JamesDSP 原生 AIDL 音效适配**：4× TFA9894 扬声器专属挂载，`Effect ID 19`（POST_PROC、Volume::NONE），去掉后台空转的 convBench 线程；播放待机均值 1.10 ms、最大 4.44 ms、零欠载，四扬声器音效真正跑在原生 AIDL 音频框架里。
-- **现代开源 GPU 栈**：Mesa 26.3.3 Turnip / freedreno 取代闭源 Adreno 用户态，Vulkan 1.3.363（190 个扩展）、EGL 60 个配置含 10 位 RGBA_1010102；V22 关闭启动全屏模糊后启动 jank 从 1.78% 降到 0.33% / 0.56%。
-- **原生 64 位媒体 + HEVC Main 硬编**：64 位 `mediaserver64` + AOSP `v4l2_codec2`，HEVC Main 16/16、AVC 10/10 帧编码回解通过（最大误差 1）；Venus V17/V18 修复 CSD/flush 导致的 128×128 假分辨率，B 站 HDR 真彩 4K 起播正常；无 QTI OMX 闭源组件。
-- **原生 PowerHAL V7 + ADPF 调度**：自研 AIDL PowerHAL + `powerhint.json`，6 种模式、CPU/GPU ADPF 会话提示、线程级 uclamp、W11 GPU devfreq 20 ms / 45 / 12；性能释放与省电调度走原生组件。
-- **SELinux 真正强制开启**：冷启动、二次重启、休眠唤醒均保持 Enforcing，`KDEVTMPFS_AVC=0`、零新增 tombstone；剩余 8 条非 App 策略拒绝待 V26 最小补齐，不靠临时 permissive 糊弄。
-- **无胶水层 + 启动稳定性**：W10-FINAL 根治启动黑屏与 DRAM 吞吐坍塌，连续 **60/60 轮** ACK→ACK 重启通过；W12 修复 POGO 键盘离线误报与幽灵鼠标光标；V23 霍尔保护套实测 6 轮连续 SLEEP/WAKE；驱动与用户态几乎全开源，不靠常驻守护进程、包装层或黑盒补丁。
-- **开源双摄 + 24 色色卡校色**：前后摄全开源实现（AOSP 17 原生双摄 AIDL V4 Camera Provider + 项目源码），S5K4H7 后摄与 HI1339 前摄都直接处理 RAW10 出图；用 **24 色色卡**（后摄 4 个中性色块 / 前摄 6 个中性区域）统计拟合做白平衡 + 3×3 色彩校正矩阵（CCM）+ 高光滚降 + sRGB LUT，拍照与录像共用同一套软件 ISP，不依赖闭源 QTI 相机栈；校色脚本与统计结果全部公开、可复现。
-- **外设全链路可用**：触控 + 主动手写笔、磁吸键盘/触控板、霍尔保护套开合盖、USB 网络共享 / MTP / PTP、原生双摄 AIDL + 闪光灯、Wi‑Fi / 蓝牙等全部可用。
+- **开源 HDR10+ 全链路**：从视频解码、合成到屏幕输出全部走开源实现，144 Hz 10 位色和 HDR10 / HDR10+ / HLG 都真实生效，B 站 HDR 视频正常播放，不依赖闭源 HDR 栈。
+- **JamesDSP 原生音效**：四个扬声器接入了原生 AIDL 音效框架，播放稳定不卡顿，音效来自原生组件而不是外挂。
+- **开源 GPU + 64 位硬件编解码**：用 Mesa Turnip / freedreno 开源驱动替代闭源 GPU 用户态；64 位媒体链路支持 HEVC 硬件编码，B 站 HDR 4K 起播正常，不用闭源 OMX。
+- **开源双摄 + 24 色色卡校色**：前后摄都走开源实现，直接处理 RAW10 原始数据，用 24 色色卡做白平衡和色彩校正，拍照与录像共用同一套软件 ISP，不依赖闭源相机栈。
+- **原生性能与调度**：自研 AIDL PowerHAL + ADPF 调度，性能与省电策略都走原生组件，高刷和启动动画更顺滑。
+- **SELinux 强制开启 + 无胶水层**：开机、重启、休眠唤醒后都保持 Enforcing，不靠常驻守护进程、包装层或黑盒补丁；启动黑屏修复后连续 60/60 次重启通过，键盘、手写笔、保护套、USB、Wi‑Fi / 蓝牙等外设全部可用。
 
 ## 硬件、驱动与开源情况
 

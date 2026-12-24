@@ -31,15 +31,12 @@ Three things we value most:
 
 ## Highlights: what we pulled off
 
-- **Open-source HDR10+ end to end**: not just an HDR badge — from Venus V4L2 decode and SurfaceFlinger composition to HWC04/DPU output, HDR10 / HLG / HDR10+ metadata, 10-bit AB30, DSPP GC/Gamma and 8bpc dithering all run through the open stack; the panel reports `[2,3,4]` and 420.0 / 0.323 nits, Bilibili HDR plays in true color, with no closed Dolby / QTI HDR stack.
-- **Native AIDL JamesDSP audio effects**: dedicated hookup for the 4× TFA9894 speakers, `Effect ID 19` (POST_PROC, Volume::NONE), idle convBench thread removed; playback standby avg 1.10 ms, max 4.44 ms, zero underruns — four-speaker effects run inside the native AIDL audio framework.
-- **Modern open GPU stack**: Mesa 26.3.3 Turnip / freedreno replaces the closed Adreno userspace — Vulkan 1.3.363 (190 extensions), 60 EGL configs including 10-bit RGBA_1010102; after V22 disabled the full-screen launch blur, startup jank dropped from 1.78% to 0.33% / 0.56%.
-- **Native 64-bit media + HEVC Main hardware encode**: 64-bit `mediaserver64` + AOSP `v4l2_codec2`; HEVC Main 16/16 and AVC 10/10 encode-decode round trips pass (max error 1); Venus V17/V18 fixes the fake 128×128 resolution caused by CSD/flush, and 4K HDR playback in Bilibili starts properly; no closed QTI OMX components.
-- **Native PowerHAL V7 + ADPF scheduling**: in-house AIDL PowerHAL + `powerhint.json`, 6 modes, CPU/GPU ADPF session hints, thread-level uclamp, W11 GPU devfreq 20 ms / 45 / 12 — performance and power scheduling run through native components.
-- **SELinux truly enforcing**: stays Enforcing through cold boot, second reboot, sleep and wake; `KDEVTMPFS_AVC=0`, zero new tombstones; the remaining 8 non-app denials wait for a minimal V26 policy patch — no temporary permissive fudge.
-- **No glue + boot stability**: W10-FINAL fixes the startup black screen and DRAM throughput collapse, **60/60** ACK→ACK reboot rounds passed; W12 fixes POGO keyboard offline false reports and ghost cursor; V23 Hall cover passed 6 consecutive SLEEP/WAKE rounds; drivers and userspace are almost entirely open source — no background daemons, wrappers or black-box patches.
-- **Open-source dual cameras + 24-patch color-chart calibration**: both cameras are fully open (AOSP 17 native dual-camera AIDL V4 Camera Provider + project source); S5K4H7 rear and HI1339 front both process RAW10 directly. A **24-color chart** (4 neutral patches rear / 6 neutral zones front) drives statistical fitting for white balance + 3×3 CCM + soft highlight roll-off + sRGB LUT; photos and video share one software ISP, with no closed QTI camera stack. Calibration scripts and statistics are public and reproducible.
-- **Full accessory chain working**: touch + active stylus, magnetic keyboard/touchpad, Hall cover open/close, USB tethering / MTP / PTP, native dual-camera AIDL + flash, Wi‑Fi / Bluetooth and more.
+- **Open-source HDR10+ end to end**: video decode, composition and display output all run on open implementations; 144 Hz 10-bit color and HDR10 / HDR10+ / HLG really work, Bilibili HDR plays properly, with no closed HDR stack.
+- **Native JamesDSP audio**: all four speakers are wired into the native AIDL audio framework — stable playback, effects from native components rather than add-ons.
+- **Open GPU + 64-bit hardware codec**: Mesa Turnip / freedreno replaces the closed GPU userspace; the 64-bit media pipeline does HEVC hardware encoding and 4K HDR starts properly in Bilibili — no closed OMX.
+- **Open dual cameras + 24-patch color-chart calibration**: both cameras are open and process RAW10 directly; a 24-color chart drives white balance and color correction, photos and video share one software ISP, with no closed camera stack.
+- **Native performance & scheduling**: in-house AIDL PowerHAL + ADPF scheduling handles performance and power policy; high-refresh scrolling and launch animations feel smoother.
+- **SELinux Enforcing + no glue**: Enforcing stays on through boot, restart, sleep and wake — no background daemons, wrapper layers or black-box patches; after the boot black-screen fix, 60/60 repeated restarts passed, and keyboard, stylus, cover, USB, Wi‑Fi / Bluetooth and other accessories all work.
 
 ## Hardware, drivers and open-source status
 
