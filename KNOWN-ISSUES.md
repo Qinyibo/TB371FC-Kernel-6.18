@@ -1,4 +1,28 @@
-# TB371FC 已知问题清单（截至 2026-12-17 归档）
+# TB371FC 已知问题清单（最新更新 2026-12-22；2026-12-17 历史归档保留在后）
+
+> **最新状态（2026-12-22，实装 `W16-ENFORCE` + `V25-ENFORCE` + `S04-SHADE47`，Android 17 QPR2 / ACK 6.18.65，SELinux Enforcing）**
+>
+> **已修复并真机验证**
+> - `#48` F2FS：`/data` fstab 加标准 `check`（私有仓 `c5756ff`），121/121 模块 ID 一致、跨过历史复发窗口。
+> - `#HALL` 霍尔传感器保护套（**V23-HALL**，已修复）：`sensors-multihal-hall-lid.patch` 在既有 sensors multihal 内通过 `/dev/uinput` 创建 `TB371FC Hall Lid Switch`（`EV_SW/SW_LID`），由 `bu52053nvx`（type 33171002）驱动；Pass 2 实测 **6 轮连续 SLEEP/WAKE**（合盖 `SW_LID=1 → SLEEP reason=lid_switch`；开盖 `SW_LID=0 → WAKE reason=WAKE_REASON_LID`）；`AVC_HALL=0`、零新增守护进程/零 root。**待机主主观体感确认及长时间 s2idle 深睡后开盖唤醒（未测）**。V23-HALL vendor `cd29371b…`。
+> - **启动偶发黑屏挂死 / DRAM 吞吐坍塌**（W10-FINAL）：`0011`+`0012` 提前停掉 bootloader 遗留双 DSI continuous splash；`W09-HALT-EARLY` 30/30 + `W10-FINAL` 30/30 = 连续 60/60 轮 ACK→ACK 重启通过。
+> - **W11-DEVFREQ**（`0013`，GPU devfreq 20 ms/45/12，10/10 重启通过）；**W12-POGOFIX**（`0014`，POGO 键盘离线误报/开机鼠标光标/误判硬键盘，实插键盘自动重绑验证通过）。
+> - **V19-POWERV2 → V20-MESA2633 → V21-MESA2633-ADPF2**（PowerHAL V7+ADPF、Mesa 26.3.3、Vulkan 1.3.363/190 扩展、EGL 60 配置）；**V22-NOLAUNCHBLUR**（`config_enableAppLaunchBlur=false`，启动 jank 1.78%→0.33%/0.56%，SCRIM_FOUND=0）。
+> - 早期已验：`#MEDIA32`、`#19` HEVC Main 硬编（V11，16/16 HEVC + 10/10 AVC）、`#23/#24` HDR/HDR10+/HWC04 420.0/0.323 nits/JamesDSP、`#17` EGL 10 位/Mesa、`#47` 通知栏内屏下拉（S04-SHADE47 6/6）、`#03/#07/#35/#34/#01/#26/#39/#40/#32` 等；P2 图形/多媒体与 P3 外设/硬件（除 `#HALL` 现已修复）已按机主意见暂结。
+> - **SELinux Enforcing（W16-ENFORCE + V25-ENFORCE）**：真冷启动 `42.5 s` + 二次真实重启 `28.4 s` + 休眠/唤醒 `Enforcing` 全通过；`KDEVTMPFS_AVC=0`、零新增 tombstone（64→64）、303 项服务；`boot_a` `dbee83c3…`（31,686,656 B）、`vendor_a` `09c1218b…`（111,837,184 B）、`system_a` `79b9d64c…`（1,329,352,704 B）。
+> - **最新发行版**：`v0.2.0-enforce-20261222`（镜像附件：W16-ENFORCE / V25-ENFORCE / S04-SHADE47 + 回退 W12-POGOFIX-v2 / V24-ENFORCE + dtbo/vbmeta/SHA256SUMS）。
+>
+> **仍开放 / 待现场或人工确认**
+> - `#HALL`：机主日常开合盖体感、**长时间 s2idle 深睡后开盖唤醒**（未测）；`#47`：真实镜像投屏前/中/后三阶段人工复核（内屏下拉已通过）；`#08D`：无线 ADB 拔线长睡（>10–60 分钟）3 轮与耗电（短睡 W02+V12 已过）。
+> - `#10C`：PPS/SMB1396 维持 `enable=N`（按机主要求暂停）；`#24` Widevine/受保护内容、4K120 等按 P2 暂结，不推定所有片源/DRM 等级；USB 3.x 直连超出范围。
+> - SELinux V26 待补 8 条去重非 App `permissive=0` 拒绝（`vendor_tb_qseecomd dac_override`、`aconfigd_mainline metadata getattr`、`gpio-keys wakeup3`、`storaged sysfs`×2、`hal_fingerprint_default`/`mediaswcodec`/`system_server` 读 prop）——不影响当前 Enforcing 通过状态，不盲目放宽 `neverallow`。
+> - `Launcher3` 未创建活跃 ADPF `HintSession`、`3×` 高频打断残留 `LAUNCHER_APP_CLOSE_TO_HOME` 超帧、历史 F2FS 受损两包等独立项保留；`#44` 长期稳定性 / `#46` 跨开发者复刻仍在推进。
+>
+> 详细证据与归档：[android-17 `docs/a17-20261222/README.md`](https://github.com/Qinyibo/TB371FC-Kernel-6.18/blob/android-17/docs/a17-20261222/README.md)、[W10-FINAL](https://github.com/Qinyibo/TB371FC-Kernel-6.18/blob/android-17/docs/a17-20261222-w10-final/README.md)、[P2/P3 增量（含 V23-HALL）](https://github.com/Qinyibo/TB371FC-Kernel-6.18/blob/android-17/docs/a17-20261222-p2p3/README.md)；W13–W16 过程记录在私有仓与交接文档 `HANDOFF-20261222.md`。
+>
+> ---
+>
+> **以下为 2026-12-17 历史清单（原样保留）**
 
 状态说明：已验 = 真机验证通过；待推进 = 有分析/候选但仍需修复或现场验证；受阻 = 缺硬件/现场条件或专项授权/构建环境。
 
