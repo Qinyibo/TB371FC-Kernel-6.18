@@ -31,7 +31,7 @@ It is not a ready-to-use daily-driver ROM; it is for people who want to push the
 
 ## Highlights
 
-- **Open HDR10+ end to end**: 144 Hz, 10-bit color, HDR10 / HDR10+ / HLG from decode to display — all open source; Bilibili HDR videos just play.
+- **Open HDR10+ end to end**: 144 Hz, 10-bit color (8-bit + dithering, the stock native approach), HDR10 / HDR10+ / HLG from decode to display — all open source; Bilibili HDR videos just play.
 - **Native JamesDSP audio**: all four speakers hook straight into the system's native audio framework — stable, no stutter, no add-ons.
 - **Open GPU + hardware codec**: open drivers run the Adreno 650; 64-bit hardware codec handles HEVC, and 4K HDR starts fine in Bilibili.
 - **Open dual cameras + 24-color chart calibration**: both cameras are open and read RAW10 directly; a 24-color chart corrects white balance and color so photos and video look consistent and natural.
@@ -46,7 +46,7 @@ It is not a ready-to-use daily-driver ROM; it is for people who want to push the
 | --- | --- | --- | --- |
 | CPU / RAM / UFS storage | Linux 6.18 / ACK 6.18.65 scheduler, cpufreq, `ufs-qcom`, `sdhci-msm` | AOSP native | 🟢 Open (GPL-2.0 kernel) |
 | GPU · Adreno 650 | `msm` / freedreno DRM driver, GPU devfreq (W11 tuning) | Mesa 26.3.3 Turnip / freedreno (Vulkan 1.3.363, GLES) | 🟢 Open; GPU microcode `a650_gmu.bin` / `a650_sqe.fw` / `a650_zap.*` are closed firmware |
-| Display · 12.7" 2944×1840 144 Hz (Tianma/BOE) | `panel-novatek-nt36523` + msm DPU/DSI (AB30, 8bpc dither, DSPP GC/Gamma, HDR10+ patches) | `drm_hwcomposer`, `minigbm`, SurfaceFlinger / HWC3 | 🟢 Fully open stack |
+| Display · 12.7" 2944×1840 144 Hz (Tianma/BOE) | `panel-novatek-nt36523` + msm DPU/DSI (AB30, 8bpc dither for 8-bit + dithering 10-bit output, DSPP GC/Gamma, HDR10+ patches) | `drm_hwcomposer`, `minigbm`, SurfaceFlinger / HWC3 | 🟢 Fully open stack |
 | Touch + active stylus | `nt36523_ts.ko` (Novatek SPI), `tb371fc_gt9772.ko`, AP500U stylus protocol (`0x7B` enable) | Android native input | 🟢 Open; touch controller firmware `novatek_ts_*.bin` is closed firmware |
 | Wi‑Fi + Bluetooth · QCA6390 | `ath11k` / `ath11k_pci`, `mac80211`, `hci_qca` / `btqca` / `hci_uart` | AOSP `wpa_supplicant`, Bluetooth AIDL HAL | 🟢 Open; Wi‑Fi/BT firmware (`amss.bin`, `board-2.bin`, `m3.bin`, `htbtfw20.tlv`, `htnv20.bin`) are closed firmware |
 | Audio · 4× TFA9894 + WCD938x + LPASS | ASoC QDSP6 / APR, `snd-soc-tfa98xx.ko`, board audio patches | AOSP AIDL Audio HAL + JamesDSP native AIDL effects | 🟢 Open; tuning container `tfa98xx_QS.cnt` and ADSP firmware are closed firmware |

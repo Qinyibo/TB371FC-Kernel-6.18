@@ -31,7 +31,7 @@
 
 ## 核心亮点
 
-- **开源 HDR10+ 全链路**：144 Hz、10 位色，HDR10 / HDR10+ / HLG 从解码到显示全程开源，B 站 HDR 视频直接能播。
+- **开源 HDR10+ 全链路**：144 Hz、10 位色（8 抖 10，官方原生方案），HDR10 / HDR10+ / HLG 从解码到显示全程开源，B 站 HDR 视频直接能播。
 - **JamesDSP 原生音效**：四扬声器直接接入系统原生音效框架，声音稳、不卡顿，音效不靠外挂。
 - **开源 GPU + 硬件编解码**：开源驱动跑起 Adreno 650，64 位硬件编解码支持 HEVC，B 站 HDR 4K 起播正常。
 - **开源双摄 + 24 色色卡校色**：前后摄全开源，直接处理 RAW10 原始画面，用 24 色色卡校正白平衡和色彩，拍照录像一致自然。
@@ -46,7 +46,7 @@
 | --- | --- | --- | --- |
 | 处理器 / 内存 / UFS 存储 | Linux 6.18 / ACK 6.18.65 原生调度、cpufreq、`ufs-qcom`、`sdhci-msm` | AOSP 原生 | 🟢 开源（内核 GPL-2.0） |
 | GPU · Adreno 650 | `msm` / freedreno DRM 驱动、GPU devfreq（含 W11 调参） | Mesa 26.3.3 Turnip / freedreno（Vulkan 1.3.363、GLES） | 🟢 开源；GPU 微码 `a650_gmu.bin` / `a650_sqe.fw` / `a650_zap.*` 为闭源固件 |
-| 内屏 · 12.7" 2944×1840 144 Hz（天马/BOE） | `panel-novatek-nt36523` + msm DPU/DSI（AB30、8bpc dither、DSPP GC/Gamma、HDR10+ 补丁） | `drm_hwcomposer`、`minigbm`、SurfaceFlinger / HWC3 | 🟢 全栈开源 |
+| 内屏 · 12.7" 2944×1840 144 Hz（天马/BOE） | `panel-novatek-nt36523` + msm DPU/DSI（AB30、8bpc dither 实现 8 抖 10、DSPP GC/Gamma、HDR10+ 补丁） | `drm_hwcomposer`、`minigbm`、SurfaceFlinger / HWC3 | 🟢 全栈开源 |
 | 触控 + 主动手写笔 | `nt36523_ts.ko`（Novatek SPI）、`tb371fc_gt9772.ko`、AP500U 手写笔协议（`0x7B` 启用） | Android 原生输入 | 🟢 开源；触控控制器固件 `novatek_ts_*.bin` 为闭源固件 |
 | Wi‑Fi + 蓝牙 · QCA6390 | `ath11k` / `ath11k_pci`、`mac80211`、`hci_qca` / `btqca` / `hci_uart` | AOSP `wpa_supplicant`、蓝牙 AIDL HAL | 🟢 开源；Wi‑Fi / BT 固件（`amss.bin`、`board-2.bin`、`m3.bin`、`htbtfw20.tlv`、`htnv20.bin`）为闭源固件 |
 | 音频 · 4× TFA9894 + WCD938x + LPASS | ASoC QDSP6 / APR、`snd-soc-tfa98xx.ko`、板级音频补丁 | AOSP AIDL Audio HAL + JamesDSP 原生 AIDL 音效 | 🟢 开源；调音容器 `tfa98xx_QS.cnt` 与 ADSP 固件为闭源固件 |

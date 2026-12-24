@@ -31,7 +31,7 @@
 
 ## ハイライト
 
-- **オープン HDR10+ を全経路で**：144 Hz・10 ビットカラー、HDR10 / HDR10+ / HLG をデコードから表示まで全部オープンで実現。Bilibili の HDR 動画もそのまま再生できます。
+- **オープン HDR10+ を全経路で**：144 Hz・10 ビットカラー（8 ビット＋ディザによる 8 抖 10、公式ネイティブ方式）、HDR10 / HDR10+ / HLG をデコードから表示まで全部オープンで実現。Bilibili の HDR 動画もそのまま再生できます。
 - **JamesDSP ネイティブ音効**：4 つのスピーカーをシステムのネイティブ音効フレームワークに直結。安定して引っかからず、外付けに頼りません。
 - **オープン GPU + ハードウェアコーデック**：オープンドライバーで Adreno 650 を動かし、64 ビットハードウェアコーデックが HEVC に対応。Bilibili の HDR 4K も問題なく再生開始します。
 - **オープン両カメラ + 24 色カラーチャート校正**：前後カメラともオープンで RAW10 を直接処理。24 色カラーチャートでホワイトバランスと色を補正し、写真も動画も自然で一貫した色に。
@@ -46,7 +46,7 @@
 | --- | --- | --- | --- |
 | CPU / メモリ / UFS ストレージ | Linux 6.18 / ACK 6.18.65 標準スケジューラ、cpufreq、`ufs-qcom`、`sdhci-msm` | AOSP 標準 | 🟢 オープン（カーネル GPL-2.0） |
 | GPU · Adreno 650 | `msm` / freedreno DRM ドライバー、GPU devfreq（W11 調整） | Mesa 26.3.3 Turnip / freedreno（Vulkan 1.3.363、GLES） | 🟢 オープン。GPU マイクロコード `a650_gmu.bin` / `a650_sqe.fw` / `a650_zap.*` は閉じたファームウェア |
-| 内蔵ディスプレイ · 12.7" 2944×1840 144 Hz（Tianma/BOE） | `panel-novatek-nt36523` + msm DPU/DSI（AB30、8bpc dither、DSPP GC/Gamma、HDR10+ パッチ） | `drm_hwcomposer`、`minigbm`、SurfaceFlinger / HWC3 | 🟢 全スタックオープン |
+| 内蔵ディスプレイ · 12.7" 2944×1840 144 Hz（Tianma/BOE） | `panel-novatek-nt36523` + msm DPU/DSI（AB30、8bpc dither による 8 抖 10、DSPP GC/Gamma、HDR10+ パッチ） | `drm_hwcomposer`、`minigbm`、SurfaceFlinger / HWC3 | 🟢 全スタックオープン |
 | タッチ + アクティブペン | `nt36523_ts.ko`（Novatek SPI）、`tb371fc_gt9772.ko`、AP500U ペンプロトコル（`0x7B` 有効化） | Android 標準入力 | 🟢 オープン。タッチコントローラーのファームウェア `novatek_ts_*.bin` は閉じたファームウェア |
 | Wi‑Fi + Bluetooth · QCA6390 | `ath11k` / `ath11k_pci`、`mac80211`、`hci_qca` / `btqca` / `hci_uart` | AOSP `wpa_supplicant`、Bluetooth AIDL HAL | 🟢 オープン。Wi‑Fi/BT ファームウェア（`amss.bin` 等）は閉じたファームウェア |
 | オーディオ · 4× TFA9894 + WCD938x + LPASS | ASoC QDSP6 / APR、`snd-soc-tfa98xx.ko`、ボード音声パッチ | AOSP AIDL Audio HAL + JamesDSP ネイティブ AIDL 音効 | 🟢 オープン。調整データ `tfa98xx_QS.cnt` と ADSP ファームウェアは閉じたファームウェア |

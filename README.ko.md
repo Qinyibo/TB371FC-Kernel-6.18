@@ -31,7 +31,7 @@
 
 ## 핵심 하이라이트
 
-- **오픈 HDR10+ 전 구간**: 144 Hz·10비트 색상, HDR10 / HDR10+ / HLG를 디코딩부터 화면 출력까지 전부 오픈소스로 구현했습니다. Bilibili HDR 영상도 그냥 재생됩니다.
+- **오픈 HDR10+ 전 구간**: 144 Hz·10비트 색상(8비트 + 디더링 = 8抖10, 공식 네이티브 방식), HDR10 / HDR10+ / HLG를 디코딩부터 화면 출력까지 전부 오픈소스로 구현했습니다. Bilibili HDR 영상도 그냥 재생됩니다.
 - **JamesDSP 네이티브 음향**: 4개 스피커가 시스템의 네이티브 음향 프레임워크에 바로 연결됩니다. 안정적이고 끊기지 않으며, 외부 도구에 기대지 않습니다.
 - **오픈 GPU + 하드웨어 코덱**: 오픈 드라이버로 Adreno 650을 돌리고, 64비트 하드웨어 코덱이 HEVC를 지원합니다. Bilibili HDR 4K도 문제없이 시작됩니다.
 - **오픈 듀얼 카메라 + 24색 컬러차트 캘리브레이션**: 전·후면 카메라 모두 오픈소스로 RAW10을 직접 처리합니다. 24색 컬러차트로 화이트 밸런스와 색을 보정해 사진과 동영상이 자연스럽고 일관됩니다.
@@ -46,7 +46,7 @@
 | --- | --- | --- | --- |
 | CPU / 메모리 / UFS 저장장치 | Linux 6.18 / ACK 6.18.65 기본 스케줄러, cpufreq, `ufs-qcom`, `sdhci-msm` | AOSP 기본 | 🟢 오픈소스(커널 GPL-2.0) |
 | GPU · Adreno 650 | `msm` / freedreno DRM 드라이버, GPU devfreq(W11 튜닝) | Mesa 26.3.3 Turnip / freedreno(Vulkan 1.3.363, GLES) | 🟢 오픈소스; GPU 마이크로코드 `a650_gmu.bin` / `a650_sqe.fw` / `a650_zap.*`는 닫힌 펌웨어 |
-| 내장 화면 · 12.7" 2944×1840 144 Hz(티안마/BOE) | `panel-novatek-nt36523` + msm DPU/DSI(AB30, 8bpc dither, DSPP GC/Gamma, HDR10+ 패치) | `drm_hwcomposer`, `minigbm`, SurfaceFlinger / HWC3 | 🟢 전체 스택 오픈소스 |
+| 내장 화면 · 12.7" 2944×1840 144 Hz(티안마/BOE) | `panel-novatek-nt36523` + msm DPU/DSI(AB30, 8bpc dither로 8抖10 구현, DSPP GC/Gamma, HDR10+ 패치) | `drm_hwcomposer`, `minigbm`, SurfaceFlinger / HWC3 | 🟢 전체 스택 오픈소스 |
 | 터치 + 액티브 스타일러스 | `nt36523_ts.ko`(Novatek SPI), `tb371fc_gt9772.ko`, AP500U 펜 프로토콜(`0x7B` 활성화) | Android 기본 입력 | 🟢 오픈소스; 터치 컨트롤러 펌웨어 `novatek_ts_*.bin`은 닫힌 펌웨어 |
 | Wi‑Fi + 블루투스 · QCA6390 | `ath11k` / `ath11k_pci`, `mac80211`, `hci_qca` / `btqca` / `hci_uart` | AOSP `wpa_supplicant`, 블루투스 AIDL HAL | 🟢 오픈소스; Wi‑Fi/BT 펌웨어(`amss.bin` 등)는 닫힌 펌웨어 |
 | 오디오 · 4× TFA9894 + WCD938x + LPASS | ASoC QDSP6 / APR, `snd-soc-tfa98xx.ko`, 보드 오디오 패치 | AOSP AIDL Audio HAL + JamesDSP 네이티브 AIDL 효과음 | 🟢 오픈소스; 튜닝 데이터 `tfa98xx_QS.cnt`와 ADSP 펌웨어는 닫힌 펌웨어 |
