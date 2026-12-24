@@ -17,17 +17,17 @@
 
 ## What is this project?
 
-**In short: a clean, portable, reproducible Android 17 + Linux 6.18 bring-up base — the goal is a foundation with as few patches as possible that others can keep porting and building on, not a polished daily-driver ROM.**
+**In short: an Android 17 + Linux 6.18 bring-up base that uses the open-source ecosystem to squeeze the real limits out of the Lenovo Xiaoxin Pad Pro 12.7 (2023) — not a polished daily-driver ROM, and not a "boots and lights up" demo, but a clean foundation that keeps pushing the hardware further.**
 
-The official software for this Lenovo Xiaoxin Pad Pro 12.7 (2023) no longer receives new Android versions. The **mission** of this project is to leave behind a clean porting base for this tablet: use open, checkable methods to get Android 17 and Linux 6.18 actually running, verify screen, touch, sound, Wi‑Fi, keyboard, stylus and cover on the real device one by one, and keep every fix inside the native component responsible for it. Every step leaves reproducible notes and evidence, so the next person can continue porting, fix issues or turn it into their own system instead of starting from a tangle.
+The official software for this tablet no longer receives new Android versions. The **mission** of this project is to lean on the open-source ecosystem as far as possible — Linux 6.18, AOSP, Mesa Turnip / freedreno, JamesDSP, `v4l2_codec2` and every driver source we can get publicly — to unlock what this screen, these four speakers, the Adreno 650 GPU and both cameras can really do: 144 Hz HDR10+, native AIDL audio effects, an open GPU and 64-bit media pipeline, and 24-patch color-calibrated open cameras. Every link is verified on the real device, fixes live inside the native component responsible for them, and every step leaves checkable evidence.
 
 Three things we value most:
 
-- **Full end-to-end bring-up (proof the base actually holds)**: from screen, touch and sound to Wi‑Fi, keyboard, stylus, cover and camera, every link is tested on the real device — showing the whole porting route works, not just one feature lighting up.
-- **Security really switched on (SELinux)**: a base worth reusing shouldn't take the shortcut of turning security off. Permissions are filled in one by one, and enforcing mode stays on through boot, restart, sleep and wake.
-- **No glue holding it together**: every problem is fixed inside the native component responsible for it — no extra background daemons, wrapper layers or mystery black-box patches. Fewer, cleaner patches make it easier for others to pick up and port.
+- **Full end-to-end bring-up (actually hitting the hardware limits)**: from screen, touch and sound to Wi‑Fi, keyboard, stylus, cover and camera, every link runs on the real device — the goal is to reach the real ceiling of the hardware and open stack, not to settle for "good enough".
+- **Security really switched on (SELinux)**: pushing hardware harder shouldn't come from turning security off. Permissions are filled in one by one, and enforcing mode stays on through boot, restart, sleep and wake.
+- **No glue holding it together**: every problem is fixed inside the native component responsible for it — no extra background daemons, wrapper layers or mystery black-box patches. Hardware capability should come from the native open stack, not from layers of glue.
 
-> So if you are looking for a ready-to-use daily-driver custom ROM, that is not this project's current goal. If you want to port, research or build on top of it, this gives you a clean starting point, reusable patches and verifiable evidence.
+> So if you are looking for a ready-to-use daily-driver custom ROM, that is not this project's current goal. If you want to keep digging into this hardware's open-source potential, or port, research and build on top of it, this gives you a clean starting point, reusable patches and verifiable evidence.
 
 ## Highlights: what we pulled off
 
