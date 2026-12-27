@@ -9,11 +9,15 @@
   <a href="README.ko.md">한국어</a> ·
   <a href="README.ru.md">Русский</a>
   <br>
-  <a href="https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/latest">Download latest release</a> ·
+  <a href="docs/install/en.md"><b>RC2 installation guide</b></a> ·
+  <a href="https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/tag/v0.3.0-rc2">RC2 prerelease</a> ·
+  <a href="https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/tag/v0.2.0-enforce-20261222">v0.2.0 images</a> ·
   <a href="https://github.com/Qinyibo/TB371FC-Kernel-6.18/blob/android-17/docs/a17-20261222/README.md">Docs &amp; notes</a> ·
   <a href="KNOWN-ISSUES.md">Known issues</a> ·
   <a href="BRANCHES.md">Branches</a>
 </p>
+
+> **[RC2 prerelease](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/tag/v0.3.0-rc2)** · A clean install erases internal storage and replaces the OS. A first install on a second tablet has yet to be verified. [Read the guide before installing.](docs/install/en.md)
 
 ## What is this project?
 
@@ -36,7 +40,7 @@ It is not a ready-to-use daily-driver ROM; it is for people who want to push the
 - **Open GPU + hardware codec**: open drivers run the Adreno 650; 64-bit hardware codec handles HEVC, and 4K HDR starts fine in Bilibili.
 - **Open dual cameras + 24-color chart calibration**: both cameras are open and read RAW10 directly; a 24-color chart corrects white balance and color so photos and video look consistent and natural.
 - **Native performance scheduling**: in-house PowerHAL + ADPF puts performance and power management in native components — smoother high-refresh scrolling and launch animations.
-- **SELinux enforcing · no glue layer**: security stays enforcing after restart, sleep and wake, with no background daemons, wrappers or black-box patches; 60/60 restarts passed, and keyboard, stylus, cover, USB, Wi‑Fi / Bluetooth all work.
+- **SELinux Enforcing**. The development tablet was tested for reboots, sleep and wake, USB and wireless connections. W09 and W10 passed 60 restarts between them. RC2 clean installs still need independent testing.
 
 ## Hardware, drivers and open-source status
 
@@ -60,13 +64,20 @@ It is not a ready-to-use daily-driver ROM; it is for people who want to push the
 
 **Conclusion**: from kernel, display/GPU, Wi‑Fi/Bluetooth, audio, camera and USB/charging to power/thermal, the drivers and userspace components are almost all public source code. The closed parts are only a few chip-vendor firmware images, the SLPI/SSC sensor runtime, Goodix fingerprint CA/TA libraries and `qseecomd`-class binaries.
 
-## How to download and install
+## RC2 installation guide
 
-1. Open the **[latest release page](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/latest)** and download the image files you need.
-2. Check them against `SHA256SUMS.txt` on that page to make sure the download is complete.
-3. Follow the flashing notes in the project. **Only for the Xiaoxin Pad Pro 12.7 (2023)**. Keep a recoverable copy before flashing; flashing carries a risk of bricking and data loss.
+> [!WARNING]
+> A clean install erases internal storage and replaces the OS. A first install on a second tablet has yet to be verified.
 
-> Version numbers, checksums, change history and flashing notes live in the collapsible section below and in the [documentation archive](https://github.com/Qinyibo/TB371FC-Kernel-6.18/blob/android-17/docs/a17-20261222/README.md). Regular users can start with “Highlights” above.
+Only for an unlocked TB371FC (spinel). Back up to a PC, prepare stock recovery files and check the firmware and partition requirements in the guide.
+
+**[RC2 installation guide](docs/install/en.md)** · [TB371FC_A17_618_RC2.zip](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/download/v0.3.0-rc2/TB371FC_A17_618_RC2.zip) · [SHA-256](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/download/v0.3.0-rc2/TB371FC_A17_618_RC2.zip.sha256)
+
+Extract the entire ZIP and run `START.exe`. Use 3 to check the files, then 4 in bootloader Fastboot to check the device. Choose 1 only if you accept a full wipe. After booting Android, choose 2 for 55 read-only checks.
+
+**Developer kit** · [TB371FC_W16_Kernel_Kit.zip](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/download/v0.3.0-rc2/TB371FC_W16_Kernel_Kit.zip) · [SHA-256](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/download/v0.3.0-rc2/TB371FC_W16_Kernel_Kit.zip.sha256)
+
+RC2 uses W16 and S04 with a revised V25 for first boot. The older images and test results below describe the original device.
 
 ## What's still not finished
 
@@ -78,7 +89,7 @@ It is not a ready-to-use daily-driver ROM; it is for people who want to push the
 <details>
 <summary>Technical details &amp; developer entry points (versions, checksums, patches, branches, changelog)</summary>
 
-### Current installed baseline (2026-12-22)
+### Test device on 2026-12-22 (original V25)
 
 | Partition | Version | Size (Bytes) | SHA-256 |
 | --- | --- | ---: | --- |
@@ -89,7 +100,7 @@ It is not a ready-to-use daily-driver ROM; it is for people who want to push the
 - **Verification**: first-flash cold boot `42.5 s`, second real reboot `28.4 s`, `SELinux Enforcing` before/after sleep-wake; `BOOT_COMPLETED=1`, ~303 services, zero new tombstones (`64 → 64`), `/dev` on `tmpfs`, `KDEVTMPFS_AVC=0`.
 - **Rollback chain**: `boot` W16 → W12-v2 (`140878e0…`) → W12 → W11 → W10 → W02 → W01 → K2; `vendor` V25 → V24 (`b93a3fde…`) → V23-HALL → V22 → V21 → V20 → V19 → V18; `system` S04 → S03 (`28978187…`).
 
-### Latest release `v0.2.0-enforce-20261222`
+### Previous partition images `v0.2.0-enforce-20261222`
 
 - Link: [`v0.2.0-enforce-20261222`](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/tag/v0.2.0-enforce-20261222)
 - **Current baseline**: `boot-W16-ENFORCE-dbee83c3.img` · `vendor-V25-ENFORCE-09c1218b.img` · `system-S04-SHADE47-79b9d64c.img`

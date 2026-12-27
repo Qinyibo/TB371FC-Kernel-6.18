@@ -9,11 +9,15 @@
   <a href="README.ko.md"><b>한국어</b></a> ·
   <a href="README.ru.md">Русский</a>
   <br>
-  <a href="https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/latest">최신 릴리스 다운로드</a> ·
+  <a href="docs/install/ko.md"><b>RC2 설치 안내</b></a> ·
+  <a href="https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/tag/v0.3.0-rc2">RC2 테스트 버전</a> ·
+  <a href="https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/tag/v0.2.0-enforce-20261222">이전 버전 v0.2.0</a> ·
   <a href="https://github.com/Qinyibo/TB371FC-Kernel-6.18/blob/android-17/docs/a17-20261222/README.md">문서와 기록</a> ·
   <a href="KNOWN-ISSUES.md">알려진 문제</a> ·
   <a href="BRANCHES.md">브랜치</a>
 </p>
+
+> **[RC2 테스트 버전](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/tag/v0.3.0-rc2)** · 새로 설치하면 내부 저장소의 데이터와 기존 OS가 삭제됩니다. 다른 실기기에서 RC2를 처음부터 설치하는 테스트는 아직 끝나지 않았습니다. [설치 전에 안내를 읽어 주세요.](docs/install/ko.md)
 
 ## 이 프로젝트는 무엇을 하나요?
 
@@ -36,7 +40,7 @@
 - **오픈 GPU + 하드웨어 코덱**: 오픈 드라이버로 Adreno 650을 돌리고, 64비트 하드웨어 코덱이 HEVC를 지원합니다. Bilibili HDR 4K도 문제없이 시작됩니다.
 - **오픈 듀얼 카메라 + 24색 컬러차트 캘리브레이션**: 전·후면 카메라 모두 오픈소스로 RAW10을 직접 처리합니다. 24색 컬러차트로 화이트 밸런스와 색을 보정해 사진과 동영상이 자연스럽고 일관됩니다.
 - **네이티브 성능 제어**: 자체 PowerHAL + ADPF로 성능과 절전을 네이티브 구성 요소에 맡깁니다. 고주사율 화면과 앱 실행 애니메이션이 더 매끄럽습니다.
-- **SELinux 강제 모드 · 접착제 레이어 없음**: 재부팅·잠자기 후 깨우기까지 보안 보호를 강제 모드로 유지하고, 상주 데몬·래퍼·블랙박스 패치는 쓰지 않습니다. 60/60회 연속 재부팅 통과, 키보드·스타일러스·커버·USB·Wi‑Fi / 블루투스 모두 동작합니다.
+- **SELinux 강제 모드**. 개발 기기에서 재부팅, 절전 모드 해제, USB 및 무선 연결을 확인했습니다. W09와 W10에서 총 60회의 재부팅을 통과했습니다. RC2 새 설치는 별도 검증이 필요합니다.
 
 ## 하드웨어·드라이버·오픈소스 현황
 
@@ -60,13 +64,20 @@
 
 **결론**: 커널, 디스플레이/GPU, Wi‑Fi/블루투스, 오디오, 카메라, USB/충전부터 전원/온도 관리까지 드라이버와 사용자 공간 구성 요소는 거의 모두 공개 소스입니다. 닫힌 부분은 칩 제조사 펌웨어, SLPI/SSC 센서 런타임, Goodix 지문 CA/TA, `qseecomd` 등 소수의 필수 바이너리뿐입니다.
 
-## 다운로드와 설치
+## RC2 설치 안내
 
-1. **[최신 릴리스 페이지](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/latest)** 를 열고 필요한 이미지 파일을 내려받습니다.
-2. 페이지의 `SHA256SUMS.txt`와 대조해 다운로드가 완전한지 확인합니다.
-3. 프로젝트의 플래싱 안내에 따라 진행합니다. **Xiaoxin Pad Pro 12.7(2023) 전용**입니다. 플래싱 전에 복구할 수 있는 파일을 보관하세요. 플래싱에는 벽돌 및 데이터 손실 위험이 있습니다.
+> [!WARNING]
+> 새로 설치하면 내부 저장소의 데이터와 기존 OS가 삭제됩니다. 다른 실기기에서 RC2를 처음부터 설치하는 테스트는 아직 끝나지 않았습니다.
 
-> 자세한 버전, 체크섬, 변경 기록, 플래싱 안내는 아래 접기 영역과 [문서 아카이브](https://github.com/Qinyibo/TB371FC-Kernel-6.18/blob/android-17/docs/a17-20261222/README.md)에 있습니다. 일반 사용자는 위의 “핵심 하이라이트”만 먼저 보면 됩니다.
+부트로더 잠금이 해제된 TB371FC(spinel) 전용입니다. PC에 백업하고 순정 복구 패키지를 준비하세요. 설치 안내에서 펌웨어와 파티션 조건을 먼저 확인하세요.
+
+**[RC2 설치 안내](docs/install/ko.md)** · [TB371FC_A17_618_RC2.zip](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/download/v0.3.0-rc2/TB371FC_A17_618_RC2.zip) · [SHA-256](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/download/v0.3.0-rc2/TB371FC_A17_618_RC2.zip.sha256)
+
+ZIP 전체를 풀고 `START.exe`를 실행해 3번으로 파일을 검사하세요. 부트로더 Fastboot에서 4번으로 기기를 확인한 후 전체 삭제에 동의할 때만 1번을 선택하세요. 부팅 후 2번으로 55개 항목을 읽기 전용으로 점검할 수 있습니다.
+
+**개발자 자료** · [TB371FC_W16_Kernel_Kit.zip](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/download/v0.3.0-rc2/TB371FC_W16_Kernel_Kit.zip) · [SHA-256](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/download/v0.3.0-rc2/TB371FC_W16_Kernel_Kit.zip.sha256)
+
+RC2는 W16과 S04를 그대로 사용하고 V25의 첫 부팅 설정을 수정했습니다. 아래의 이전 이미지와 테스트 결과는 개발 기기에서 얻은 기록입니다.
 
 ## 아직 완전히 끝나지 않은 것
 
@@ -78,7 +89,7 @@
 <details>
 <summary>기술 세부 사항과 개발자 진입점(버전, 체크섬, 패치, 브랜치, 변경 기록)</summary>
 
-### 현재 설치 베이스라인(2026-12-22)
+### 개발 기기에서 확인한 구성 (2026-12-22, 원본 V25)
 
 | 파티션 | 버전 | 크기(Bytes) | SHA-256 |
 | --- | --- | ---: | --- |
@@ -89,7 +100,7 @@
 - **검증**: 첫 플래시 콜드 부팅 `42.5초`, 2차 실제 재부팅 `28.4초`, 슬립/웨이크 전후 모두 `SELinux Enforcing`, `BOOT_COMPLETED=1`, 서비스 약 303개, 새 tombstone 없음(`64 → 64`), `/dev`는 `tmpfs`, `KDEVTMPFS_AVC=0`.
 - **롤백 경로**: `boot` W16 → W12-v2(`140878e0…`) → W12 → W11 → W10 → W02 → W01 → K2; `vendor` V25 → V24(`b93a3fde…`) → V23-HALL → V22 → V21 → V20 → V19 → V18; `system` S04 → S03(`28978187…`).
 
-### 최신 릴리스 `v0.2.0-enforce-20261222`
+### 이전 파티션 이미지 `v0.2.0-enforce-20261222`
 
 - 링크: [`v0.2.0-enforce-20261222`](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/tag/v0.2.0-enforce-20261222)
 - **현재 베이스라인**: `boot-W16-ENFORCE-dbee83c3.img` · `vendor-V25-ENFORCE-09c1218b.img` · `system-S04-SHADE47-79b9d64c.img`

@@ -1,6 +1,16 @@
-# TB371FC 已知问题清单（最新更新 2026-12-22；2026-12-17 历史归档保留在后）
+# TB371FC 已知问题与测试范围
 
-> **最新状态（2026-12-22，实装 `W16-ENFORCE` + `V25-ENFORCE` + `S04-SHADE47`，Android 17 QPR2 / ACK 6.18.65，SELinux Enforcing）**
+## [RC2 首装测试版](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/tag/v0.3.0-rc2) · 2026-12-27
+
+**尚未完成另一台平板从 4.19 全新安装的实机验收。** 主机模拟和校验结果不能代替开机、联网或外设实测。请先读[刷机教程](docs/install/zh.md)。
+
+- 安装会清空内部数据并覆盖两个槽共用的 `super`。不保留可直接启动的 B 槽系统。A 槽底层固件、原厂校准和物理分区必须兼容。
+- RC2 使用原 W16 内核、S04 系统和修订后的 V25。已补 Wi-Fi 模板和首次运行目录、USB Host 声明、指纹与传感器目录、按键唤醒节点标签。各项在新设备上的表现仍需反馈。
+- Wi-Fi 请区分开关、扫描、连接、联网与熄屏重连。PNO 为可选项。USB 请区分充电、ADB、文件传输和 OTG。请在反馈中注明原系统、原槽位、复现步骤及脱敏日志。
+
+## 历史验证范围
+
+> **原机实测记录（2026-12-22，实装 `W16-ENFORCE` + `V25-ENFORCE` + `S04-SHADE47`，Android 17 QPR2 / ACK 6.18.65，SELinux Enforcing）**
 >
 > **已修复并真机验证**
 > - `#48` F2FS：`/data` fstab 加标准 `check`（私有仓 `c5756ff`），121/121 模块 ID 一致、跨过历史复发窗口。
@@ -10,7 +20,7 @@
 > - **V19-POWERV2 → V20-MESA2633 → V21-MESA2633-ADPF2**（PowerHAL V7+ADPF、Mesa 26.3.3、Vulkan 1.3.363/190 扩展、EGL 60 配置）；**V22-NOLAUNCHBLUR**（`config_enableAppLaunchBlur=false`，启动 jank 1.78%→0.33%/0.56%，SCRIM_FOUND=0）。
 > - 早期已验：`#MEDIA32`、`#19` HEVC Main 硬编（V11，16/16 HEVC + 10/10 AVC）、`#23/#24` HDR/HDR10+/HWC04 420.0/0.323 nits/JamesDSP、`#17` EGL 10 位/Mesa、`#47` 通知栏内屏下拉（S04-SHADE47 6/6）、`#03/#07/#35/#34/#01/#26/#39/#40/#32` 等；P2 图形/多媒体与 P3 外设/硬件（除 `#HALL` 现已修复）已按机主意见暂结。
 > - **SELinux Enforcing（W16-ENFORCE + V25-ENFORCE）**：真冷启动 `42.5 s` + 二次真实重启 `28.4 s` + 休眠/唤醒 `Enforcing` 全通过；`KDEVTMPFS_AVC=0`、零新增 tombstone（64→64）、303 项服务；`boot_a` `dbee83c3…`（31,686,656 B）、`vendor_a` `09c1218b…`（111,837,184 B）、`system_a` `79b9d64c…`（1,329,352,704 B）。
-> - **最新发行版**：`v0.2.0-enforce-20261222`（镜像附件：W16-ENFORCE / V25-ENFORCE / S04-SHADE47 + 回退 W12-POGOFIX-v2 / V24-ENFORCE + dtbo/vbmeta/SHA256SUMS）。
+> - **对应历史发行版**：`v0.2.0-enforce-20261222`（镜像附件：W16-ENFORCE / V25-ENFORCE / S04-SHADE47 + 回退 W12-POGOFIX-v2 / V24-ENFORCE + dtbo/vbmeta/SHA256SUMS）。
 >
 > **仍开放 / 待现场或人工确认**
 > - `#HALL`：机主日常开合盖体感、**长时间 s2idle 深睡后开盖唤醒**（未测）；`#47`：真实镜像投屏前/中/后三阶段人工复核（内屏下拉已通过）；`#08D`：无线 ADB 拔线长睡（>10–60 分钟）3 轮与耗电（短睡 W02+V12 已过）。

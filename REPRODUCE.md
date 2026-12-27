@@ -1,6 +1,16 @@
 # 复刻开发环境与构建条件（REPRODUCE）
 
-本文面向拿到本公开仓、想在另一台电脑上复刻 TB371FC 6.18 内核/Android 16/Android 17 开发环境的人。开源版仅隐藏了设备序列号、个人主机路径、局域网地址等隐私标识，并把闭源固件/设备镜像二进制剥离（清单见各分支 `EXCLUDED-BINARY-ASSETS.csv` 与 `private-blobs/SHA256SUMS.txt`）；**所有构建命令、补丁、配置、脚本、锁定上游版本和验证方法均保留**。
+## W16 内核与 RC2
+
+普通用户请先看[五语安装教程](docs/install/zh.md)。开发者可从 [RC2 预发行版](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/tag/v0.3.0-rc2) 下载 [W16 内核资料包](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/download/v0.3.0-rc2/TB371FC_W16_Kernel_Kit.zip) 和 [SHA-256](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/download/v0.3.0-rc2/TB371FC_W16_Kernel_Kit.zip.sha256)。
+
+在 Linux 解压外层 ZIP 后进入资料包目录，用 `sh build.sh verify` 检查文件。内核源码保留在内层 tar.gz，构建脚本会先校验再依序应用三份 USB 补丁。详见[资料包说明](docs/W16-KERNEL-KIT.md)。
+
+资料包含 W16 完整配置、构建时的符号表、设备树、已核对的外置模块源码和独立的 OverlayFS 模块。全部 121 个模块的版本记录已核对，尚未逐一从源码重建所有外置模块，也未完成完整 Android 系统的空环境构建。
+
+## 旧版开发环境说明
+
+以下是 Android 16 和 Android 17 各分支历史开发环境的参考记录。复建 W16 时请以本页上方的资料包为准。
 
 ## 1. 环境要求
 

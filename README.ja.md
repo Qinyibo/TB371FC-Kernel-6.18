@@ -9,11 +9,15 @@
   <a href="README.ko.md">한국어</a> ·
   <a href="README.ru.md">Русский</a>
   <br>
-  <a href="https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/latest">最新リリースをダウンロード</a> ·
+  <a href="docs/install/ja.md"><b>RC2 導入手順</b></a> ·
+  <a href="https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/tag/v0.3.0-rc2">RC2 テスト版</a> ·
+  <a href="https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/tag/v0.2.0-enforce-20261222">旧版 v0.2.0</a> ·
   <a href="https://github.com/Qinyibo/TB371FC-Kernel-6.18/blob/android-17/docs/a17-20261222/README.md">ドキュメントと記録</a> ·
   <a href="KNOWN-ISSUES.md">既知の問題</a> ·
   <a href="BRANCHES.md">ブランチ</a>
 </p>
+
+> **[RC2 テスト版](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/tag/v0.3.0-rc2)** · クリーンインストールで内部ストレージと元の OS が消去されます。別の実機への RC2 初回導入は未検証です。 [導入前に手順書をご確認ください。](docs/install/ja.md)
 
 ## このプロジェクトは何をしているの？
 
@@ -36,7 +40,7 @@
 - **オープン GPU + ハードウェアコーデック**：オープンドライバーで Adreno 650 を動かし、64 ビットハードウェアコーデックが HEVC に対応。Bilibili の HDR 4K も問題なく再生開始します。
 - **オープン両カメラ + 24 色カラーチャート校正**：前後カメラともオープンで RAW10 を直接処理。24 色カラーチャートでホワイトバランスと色を補正し、写真も動画も自然で一貫した色に。
 - **ネイティブ性能制御**：自作 PowerHAL + ADPF で性能と省電力をネイティブ部品に任せ、高リフレッシュ表示と起動アニメーションがより滑らかです。
-- **SELinux 強制モード · 接着剤レイヤーなし**：再起動やスリープ復帰後も安全保護を強制モードで維持し、常駐デーモン・ラッパー・黒箱パッチは使いません。60 回連続再起動はすべて成功、キーボード・スタイラス・カバー・USB・Wi‑Fi / Bluetooth も全部使えます。
+- **SELinux Enforcing**。開発機で再起動、スリープ復帰、USB、無線接続を確認しました。W09 と W10 で計 60 回の再起動に成功しました。RC2 の新規導入は引き続き検証が必要です。
 
 ## ハードウェア・ドライバー・オープンソース状況
 
@@ -60,13 +64,20 @@
 
 **結論**：カーネル、ディスプレイ/GPU、Wi‑Fi/Bluetooth、オーディオ、カメラ、USB/充電から電源/温度管理まで、ドライバーとユーザー空間の部品はほぼ公開ソースです。閉じているのはチップメーカーのファームウェア、SLPI/SSC センサー実行時、Goodix 指紋 CA/TA、`qseecomd` など少数の必要バイナリだけです。
 
-## ダウンロードとインストール
+## RC2 導入手順
 
-1. **[最新リリースページ](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/latest)** を開き、必要なイメージファイルをダウンロードします。
-2. ページ内の `SHA256SUMS.txt` でファイルが壊れていないか確認します。
-3. プロジェクトの書き込み手順に従って操作します。**Xiaoxin Pad Pro 12.7（2023）専用**です。書き込み前に復元できるファイルを保管してください。書き込みには文鎮化やデータ損失のリスクがあります。
+> [!WARNING]
+> クリーンインストールで内部ストレージと元の OS が消去されます。別の実機への RC2 初回導入は未検証です。
 
-> 詳しいバージョン、チェックサム、変更履歴、書き込み手順は下の折りたたみ欄と[ドキュメントアーカイブ](https://github.com/Qinyibo/TB371FC-Kernel-6.18/blob/android-17/docs/a17-20261222/README.md)にあります。普通のユーザーはまず上の「ハイライト」を読めば十分です。
+対象はブートローダーをアンロック済みの TB371FC（spinel）のみです。PC にバックアップし、純正の復旧パッケージを用意してください。ファームウェアとパーティションの条件は手順書で確認できます。
+
+**[RC2 導入手順](docs/install/ja.md)** · [TB371FC_A17_618_RC2.zip](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/download/v0.3.0-rc2/TB371FC_A17_618_RC2.zip) · [SHA-256](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/download/v0.3.0-rc2/TB371FC_A17_618_RC2.zip.sha256)
+
+ZIP をすべて展開し、`START.exe` の 3 でファイルを確認します。ブートローダーの Fastboot で 4 を選んで端末を確認し、全消去に同意する場合のみ 1 を選びます。起動後は 2 で 55 項目を読み取り専用で確認できます。
+
+**開発者向け資料** · [TB371FC_W16_Kernel_Kit.zip](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/download/v0.3.0-rc2/TB371FC_W16_Kernel_Kit.zip) · [SHA-256](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/download/v0.3.0-rc2/TB371FC_W16_Kernel_Kit.zip.sha256)
+
+RC2 は W16 と S04 をそのまま使い、V25 の初回起動設定を変更しています。下記の旧版イメージと試験結果は開発機の参考記録です。
 
 ## まだ完全に終わっていないこと
 
@@ -78,7 +89,7 @@
 <details>
 <summary>技術的な詳細と開発者向け入口（バージョン、チェックサム、パッチ、ブランチ、変更履歴）</summary>
 
-### 現在の実装ベースライン（2026-12-22）
+### 開発機での確認結果（2026-12-22、元の V25）
 
 | パーティション | バージョン | サイズ（Bytes） | SHA-256 |
 | --- | --- | ---: | --- |
@@ -89,7 +100,7 @@
 - **検証**：初回コールドブート `42.5 秒`、2 回目の実再起動 `28.4 秒`、スリープ / 復帰の前後とも `SELinux Enforcing`、`BOOT_COMPLETED=1`、サービス約 303 件、新規 tombstone ゼロ（`64 → 64`）、`/dev` は `tmpfs`、`KDEVTMPFS_AVC=0`。
 - **ロールバック経路**：`boot` W16 → W12-v2（`140878e0…`）→ W12 → W11 → W10 → W02 → W01 → K2；`vendor` V25 → V24（`b93a3fde…`）→ V23-HALL → V22 → V21 → V20 → V19 → V18；`system` S04 → S03（`28978187…`）。
 
-### 最新リリース `v0.2.0-enforce-20261222`
+### 旧版のパーティションイメージ `v0.2.0-enforce-20261222`
 
 - リンク：[`v0.2.0-enforce-20261222`](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/tag/v0.2.0-enforce-20261222)
 - **現行ベースライン**：`boot-W16-ENFORCE-dbee83c3.img` · `vendor-V25-ENFORCE-09c1218b.img` · `system-S04-SHADE47-79b9d64c.img`

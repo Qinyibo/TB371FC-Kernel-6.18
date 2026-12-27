@@ -9,11 +9,15 @@
   <a href="README.ko.md">한국어</a> ·
   <a href="README.ru.md">Русский</a>
   <br>
-  <a href="https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/latest">下载最新版本</a> ·
+  <a href="docs/install/zh.md"><b>RC2 刷机教程</b></a> ·
+  <a href="https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/tag/v0.3.0-rc2">RC2 测试版</a> ·
+  <a href="https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/tag/v0.2.0-enforce-20261222">历史镜像 v0.2.0</a> ·
   <a href="https://github.com/Qinyibo/TB371FC-Kernel-6.18/blob/android-17/docs/a17-20261222/README.md">文档与记录</a> ·
   <a href="KNOWN-ISSUES.md">已知问题</a> ·
   <a href="BRANCHES.md">分支说明</a>
 </p>
+
+> **[RC2 测试版](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/tag/v0.3.0-rc2)** · 全新安装会清空内部存储，替换原系统。RC2 尚未完成其他平板的实机首刷验收。 [请先看安装指南，确认风险和备份。](docs/install/zh.md)
 
 ## 这个项目在做什么？
 
@@ -36,7 +40,7 @@
 - **开源 GPU + 硬件编解码**：开源驱动跑起 Adreno 650，64 位硬件编解码支持 HEVC，B 站 HDR 4K 起播正常。
 - **开源双摄 + 24 色色卡校色**：前后摄全开源，直接处理 RAW10 原始画面，用 24 色色卡校正白平衡和色彩，拍照录像一致自然。
 - **原生性能调度**：自研 PowerHAL + ADPF，性能和省电都交给原生组件，高刷和启动动画更流畅。
-- **SELinux 强制开启 · 无胶水层**：重启、休眠唤醒后安全保护都保持强制开启，不加后台守护进程、包装层或黑盒补丁；连续 60 次重启全部通过，键盘、手写笔、保护套、USB、Wi‑Fi / 蓝牙等外设全部可用。
+- **SELinux 强制开启**。开发机曾验证重启、休眠唤醒、USB 和无线连接。W09 与 W10 共完成 60 次重启测试。RC2 的全新安装体验还需要独立测试。
 
 ## 硬件、驱动与开源情况
 
@@ -60,13 +64,20 @@
 
 **结论**：从内核、显示/GPU、Wi‑Fi/蓝牙、音频、摄像头、USB/充电到电源/温控，驱动与用户态组件基本都是公开源码；闭源部分只剩芯片原厂固件、SLPI/SSC 传感器运行时、Goodix 指纹 CA/TA 与 `qseecomd` 等少数必要二进制。
 
-## 怎么下载和安装？
+## RC2 刷机教程
 
-1. 打开 **[最新版本下载页](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/latest)**，下载你需要的镜像文件。
-2. 用页面里的 `SHA256SUMS.txt` 核对文件是否完整，确认下载没有出错。
-3. 按项目里的刷写说明操作。**只适用于小新 Pad Pro 12.7（2023 款）**，刷机前请先保留可以恢复的文件，刷机有变砖和数据丢失的风险。
+> [!WARNING]
+> 全新安装会清空内部存储，替换原系统。RC2 尚未完成其他平板的实机首刷验收。
 
-> 更详细的基线版本、校验码、修改记录和刷写说明放在下面折叠区以及 [文档归档](https://github.com/Qinyibo/TB371FC-Kernel-6.18/blob/android-17/docs/a17-20261222/README.md) 里；普通用户只需要先看上面的“核心亮点”。
+仅限已解锁的 TB371FC（spinel）。备份到电脑，准备原厂恢复包。请先读完整教程，确认机型、底层固件和分区布局。
+
+**[RC2 刷机教程](docs/install/zh.md)** · [TB371FC_A17_618_RC2.zip](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/download/v0.3.0-rc2/TB371FC_A17_618_RC2.zip) · [SHA-256](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/download/v0.3.0-rc2/TB371FC_A17_618_RC2.zip.sha256)
+
+完整解压，运行 `START.exe`。选 3 校验文件，进 Bootloader Fastboot 后选 4 预检，确认可以清空才选 1。首次开机后选 2 做 55 项只读自检。
+
+**开发者资料** · [TB371FC_W16_Kernel_Kit.zip](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/download/v0.3.0-rc2/TB371FC_W16_Kernel_Kit.zip) · [SHA-256](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/download/v0.3.0-rc2/TB371FC_W16_Kernel_Kit.zip.sha256)
+
+RC2 沿用 W16 和 S04，修改了 V25 的首次启动配置。下方旧版散件和历史测试结果仅供对照。
 
 ## 还没有完全搞定的
 
@@ -78,7 +89,7 @@
 <details>
 <summary>技术细节与开发者入口（版本、校验码、补丁、分支、更新日志）</summary>
 
-### 当前实装基线（2026-12-22）
+### 原机实测基线（2026-12-22，原始 V25）
 
 | 分区 | 版本 | 大小（Bytes） | SHA-256 |
 | --- | --- | ---: | --- |
@@ -89,7 +100,7 @@
 - **验证**：首刷冷启动 `42.5 s`、二次真实重启 `28.4 s`、休眠/唤醒前后均 `SELinux Enforcing`；`BOOT_COMPLETED=1`、约 303 项服务、零新增 tombstone（`64 → 64`）、`/dev` 为 `tmpfs`、`KDEVTMPFS_AVC=0`。
 - **回退链**：`boot` W16 → W12-v2 (`140878e0…`) → W12 → W11 → W10 → W02 → W01 → K2；`vendor` V25 → V24 (`b93a3fde…`) → V23-HALL → V22 → V21 → V20 → V19 → V18；`system` S04 → S03 (`28978187…`)。
 
-### 最新发行版 `v0.2.0-enforce-20261222`
+### 历史分区镜像 `v0.2.0-enforce-20261222`
 
 - 链接：[`v0.2.0-enforce-20261222`](https://github.com/Qinyibo/TB371FC-Kernel-6.18/releases/tag/v0.2.0-enforce-20261222)
 - **当前基线**：`boot-W16-ENFORCE-dbee83c3.img` · `vendor-V25-ENFORCE-09c1218b.img` · `system-S04-SHADE47-79b9d64c.img`
